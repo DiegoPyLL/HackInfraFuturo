@@ -1,0 +1,11 @@
+.env
+.streamlit/secrets.toml
+.venv/
+__pycache__/
+*.pyc
+
+# Votos de las personas (pueden incluir preguntas que autorizaron guardar): nunca al repo
+data/votos/
+
+# Cuentas opcionales: identificadores seudónimos y conteos de uso
+data/cuentas/
