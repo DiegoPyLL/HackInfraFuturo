@@ -120,7 +120,7 @@ def test_lo_que_se_guarda_al_votar_incluye_las_excepciones_que_vio_la_persona():
 def test_estilos_del_recuadro_amarillo_y_del_alto_contraste():
     css = (RAIZ / "static" / "estilo.css").read_text(encoding="utf-8")
     assert ".fc-excepciones {" in css and "#FEF9C3" in css and "#EAB308" in css
-    assert 'html[data-fc-contraste="alto"] .fc-excepciones' in css
+    assert 'html[data-fc-contraste] .fc-excepciones' in css   # vale para los dos modos de alto contraste
     assert "calc(1rem * var(--fc-escala-texto))" in css[css.index(".fc-excepciones-lista li"):]   # crece con el tamaño de letra
 
 

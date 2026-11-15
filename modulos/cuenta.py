@@ -42,7 +42,7 @@ def _registrar(usuario_id, proveedor):
     try:
         cuentas.ingresar(usuario_id, proveedor)
     except sqlite3.Error as e:
-        print(f"[Fuente Clara] No se pudo registrar el ingreso: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] No se pudo registrar el ingreso: {e}", file=sys.stderr)
     st.session_state[_CLAVE_REGISTRADA] = usuario_id
 
 
@@ -77,7 +77,7 @@ def _borrar_datos():
     try:
         cuentas.borrar(usuario_id)
     except sqlite3.Error as e:
-        print(f"[Fuente Clara] No se pudieron borrar los datos: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] No se pudieron borrar los datos: {e}", file=sys.stderr)
         st.toast("No pudimos borrar tus datos. Intenta de nuevo.", icon=":material/error:")
         return
     _salir()
@@ -94,7 +94,7 @@ def permitir():
                 cuentas.agregar_momento(usuario_id, historial[-1])
             return tope
         except sqlite3.Error as e:  # sin base de datos, el tope se lleva en la sesión
-            print(f"[Fuente Clara] No se pudo leer el historial: {e}", file=sys.stderr)
+            print(f"[La Ley Clara] No se pudo leer el historial: {e}", file=sys.stderr)
     maximo = limites.maximo_anonimo() if modo() and not usuario_id else None
     return limites.permitir(st.session_state.setdefault("consultas", []), maximo)
 
@@ -106,7 +106,7 @@ def contar_consulta(modulo):
     try:
         cuentas.contar_consulta(actual(), modulo)
     except sqlite3.Error as e:
-        print(f"[Fuente Clara] No se pudo contar la consulta: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] No se pudo contar la consulta: {e}", file=sys.stderr)
 
 
 def aviso_tope():

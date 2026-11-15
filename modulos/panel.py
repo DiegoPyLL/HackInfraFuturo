@@ -1,4 +1,4 @@
-"""Panel «Calidad de las respuestas»: cómo evalúan las personas las respuestas de Fuente Clara.
+"""Panel «Calidad de las respuestas»: cómo evalúan las personas las respuestas de La Ley Clara.
 
 Los números son públicos. Las preguntas y respuestas guardadas (solo con permiso de la persona)
 las ve el equipo ingresando la CLAVE_EQUIPO definida en el archivo .env.
@@ -107,10 +107,10 @@ def _uso():
     try:
         datos = cuentas.resumen()
     except sqlite3.Error as e:
-        print(f"[Fuente Clara] No se pudo leer el uso: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] No se pudo leer el uso: {e}", file=sys.stderr)
         st.caption("No pudimos leer los datos de uso.")
         return
-    st.subheader("Uso de Fuente Clara")
+    st.subheader("Uso de La Ley Clara")
     if cuentas.es_mock():
         st.caption("Modo demostración: estos datos vienen de un usuario simulado, no de personas reales.")
     c1, c2, c3 = st.columns(3)
@@ -187,7 +187,7 @@ def _jueza():
 
 def render():
     encabezado("Transparencia", "Calidad de las respuestas",
-               "Así evalúan las personas las respuestas de Fuente Clara. Sirve para saber si un cambio en el "
+               "Así evalúan las personas las respuestas de La Ley Clara. Sirve para saber si un cambio en el "
                "modelo o en sus instrucciones las mejoró o las empeoró.")
     registros = votos.leer()
     titulos = {d["archivo"]: d["titulo"] for d in documento.listar()}

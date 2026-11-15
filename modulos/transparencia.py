@@ -45,12 +45,12 @@ def _dato(item):
 def render(doc):
     cfg = cargar_config()
     encabezado("Paso 3 · Preguntar", "Pregúntale al Estado",
-               "Si el documento no responde tu duda, te ayudamos a preparar una solicitud de acceso a la información pública.")
+               "¿El documento no responde tu duda? Te ayudamos a preparar una solicitud de transparencia.")
     with st.container(border=True, key="fc-tarjeta-duda"):
         ejemplo = (doc.get("ejemplos") or {}).get("duda", "¿Cuántas personas se verán beneficiadas?")
         duda = st.text_area("Tu duda", key="duda_estado", max_chars=500, placeholder=f"Ej: {ejemplo}")
         voz.boton_dictar("Tu duda")
-        st.caption("No escribas tu nombre ni otros datos personales aquí.")
+        st.caption("No escribas tu nombre ni datos personales.")
         if st.button("Preparar borrador", type="primary", icon=":material/edit_note:", width="stretch") and duda.strip():
             st.session_state["est"] = ejecutar(preparar_solicitud, duda.strip(), doc, previo=st.session_state.get("est"))
 
@@ -58,7 +58,7 @@ def render(doc):
     if not r:
         return
     if r["categoria"] == filtro.OPINION:
-        st.info(filtro.MENSAJE_FIJO, title="Fuente Clara no opina", icon=":material/balance:")
+        st.info(filtro.MENSAJE_FIJO, title="La Ley Clara no opina", icon=":material/balance:")
         valorar(r, "Pregúntale al Estado")
         return
     if r["categoria"] == filtro.OTRO_TEMA:
@@ -82,17 +82,16 @@ def render(doc):
     # Punto de decisión humana: el enlace al portal solo aparece cuando la persona confirma.
     with st.container(border=True, key="fc-decision"):
         st.html('<p class="fc-antetitulo">Tú decides</p>'
-                '<h3 class="fc-h3">Revisa el borrador. Tú decides si lo envías en el Portal de Transparencia.</h3>'
-                '<p class="fc-texto-2">Fuente Clara no envía nada y no guarda tu duda, salvo que tú lo autorices '
-                'al votar la respuesta. Tu nombre y dirección los '
-                'completas directamente en el portal oficial.</p>'
+                '<h3 class="fc-h3">Revisa el borrador antes de enviarlo.</h3>'
+                '<p class="fc-texto-2">No enviamos nada ni guardamos tu duda, salvo que lo autorices al votar. '
+                'Tu nombre y dirección los completas en el portal oficial.</p>'
                 '<p class="fc-antetitulo" style="margin-top:1rem">Pasos</p>'
                 f'<ol class="fc-pasos">{"".join(f"<li>{_dato(p)}</li>" for p in cfg["pasos"])}</ol>'
                 '<p class="fc-antetitulo" style="margin-top:.5rem">Plazos</p>'
                 f'<ul class="fc-pasos">{"".join(f"<li>{_dato(p)}</li>" for p in cfg["plazos"])}</ul>'
                 f'<p class="fc-legal">Base legal: <a href="{escape(cfg["ley"]["url"])}" target="_blank" rel="noopener">'
                 f'{escape(cfg["ley"]["texto"])}</a>{" " + POR_VERIFICAR if cfg["ley"].get("estado") == "VERIFICAR" else ""}</p>')
-        if st.checkbox("Revisé el borrador y entiendo que yo decido si enviarlo."):
+        if st.checkbox("Revisé el borrador. Yo decido si lo envío."):
             st.link_button(f"Ir al {cfg['portal']['texto']}", cfg["portal"]["url"], type="primary",
                            icon=":material/open_in_new:", width="stretch")
     valorar(r, "Pregúntale al Estado")

@@ -39,7 +39,7 @@ def _tarjeta(duda, doc):
         for parte in duda["respuesta"]:
             st.markdown(parte["frase"])
             mostrar_citas([parte["cita_verificada"]], doc)
-        st.caption("Redactada con ayuda de IA y revisada por una persona del equipo. No se genera en el momento.")
+        st.caption("Redactada con IA y revisada por una persona del equipo.")
 
 
 def render(doc):
@@ -47,7 +47,7 @@ def render(doc):
     if not dudas:
         return
     st.html('<p class="fc-antetitulo">Dudas comunes</p>')
-    st.caption("Las eligió el equipo. No salen de lo que escriben las personas, porque no lo guardamos.")
+    st.caption("Las eligió el equipo, no lo que preguntan otras personas.")
     for i, duda in enumerate(dudas):
         abierta = st.session_state.get("faq_abierta") == duda["pregunta"]
         st.button(duda["pregunta"], key=f"fc-faq-{i}", width="stretch", on_click=_alternar, args=(duda["pregunta"],),

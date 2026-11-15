@@ -102,7 +102,7 @@ def es_valida(c):
 def _tarjeta(c):
     valida = es_valida(c)
     oficial = (f"<p>{escape(c['texto_oficial'])}</p>" if valida
-               else '<p class="fc-lado--vacio">Sin cita verificada: no mostramos esta comparación.</p>')
+               else '<p class="fc-lado--vacio">Sin cita verificada.</p>')
     st.html(f'<div class="fc-comparacion">'
             f'<div class="fc-lado fc-lado--afirmacion"><p class="fc-antetitulo">Lo que dice la afirmación</p>'
             f'<p>{escape(c["afirmacion"])}</p></div>'
@@ -111,40 +111,26 @@ def _tarjeta(c):
     if valida:
         st.html(f'<span class="fc-pill fc-pill--etiqueta">{ETIQUETAS[c["etiqueta"]]}</span>')
     else:
-        st.warning("No pudimos respaldar esta comparación con una cita del documento. No la tomes como válida.",
+        st.warning("No la tomes como válida: ninguna cita del documento la respalda.",
                    icon=":material/report:")
 
 
 def render(doc):
     encabezado("Paso 2 · Verificar", "Verifica esto",
-               "Pega una cadena, post o titular. Lo ponemos al lado de lo que dice el texto oficial.")
+               "Pega una cadena, post o titular y compáralo con el texto oficial.")
     st.session_state.setdefault("ver_texto", "")
 
-    st.info(
-        "**Qué puedes hacer aquí:** comparar una afirmación, cadena, post o titular con el texto oficial del documento.\n\n"
-        "- **Escribe o sube:** una afirmación concreta sobre el tema del documento, o una captura nítida "
-        "donde se lea el texto (publicación, mensaje, titular).\n"
-        "- **No sirve para:** fotos de personas, paisajes o memes sin texto, capturas borrosas, "
-        "conversaciones privadas con datos personales, opiniones o temas que el documento no trata.\n"
-        "- **Cómo usarla:** extrae o pega el texto, revísalo y corrígelo, y después compáralo. "
-        "La app no da veredictos: muestra el texto oficial para que tú decidas.\n\n"
-        "Para explicaciones usa **Explícame**; si falta un dato, usa **Pregúntale al Estado**.",
-        title="Cómo usar Verifica esto",
-        icon=":material/info:",
-    )
+    st.info("No damos veredictos: te mostramos el texto oficial y tú decides. "
+            "No sirve para opiniones ni para fotos sin texto.", icon=":material/info:")
 
-    st.warning("No subas capturas con nombres, teléfonos, RUT, correos ni otros datos personales. "
-               "Si aparecen, recórtalos antes de subir la imagen. La captura se envía al proveedor de IA "
-               "para transcribirla y no se guarda en Fuente Clara.",
-               icon=":material/privacy_tip:")
-
-    with st.container(border=True):
-        st.subheader("¿La cadena está en una captura?")
-        if not llm.soporta_imagenes():
-            st.info("La lectura de capturas no está disponible con el proveedor de IA activo. Pega el texto a mano.",
-                    icon=":material/image_not_supported:")
-        else:
-            st.caption("Sube una imagen y la app intentará leer el texto. Revísalo y corrígelo antes de comparar.")
+    # Sin un modelo que lea imágenes, el bloque de capturas no se muestra: no hay nada que la persona pueda hacer ahí.
+    if llm.soporta_imagenes():
+        with st.container(border=True):
+            st.subheader("¿Está en una captura?")
+            st.warning("Recorta nombres, teléfonos, RUT y correos antes de subirla. La imagen se envía al proveedor "
+                       "de IA para leerla y no la guardamos. No subas otros datos personales.",
+                       icon=":material/privacy_tip:")
+            st.caption("Leemos el texto de la imagen. Revísalo antes de comparar.")
             archivo = st.file_uploader("Captura (PNG, JPG o WebP · máx. 5 MB)",
                                        type=["png", "jpg", "jpeg", "webp"], key="ver_archivo")
             camara = None
@@ -175,7 +161,7 @@ def render(doc):
                                 try:
                                     extraido = extraer_texto(imagen)
                                 except ErrorLLM as e:
-                                    print(f"[Fuente Clara] No se pudo leer la imagen: {e}", file=sys.stderr)
+                                    print(f"[La Ley Clara] No se pudo leer la imagen: {e}", file=sys.stderr)
                                     st.error("No pudimos leer la imagen. Intenta de nuevo o pega el texto a mano.",
                                              title="No pudimos leer la imagen", icon=":material/cloud_off:")
                                 else:
@@ -207,7 +193,7 @@ def render(doc):
     if not r:
         return
     if r["categoria"] == filtro.OPINION:
-        st.info(filtro.MENSAJE_FIJO, title="Fuente Clara no opina", icon=":material/balance:")
+        st.info(filtro.MENSAJE_FIJO, title="La Ley Clara no opina", icon=":material/balance:")
         valorar(r, "Verifica esto")
         return
     if r["categoria"] == filtro.OTRO_TEMA:
@@ -220,5 +206,5 @@ def render(doc):
         with st.container(border=True, key=f"fc-tarjeta-comparacion-{i}"):
             _tarjeta(c)
             mostrar_citas(c["citas"], doc)
-    st.caption("Fuente Clara no dice quién tiene razón: muestra el texto oficial para que tú compares y decidas.")
+    st.caption("No decimos quién tiene razón: tú comparas y decides.")
     valorar(r, "Verifica esto")

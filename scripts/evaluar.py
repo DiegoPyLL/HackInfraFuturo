@@ -1,4 +1,4 @@
-"""Mide cada módulo de Fuente Clara con tests/preguntas_prueba.json y arma la tabla de resultados.
+"""Mide cada módulo de La Ley Clara con tests/preguntas_prueba.json y arma la tabla de resultados.
 
 Uso:  python scripts/evaluar.py [archivo_del_catalogo] [--modulo explicame|verifica|estado] [--tipo TIPO]
 Si no se indica archivo, usa el primer documento de data/documentos/catalogo.yaml.

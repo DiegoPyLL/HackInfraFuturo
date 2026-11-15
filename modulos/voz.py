@@ -11,7 +11,7 @@ Además, `boton_dictar(destino)` permite dictar la pregunta (issue #6): usa el r
 
 Privacidad: el texto va de Python al navegador dentro de la página y se lee con `speechSynthesis`. Esta app no llama a ninguna
 API de voz ni a la IA, no guarda audio y no usa localStorage. Ojo: según el dispositivo, la voz del sistema puede ser
-de red (por ejemplo, algunas voces de Google en Chrome); eso lo decide el navegador, no Fuente Clara.
+de red (por ejemplo, algunas voces de Google en Chrome); eso lo decide el navegador, no La Ley Clara.
 """
 import hashlib
 import json
@@ -100,7 +100,7 @@ def texto_verifica(r, es_valida, etiquetas):
                       f"{_termina(etiqueta)} Lo que dice el texto oficial: {_termina(limpiar(c['texto_oficial']))}")
         partes += _citas(c.get("citas"))
     if partes:
-        partes.append("Fuente Clara no dice quién tiene razón. Tú comparas y decides.")
+        partes.append("La Ley Clara no dice quién tiene razón. Tú comparas y decides.")
     return " ".join(partes)
 
 
@@ -170,15 +170,15 @@ def _html_dictado(destino):
             f'data-fc-destino="{escape(destino, quote=True)}">'
             f'<div class="fc-dictado-botones">{botones}</div>'
             f'<span class="fc-dictado-estado" role="status" aria-live="polite"></span>'
-            f'<p class="fc-dictado-aviso">El dictado usa el reconocimiento de voz de tu navegador: el audio puede enviarse al '
-            f'servicio de voz del navegador (en Chrome, Google). Fuente Clara no lo guarda.</p></div>'
+            f'<p class="fc-dictado-aviso">Usa la voz de tu navegador: en Chrome, el audio pasa por Google. '
+            f'Nosotros no lo guardamos.</p></div>'
             f'<script>{incrustar_js(JS_DICTADO.read_text(encoding="utf-8"))}</script>')
 
 
 def boton_dictar(destino):
     """Botón «Dictar con el micrófono» para el campo de texto cuya etiqueta es `destino` (por ejemplo, «Tu pregunta»).
 
-    La transcripción se escribe en ese campo y la persona la revisa antes de enviar. Fuente Clara no recibe ni guarda
+    La transcripción se escribe en ese campo y la persona la revisa antes de enviar. La Ley Clara no recibe ni guarda
     el audio; el reconocimiento lo hace el navegador (en Chrome, con el servicio de voz de Google).
     """
     st.html(_html_dictado(destino), unsafe_allow_javascript=True)

@@ -9,9 +9,8 @@ OTRO_TEMA = "otro_tema"  # el documento no trata ese asunto
 OPINION = "opinion_o_politica_partidista"
 
 MENSAJE_FIJO = (
-    "Fuente Clara solo explica lo que dice el documento cargado. No entrega opiniones, no evalúa si algo "
-    "es bueno o malo, no recomienda cómo votar y no responde sobre candidaturas, un partido en particular "
-    "o personas en cargos públicos. Puedes preguntar qué dice el texto sobre un tema concreto."
+    "Solo explicamos lo que dice el documento. No opinamos si algo es bueno o malo, no recomendamos cómo votar "
+    "ni hablamos de candidaturas, partidos o autoridades. Pregunta qué dice el texto sobre un tema concreto."
 )
 
 

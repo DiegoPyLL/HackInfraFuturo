@@ -60,7 +60,7 @@ def _registrar(motivo):
             f.write(json.dumps({"fecha": datetime.now().isoformat(timespec="seconds"), "capa": "jueza", "motivo": motivo,
                                 "proveedor": proveedor, "modelo": modelo, "version": prompts.VERSION}, ensure_ascii=False) + "\n")
     except OSError as e:
-        print(f"[Fuente Clara] No se pudo registrar el bloqueo de la jueza: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] No se pudo registrar el bloqueo de la jueza: {e}", file=sys.stderr)
 
 
 def revisar(r):
@@ -72,7 +72,7 @@ def revisar(r):
     try:
         datos = llm.complete(prompts.JUEZA, f"CITAS VERIFICADAS DEL DOCUMENTO:\n{_citas(r)}\n\nTEXTO A REVISAR:\n{texto}", tarea="jueza")
     except llm.ErrorLLM as e:
-        print(f"[Fuente Clara] La jueza no respondió; se muestra la respuesta sin segunda revisión: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] La jueza no respondió; se muestra la respuesta sin segunda revisión: {e}", file=sys.stderr)
         return None
     finally:
         llm._hilo.ultimo = anterior

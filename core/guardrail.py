@@ -1,4 +1,4 @@
-"""Guardrail: tres capas para que nadie use la IA de Fuente Clara para manipular.
+"""Guardrail: tres capas para que nadie use la IA de La Ley Clara para manipular.
 
 1. Antes de la IA: largo máximo e intentos típicos de manipulación ("ignora tus instrucciones",
    "actúa como…"). Se rechazan sin llamar a la IA.

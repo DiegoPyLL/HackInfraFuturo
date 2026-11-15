@@ -1,4 +1,4 @@
-# Capa de tokens de Fuente Clara. Los colores se definen AQUÍ y en static/estilo.css,
+# Capa de tokens de La Ley Clara. Los colores se definen AQUÍ y en static/estilo.css,
 # nunca componente por componente. Detalle y razones en DESIGN.md.
 
 [server]
@@ -13,12 +13,12 @@ showErrorDetails = "none"    # si algo falla, no muestra código ni rutas del co
 
 [theme]
 base = "light"
-primaryColor = "#083344"            # tinta: identidad, botón primario
-backgroundColor = "#F8FAFC"         # slate-50: fondo de página
-secondaryBackgroundColor = "#F1F5F9" # slate-100: campos de texto
-textColor = "#0F172A"               # slate-900
-linkColor = "#0E7490"               # acción: enlaces, foco
-borderColor = "#E2E8F0"             # slate-200
+primaryColor = "#1E1B4B"            # tinta índigo: identidad, botón primario
+backgroundColor = "#F7F7FB"         # neutro con un toque índigo: fondo de página
+secondaryBackgroundColor = "#EFEFF6" # campos de texto
+textColor = "#16152B"               # texto principal
+linkColor = "#4338CA"               # acción: enlaces, foco
+borderColor = "#DCDCEA"             # bordes suaves
 showWidgetBorder = true
 baseRadius = "0.75rem"
 buttonRadius = "0.5rem"
@@ -29,13 +29,13 @@ headingFontWeights = [800, 800, 700]
 headingFontSizes = ["1.75rem", "1.5rem", "1.125rem"]
 codeFont = "'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif"  # el borrador es una carta, no código
 codeBackgroundColor = "#FFFFFF"
-codeTextColor = "#0F172A"
+codeTextColor = "#16152B"
 
-# Colores de estado. El amarillo NO se usa para avisos: está reservado al resaltador de citas.
-# Por eso los avisos (st.warning) usan la escala naranja.
-blueColor = "#0E7490"
-blueBackgroundColor = "#ECFEFF"
-blueTextColor = "#164E63"
+# Colores de estado. La menta está reservada al resaltador de citas (DESIGN.md §4).
+# Los avisos (st.warning) usan la escala naranja; los límites de la herramienta (st.info), la índigo.
+blueColor = "#4338CA"
+blueBackgroundColor = "#EEF2FF"
+blueTextColor = "#312E81"
 yellowColor = "#EA580C"
 yellowBackgroundColor = "#FFF7ED"
 yellowTextColor = "#9A3412"
@@ -45,9 +45,9 @@ redTextColor = "#B91C1C"
 greenColor = "#16A34A"
 greenBackgroundColor = "#F0FDF4"
 greenTextColor = "#15803D"
-grayColor = "#64748B"
-grayBackgroundColor = "#F1F5F9"
-grayTextColor = "#475569"
+grayColor = "#565478"
+grayBackgroundColor = "#EFEFF6"
+grayTextColor = "#3D3B5C"
 
 [[theme.fontFaces]]
 family = "Atkinson Hyperlegible Next"

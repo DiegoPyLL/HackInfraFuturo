@@ -84,6 +84,12 @@ def fijar(page, id_control, valor):
     page.wait_for_timeout(120)
 
 
+def contraste(page, modo):
+    """Elige un modo de contraste ("normal", "claro" u "oscuro") como lo haría una persona: clic en la opción del panel."""
+    page.evaluate("(m) => document.querySelector('.fc-acc-opcion[data-fc-modo=\"' + m + '\"]').click()", modo)
+    page.wait_for_timeout(120)
+
+
 def desborda(page):
     return page.evaluate("() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
 
@@ -155,8 +161,8 @@ def main():
             page.wait_for_timeout(350)
             verificar("Panel: se abre con teclado y es un diálogo accesible",
                       page.locator('#fc-panel-acc[role="dialog"][aria-modal="true"].fc-visible').count() == 1)
-            verificar("Panel: tiene tamaño de letra, alto contraste, lectura por voz y restablecer",
-                      all(page.get_by_text(t, exact=True).first.is_visible() for t in ("Tamaño de letra", "Alto contraste", "Lectura por voz", "Restablecer preferencias"))
+            verificar("Panel: tiene tamaño de letra, contraste (normal, alto claro y alto oscuro), lectura por voz y restablecer",
+                      all(page.get_by_text(t, exact=True).first.is_visible() for t in ("Tamaño de letra", "Contraste", "Normal", "Alto · claro", "Alto · oscuro", "Lectura por voz", "Restablecer preferencias"))
                       and page.get_by_role("button", name="Leer la página completa en voz alta").is_visible())
             verificar("Panel: el foco visible está definido (outline) en sus botones",
                       page.evaluate("() => { const b = document.getElementById('fc-btn-cerrar-acc'); b.focus(); return getComputedStyle(b).outlineStyle !== 'none' || b === document.activeElement; }"))
@@ -199,74 +205,46 @@ def main():
                       {k: px(page, s) for k, s in {"h1": ".fc-doc h1", "p": '[data-testid="stMarkdownContainer"] p'}.items()} == {"h1": base["h1"], "p": base["p"]}
                       and page.evaluate("() => document.documentElement.style.getPropertyValue('--fc-escala-texto')") == "")
 
-            # ---------------- contraste: original vs alto ----------------
+            # ---------------- contraste: tres opciones ----------------
             original = fondo_pagina(page)
-            colores = {}
-            for valor in (0, 50, 99):
-                fijar(page, "fc-slider-contraste", valor)
-                colores[valor] = (fondo_pagina(page), page.evaluate("() => document.documentElement.getAttribute('data-fc-contraste')"))
-                verificar(f"Contraste {valor}%: se mantienen los colores originales (sin filtros ni degradados)",
-                          colores[valor] == (original, None) and original == "rgb(248, 250, 252)")
-            fijar(page, "fc-slider-contraste", 100)
-            alto = fondo_pagina(page)
-            verificar("Contraste 100%: se activa la paleta de alto contraste (fondo oscuro)",
-                      alto == "rgb(4, 19, 25)" and page.evaluate("() => document.documentElement.getAttribute('data-fc-contraste')") == "alto")
-            fijar(page, "fc-slider-contraste", 99)
-            verificar("Contraste de 100% a 99%: vuelve la paleta original", fondo_pagina(page) == original)
+            verificar("Contraste normal: colores originales", original == "rgb(247, 247, 251)"
+                      and page.evaluate("() => document.documentElement.getAttribute('data-fc-contraste')") is None)
+            contraste(page, "claro")
+            verificar("Contraste alto claro: negro sobre blanco",
+                      fondo_pagina(page) == "rgb(255, 255, 255)" and page.evaluate("() => document.documentElement.getAttribute('data-fc-contraste')") == "alto-claro")
+            contraste(page, "oscuro")
+            verificar("Contraste alto oscuro: blanco sobre negro",
+                      fondo_pagina(page) == "rgb(0, 0, 0)" and page.evaluate("() => document.documentElement.getAttribute('data-fc-contraste')") == "alto")
+            contraste(page, "normal")
+            verificar("Contraste normal otra vez: vuelve la paleta original", fondo_pagina(page) == original)
             verificar("Contraste: no se usa ningún filter en la página",
                       page.evaluate("() => [document.documentElement, document.body, document.querySelector('.stApp')].every(e => getComputedStyle(e).filter === 'none')"))
             abrir_panel(page)
-            page.locator("#fc-slider-contraste").focus()
-            page.keyboard.press("End")
-            verificar("Contraste: con teclado (tecla Fin) se llega a 100 % y se activa", fondo_pagina(page) == "rgb(4, 19, 25)")
-            page.keyboard.press("Home")
-            verificar("Contraste: con teclado (tecla Inicio) vuelve a lo original", fondo_pagina(page) == original)
-            cerrar_panel(page)
-
-            # con el mouse o el dedo: arrastrar hasta el final activa el alto contraste, y soltar cerca del final lo completa
-            fijar(page, "fc-slider-contraste", 0)
-            abrir_panel(page)
-            c = page.locator("#fc-slider-contraste").bounding_box()
-            y = c["y"] + c["height"] / 2
-            page.mouse.move(c["x"] + 8, y)
-            page.mouse.down()
-            page.mouse.move(c["x"] + c["width"] * 0.5, y)
-            page.mouse.up()
-            medio = page.evaluate("() => [window.__fcAcc.contraste(), document.documentElement.getAttribute('data-fc-contraste')]")
-            verificar("Contraste con mouse: soltar a la mitad deja el valor ahí y los colores originales", 35 <= medio[0] <= 65 and medio[1] is None, str(medio))
-            page.mouse.move(c["x"] + c["width"] * 0.5, y)
-            page.mouse.down()
-            page.mouse.move(c["x"] + c["width"] * 1.2, y)   # arrastrar más allá del final
-            page.mouse.up()
-            verificar("Contraste con mouse: arrastrar hasta el final activa el alto contraste", fondo_pagina(page) == "rgb(4, 19, 25)")
-            page.locator("#fc-slider-contraste").focus()
-            page.keyboard.press("ArrowLeft")
-            verificar("Contraste con teclado: de 100 % a 99 % vuelve la paleta original (el imán solo actúa al soltar el puntero)",
-                      page.evaluate("() => window.__fcAcc.contraste()") == 99 and fondo_pagina(page) == original)
-            fijar(page, "fc-slider-contraste", 0)
-            page.mouse.move(c["x"] + 8, y)
-            page.mouse.down()
-            page.mouse.move(c["x"] + c["width"] * 0.972, y)  # ~97-98 %: el dedo no llegó al último punto
-            page.mouse.up()
-            verificar("Contraste con mouse o dedo: soltar a 96–99 % completa el 100 % (en pantallas táctiles es difícil frenar justo al final)",
-                      page.evaluate("() => window.__fcAcc.contraste()") == 100 and fondo_pagina(page) == "rgb(4, 19, 25)")
-            verificar("Contraste: el panel dice cuánto falta y cuándo está activado",
-                      "activado" in page.locator("#fc-valor-contraste").inner_text())
-            fijar(page, "fc-slider-contraste", 40)
-            verificar("Contraste: por debajo de 100 % el panel avisa que se activa en 100 %",
-                      "se activa en 100%" in page.locator("#fc-valor-contraste").inner_text())
+            page.locator('.fc-acc-opcion[aria-checked="true"]').focus()
+            page.keyboard.press("ArrowRight")
+            verificar("Contraste con teclado: la flecha derecha pasa a «Alto · claro»", fondo_pagina(page) == "rgb(255, 255, 255)"
+                      and page.evaluate("() => document.activeElement.getAttribute('data-fc-modo')") == "claro")
+            page.keyboard.press("ArrowRight")
+            verificar("Contraste con teclado: otra flecha pasa a «Alto · oscuro»", fondo_pagina(page) == "rgb(0, 0, 0)")
+            page.keyboard.press("ArrowRight")
+            verificar("Contraste con teclado: desde la última opción vuelve a «Normal»", fondo_pagina(page) == original)
+            verificar("Contraste: una sola opción marcada y con nombre accesible",
+                      page.locator('#fc-panel-acc .fc-acc-opcion[aria-checked="true"]').count() == 1
+                      and page.locator('#fc-panel-acc [role="radiogroup"] [role="radio"][aria-label]').count() == 3)
             cerrar_panel(page)
 
             # relaciones de contraste WCAG 2.2 en ambas paletas
-            for nombre_paleta, valor in (("original", 0), ("alto contraste", 100)):
-                fijar(page, "fc-slider-contraste", valor)
+            for nombre_paleta, valor in (("original", "normal"), ("alto contraste claro", "claro"), ("alto contraste oscuro", "oscuro")):
+                contraste(page, valor)
                 abrir_panel(page)
                 relaciones = page.evaluate(JS_CONTRASTE, TEXTOS)
                 bajos = {k: v for k, v in relaciones.items() if v is not None and v < 4.5}
                 verificar(f"WCAG 1.4.3 ({nombre_paleta}): todos los textos normales tienen al menos 4,5:1", not bajos, f"{bajos} de {relaciones}")
                 cerrar_panel(page)
-            fijar(page, "fc-slider-contraste", 100)
-            componentes = page.evaluate("""() => {
+            componentes = {}
+            for modo in ("claro", "oscuro"):
+                contraste(page, modo)
+                componentes[modo] = page.evaluate("""() => {
               const num = (c) => (c.match(/[\\d.]+/g) || []).map(Number);
               const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
               const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -277,9 +255,9 @@ def main():
               return { 'borde vs superficie': r(v('--fc-borde'), v('--fc-superficie')), 'borde vs fondo': r(v('--fc-borde'), v('--fc-fondo')),
                        'acción (foco) vs fondo': r(v('--fc-accion'), v('--fc-fondo')), 'acción vs superficie': r(v('--fc-accion'), v('--fc-superficie')) };
             }""")
-            verificar("WCAG 1.4.11 (alto contraste): bordes y foco tienen al menos 3:1 contra el fondo",
-                      all(x >= 3 for x in componentes.values()), str(componentes))
-            fijar(page, "fc-slider-contraste", 0)
+            verificar("WCAG 1.4.11 (alto contraste claro y oscuro): bordes y foco tienen al menos 3:1 contra el fondo",
+                      all(x >= 3 for c in componentes.values() for x in c.values()), str(componentes))
+            contraste(page, "normal")
             componentes0 = page.evaluate("""() => {
               const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
               const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -294,11 +272,11 @@ def main():
             # ---------------- teléfono: 360 px con letra grande y alto contraste ----------------
             movil = nueva(360, 740)
             preguntar(movil)
-            for porcentaje, contraste in ((150, 0), (200, 0), (200, 100)):
+            for porcentaje, modo in ((150, "normal"), (200, "normal"), (200, "claro"), (200, "oscuro")):
                 fijar(movil, "fc-slider-tamano", porcentaje)
-                fijar(movil, "fc-slider-contraste", contraste)
+                contraste(movil, modo)
                 movil.wait_for_timeout(250)
-                verificar(f"Teléfono (360 px) con letra {porcentaje}% y contraste {contraste}%: sin desbordamiento horizontal", not desborda(movil),
+                verificar(f"Teléfono (360 px) con letra {porcentaje}% y contraste {modo}: sin desbordamiento horizontal", not desborda(movil),
                           str(movil.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
             verificar("Teléfono: el panel cabe en la pantalla y se puede cerrar",
                       (lambda c: c is not None and c["x"] >= 0 and c["x"] + c["width"] <= 361)(
@@ -311,23 +289,23 @@ def main():
 
             # ---------------- persistencia ----------------
             fijar(page, "fc-slider-tamano", 150)
-            fijar(page, "fc-slider-contraste", 100)
+            contraste(page, "oscuro")
             claves = page.evaluate("() => Object.keys(localStorage)")
             guardado = page.evaluate("() => localStorage.getItem('fc_preferencias_accesibilidad_v3')")
             verificar("Persistencia: solo se guardan el tamaño y el contraste (nada de audio ni de textos)",
-                      guardado == '{"tamano":150,"contraste":100}' and [k for k in claves if k.startswith("fc_")] == ["fc_preferencias_accesibilidad_v3"], f"{claves} {guardado}")
+                      guardado == '{"tamano":150,"contraste":"oscuro"}' and [k for k in claves if k.startswith("fc_")] == ["fc_preferencias_accesibilidad_v3"], f"{claves} {guardado}")
             page.reload()
             page.get_by_role("tab").first.wait_for(timeout=30000)
             page.locator("#fc-btn-flotante-acc").wait_for(timeout=15000)
             page.wait_for_timeout(600)
             verificar("Persistencia: al recargar vuelven el tamaño y el alto contraste",
-                      page.evaluate("() => [window.__fcAcc.tamano(), window.__fcAcc.contraste(), document.documentElement.getAttribute('data-fc-contraste')]") == [150, 100, "alto"])
+                      page.evaluate("() => [window.__fcAcc.tamano(), window.__fcAcc.contraste(), document.documentElement.getAttribute('data-fc-contraste')]") == [150, "oscuro", "alto"])
             verificar("Persistencia: la lectura no empieza sola tras recargar", "speak" not in pv.acciones(page))
             abrir_panel(page)
             page.get_by_role("button", name="Restablecer preferencias").click()
-            verificar("Restablecer: vuelven el tamaño 100 %, el contraste 0 % y los colores originales",
-                      page.evaluate("() => [window.__fcAcc.tamano(), window.__fcAcc.contraste(), document.documentElement.getAttribute('data-fc-contraste')]") == [100, 0, None]
-                      and fondo_pagina(page) == "rgb(248, 250, 252)")
+            verificar("Restablecer: vuelven el tamaño 100 %, el contraste normal y los colores originales",
+                      page.evaluate("() => [window.__fcAcc.tamano(), window.__fcAcc.contraste(), document.documentElement.getAttribute('data-fc-contraste')]") == [100, "normal", None]
+                      and fondo_pagina(page) == "rgb(247, 247, 251)")
             cerrar_panel(page)
 
             # ---------------- lectura de la página completa ----------------

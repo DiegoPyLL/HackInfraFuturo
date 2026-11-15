@@ -1,24 +1,31 @@
-/* Fuente Clara: Sistema de diseño y accesibilidad adaptativa WCAG 2.2.
+/* La Ley Clara: Sistema de diseño y accesibilidad adaptativa WCAG 2.2.
    Tokens y reglas en DESIGN.md §3, §4, §5 y §9.
 */
 :root {
   /* Tokens base (Nivel Contraste 0% - Normal / Original) */
-  --fc-tinta: #083344;          /* Identidad institucional: títulos, primario */
-  --fc-tinta-hover: #164E63;    /* Hover de botón primario */
-  --fc-accion: #0E7490;         /* Antetítulos, enlaces, foco */
-  --fc-resaltador: #FDE68A;     /* Resaltador de texto oficial literal */
-  --fc-resaltador-texto: #0F172A;
-  --fc-fondo: #F8FAFC;          /* Fondo de página (slate-50) */
+  --fc-tinta: #1E1B4B;          /* Identidad: índigo del logo. Títulos, primario */
+  --fc-tinta-hover: #312E81;    /* Hover de botón primario */
+  --fc-accion: #4338CA;         /* Antetítulos, enlaces, foco */
+  --fc-resaltador: #5EEAD4;     /* Menta del logo: SOLO el texto oficial literal */
+  --fc-resaltador-texto: #1E1B4B;
+  --fc-fondo: #F7F7FB;          /* Fondo de página: neutro con un toque índigo */
   --fc-superficie: #FFFFFF;     /* Tarjetas y superficies elevadas */
-  --fc-campo: #F1F5F9;          /* Inputs, lado afirmación (slate-100) */
-  --fc-borde: #CBD5E1;          /* Borde de componentes (calibrado WCAG SC 1.4.11) */
-  --fc-texto: #0F172A;          /* Texto principal (slate-900) */
-  --fc-texto-2: #334155;        /* Texto secundario (slate-700, 10.3:1 AAA) */
-  --fc-texto-3: #475569;        /* Texto atenuado (slate-600, 7.5:1 AAA) */
+  --fc-campo: #EFEFF6;          /* Inputs, lado afirmación */
+  --fc-borde: #CBCBDD;          /* Borde de componentes */
+  --fc-texto: #16152B;          /* Texto principal */
+  --fc-texto-2: #3D3B5C;        /* Texto secundario */
+  --fc-texto-3: #565478;        /* Texto atenuado */
   --fc-aviso-fondo: #FFF7ED;
   --fc-aviso-texto: #9A3412;
   --fc-aviso-borde: #FED7AA;
-  --fc-sombra: 0 1px 3px rgb(15 23 42 / 0.08);
+  --fc-sombra: 0 1px 3px rgb(30 27 75 / 0.08);
+  /* Portada del documento: banda índigo con la hoja del logo de fondo */
+  --fc-portada-fondo: #1E1B4B;
+  --fc-portada-texto: #FFFFFF;
+  --fc-portada-texto-2: #D4D3F0;
+  --fc-portada-enlace: #5EEAD4;
+  --fc-portada-pill: #2C2866;
+  --fc-portada-borde: #423D8F;
   --fc-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   /* Tamaño de letra ajustable (panel de accesibilidad, 80–200 %). Solo cambia la tipografía: nunca los contenedores.
@@ -47,19 +54,24 @@ body, [data-testid="stAppViewContainer"], .stApp {
 :focus-visible { outline: 2px solid var(--fc-accion) !important; outline-offset: 2px; }
 [data-testid="stMainBlockContainer"] p { text-wrap: pretty; }
 
-/* Marca Fuente Clara */
-.fc-marca { display: flex; align-items: center; gap: .625rem; }
-.fc-marca svg { flex: none; }
+/* Marca La Ley Clara: símbolo + logotipo con «Clara» resaltada, igual que en el logo */
+.fc-marca { display: flex; align-items: center; gap: .75rem; margin: 0 0 .5rem; }
+.fc-marca img { flex: none; }
 .fc-logotipo {
   margin: 0;
-  font-size: calc(1.25rem * var(--fc-escala-titulo));
+  font-size: calc(1.375rem * var(--fc-escala-titulo));
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--fc-tinta) !important;
 }
-.fc-logotipo b { font-weight: 800; }
-.fc-logotipo span { font-weight: 400; }
-.fc-lema { margin: 0; font-size: calc(.875rem * var(--fc-escala-texto)); color: var(--fc-texto-2) !important; }
+.fc-logotipo mark {
+  background: linear-gradient(transparent 50%, var(--fc-resaltador) 50%, var(--fc-resaltador) 92%, transparent 92%);
+  color: inherit;
+  padding: 0 .08em;
+  margin: 0 -.08em;
+}
+.fc-lema { margin: .125rem 0 0; font-size: calc(.875rem * var(--fc-escala-texto)); color: var(--fc-texto-2) !important; }
 
 /* Antetítulo institucional */
 .fc-antetitulo {
@@ -71,23 +83,64 @@ body, [data-testid="stAppViewContainer"], .stApp {
   color: var(--fc-accion) !important;
 }
 
-/* Tarjeta del documento oficial */
+/* Portada del documento oficial: banda índigo. La hoja girada del logo asoma de fondo, a la derecha. */
 .fc-doc {
-  background-color: var(--fc-superficie) !important;
-  border: 1px solid var(--fc-borde) !important;
-  border-radius: .75rem;
-  padding: 1.25rem;
-  box-shadow: var(--fc-sombra);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--fc-portada-fondo) !important;
+  border: 1px solid var(--fc-portada-borde) !important;
+  border-radius: 1rem;
+  padding: 1.5rem 1.5rem 1.375rem;
+  box-shadow: 0 10px 30px rgb(30 27 75 / .16);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
+.fc-doc::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -1.75rem;
+  top: -1.25rem;
+  width: 7.5rem;
+  height: 9.5rem;
+  border: 3px solid var(--fc-portada-borde);
+  border-radius: .5rem;
+  transform: rotate(-9deg);
+}
+.fc-doc::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -1rem;
+  top: 3.25rem;
+  width: 6.5rem;
+  height: .875rem;
+  border-radius: .25rem;
+  background: var(--fc-portada-enlace);
+  opacity: .9;
+}
+.fc-doc .fc-antetitulo { color: var(--fc-portada-enlace) !important; }
 .fc-doc h1 {
   margin: .125rem 0 .5rem;
-  padding: 0;
+  padding: 0 4.5rem 0 0;
   font-size: calc(1.5rem * var(--fc-escala-titulo));
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: var(--fc-tinta) !important;
+  color: var(--fc-portada-texto) !important;
+  text-wrap: balance;
+}
+.fc-doc .fc-fuente { color: var(--fc-portada-texto-2) !important; }
+.fc-doc .fc-fuente a { color: var(--fc-portada-enlace) !important; }
+.fc-doc .fc-pill {
+  background-color: var(--fc-portada-pill) !important;
+  border-color: var(--fc-portada-borde) !important;
+  color: var(--fc-portada-texto) !important;
+}
+.fc-doc .fc-pill--aviso {
+  background-color: var(--fc-aviso-fondo) !important;
+  border-color: var(--fc-aviso-borde) !important;
+  color: var(--fc-aviso-texto) !important;
 }
 .fc-fuente { margin: 0; font-size: calc(.9375rem * var(--fc-escala-texto)); color: var(--fc-texto-2) !important; }
 .fc-fuente a, .fc-cita-meta a, .fc-legal a {
@@ -157,14 +210,28 @@ body, [data-testid="stAppViewContainer"], .stApp {
 .fc-h3 { margin: 0 0 .25rem; padding: 0; font-size: calc(1.125rem * var(--fc-escala-titulo)); font-weight: 700; color: var(--fc-texto) !important; }
 .fc-texto-2 { margin: 0; color: var(--fc-texto-2) !important; }
 
-/* Pestañas de navegación */
-.st-key-pestana [role="tablist"] { width: 100%; gap: .25rem; }
+/* Pestañas de navegación: control segmentado. La activa es una tarjeta blanca con el resaltador menta abajo. */
+.st-key-pestana [role="tablist"] {
+  width: 100%;
+  gap: .25rem;
+  padding: .25rem;
+  background-color: var(--fc-campo);
+  border: 1px solid var(--fc-borde);
+  border-radius: .875rem;
+}
 .st-key-pestana [data-testid="stTab"] {
   flex: 1 1 0;
   min-width: 0;
   min-height: 56px;
   padding: .375rem .25rem .5rem;
   justify-content: center;
+  border-radius: .625rem;
+  transition: background-color .15s ease;
+}
+.st-key-pestana [data-testid="stTab"]:hover { background-color: var(--fc-superficie); }
+.st-key-pestana [data-testid="stTab"][aria-selected="true"] {
+  background-color: var(--fc-superficie);
+  box-shadow: 0 1px 4px rgb(30 27 75 / .12);
 }
 .st-key-pestana [data-testid="stTab"] p {
   display: flex;
@@ -182,9 +249,11 @@ body, [data-testid="stAppViewContainer"], .stApp {
 .st-key-pestana [data-testid="stTab"][aria-selected="true"] p {
   color: var(--fc-tinta) !important;
 }
+/* El indicador va en tinta (no en menta): debe contrastar 3:1 con la pestaña blanca (WCAG 1.4.11). */
 .st-key-pestana .react-aria-SelectionIndicator {
   background-color: var(--fc-tinta) !important;
   height: 3px;
+  border-radius: 2px;
 }
 
 /* Tarjetas y formularios */
@@ -341,7 +410,10 @@ img, svg, picture {
     padding-right: .75rem !important;
     padding-top: .875rem !important;
   }
-  .fc-doc h1 { font-size: calc(1.25rem * var(--fc-escala-titulo)) !important; line-height: 1.25 !important; }
+  .fc-doc h1 { font-size: calc(1.25rem * var(--fc-escala-titulo)) !important; line-height: 1.25 !important; padding-right: 2.25rem; }
+  .fc-doc { padding: 1.25rem 1.125rem 1.125rem; }
+  .fc-doc::before { width: 4.5rem; height: 6rem; right: -1.5rem; top: -1rem; }
+  .fc-doc::after { width: 3.5rem; height: .625rem; top: 2rem; }
   .fc-seccion h2 { font-size: calc(1.25rem * var(--fc-escala-titulo)) !important; line-height: 1.25 !important; }
   .st-key-pestana [data-testid="stTab"] { min-height: 52px !important; padding: .25rem .125rem !important; }
   .st-key-pestana [data-testid="stTab"] p { font-size: calc(.75rem * var(--fc-escala-texto)) !important; }
@@ -426,79 +498,137 @@ img, svg, picture {
 .block-container [data-testid="stCode"] pre { white-space: pre-wrap !important; overflow-wrap: anywhere; }
 
 /* ==========================================================================
-   Alto contraste: se activa solo cuando el control del panel llega a 100 % (html[data-fc-contraste="alto"]).
-   Mismos tokens que la paleta original, con los colores institucionales (petróleo #083344) en versión oscura:
-   no se usa filter ni se interpola, así que en 0–99 % la página es idéntica a la original.
+   Alto contraste: dos modos que se eligen en el panel (static/accesibilidad.js).
+   - html[data-fc-contraste="alto-claro"]: negro puro sobre blanco.
+   - html[data-fc-contraste="alto"]: blanco puro sobre negro, con la menta de la marca como acento.
+   Sin el atributo, la página usa la paleta original. No se usa filter ni zoom: solo cambian los tokens y algunos bordes.
+   Las reglas html[data-fc-contraste] (sin valor) valen para los dos modos.
    ========================================================================== */
 html[data-fc-contraste="alto"] {
-  --fc-tinta: #F8FAFC;          /* en oscuro, la «tinta» institucional pasa a ser clara */
-  --fc-tinta-hover: #E2E8F0;
-  --fc-accion: #38BDF8;
-  --fc-resaltador: #FACC15;
-  --fc-resaltador-texto: #041319;
-  --fc-fondo: #041319;          /* petróleo institucional, oscurecido */
-  --fc-superficie: #08202A;
-  --fc-campo: #0E2E3C;
-  --fc-borde: #38BDF8;
+  --fc-tinta: #FFFFFF;          /* en oscuro, la «tinta» pasa a ser blanca */
+  --fc-tinta-hover: #E6E6E6;
+  --fc-accion: #5EEAD4;
+  --fc-resaltador: #5EEAD4;
+  --fc-resaltador-texto: #000000;
+  --fc-fondo: #000000;
+  --fc-superficie: #000000;
+  --fc-campo: #141414;
+  --fc-borde: #FFFFFF;
   --fc-texto: #FFFFFF;
-  --fc-texto-2: #E2E8F0;
-  --fc-texto-3: #CBD5E1;
-  --fc-aviso-fondo: #2B1706;
+  --fc-texto-2: #FFFFFF;
+  --fc-texto-3: #E6E6E6;
+  --fc-aviso-fondo: #000000;
   --fc-aviso-texto: #FDBA74;
-  --fc-aviso-borde: #FB923C;
+  --fc-aviso-borde: #FDBA74;
+  --fc-portada-fondo: #000000;
+  --fc-portada-texto: #FFFFFF;
+  --fc-portada-texto-2: #FFFFFF;
+  --fc-portada-enlace: #5EEAD4;
+  --fc-portada-pill: #000000;
+  --fc-portada-borde: #FFFFFF;
   --fc-sombra: none;
   color-scheme: dark;
 }
-html[data-fc-contraste="alto"] :is(.fc-doc, [data-testid="stForm"], [class*="st-key-fc-tarjeta"], .fc-lado--oficial) { border-width: 2px !important; }
+html[data-fc-contraste="alto-claro"] {
+  --fc-tinta: #000000;
+  --fc-tinta-hover: #1E1B4B;
+  --fc-accion: #1E1B4B;
+  --fc-resaltador: #5EEAD4;
+  --fc-resaltador-texto: #000000;
+  --fc-fondo: #FFFFFF;
+  --fc-superficie: #FFFFFF;
+  --fc-campo: #FFFFFF;
+  --fc-borde: #000000;
+  --fc-texto: #000000;
+  --fc-texto-2: #000000;
+  --fc-texto-3: #1A1A1A;
+  --fc-aviso-fondo: #FFFFFF;
+  --fc-aviso-texto: #7C2D12;
+  --fc-aviso-borde: #7C2D12;
+  --fc-portada-fondo: #000000;
+  --fc-portada-texto: #FFFFFF;
+  --fc-portada-texto-2: #FFFFFF;
+  --fc-portada-enlace: #5EEAD4;
+  --fc-portada-pill: #000000;
+  --fc-portada-borde: #000000;
+  --fc-sombra: none;
+  color-scheme: light;
+}
+/* Comunes a los dos modos: bordes gruesos, sin sombras ni decoración, enlaces subrayados y foco de 3 px */
+html[data-fc-contraste] :is(.fc-doc, [data-testid="stForm"], [class*="st-key-fc-tarjeta"], .fc-lado, [data-testid="stExpander"] details,
+  .st-key-pestana [role="tablist"], [data-testid="stAlertContainer"]) { border-width: 2px !important; box-shadow: none !important; }
+/* Un solo borde en los avisos: el de afuera (stAlert) se quita para que no quede un recuadro doble. */
+html[data-fc-contraste] [data-testid="stAlert"] { border: 0 !important; background: transparent !important; }
+html[data-fc-contraste] [data-testid="stCaptionContainer"], html[data-fc-contraste] [data-testid="stCaptionContainer"] * { color: var(--fc-texto-2) !important; }
+html[data-fc-contraste] .fc-doc::before, html[data-fc-contraste] .fc-doc::after { display: none; }
+html[data-fc-contraste] .fc-doc h1 { padding-right: 0; }
+html[data-fc-contraste] a { text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+html[data-fc-contraste] :focus-visible { outline: 3px solid var(--fc-accion) !important; outline-offset: 3px; }
+html[data-fc-contraste] .fc-cita mark { outline: 1px solid var(--fc-resaltador-texto); }
+html[data-fc-contraste] .st-key-pestana [data-testid="stTab"][aria-selected="true"] { outline: 2px solid var(--fc-texto); outline-offset: -2px; }
+html[data-fc-contraste] .fc-acc-flotante { border-color: var(--fc-superficie); box-shadow: 0 0 0 2px var(--fc-texto); }
+/* El símbolo índigo no se ve sobre el fondo negro: en el modo oscuro se cambia por la versión con la hoja en blanco (sin filtros). */
+html[data-fc-contraste="alto"] :is(.fc-marca, .fc-pie) img { content: url("app/static/logo-invertido.svg"); }
+html[data-fc-contraste] .fc-logotipo mark { background: var(--fc-resaltador); color: var(--fc-resaltador-texto); border-radius: .08em; }
 /* Componentes de Streamlit que no leen nuestras variables */
-html[data-fc-contraste="alto"] :is([data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"]) :is(p, li, label, span, h1, h2, h3) { color: var(--fc-texto); }
-html[data-fc-contraste="alto"] [data-testid="stCaptionContainer"] { color: var(--fc-texto-2); }
-html[data-fc-contraste="alto"] :is(.stTextArea textarea, .stTextInput input, [data-baseweb="textarea"], [data-baseweb="base-input"],
+html[data-fc-contraste] :is([data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"], [data-testid="stWidgetLabel"]) :is(p, li, label, span, h1, h2, h3) { color: var(--fc-texto); }
+html[data-fc-contraste] [data-testid="stCaptionContainer"] { color: var(--fc-texto-2); }
+html[data-fc-contraste] :is(.stTextArea textarea, .stTextInput input, [data-baseweb="textarea"], [data-baseweb="base-input"],
   [data-testid="stSelectbox"] .react-aria-ComboBox > [role="group"], [data-testid="stSelectbox"] input) {
   background-color: var(--fc-campo) !important; color: var(--fc-texto) !important; border-color: var(--fc-borde) !important; }
-html[data-fc-contraste="alto"] [data-testid="stSelectbox"] :is(button, svg) { color: var(--fc-texto) !important; fill: var(--fc-texto) !important; background: transparent !important; }
-html[data-fc-contraste="alto"] :is(textarea, input)::placeholder { color: var(--fc-texto-3) !important; opacity: 1; }
-html[data-fc-contraste="alto"] [data-testid="stAlert"], html[data-fc-contraste="alto"] [data-testid="stAlertContainer"] {
+html[data-fc-contraste] [data-testid="stSelectbox"] :is(button, svg) { color: var(--fc-texto) !important; fill: var(--fc-texto) !important; background: transparent !important; }
+html[data-fc-contraste] :is(textarea, input)::placeholder { color: var(--fc-texto-3) !important; opacity: 1; }
+html[data-fc-contraste] [data-testid="stAlertContainer"] {
   background-color: var(--fc-campo) !important; border: 1px solid var(--fc-borde) !important; color: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] [data-testid="stAlert"] :is(p, span, div, li) { color: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] [data-testid="stExpander"] :is(summary, summary *) { color: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] [data-testid="stBaseButton-secondary"], html[data-fc-contraste="alto"] [data-testid="stBaseButton-secondaryFormSubmit"] { color: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] button[data-variant="pills"] { background-color: var(--fc-campo) !important; border: 1px solid var(--fc-borde) !important; }
-html[data-fc-contraste="alto"] button[data-variant="pills"] :is(p, span, svg) { color: var(--fc-texto) !important; fill: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] button[data-variant="pills"][aria-checked="true"] { background-color: var(--fc-tinta) !important; border: 2px solid var(--fc-accion) !important; }
-html[data-fc-contraste="alto"] button[data-variant="pills"][aria-checked="true"] :is(p, span, svg) { color: var(--fc-superficie) !important; fill: var(--fc-superficie) !important; }
+html[data-fc-contraste] [data-testid="stAlert"] :is(p, span, div, li) { color: var(--fc-texto) !important; }
+html[data-fc-contraste] [data-testid="stExpander"] :is(summary, summary *) { color: var(--fc-texto) !important; }
+html[data-fc-contraste] [data-testid="stBaseButton-secondary"], html[data-fc-contraste] [data-testid="stBaseButton-secondaryFormSubmit"] { color: var(--fc-texto) !important; }
+html[data-fc-contraste] button[data-variant="pills"] { background-color: var(--fc-campo) !important; border: 1px solid var(--fc-borde) !important; }
+html[data-fc-contraste] button[data-variant="pills"] :is(p, span, svg) { color: var(--fc-texto) !important; fill: var(--fc-texto) !important; }
+html[data-fc-contraste] button[data-variant="pills"][aria-checked="true"] { background-color: var(--fc-tinta) !important; border: 2px solid var(--fc-accion) !important; }
+html[data-fc-contraste] button[data-variant="pills"][aria-checked="true"] :is(p, span, svg) { color: var(--fc-superficie) !important; fill: var(--fc-superficie) !important; }
 /* Botones principales: la tinta es clara en alto contraste, así que su texto va oscuro */
-html[data-fc-contraste="alto"] :is([data-testid^="stBaseButton-primary"], [data-testid^="stBaseLinkButton-primary"]) :is(p, span, svg) { color: var(--fc-superficie) !important; fill: var(--fc-superficie) !important; }
-html[data-fc-contraste="alto"] [data-testid="stTab"] p { color: var(--fc-texto-2) !important; }
-html[data-fc-contraste="alto"] [data-testid="stTab"][aria-selected="true"] p { color: var(--fc-tinta) !important; }
-html[data-fc-contraste="alto"] [data-testid="stHeader"], html[data-fc-contraste="alto"] [data-testid="stBottom"] { background: transparent !important; }
-html[data-fc-contraste="alto"] [data-testid="stFeedback"] :is(svg, button) { color: var(--fc-texto) !important; fill: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] [data-testid="stToast"] { background-color: var(--fc-superficie) !important; color: var(--fc-texto) !important; border: 1px solid var(--fc-borde); }
-html[data-fc-contraste="alto"] [data-baseweb="popover"] :is(ul, li, div) { background-color: var(--fc-superficie) !important; color: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] [data-testid="stCode"] pre, html[data-fc-contraste="alto"] [data-testid="stCode"] code { background-color: var(--fc-superficie) !important; color: var(--fc-texto) !important; }
-html[data-fc-contraste="alto"] [data-testid="stExpander"] summary { background-color: var(--fc-campo) !important; }
-html[data-fc-contraste="alto"] a { color: var(--fc-accion); }
-html[data-fc-contraste="alto"] .fc-pie { border-top-width: 2px; }
+html[data-fc-contraste] :is([data-testid^="stBaseButton-primary"], [data-testid^="stBaseLinkButton-primary"]) :is(p, span, svg) { color: var(--fc-superficie) !important; fill: var(--fc-superficie) !important; }
+html[data-fc-contraste] [data-testid="stTab"] p { color: var(--fc-texto-2) !important; }
+html[data-fc-contraste] [data-testid="stTab"][aria-selected="true"] p { color: var(--fc-tinta) !important; }
+html[data-fc-contraste] [data-testid="stHeader"], html[data-fc-contraste] [data-testid="stBottom"] { background: transparent !important; }
+html[data-fc-contraste] [data-testid="stFeedback"] :is(svg, button) { color: var(--fc-texto) !important; fill: var(--fc-texto) !important; }
+html[data-fc-contraste] [data-testid="stToast"] { background-color: var(--fc-superficie) !important; color: var(--fc-texto) !important; border: 1px solid var(--fc-borde); }
+html[data-fc-contraste] [data-baseweb="popover"] :is(ul, li, div) { background-color: var(--fc-superficie) !important; color: var(--fc-texto) !important; }
+html[data-fc-contraste] [data-testid="stCode"] pre, html[data-fc-contraste] [data-testid="stCode"] code { background-color: var(--fc-superficie) !important; color: var(--fc-texto) !important; }
+html[data-fc-contraste] [data-testid="stExpander"] summary { background-color: var(--fc-campo) !important; }
+html[data-fc-contraste] a { color: var(--fc-accion); }
+html[data-fc-contraste] .fc-pie { border-top-width: 2px; }
 
 /* ==========================================================================
    Panel de accesibilidad (static/accesibilidad.js): botón flotante + diálogo
    ========================================================================== */
-.fc-acc-flotante { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 999999; width: 52px; height: 56px;
-  display: flex; align-items: center; justify-content: center; padding: 0 0 0 6px; border-radius: 28px 0 0 28px; cursor: pointer;
-  background: var(--fc-tinta); color: var(--fc-superficie); border: 2px solid var(--fc-superficie); border-right: 0;
-  box-shadow: -3px 4px 16px rgb(8 51 68 / .3); }
+/* Botón redondo abajo a la derecha, sobre el pie fijo: no tapa el contenido mientras se lee. */
+.fc-acc-flotante { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  z-index: 999999; width: 56px; height: 56px; padding: 0; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; cursor: pointer; background: var(--fc-tinta); color: var(--fc-superficie);
+  border: 3px solid var(--fc-superficie); box-shadow: 0 6px 18px rgb(30 27 75 / .28), 0 0 0 1px rgb(30 27 75 / .08);
+  transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease; }
 .fc-acc-flotante svg { width: 28px; height: 28px; fill: currentColor; }
-.fc-acc-flotante:hover { background: var(--fc-tinta-hover); }
+.fc-acc-flotante:hover { background: var(--fc-tinta-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgb(30 27 75 / .32); }
+.fc-acc-flotante[aria-expanded="true"] { background: var(--fc-tinta-hover); }
 .fc-acc-flotante:focus-visible, .fc-acc-panel button:focus-visible, .fc-acc-panel input:focus-visible { outline: 3px solid var(--fc-accion); outline-offset: 2px; }
 .fc-acc-fondo { position: fixed; inset: 0; z-index: 1000000; background: rgb(15 23 42 / .18); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .fc-acc-fondo.fc-visible { opacity: 1; pointer-events: auto; }
-.fc-acc-panel { position: fixed; right: .75rem; top: 50%; transform: translateY(-50%) scale(.97); z-index: 1000001; width: 360px;
-  max-width: calc(100vw - 1.5rem); max-height: calc(100vh - 1.5rem); overflow-y: auto; box-sizing: border-box; padding: 1.25rem;
+/* El panel se abre justo encima del botón; en el teléfono sube desde abajo como una hoja. */
+.fc-acc-panel { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(8.25rem + env(safe-area-inset-bottom));
+  transform: translateY(8px) scale(.98); transform-origin: bottom right; z-index: 1000001; width: 392px;
+  max-width: calc(100vw - 2rem); max-height: calc(100vh - 10rem); overflow-y: auto; box-sizing: border-box; padding: 1.25rem;
   background: var(--fc-superficie); color: var(--fc-texto); border: 2px solid var(--fc-borde); border-radius: 1rem;
   box-shadow: 0 20px 40px rgb(15 23 42 / .25); opacity: 0; pointer-events: none; visibility: hidden;
   transition: opacity .2s ease, transform .2s ease, visibility .2s; line-height: 1.4;
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; }
-.fc-acc-panel.fc-visible { opacity: 1; pointer-events: auto; visibility: visible; transform: translateY(-50%) scale(1); }
+.fc-acc-panel.fc-visible { opacity: 1; pointer-events: auto; visibility: visible; transform: none; }
+@media (max-width: 480px) {
+  .fc-acc-flotante { width: 52px; height: 52px; bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .fc-acc-panel { left: .5rem; right: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); width: auto; max-width: none;
+    max-height: 85vh; border-radius: 1.25rem; transform: translateY(16px); transform-origin: bottom center; }
+}
 .fc-acc-panel * { box-sizing: border-box; }
 .fc-acc-cabecera { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--fc-borde); }
 .fc-acc-titulo { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--fc-tinta); }
@@ -506,7 +636,8 @@ html[data-fc-contraste="alto"] .fc-pie { border-top-width: 2px; }
 .fc-acc-cerrar { min-width: 44px; min-height: 44px; border: 0; border-radius: .5rem; background: transparent; color: var(--fc-texto); font-size: 1.25rem; cursor: pointer; }
 .fc-acc-cerrar:hover { background: var(--fc-campo); }
 .fc-acc-bloque { margin: 0 0 1.25rem; padding: 0; border: 0; }
-.fc-acc-fila { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .375rem; }
+.fc-acc-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem .5rem; margin-bottom: .375rem; }
+.fc-acc-nombre, .fc-acc-valor { white-space: nowrap; }
 .fc-acc-nombre { font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fc-accion); }
 .fc-acc-valor { font-size: .8125rem; font-weight: 700; padding: .125rem .625rem; text-align: right; border-radius: 999px; border: 1px solid var(--fc-borde); background: var(--fc-campo); color: var(--fc-texto); }
 .fc-acc-deslizador { width: 100%; height: 32px; margin: .25rem 0; cursor: pointer; accent-color: var(--fc-tinta); }
@@ -514,13 +645,30 @@ html[data-fc-contraste="alto"] .fc-pie { border-top-width: 2px; }
 .fc-acc-ayuda { margin: .375rem 0 0; font-size: .8125rem; color: var(--fc-texto-2); }
 .fc-acc-panel .fc-voz { margin: .25rem 0 0; }
 .fc-acc-panel .fc-voz button { font-size: .9375rem; }
+/* Contraste: tres opciones con una muestra «Aa» de cómo se ve cada modo. La elegida lleva borde grueso y un visto. */
+.fc-acc-opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .25rem; }
+.fc-acc-opcion { position: relative; display: flex; flex-direction: column; align-items: center; gap: .375rem; min-height: 44px;
+  padding: .625rem .375rem .5rem; border-radius: .75rem; border: 2px solid var(--fc-borde); background: var(--fc-superficie);
+  color: var(--fc-texto); font: inherit; font-size: .8125rem; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; }
+.fc-acc-opcion:hover { border-color: var(--fc-tinta); }
+.fc-acc-opcion[aria-checked="true"] { border: 3px solid var(--fc-tinta); padding: calc(.625rem - 1px) calc(.375rem - 1px) calc(.5rem - 1px); }
+.fc-acc-opcion[aria-checked="true"]::after { content: "✓"; position: absolute; top: -.5rem; right: -.5rem; width: 1.375rem; height: 1.375rem;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--fc-tinta); color: var(--fc-superficie);
+  font-size: .75rem; font-weight: 800; }
+.fc-acc-muestra { display: flex; align-items: center; justify-content: center; width: 100%; height: 2.25rem; border-radius: .5rem;
+  font-size: 1.125rem; font-weight: 800; border: 2px solid transparent; }
+/* Las muestras usan colores fijos a propósito: enseñan cómo se ve cada modo, sea cual sea el modo activo. */
+.fc-acc-muestra--normal { background: #F7F7FB; color: #1E1B4B; border-color: #CBCBDD;
+  box-shadow: inset 0 -.5rem 0 -.125rem #5EEAD4; }
+.fc-acc-muestra--claro { background: #FFFFFF; color: #000000; border-color: #000000; }
+.fc-acc-muestra--oscuro { background: #000000; color: #FFFFFF; border-color: #FFFFFF; box-shadow: 0 0 0 1px #000000; }
 .fc-acc-restablecer { width: 100%; min-height: 44px; border-radius: .5rem; border: 1px solid var(--fc-borde); background: var(--fc-campo); color: var(--fc-texto); font: inherit; font-weight: 700; cursor: pointer; }
 .fc-acc-restablecer:hover { background: var(--fc-borde); color: var(--fc-superficie); }
 /* Los instaladores de scripts no ocupan lugar en la página */
 [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] .fc-instalador) { display: none; }
 .fc-dictado-aviso { flex-basis: 100%; margin: 0; font-size: calc(.8125rem * var(--fc-escala-texto)); color: var(--fc-texto-2); }
 
-/* Excepciones de la respuesta (modulos/explicame.py): amarillo, el mismo del texto oficial resaltado */
+/* Excepciones de la respuesta (modulos/explicame.py): amarillo de atención. La menta queda solo para el texto literal. */
 .fc-excepciones { margin: 1rem 0; padding: .875rem 1rem 1rem; border: 1px solid #EAB308; border-left: 6px solid #EAB308; border-radius: .75rem;
   background-color: var(--fc-excepcion-fondo, #FEF9C3); color: var(--fc-excepcion-texto, #422006); }
 .fc-excepciones-titulo { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; font-size: calc(1rem * var(--fc-escala-texto)); font-weight: 800;
@@ -533,5 +681,5 @@ html[data-fc-contraste="alto"] .fc-pie { border-top-width: 2px; }
 .fc-excepciones-lista li:last-child { margin-bottom: 0; }
 .fc-excepciones-lista li::marker { color: var(--fc-excepcion-titulo, #713F12); font-weight: 800; }
 .fc-excepciones-nota { margin: .625rem 0 0; font-size: calc(.8125rem * var(--fc-escala-texto)); color: var(--fc-excepcion-titulo, #713F12); }
-html[data-fc-contraste="alto"] .fc-excepciones { background-color: var(--fc-resaltador); border-color: #FFFFFF; --fc-excepcion-texto: #041319; --fc-excepcion-titulo: #041319; }
-html[data-fc-contraste="alto"] .fc-excepciones-titulo, html[data-fc-contraste="alto"] .fc-excepciones-nota { color: #041319 !important; }
+html[data-fc-contraste] .fc-excepciones { background-color: var(--fc-resaltador); border-color: var(--fc-borde); --fc-excepcion-texto: var(--fc-resaltador-texto); --fc-excepcion-titulo: var(--fc-resaltador-texto); }
+html[data-fc-contraste] .fc-excepciones-titulo, html[data-fc-contraste] .fc-excepciones-nota { color: var(--fc-resaltador-texto) !important; }

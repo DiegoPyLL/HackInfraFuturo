@@ -17,14 +17,25 @@ def test_aviso_de_inteligencia_artificial_visible():
     assert any("usa inteligencia artificial" in t and "Puede equivocarse" in t for t in textos)
 
 
-def test_aviso_de_datos_personales_visible():
+def test_aviso_de_datos_personales_visible(monkeypatch):
+    monkeypatch.setattr("core.llm.soporta_imagenes", lambda: True)
     at = _app()
     assert not at.exception
     textos = [w.value for w in at.warning]
-    assert any("datos personales" in t and "proveedor de IA" in t for t in textos)
+    assert any("datos personales" in t and "proveedor" in t and "IA" in t for t in textos)
 
 
-def test_camara_solo_se_monta_al_activarla():
+def test_sin_modelo_que_lea_imagenes_no_se_ofrecen_capturas(monkeypatch):
+    """Menos es más: si no se puede leer una captura, no se muestra el bloque ni su aviso."""
+    monkeypatch.setattr("core.llm.soporta_imagenes", lambda: False)
+    at = _app()
+    assert not at.exception
+    assert not at.get("file_uploader")
+    assert not any("datos personales" in w.value and "IA" in w.value for w in at.warning)
+
+
+def test_camara_solo_se_monta_al_activarla(monkeypatch):
+    monkeypatch.setattr("core.llm.soporta_imagenes", lambda: True)
     at = _app()
     assert not at.exception
     assert len(at.get("camera_input")) == 0

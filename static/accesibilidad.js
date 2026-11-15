@@ -1,9 +1,9 @@
-/* Panel de accesibilidad de Fuente Clara (botón flotante con la figura de la persona). Lo inserta modulos/accesibilidad.py.
+/* Panel de accesibilidad de La Ley Clara (botón flotante con la figura de la persona). Lo inserta modulos/accesibilidad.py.
  *
  * - Tamaño de letra (80–200 %, de 10 en 10): cambia solo la variable --fc-escala-texto; static/estilo.css la usa en los
  *   font-size de los textos. No hay zoom, transform ni cambios al ancho de la página, las tarjetas, las imágenes ni los íconos.
- * - Alto contraste: el control va de 0 a 100 %. Mientras no llega al 100 % la página conserva su paleta original; en 100 %
- *   se activa la paleta de alto contraste (html[data-fc-contraste="alto"]). No hay filtros ni interruptor aparte.
+ * - Contraste: tres opciones (Normal, Alto claro, Alto oscuro). Cada una fija html[data-fc-contraste] en "alto-claro" o "alto";
+ *   en Normal se quita el atributo. No hay filtros: solo cambian los tokens de static/estilo.css.
  * - Lectura por voz: botones de la página completa (los maneja static/voz.js, que comparte el estado con los botones
  *   «Escuchar respuesta», así nunca suenan dos a la vez).
  * - Se guardan solo el tamaño y el contraste (localStorage). Nunca audio ni textos. La lectura jamás empieza sola.
@@ -15,12 +15,26 @@
   var LLAVE = "fc_preferencias_accesibilidad_v3";
   var TAMANO = { min: 80, max: 200, paso: 10, inicial: 100 };
   var ID_LECTOR = "__LECTOR__";
-  var IMAN_CONTRASTE = 96;   // al soltar el control con puntero en 96–99 %, se completa el 100 %
   var raiz = document.documentElement;
 
   var ICONO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2.2"/>' +
     '<path d="M19 13v-2c-1.54.02-3.09-.75-4.07-1.83l-1.29-1.43c-.17-.19-.38-.34-.61-.45-.48-.23-1.07-.23-1.55.01-.24.11-.45.27-.63.47l-1.3 1.44' +
     'C8.56 10.27 7.02 11.02 5.5 11v2c2.01 0 3.84-.94 5-2.43V14l-3.4 6H9.3l2.7-4.76L14.7 20h2.2l-3.4-6v-3.43c1.16 1.49 2.99 2.43 5 2.43z"/></svg>';
+
+  // Contraste: tres opciones a la vista en vez de un control que solo actuaba al llegar al 100 %.
+  // Cada modo es un valor del atributo html[data-fc-contraste] (sin atributo = colores originales).
+  var MODOS_CONTRASTE = { normal: null, claro: "alto-claro", oscuro: "alto" };
+  var AYUDA_CONTRASTE = {
+    normal: "Colores originales de La Ley Clara.",
+    claro: "Alto contraste claro activado: negro sobre blanco, bordes gruesos y enlaces subrayados.",
+    oscuro: "Alto contraste oscuro activado: blanco sobre negro, bordes gruesos y enlaces subrayados."
+  };
+
+  function opcionContraste(modo, etiqueta, descripcion) {
+    return '<button type="button" role="radio" aria-checked="false" tabindex="-1" class="fc-acc-opcion" data-fc-modo="' + modo +
+      '" aria-label="' + descripcion + '"><span class="fc-acc-muestra fc-acc-muestra--' + modo + '" aria-hidden="true">Aa</span>' +
+      "<span>" + etiqueta + "</span></button>";
+  }
 
   function botonVoz(accion, etiqueta, descripcion, oculto) {
     return '<button type="button" data-fc-accion="' + accion + '" aria-label="' + descripcion + '"' + (oculto ? " hidden" : "") +
@@ -47,11 +61,13 @@
       "</div>" +
 
       '<div class="fc-acc-bloque">' +
-        '<div class="fc-acc-fila"><label for="fc-slider-contraste" class="fc-acc-nombre">Alto contraste</label>' +
-        '<span id="fc-valor-contraste" class="fc-acc-valor">0% · se activa en 100%</span></div>' +
-        '<input type="range" id="fc-slider-contraste" class="fc-acc-deslizador" min="0" max="100" step="1" value="0" aria-valuetext="0 por ciento, colores originales" aria-describedby="fc-ayuda-contraste">' +
-        '<div class="fc-acc-marcas" aria-hidden="true"><span>Original</span><span>Alto contraste</span></div>' +
-        '<p id="fc-ayuda-contraste" class="fc-acc-ayuda" role="status" aria-live="polite">El alto contraste se activa al llegar al 100%: arrastra el control hasta el final (o usa la tecla Fin).</p>' +
+        '<div class="fc-acc-fila"><span id="fc-nombre-contraste" class="fc-acc-nombre">Contraste</span></div>' +
+        '<div class="fc-acc-opciones" role="radiogroup" aria-labelledby="fc-nombre-contraste" aria-describedby="fc-ayuda-contraste">' +
+          opcionContraste("normal", "Normal", "Colores originales") +
+          opcionContraste("claro", "Alto · claro", "Alto contraste, negro sobre blanco") +
+          opcionContraste("oscuro", "Alto · oscuro", "Alto contraste, blanco sobre negro") +
+        "</div>" +
+        '<p id="fc-ayuda-contraste" class="fc-acc-ayuda" role="status" aria-live="polite">' + AYUDA_CONTRASTE.normal + "</p>" +
       "</div>" +
 
       '<div class="fc-acc-bloque" role="group" aria-labelledby="fc-nombre-voz">' +
@@ -79,9 +95,9 @@
   var reset = document.getElementById("fc-btn-reset-acc");
   var sTamano = document.getElementById("fc-slider-tamano");
   var vTamano = document.getElementById("fc-valor-tamano");
-  var sContraste = document.getElementById("fc-slider-contraste");
-  var vContraste = document.getElementById("fc-valor-contraste");
+  var opciones = Array.prototype.slice.call(panel.querySelectorAll(".fc-acc-opcion"));
   var ayudaContraste = document.getElementById("fc-ayuda-contraste");
+  var modoContraste = "normal";
 
   function acotar(v, min, max, defecto) {
     v = Number(v);
@@ -90,7 +106,7 @@
 
   function guardar() {
     try {
-      localStorage.setItem(LLAVE, JSON.stringify({ tamano: Number(sTamano.value), contraste: Number(sContraste.value) }));
+      localStorage.setItem(LLAVE, JSON.stringify({ tamano: Number(sTamano.value), contraste: modoContraste }));
     } catch (e) { /* sin almacenamiento: las preferencias valen solo en esta visita */ }
   }
 
@@ -107,26 +123,36 @@
     else raiz.style.setProperty("--fc-escala-texto", String(v / 100));
   }
 
+  // Acepta el modo ("normal", "claro", "oscuro") o el valor guardado por la versión anterior (número de 0 a 100).
+  function normalizarModo(v) {
+    if (typeof v === "number") return v >= 100 ? "oscuro" : "normal";
+    return Object.prototype.hasOwnProperty.call(MODOS_CONTRASTE, v) ? v : "normal";
+  }
+
   function aplicarContraste(v) {
-    v = Math.round(acotar(v, 0, 100, 0));
-    sContraste.value = v;
-    var alto = v >= 100;
-    vContraste.textContent = alto ? "100% · activado" : v + "% · se activa en 100%";                    // solo en 100 % cambia la paleta; de 0 a 99 % solo avanza el control
-    if (alto) raiz.setAttribute("data-fc-contraste", "alto"); else raiz.removeAttribute("data-fc-contraste");
-    sContraste.setAttribute("aria-valuetext", alto ? "100 por ciento, alto contraste activado" : v + " por ciento, colores originales");
-    ayudaContraste.textContent = alto ? "Alto contraste activado. Bájalo de 100% para volver a los colores originales."
-      : "El alto contraste se activa al llegar al 100%: arrastra el control hasta el final (o usa la tecla Fin).";
+    modoContraste = normalizarModo(v);
+    var atributo = MODOS_CONTRASTE[modoContraste];
+    if (atributo) raiz.setAttribute("data-fc-contraste", atributo); else raiz.removeAttribute("data-fc-contraste");
+    opciones.forEach(function (o) {
+      var elegida = o.getAttribute("data-fc-modo") === modoContraste;
+      o.setAttribute("aria-checked", elegida ? "true" : "false");
+      o.tabIndex = elegida ? 0 : -1;   // una sola parada de Tab para el grupo; las flechas cambian la opción
+    });
+    ayudaContraste.textContent = AYUDA_CONTRASTE[modoContraste];
   }
 
   sTamano.addEventListener("input", function () { aplicarTamano(sTamano.value); guardar(); });
-  sContraste.addEventListener("input", function () { aplicarContraste(sContraste.value); guardar(); });
-  // Al soltar con el dedo o el mouse muy cerca del final, el control se pega al 100 %: en una pantalla táctil es difícil
-  // detenerse exactamente en el último punto. Con el teclado y con las flechas, 99 % sigue siendo 99 %.
-  sContraste.addEventListener("pointerup", function () {
-    if (Number(sContraste.value) >= IMAN_CONTRASTE && Number(sContraste.value) < 100) { aplicarContraste(100); guardar(); }
+  opciones.forEach(function (o, i) {
+    o.addEventListener("click", function () { aplicarContraste(o.getAttribute("data-fc-modo")); guardar(); });
+    o.addEventListener("keydown", function (ev) {
+      var paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+      if (!paso) return;
+      var destino = opciones[(i + paso + opciones.length) % opciones.length];
+      aplicarContraste(destino.getAttribute("data-fc-modo")); guardar(); destino.focus(); ev.preventDefault();
+    });
   });
   reset.addEventListener("click", function () {
-    aplicarTamano(TAMANO.inicial); aplicarContraste(0); guardar();
+    aplicarTamano(TAMANO.inicial); aplicarContraste("normal"); guardar();
     ayudaContraste.textContent = "Preferencias restablecidas: tamaño y colores originales.";
   });
 
@@ -149,7 +175,7 @@
     if (ev.key === "Escape") { cerrarPanel(); return; }
     if (ev.key !== "Tab") return;
     // El foco queda dentro del diálogo mientras está abierto.
-    var items = Array.prototype.filter.call(panel.querySelectorAll("button, input"), function (n) { return !n.hidden && !n.disabled; });
+    var items = Array.prototype.filter.call(panel.querySelectorAll("button, input"), function (n) { return !n.hidden && !n.disabled && n.tabIndex >= 0; });
     if (!items.length) return;
     var primero = items[0], ultimo = items[items.length - 1];
     if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
@@ -159,8 +185,8 @@
   // Preferencias guardadas (solo tamaño y contraste). La lectura nunca arranca sola al recargar.
   var pref = cargar() || {};
   aplicarTamano(pref.tamano === undefined ? TAMANO.inicial : pref.tamano);
-  aplicarContraste(pref.contraste === undefined ? 0 : pref.contraste);
+  aplicarContraste(pref.contraste === undefined ? "normal" : pref.contraste);
 
-  window.__fcAcc = { tamano: function () { return Number(sTamano.value); }, contraste: function () { return Number(sContraste.value); } };
+  window.__fcAcc = { tamano: function () { return Number(sTamano.value); }, contraste: function () { return modoContraste; } };
   if (window.__fcVoz) window.__fcVoz.pintar();
 })();

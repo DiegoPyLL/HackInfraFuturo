@@ -1,21 +1,21 @@
-# Fuente Clara · Sistema de diseño
+# La Ley Clara · Sistema de diseño
 
 > Método tomado del sistema de diseño de PonleNota (capa de tokens, color con significado, 60/30/10, accesibilidad como requisito). Identidad propia.
 > La numeración de secciones es estable: el código cita `DESIGN.md §N`. Lo nuevo se agrega al final.
 
 ## 1. Identidad
 
-**Nombre:** Fuente Clara. Dice la promesa completa: la *fuente* oficial, dicha *clara*. También es agua: una fuente de agua clara, que se ve hasta el fondo.
+**Nombre:** La Ley Clara (dominio laleyclara.cl). Dice la promesa completa: la ley, dicha *clara*. Antes se llamó Fuente Clara.
 
 **Debe transmitir:** claridad, neutralidad, trazabilidad, cercanía.
 
-**Lo que la marca no es:** un verificador que reparte veredictos ni un actor político. Fuente Clara muestra lo que dice el texto y la persona decide. Una pantalla que insinúe "esto es verdad" o "esto es mentira" está mal, aunque se vea bien.
+**Lo que la marca no es:** un verificador que reparte veredictos ni un actor político. La Ley Clara muestra lo que dice el texto y la persona decide. Una pantalla que insinúe "esto es verdad" o "esto es mentira" está mal, aunque se vea bien.
 
 **Principio rector:** ¿esto ayuda a que una persona entienda qué dice el documento y de dónde sale, en menos de un minuto? Si no, el elemento sobra.
 
 ## 2. Dirección visual
 
-Tres ejes: **sobriedad institucional** (la tinta) + **la marca del lector** (el resaltador) + **aire** (neutros slate).
+Tres ejes: **sobriedad** (la tinta índigo) + **la marca del lector** (el resaltador menta) + **aire** (neutros con un toque índigo). La portada del documento es la única banda índigo de la pantalla: ahí asoma, de fondo, la hoja girada del logo.
 
 Evitar: degradados, glassmorphism, sombras fuertes, colores saturados en superficies grandes y cualquier cosa que parezca propaganda o un medio partidista.
 
@@ -25,34 +25,36 @@ Los colores viven en dos sitios y en ninguno más: `.streamlit/config.toml` (tem
 
 | Token | HEX | Rol | Contraste |
 | --- | --- | --- | --- |
-| `tinta` | `#083344` | Identidad: títulos, botón primario, logo, borde del texto oficial | 13,40:1 sobre blanco |
-| `tinta-hover` | `#164E63` | Único uso: hover del primario | 9,11:1 con blanco |
-| `accion` | `#0E7490` | Antetítulos, enlaces, anillo de foco | 5,36:1 sobre blanco |
-| `resaltador` | `#FDE68A` | **Solo** fondo del texto literal citado | 14,33:1 con `slate-900` |
-| `fondo` | `#F8FAFC` | Página (slate-50) | — |
+| `tinta` | `#1E1B4B` | Identidad: títulos, botón primario, logo, borde del texto oficial, portada | 16,0:1 sobre blanco |
+| `tinta-hover` | `#312E81` | Único uso: hover del primario | 11,4:1 con blanco |
+| `accion` | `#4338CA` | Antetítulos, enlaces, anillo de foco | 7,9:1 sobre blanco |
+| `resaltador` | `#5EEAD4` | **Solo** fondo del texto literal citado (y «Clara» en el logotipo) | 10,8:1 con `tinta` |
+| `fondo` | `#F7F7FB` | Página (neutro con un toque índigo) | — |
 | `superficie` | `#FFFFFF` | Tarjetas | — |
-| `campo` | `#F1F5F9` | Campos de texto, lado "afirmación" (slate-100) | — |
-| `texto` / `texto-2` / `texto-3` | `#0F172A` / `#475569` / `#64748B` | Principal / secundario / atenuado | 7,58:1 y 4,76:1 sobre blanco |
+| `campo` | `#EFEFF6` | Campos de texto, lado "afirmación", fondo de las pestañas | — |
+| `texto` / `texto-2` / `texto-3` | `#16152B` / `#3D3B5C` / `#565478` | Principal / secundario / atenuado | 17,9:1, 10,6:1 y 7,2:1 sobre blanco |
 | `aviso` | `#9A3412` sobre `#FFF7ED` | Avisos: ejemplo ficticio, cita no encontrada, por verificar | 6,88:1 |
 
-**60/30/10:** 60 % neutros slate, 30 % tinta, 10 % acción + resaltador.
+**60/30/10:** 60 % neutros, 30 % tinta índigo, 10 % acción + resaltador menta.
 
-La tinta petróleo se eligió también por estar lejos de los colores de partido más reconocibles. **Validarlo con el equipo** antes del pitch.
+Portada (`--fc-portada-*`): fondo `tinta`, título blanco, enlaces y antetítulo en menta. En alto contraste pasa a la superficie oscura con borde menta.
+
+El índigo se eligió también por estar lejos de los colores de partido más reconocibles y de la paleta de PonleNota (azul marino con ámbar).
 
 ## 4. El color con significado
 
 Ningún color decora y ninguno es la única vía de un mensaje: siempre hay texto o ícono que lo dobla.
 
 1. **El color nunca da veredicto.** Las tres etiquetas del verificador ("＝ El texto lo respalda", "≠ El texto dice otra cosa", "∅ El texto no lo menciona") comparten la misma pastilla neutra. Se distinguen por símbolo y texto, nunca por rojo o verde.
-2. **El amarillo es del documento.** El resaltador marca solo texto literal verificado. Por eso los avisos usan naranja y no amarillo: si el amarillo aparece en todas partes, deja de significar "esto lo dice el texto".
+2. **La menta es del documento.** El resaltador marca solo texto literal verificado (y la palabra «Clara» del logotipo, que es la misma idea). Ningún botón, aviso ni fondo usa menta: si aparece en todas partes, deja de significar "esto lo dice el texto". Las excepciones van en amarillo y los avisos en naranja.
 3. **Rojo solo para fallas del sistema** (la IA no respondió), nunca para contenido.
-4. **Cian claro (`info`) para límites de la herramienta:** "Fuente Clara no opina", "El documento no responde esta pregunta".
+4. **Índigo claro (`info`) para límites de la herramienta:** "La Ley Clara no opina", "El documento no responde esta pregunta".
 
 ## 5. Tipografía: dos voces
 
 | Voz | Fuente | Uso |
 | --- | --- | --- |
-| Fuente Clara (explica) | **Atkinson Hyperlegible Next**, variable 200–800 | Toda la interfaz. Diseñada por el Braille Institute para baja visión: letras que no se confunden (I/l/1, O/0) |
+| La Ley Clara (explica) | **Atkinson Hyperlegible Next**, variable 200–800 | Toda la interfaz. Diseñada por el Braille Institute para baja visión: letras que no se confunden (I/l/1, O/0) |
 | El documento (cita) | **Source Serif 4**, 400 | Solo el texto literal de las citas |
 
 Regla: **serif + resaltador = palabras exactas del documento.** Nunca se usa serif para texto que escribió la IA.
@@ -63,16 +65,16 @@ Escala: título del documento 24 px / 800 · título de módulo 24 px / 800 · h
 
 ## 6. Logo
 
-Una **gota** (fuente, agua clara) con tres líneas de texto dentro; la del medio va **resaltada en amarillo**: es la cita verificada, el mecanismo central del producto dibujado en el símbolo. Funciona a 16 px.
+Una **hoja de ley levemente girada** (lo oficial, atrás) con un renglón **resaltado en menta** que queda recto y sale del papel (lo claro, adelante): es la cita verificada, el mecanismo central del producto. Funciona a 16 px.
 
-`static/logo.svg` (interfaz) y `static/favicon.svg` (con variante para pestañas oscuras). Logotipo: **Fuente** en 800 + Clara en 400, tinta, 20 px.
+`static/logo.svg` (interfaz), `static/logo-invertido.svg` (alto contraste: hoja en blanco) y `static/favicon.svg` (con variante para pestañas oscuras). Originales y hoja de muestra en `static/marca/`. Logotipo: **La Ley Clara** en 800, tinta, 22 px, con «Clara» sobre el resaltador menta.
 
 ## 7. Componentes
 
-- **Tarjeta del documento:** protagonista de la pantalla. Antetítulo "Estás leyendo", título, fuente oficial enlazada y pastillas (ejemplo ficticio, modelo de IA). La marca va arriba y en pequeño.
+- **Portada del documento:** banda índigo, protagonista de la pantalla. Antetítulo "Estás leyendo", título, fuente oficial enlazada y pastillas (ejemplo ficticio, modelo de IA). La marca va arriba y en pequeño.
 - **Encabezado de módulo:** antetítulo "Paso N · Verbo" + h2 + bajada. Mismo ritmo en los tres (`encabezado()` en `modulos/comun.py`).
 - **Tarjetas:** blancas, borde slate-200, radio 12 px, `shadow-sm`. Siempre más claras que la página.
-- **Pestañas:** tres columnas iguales, ícono arriba, 56 px de alto; la activa en tinta con barra de 3 px.
+- **Pestañas:** control segmentado sobre `campo`: tres columnas iguales, ícono arriba, 56 px de alto; la activa es una tarjeta blanca con texto en tinta y barra de 3 px en tinta (la menta no llega a 3:1 sobre blanco).
 - **Cita:** expander con artículo, página y estado. Dentro, texto en serif con resaltador y borde izquierdo tinta. La cita no encontrada va tachada, con borde naranja y la nota "No lo tomes como cita".
 - **Comparación:** "Lo que dice la afirmación" en `campo` (voz ajena) y "Lo que dice el texto oficial" en blanco con borde tinta. Lado a lado desde 480 px.
 - **Recuadro de decisión:** borde de 2 px en tinta. Es el único contenedor con borde grueso, porque es el punto de decisión humana. El enlace al portal solo aparece tras marcar la confirmación.
@@ -88,6 +90,8 @@ Una **gota** (fuente, agua clara) con tres líneas de texto dentro; la del medio
 ## 9. Accesibilidad
 
 Todos los pares de texto superan AA (tabla de §3). Objetivos táctiles de 44 px o más (pestañas 56). Foco visible de 2 px en `accion`. Nada se comunica solo con color.
+
+**Contraste (panel de accesibilidad):** tres opciones a la vista, con una muestra «Aa» de cada una: *Normal* (paleta de marca), *Alto · claro* (negro puro sobre blanco) y *Alto · oscuro* (blanco puro sobre negro, acento menta). Los dos altos ponen texto y bordes en blanco o negro puros (7:1 o más), bordes de 2 px, enlaces subrayados, foco de 3 px y quitan sombras y decoración. Se aplican con `html[data-fc-contraste="alto-claro"|"alto"]`; sin el atributo, paleta original. Reemplaza al deslizador de 0–100 % que solo actuaba al llegar al 100 %.
 
 ## 10. Implementación en Streamlit
 
@@ -214,7 +218,7 @@ Consultas: citt@duoc.cl
 | Punto de decisión humana explícito y demostrado | §7 (recuadro de decisión con borde grueso; el enlace al portal aparece solo tras confirmar) |
 | Adaptación a baja alfabetización digital | §5 (Atkinson Hyperlegible, cuerpo de 17 px), §9 (contraste AA, objetivos de 44 px, nada solo con color) |
 | Transparencia sobre la IA | §7 (pastilla con el modelo de IA en la tarjeta del documento) y `DECLARACION_IA.md` |
-| Mecanismos contra la manipulación | §4.4 (avisos de límite de la herramienta: «Fuente Clara no opina») |
+| Mecanismos contra la manipulación | §4.4 (avisos de límite de la herramienta: «La Ley Clara no opina») |
 
 ## Pendientes
 

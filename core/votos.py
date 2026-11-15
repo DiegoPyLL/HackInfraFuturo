@@ -46,7 +46,7 @@ def citas_de(r):
 def resumen(r):
     """La respuesta como texto simple, para que el equipo la revise."""
     if r["categoria"] == filtro.OPINION:
-        return "(El filtro la rechazó: Fuente Clara no opina.)"
+        return "(El filtro la rechazó: La Ley Clara no opina.)"
     if "comparaciones" in r:
         lineas = [f"- {c['afirmacion']} → [{c['etiqueta'] or 'sin etiqueta'}] {c['texto_oficial']}"
                   for c in r["comparaciones"]]

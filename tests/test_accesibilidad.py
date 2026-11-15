@@ -1,7 +1,7 @@
 """Panel de accesibilidad: tamaño de letra, alto contraste y lectura de la página.
 
-El comportamiento en el navegador (rango del control, que solo cambie la tipografía, 0–99 % igual al original, 100 % alto
-contraste, desbordes, lectura de la página y pausa) se prueba con scripts/probar_accesibilidad.py, que necesita Chromium.
+El comportamiento en el navegador (rango del control, que solo cambie la tipografía, los tres modos de contraste,
+desbordes, lectura de la página y pausa) se prueba con scripts/probar_accesibilidad.py, que necesita Chromium.
 """
 import re
 from pathlib import Path
@@ -33,6 +33,8 @@ def _bloque(inicio):
 
 ORIGINAL = _tokens(_bloque(":root {"))
 ALTO = {**ORIGINAL, **_tokens(_bloque('html[data-fc-contraste="alto"] {'))}
+ALTO_CLARO = {**ORIGINAL, **_tokens(_bloque('html[data-fc-contraste="alto-claro"] {'))}
+PALETAS = [(ORIGINAL, "original"), (ALTO, "alto contraste oscuro"), (ALTO_CLARO, "alto contraste claro")]
 
 
 def _luminancia(hexa):
@@ -53,27 +55,38 @@ TEXTOS = [("texto", "fondo"), ("texto", "superficie"), ("texto", "campo"), ("tex
           ("aviso-texto", "aviso-fondo")]
 
 
-@pytest.mark.parametrize("paleta,nombre", [(ORIGINAL, "original"), (ALTO, "alto contraste")])
+@pytest.mark.parametrize("paleta,nombre", PALETAS)
 @pytest.mark.parametrize("texto,fondo", TEXTOS)
 def test_textos_cumplen_wcag_aa(paleta, nombre, texto, fondo):
     assert relacion(paleta[texto], paleta[fondo]) >= 4.5, (nombre, texto, fondo)
 
 
-@pytest.mark.parametrize("paleta,nombre", [(ORIGINAL, "original"), (ALTO, "alto contraste")])
+@pytest.mark.parametrize("paleta,nombre", PALETAS)
 def test_foco_e_indicadores_cumplen_3_a_1(paleta, nombre):
     for fondo in ("fondo", "superficie"):
         assert relacion(paleta["accion"], paleta[fondo]) >= 3, (nombre, fondo)
     assert relacion(paleta["tinta"], paleta["superficie"]) >= 3, nombre
 
 
-def test_en_alto_contraste_los_bordes_se_distinguen_del_fondo():
+@pytest.mark.parametrize("paleta", [ALTO, ALTO_CLARO])
+def test_en_alto_contraste_los_bordes_se_distinguen_del_fondo(paleta):
     for fondo in ("fondo", "superficie"):
-        assert relacion(ALTO["borde"], ALTO[fondo]) >= 3
+        assert relacion(paleta["borde"], paleta[fondo]) >= 3
+
+
+def test_el_alto_contraste_es_de_verdad_y_no_un_modo_oscuro():
+    """Texto y bordes en blanco o negro puros, con al menos 7:1 (AAA), en los dos modos."""
+    for paleta in (ALTO, ALTO_CLARO):
+        assert {paleta["texto"], paleta["borde"]} <= {"#000000", "#FFFFFF"}
+        for texto in ("texto", "texto-2", "texto-3", "accion"):
+            assert relacion(paleta[texto], paleta["fondo"]) >= 7, texto
+    assert ALTO_CLARO["fondo"] == "#FFFFFF" and ALTO["fondo"] == "#000000"
 
 
 def test_la_paleta_de_alto_contraste_es_oscura_y_parte_de_los_colores_institucionales():
     assert _luminancia(ALTO["fondo"]) < 0.02 and _luminancia(ALTO["superficie"]) < 0.03
-    assert ORIGINAL["tinta"] == "#083344" and ORIGINAL["fondo"] == "#F8FAFC"  # la paleta original no cambió
+    assert ORIGINAL["tinta"] == "#1E1B4B" and ORIGINAL["fondo"] == "#F7F7FB"  # la paleta de La Ley Clara no cambió
+    assert ORIGINAL["resaltador"] == "#5EEAD4"                                 # la menta del logo marca el texto literal
 
 
 def test_el_alto_contraste_depende_solo_de_un_atributo_y_no_usa_filtros_ni_zoom():
@@ -102,16 +115,22 @@ def test_el_titulo_crece_menos_que_el_texto():
     assert re.search(r"--fc-escala-titulo:\s*calc\(1 \+ \(var\(--fc-escala-texto\) - 1\) \* \.7\)", CSS)
 
 
-def test_el_control_de_tamano_va_de_80_a_200_de_10_en_10_y_el_de_contraste_activa_en_100():
+def test_el_control_de_tamano_va_de_80_a_200_de_10_en_10_y_el_contraste_tiene_tres_opciones():
     assert "min: 80, max: 200, paso: 10, inicial: 100" in JS
-    assert 'id="fc-slider-contraste" class="fc-acc-deslizador" min="0" max="100" step="1"' in JS
-    assert "v >= 100" in JS and 'setAttribute("data-fc-contraste", "alto")' in JS
-    assert "IMAN_CONTRASTE = 96" in JS and 'addEventListener("pointerup"' in JS      # solo al soltar el puntero, no con el teclado
+    assert 'role="radiogroup"' in JS and 'role="radio"' in JS
+    assert 'var MODOS_CONTRASTE = { normal: null, claro: "alto-claro", oscuro: "alto" };' in JS
+    assert 'raiz.setAttribute("data-fc-contraste", atributo)' in JS and 'raiz.removeAttribute("data-fc-contraste")' in JS
+    assert "ArrowRight" in JS and "ArrowLeft" in JS                                   # se cambia de opción con las flechas
+    assert "fc-slider-contraste" not in JS                                            # ya no hay deslizador que solo actúa en 100 %
     assert "style.filter" not in JS and "zoom" not in JS and "transform" not in JS
 
 
+def test_la_preferencia_antigua_de_contraste_se_respeta():
+    assert 'if (typeof v === "number") return v >= 100 ? "oscuro" : "normal";' in JS
+
+
 def test_el_panel_solo_guarda_tamano_y_contraste_y_no_empieza_a_leer_solo():
-    assert "tamano: Number(sTamano.value), contraste: Number(sContraste.value)" in JS
+    assert "tamano: Number(sTamano.value), contraste: modoContraste" in JS
     codigo = re.sub(r"/\*.*?\*/", "", JS, flags=re.S)
     assert codigo.count("localStorage") == 2             # una lectura y una escritura de las preferencias
     for prohibido in ("fetch(", "XMLHttpRequest", "speechSynthesis", "getUserMedia", "MediaRecorder"):
@@ -119,7 +138,7 @@ def test_el_panel_solo_guarda_tamano_y_contraste_y_no_empieza_a_leer_solo():
 
 
 def test_el_panel_tiene_los_controles_pedidos_con_nombres_accesibles():
-    for pieza in ("Tamaño de letra", "Alto contraste", "Lectura por voz", "Leer página completa", "Restablecer preferencias",
+    for pieza in ("Tamaño de letra", "Contraste", "Alto · claro", "Alto · oscuro", "Lectura por voz", "Leer página completa", "Restablecer preferencias",
                   '"Pausar la lectura"', '"Continuar la lectura"', '"Detener la lectura"',
                   '"Leer la página completa en voz alta"', 'aria-label="Abrir opciones de accesibilidad"',
                   'role="dialog" aria-modal="true"', "Escape"):

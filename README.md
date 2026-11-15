@@ -1,4 +1,4 @@
-# Fuente Clara
+# La Ley Clara
 
 *Entender, verificar, preguntar.* Prototipo para el Desafío 3 (Democracia) de la Hackathon de IA Aplicada · Congreso Social UC 2026.
 

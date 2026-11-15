@@ -1,6 +1,6 @@
-/* Dictado por micrófono de Fuente Clara. Lo inserta modulos/voz.py dentro de cada botón "Dictar con el micrófono".
+/* Dictado por micrófono de La Ley Clara. Lo inserta modulos/voz.py dentro de cada botón "Dictar con el micrófono".
  *
- * - Usa el reconocimiento de voz del navegador (SpeechRecognition, es-CL). Fuente Clara no recibe ni guarda el audio.
+ * - Usa el reconocimiento de voz del navegador (SpeechRecognition, es-CL). La Ley Clara no recibe ni guarda el audio.
  *   Ojo: en Chrome el navegador manda el audio al servicio de voz de Google para transcribirlo.
  * - La transcripción se escribe en el campo de texto de la persona, que la revisa y la corrige antes de enviar.
  * - Nunca escucha solo: parte de un clic o de Enter/Espacio sobre el botón, y se corta sola al terminar de hablar.

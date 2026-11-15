@@ -37,7 +37,7 @@ def permitir_consulta():
     if not tope:
         return True
     st.warning(cuenta.aviso_tope() if tope == limites.SESION
-               else "Hay muchas personas usando Fuente Clara en este momento. Intenta de nuevo en un minuto.",
+               else "Hay mucha gente consultando. Intenta en un minuto.",
                title="Un momento", icon=":material/hourglass_top:")
     return False
 
@@ -72,7 +72,7 @@ def ejecutar(funcion, *args, previo=None):
     Si la consulta es un duplicado, devuelve `previo` (la respuesta que ya estaba en pantalla) para no borrarla.
     """
     if repetido(_firma(funcion, args)):
-        st.toast("Ya hicimos esta consulta. Espera unos segundos antes de repetirla.",
+        st.toast("Ya hicimos esta consulta. Espera unos segundos.",
                  icon=":material/hourglass_top:")
         return previo
     if not permitir_consulta():
@@ -82,7 +82,7 @@ def ejecutar(funcion, *args, previo=None):
             r = filtro.revisar_respuesta(funcion(*args))  # guardrail, capa 3
     except ErrorLLM as e:
         # El detalle técnico va solo a la consola de quien corre la app (nunca el texto de la persona).
-        print(f"[Fuente Clara] Falló la llamada a la IA: {e}", file=sys.stderr)
+        print(f"[La Ley Clara] Falló la llamada a la IA: {e}", file=sys.stderr)
         st.error("Intenta de nuevo en un momento.", title="No pudimos obtener respuesta", icon=":material/cloud_off:")
         return None
     cuenta.contar_consulta(_MODULOS.get(funcion.__name__, funcion.__name__))
@@ -122,13 +122,13 @@ def valorar(r, pestana):
         elif estado == "malo":
             with st.form(f"fc-detalle-{rid}", border=False):
                 st.pills("¿Qué falló?", votos.MOTIVOS, key=f"fc-motivo-{rid}")
-                st.checkbox("Guardar mi pregunta y esta respuesta para mejorar las respuestas del modelo. "
-                            "Solo el equipo de Fuente Clara podrá leerlas.", key=f"fc-autoriza-{rid}")
+                st.checkbox("Guardar mi pregunta y esta respuesta para mejorar el servicio. Solo las lee el equipo.",
+                            key=f"fc-autoriza-{rid}")
                 st.caption("Si escribiste datos personales, no lo marques. Igual ocultamos RUT, correos y teléfonos.")
                 st.form_submit_button("Enviar", on_click=_al_detallar, args=(r,))
         else:
-            st.caption("Gracias. Tu voto nos ayuda a medir la calidad de las respuestas.")
-        st.caption(f"Respuesta generada con {r['traza']['modelo']} · instrucciones {r['traza']['version']}")
+            st.caption("Gracias por tu voto.")
+        st.caption(f"Generada con {r['traza']['modelo']} · instrucciones {r['traza']['version']}")
 
 
 def aviso_otro_tema(doc):
@@ -138,7 +138,7 @@ def aviso_otro_tema(doc):
     ejemplo = (doc.get("ejemplos") or {}).get("pregunta")
     texto = f"Estás leyendo {titulo}" + (f", que trata de {trata}." if trata else ".") + " No habla de este tema."
     if ejemplo:
-        texto += f"\n\nPrueba con algo como: «{ejemplo}»"
+        texto += f"\n\nPrueba con: «{ejemplo}»"
     st.info(texto, title="El documento no responde esta pregunta", icon=":material/search_off:")
 
 

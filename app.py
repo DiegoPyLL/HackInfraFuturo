@@ -1,4 +1,4 @@
-"""Fuente Clara: entender, verificar y preguntar sobre un documento público oficial.
+"""La Ley Clara: entender, verificar y preguntar sobre un documento público oficial.
 
 Ejecutar con:  streamlit run app.py
 La cuenta es opcional y por defecto está desactivada (ver modulos/cuenta.py). Lo que escribe la persona vive
@@ -13,7 +13,7 @@ from core.llm import ErrorLLM, cadena
 from modulos import accesibilidad, cuenta, explicame, panel, transparencia, verifica
 from modulos.comun import PESTANAS, STATIC, enlace_fuente, estilos, logo
 
-st.set_page_config(page_title="Fuente Clara", page_icon=str(STATIC / "favicon.svg"), layout="centered")
+st.set_page_config(page_title="La Ley Clara", page_icon=str(STATIC / "favicon.svg"), layout="centered")
 estilos()
 
 
@@ -49,8 +49,7 @@ def inicio():
     st.html(f'<section class="fc-doc"><p class="fc-antetitulo">Estás leyendo</p><h1>{escape(doc["titulo"])}</h1>'
             f'<p class="fc-fuente">{enlace_fuente(doc)}</p><div class="fc-pills">{"".join(pills)}</div></section>')
 
-    st.info("**Esta herramienta usa inteligencia artificial.** Puede equivocarse. No reemplaza tu criterio: "
-            "revisa siempre el texto oficial y decide tú.",
+    st.info("**Esta herramienta usa inteligencia artificial.** Puede equivocarse: revisa el texto oficial y decide tú.",
             icon=":material/smart_toy:")
 
     tab1, tab2, tab3 = st.tabs(PESTANAS, key="pestana", on_change="rerun")
@@ -62,19 +61,18 @@ def inicio():
         transparencia.render(doc)
 
 
-PAGINA_INICIO = st.Page(inicio, title="Fuente Clara", default=True)
-PAGINA_CALIDAD = st.Page(panel.render, title="Calidad de las respuestas · Fuente Clara", url_path="calidad")
+PAGINA_INICIO = st.Page(inicio, title="La Ley Clara", default=True)
+PAGINA_CALIDAD = st.Page(panel.render, title="Calidad de las respuestas · La Ley Clara", url_path="calidad")
 
-st.html(f'<header class="fc-marca">{logo()}<div><p class="fc-logotipo"><b>Fuente</b><span>Clara</span></p>'
-        '<p class="fc-lema">Lo que dice el documento, dicho claro.</p></div></header>')
+st.html(f'<header class="fc-marca">{logo(44)}<div><p class="fc-logotipo">La Ley <mark>Clara</mark></p>'
+        '<p class="fc-lema">La ley en simple, con la cita a la vista.</p></div></header>')
 accesibilidad.render_panel()
 cuenta.render()
 pagina = st.navigation([PAGINA_INICIO, PAGINA_CALIDAD], position="hidden")
 pagina.run()
 if pagina.url_path == PAGINA_CALIDAD.url_path:
-    st.page_link(PAGINA_INICIO, label="Volver a Fuente Clara", icon=":material/arrow_back:")
+    st.page_link(PAGINA_INICIO, label="Volver a La Ley Clara", icon=":material/arrow_back:")
 else:
-    st.page_link(PAGINA_CALIDAD, label="Cómo nos va: calidad de las respuestas", icon=":material/insights:")
+    st.page_link(PAGINA_CALIDAD, label="Cómo nos va", icon=":material/insights:")
 
-st.html(f'<footer class="fc-pie">{logo(16)}<span>Esta herramienta solo explica el documento cargado. '
-        'No opina ni recomienda.</span></footer>')
+st.html(f'<footer class="fc-pie">{logo(16)}<span>Solo explica el documento. No opina ni recomienda.</span></footer>')

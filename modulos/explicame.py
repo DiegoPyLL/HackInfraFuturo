@@ -94,16 +94,16 @@ def bloque_excepciones(excepciones):
     st.html('<aside class="fc-excepciones" aria-label="Excepciones que establece el documento">'
             '<p class="fc-excepciones-titulo">Hay excepciones</p>'
             f'<ul class="fc-excepciones-lista">{items}</ul>'
-            '<p class="fc-excepciones-nota">Según el documento. Las citas de abajo las respaldan.</p></aside>')
+            '<p class="fc-excepciones-nota">Las citas de abajo lo respaldan.</p></aside>')
 
 
 def render(doc):
-    encabezado("Paso 1 · Entender", "Explícame", "Pregunta con tus palabras. Te respondemos solo con lo que dice el documento.")
+    encabezado("Paso 1 · Entender", "Explícame", "Pregunta con tus palabras. Respondemos solo con lo que dice el documento.")
     with st.form("form_explicame"):
         ejemplo = (doc.get("ejemplos") or {}).get("pregunta", "¿A quién se aplica?")
         pregunta = st.text_area("Tu pregunta", max_chars=500, placeholder=f"Ej: {ejemplo}")
         voz.boton_dictar("Tu pregunta")
-        perfil = st.pills("¿Quieres saber qué cambia para ti? (opcional)", perfiles(doc),
+        perfil = st.pills("¿Qué cambia para ti? (opcional)", perfiles(doc),
                           format_func=lambda p: f"{ICONOS.get(p, ':material/person:')} {p}")
         enviar = st.form_submit_button("Explícame", type="primary", icon=":material/auto_stories:", width="stretch")
     if enviar and pregunta.strip():
@@ -118,17 +118,16 @@ def render(doc):
 
 def _respuesta(r, doc):
     if r["categoria"] == filtro.OPINION:
-        st.info(filtro.MENSAJE_FIJO, title="Fuente Clara no opina", icon=":material/balance:")
+        st.info(filtro.MENSAJE_FIJO, title="La Ley Clara no opina", icon=":material/balance:")
     elif r["categoria"] == filtro.OTRO_TEMA:
         aviso_otro_tema(doc)  # sin botón: preguntarle al Estado no sirve para un tema que el documento no trata
     elif r["categoria"] == filtro.FUERA:
-        st.info("Preferimos decírtelo antes que adivinar. Puedes preguntarle directamente al organismo que tiene la información.",
+        st.info("No vamos a adivinar. Pregúntale al organismo que tiene el dato.",
                 title="El documento no responde esta pregunta", icon=":material/search_off:")
         st.button("Pregúntale al Estado", type="primary", icon=":material/arrow_forward:", icon_position="right",
                   width="stretch", on_click=_pasar_a_estado, args=(st.session_state["exp_pregunta"],))
     elif not r["frases"]:
-        st.warning("No encontramos en el documento el texto que respalda esta respuesta, así que no la mostramos. "
-                   "Intenta preguntar de otra manera.", title="No pudimos comprobar esta respuesta", icon=":material/report:")
+        st.warning("No encontramos el texto que la respalda, así que no la mostramos. Pregunta de otra forma.", title="No pudimos comprobar esta respuesta", icon=":material/report:")
     else:
         with st.container(border=True, key="fc-tarjeta-respuesta"):
             st.html('<p class="fc-antetitulo">Respuesta</p>')

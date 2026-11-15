@@ -1,4 +1,4 @@
-/* Lectura en voz alta de Fuente Clara. Lo inserta modulos/voz.py dentro de cada botón "Escuchar respuesta".
+/* Lectura en voz alta de La Ley Clara. Lo inserta modulos/voz.py dentro de cada botón "Escuchar respuesta".
  *
  * - Usa solo la síntesis de voz del navegador (window.speechSynthesis). No hace llamadas de red,
  *   no usa localStorage ni guarda audio.

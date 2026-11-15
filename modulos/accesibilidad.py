@@ -1,4 +1,4 @@
-"""Accesibilidad de Fuente Clara: panel con tamaño de letra, alto contraste y lectura por voz de la página.
+"""Accesibilidad de La Ley Clara: panel con tamaño de letra, alto contraste y lectura por voz de la página.
 
 Cómo funciona (WCAG 2.2; criterios en DESIGN.md):
 - El botón flotante y el panel los crea static/accesibilidad.js directamente en la página (se inserta con st.html y
