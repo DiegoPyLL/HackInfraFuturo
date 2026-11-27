@@ -1,0 +1,226 @@
+# Croma API
+
+> Documentation for the Croma API and MCP server: official public records from Colombia, Peru, Mexico, United States, Brazil, El Salvador, Bolivia, Japan, Chile, Venezuela, and Guatemala (court cases, company and vehicle registries, background checks, tax and regulation, legislation and case law) plus web search and page extraction, as typed JSON. 436 endpoints, one organization API key, every endpoint also an MCP tool.
+
+Every page is also served as markdown: append `.md` to its URL; links to docs pages are relative to https://docs.usecroma.com/. The whole corpus in one file: https://docs.usecroma.com/llms-full.txt. Spanish and Portuguese indexes: https://docs.usecroma.com/es/introduction.md, https://docs.usecroma.com/pt/introduction.md.
+
+## Get started
+
+- [Introduction](introduction.md): What Croma is and what you can query.
+- [Quickstart](quickstart.md): Get a key and make your first call in three steps.
+- [Authentication](authentication.md): Organization API keys and the bearer scheme.
+- [MCP](mcp-server.md): Call every source as a tool over MCP, with OAuth or your API key.
+- [Async jobs](async-jobs.md): Long-running lookups: wait inline, poll, or get a callback.
+- [Batch requests](batch.md): Many lookups in one call, with per-item results.
+- [Live lookups](live-lookups.md): Endpoints that query the source at request time.
+- [Datasets](datasets.md): Endpoints that answer from the whole source in milliseconds, with as_of on every response.
+- [Monitors](monitors.md): Saved searches that run after each source refresh and email what is new.
+- [Monitors from Claude](monitors-mcp.md): Create and manage monitors from an MCP client: the seven monitor tools.
+- [Monitorable sources](monitors-sources.md): Every search a monitor can watch, its tool name and how often it is checked.
+- [Credits](credits.md): Request costs, what is free, the 402.
+- [Rate limits](rate-limits.md): Per-org allowance, hourly ceilings, headers, 429s.
+- [Errors](errors.md): The error envelope and every status and code.
+- [Versioning and deprecation](versioning.md): What can change without notice and how a retiring endpoint is announced.
+
+## Machine-readable
+
+- [OpenAPI 3.1 description](https://api.croma.run/openapi): every operation with operationId, request and response schemas (same document at https://usecroma.com/openapi.json).
+- [Endpoint catalog](https://api.croma.run/catalog): every endpoint's id, path, source, country and description.
+- [MCP server card](https://api.croma.run/.well-known/mcp/server-card.json): transport, auth and tool list of the MCP server at https://api.croma.run/mcp.
+- [API catalog, RFC 9727](https://api.croma.run/.well-known/api-catalog) and [AI Catalog](https://api.croma.run/.well-known/ai-catalog.json).
+- [Authentication walkthrough for agents](https://usecroma.com/auth.md) and [Agent Skill](https://usecroma.com/.well-known/agent-skills/croma-api/SKILL.md).
+- [Product site index](https://usecroma.com/llms.txt): what Croma is, free tools, sources, contact.
+
+## Guides by country
+
+One page per source, with its request, response, errors and an example; every endpoint is a POST at https://api.croma.run.
+
+### Colombia
+
+- [Rama Judicial](guides/colombia/rama-judicial.md): Search Colombian judicial cases by entity name. Endpoints: /co/rama-judicial/cases-by-entity/v1, /co/rama-judicial/cases-by-document/v1, /co/rama-judicial/cases-by-radicado/v1, /co/rama-judicial/cases-by-radicado/v1/batch, /co/rama-judicial/emails-search/v1, /co/rama-judicial/emails-by-court/v1
+- [Registraduría](guides/colombia/registraduria.md): Check a Colombian cédula's vital status. Endpoints: /co/registraduria/vital-status/v1
+- [Registraduría Nacional del Estado Civil](guides/colombia/registro-civil.md): Find a Colombian birth civil registry (office, serial, inscription date) by first surname, first name, sex and date of birth. Endpoints: /co/registro-civil/birth-record/v1
+- [ReTHUS](guides/colombia/rethus.md): Check whether a person is registered to practice a health profession in Colombia, by document. Endpoints: /co/rethus/health-professional/v1
+- [SIGEP II](guides/colombia/sigep.md): Search Colombia's SIGEP II directory of public servants and contractors by names, entity or city, and narrow by `department`, `municipality`, `entity_code` (an entity's SIGEP code) or… Endpoints: /co/sigep/{servants-search,servant,entities-search,entity}/v1
+- [RUAF](guides/colombia/ruaf.md): Look up a person's social-security affiliations in Colombia by document number. Endpoints: /co/ruaf/affiliations/v1
+- [RUES](guides/colombia/rues.md): Search Colombian businesses in RUES by name, paginated, each result enriched with its full registry record. Endpoints: /co/rues/{entities-by-name,entity-by-nit}/v1
+- [Policía Nacional](guides/colombia/policia.md): Check a person's Colombian criminal record (antecedentes). Endpoints: /co/policia/criminal-records/v1
+- [Policía Nacional RNMC](guides/colombia/policia-rnmc.md): Check whether a person or company has corrective measures pending in the Policía Nacional's Registro Nacional de Medidas Correctivas (RNMC, Ley 1801 de 2016). Endpoints: /co/policia-rnmc/corrective-measures/v1
+- [REDAM](guides/colombia/redam.md): Validate a certificate from Colombia's Registro de Deudores Alimentarios Morosos (REDAM) by its verification code. Endpoints: /co/redam/certificate/v1
+- [Superintendencia del Subsidio Familiar](guides/colombia/ssf.md): A person's affiliation history to Colombia's Cajas de Compensación Familiar over the last four years, from the Superintendencia del Subsidio Familiar. Endpoints: /co/ssf/affiliation-history/v1
+- [SIATA](guides/colombia/siata.md): Live weather, rainfall and air-quality readings from SIATA stations across the Aburrá Valley (Medellín). Deprecated. Endpoints: /co/siata/v1
+- [SIATA](guides/colombia/siata-geoportal.md): Current weather at every SIATA station in the Aburrá Valley (Medellín metropolitan area): temperature, humidity, wind, pressure, an hourly 12-hour series per station, and the valley's UV index… Endpoints: /co/siata-geoportal/{weather,weather-series,river-levels,rainfall,air-quality,citizen-sensors,forecast,alerts,seismic-events,cameras}/v1
+- [Relatoría de la ANCP-CCE](guides/colombia/ancp-cce.md): Search conceptos (public-procurement legal opinions) from the Relatoría de la ANCP-CCE (Colombia Compra Eficiente) by free text, tema (descriptor), and modification date. Endpoints: /co/ancp-cce/{conceptos-search,concepto}/v1
+- [Relatoría de la CNDJ](guides/colombia/cndj.md): Search disciplinary rulings from the Relatoría de la Comisión Nacional de Disciplina Judicial (CNDJ) by free text or the advanced filters (reporting magistrate, topic, respondent, matter… Endpoints: /co/cndj/{rulings-search,ruling}/v1
+- [Fiscalía General de la Nación](guides/colombia/fiscalia.md): A Colombian criminal case by its 21-digit noticia criminal number, from the Fiscalía General de la Nación. Endpoints: /co/fiscalia/case/v1
+- [Agencia Nacional de Minería (ANM)](guides/colombia/anm.md): Search every notice the Agencia Nacional de Minería (Colombia) has published since May 2020 to notify decisions on mining titles and applications: estados, avisos, edictos and notices of… Endpoints: /co/anm/{notices-search,notice}/v1
+- [Contraloría](guides/colombia/contraloria.md): Check whether a person is reported as a responsable fiscal in the Contraloría's SIBOR boletín (certificado de antecedentes de responsabilidad fiscal). Endpoints: /co/contraloria/fiscal-records/v1
+- [DIAN](guides/colombia/dian.md): Full-text search over DIAN's published tax doctrine and related legal compilation: oficios, conceptos, decretos, resoluciones, leyes and high-court rulings. Endpoints: /co/dian/{doctrina-search,doctrina,electronic-document}/v1
+- [DIAN](guides/colombia/dian-muisca.md): Read a person's or company's tax records at Colombia's DIAN. Endpoints: /co/dian-muisca/{electronic-invoices,third-party-reports}/v1
+- [DIAN](guides/colombia/dian-facturacion.md): Read a company's or person's electronic invoicing at Colombia's DIAN. Endpoints: /co/dian-facturacion/{access-requests,issued-documents,received-documents,document,monthly-reports,profile}/v1
+- [DIAN Importers and Exporters](guides/colombia/dian-trade.md): Who imports and exports goods in Colombia. Endpoints: /co/dian-trade/{directory-search,profile}/v1
+- [VUCE](guides/colombia/vuce.md): What importing goods into Colombia takes, by subpartida arancelaria. Endpoints: /co/vuce/tariff/v1
+- [DIAN Tariff](guides/colombia/dian-arancel.md): What importing goods into Colombia costs, by subpartida arancelaria. Endpoints: /co/dian-arancel/tariff/v1
+- [DANE](guides/colombia/dane.md): Colombia's official statistics from DANE. Endpoints: /co/dane/{labour-market,poverty,municipal-ipm,census-municipalities}/v1
+- [Función Pública](guides/colombia/funcion-publica.md): Search the Gestor Normativo, the Colombian state's register of the norms that govern public administration: laws, decrees, conceptos, rulings, circulares and acuerdos from 1620 to today, across… Endpoints: /co/funcion-publica/{norms-search,norm}/v1
+- [Imprenta Nacional](guides/colombia/imprenta.md): Search Colombia's two official gazettes in full text. Endpoints: /co/imprenta/{gaceta-documents-search,gaceta-document,gacetas-search,diarios-search}/v1
+- [IGAC](guides/colombia/igac.md): Colombia's national cadastre, kept by IGAC. Endpoints: /co/igac/{properties-search,property,property-by-point,parcel,parcels-search,buildings-by-property,blocks-search,rural-districts-search,sectors-search,economic-zones-search,physical-zones-search,municipal-statistics,cadastral-managers,address-plates-by-property,street-names-search}/v1
+- [Banco de la República](guides/colombia/banrep.md): Colombia's official macroeconomic and financial statistics. Endpoints: /co/banrep/{series-search,series}/v1
+- [Banco de la República: research and reports](guides/colombia/banrep-research.md): Every publication of Colombia's central bank, about 5,700. Endpoints: /co/banrep-research/{publications-search,publication}/v1
+- [Cámara de Comercio de Bogotá: arbitral awards](guides/colombia/ccb-arbitration.md): Search the arbitral awards of the Cámara de Comercio de Bogotá's Arbitration and Conciliation Center (Colombia), about 2,150 since 1985, national and social arbitration. Endpoints: /co/ccb-arbitration/{awards-search,award}/v1
+- [ICFES](guides/colombia/icfes.md): Saber 11 results 2010-2022 by school and stratum. Endpoints: /co/icfes/{saber11-schools-search,saber11-strata-search}/v1
+- [IGAC Property Transactions](guides/colombia/igac-transactions.md): Every act registered on a Colombian property folio from 2015 to 2023, about 31 million. Endpoints: /co/igac-transactions/{search,folio-history,price-statistics}/v1
+- [UPRA Rural Land Prices](guides/colombia/upra.md): The commercial price of rural agricultural land in Colombia per hectare, zone by zone. Endpoints: /co/upra/{land-prices-search,land-price-by-point}/v1
+- [INVIMA](guides/colombia/invima.md): Search every sanitary registration (registro sanitario) and mandatory notification (NSO) INVIMA, Colombia's food and drug authority, has issued or let expire: about 385,000 across medicines… Endpoints: /co/invima/{registrations-search,registration,medicines-search,medicine}/v1
+- [MinEducación](guides/colombia/mineducacion.md): Education indicators per municipality since 2011. Endpoints: /co/mineducacion/indicators-search/v1
+- [Procuraduría](guides/colombia/procuraduria.md): Check a person or entity's Procuraduría antecedentes by document. Endpoints: /co/procuraduria/disciplinary-records/v1
+- [SAMAI / Consejo de Estado](guides/colombia/samai.md): Search live cases in Colombia's administrative courts (Consejo de Estado, Tribunales Administrativos, Juzgados Administrativos) by case number (`radicado`), party name (`parte`) or case class… Endpoints: /co/samai/{processes,actions,corporaciones,secciones}/v1
+- [SAMAI / Consejo de Estado](guides/colombia/samai-rulings.md): Search every ruling of the Consejo de Estado dated since December 2021 that its relatoría has titled: sentencias, autos, aclaraciones and salvamentos de voto and conceptos, each with the… Endpoints: /co/samai-rulings/{search,ruling}/v1
+- [SECOP](guides/colombia/secop.md): Colombian public procurement across SECOP I and SECOP II. Endpoints: /co/secop/{process,contracts-by-provider,processes-by-entity,contract,sanctions-by-provider,processes-search,contracts-search,modifications-search,suppliers-search,bidders-search,sanctions-search,plans-search,profile,awards-search,process-record,contract-record}/v1
+- [SIMIT](guides/colombia/simit.md): Look up a SIMIT account status by vehicle plate or identification number. Endpoints: /co/simit/account-status/v1
+- [Superfinanciera](guides/colombia/superfinanciera.md): Search every Circular Externa, Carta Circular and Resolución the Superintendencia Financiera de Colombia has issued since 2005, across all kinds and years at once. Endpoints: /co/superfinanciera/{regulations-search,regulation,complaints}/v1
+- [Superfinanciera Doctrina](guides/colombia/superfinanciera-doctrine.md): Search the Superintendencia Financiera de Colombia's doctrine and case-law catalog: every concepto it has issued since 1994 (the Superintendencia Bancaria's before 2005), every ruling of its… Endpoints: /co/superfinanciera-doctrine/{search,entry}/v1
+- [SIMEV](guides/colombia/simev.md): Principal shareholders a Colombian securities issuer reported to the Superintendencia Financiera, by NIT: each holder's identity document, name, nationality, shares and share per class… Endpoints: /co/simev/shareholders/v1
+- [ADRES](guides/colombia/adres.md): A person's health-system affiliation (BDUA) and what a vehicle owner owes ADRES after an accident without SOAT. Endpoints: /co/adres/{affiliation-status,uninsured-accident-debts}/v1
+- [Departamento Nacional de Planeación (DNP)](guides/colombia/dnp.md): A person's socioeconomic classification in Colombia by document. Endpoints: /co/dnp/{social-classification,sisben-offices}/v1
+- [DNP TerriData](guides/colombia/terridata.md): Colombia's territorial statistics from the DNP. Endpoints: /co/terridata/{indicators-search,series,ranking}/v1
+- [TransMilenio](guides/colombia/transmilenio.md): Bogotá's public transport network (TransMilenio, its feeders, the SITP zonal buses and TransMiCable). Endpoints: /co/transmilenio/{stops-search,stop,stop-departures,routes-search,route,vehicles,stop-arrivals,alerts}/v1
+- [Metro de Bogotá](guides/colombia/metro-bogota.md): Search the stations of the Bogotá metro (16 on Line 1, under construction; 11 on Line 2, in design) by name, by line, or around a point: with `latitude` and `longitude` they come back nearest… Endpoints: /co/metro-bogota/{stations-search,station,proximity,parcels-search,progress,network-relocation-search,trees-search,infrastructure-search,layers}/v1
+- [Datos Abiertos Bogotá](guides/colombia/bogota-datos.md): Bogotá's socioeconomic strata. Endpoints: /co/bogota-datos/{stratum,strata-search}/v1
+- [Supersociedades](guides/colombia/supersociedades.md): Shareholders or partners a Colombian company declared in the notes of its annual financial statements filed with the Superintendencia de Sociedades, by NIT: each holder's name, identity… Endpoints: /co/supersociedades/{shareholders,financial-statements,companies-search,company,filing-statements,ownership-search,filing-ownership,filing-disclosures,insolvency-processes-search,largest-companies-search,supervised-entities-search}/v1
+- [Supersociedades Baranda Virtual](guides/colombia/supersociedades-baranda.md): Everything the Superintendencia de Sociedades has published on its Baranda Virtual since 2024 (estados, traslados, avisos, sentencias, autos, edictos and publicidad of every delegatura and… Endpoints: /co/supersociedades-baranda/{publications-search,publication,decisions-search,decision,company-file,company-search,filing}/v1
+- [Supersociedades Relatoría](guides/colombia/supersociedades-relatoria.md): The Superintendencia de Sociedades' conceptos jurídicos (since 1993) and the sentencias of its Delegatura de Procedimientos Mercantiles, searchable by words over the title, subject and full… Endpoints: /co/supersociedades-relatoria/{documents-search,document,historical-rulings-search,opinion-files-search,bulletins-search,notices-search,notice}/v1
+- [RUNT](guides/colombia/runt.md): Resolve a Colombian vehicle in RUNT by plate or VIN. Endpoints: /co/runt/{vehicle-by-plate,vehicle-by-vin,vehicle-history-by-plate,citizen-by-document,citizen-by-plate}/v1
+- [Consejo de Estado](guides/colombia/consejo-estado.md): Search the Relatoría del Consejo de Estado's traditional jurisprudence corpus (broadly providencias before December 2021) by section, type, date window, radicado, ponente, party or challenged… Endpoints: /co/consejo-estado/{search,providencia}/v1
+- [SICAAC](guides/colombia/sicaac.md): Look up Colombian natural-person insolvency cases by document number. Endpoints: /co/sicaac/insolvency-cases/v1
+- [Contaduría](guides/colombia/contaduria.md): Check whether a person or entity is a delinquent debtor to the Colombian State, from the Contaduría General de la Nación's register (Boletín de Deudores Morosos del Estado). Endpoints: /co/contaduria/state-delinquent-debtors/v1
+- [Contaduría General de la Nación (CHIP)](guides/colombia/contaduria-chip.md): Financial and budget reports of Colombian public entities. Endpoints: /co/contaduria-chip/{entities-search,report-index,report,statements-search,statement}/v1
+- [Corte Constitucional](guides/colombia/corte-constitucional.md): Search every ruling the Corte Constitucional de Colombia has published since 1992: tutela (T), constitutionality (C) and unification (SU) judgments and autos (A). Endpoints: /co/corte-constitucional/{rulings-search,ruling}/v1
+- [Corte Suprema de Justicia](guides/colombia/corte-suprema.md): Search every ruling the Corte Suprema de Justicia de Colombia has published since 1886, from every chamber, tutelas included. Endpoints: /co/corte-suprema/{rulings-search,ruling}/v1
+- [CREG](guides/colombia/creg.md): Search every regulatory act of Colombia's energy and gas regulator, the CREG. Endpoints: /co/creg/{acts-search,act}/v1
+- [SIC](guides/colombia/sic-normativa.md): Search the normative register and the Boletín Jurídico of Colombia's Superintendencia de Industria y Comercio. Endpoints: /co/sic-normativa/{regulations-search,regulation,bulletins-search,bulletin}/v1
+- [SIC Sanctions](guides/colombia/sic-sanctions.md): Search every final (en firme) fine Colombia's Superintendencia de Industria y Comercio (SIC) has imposed through its consumer-protection investigations directorate since 2013: about 4,000 fines… Endpoints: /co/sic-sanctions/sanctions-search/v1
+- [SIC Acts](guides/colombia/sic-actos.md): Search every administrative act and judgment in the register of Colombia's Superintendencia de Industria y Comercio (SIC) since 2014: about 144,000 resoluciones of its investigations and… Endpoints: /co/sic-actos/{acts-search,act}/v1
+- [SIC Trámites](guides/colombia/sic-tramites.md): Follow a filing (radicado) at Colombia's Superintendencia de Industria y Comercio as one of its parties. Endpoints: /co/sic-tramites/case/v1
+- [SIC Industrial Property Gazette](guides/colombia/sic-gazette.md): Colombia's official gazette of trademarks, patents and industrial designs. Endpoints: /co/sic-gazette/{entries-search,issues-search,issue}/v1
+- [SIC, Registro de la Propiedad Industrial](guides/colombia/sic-ip.md): Colombia's register of trademarks, patents and industrial designs. Endpoints: /co/sic-ip/{trademarks-search,patents-search,designs-search,resolutions-search,trademark,patent,design,trademarks-by-owner}/v1
+- [Trámites SUIT](guides/colombia/suit.md): Every procedure Colombia's public entities offer. Endpoints: /co/suit/{procedures-search,procedure}/v1
+- [Páginas de trámites](guides/colombia/gov-pages.md): Entities' own procedure pages. Endpoints: /co/gov-pages/{search,page}/v1
+- [Hacienda municipal](guides/colombia/hacienda-municipal.md): Search the tax regulations the tax authorities of Colombia's cities publish, Barranquilla, Medellín, Cali and Bucaramanga. Endpoints: /co/hacienda-municipal/{regulations-search,regulation}/v1
+- [Bancolombia](guides/colombia/bancolombia.md): Read a person's own Bancolombia accounts and their movements. Endpoints: /co/bancolombia/{accounts,transactions}/v1
+
+### Mexico
+
+- [DOF](guides/mexico/dof.md): Everything published in Mexico's official federal gazette (Diario Oficial de la Federación) on a given date: decrees, law reforms, and regulator disposiciones across the morning, evening, and… Endpoints: /mx/dof/{publications-by-date,publication}/v1
+- [Fiscalía General de Justicia de la Ciudad de México](guides/mexico/fiscalias.md): Search press bulletins from Mexican prosecutors by keyword and date. Endpoints: /mx/fiscalias/cdmx/bulletins/v1, /mx/fiscalias/chiapas/bulletins/v1, /mx/fiscalias/chihuahua/bulletins/v1, /mx/fiscalias/edomex/bulletins/v1, /mx/fiscalias/fgr/bulletins/v1, /mx/fiscalias/jalisco/bulletins/v1, /mx/fiscalias/nuevoleon/bulletins/v1, /mx/fiscalias/puebla/bulletins/v1, /mx/fiscalias/veracruz/bulletins/v1, /mx/fiscalias/zacatecas/bulletins/v1
+- [SCJN](guides/mexico/scjn.md): Search Mexican Supreme Court case law from the Semanario Judicial. Endpoints: /mx/scjn/{tesis-search,tesis,tesis-browse}/v1
+- [CJF Sentencias](guides/mexico/cjf-sentencias.md): Full-text search over the public-version rulings of Mexico's federal courts. Endpoints: /mx/cjf-sentencias/{search,sentencia,ruling}/v1
+- [Banco de México](guides/mexico/banxico.md): The chronological index of every circular and disposición issued by Banco de México (1,200+ entries back to 1969), each with subject, abrogation status, and which base circular it modifies. Endpoints: /mx/banxico/{circulars,circular}/v1
+- [CNBV](guides/mexico/cnbv.md): The CNBV's current regulatory catalog (~113 normas: leyes, disposiciones de carácter general including the Circular Única de Bancos, circulares, acuerdos, reglas), each with type, DOF… Endpoints: /mx/cnbv/{regulations,regulation-history}/v1
+- [CNSF](guides/mexico/cnsf.md): Search Mexico's insurance and surety rulebook. Endpoints: /mx/cnsf/{provisions-search,provision,amendments}/v1
+- [Cámara de Diputados](guides/mexico/diputados.md): The Cámara de Diputados catalog of federal laws and codes (315+), each with its official name, abbreviation, original DOF publication date, most recent reform date, consolidated PDF/DOC text… Endpoints: /mx/diputados/{federal-laws,federal-law,federal-regulations,law-reforms}/v1
+- [SIEM](guides/mexico/siem.md): Search Mexican business establishments in the SIEM directory by commercial name or razón social. Endpoints: /mx/siem/{establishments,establishment}/v1
+
+### Peru
+
+- [RREE](guides/peru/rree.md): Verify a Peruvian foreigner identity card (carné de extranjería) from the RREE. Endpoints: /pe/rree/foreigner-cards/v1
+- [APESEG](guides/peru/apeseg-soat.md): Look up a Peruvian vehicle plate's SOAT certificate history from APESEG. Endpoints: /pe/apeseg/soat/v1
+- [SUNARP](guides/peru/sunarp.md): Search one SUNARP registry office (e.g. `LIMA`) and registry (`vehicles`, `real_estate`, `legal_entities`, ...) by partida, plate or ficha number. Endpoints: /pe/sunarp/{registry-search,registry-entry}/v1
+- [SUNARP](guides/peru/sunarp-vehicular.md): Look up a vehicle in Peru's vehicle registry (SUNARP) by plate. Endpoints: /pe/sunarp-vehicular/vehicle-by-plate/v1
+- [SBS](guides/peru/sbs-soat.md): Look up a Peruvian plate's SOAT, CAT and vehicle insurance records from the SBS. Endpoints: /pe/sbs/soat/v1
+- [SUTRAN](guides/peru/sutran-infracciones.md): Look up a Peruvian vehicle plate's infraction record from SUTRAN. Endpoints: /pe/sutran/infracciones/v1
+- [Municipalidad Provincial del Callao](guides/peru/callao-papeletas.md): List the outstanding traffic tickets (papeletas) registered against a vehicle plate in the province of Callao, issued by the Municipalidad Provincial del Callao. Endpoints: /pe/callao/papeletas/v1
+- [SAT Lima](guides/peru/sat-lima.md): Look up outstanding debt owed to the SAT de Lima by DNI, RUC, plate, ticket or taxpayer code. Endpoints: /pe/sat-lima/account-status/v1
+- [SAT Lima](guides/peru/sat-lima-capturas.md): Check whether a vehicle plate has an outstanding capture order (orden de captura) in the province of Lima, issued by the SAT de Lima (Servicio de Administración Tributaria de Lima) for unpaid… Endpoints: /pe/sat-lima/capturas/v1
+- [SUNAT](guides/peru/sunat.md): Look up a Peruvian taxpayer's full record by RUC (11 digits). Endpoints: /pe/sunat/{ruc,document,name}/v1
+- [OECE Contrataciones Abiertas](guides/peru/oece.md): Peru's public procurement (SEACE, published by OECE). Endpoints: /pe/oece/{processes-search,process}/v1
+- [Tribunal Constitucional](guides/peru/tribunal-constitucional.md): Search every resolution the Tribunal Constitucional del Perú has published since 1996: sentencias, autos and sentencias interlocutorias. Endpoints: /pe/tribunal-constitucional/{rulings-search,ruling}/v1
+- [Tribunal del Servicio Civil](guides/peru/servir-tsc.md): Search every resolution Peru's Tribunal del Servicio Civil (SERVIR) has issued since 2010, across both chambers. Endpoints: /pe/servir-tsc/{resolutions-search,resolution}/v1
+
+### United States
+
+- [Sunbiz (Florida Division of Corporations)](guides/united-states/sunbiz.md): Florida's registries of business entities, fictitious names (DBAs), federal tax liens, marks and general partnerships. Endpoints: /us/sunbiz/{entities-search,entity,fictitious-names-search,fictitious-name,federal-liens-search,federal-lien,marks-search,mark,general-partnerships-search,general-partnership}/v1
+- [SEC EDGAR](guides/united-states/sec.md): Search every filer EDGAR knows, about a million companies, funds, trusts and people, by current or former name, EIN, ticker, exchange, SIC code, state or country of incorporation, state of the… Endpoints: /us/sec/{companies-search,company,filing-events-search,filing-event,form-d-search,form-d-filing}/v1
+- [Delaware Division of Corporations](guides/united-states/delaware.md): Delaware's registry of business entities. Endpoints: /us/delaware/{entities-search,entity}/v1
+- [SEC Form ADV](guides/united-states/iapd.md): Form ADV, the registry of every investment adviser the SEC oversees and the private funds each one manages. Endpoints: /us/iapd/{advisers-search,adviser,private-funds-search,private-fund}/v1
+- [SEC Form 13F](guides/united-states/sec-13f.md): Form 13F, what every institutional manager over $100 million holds in US public equities. Endpoints: /us/sec-13f/{filings-search,filing,holdings-search}/v1
+- [DOL H-1B and PERM](guides/united-states/dol-oflc.md): Every H-1B Labor Condition Application and every PERM labor certification DOL decided since fiscal year 2008, the filings an employer makes to hire a foreign worker and to sponsor one for a… Endpoints: /us/dol-oflc/{lca-search,lca-case,lca-worksites-search,perm-search,perm-case}/v1
+- [SEC Crowdfunding and Reg A](guides/united-states/sec-offerings.md): Search every Regulation Crowdfunding filing since 2016 (Form C offerings, amendments, progress updates, annual reports, terminations and withdrawals) by free text over the issuer, its… Endpoints: /us/sec-offerings/{crowdfunding-search,crowdfunding-filing,crowdfunding-offering,reg-a-search,reg-a-filing,reg-a-offering}/v1
+- [OFAC Sanctions](guides/united-states/ofac.md): The US Treasury's sanctions lists. Endpoints: /us/ofac/{sanctions-search,sanctions-screen,sanctioned-party}/v1
+- [Consolidated Screening List](guides/united-states/csl.md): Every US export and sanctions screening list in one search. Endpoints: /us/csl/{parties-search,party}/v1
+- [SAM.gov](guides/united-states/sam.md): Every party excluded from US federal contracts, grants and programs. Endpoints: /us/sam/{exclusions-search,exclusion}/v1
+- [SAM.gov](guides/united-states/sam-opportunities.md): Every contract opportunity US federal agencies list as active on SAM.gov. Endpoints: /us/sam/{opportunities-search,opportunity}/v1
+- [FinCEN MSB Registrations](guides/united-states/fincen.md): Every money services business registered with FinCEN. Endpoints: /us/fincen/{msb-registrations-search,msb-registration}/v1
+- [United States Patent and Trademark Office](guides/united-states/uspto.md): Search US federal trademark applications and registrations at the USPTO (every live mark and every mark filed since 2016) by any words of the mark, the owner's name or the goods and services… Endpoints: /us/uspto/{trademarks-search,trademark}/v1
+- [New York Department of State](guides/united-states/ny-dos.md): Search every active entity on file with the New York Department of State (corporations, LLCs, partnerships, domestic and foreign) by name. Endpoints: /us/ny-dos/{corporations-search,corporation}/v1
+- [Colorado Secretary of State](guides/united-states/colorado-sos.md): Search every business entity on file with the Colorado Secretary of State since 1864, in any status, by name. Endpoints: /us/colorado-sos/{entities-search,entity}/v1
+- [Connecticut Secretary of the State](guides/united-states/ct-sos.md): Search every business on the Connecticut Secretary of the State's register, in any status, by name. Endpoints: /us/ct-sos/{businesses-search,business,principals-search}/v1
+- [Colorado Secretary of State (UCC)](guides/united-states/colorado-ucc.md): Every UCC and lien filing with the Colorado Secretary of State since 1966, about 2.6 million, lapsed, terminated and in force. Endpoints: /us/colorado-ucc/{debtors-search,secured-parties-search,lien}/v1
+- [Connecticut Secretary of the State (UCC)](guides/united-states/ct-ucc.md): Every UCC and lien filing with the Connecticut Secretary of the State that is in force or ended within the last year, about 437,000 liens. Endpoints: /us/ct-ucc/{liens-search,lien}/v1
+
+### Global
+
+- [GLEIF (LEI)](guides/global/gleif.md): Every Legal Entity Identifier in the world, about 3.4 million. Endpoints: /global/gleif/{entities-search,entity,relationships-search}/v1
+- [World Bank](guides/global/world-bank.md): Development statistics for Latin America and the Caribbean. Endpoints: /global/world-bank/{indicators-search,indicator-values,poverty}/v1
+- [Croma](guides/global/web-search.md): AI-powered web search. Endpoints: /global/web-search/v1
+- [Croma](guides/global/extract.md): Turn any public web page into clean Markdown. Endpoints: /global/extract/{markdown,json}/v1
+- [Croma](guides/global/generate.md): Read a public web page and return a new object built from it, following your `instructions` and your JSON Schema. Endpoints: /global/generate/json/v1
+- [Croma](guides/global/research.md): Answer an open question from live sources. Endpoints: /global/research/v1
+
+### Brazil
+
+- [Diário de Justiça Eletrônico Nacional (CNJ)](guides/brazil/djen.md): Brazil's national court publications. Endpoints: /br/djen/publications-search/v1
+- [Controladoria-Geral da União (CGU)](guides/brazil/cgu.md): Brazil's federal integrity registers. Endpoints: /br/cgu/{sanctions-search,sanction}/v1
+- [Procuradoria-Geral da Fazenda Nacional (PGFN)](guides/brazil/pgfn.md): What Brazilian companies owe the Union. Endpoints: /br/pgfn/{debts-search,debtor}/v1
+- [Tribunal Superior do Trabalho (TST)](guides/brazil/tst.md): Brazil's labour-debt certificate (CNDT) for any company, by CNPJ. Endpoints: /br/tst/labour-certificate/v1
+- [Caixa Econômica Federal (FGTS)](guides/brazil/caixa.md): Brazil's FGTS regularity certificate (CRF) for any employer, by CNPJ. Endpoints: /br/caixa/fgts-certificate/v1
+- [Ministério do Trabalho e Emprego (MTE)](guides/brazil/mte.md): Search Brazil's register of employers caught keeping workers in conditions analogous to slavery (Cadastro de Empregadores, the "Lista Suja"), and the register of employers under a… Endpoints: /br/mte/{slave-labour-search,employer}/v1
+- [IBAMA (environmental embargoes)](guides/brazil/ibama.md): Every environmental embargo IBAMA has imposed since 1987, by CPF, CNPJ, name, property or place. Endpoints: /br/ibama/{embargoes-search,embargo}/v1
+- [IBGE](guides/brazil/ibge.md): Brazil's official statistics from IBGE. Endpoints: /br/ibge/{tables-search,table-values}/v1
+- [Presidência da República (Planalto)](guides/brazil/planalto.md): Search Brazil's federal legislation as the Presidência da República publishes it: the Constitution of 1988 and its amendments, and every lei complementar, lei ordinária, lei delegada… Endpoints: /br/planalto/{laws-search,law}/v1
+
+### El Salvador
+
+- [Corte Suprema de Justicia de El Salvador](guides/el-salvador/csj.md): Search the jurisprudencia the Corte Suprema de Justicia de El Salvador publishes: every resolution since 1951 from the Corte Plena and its Salas to the Cámaras, Tribunales de Sentencia and… Endpoints: /sv/csj-sv/{rulings-search,ruling,laws-search,law}/v1
+- [Asamblea Legislativa de El Salvador](guides/el-salvador/asamblea.md): Search every decree of El Salvador's Asamblea Legislativa. Endpoints: /sv/asamblea-sv/{decrees-search,decree}/v1
+- [Ministerio de Turismo de El Salvador](guides/el-salvador/turismo.md): Search El Salvador's official tourism directory, kept by the Ministerio de Turismo: destinations, public and private tourist sites, restaurants, lodging, transport, recreation, tourist… Endpoints: /sv/mitur-sv/{places-search,place,events-search}/v1
+- [COMPRASAL (DINAC)](guides/el-salvador/compras-publicas.md): El Salvador's public procurement. Endpoints: /sv/comprasal-sv/{suppliers-search,supplier,awards-search,award,tenders-search,tenders-for-supplier}/v1
+- [Ministerio de Hacienda de El Salvador](guides/el-salvador/facturacion-electronica.md): Verify any electronic tax document issued in El Salvador against the Ministerio de Hacienda. Endpoints: /sv/hacienda-sv/dte/v1
+- [Centro Nacional de Registros (CNR)](guides/el-salvador/cnr.md): Search the company filings El Salvador's Registro de Comercio (Centro Nacional de Registros) publishes in its bimonthly bulletin: commercial registrations (matrículas), transfers and… Endpoints: /sv/cnr-sv/{filings-search,company}/v1
+
+### Bolivia
+
+- [Tribunal Constitucional Plurinacional de Bolivia](guides/bolivia/tcp.md): Search the jurisprudencia of Bolivia's Tribunal Constitucional Plurinacional and its predecessor: every sentencia, auto, declaración and vote since 1999. Endpoints: /bo/tcp-bo/{rulings-search,ruling}/v1
+- [Tribunal Supremo de Justicia de Bolivia](guides/bolivia/tsj.md): Search the jurisprudencia of Bolivia's Tribunal Supremo de Justicia: every auto supremo, sentencia and resolución its chambers have published since 2001. Endpoints: /bo/tsj-bo/{rulings-search,ruling}/v1
+
+### Japan
+
+- [National Tax Agency of Japan](guides/japan/nta.md): Japan's corporate number register. Endpoints: /jp/nta/{companies-search,company}/v1
+- [Courts of Japan](guides/japan/courts.md): The case law of Japan's courts. Endpoints: /jp/courts-jp/{rulings-search,ruling}/v1
+
+### Chile
+
+- [Servicio de Impuestos Internos (SII)](guides/chile/sii.md): SII's tax rulings, circulares and resoluciones. Endpoints: /cl/sii/{oficios-search,oficio,circulars-search,circular,resolutions-search,resolution,rulings-search,ruling}/v1
+- [SII Mapas](guides/chile/sii-mapas.md): The avalúo fiscal of any Chilean property, by rol. Endpoints: /cl/sii-mapas/property/v1
+- [Contraloría General de la República (Chile)](guides/chile/contraloria.md): The dictámenes of Chile's Contraloría. Endpoints: /cl/contraloria-cl/{dictamenes-search,dictamen}/v1
+- [CMF](guides/chile/cmf.md): The regulation, rulings and sanctions of Chile's financial regulator. Endpoints: /cl/cmf/{regulations-search,regulation,opinions-search,opinion,sanctions-search,sanction}/v1
+- [Poder Judicial de Chile](guides/chile/pjud.md): The case law of Chile's courts. Endpoints: /cl/pjud/{supreme-court-rulings-search,supreme-court-ruling,appeals-court-rulings-search,appeals-court-ruling,civil-court-rulings-search,civil-court-ruling,criminal-court-rulings-search,criminal-court-ruling,family-court-rulings-search,family-court-ruling,labor-court-rulings-search,labor-court-ruling,labor-collection-court-rulings-search,labor-collection-court-ruling}/v1
+- [Ley Chile (Biblioteca del Congreso Nacional)](guides/chile/leychile.md): Chile's laws, codes, decree-laws, decrees with force of law, autos acordados, treaties and supreme decrees from Ley Chile. Endpoints: /cl/leychile/{norms-search,norm,articles-search}/v1
+- [Tribunal Constitucional (Chile)](guides/chile/tribunal-constitucional.md): The sentencias of Chile's Tribunal Constitucional. Endpoints: /cl/tc-cl/{rulings-search,ruling}/v1
+- [Dirección del Trabajo (Chile)](guides/chile/direccion-del-trabajo.md): The labour-law doctrine of Chile's Dirección del Trabajo. Endpoints: /cl/dt-cl/{pronouncements-search,pronouncement}/v1
+- [Superintendencia de Seguridad Social (Chile)](guides/chile/suseso.md): The dictámenes of Chile's SUSESO. Endpoints: /cl/suseso/{dictamenes-search,dictamen}/v1
+- [Tribunales Tributarios y Aduaneros (Chile)](guides/chile/tta.md): The sentencias of Chile's tax and customs courts. Endpoints: /cl/tta/{rulings-search,ruling}/v1
+
+### Venezuela
+
+- [SENIAT](guides/venezuela/seniat.md): Look up a Venezuelan taxpayer by RIF in SENIAT's registry. Endpoints: /ve/seniat/rif/v1
+
+### Guatemala
+
+- [Mintrabajo](guides/guatemala/mintrabajo.md): Guatemala's labour market statistics. Endpoints: /gt/mintrabajo-gt/{labour-indicators,igss-contributors,minimum-wage,child-labour-risk,publications-search}/v1
+
+## Support
+
+- Email: support@usecroma.com
+- Support and FAQ: https://usecroma.com/en/support
+- Changelog: https://usecroma.com/en/changelog (Atom: https://usecroma.com/changelog/atom.xml)

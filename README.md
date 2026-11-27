@@ -1,0 +1,75 @@
+# Hack Infra Futuro 2026: prototipo de agente
+
+Base para el agente que vamos a presentar en [Hack Infra Futuro](https://hackinfrafuturo.cl) (5 y 6 de diciembre de 2026, UDD). Hoy el repo resuelve tres cosas:
+
+1. **Las bases** del evento, resumidas en [docs/BASES.md](docs/BASES.md).
+2. **Un solo lugar para las llaves API** de todos los servicios ([hif/config.py](hif/config.py) + `.env`).
+3. **Clientes y scripts** que validan cada llave y bajan lo que el agente necesita de cada servicio.
+
+El agente (loop de herramientas y demo) es lo siguiente. El fine-tuning de un modelo propio está en el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2).
+
+## Setup
+
+Requiere Python 3.11 o superior.
+
+```bash
+# con uv
+uv sync
+
+# o con venv + pip
+python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
+```
+
+Luego (con `uv`, antepón `uv run` a cada comando):
+
+```bash
+python scripts/set_keys.py   # pide cada llave sin mostrarla y escribe .env (permisos 600)
+python scripts/check.py      # valida cada llave y muestra los créditos restantes
+python scripts/fetch.py      # baja docs públicas a docs/vendor/ y datos de cada cuenta a data/
+pytest                       # tests (incluye el vector oficial de la firma Payku)
+```
+
+`set_keys.py croma payku` carga solo esos servicios. `fetch.py --docs-only` funciona sin ninguna llave.
+
+## Servicios
+
+El stack es lo que aparece en la página oficial del evento, más Claude como LLM. Ningún sponsor ofrece un LLM general.
+
+| Servicio | Módulo | Para qué | Auth | Validación en `check.py` |
+|---|---|---|---|---|
+| **Claude** (Anthropic) | [claude.py](hif/services/claude.py) | Cerebro del agente (`claude-opus-5-5`) | `ANTHROPIC_API_KEY` o `ant auth login` | `models.retrieve`, gratis |
+| **Payku** | [payku.py](hif/services/payku.py) | Cobros, webhooks y pagos (track de sponsor) | Bearer token público + firma HMAC con el privado | Consulta de una transacción inexistente, gratis |
+| **Croma** | [croma.py](hif/services/croma.py) | Leyes, fallos, sanciones CMF, SII, Contraloría; búsqueda y extracción web | Bearer | 1 búsqueda dataset = **1 crédito** |
+| **Firecrawl** | [firecrawl.py](hif/services/firecrawl.py) | Scraping y búsqueda web | Bearer | Saldo de créditos, gratis |
+| **ElevenLabs** | [elevenlabs.py](hif/services/elevenlabs.py) | Texto a voz y transcripción | `xi-api-key` | Suscripción, gratis |
+| Wallbit *(opcional)* | [wallbit.py](hif/services/wallbit.py) | Datos de mercado y saldos, **solo lectura** | `X-API-Key` | Saldo (no muestra montos) |
+| Buk *(opcional)* | [buk.py](hif/services/buk.py) | RR.HH.: roles, áreas, colaboradores | `auth_token` + tenant | 1 rol |
+
+Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `payku.create_transaction(...)`, `croma.laws_search("protección de datos")`, `croma.pjud_search("supreme-court", "despido")`, `firecrawl.scrape(url)`, `elevenlabs.tts(texto, voice_id)` y `claude.ask(prompt)`.
+
+**Fuera del código**
+- Wispr Flow: su API es de acceso exclusivo; el beneficio del evento es la app de dictado. Úsenla para programar.
+- CENIA / Latam-GPT: solo existe en 70B y no cabe en nuestro hardware (ver el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2)).
+- Markip, CChC, UDD y SmartPlus Robotics: no tienen API.
+- Flyra y las APIs gratis de gobierno (datos.gob.cl, Mercado Público, CMF, mindicador) no están en la página. Se pueden sumar con el mismo patrón: una entrada en `config.SPECS` y un módulo en `hif/services/`.
+
+## Seguridad y créditos
+
+- `.env` y `data/` están en `.gitignore`. Nunca commitees llaves; `.env.example` es solo la plantilla.
+- Payku usa **sandbox** salvo que `PAYKU_ENV=production`. Las tarjetas de prueba están en `docs/vendor/payku/payku-docs-es.md` ("Tarjetas de prueba").
+- Payku responde HTTP 200 incluso cuando falla. El cliente revisa `status` y `message_error` y lanza `ServiceError`.
+- **Wallbit mueve dinero real y no tiene sandbox.** El cliente solo hace GET. Nunca llamen a `DELETE /api-key`: revoca la llave.
+- Es probable que los créditos de los sponsors se entreguen en el evento. Antes, usen los planes gratis y revisen el saldo con `check.py`. En Croma, los endpoints *live* cuestan 10 créditos y los *dataset* 1.
+
+## Estructura
+
+```
+hif/config.py         almacén de llaves: SPECS, get(), missing(), status()
+hif/http.py           cliente httpx compartido + ServiceError
+hif/services/         un módulo por servicio + REGISTRY
+scripts/              set_keys.py · check.py · fetch.py
+docs/BASES.md         bases del evento
+docs/vendor/          docs públicas de cada API (OpenAPI, catálogos, markdown para IA)
+data/                 datos de cada cuenta (no se commitea)
+tests/                firma Payku y configuración
+```
