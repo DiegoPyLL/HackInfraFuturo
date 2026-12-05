@@ -120,8 +120,8 @@ Cada dato en pantalla muestra **qué organismo responde por él**. Ningún dato 
 | Normativa | LGUC y leyes | **Congreso**; las publica la **BCN** (Ley Chile) | Dicta y publica la ley |
 | Normativa | OGUC y circulares DDU | **MINVU** (División de Desarrollo Urbano) | Reglamenta e interpreta |
 | Normativa | Dictámenes | **Contraloría** | Interpreta la ley y revisa la legalidad de los actos |
-| Territorio | PRM/PRI (por ejemplo, el PRMS) | La **Seremi MINVU** lo elabora; el **Gobierno Regional** lo aprueba ⚠️ | Planificación intercomunal |
-| Territorio | PRC y Plan Seccional | El **municipio** lo elabora (Asesor Urbanista, SECPLAN); el **Concejo Municipal** lo aprueba ⚠️ | Planificación comunal |
+| Territorio | PRM/PRI (por ejemplo, el PRMS) | La **Seremi MINVU** lo elabora y consulta a los municipios; la consulta pública requiere acuerdo previo del **consejo regional**; el **Gobierno Regional** continúa su aprobación según su ley orgánica (LGUC art. 36) ✔ | Planificación intercomunal |
+| Territorio | PRC y Plan Seccional | El **municipio** lo elabora; el **Gobierno Regional** opina; la **Seremi MINVU** emite un informe técnico; hay participación ciudadana; el **Concejo Municipal** lo aprueba (LGUC art. 43) ✔ | Planificación comunal |
 | Territorio | CIP, permisos y recepciones | **DOM** del municipio | Aplica la norma a cada terreno |
 | Territorio | Portal IPT, GeoIDE | **MINVU** | Publica el estado de los planes y sus capas |
 | Territorio | Rol, avalúo y destino | **SII** | Catastro fiscal |
@@ -132,7 +132,21 @@ Cada dato en pantalla muestra **qué organismo responde por él**. Ningún dato 
 | Ciudad | Transporte | **DTPM / Red Movilidad** | Paraderos y recorridos |
 | Producto | Ficha y explicación | **Nosotros** | Ordenar, verificar y explicar, sin reemplazar el CIP ni dar asesoría legal |
 
-⚠️ Hay que verificar con chile-law, en la LGUC, quién aprueba cada plan antes de ponerlo en las láminas.
+✔ Verificado con chile-law el 5-dic-2026 en los arts. 36 y 43 de la LGUC, ambos modificados por la Ley 21.807 (D.O. 16-02-2026).
+
+**Cómo se aprueba un PRC (art. 43 LGUC):**
+1. El municipio elabora el anteproyecto con su informe ambiental.
+2. El Gobierno Regional opina (30 días).
+3. La Seremi MINVU revisa y emite un informe técnico (20 días hábiles).
+4. El concejo acuerda iniciar la participación ciudadana:
+   - información a los vecinos, con un resumen ejecutivo en lenguaje claro en el sitio municipal;
+   - audiencias públicas en los barrios más afectados;
+   - consulta al consejo comunal de organizaciones de la sociedad civil;
+   - exposición de al menos 30 días;
+   - observaciones escritas hasta 30 días después de la última audiencia.
+5. El concejo se pronuncia en un máximo de 60 días y resuelve cada materia impugnada. **Si no se pronuncia, el plan se entiende aprobado.**
+
+Es una oportunidad de producto: la ficha puede mostrar **en qué etapa está el plan de esa comuna y hasta cuándo se pueden presentar observaciones**. El agente ayuda a redactar una observación fundada con citas.
 
 ### ¿Cómo se cruza con las regulaciones y normas legales?
 
@@ -145,7 +159,7 @@ Cada dato en pantalla muestra **qué organismo responde por él**. Ningún dato 
 | **Ley 21.078** (transparencia del mercado del suelo) | Va en la misma dirección: hace legible y pública la información del suelo |
 | **Ley 20.285** (acceso a la información pública) | Cuando un dato no existe, el agente redacta la solicitud de transparencia |
 | **Participación ciudadana en los planes** | Avisa cuándo un plan está en consulta y ayuda a fundamentar las observaciones con citas |
-| **Datos personales** (Ley 19.628; nueva Ley 21.719 ⚠️ vigencia por confirmar) | Usa datos agregados (Censo por manzana) y del predio, nunca del propietario. No perfila personas |
+| **Datos personales** (Ley 19.628, modificada por la **Ley 21.719**, **vigente desde el 1-dic-2026** ✔) | Usa datos agregados (Censo por manzana) y del predio, nunca del propietario. No perfila personas |
 | **Límite de responsabilidad** | Explica y cita, **sin dar asesoría legal**. Cada respuesta lo indica |
 
 ---
@@ -190,7 +204,7 @@ Las herramientas nuevas se publican en el mismo servidor MCP que chile-law. Cual
 
 | Capa | Fuente | Qué da | Acceso |
 |---|---|---|---|
-| Territorio | GeoIDE MINVU, `IPT/PRMS/MapServer` | Zona del PRMS en un punto | REST ArcGIS, consulta por coordenada (no confirmamos la descarga masiva) |
+| Territorio | GeoIDE MINVU, `IPT/PRMS/MapServer` | Zona del PRMS en un punto: uso preferente, permitidos y prohibidos, y artículos de la ordenanza del PRMS que aplican; también límite urbano y riesgo | ✔ REST ArcGIS sin clave; consulta por punto probada; JSON, GeoJSON y PBF (detalle abajo) |
 | Territorio | Croma · SII Mapas | Predio por rol: avalúo, destino, superficies, punto en el mapa | API, 10 créditos. **Cachear** |
 | Territorio | Estudios de riesgo de PRC, cartas de tsunami del SHOA, visor de SENAPRED | Riesgo de inundación y tsunami | Disperso, sin una descarga nacional encontrada |
 | Normativa | chile-law (Ley Chile, Contraloría y PJUD vía Croma) | Ley, dictámenes y fallos con citas verificadas | ✅ Ya integrado |
@@ -198,6 +212,44 @@ Las herramientas nuevas se publican en el mismo servidor MCP que chile-law. Cual
 | Ciudad | SIEDU / SIET (CNDU–INE) | Indicadores urbanos por comuna | Web y descarga |
 | Ciudad | INE · permisos de edificación georreferenciados | Construcción reciente, semestral desde 2011 | Geodatos Abiertos INE |
 | Ciudad | Croma · Red Movilidad | Paraderos cerca de un punto | API |
+
+### GeoIDE PRMS: lo que probamos (5-dic-2026)
+- **Servicio:** `https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer`
+  - capacidades `Map, Query, Data`;
+  - formatos JSON, GeoJSON y PBF;
+  - hasta 2.000 registros por consulta;
+  - no pide clave.
+- **Capas:**
+
+  | id | Capa |
+  |---|---|
+  | 0 | Resguardo (línea) |
+  | 1 | Resguardo (polígono) |
+  | 2 | Riesgo de quebradas |
+  | 3 | Riesgo |
+  | 4 | Rural |
+  | 5 | **Uso de suelo** |
+  | 6 | **Límite urbano** |
+
+- **Consulta por punto** (capa 5):
+
+  ```
+  GET .../MapServer/5/query?geometry=<lon>,<lat>&geometryType=esriGeometryPoint&inSR=4326
+      &spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json
+  ```
+
+  Campos útiles:
+  - `NOMBRE`: nombre de la zona;
+  - `UPREF`: uso preferente;
+  - `UPERM`: usos permitidos;
+  - `UPROH`: usos prohibidos;
+  - `NORMA`: artículos de la ordenanza del PRMS que aplican;
+  - `PRMS`: indica si la norma de detalle la fija el PRC;
+  - `URL`: enlace al decreto.
+- **Ejemplos reales:**
+  - Plaza de Armas: «Zona Habitacional Mixto», con `PRMS = "1994/ PRC comunales"`.
+  - Un punto en Maipú: «Zona Urbanizable Condicionada ZUC».
+- ⚠️ **Límite:** en el área urbana consolidada el PRMS solo da la zona general. La norma fina del terreno (altura, densidad, constructibilidad) está en el **PRC** de cada comuna. Por eso la demo usa una comuna piloto. La ficha debe decirlo: «la norma de detalle la fija el PRC de [comuna]; pide el CIP para certeza».
 
 ---
 
@@ -250,16 +302,20 @@ Agregar una página **«Ficha Territorial»** a la app Streamlit de `laleyclara/
 | Que parezca asesoría legal o un CIP | Aviso visible en cada respuesta; enlace a la solicitud del CIP |
 | Datos personales | Solo datos agregados y del predio; nunca del propietario |
 
-## Pendientes por verificar
-- Quién aprueba cada plan: que el Gobierno Regional aprueba el PRM/PRI y el Concejo Municipal aprueba el PRC (consultar la LGUC con chile-law).
-- Fecha exacta de vigencia de la Ley 21.719 (datos personales).
-- Si el MapServer del PRMS en GeoIDE permite consultas por punto sin restricciones y en qué formatos.
+## Verificaciones (5-dic-2026)
+
+| Pendiente | Resultado | Cómo se verificó |
+|---|---|---|
+| Quién aprueba los planes | **PRC:** lo elabora el municipio y lo aprueba el Concejo Municipal, con informe técnico de la Seremi MINVU (art. 43). **PRI/PRM:** lo elabora la Seremi MINVU y lo remite al Gobierno Regional para su aprobación según su ley orgánica (art. 36) | chile-law, `chile_law_read` LGUC arts. 36 y 43 (modificados por la Ley 21.807) |
+| Vigencia de la Ley 21.719 | **Vigente desde el 1-dic-2026.** El art. 1° transitorio dice «entrarán en vigencia el día primero del mes vigésimo cuarto posterior a la publicación» (publicada el 13-dic-2024) | chile-law, `chile_law_search_articles` y `verify_citation` (cita literal ✔) |
+| GeoIDE PRMS | Consulta por punto sin clave; JSON, GeoJSON y PBF. Da la zona general; el detalle está en el PRC | Consulta directa al servicio (chile-law no cubre mapas) |
 
 ## Referencias
 - Circular DDU 526 (Portal IPT): https://www.minvu.gob.cl/wp-content/uploads/2019/06/DDU-526-.pdf
 - Portal IPT MINVU: https://www.minvu.gob.cl/elementos-tecnicos/planes-reguladores-2023/portal-de-instrumentos-de-planificacion-territorial/
 - Ley 21.807 (BCN): https://www.bcn.cl/leychile/navegar?idNorma=1221500
 - LGUC (BCN): https://www.bcn.cl/leychile/navegar?idNorma=13560
+- Ley 21.719 (BCN): https://www.bcn.cl/leychile/navegar?idNorma=1209272
 - GeoIDE MINVU, PRMS: https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer
 - INE Geodatos Abiertos: https://www.ine.gob.cl/herramientas/portal-de-mapas/geodatos-abiertos
 - INE, permisos de edificación: https://www.ine.cl/estadisticas/economia/edificacion-y-construccion/permisos-de-edificacion
