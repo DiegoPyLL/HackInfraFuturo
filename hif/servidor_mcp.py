@@ -327,7 +327,7 @@ def main() -> None:
         servidor.run()
         return
     import uvicorn
-    print(f"chile-law en http://{args.host}:{args.port}/mcp  (exponer con: ngrok http --url=<dominio> {args.port})")
+    print(f"chile-law en http://{args.host}:{args.port}/mcp  (publicar: ngrok http --url=https://<dominio> {args.port}, ver docs/PUBLICAR_MCP.md)")
     uvicorn.run(app_http(), host=args.host, port=args.port, log_level="info")
 
 
