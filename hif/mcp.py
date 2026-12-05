@@ -232,9 +232,18 @@ def binario(r) -> bytes:
 
 # ---------- lo que usan las apps ----------
 
-def croma_laws_search(query: str, per_page: int = 8) -> dict[str, Any]:
+def croma_laws_search(query: str, per_page: int = 8, **filtros: Any) -> dict[str, Any]:
+    """Filtros de Croma: type (ley, codigo, dfl, dl, decreto…), number, year, status (in_force, repealed)."""
     h = buscar_herramienta("croma", ("leychile", "norms", "search"))
-    return datos(call("croma", h, {"query": query, "per_page": per_page}))
+    return datos(call("croma", h, {"query": query, "per_page": per_page, **{k: v for k, v in filtros.items() if v}}))
+
+
+def croma_articles_search(query: str, norm_id: str = "", per_page: int = 10) -> dict[str, Any]:
+    h = buscar_herramienta("croma", ("leychile", "articles", "search"))
+    args: dict[str, Any] = {"query": query, "per_page": per_page}
+    if norm_id:
+        args["norm_id"] = norm_id
+    return datos(call("croma", h, args))
 
 
 def croma_law(norm_id: str, offset: int = 0, limit: int = 500) -> dict[str, Any]:

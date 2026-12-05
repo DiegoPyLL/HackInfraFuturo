@@ -33,6 +33,36 @@ pytest                       # tests (incluye el vector oficial de la firma Payk
 
 `set_keys.py croma payku` carga solo esos servicios. `fetch.py --docs-only` funciona sin ninguna llave.
 
+## Agente de normativa (issues #6 y #7)
+
+Claude (`claude-opus-5-5`, effort `medium`) con cuatro herramientas que van a los sponsors por MCP: `buscar_norma`, `leer_norma` y `buscar_articulos` (Croma, Ley Chile) y `leer_pagina_oficial` (Firecrawl, para otros países). La respuesta final sale por la herramienta `responder`, con citas estructuradas.
+
+**Ninguna cita llega a la persona sin pasar por código** ([hif/verify.py](hif/verify.py)):
+
+- El `fuente_id` existe en el registro de lo que el agente leyó en esa consulta.
+- El texto citado está en la fuente después de normalizar tildes, mayúsculas y espacios. Tolera erratas leves, nunca en números, plazos, montos ni negaciones: "cuarenta días" no pasa por "veinte días".
+- El texto está en el artículo que dice la cita.
+- Un dominio no oficial pasa marcado como **fuente no oficial**. Una norma o un artículo derogado pasa con advertencia.
+- Si una cita falla, el modelo tiene un intento para corregirla. Si vuelve a fallar, se elimina y la respuesta lo dice.
+
+Las instrucciones viven en [prompts/](prompts/): `base.md` y `fuera_de_contexto.md` siempre, y `modos/` (`busqueda`, `comparacion`, `voz`) según el caso. Van con caché de prompts. Lo que escribe la persona y lo que traen las herramientas va dentro de `<consulta>` y `<documento>`, y un documento no puede cerrar su propia etiqueta.
+
+```bash
+python scripts/agente.py "¿Cuánto plazo tiene un organismo para responder una solicitud de transparencia?"
+python scripts/evaluar_agente.py --si     # tests/casos_agente.json contra la API real (gasta tokens y créditos)
+python -m hif.servidor_mcp                # el agente como servidor MCP para otros agentes
+```
+
+**El agente como servidor MCP** ([hif/servidor_mcp.py](hif/servidor_mcp.py)): cualquier agente lo puede usar como herramienta. Por ejemplo, Claude Code: `claude mcp add normativa -- python -m hif.servidor_mcp` desde la raíz del repo.
+
+| Herramienta | Qué hace | Usa IA |
+|---|---|---|
+| `consultar_normativa` | Pregunta abierta, devuelve respuesta con citas verificadas, fuentes, advertencias y costo | Sí |
+| `verificar_cita` | ¿Este texto está literal en este artículo de esta ley vigente? | No: es determinista |
+| `buscar_norma` | Busca normas en Ley Chile | No |
+
+Cada paso registra tokens de entrada, salida y caché, y su costo en USD (`Respuesta.pasos`, `Respuesta.costo_usd`).
+
 ## La Ley Clara (laleyclara/)
 
 La app lee las llaves del mismo `.env` de la raíz y usa a los sponsors **solo por MCP**, con el cliente de [hif/mcp.py](hif/mcp.py): nunca llama sus APIs directamente.
@@ -105,6 +135,10 @@ Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `
 hif/config.py         almacén de llaves: SPECS, get(), missing(), status()
 hif/http.py           cliente httpx compartido + ServiceError
 hif/mcp.py            cliente MCP de los sponsors (lo usa laleyclara/)
+hif/agente.py         loop del agente con verificación de citas dentro del loop
+hif/verify.py         verificación dura de citas · hif/fuentes.py registro de fuentes
+hif/servidor_mcp.py   el agente como servidor MCP
+prompts/              instrucciones del agente, versionadas
 hif/services/         un módulo por servicio + REGISTRY
 scripts/              set_keys.py · check.py · fetch.py
 docs/BASES.md         bases del evento
