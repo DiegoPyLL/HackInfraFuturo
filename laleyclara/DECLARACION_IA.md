@@ -65,6 +65,8 @@ Política de retención de datos del proveedor elegido (Anthropic, API comercial
 
 ## 5e. Leyes traídas de Ley Chile (Croma y Firecrawl)
 
+- **Cómo:** por los servidores MCP de cada sponsor (`hif/mcp.py`). Firecrawl y ElevenLabs corren en el computador que sirve la app; Croma, en su servidor alojado.
+
 - **Qué se envía:** a Croma, las palabras que la persona escribe en «Buscar otra ley» y el identificador de la norma elegida. A Firecrawl, solo la dirección de la norma en un sitio oficial (bcn.cl y similares). Ninguno recibe las preguntas de los módulos.
 - **De dónde sale el texto:** el texto vigente de la Biblioteca del Congreso Nacional (Ley Chile), artículo por artículo. Las citas se verifican igual que con los PDF; como estas normas no tienen páginas, la cita indica solo el artículo.
 - **Prompt injection:** Firecrawl solo lee dominios oficiales del Estado. Cualquier otra página se rechaza antes de llamarlo.

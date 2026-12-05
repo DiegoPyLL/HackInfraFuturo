@@ -1,6 +1,6 @@
 # La Ley Clara
 
-*Entender, verificar, preguntar.* Nació como prototipo para el Desafío 3 (Democracia) de la Hackathon de IA Aplicada · Congreso Social UC 2026. En este repo corre sobre la plantilla de **Hack Infra Futuro** (`hif/`, en la raíz) y usa sus sponsors: Croma, Firecrawl y ElevenLabs (ver el [README de la raíz](../README.md#la-ley-clara-laleyclara)).
+*Entender, verificar, preguntar.* Nació como prototipo para el Desafío 3 (Democracia) de la Hackathon de IA Aplicada · Congreso Social UC 2026. En este repo corre sobre la plantilla de **Hack Infra Futuro** (`hif/`, en la raíz) y usa sus sponsors por MCP: Croma, Firecrawl y ElevenLabs (ver el [README de la raíz](../README.md#la-ley-clara-laleyclara)).
 
 Trabaja **solo** sobre un documento público oficial, precargado o traído en vivo desde Ley Chile, con tres módulos:
 
