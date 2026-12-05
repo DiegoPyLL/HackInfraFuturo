@@ -188,7 +188,7 @@ def cargar_ley(ley, archivo=None):
         if not servicios.disponible("chile-law"):
             raise servicios.ServiceError("chile-law", "no está corriendo")
         cabecera, articulos = _via_mcp(ley)
-    except servicios.ServiceError:
+    except (servicios.ServiceError, ErrorLey):  # MCP caído, o un servidor que no conoce una norma recién precargada
         cabecera, articulos, origen = *_directo(ley), "chile-law (directo)"
     fragmentos, relacionados, anexos = [], {}, {}
     for a in articulos:

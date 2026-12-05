@@ -43,7 +43,8 @@ NOTA_RESTO = re.compile(
     + r"|\bL\.\s*\d{1,2}\.\d{3}(?:\s+Art\.?(?:\s*N[°ºo]\s*\d+)?)?"
 )
 # "161-A", "183-AA", "183-Ñ", "211-B bis", "9 bis", "23 Bis", "145 bis A", "152 quáter G", "152 quinquies A"
-_LATIN = r"(?i:bis|ter|qu[áa]ter|quinquies|sexies|septies|octies)"
+_LATIN = (r"(?i:bis|ter|qu[áa]ter|quinquies|sexies|septies|octies|nonies|decies|undecies|duodecies|terdecies|"
+          r"quaterdecies|quindecies)")
 _SUFIJO = (r"(?:\s*-\s*[A-ZÑ]{1,2}\b(?:\s+" + _LATIN + r"\b)?"
            r"|\s+" + _LATIN + r"\b(?:\s+[A-ZÑ]{1,2}\b(?:\s+" + _LATIN + r"\b)?)?)")
 ENCABEZADO = re.compile(
@@ -170,6 +171,29 @@ def parsear(markdown: str) -> list[Articulo]:
     cerrar()
     _unir_palabras(articulos)
     return articulos
+
+
+_MESES = {"ENE": 1, "FEB": 2, "MAR": 3, "ABR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AGO": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DIC": 12}
+
+
+def _fecha_bcn(texto: str) -> str | None:
+    m = re.search(r"(\d{1,2})-([A-Z]{3})-(\d{4})", texto or "")
+    if not m or m.group(2) not in _MESES:
+        return None
+    return f"{m.group(3)}-{_MESES[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def version(markdown: str) -> dict:
+    """La versión que muestra la cabecera de la página de Ley Chile: «Versión: Última Versión - 02-OCT-2026» y
+    «Última modificación: 02-OCT-2026 - Decreto 68». Campos None si la página no los trae."""
+    cabecera = markdown[:5000]
+    v = re.search(r"Versi[óo]n:\s*([^\n]*)", cabecera)
+    u = re.search(r"[ÚU]ltima modificaci[óo]n:\s*([^\n]*)", cabecera)
+    modificadora = None
+    if u and " - " in u.group(1):
+        modificadora = u.group(1).split(" - ", 1)[1].strip() or None
+    return {"version_fecha": _fecha_bcn(v.group(1)) if v else None,
+            "ultima_modificacion": modificadora}
 
 
 def como_dicts(articulos: list[Articulo]) -> list[dict]:

@@ -68,6 +68,10 @@ def main() -> int:
         except ServiceError as e:
             print(f"No se pudo leer {url}: {e}")
             return 1
+        crudo = indice.CARPETA.parents[1] / "out" / f"precarga_{args.norm_id}.md"  # para re-parsear sin volver a pagar
+        crudo.parent.mkdir(parents=True, exist_ok=True)
+        crudo.write_text(markdown, encoding="utf-8")
+        print(f"Lectura cruda en {crudo} (reusar con --desde)")
     titulo = markdown.strip().splitlines()[0].strip() if markdown.strip() else args.nombre
     articulos = texto_bcn.parsear(markdown)
     qc = control(articulos)
@@ -76,18 +80,33 @@ def main() -> int:
         print("Muy pocos artículos: la página no trajo el texto. No se guarda nada.")
         return 1
     leido = args.leido or date.today().isoformat()
+    v = texto_bcn.version(markdown)
+    if v["version_fecha"]:
+        advertencia = (f"Texto oficial de Ley Chile (bcn.cl): versión vigente desde el {v['version_fecha']}"
+                       + (f" (última modificación: {v['ultima_modificacion']})" if v["ultima_modificacion"] else "")
+                       + f", leída el {leido}. Las disposiciones transitorias de otras leyes pueden cambiar cuándo "
+                         "se aplica un artículo: revisa related_transitory_provisions.")
+    else:
+        advertencia = (f"Texto oficial leído desde bcn.cl el {leido}. No trae fecha de versión: puede no reflejar "
+                       "modificaciones posteriores a esa fecha, ni disposiciones transitorias de otras leyes que "
+                       "cambien su aplicación (por ejemplo, la reducción gradual de jornada de la Ley 21.561).")
+    destino = indice.CARPETA / f"{args.norm_id}.json"
+    articulos_d = texto_bcn.como_dicts(articulos)
+    if destino.exists():  # conservar los transitorios ya calculados de los artículos que no cambiaron (no se pagan de nuevo)
+        previos = {a["articulo"]: a for a in json.loads(destino.read_text(encoding="utf-8"))["articulos"]}
+        for a in articulos_d:
+            p = previos.get(a["articulo"])
+            if p and p.get("texto") == a["texto"] and "transitorios_relacionados" in p:
+                a["transitorios_relacionados"] = p["transitorios_relacionados"]
     norma = {
         "norm_id": args.norm_id, "nombre": args.nombre, "tipo": args.tipo, "titulo": titulo,
         "nombres_comunes": sorted({args.nombre, *args.alias}),
         "fuente_url": url, "fuente_nombre": "Biblioteca del Congreso Nacional · Ley Chile (bcn.cl)",
-        "leido": leido, "metodo": metodo, "version_fecha": None,
-        "advertencia": (f"Texto oficial leído desde bcn.cl el {leido}. No trae fecha de versión: puede no reflejar "
-                        "modificaciones posteriores a esa fecha, ni disposiciones transitorias de otras leyes que "
-                        "cambien su aplicación (por ejemplo, la reducción gradual de jornada de la Ley 21.561)."),
+        "leido": leido, "metodo": metodo, "version_fecha": v["version_fecha"],
+        "ultima_modificacion": v["ultima_modificacion"], "advertencia": advertencia,
         "control": qc,
-        "articulos": texto_bcn.como_dicts(articulos),
+        "articulos": articulos_d,
     }
-    destino = indice.CARPETA / f"{args.norm_id}.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(norma, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Guardado {destino} ({destino.stat().st_size / 1024:.0f} KB)")

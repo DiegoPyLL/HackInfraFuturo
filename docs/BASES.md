@@ -18,13 +18,18 @@ Investigado el 26 de noviembre de 2026. La web oficial es una SPA, así que el t
 
 ## Tracks
 
-| Track | Tipo | Texto oficial |
-|---|---|---|
-| Agent-ready government | Abierto | "Datos y sistemas públicos que un agente pueda consultar y usar." |
-| Agent infrastructure | Abierto | "Herramientas para armar, publicar y correr agentes." |
-| Payku | Sponsor | "Por anunciar." |
+**Actualizado el 5-dic-2026** con la página de inscripción del evento: los tracks cambiaron respecto de la primera versión
+de la web («Agent-ready government», «Agent infrastructure» y Payku ya no aparecen). Hay cinco, con 34 cupos de equipo cada uno:
 
-Flyra tenía un track de sponsor en versiones anteriores de la web y ya no aparece.
+| Track | Texto oficial |
+|---|---|
+| Infraestructura y Dev Tools | «Armar un demo hoy toma diez minutos, pero llevar código o agentes a producción duele. Construye herramientas o infra que otro equipo instale el lunes.» |
+| **Sociedad, Ciudades y Territorio** (nuestro track) | «La información con que se planifican las ciudades está dispersa y es ilegible. Construye software que la ordene y la haga entendible.» |
+| Industrias Olvidadas | «Los sectores que mueven el país todavía operan como en 1998. Construye software o agentes de IA para cambiarle la vida a quien hace el trabajo duro.» |
+| Digital Twins para la movilidad urbana | «¿Cómo reducirías la congestión sin mover el taco a otra calle? Pruébalo con un gemelo digital.» |
+| Fintech y Dinero | «Pagarle a alguien empieza con "pásame tus datos" y cobrar termina en una planilla. Haz más fácil y seguro mover y entender la plata.» |
+
+El equipo está inscrito en **Sociedad, Ciudades y Territorio**. Qué presentamos y cómo: [.plans/producto-final-demo-spec.md](../.plans/producto-final-demo-spec.md) y [docs/DEMO.md](DEMO.md).
 
 ## Sponsors y beneficios
 
@@ -63,7 +68,7 @@ Son unas 20 horas efectivas de construcción. Según ese repo, el jurado evalúa
 ## Lo que aún no se sabe
 
 1. Los **criterios de evaluación** (se explican a las 13:00 del sábado).
-2. El **desafío del track Payku**.
+2. ~~El desafío del track Payku~~ (ya no hay track Payku).
 3. **Si se puede llegar con código o modelos preparados antes del evento.** Es el riesgo principal para este repo y para el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2) (fine-tuning). Hay que preguntarlo a la organización.
 4. Si un proyecto puede competir en más de un track.
 5. Cuándo se entregan los créditos de los sponsors. Antes del evento conviene usar los planes gratis y vigilar el saldo con `scripts/check.py`.
