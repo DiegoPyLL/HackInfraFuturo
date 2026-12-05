@@ -209,15 +209,21 @@ def texto(r) -> str:
     return "\n".join(c.text for c in r.content if getattr(c, "type", "") == "text")
 
 
+_SOBRE = {"data", "result", "meta", "status", "cache_hit"}  # claves del sobre de Croma; el contenido va en data
+
+
 def datos(r) -> Any:
-    """JSON del resultado: `structuredContent` si viene, si no el texto parseado. Quita el sobre `{"data": …}` de Croma."""
+    """JSON del resultado: `structuredContent` si viene, si no el texto parseado.
+
+    Quita el sobre de Croma: `{"data": …}` por REST y `{"status", "data", "cache_hit"}` por MCP.
+    """
     d = getattr(r, "structuredContent", None)
     if d is None:
         try:
             d = json.loads(texto(r))
         except ValueError as exc:
             raise ServiceError("mcp", f"respuesta no es JSON: {texto(r)[:200]}") from exc
-    while isinstance(d, dict) and set(d) <= {"data", "result", "meta"} and isinstance(d.get("data", d.get("result")), dict):
+    while isinstance(d, dict) and set(d) <= _SOBRE and isinstance(d.get("data", d.get("result")), dict):
         d = d.get("data", d.get("result"))
     return d
 
