@@ -28,7 +28,8 @@ MODELOS_POR_DEFECTO = {
 # Proveedores compatibles con la API de OpenAI: dirección y variable de su clave.
 COMPATIBLES_OPENAI = {
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY"),
-    "mistral": ("https://api.mistral.ai/v1", "MISTRAL_API_KEY"),
+    # El endpoint para clientes de OpenAI; /v1 es el formato nativo de Mistral (mistral/como-funciona.md §15).
+    "mistral": ("https://api.mistral.ai/openai/v1", "MISTRAL_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
     "cerebras": ("https://api.cerebras.ai/v1", "CEREBRAS_API_KEY"),
     "together": ("https://api.together.xyz/v1", "TOGETHER_API_KEY"),
@@ -255,7 +256,16 @@ def _llamar_proveedor(system, user, imagen=None, eslabon=None, reintentos=True):
         model=modelo, max_tokens=max_tokens, response_format={"type": "json_object"},
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         **_opcionales(modelo), **_razonamiento())
-    return r.choices[0].message.content or ""
+    return _texto_openai(r.choices[0].message.content)
+
+
+def _texto_openai(contenido):
+    """Texto de la respuesta. Con razonamiento, Mistral (y otros) mandan una lista de bloques "thinking" y "text":
+    se juntan solo los "text", para que el razonamiento no llegue al parser de JSON."""
+    if isinstance(contenido, list):
+        bloques = [b if isinstance(b, dict) else vars(b) for b in contenido]
+        return "".join(b.get("text") or "" for b in bloques if b.get("type") == "text")
+    return contenido or ""
 
 
 def _parsear(texto):
