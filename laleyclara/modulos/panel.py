@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 from core import cuentas, documento, filtro, votos, jueza
+from core.citas import donde
 from modulos import cuenta
 from modulos.comun import encabezado
 
@@ -162,8 +163,8 @@ def _privado(registros, titulos):
     for v in guardadas:
         with st.expander(f"{v['fecha'][:16].replace('T', ' ')} · {v['pestana']} · {v.get('motivo') or 'Sin motivo'}"):
             citas = "".join(
-                f'<li>{"Verificada" if c["verificada"] else "No encontrada"} · {escape(str(c["articulo"]))}, '
-                f'página {escape(str(c["pagina"]))}: «{escape(c["texto_literal"])}»</li>' for c in v.get("citas") or [])
+                f'<li>{"Verificada" if c["verificada"] else "No encontrada"} · {escape(donde(c, ", "))}: '
+                f'«{escape(c["texto_literal"])}»</li>' for c in v.get("citas") or [])
             st.html(f'<p class="fc-antetitulo">Pregunta</p><p style="white-space:pre-wrap">{escape(v["pregunta"])}</p>'
                     f'<p class="fc-antetitulo">Respuesta</p><p style="white-space:pre-wrap">{escape(v["respuesta"])}</p>'
                     + (f'<p class="fc-antetitulo">Citas</p><ul>{citas}</ul>' if citas else "")

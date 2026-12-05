@@ -99,9 +99,10 @@ def bloque_excepciones(excepciones):
 
 def render(doc):
     encabezado("Paso 1 · Entender", "Explícame", "Pregunta con tus palabras. Respondemos solo con lo que dice el documento.")
+    voz.dictar_natural("exp_texto", "Tu pregunta", 500)
     with st.form("form_explicame"):
         ejemplo = (doc.get("ejemplos") or {}).get("pregunta", "¿A quién se aplica?")
-        pregunta = st.text_area("Tu pregunta", max_chars=500, placeholder=f"Ej: {ejemplo}")
+        pregunta = st.text_area("Tu pregunta", key="exp_texto", max_chars=500, placeholder=f"Ej: {ejemplo}")
         voz.boton_dictar("Tu pregunta")
         perfil = st.pills("¿Qué cambia para ti? (opcional)", perfiles(doc),
                           format_func=lambda p: f"{ICONOS.get(p, ':material/person:')} {p}")

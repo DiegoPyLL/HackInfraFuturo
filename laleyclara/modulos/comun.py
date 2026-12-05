@@ -8,6 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from core import filtro, limites, votos
+from core.citas import donde
 from core.llm import ErrorLLM
 from modulos import cuenta
 
@@ -155,7 +156,7 @@ def mostrar_citas(citas, doc):
     for c in citas:
         ok = c["verificada"]
         estado = "Cita verificada" if ok else "Cita no encontrada en el documento"
-        with st.expander(f"{c['articulo']} · página {c['pagina']} · {estado}", expanded=ok and abrir,
+        with st.expander(f"{donde(c)} · {estado}", expanded=ok and abrir,
                          icon=":material/verified:" if ok else ":material/report:"):
             texto = f"<mark>{escape(c['texto_literal'])}</mark>" if ok else escape(c["texto_literal"])
             nota = enlace_fuente(doc) if ok else "Este texto no aparece en el documento. No lo tomes como cita."
