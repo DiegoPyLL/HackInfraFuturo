@@ -4,15 +4,15 @@ chile-law es el servidor MCP del proyecto ([hif/servidor_mcp.py](../hif/servidor
 
 ## Una sola vez
 
-1. **Instalar ngrok.** En Windows: `winget install Ngrok.Ngrok`. En Mac: `brew install ngrok`.
+1. **Instalar ngrok** (3.20 o más nuevo). En Windows: `winget install Ngrok.Ngrok` y luego `ngrok update`. En Mac: `brew install ngrok`.
 2. **Crear la cuenta** en https://dashboard.ngrok.com/signup (gratis).
 3. **Guardar el authtoken** (dashboard → *Your Authtoken*) en la configuración de ngrok, **no** en el `.env` ni en el chat:
    ```sh
    ngrok config add-authtoken <tu-token>
    ```
-4. **Reservar el dominio estático gratis** (dashboard → *Domains* → *New Domain*), por ejemplo `chile-law-xyz.ngrok-free.app`, y agregarlo al `.env`:
+4. **Anotar el dominio fijo de la cuenta.** Las cuentas gratis traen uno asignado automáticamente (`<palabras>.ngrok-free.dev`, en dashboard → *Domains*; también aparece al correr `ngrok http 8000` por primera vez). Agregarlo al `.env`:
    ```sh
-   NGROK_DOMINIO=chile-law-xyz.ngrok-free.app
+   NGROK_DOMINIO=rekindle-backtrack-prancing.ngrok-free.dev   # el del equipo
    ```
 5. Tener la llave de Croma en el `.env` (`CROMA_API_KEY`). Para `ask_chile_law` también hace falta `ANTHROPIC_API_KEY`.
 
@@ -30,7 +30,7 @@ El script levanta el servidor en `http://127.0.0.1:8000/mcp`, abre el túnel e i
 **Comprobar desde afuera**, en otra terminal:
 
 ```sh
-uv run python scripts/probar_mcp_publico.py https://chile-law-xyz.ngrok-free.app/mcp
+uv run python scripts/probar_mcp_publico.py https://rekindle-backtrack-prancing.ngrok-free.dev/mcp
 ```
 
 Tiene que terminar con `Todo OK`: conexión, 8 herramientas, la cita real del art. 22 aceptada con el transitorio de la Ley 21.561, y «45 horas» rechazada con el pasaje correcto.
@@ -38,7 +38,7 @@ Tiene que terminar con `Todo OK`: conexión, 8 herramientas, la cita real del ar
 ## Conectarlo en claude.ai
 
 1. claude.ai → **Settings → Connectors → Add custom connector**. Los conectores personalizados requieren un plan Pro, Max, Team o Enterprise.
-2. Nombre: `chile-law`. URL: `https://chile-law-xyz.ngrok-free.app/mcp`. No tiene autenticación: es público con límites.
+2. Nombre: `chile-law`. URL: `https://rekindle-backtrack-prancing.ngrok-free.dev/mcp`. No tiene autenticación: es público con límites.
 3. En un chat nuevo, activar el conector (menú de herramientas) y probar:
    - *"¿Cuántas horas es la jornada laboral máxima en Chile hoy? Cita el texto oficial."* La respuesta correcta al 6-dic-2026 es **42 horas**: el art. 22 del Código dice 40, pero el artículo primero transitorio de la Ley 21.561 fija 42 hasta abril de 2028.
    - *"Verifica esta cita: 'la jornada ordinaria no excederá de cuarenta y cinco horas semanales' (Código del Trabajo, art. 22)."* Tiene que rechazarla y mostrar el texto oficial.

@@ -45,7 +45,7 @@ try {
     Write-Host "  URL para claude.ai:  https://$Dominio/mcp" -ForegroundColor Green
     Write-Host "  Probar desde otra terminal:  uv run python scripts\probar_mcp_publico.py https://$Dominio/mcp"
     Write-Host ""
-    & $ngrok http "--domain=$Dominio" $Puerto
+    & $ngrok http "--url=https://$Dominio" $Puerto
 }
 finally {
     if ($servidor -and -not $servidor.HasExited) { Stop-Process -Id $servidor.Id -Force }

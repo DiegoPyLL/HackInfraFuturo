@@ -23,4 +23,4 @@ echo
 echo "  URL para claude.ai:  https://$DOMINIO/mcp"
 echo "  Probar desde otra terminal:  uv run python scripts/probar_mcp_publico.py https://$DOMINIO/mcp"
 echo
-ngrok http "--domain=$DOMINIO" "$PUERTO"
+ngrok http "--url=https://$DOMINIO" "$PUERTO"
