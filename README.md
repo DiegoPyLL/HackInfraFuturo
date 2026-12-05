@@ -124,6 +124,7 @@ El stack es lo que aparece en la página oficial del evento, más Claude como LL
 | Servicio | Módulo | Para qué | Auth | Validación en `check.py` |
 |---|---|---|---|---|
 | **Claude** (Anthropic) | [claude.py](hif/services/claude.py) | Cerebro del agente (`claude-opus-5-5`) | `ANTHROPIC_API_KEY` o `ant auth login` | `models.retrieve`, gratis |
+| Mistral AI *(opcional)* | [mistral.py](hif/services/mistral.py) | LLM alternativo, embeddings y OCR ([mistral/](mistral/README.md)) | Bearer | Respuesta de 1 token (~USD 0,000003); su lista de modelos no detecta el modo gratis |
 | **Payku** | [payku.py](hif/services/payku.py) | Cobros, webhooks y pagos (track de sponsor) | Bearer token público + firma HMAC con el privado | Consulta de una transacción inexistente, gratis |
 | **Croma** | [croma.py](hif/services/croma.py) | Leyes, fallos, sanciones CMF, SII, Contraloría; búsqueda y extracción web | Bearer | 1 búsqueda dataset = **1 crédito** |
 | **Firecrawl** | [firecrawl.py](hif/services/firecrawl.py) | Scraping y búsqueda web | Bearer | Saldo de créditos, gratis |
@@ -131,7 +132,7 @@ El stack es lo que aparece en la página oficial del evento, más Claude como LL
 | Wallbit *(opcional)* | [wallbit.py](hif/services/wallbit.py) | Datos de mercado y saldos, **solo lectura** | `X-API-Key` | Saldo (no muestra montos) |
 | Buk *(opcional)* | [buk.py](hif/services/buk.py) | RR.HH.: roles, áreas, colaboradores | `auth_token` + tenant | 1 rol |
 
-Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `payku.create_transaction(...)`, `croma.laws_search("protección de datos")`, `croma.pjud_search("supreme-court", "despido")`, `firecrawl.scrape(url)`, `elevenlabs.tts(texto, voice_id)` y `claude.ask(prompt)`.
+Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `payku.create_transaction(...)`, `croma.laws_search("protección de datos")`, `croma.pjud_search("supreme-court", "despido")`, `firecrawl.scrape(url)`, `elevenlabs.tts(texto, voice_id)`, `claude.ask(prompt)` y `mistral.ask(prompt)`.
 
 **Fuera del código**
 - Wispr Flow: su API es de acceso exclusivo; el beneficio del evento es la app de dictado. Úsenla para programar.
@@ -163,6 +164,7 @@ hif/services/         un módulo por servicio + REGISTRY
 scripts/              set_keys.py · check.py · fetch.py
 docs/BASES.md         bases del evento
 docs/vendor/          docs públicas de cada API (OpenAPI, catálogos, markdown para IA)
+croma/, mistral/      resumen y mecánica de cada proveedor, catálogo y documentación original
 data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
 laleyclara/           la app (Streamlit): core/, modulos/, data/documentos, tests/

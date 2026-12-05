@@ -33,6 +33,11 @@ DOCS: dict[str, list[tuple[str, str]]] = {
         ("catalog.json", "https://api.croma.run/catalog"),
         ("openapi.json", "https://api.croma.run/openapi"),
     ],
+    "mistral": [
+        ("llms.txt", "https://docs.mistral.ai/llms.txt"),
+        ("openapi.yaml", "https://docs.mistral.ai/openapi.yaml"),
+        # El catálogo de modelos y precios (mistral/modelos.md) sale de scripts/catalogo_mistral.py.
+    ],
     "payku": [
         ("payku-docs-es.md", "https://docs.payku.com/ai/payku-docs-es.md"),
         ("payku-cl-es.postman_collection.json", "https://docs.payku.com/postman/payku-cl-es.postman_collection.json"),

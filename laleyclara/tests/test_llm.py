@@ -119,6 +119,29 @@ def test_compatibles_openai_reciben_reasoning_effort_solo_si_esta_definido(monke
     assert vistas[-1]["reasoning_effort"] == "none"
 
 
+def test_mistral_usa_endpoint_openai_y_descarta_el_razonamiento(monkeypatch):
+    """Con reasoning_effort, Mistral devuelve bloques thinking + text; solo el text llega al parser."""
+    vistas = []
+
+    class Cliente:
+        def __init__(self, **k):
+            vistas.append(k)
+            self.chat = types.SimpleNamespace(completions=self)
+
+        def create(self, **k):
+            bloques = [{"type": "thinking", "thinking": [{"type": "text", "text": "pienso {no json"}]},
+                       {"type": "text", "text": '{"ok": true}'}]
+            return types.SimpleNamespace(choices=[types.SimpleNamespace(message=types.SimpleNamespace(content=bloques))])
+
+    monkeypatch.setitem(sys.modules, "openai", types.SimpleNamespace(OpenAI=Cliente))
+    monkeypatch.setenv("LLM_PROVIDER", "mistral")
+    monkeypatch.setenv("LLM_MODEL", "mistral-small-2603")
+    monkeypatch.setenv("MISTRAL_API_KEY", "clave")
+    monkeypatch.delenv("LLM_CADENA", raising=False)
+    assert llm.complete("sistema", "usuario") == {"ok": True}
+    assert vistas[-1]["base_url"] == "https://api.mistral.ai/openai/v1"
+
+
 def test_soporta_imagenes_solo_en_anthropic_y_google(monkeypatch):
     for proveedor, esperado in [("anthropic", True), ("google", True), ("openai", False)]:
         monkeypatch.setenv("LLM_PROVIDER", proveedor)
