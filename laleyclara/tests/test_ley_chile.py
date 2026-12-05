@@ -1,4 +1,4 @@
-"""Leyes desde Ley Chile vía Croma y Firecrawl, con los servicios simulados (sin red ni créditos)."""
+"""Leyes desde Ley Chile vía los MCP de Croma y Firecrawl, simulados (sin red ni créditos)."""
 import pytest
 
 from core import citas, documento, ley_chile, servicios
@@ -28,7 +28,7 @@ def con(monkeypatch):
 def test_croma_arma_un_documento_igual_a_los_pdf(monkeypatch, con):
     con("croma")
     llamadas = []
-    monkeypatch.setattr(servicios.croma, "law", lambda nid, offset, limit: llamadas.append(offset) or {"norm": NORMA})
+    monkeypatch.setattr(servicios.mcp, "croma_law", lambda nid, offset, limit: llamadas.append(offset) or {"norm": NORMA})
     doc = ley_chile.cargar("croma:1176603")
     assert llamadas == [0]
     assert doc["titulo"] == "Ley 21.450 · Aprueba ley sobre integración social"
@@ -42,7 +42,7 @@ def test_croma_arma_un_documento_igual_a_los_pdf(monkeypatch, con):
 
 def test_las_citas_se_verifican_y_no_inventan_pagina(monkeypatch, con):
     con("croma")
-    monkeypatch.setattr(servicios.croma, "law", lambda *a, **k: {"norm": NORMA})
+    monkeypatch.setattr(servicios.mcp, "croma_law", lambda *a, **k: {"norm": NORMA})
     doc = ley_chile.cargar("croma:1176603")
     ok, malo = citas.verificar([
         {"articulo": "Artículo 9", "pagina": 4,
@@ -63,7 +63,7 @@ def test_croma_pagina_y_marca_recortado(monkeypatch, con):
     def law(nid, offset, limit):
         offsets.append(offset)
         return {"norm": {**NORMA, "has_more": True, "next_offset": offset + limit}}
-    monkeypatch.setattr(servicios.croma, "law", law)
+    monkeypatch.setattr(servicios.mcp, "croma_law", law)
     doc = ley_chile.cargar("croma:1176603")
     assert offsets == [0, ley_chile.LIMITE_PARTES]
     assert doc["recortado"]
@@ -75,10 +75,10 @@ def test_sin_croma_usa_firecrawl_sobre_bcn(monkeypatch, con):
     md = ("# Ley 21.450\n\n**Artículo 1.-** Esta ley tiene por objeto promover la integración social de las ciudades.\n\n"
           "**Artículo 2.-** Para efectos de esta ley se entenderá por vivienda la que define el reglamento respectivo.\n" * 3)
 
-    def scrape(url, **_):
+    def scrape(url):
         pedidas.append(url)
         return {"markdown": md, "metadata": {"title": "Ley 21450"}}
-    monkeypatch.setattr(servicios.firecrawl, "scrape", scrape)
+    monkeypatch.setattr(servicios.mcp, "firecrawl_scrape", scrape)
     doc = ley_chile.cargar("croma:1176603")
     assert pedidas == [ley_chile.url_bcn("1176603")]
     assert doc["origen"] == "Firecrawl"
@@ -90,9 +90,9 @@ def test_croma_caido_cae_a_firecrawl(monkeypatch, con):
 
     def falla(*a, **k):
         raise servicios.ServiceError("croma", "HTTP 429", 429)
-    monkeypatch.setattr(servicios.croma, "law", falla)
-    monkeypatch.setattr(servicios.firecrawl, "scrape",
-                        lambda url, **_: {"markdown": "Artículo 1.- " + "texto oficial de prueba " * 30})
+    monkeypatch.setattr(servicios.mcp, "croma_law", falla)
+    monkeypatch.setattr(servicios.mcp, "firecrawl_scrape",
+                        lambda url: {"markdown": "Artículo 1.- " + "texto oficial de prueba " * 30})
     assert ley_chile.cargar("croma:1176603")["origen"] == "Firecrawl"
 
 
@@ -106,7 +106,7 @@ def test_sin_servicios_avisa_con_un_mensaje_para_la_persona(con):
                                  "https://notbcn.cl/x"])
 def test_firecrawl_solo_lee_sitios_oficiales(monkeypatch, con, url):
     con("firecrawl")
-    monkeypatch.setattr(servicios.firecrawl, "scrape", lambda *a, **k: pytest.fail("no debía llamar a Firecrawl"))
+    monkeypatch.setattr(servicios.mcp, "firecrawl_scrape", lambda *a, **k: pytest.fail("no debía llamar a Firecrawl"))
     with pytest.raises(ley_chile.ErrorLey, match="oficiales"):
         ley_chile.cargar(ley_chile.WEB + url)
 
@@ -118,7 +118,7 @@ def test_dominios_oficiales():
 
 
 def test_buscar_devuelve_lo_que_muestra_la_interfaz(monkeypatch):
-    monkeypatch.setattr(servicios.croma, "laws_search", lambda q, **f: {"results": [
+    monkeypatch.setattr(servicios.mcp, "croma_laws_search", lambda q, **f: {"results": [
         {"norm_id": "141599", "name": "Ley 19628", "title": "SOBRE PROTECCION DE LA VIDA PRIVADA",
          "publication_date": "1999-08-28", "repealed": False}]})
     assert ley_chile.buscar("datos") == [{"id": "croma:141599", "nombre": "Ley 19.628",

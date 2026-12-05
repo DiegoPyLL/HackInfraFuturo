@@ -35,14 +35,26 @@ pytest                       # tests (incluye el vector oficial de la firma Payk
 
 ## La Ley Clara (laleyclara/)
 
-La app lee las llaves del mismo `.env` de la raíz y llama a los sponsors solo a través de `hif/` ([laleyclara/core/servicios.py](laleyclara/core/servicios.py)).
+La app lee las llaves del mismo `.env` de la raíz y usa a los sponsors **solo por MCP**, con el cliente de [hif/mcp.py](hif/mcp.py): nunca llama sus APIs directamente.
+
+| Servidor MCP | Cómo corre | Requisito |
+|---|---|---|
+| Firecrawl | Local, `npx -y firecrawl-mcp` (stdio) | Node 18+ |
+| ElevenLabs | Local, `uvx --from elevenlabs-mcp elevenlabs-mcp` (stdio) | [uv](https://docs.astral.sh/uv/) |
+| Croma | Alojado, `https://api.croma.run/mcp` (streamable HTTP, `Authorization: Bearer`) | Internet |
+
+Croma no publica un servidor MCP local. Los locales igual llaman a la nube de su sponsor con tu llave: MCP cambia el protocolo, no quita la red. Cada servidor se levanta una vez y queda vivo mientras corre la app. Recibe solo su propia llave y las variables de proxy y certificados, nunca las llaves de los demás.
+
+```bash
+python scripts/check_mcp.py   # levanta los 3 servidores y lista sus herramientas, sin gastar créditos
+```
 
 | Sponsor | Qué hace en la app | Dónde | Sin llave |
 |---|---|---|---|
 | **Claude** | Explica, compara y redacta; filtro de alcance y jueza opcional | `core/llm.py` (cadena `LLM_CADENA`) | No funciona |
-| **Croma** | «Buscar otra ley»: cualquier norma de Ley Chile, texto vigente artículo por artículo | `core/ley_chile.py`, `modulos/buscar_ley.py` | Solo las leyes precargadas |
-| **Firecrawl** | Respaldo de Croma: lee la norma desde bcn.cl. Solo dominios oficiales (defensa contra prompt injection) | `core/ley_chile.py` | Sin respaldo |
-| **ElevenLabs** | «Escuchar con voz natural» (TTS) y «Dictar con voz natural» (Scribe) | `core/voz_natural.py`, `modulos/voz.py` | Voz del navegador |
+| **Croma** (MCP) | «Buscar otra ley»: cualquier norma de Ley Chile, texto vigente artículo por artículo | `core/ley_chile.py`, `modulos/buscar_ley.py` | Solo las leyes precargadas |
+| **Firecrawl** (MCP local) | Respaldo de Croma: lee la norma desde bcn.cl. Solo dominios oficiales (defensa contra prompt injection) | `core/ley_chile.py` | Sin respaldo |
+| **ElevenLabs** (MCP local) | «Escuchar con voz natural» (TTS) y «Dictar con voz natural» (Scribe) | `core/voz_natural.py`, `modulos/voz.py` | Voz del navegador |
 | Payku | Todavía nada: el desafío del track se anuncia el sábado a las 13:00 | | |
 
 Las citas se verifican igual para leyes de Croma que para los PDF: el texto citado tiene que estar literal en un artículo, o no se muestra. Las normas de Ley Chile no tienen páginas, así que la cita indica solo el artículo.
@@ -92,6 +104,7 @@ Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `
 ```
 hif/config.py         almacén de llaves: SPECS, get(), missing(), status()
 hif/http.py           cliente httpx compartido + ServiceError
+hif/mcp.py            cliente MCP de los sponsors (lo usa laleyclara/)
 hif/services/         un módulo por servicio + REGISTRY
 scripts/              set_keys.py · check.py · fetch.py
 docs/BASES.md         bases del evento

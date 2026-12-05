@@ -1,7 +1,9 @@
 """Leyes en vivo desde Ley Chile (BCN), además de los PDF precargados de data/documentos.
 
-- Croma (sponsor): busca normas y trae su texto vigente artículo por artículo. Es la fuente principal.
-- Firecrawl (sponsor): respaldo cuando Croma no responde o no hay llave. Solo lee dominios oficiales
+Todo pasa por los servidores MCP de los sponsors (hif/mcp.py), nunca por sus APIs directas.
+
+- Croma (sponsor, MCP): busca normas y trae su texto vigente artículo por artículo. Es la fuente principal.
+- Firecrawl (sponsor, MCP local): respaldo cuando Croma no responde o no hay llave. Solo lee dominios oficiales
   (DOMINIOS_OFICIALES): cualquier otra página podría traer instrucciones escondidas para la IA.
 
 Devuelve documentos con la misma forma que core.documento.cargar, así los tres módulos, la verificación de citas,
@@ -51,7 +53,7 @@ def _titulo(texto):
 
 def buscar(consulta, cantidad=8):
     """Normas de Ley Chile que calzan con `consulta` (1 crédito de Croma)."""
-    datos = servicios.croma.laws_search(consulta.strip(), per_page=cantidad)
+    datos = servicios.mcp.croma_laws_search(consulta.strip(), per_page=cantidad)
     return [{"id": f"{CROMA}{r['norm_id']}", "nombre": _nombre(r.get("name")), "titulo": _titulo(r.get("title")),
              "fecha": r.get("publication_date") or "", "derogada": bool(r.get("repealed"))}
             for r in datos.get("results") or []]
@@ -93,7 +95,7 @@ def _armar(archivo, titulo, fuente_nombre, fuente_url, origen, fragmentos, **ext
 def cargar_croma(norm_id):
     partes, offset, norma = [], 0, None
     for _ in range(MAX_LLAMADAS):
-        datos = servicios.croma.law(norm_id, offset=offset, limit=LIMITE_PARTES)
+        datos = servicios.mcp.croma_law(norm_id, offset=offset, limit=LIMITE_PARTES)
         norma = datos.get("norm") if isinstance(datos, dict) else None
         if not norma:
             raise ErrorLey("Ley Chile no tiene esa norma.")
@@ -124,7 +126,7 @@ def _markdown_a_texto(md):
 def cargar_web(url, titulo=None):
     if not oficial(url):
         raise ErrorLey("Solo leemos sitios oficiales del Estado (por ejemplo, bcn.cl).")
-    datos = servicios.firecrawl.scrape(url, formats=("markdown",), onlyMainContent=True)
+    datos = servicios.mcp.firecrawl_scrape(url)
     texto = _markdown_a_texto(datos.get("markdown") or "")
     if len(texto) < 300:
         raise ErrorLey("La página oficial no trajo el texto de la norma.")
