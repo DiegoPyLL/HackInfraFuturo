@@ -59,10 +59,10 @@ python -m hif.servidor_mcp                # chile-law: la ley chilena como servi
 
 ```bash
 python -m hif.servidor_mcp                    # stdio: claude mcp add chile-law -- python -m hif.servidor_mcp
-python -m hif.servidor_mcp --http --port 8000 # HTTP en /mcp; se publica con: ngrok http --url=<dominio> 8000
+python -m hif.servidor_mcp --http --port 8000 # HTTP en /mcp; se publica con: ngrok http --url=https://<dominio> 8000 (o scripts/publicar_mcp.ps1)
 ```
 
-En claude.ai: Settings → Connectors → Add custom connector → `https://<dominio>/mcp`.
+En claude.ai: Settings → Connectors → Add custom connector → `https://<dominio>/mcp`. Guía completa (ngrok con dominio fijo, prueba desde afuera y problemas comunes): [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
 
 | Herramienta | Qué hace | Costo |
 |---|---|---|
