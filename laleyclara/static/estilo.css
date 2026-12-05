@@ -692,3 +692,16 @@ html[data-fc-contraste] .fc-excepciones-titulo, html[data-fc-contraste] .fc-exce
 .fc-contexto-fecha { color: var(--fc-texto-3); font-variant-numeric: tabular-nums; }
 .fc-contexto-detalle { color: var(--fc-texto-2); }
 .fc-contexto-lista a { color: var(--fc-accion); font-weight: 600; }
+
+/* «¿Qué cambió en esta ley?»: línea de tiempo (modulos/historial.py) */
+.fc-historial-resumen { margin: .25rem 0 .75rem; font-size: calc(.875rem * var(--fc-escala-texto)); color: var(--fc-texto-3); }
+.fc-historial { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--fc-borde); }
+.fc-historial li { position: relative; margin: 0 0 1rem; }
+.fc-historial li::before { content: ""; position: absolute; left: calc(-1.25rem - 6px); top: .35rem; width: 10px; height: 10px;
+  border-radius: 50%; background-color: var(--fc-accion); }
+.fc-historial li:last-child::before { background-color: var(--fc-borde); }
+.fc-historial p { margin: 0 0 .25rem; font-size: calc(.9375rem * var(--fc-escala-texto)); line-height: 1.5; color: var(--fc-texto); }
+.fc-historial .fc-historial-fecha { font-size: calc(.8125rem * var(--fc-escala-texto)); font-weight: 700; color: var(--fc-texto-2); font-variant-numeric: tabular-nums; }
+.fc-historial .fc-historial-titulo, .fc-historial .fc-historial-nota { color: var(--fc-texto-3); font-size: calc(.875rem * var(--fc-escala-texto)); }
+.fc-historial .fc-historial-arts { color: var(--fc-texto-2); }
+.fc-historial a { color: var(--fc-accion); font-weight: 600; }
