@@ -32,3 +32,10 @@ def sin_sponsors(monkeypatch):
     Las pruebas de esos servicios los encienden con monkeypatch."""
     from core import servicios
     monkeypatch.setattr(servicios, "disponible", lambda servicio: False)
+
+
+@pytest.fixture(autouse=True)
+def cache_y_metricas_aislados(monkeypatch, tmp_path):
+    """El caché de respuestas y las métricas escriben en una carpeta temporal por prueba."""
+    monkeypatch.setenv("CACHE_RESPUESTAS_ARCHIVO", str(tmp_path / "respuestas.db"))
+    monkeypatch.setenv("METRICAS_ARCHIVO", str(tmp_path / "llamadas.jsonl"))

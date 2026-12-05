@@ -12,7 +12,7 @@ el guardrail y la jueza funcionan igual. La diferencia: estos documentos no tien
 import re
 from urllib.parse import urlparse
 
-from core import documento, servicios
+from core import documento, metricas, servicios
 from core.citas import normalizar
 
 CROMA, WEB = "croma:", "web:"
@@ -53,7 +53,8 @@ def _titulo(texto):
 
 def buscar(consulta, cantidad=8):
     """Normas de Ley Chile que calzan con `consulta` (1 crédito de Croma)."""
-    datos = servicios.mcp.croma_laws_search(consulta.strip(), per_page=cantidad)
+    with metricas.medir("croma", "buscar", creditos=1):
+        datos = servicios.mcp.croma_laws_search(consulta.strip(), per_page=cantidad)
     return [{"id": f"{CROMA}{r['norm_id']}", "nombre": _nombre(r.get("name")), "titulo": _titulo(r.get("title")),
              "fecha": r.get("publication_date") or "", "derogada": bool(r.get("repealed"))}
             for r in datos.get("results") or []]
@@ -95,7 +96,8 @@ def _armar(archivo, titulo, fuente_nombre, fuente_url, origen, fragmentos, **ext
 def cargar_croma(norm_id):
     partes, offset, norma = [], 0, None
     for _ in range(MAX_LLAMADAS):
-        datos = servicios.mcp.croma_law(norm_id, offset=offset, limit=LIMITE_PARTES)
+        with metricas.medir("croma", "norma", creditos=1):
+            datos = servicios.mcp.croma_law(norm_id, offset=offset, limit=LIMITE_PARTES)
         norma = datos.get("norm") if isinstance(datos, dict) else None
         if not norma:
             raise ErrorLey("Ley Chile no tiene esa norma.")
@@ -109,7 +111,7 @@ def cargar_croma(norm_id):
     doc = _armar(f"{CROMA}{norma['norm_id']}", f"{_nombre(norma.get('name'))} · {_titulo(norma.get('title'))}",
                  "Biblioteca del Congreso Nacional · Ley Chile, vía Croma" + (f" (versión del {version})" if version else ""),
                  norma.get("official_url") or url_bcn(norma["norm_id"]), "Croma", fragmentos,
-                 derogada=bool(norma.get("repealed")), trata_de=_titulo(norma.get("title")).rstrip(".").lower() or None)
+                 derogada=bool(norma.get("repealed")), version_fecha=version, trata_de=_titulo(norma.get("title")).rstrip(".").lower() or None)
     doc["recortado"] = doc["recortado"] or bool(norma.get("has_more"))
     return doc
 
@@ -126,7 +128,8 @@ def _markdown_a_texto(md):
 def cargar_web(url, titulo=None):
     if not oficial(url):
         raise ErrorLey("Solo leemos sitios oficiales del Estado (por ejemplo, bcn.cl).")
-    datos = servicios.mcp.firecrawl_scrape(url)
+    with metricas.medir("firecrawl", "pagina"):
+        datos = servicios.mcp.firecrawl_scrape(url)
     texto = _markdown_a_texto(datos.get("markdown") or "")
     if len(texto) < 300:
         raise ErrorLey("La página oficial no trajo el texto de la norma.")
