@@ -60,3 +60,26 @@ node breakout-bot.mjs test
 | `run.mjs` | Orchestrator: dry run / submit |
 | `kit/extracted/` | The event's game engines (unpacked from the kit) |
 | `debug-submit.mjs` | Prints the raw challenge/submit exchange |
+
+## Fast Breakout: beam search over paddle contacts
+
+`engine-fork.mjs` is a cloneable port of the kit's breakout engine (all state in
+one object). `node verify-fork.mjs` checks it is identical to the official engine
+tick by tick (189 871 ticks across 7 seeds). With cloneable state, `search-beam.mjs`
+does an Arkanoid-TAS-style search: each node is the state right after a paddle
+contact; children try every return offset (and which ball to save, and whether to
+chase `multi`/`wide` capsules); branches that lose a ball are dropped; `slow`
+capsules are dodged. Wins are verified with the official replay before saving.
+
+```bash
+node search-beam.mjs seed=<seed> ostep=0.01 beam=2000 w=25 time=200 out=replays/best.json
+node search-beam.mjs seed=<seed> modes=0,1 picks=0,1 eb=150 ostep=0.02 beam=1500 w=25   # multiball seeds
+node analyze-replay.mjs replays/best.json          # timeline: contacts, multiball, slow
+node capsule-seq.mjs <seed>                        # which capsules the first block hits give
+node submit-file.mjs replays/best.json volutus-cl  # verify + submit
+```
+
+Findings: a single ball tops out around 11 hits per 100 ticks, so a ~3 s clear
+(the leaders, 184–205 ticks) needs multiball. Whether that is reachable depends on
+the seed's capsule sequence (`capsule-seq.mjs`). 2026-12-05 seed `2106907977`
+(`life, wide, wide, wide, slow, wide`, no multi): best 510 ticks = 8.500 s (submitted).
