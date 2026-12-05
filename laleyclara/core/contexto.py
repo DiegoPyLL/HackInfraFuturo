@@ -85,7 +85,7 @@ FUENTES = [
 
 
 def _buscar(clave, palabras, fijos, numero):
-    """Prueba "ley 19.628" y, si no hay nada, "ley 19628". Devuelve (resultados, total, variante usada)."""
+    """Prueba "ley 19.628" y, si no hay nada, "ley 19628". Devuelve (resultados, total, total exacto, variante)."""
     herramienta = servicios.mcp.buscar_herramienta("croma", palabras)
     for variante in (f"ley {con_puntos(numero)}", f"ley {numero}"):
         with metricas.medir("croma", f"contexto_{clave}", creditos=1):
@@ -93,8 +93,8 @@ def _buscar(clave, palabras, fijos, numero):
                 "croma", herramienta, {"query": variante, "per_page": POR_FUENTE, **fijos}))
         resultados = (datos or {}).get("results") or []
         if resultados:
-            return resultados, datos.get("total") or len(resultados), variante
-    return [], 0, None
+            return resultados, datos.get("total") or len(resultados), datos.get("total_is_exact") is not False, variante
+    return [], 0, True, None
 
 
 def buscar(doc, fuentes=None):
@@ -110,10 +110,10 @@ def buscar(doc, fuentes=None):
     for clave, nombre, que_es, palabras, fijos, leer in FUENTES:
         if fuentes and clave not in fuentes:
             continue
-        fila = {"clave": clave, "nombre": nombre, "que_es": que_es, "total": 0, "items": [], "error": None}
+        fila = {"clave": clave, "nombre": nombre, "que_es": que_es, "total": 0, "exacto": True, "items": [], "error": None}
         try:
-            resultados, total, _ = _buscar(clave, palabras, fijos, numero)
-            fila.update(total=total, items=[leer(r) for r in resultados[:POR_FUENTE] if isinstance(r, dict)])
+            resultados, total, exacto, _ = _buscar(clave, palabras, fijos, numero)
+            fila.update(total=total, exacto=exacto, items=[leer(r) for r in resultados[:POR_FUENTE] if isinstance(r, dict)])
         except servicios.ServiceError as e:
             fila["error"] = "No respondió. Intenta en un rato."
             print(f"[La Ley Clara] Contexto {clave}: {e}")

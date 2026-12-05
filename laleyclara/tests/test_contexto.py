@@ -48,7 +48,8 @@ def croma(monkeypatch):
         llamadas.append((herramienta, args["query"]))
         if herramienta.startswith("contraloria") and "." in args["query"]:
             return {"results": []}  # Contraloría escribe "Ley 19628": con puntos no encuentra
-        return {"results": RESULTADOS[herramienta], "total": 40}
+        return {"results": RESULTADOS[herramienta], "total": 1000 if herramienta.startswith("pjud") else 40,
+                "total_is_exact": not herramienta.startswith("pjud")}
 
     monkeypatch.setattr(servicios.mcp, "buscar_herramienta", buscar_herramienta)
     monkeypatch.setattr(servicios.mcp, "call", call)
@@ -66,7 +67,8 @@ def test_busca_en_las_cinco_fuentes_y_lee_cada_formato(croma):
     assert por["contraloria"]["items"][0]["titulo"] == "Dictamen E152884/2021"
     assert por["tribunal_constitucional"]["items"][0]["url"] == "https://www.tcchile.cl/x"
     assert por["direccion_trabajo"]["items"] == [] and por["direccion_trabajo"]["total"] == 0
-    assert por["suseso"]["total"] == 40
+    assert por["suseso"]["total"] == 40 and por["suseso"]["exacto"]
+    assert por["corte_suprema"]["total"] == 1000 and not por["corte_suprema"]["exacto"]  # Croma topa el conteo
 
 
 def test_prueba_sin_puntos_solo_si_con_puntos_no_encuentra(croma):
