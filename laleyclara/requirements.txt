@@ -1,0 +1,15 @@
+# Versiones probadas el 06-11-2026. Requiere Python 3.11 o superior.
+streamlit==1.66.1
+pypdf==6.21.4
+python-dotenv==1.2.4
+httpx>=0.27          # paquete hif/ de la raíz
+mcp>=1.28,<2         # sponsors por MCP (hif/mcp.py)
+pyyaml==6.0.3
+Pillow==13.0.0
+pandas==3.1.1       # panel de calidad
+altair==6.3.0       # gráficos del panel de calidad
+Authlib==1.9.5      # login opcional con Google (st.login)
+# Proveedores de IA (basta con el que uses, pero dejarlos todos facilita cambiar)
+anthropic==2.5.0
+openai==3.46.0
+google-genai==2.34.0

@@ -90,7 +90,15 @@ SPECS: dict[str, ServiceSpec] = {
         label="ElevenLabs",
         required=True,
         signup="https://elevenlabs.io/app/settings/api-keys",
-        vars=(Var("ELEVENLABS_API_KEY", "Llave (header xi-api-key)"),),
+        vars=(
+            Var("ELEVENLABS_API_KEY", "Llave (header xi-api-key)"),
+            Var(
+                "ELEVENLABS_VOICE_ID",
+                "Voz para La Ley Clara (vacía: la primera voz en español de la cuenta)",
+                secret=False,
+                required=False,
+            ),
+        ),
     ),
     "wallbit": ServiceSpec(
         label="Wallbit (solo lectura)",
