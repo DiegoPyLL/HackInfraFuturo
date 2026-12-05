@@ -1,0 +1,65 @@
+name: Vigilar leyes
+
+# Una vez al día revisa si cambió la versión vigente de las leyes del catálogo de La Ley Clara (Ley Chile vía Croma,
+# 1 crédito por ley). Si una ley cambió o un PDF guardado quedó atrás, abre o actualiza el issue «Vigilancia de leyes».
+# Necesita el secreto CROMA_API_KEY en el repo; sin él, el workflow no hace nada.
+
+on:
+  schedule:
+    - cron: "30 11 * * *"  # 08:30 en Santiago (verano), después de la actualización diaria de Croma (06:40)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: laleyclara
+    env:
+      CROMA_API_KEY: ${{ secrets.CROMA_API_KEY }}
+    steps:
+      - name: Sin llave de Croma, no hay nada que hacer
+        if: env.CROMA_API_KEY == ''
+        run: echo "Falta el secreto CROMA_API_KEY. Agrégalo en Settings → Secrets and variables → Actions."
+      - uses: actions/checkout@v4
+        if: env.CROMA_API_KEY != ''
+      - uses: actions/setup-python@v5
+        if: env.CROMA_API_KEY != ''
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Estado de la última revisión
+        if: env.CROMA_API_KEY != ''
+        uses: actions/cache@v4
+        with:
+          path: laleyclara/data/vigilancia
+          key: vigilancia-${{ github.run_id }}
+          restore-keys: vigilancia-
+      - name: Instalar dependencias
+        if: env.CROMA_API_KEY != ''
+        run: pip install -r requirements.txt && pip install -e ..
+      - name: Revisar leyes
+        id: revisar
+        if: env.CROMA_API_KEY != ''
+        run: |
+          set +e
+          python scripts/vigilar_leyes.py --markdown informe.md
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - name: Abrir o actualizar el issue
+        if: steps.revisar.outputs.codigo == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          numero=$(gh issue list --state open --search "Vigilancia de leyes in:title" --json number --jq '.[0].number')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body-file informe.md
+          else
+            gh issue create --title "Vigilancia de leyes: hay cambios" --body-file informe.md
+          fi
+      - name: Falló la revisión
+        if: steps.revisar.outputs.codigo == '1'
+        run: exit 1

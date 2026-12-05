@@ -97,6 +97,12 @@ def purgar_versiones_viejas(doc):
                            (doc.get("archivo", ""), version(doc))).rowcount
 
 
+def purgar_documento(archivo):
+    """Borra todas las respuestas guardadas de un documento (la ley cambió). Devuelve cuántas borró."""
+    with _lock, _conexion() as con:
+        return con.execute("DELETE FROM respuestas WHERE documento = ?", (archivo,)).rowcount
+
+
 def estadisticas():
     """Para el panel y la demo: aciertos y fallos de este proceso, y lo guardado en disco."""
     with _lock, _conexion() as con:
