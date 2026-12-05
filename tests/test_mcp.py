@@ -50,7 +50,8 @@ def test_nuestro_servidor_mcp_publica_sus_herramientas(monkeypatch):
     raiz = Path(__file__).resolve().parent.parent
     monkeypatch.setattr(mcp, "servidor", lambda nombre: mcp.Servidor(nombre, (sys.executable, "-m", "hif.servidor_mcp")))
     monkeypatch.chdir(raiz)
-    assert {"consultar_normativa", "verificar_cita", "buscar_norma"} <= set(mcp.herramientas("normativa"))
+    assert {"consultar_normativa", "verificar_cita", "buscar_norma", "investigar_caso",
+            "seguir_investigacion"} <= set(mcp.herramientas("normativa"))
 
 
 def test_verificar_cita_sin_ia(monkeypatch):

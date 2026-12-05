@@ -10,6 +10,10 @@ Herramientas:
 - consultar_normativa: pregunta en lenguaje natural -> respuesta con citas verificadas por código (usa Claude).
 - verificar_cita: comprueba sin IA si un texto está literal en un artículo de una ley chilena. Determinista.
 - buscar_norma: busca normas chilenas en Ley Chile (Croma).
+- investigar_caso: el flujo del #9 (contexto, investigación y entrega) para una situación contada en palabras.
+- seguir_investigacion: una pregunta más sobre una investigación guardada en la bóveda.
+
+La bóveda donde quedan las investigaciones tiene su propio servidor (solo lectura): python -m hif.servidor_boveda
 """
 
 from __future__ import annotations
@@ -19,6 +23,7 @@ from typing import Any, Literal
 from mcp.server.fastmcp import FastMCP
 
 from hif import agente, mcp
+from hif.flujo import ErrorFlujo, Flujo
 from hif.fuentes import Registro
 from hif.verify import verificar_cita as _verificar
 
@@ -72,6 +77,32 @@ def verificar_cita(norm_id: str, articulo: str, texto_citado: str) -> dict[str, 
 def buscar_norma(consulta: str = "", numero: str = "", tipo: str = "") -> str:
     """Busca leyes, códigos, DFL, DL y decretos chilenos en Ley Chile. Devuelve norm_id, nombre, título y si está derogada."""
     return agente.Herramientas(Registro()).buscar_norma(consulta, numero, tipo)
+
+
+@servidor.tool()
+def investigar_caso(relato: str, respuestas: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Investiga la situación de una persona que involucra leyes, derechos, trámites u organismos públicos (Chile por
+    defecto). Si el relato es vago devuelve estado "faltan_datos" con `preguntas`: hazlas a la persona y vuelve a llamar
+    con `respuestas` = [{"ronda": 1, "pregunta": "...", "respuesta": "..."}]. Cuando el caso está claro, busca en fuentes
+    públicas (Firecrawl y Croma por MCP), archiva solo citas literales verificadas en la bóveda y devuelve estado
+    "investigado" con respuesta_corta, puntos y proximos_pasos (cada uno con los hallazgos que lo respaldan), fuentes,
+    preguntas_abiertas, advertencias y el id de la investigación. Tarda de uno a tres minutos y usa Claude.
+    """
+    try:
+        r = Flujo().ejecutar(relato, respuestas or [])
+    except ErrorFlujo as exc:
+        return {"estado": "error", "error": str(exc)}
+    return r.a_dict()
+
+
+@servidor.tool()
+def seguir_investigacion(investigacion: str, pregunta: str) -> dict[str, Any]:
+    """Agrega una pregunta a una investigación guardada (su id, ej. 'inv-20261205-7f3a9c') y la sigue investigando
+    con los hallazgos que ya tenía. Devuelve lo mismo que investigar_caso."""
+    try:
+        return Flujo().investigar(investigacion=investigacion, nueva_pregunta=pregunta).a_dict()
+    except ErrorFlujo as exc:
+        return {"estado": "error", "error": str(exc)}
 
 
 if __name__ == "__main__":

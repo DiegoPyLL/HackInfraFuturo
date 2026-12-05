@@ -160,6 +160,14 @@ El botón flotante con la figura de la persona (borde derecho) abre el panel. Lo
 - **Pruebas:** `python -m pytest tests/test_accesibilidad.py` (paletas, CSS, controles) y `python scripts/probar_accesibilidad.py` (65 comprobaciones en Chromium con IA y voz simuladas: 80/100/150/200 %, 360 px, 0/50/99/100 % de contraste, lectura de la página, pausa, cambio de pestaña, sin soporte). No reemplazan la prueba a mano en Chrome de Android.
 - **Limitaciones:** el Espaciado de lectura de la primera versión del panel se quitó (el panel quedó con lo pedido). En alto contraste, la tabla del panel «Cómo nos va» (`st.dataframe`) conserva los colores de Streamlit. Una opción larga del selector de documentos se recorta con puntos suspensivos cuando la letra es muy grande (el título completo se ve en la tarjeta de abajo). Un `<script>` dentro de `st.html` se pierde si su texto parece contener etiquetas HTML (Streamlit lo limpia con DOMPurify): por eso `voz.incrustar_js` escribe esos `<` como `\u003C`.
 
+## Investiga tu caso (issue #9)
+
+Página aparte (`/investigar`, enlazada arriba en el inicio): la persona cuenta su situación, el agente de contexto pregunta lo que falta, el investigador busca en fuentes oficiales por MCP y la entrega responde con citas verificadas, fuentes y seguimiento. Un secretario cuenta cada paso en voz alta (ElevenLabs o la voz del navegador) y en texto. Los agentes viven en la plantilla (`hif/flujo/`); el detalle y los riesgos, en [docs/FLUJO.md](../docs/FLUJO.md).
+
+- **Pantalla:** `modulos/investigar.py` (la investigación corre en un hilo; una recarga no la corta) y `static/secretario.js` (cola de voz: una frase a la vez, se puede silenciar).
+- **Ensayar sin gastar:** `python scripts/ensayar_investigar.py` abre la app con el flujo simulado de `tests/flujo_simulado.py`.
+- **Pruebas:** `python -m pytest tests/test_investigar.py` (cuadro, preguntas, corrida, resultado, borrar y manipulación, sin red).
+
 ## Cambiar el documento (para la demo)
 
 Documento cargado hoy: **Ley 21.801**, que prohíbe y regula el uso de celulares en establecimientos educacionales. Es el PDF oficial exportado desde la BCN (https://bcn.cl/122kkM, 4 páginas). El ejemplo ficticio está comentado en el catálogo; descoméntalo solo para desarrollo.
@@ -189,7 +197,7 @@ core/citas.py              verificación literal de citas
 core/filtro.py             filtro de alcance y segunda revisión con IA
 core/jueza.py              IA «jueza» opcional: bloquea respuestas sin respaldo (LLM_JUEZA=1)
 core/cuentas.py            cuenta opcional: identificador seudónimo y conteos de uso (SQLite)
-modulos/                   explicame.py, verifica.py, transparencia.py, comun.py, voz.py (lectura en voz alta), cuenta.py (login y topes), faq.py (dudas comunes en Explícame)
+modulos/                   explicame.py, verifica.py, transparencia.py, comun.py, voz.py (lectura en voz alta), cuenta.py (login y topes), faq.py (dudas comunes en Explícame), investigar.py (flujo de agentes del #9)
 config/transparencia.yaml  ley, plazos, pasos, portal y plantilla (marcados VERIFICAR)
 .streamlit/config.toml     tokens de tema (colores, fuentes, radios); sin telemetría
 static/                    estilo.css, accesibilidad.js, voz.js, dictado.js, logo, favicon y fuentes autoalojadas

@@ -683,3 +683,45 @@ html[data-fc-contraste] .fc-pie { border-top-width: 2px; }
 .fc-excepciones-nota { margin: .625rem 0 0; font-size: calc(.8125rem * var(--fc-escala-texto)); color: var(--fc-excepcion-titulo, #713F12); }
 html[data-fc-contraste] .fc-excepciones { background-color: var(--fc-resaltador); border-color: var(--fc-borde); --fc-excepcion-texto: var(--fc-resaltador-texto); --fc-excepcion-titulo: var(--fc-resaltador-texto); }
 html[data-fc-contraste] .fc-excepciones-titulo, html[data-fc-contraste] .fc-excepciones-nota { color: var(--fc-resaltador-texto) !important; }
+
+/* ==========================================================================
+   Investiga tu caso (#9): entrada desde el inicio, secretario, respuesta, fuentes y mapa.
+   Mismos tokens: la menta sigue siendo solo del texto literal (las citas de los hallazgos).
+   ========================================================================== */
+.st-key-fc-entrada-investigar [data-testid="stPageLink-NavLink"] {
+  border: 2px solid var(--fc-tinta) !important;
+  border-radius: .75rem;
+  background-color: var(--fc-superficie) !important;
+  padding: .75rem 1rem;
+  min-height: 44px;
+}
+.st-key-fc-entrada-investigar [data-testid="stPageLink-NavLink"] p { font-weight: 700; color: var(--fc-tinta) !important; }
+.st-key-fc-tarjeta-secretario { padding: 1rem 1.125rem; }
+.fc-secretario { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem 1rem; }
+.fc-secretario-avatar { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--fc-tinta);
+  -webkit-mask: none; position: relative; }
+.fc-secretario-avatar::after { content: ""; position: absolute; inset: .7rem; background-color: var(--fc-superficie);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10v4h4l5 4V6L7 10H3z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10v4h4l5 4V6L7 10H3z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fc-secretario[data-estado="hablando"] .fc-secretario-avatar { box-shadow: 0 0 0 4px var(--fc-campo), 0 0 0 6px var(--fc-accion);
+  animation: fc-latido 1.2s ease-in-out infinite; }
+.fc-secretario-cuerpo { flex: 1 1 16rem; min-width: 0; }
+.fc-secretario-cuerpo .fc-antetitulo { margin: 0; }
+.fc-secretario-texto { margin: .125rem 0 0; font-size: calc(1.125rem * var(--fc-escala-texto)); line-height: 1.5;
+  color: var(--fc-texto) !important; }
+.fc-secretario button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1rem;
+  border-radius: .5rem; border: 1px solid var(--fc-tinta); background: var(--fc-superficie); color: var(--fc-tinta);
+  font: inherit; font-weight: 700; cursor: pointer; }
+.fc-secretario button:hover { background: var(--fc-campo); }
+.fc-secretario button[aria-pressed="true"] { background: var(--fc-campo); }
+.fc-respuesta-corta { margin: .25rem 0 .75rem; font-size: calc(1.25rem * var(--fc-escala-titulo)); font-weight: 700;
+  line-height: 1.45; color: var(--fc-texto) !important; }
+.fc-antetitulo--seccion { margin-top: 1.25rem; }
+.fc-fuentes { list-style: none; margin: 0 0 1rem !important; padding: 0 !important; display: grid; gap: .5rem; }
+.fc-fuentes li { margin: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; padding: .625rem .875rem;
+  background: var(--fc-superficie); border: 1px solid var(--fc-borde); border-radius: .75rem; }
+.fc-fuentes a { font-weight: 700; color: var(--fc-accion) !important; }
+.fc-fuente-meta { width: 100%; font-size: calc(.8125rem * var(--fc-escala-texto)); color: var(--fc-texto-2) !important; }
+.fc-grafo-lista { margin: .5rem 0 0; font-size: calc(.875rem * var(--fc-escala-texto)); color: var(--fc-texto-2) !important; }
+@media (prefers-reduced-motion: reduce) { .fc-secretario[data-estado="hablando"] .fc-secretario-avatar { animation: none; } }
+@media (max-width: 480px) { .fc-secretario button { width: 100%; justify-content: center; } }

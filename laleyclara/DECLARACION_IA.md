@@ -72,6 +72,14 @@ Política de retención de datos del proveedor elegido (Anthropic, API comercial
 - **Prompt injection:** Firecrawl solo lee dominios oficiales del Estado. Cualquier otra página se rechaza antes de llamarlo.
 - **Normas muy largas:** se cargan hasta ~350 mil caracteres; si se recorta, la pantalla lo avisa.
 
+## 5f. Investiga tu caso (flujo de agentes, issue #9)
+
+- **Qué hace:** cuatro agentes con Claude (`hif/flujo/`): contexto (entiende el caso y pregunta lo que falta), investigador (busca y lee fuentes), entrega (escribe el resultado) y secretario (cuenta cada paso en voz alta). Modelos: Claude Opus 5.5 razona y Claude Haiku 5.5 narra; se cambian con `HIF_MODELO_*`.
+- **Qué se envía:** a Anthropic, el relato y las respuestas de la persona, después de ocultar RUT, correos y teléfonos. A Firecrawl, las búsquedas que arma el investigador y las direcciones que decide leer. A Croma, búsquedas de normas. A ElevenLabs, solo las frases del secretario (nunca el relato).
+- **Qué se guarda:** la investigación queda en `data/boveda/` (fuera del repo) en Markdown: el caso reformulado por la IA (sin el relato original), las preguntas, las páginas leídas (públicas) y los hallazgos. Se descarga o se borra desde la pantalla.
+- **Controles en el código:** el agente de contexto no tiene herramientas y responde con un JSON de forma fija; un hallazgo solo se archiva si su texto está literal en una página que se leyó en esa investigación; toda cifra de la respuesta tiene que estar en los hallazgos que cita; las páginas que no son de dominios oficiales quedan marcadas como fuente no oficial.
+- **Prompt injection:** a diferencia de «Buscar otra ley», el investigador puede leer páginas no oficiales (marcadas). Su texto llega como dato dentro de etiquetas que no puede cerrar, y el investigador no tiene herramientas que envíen nada a terceros ni escriban fuera de la bóveda.
+
 ## 5d. Cuenta opcional
 
 - **Estado actual:** se puede entrar con Google en local, probado el 06-11-2026 con una cuenta. A Google solo se le pide la identidad (`scope=openid`), no el correo ni el nombre. También existe un modo demostración (`AUTH_MOCK=1`), que simula el login, no contacta a ningún proveedor y lo avisa en pantalla. Sin esta configuración no hay login.

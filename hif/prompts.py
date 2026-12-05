@@ -34,3 +34,24 @@ def system(*modos_activos: str) -> list[dict]:
 def version(*modos_activos: str) -> str:
     """Huella del prompt para registrar con qué instrucciones salió cada respuesta."""
     return "p-" + hashlib.sha256(texto(*modos_activos).encode()).hexdigest()[:8]
+
+
+# ---------- agentes del flujo (#9): prompts/flujo/caja.md va siempre primero ----------
+
+FLUJO = CARPETA / "flujo"
+
+
+def texto_agente(nombre: str) -> str:
+    ruta = FLUJO / f"{nombre}.md"
+    if nombre == "caja" or not ruta.is_file():
+        raise ValueError(f"agente desconocido: {nombre}")
+    return (FLUJO / "caja.md").read_text(encoding="utf-8").strip() + "\n\n" + ruta.read_text(encoding="utf-8").strip()
+
+
+def agente(nombre: str) -> list[dict]:
+    """System prompt de un agente del flujo, con breakpoint de caché (no varía entre llamadas)."""
+    return [{"type": "text", "text": texto_agente(nombre), "cache_control": {"type": "ephemeral"}}]
+
+
+def version_agente(nombre: str) -> str:
+    return "p-" + hashlib.sha256(texto_agente(nombre).encode()).hexdigest()[:8]
