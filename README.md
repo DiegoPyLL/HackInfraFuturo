@@ -8,6 +8,8 @@ Base para el agente que vamos a presentar en [Hack Infra Futuro](https://hackinf
 
 4. **La app: [La Ley Clara](laleyclara/)** (antes Fuente Clara), montada sobre esta plantilla. Explica cualquier ley chilena en lenguaje claro con citas verificadas por código, compara cadenas y posts con el texto oficial y prepara solicitudes de transparencia.
 
+Links del evento, APIs y herramientas: [docs/LINKS.md](docs/LINKS.md). Skills de Claude Code del equipo (`/interview`, `/ste`, `/codex`…): [.claude/skills/](.claude/skills/README.md).
+
 El agente (loop de herramientas y demo) es lo siguiente. El fine-tuning de un modelo propio está en el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2).
 
 ## Setup
