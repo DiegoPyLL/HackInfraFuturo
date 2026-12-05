@@ -10,7 +10,7 @@ import streamlit as st
 
 from core import documento, ley_chile
 from core.llm import ErrorLLM, cadena
-from modulos import accesibilidad, buscar_ley, cuenta, explicame, panel, transparencia, verifica
+from modulos import accesibilidad, buscar_ley, contexto, cuenta, explicame, panel, transparencia, verifica
 from modulos.comun import PESTANAS, STATIC, enlace_fuente, estilos, logo
 
 st.set_page_config(page_title="La Ley Clara", page_icon=str(STATIC / "favicon.svg"), layout="centered")
@@ -76,6 +76,8 @@ def inicio():
                    "revisa el texto oficial.", icon=":material/content_cut:")
     st.info("**Esta herramienta usa inteligencia artificial.** Puede equivocarse: revisa el texto oficial y decide tú.",
             icon=":material/smart_toy:")
+
+    contexto.render(doc)  # fallos y dictámenes sobre la ley, solo si la persona los pide
 
     tab1, tab2, tab3 = st.tabs(PESTANAS, key="pestana", on_change="rerun")
     with tab1:
