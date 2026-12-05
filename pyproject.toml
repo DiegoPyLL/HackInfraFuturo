@@ -8,6 +8,7 @@ dependencies = [
     "anthropic>=1.0",
     "httpx>=0.27",
     "python-dotenv>=1.0",
+    "mcp>=1.28,<2",  # cliente MCP de los sponsors (hif/mcp.py)
 ]
 
 [project.optional-dependencies]

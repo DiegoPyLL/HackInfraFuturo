@@ -1,0 +1,107 @@
+# Documentos disponibles en la app. Solo aparecen los registrados aquí, con su fuente oficial.
+# El primero de la lista es el que se abre por defecto.
+#
+# Campos opcionales:
+#   perfiles: opciones de "Qué cambia para ti" (por defecto: Estudiante, Trabajador/a, Adulto mayor)
+#   ejemplos: textos de ejemplo que se muestran dentro de cada campo
+#   trata_de: de qué trata el documento, en una frase. Se usa en «Estás leyendo la ley que trata de …»
+
+documentos:
+  - archivo: ley_21801_celulares_en_colegios.pdf
+    titulo: "Ley 21.801 · Prohíbe y regula el uso de celulares en los colegios"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 11-feb-2026)"
+    fuente_url: "https://bcn.cl/122kkM"
+    ficticio: false
+    trata_de: "el uso de celulares en los colegios"
+    perfiles: ["Estudiante", "Apoderado/a", "Docente"]
+    ejemplos:
+      pregunta: "¿Puedo usar el celular en el recreo si estoy en la media?"
+      afirmacion: "«Desde marzo los profes sí pueden usar el celular en clases, pero los alumnos no»"
+      duda: "¿Cuántos colegios actualizaron su reglamento interno antes del 30 de junio de 2026?"
+
+  # Leyes subidas por Max (commits 6be912e y 2760315). Título, versión y enlace salen del encabezado de cada PDF de la BCN.
+  # Sin perfiles ni ejemplos propios: la app usa los que trae por defecto.
+  # Ojo: las de Datos personales, Transparencia y Consumidor traen "Fin Vigencia: 30-NOV-2026"; después hay que bajar la versión nueva.
+  - archivo: LEY-19628_28-AGO-1999.pdf
+    titulo: "Ley 19.628 · Sobre protección de la vida privada (datos personales)"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 09-may-2023)"
+    fuente_url: "https://bcn.cl/3a0ih"
+    ficticio: false
+    trata_de: "la protección de la vida privada y de los datos personales"
+    ejemplos:
+      pregunta: "¿Puedo pedir que eliminen mis datos?"
+
+  - archivo: LEY-19880_29-MAY-2003.pdf
+    titulo: "Ley 19.880 · Bases de los procedimientos administrativos de los órganos del Estado"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 01-nov-2026)"
+    fuente_url: "https://bcn.cl/pYxskj"
+    ficticio: false
+    trata_de: "los procedimientos administrativos de los órganos de la Administración del Estado"
+    ejemplos:
+      pregunta: "¿Cuánto puede durar un trámite administrativo?"
+
+  - archivo: LEY-20285_20-AGO-2008.pdf
+    titulo: "Ley 20.285 · Sobre acceso a la información pública"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 11-jul-2025)"
+    fuente_url: "https://bcn.cl/gPKjtt"
+    ficticio: false
+    trata_de: "la transparencia de la función pública y el acceso a la información del Estado"
+    ejemplos:
+      pregunta: "¿Cuánto tiempo tienen para responder mi solicitud?"
+
+  - archivo: Ley-20720_09-ENE-2014.pdf
+    titulo: "Ley 20.720 · Reorganización y liquidación de empresas y personas"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 30-dic-2023)"
+    fuente_url: "https://bcn.cl/3l2cz"
+    ficticio: false
+    trata_de: "la reorganización y liquidación de empresas y personas"
+    ejemplos:
+      pregunta: "¿Quién puede pedir la renegociación de sus deudas?"
+
+  - archivo: Ley-21643_15-ENE-2024.pdf
+    titulo: "Ley 21.643 · Ley Karin: acoso laboral, sexual y violencia en el trabajo"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 03-ene-2025)"
+    fuente_url: "https://bcn.cl/yRoHSk"
+    ficticio: false
+    trata_de: "la prevención, investigación y sanción del acoso laboral, sexual o de violencia en el trabajo"
+    ejemplos:
+      pregunta: "¿Qué pasa si presento una denuncia en mi trabajo?"
+
+  - archivo: Ley-21663_08-ABR-2024.pdf
+    titulo: "Ley 21.663 · Ley marco de ciberseguridad"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 01-mar-2025)"
+    fuente_url: "https://bcn.cl/ZuSFox"
+    ficticio: false
+    trata_de: "la institucionalidad, los principios y las normas generales de ciberseguridad"
+
+  - archivo: Decreto-con Fuerza de Ley-3_31-MAY-2021.pdf
+    titulo: "Ley 19.496 · Protección de los derechos de los consumidores (texto refundido, DFL 3 de 2019)"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 11-jul-2025)"
+    fuente_url: "https://bcn.cl/sG7L2q"
+    ficticio: false
+    trata_de: "la protección de los derechos de los consumidores"
+    ejemplos:
+      pregunta: "¿Puedo arrepentirme de una compra por internet?"
+
+  # Ley sobre cómo funciona el sistema de partidos, no sobre un partido en particular.
+  - archivo: Decreto-con Fuerza de Ley-4_06-SEP-2017.pdf
+    titulo: "Ley 18.603 · Orgánica constitucional de los partidos políticos (texto refundido, DFL 4 de 2017)"
+    fuente_nombre: "Biblioteca del Congreso Nacional · Ley Chile (versión del 16-feb-2021)"
+    fuente_url: "https://bcn.cl/3ldan"
+    ficticio: false
+    trata_de: "la constitución, organización y funcionamiento de los partidos políticos"
+    ejemplos:
+      pregunta: "¿Quién puede afiliarse a un partido?"
+
+  # Documento inventado, solo para desarrollo. Descoméntalo si necesitas probar el flujo
+  # con un documento que no sea oficial; no debe aparecer en la demo.
+  # - archivo: EJEMPLO_FICTICIO_tarjeta_muevete.txt
+  #   titulo: "EJEMPLO FICTICIO · Proyecto de ley que crea la Tarjeta «Muévete»"
+  #   fuente_nombre: "Documento inventado para pruebas (no es una fuente oficial)"
+  #   fuente_url: ""
+  #   ficticio: true
+  #   trata_de: "una tarjeta de descuento en el transporte público"
+  #   ejemplos:
+  #     pregunta: "¿Cuánto pagan los estudiantes?"
+  #     afirmacion: "«Con esta ley los estudiantes pierden el pase en vacaciones»"
+  #     duda: "¿Cuántas personas recibirán la tarjeta el primer año?"
