@@ -57,7 +57,8 @@ def render(doc):
                 continue
             if not f["items"]:
                 continue
-            total = f" · {f['total']:,} en total".replace(",", ".") if f["total"] > len(f["items"]) else ""
+            cuantos = f"{f['total']:,}".replace(",", ".")
+            total = (f" · {cuantos} en total" if f.get("exacto", True) else f" · más de {cuantos}")                 if f["total"] > len(f["items"]) else ""
             st.html(f'<section class="fc-contexto"><p class="fc-antetitulo">{escape(f["nombre"])}</p>'
                     f'<p class="fc-contexto-que">{escape(f["que_es"])}{escape(total)}</p>'
                     f'<ul class="fc-contexto-lista">{"".join(_item(it) for it in f["items"])}</ul></section>')
