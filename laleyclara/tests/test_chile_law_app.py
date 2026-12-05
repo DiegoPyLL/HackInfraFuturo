@@ -78,18 +78,27 @@ def test_via_mcp_y_respaldo_directo(monkeypatch):
     assert ley_chile.cargar(CODIGO)["origen"] == "chile-law (directo)"  # el Código está precargado: no necesita red
 
 
-def test_el_catalogo_trae_el_codigo_como_predeterminado():
-    codigo = next(d for d in documento.listar() if d["archivo"] == CODIGO)
-    assert codigo["predeterminado"] and ley_chile.es_externa(CODIGO)
+def test_el_catalogo_trae_la_lguc_como_predeterminada_y_el_codigo():
+    docs = {d["archivo"]: d for d in documento.listar()}
+    assert docs["ley:13560"]["predeterminado"] and not docs[CODIGO].get("predeterminado")
+    assert ley_chile.es_externa("ley:13560") and docs["ley:13560"]["perfiles"][0] == "Vecino/a"
 
 
-def test_la_app_abre_el_codigo_y_muestra_la_advertencia(monkeypatch):
+def test_la_lguc_trae_los_transitorios_de_aportes_al_espacio_publico():
+    lguc = ley_chile.cargar_ley("13560", "ley:13560")
+    assert lguc["titulo"] == "Ley General de Urbanismo y Construcciones · DFL 458 de 1975"
+    assert "Ley 20.958 · Artículo tercero transitorio" in lguc["relacionados"]["Artículo 179"]
+    elegidos = {f["articulo"] for f in documento.extracto(lguc, "¿Qué tiene que aportar al espacio público un proyecto inmobiliario?")}
+    assert {"Artículo 175", "Artículo 179", "Ley 20.958 · Artículo tercero transitorio"} <= elegidos
+
+
+def test_la_app_abre_la_lguc_y_muestra_la_advertencia(monkeypatch):
     from pathlib import Path
 
     from streamlit.testing.v1 import AppTest
     monkeypatch.setenv("DOCUMENTO_PREDETERMINADO", "1")
     at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60).run()
     assert not at.exception
-    assert at.selectbox[0].value == "Código del Trabajo · DFL 1 de 2002 (texto refundido)"
+    assert at.selectbox[0].value == "Ley General de Urbanismo y Construcciones · DFL 458 de 1975"
     assert any("Sobre esta fuente" in str(w.proto) for w in at.warning)
     assert any("chile-law" in str(h.proto) for h in at.get("html"))

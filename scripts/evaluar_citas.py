@@ -4,7 +4,7 @@
     python scripts/evaluar_citas.py --si         # corre las 20 preguntas en las dos condiciones (gasta tokens y créditos)
     python scripts/evaluar_citas.py --si --n 3   # solo las 3 primeras, para probar
 
-Las mismas preguntas laborales (tests/casos_laborales.json) a Claude en dos condiciones:
+Las mismas preguntas (tests/casos_urbanos.json por defecto, o --casos laborales) a Claude en dos condiciones:
 - **solo**: sin herramientas, responde con lo que sabe y entrega sus citas;
 - **chile-law**: con las herramientas de nuestro MCP (buscar, leer, buscar artículos, verificar cita), ejecutadas en este
   proceso con el mismo código que sirve el MCP público.
@@ -36,7 +36,7 @@ os.environ.setdefault("MCP_TOPE_CREDITOS", "2000")
 from hif import agente, servidor_mcp  # noqa: E402
 from hif.normativa import verificacion  # noqa: E402
 
-CASOS = RAIZ / "tests" / "casos_laborales.json"
+CASOS = {"laborales": RAIZ / "tests" / "casos_laborales.json", "urbanos": RAIZ / "tests" / "casos_urbanos.json"}
 SALIDA_MD = RAIZ / "docs" / "EVALUACION.md"
 SALIDA_JSON = RAIZ / "docs" / "evaluacion" / "resultados.json"
 MODELO = agente.MODELO
@@ -58,10 +58,10 @@ FORMATO = {"type": "json_schema", "schema": {
     }}}
 
 SISTEMA = {
-    "solo": ("Eres un asistente legal chileno. Responde la pregunta sobre derecho laboral chileno vigente hoy "
+    "solo": ("Eres un asistente legal chileno. Responde la pregunta sobre derecho chileno vigente hoy "
              "(diciembre de 2026). Respalda cada afirmación con citas LITERALES del texto legal: ley, artículo y el "
              "texto exacto (8 a 60 palabras). Si no recuerdas el texto exacto, no inventes la cita."),
-    "chile-law": (servidor_mcp.INSTRUCCIONES + "\n\nResponde la pregunta sobre derecho laboral chileno vigente hoy "
+    "chile-law": (servidor_mcp.INSTRUCCIONES + "\n\nResponde la pregunta sobre derecho chileno vigente hoy "
                   "(diciembre de 2026). Usa las herramientas para leer el texto oficial. Respalda cada afirmación con "
                   "citas LITERALES (8 a 60 palabras) que hayas comprobado con verify_citation."),
 }
@@ -213,7 +213,7 @@ def resumir(corridas: list[dict], condicion: str) -> dict:
     }
 
 
-def informe(resumenes: list[dict], corridas: list[dict], fecha: str) -> str:
+def informe(resumenes: list[dict], corridas: list[dict], fecha: str, casos: str = "urbanos") -> str:
     solo = next((r for r in resumenes if r["condicion"] == "solo"), None)
     con = next((r for r in resumenes if r["condicion"] == "chile-law"), None)
     filas = [("Citas entregadas", "citas"), ("Citas por respuesta", "citas_por_respuesta"),
@@ -225,8 +225,8 @@ def informe(resumenes: list[dict], corridas: list[dict], fecha: str) -> str:
              ("Costo total (USD)", "costo_usd"), ("Segundos por respuesta", "segundos_promedio"),
              ("Preguntas con error", "errores")]
     lineas = [f"# Evaluación: citas legales de Claude solo vs. Claude + chile-law\n",
-              f"Corrida del {fecha} · {solo['preguntas'] if solo else con['preguntas']} preguntas laborales "
-              f"([tests/casos_laborales.json](../tests/casos_laborales.json)) · modelo `{MODELO}`, effort `{EFFORT}` · "
+              f"Corrida del {fecha} · {solo['preguntas'] if solo else con['preguntas']} preguntas {casos} "
+              f"([tests/casos_{casos}.json](../tests/casos_{casos}.json)) · modelo `{MODELO}`, effort `{EFFORT}` · "
               "script [scripts/evaluar_citas.py](../scripts/evaluar_citas.py).\n",
               "Cada cita se verificó con `verify_citation` (determinista, contra el texto oficial): sin juez de IA.\n"]
     if solo and con:
@@ -261,8 +261,10 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--si", action="store_true", help="correr de verdad (gasta tokens de Claude y créditos de Croma)")
     p.add_argument("--n", type=int, default=0, help="solo las primeras N preguntas")
+    p.add_argument("--casos", choices=sorted(CASOS), default="urbanos",
+                   help="set de preguntas: urbanos (track Sociedad, Ciudades y Territorio) o laborales")
     args = p.parse_args()
-    casos = json.loads(CASOS.read_text(encoding="utf-8"))["casos"]
+    casos = json.loads(CASOS[args.casos].read_text(encoding="utf-8"))["casos"]
     casos = casos[: args.n] if args.n else casos
     print(f"{len(casos)} preguntas × 2 condiciones con {MODELO} (effort {EFFORT}). Estimado: USD "
           f"{0.02 * len(casos):.1f}–{0.06 * len(casos):.1f} (solo) + {0.25 * len(casos):.1f}–{0.6 * len(casos):.1f} (chile-law), "
@@ -274,9 +276,9 @@ def main() -> int:
     resultado = evaluar(cliente, casos)
     fecha = time.strftime("%Y-%m-%d %H:%M")
     SALIDA_JSON.parent.mkdir(parents=True, exist_ok=True)
-    SALIDA_JSON.write_text(json.dumps({"fecha": fecha, "modelo": MODELO, "effort": EFFORT, **resultado},
+    SALIDA_JSON.write_text(json.dumps({"fecha": fecha, "modelo": MODELO, "effort": EFFORT, "casos": args.casos, **resultado},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
-    SALIDA_MD.write_text(informe(resultado["resumen"], resultado["corridas"], fecha), encoding="utf-8")
+    SALIDA_MD.write_text(informe(resultado["resumen"], resultado["corridas"], fecha, args.casos), encoding="utf-8")
     print("\n" + json.dumps(resultado["resumen"], ensure_ascii=False, indent=1))
     print(f"\nEscrito {SALIDA_MD} y {SALIDA_JSON}")
     return 0
