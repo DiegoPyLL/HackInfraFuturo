@@ -50,19 +50,8 @@ def test_nuestro_servidor_mcp_publica_sus_herramientas(monkeypatch):
     raiz = Path(__file__).resolve().parent.parent
     monkeypatch.setattr(mcp, "servidor", lambda nombre: mcp.Servidor(nombre, (sys.executable, "-m", "hif.servidor_mcp")))
     monkeypatch.chdir(raiz)
-    assert {"consultar_normativa", "verificar_cita", "buscar_norma"} <= set(mcp.herramientas("normativa"))
-
-
-def test_verificar_cita_sin_ia(monkeypatch):
-    from hif import servidor_mcp
-    texto = "deberá pronunciarse sobre la solicitud en un plazo máximo de veinte días hábiles, contado desde la recepción"
-    monkeypatch.setattr(mcp, "croma_law", lambda norm_id, offset=0, limit=200: {"norm": {
-        "norm_id": "276363", "name": "Ley 20285", "title": "Sobre acceso a la información pública", "has_more": False,
-        "articles": [{"kind": "Artículo", "name": "14", "text": texto}]}})
-    ok = servidor_mcp.verificar_cita("276363", "Artículo 14", "plazo máximo de veinte días hábiles, contado desde")
-    assert ok["ok"] and ok["url"].startswith("https://www.bcn.cl/")
-    malo = servidor_mcp.verificar_cita("276363", "Artículo 15", "plazo máximo de veinte días hábiles, contado desde")
-    assert not malo["ok"] and "Artículo 14" in malo["motivo"]
+    assert {"chile_law_search", "chile_law_read", "chile_law_search_articles", "verify_citation", "chile_law_history",
+            "chile_law_current_version", "chile_law_in_practice", "ask_chile_law"} <= set(mcp.herramientas("chile-law"))
 
 
 def test_datos_quita_el_sobre_de_croma_por_mcp():

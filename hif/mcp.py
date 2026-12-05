@@ -24,6 +24,7 @@ import re
 import shutil
 import threading
 import uuid
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -155,6 +156,7 @@ class _Hub:
 
 
 _hub: _Hub | None = None
+llamadas: Counter[str] = Counter()  # llamadas exitosas por servidor y por herramienta (presupuesto del MCP propio)
 _candado = threading.Lock()
 
 
@@ -200,6 +202,8 @@ def call(nombre: str, herramienta: str, args: dict[str, Any] | None = None):
         raise ServiceError(nombre, f"MCP {herramienta}: {exc}") from exc
     if getattr(r, "isError", False):
         raise ServiceError(nombre, f"MCP {herramienta}: {texto(r)[:300]}")
+    llamadas[nombre] += 1
+    llamadas[f"{nombre}:{herramienta}"] += 1
     return r
 
 
