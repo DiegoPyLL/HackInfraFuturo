@@ -63,3 +63,13 @@ def test_verificar_cita_sin_ia(monkeypatch):
     assert ok["ok"] and ok["url"].startswith("https://www.bcn.cl/")
     malo = servidor_mcp.verificar_cita("276363", "Artículo 15", "plazo máximo de veinte días hábiles, contado desde")
     assert not malo["ok"] and "Artículo 14" in malo["motivo"]
+
+
+def test_datos_quita_el_sobre_de_croma_por_mcp():
+    """Croma responde por MCP {status, data, cache_hit}: sin quitar ese sobre, toda búsqueda parecía vacía."""
+    from types import SimpleNamespace
+    sobre = {"status": "completed", "cache_hit": False, "data": {"total": 187, "results": [{"id": "D509N26"}]}}
+    assert mcp.datos(SimpleNamespace(structuredContent=sobre)) == {"total": 187, "results": [{"id": "D509N26"}]}
+    assert mcp.datos(SimpleNamespace(structuredContent={"data": {"norm": {"norm_id": "1"}}})) == {"norm": {"norm_id": "1"}}
+    contenido = {"status": "ok", "results": []}  # un resultado con "status" propio no se toca
+    assert mcp.datos(SimpleNamespace(structuredContent=contenido)) == contenido
