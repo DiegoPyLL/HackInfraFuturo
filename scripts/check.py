@@ -1,6 +1,7 @@
 """Valida cada llave y muestra su estado y los créditos restantes.
 
-No gasta créditos, salvo 1 de Croma (su búsqueda más barata).
+No gasta créditos, salvo 1 de Croma (su búsqueda más barata) y una respuesta de 1 token
+de Mistral (~USD 0,000003), porque su lista de modelos no detecta el modo gratis.
 Sale con código 1 si algún servicio obligatorio no está OK.
 
 Uso:

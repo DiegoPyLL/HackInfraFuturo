@@ -60,6 +60,21 @@ SPECS: dict[str, ServiceSpec] = {
             ),
         ),
     ),
+    "mistral": ServiceSpec(
+        label="Mistral AI",
+        required=False,
+        signup="https://console.mistral.ai/api-keys",
+        vars=(
+            Var("MISTRAL_API_KEY", "Llave de la API de Mistral (Authorization: Bearer)"),
+            Var(
+                "MISTRAL_MODEL",
+                "Modelo por defecto (mistral-small-latest, mistral-medium-latest, mistral-large-latest…)",
+                secret=False,
+                required=False,
+                default="mistral-small-latest",
+            ),
+        ),
+    ),
     "payku": ServiceSpec(
         label="Payku",
         required=True,
