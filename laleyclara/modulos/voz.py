@@ -21,6 +21,9 @@ from pathlib import Path
 
 import streamlit as st
 
+from core import voz_natural
+from core.citas import donde
+
 JS = Path(__file__).resolve().parents[1] / "static" / "voz.js"
 JS_DICTADO = Path(__file__).resolve().parents[1] / "static" / "dictado.js"
 
@@ -66,7 +69,7 @@ def _citas(citas):
     partes = []
     for c in citas or []:
         if c.get("verificada"):
-            partes.append(f"Cita del {limpiar(c['articulo'])}, página {c['pagina']}. El documento dice: "
+            partes.append(f"Cita del {limpiar(donde(c, ', '))}. El documento dice: "
                           f"{_termina(limpiar(c['texto_literal']))}")
     return partes
 
@@ -144,6 +147,29 @@ def boton_escuchar(texto, key=None):
     texto = limpiar(texto)
     if texto:
         st.html(_html(texto, key), unsafe_allow_javascript=True)
+        if voz_natural.disponible():
+            _voz_natural(texto, key)
+
+
+# ---------- voz natural con ElevenLabs (opcional) ----------
+
+@st.cache_data(show_spinner="Preparando la voz…", max_entries=64)
+def _audio(texto):
+    return voz_natural.sintetizar(texto)  # la caché evita pagar dos veces la misma lectura
+
+
+def _voz_natural(texto, key):
+    """Botón «Escuchar con voz natural»: el texto va a ElevenLabs y vuelve un audio con controles propios del navegador."""
+    clave = "fc-voz-natural-" + hashlib.sha1(f"{key or ''}|{texto}".encode("utf-8")).hexdigest()[:12]
+    if st.button("Escuchar con voz natural", key=clave, icon=":material/graphic_eq:",
+                 help="Usa ElevenLabs. El texto de la respuesta se envía a ElevenLabs; no guardamos el audio."):
+        try:
+            st.session_state[clave + "-audio"] = _audio(texto)
+        except voz_natural.ErrorVoz:
+            st.warning("La voz natural no está disponible ahora. Usa «Escuchar respuesta».", icon=":material/volume_off:")
+    audio = st.session_state.get(clave + "-audio")
+    if audio:
+        st.audio(audio, format="audio/mpeg", autoplay=True)
 
 
 # ---------- lector de página completa ----------
@@ -173,6 +199,34 @@ def _html_dictado(destino):
             f'<p class="fc-dictado-aviso">Usa la voz de tu navegador: en Chrome, el audio pasa por Google. '
             f'Nosotros no lo guardamos.</p></div>'
             f'<script>{incrustar_js(JS_DICTADO.read_text(encoding="utf-8"))}</script>')
+
+
+def _transcribir(campo, maximo):
+    audio = st.session_state.get(f"fc-audio-{campo}")
+    if audio is None:
+        return
+    try:
+        texto = voz_natural.transcribir(audio.getvalue(), getattr(audio, "name", None) or "dictado.wav")
+    except voz_natural.ErrorVoz as e:
+        st.session_state[f"fc-audio-error-{campo}"] = f"{e} Escribe la pregunta o usa «Dictar con el micrófono»."
+        return
+    if texto:
+        st.session_state[campo] = texto[:maximo]
+
+
+def dictar_natural(campo, etiqueta, maximo=500):
+    """Grabador de ElevenLabs (Scribe) para el campo con key `campo`. Va FUERA de los st.form: necesita on_change.
+
+    La transcripción reemplaza el contenido del campo y la persona la revisa antes de enviar. No hace nada sin llave.
+    """
+    if not voz_natural.disponible():
+        return
+    st.audio_input(f"Dictar «{etiqueta}» con voz natural", key=f"fc-audio-{campo}", on_change=_transcribir,
+                   args=(campo, maximo), help="Graba, y el texto aparece en el campo para que lo revises.")
+    st.caption("El audio se envía a ElevenLabs para transcribirlo. No lo guardamos. No digas datos personales.")
+    error = st.session_state.pop(f"fc-audio-error-{campo}", None)
+    if error:
+        st.warning(error, icon=":material/mic_off:")
 
 
 def boton_dictar(destino):

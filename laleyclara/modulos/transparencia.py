@@ -48,6 +48,7 @@ def render(doc):
                "¿El documento no responde tu duda? Te ayudamos a preparar una solicitud de transparencia.")
     with st.container(border=True, key="fc-tarjeta-duda"):
         ejemplo = (doc.get("ejemplos") or {}).get("duda", "¿Cuántas personas se verán beneficiadas?")
+        voz.dictar_natural("duda_estado", "Tu duda", 500)
         duda = st.text_area("Tu duda", key="duda_estado", max_chars=500, placeholder=f"Ej: {ejemplo}")
         voz.boton_dictar("Tu duda")
         st.caption("No escribas tu nombre ni datos personales.")

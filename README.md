@@ -6,6 +6,8 @@ Base para el agente que vamos a presentar en [Hack Infra Futuro](https://hackinf
 2. **Un solo lugar para las llaves API** de todos los servicios ([hif/config.py](hif/config.py) + `.env`).
 3. **Clientes y scripts** que validan cada llave y bajan lo que el agente necesita de cada servicio.
 
+4. **La app: [La Ley Clara](laleyclara/)** (antes Fuente Clara), montada sobre esta plantilla. Explica cualquier ley chilena en lenguaje claro con citas verificadas por código, compara cadenas y posts con el texto oficial y prepara solicitudes de transparencia.
+
 El agente (loop de herramientas y demo) es lo siguiente. El fine-tuning de un modelo propio está en el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2).
 
 ## Setup
@@ -30,6 +32,30 @@ pytest                       # tests (incluye el vector oficial de la firma Payk
 ```
 
 `set_keys.py croma payku` carga solo esos servicios. `fetch.py --docs-only` funciona sin ninguna llave.
+
+## La Ley Clara (laleyclara/)
+
+La app lee las llaves del mismo `.env` de la raíz y llama a los sponsors solo a través de `hif/` ([laleyclara/core/servicios.py](laleyclara/core/servicios.py)).
+
+| Sponsor | Qué hace en la app | Dónde | Sin llave |
+|---|---|---|---|
+| **Claude** | Explica, compara y redacta; filtro de alcance y jueza opcional | `core/llm.py` (cadena `LLM_CADENA`) | No funciona |
+| **Croma** | «Buscar otra ley»: cualquier norma de Ley Chile, texto vigente artículo por artículo | `core/ley_chile.py`, `modulos/buscar_ley.py` | Solo las leyes precargadas |
+| **Firecrawl** | Respaldo de Croma: lee la norma desde bcn.cl. Solo dominios oficiales (defensa contra prompt injection) | `core/ley_chile.py` | Sin respaldo |
+| **ElevenLabs** | «Escuchar con voz natural» (TTS) y «Dictar con voz natural» (Scribe) | `core/voz_natural.py`, `modulos/voz.py` | Voz del navegador |
+| Payku | Todavía nada: el desafío del track se anuncia el sábado a las 13:00 | | |
+
+Las citas se verifican igual para leyes de Croma que para los PDF: el texto citado tiene que estar literal en un artículo, o no se muestra. Las normas de Ley Chile no tienen páginas, así que la cita indica solo el artículo.
+
+```bash
+pip install -e .                          # la plantilla (hif)
+cd laleyclara
+pip install -r requirements-dev.txt
+streamlit run app.py                      # desde laleyclara/: ahí está .streamlit/config.toml
+python -m pytest -q                       # sin red: los sponsors se simulan
+```
+
+Créditos: cada búsqueda y cada norma nueva gastan 1 crédito de Croma (la app las guarda en caché 6 horas); cada lectura con voz natural, hasta 2.500 caracteres de ElevenLabs (también en caché).
 
 ## Servicios
 
@@ -72,4 +98,5 @@ docs/BASES.md         bases del evento
 docs/vendor/          docs públicas de cada API (OpenAPI, catálogos, markdown para IA)
 data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
+laleyclara/           la app (Streamlit): core/, modulos/, data/documentos, tests/
 ```

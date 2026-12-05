@@ -174,6 +174,7 @@ def render(doc):
                                         st.session_state.pop("ver", None)
                                         st.rerun()
 
+    voz.dictar_natural("ver_texto", "Texto a comparar", guardrail.LARGO_MAXIMO)
     with st.form("form_verifica"):
         ejemplo = (doc.get("ejemplos") or {}).get("afirmacion", "«Con esta ley ya no se podrá…»")
         texto = st.text_area("Texto a comparar", max_chars=guardrail.LARGO_MAXIMO,

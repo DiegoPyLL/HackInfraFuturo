@@ -24,3 +24,11 @@ def cuentas_aisladas(monkeypatch, tmp_path):
     monkeypatch.setenv("CUENTAS_ARCHIVO", str(tmp_path / "cuentas.db"))
     monkeypatch.setenv("AUTH_MOCK", "0")
     monkeypatch.setenv("CUENTAS_SECRETO", "")
+
+
+@pytest.fixture(autouse=True)
+def sin_sponsors(monkeypatch):
+    """Croma, Firecrawl y ElevenLabs apagados aunque el .env tenga llaves: las pruebas nunca gastan créditos.
+    Las pruebas de esos servicios los encienden con monkeypatch."""
+    from core import servicios
+    monkeypatch.setattr(servicios, "disponible", lambda servicio: False)

@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 from pypdf import PdfReader
 
-from core.citas import normalizar
+from core.citas import donde, normalizar
 
 CARPETA = Path(__file__).resolve().parents[1] / "data" / "documentos"
 # "Artículo 1.-", "Artículo 2°.-", "ARTÍCULO ÚNICO.", "Artículo primero transitorio.-", '"Artículo 10 bis.-',
@@ -77,6 +77,9 @@ def _fragmentos(paginas):
     return fragmentos
 
 
+fragmentar = _fragmentos  # lo usa core/ley_chile.py para páginas web oficiales
+
+
 def cargar(archivo):
     """Devuelve los metadatos del catálogo más los fragmentos del documento."""
     meta = next(d for d in listar() if d["archivo"] == archivo)
@@ -87,5 +90,5 @@ def cargar(archivo):
 def para_prompt(doc):
     """Documento completo para el contexto del modelo, con etiquetas de artículo y página."""
     partes = [f"TÍTULO: {doc['titulo']}", "=== INICIO DEL DOCUMENTO ==="]
-    partes += [f"[{f['articulo']} | página {f['pagina']}]\n{f['texto']}" for f in doc["fragmentos"]]
+    partes += [f"[{donde(f, ' | ')}]\n{f['texto']}" for f in doc["fragmentos"]]
     return "\n\n".join(partes + ["=== FIN DEL DOCUMENTO ==="])

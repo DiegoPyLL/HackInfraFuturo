@@ -46,5 +46,11 @@ def verificar(citas, doc):
     return resultado
 
 
+def donde(c, separador=" · "):
+    """"Artículo 3 · página 2". Las leyes traídas de Ley Chile no tienen páginas: ahí queda solo el artículo."""
+    pagina = c.get("pagina")
+    return str(c["articulo"]) + ("" if pagina in (None, "") else f"{separador}página {pagina}")
+
+
 def hay_verificada(citas):
     return any(c["verificada"] for c in citas)

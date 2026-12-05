@@ -61,6 +61,15 @@ Política de retención de datos del proveedor elegido (Anthropic, API comercial
 - **Escuchar la respuesta:** usa la voz del propio navegador (`speechSynthesis`). Fuente Clara no envía el texto a ningún servicio de voz ni a la IA, y no guarda audio. Según el dispositivo, la voz del sistema puede ser de red; eso lo decide el navegador.
 - **Dictar la pregunta:** usa el reconocimiento de voz del navegador (`SpeechRecognition`). **El audio sale del dispositivo**: en Chrome lo procesa el servicio de voz de Google (en otros navegadores, el de su fabricante). Fuente Clara no recibe ni guarda el audio; solo recibe el texto transcrito, que la persona revisa antes de enviar, y desde ahí sigue el mismo camino que un texto escrito (sección 5). El botón nunca escucha solo y la pantalla avisa de este envío.
 
+- **Voz natural con ElevenLabs (opcional, Hack Infra Futuro):** solo si hay `ELEVENLABS_API_KEY`. «Escuchar con voz natural» envía a ElevenLabs el texto de la respuesta (el mismo que se lee con la voz del navegador, hasta 2.500 caracteres). «Dictar con voz natural» envía el audio grabado a ElevenLabs (Scribe) para transcribirlo. La Ley Clara no guarda ni el audio ni el texto; la pantalla avisa del envío antes de usarlo.
+
+## 5e. Leyes traídas de Ley Chile (Croma y Firecrawl)
+
+- **Qué se envía:** a Croma, las palabras que la persona escribe en «Buscar otra ley» y el identificador de la norma elegida. A Firecrawl, solo la dirección de la norma en un sitio oficial (bcn.cl y similares). Ninguno recibe las preguntas de los módulos.
+- **De dónde sale el texto:** el texto vigente de la Biblioteca del Congreso Nacional (Ley Chile), artículo por artículo. Las citas se verifican igual que con los PDF; como estas normas no tienen páginas, la cita indica solo el artículo.
+- **Prompt injection:** Firecrawl solo lee dominios oficiales del Estado. Cualquier otra página se rechaza antes de llamarlo.
+- **Normas muy largas:** se cargan hasta ~350 mil caracteres; si se recorta, la pantalla lo avisa.
+
 ## 5d. Cuenta opcional
 
 - **Estado actual:** se puede entrar con Google en local, probado el 06-11-2026 con una cuenta. A Google solo se le pide la identidad (`scope=openid`), no el correo ni el nombre. También existe un modo demostración (`AUTH_MOCK=1`), que simula el login, no contacta a ningún proveedor y lo avisa en pantalla. Sin esta configuración no hay login.

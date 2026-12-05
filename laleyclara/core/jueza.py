@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from core import llm, prompts
+from core.citas import donde
 
 ARCHIVO = Path(os.getenv("BLOQUEOS_ARCHIVO") or Path(__file__).resolve().parents[1] / "data" / "votos" / "bloqueos.jsonl")
 MOTIVOS = {"opinion": "Opina o valora", "recomendacion": "Recomienda qué hacer o votar", "partidista": "Toma partido político",
@@ -49,7 +50,7 @@ def _citas(r):
     citas = list(r.get("citas_mostrar") or []) or [c for c in r.get("citas") or [] if c.get("verificada")]
     for c in r.get("comparaciones") or []:
         citas += [x for x in c.get("citas") or [] if x.get("verificada")]
-    return "\n".join(f"- {c.get('articulo')}, pág. {c.get('pagina')}: «{c.get('texto_literal')}»" for c in citas) or "(sin citas)"
+    return "\n".join(f"- {donde({'articulo': c.get('articulo'), 'pagina': c.get('pagina')}, ', ')}: «{c.get('texto_literal')}»" for c in citas) or "(sin citas)"
 
 
 def _registrar(motivo):
