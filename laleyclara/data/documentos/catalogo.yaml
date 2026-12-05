@@ -21,11 +21,23 @@ documentos:
       afirmacion: "«Desde marzo los profes sí pueden usar el celular en clases, pero los alumnos no»"
       duda: "¿Cuántos colegios actualizaron su reglamento interno antes del 30 de junio de 2026?"
 
+  # Ley General de Urbanismo y Construcciones: precargada en hif/normas/13560.json, servida por chile-law, con los
+  # transitorios de las leyes que la gradúan (20.958 aportes al espacio público, 21.718 permisos, 21.442 copropiedad).
+  # Es el documento de la demo del track «Sociedad, Ciudades y Territorio».
+  - norma: "13560"
+    titulo: "Ley General de Urbanismo y Construcciones · DFL 458 de 1975"
+    predeterminado: true
+    trata_de: "cómo se planifican y construyen las ciudades: planes reguladores, permisos de edificación y aportes al espacio público"
+    perfiles: ["Vecino/a", "Municipio", "Inmobiliaria"]
+    ejemplos:
+      pregunta: "¿Qué tiene que aportar al espacio público un proyecto inmobiliario?"
+      afirmacion: "«Los edificios nuevos no pagan nada por el impacto que generan en el barrio»"
+      duda: "¿Cuánto ha recaudado mi municipio por aportes al espacio público y en qué obras lo gastó?"
+
   # Código del Trabajo: precargado por artículo en hif/normas/207436.json y servido por chile-law (MCP o directo).
   # Va con sus transitorios relacionados (ej. Ley 21.561 sobre la jornada). Es el documento de la demo laboral.
   - norma: "207436"
     titulo: "Código del Trabajo · DFL 1 de 2002 (texto refundido)"
-    predeterminado: true
     trata_de: "las relaciones laborales: contrato, jornada, remuneraciones, vacaciones, despido y acoso"
     perfiles: ["Trabajador/a", "Empleador/a", "Estudiante"]
     ejemplos:
