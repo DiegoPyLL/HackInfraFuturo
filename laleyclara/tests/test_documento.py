@@ -8,7 +8,8 @@ def test_listar_solo_documentos_existentes_y_sin_el_ficticio():
     archivos = {d["archivo"] for d in docs}
     assert PRINCIPAL in archivos
     assert "EJEMPLO_FICTICIO_tarjeta_muevete.txt" not in archivos
-    assert all((documento.CARPETA / a).exists() for a in archivos)
+    assert all((documento.CARPETA / a).exists() for a in archivos if not a.startswith("ley:"))
+    assert "ley:207436" in archivos  # el Código del Trabajo, servido por chile-law
 
 
 def test_cargar_documento_principal():

@@ -5,6 +5,8 @@
 #   perfiles: opciones de "Qué cambia para ti" (por defecto: Estudiante, Trabajador/a, Adulto mayor)
 #   ejemplos: textos de ejemplo que se muestran dentro de cada campo
 #   trata_de: de qué trata el documento, en una frase. Se usa en «Estás leyendo la ley que trata de …»
+#   norma: en vez de `archivo`, una norma servida por chile-law (idNorma o nombre precargado)
+#   predeterminado: true para que la app la abra primero
 
 documentos:
   - archivo: ley_21801_celulares_en_colegios.pdf
@@ -18,6 +20,18 @@ documentos:
       pregunta: "¿Puedo usar el celular en el recreo si estoy en la media?"
       afirmacion: "«Desde marzo los profes sí pueden usar el celular en clases, pero los alumnos no»"
       duda: "¿Cuántos colegios actualizaron su reglamento interno antes del 30 de junio de 2026?"
+
+  # Código del Trabajo: precargado por artículo en hif/normas/207436.json y servido por chile-law (MCP o directo).
+  # Va con sus transitorios relacionados (ej. Ley 21.561 sobre la jornada). Es el documento de la demo laboral.
+  - norma: "207436"
+    titulo: "Código del Trabajo · DFL 1 de 2002 (texto refundido)"
+    predeterminado: true
+    trata_de: "las relaciones laborales: contrato, jornada, remuneraciones, vacaciones, despido y acoso"
+    perfiles: ["Trabajador/a", "Empleador/a", "Estudiante"]
+    ejemplos:
+      pregunta: "¿Cuántas horas es mi jornada de trabajo hoy?"
+      afirmacion: "«Desde este año la jornada máxima en Chile es de 40 horas semanales»"
+      duda: "¿Cuántas fiscalizaciones por exceso de jornada hizo la Dirección del Trabajo en 2026?"
 
   # Leyes subidas por Max (commits 6be912e y 2760315). Título, versión y enlace salen del encabezado de cada PDF de la BCN.
   # Sin perfiles ni ejemplos propios: la app usa los que trae por defecto.

@@ -38,6 +38,7 @@ class Articulo:
     derogado: bool = False
     version_fecha: str | None = None        # fecha de la versión de la que viene este texto (Croma)
     modificaciones: list[str] = field(default_factory=list)  # leyes que lo tocaron (notas al margen de la BCN)
+    transitorios: list[dict] | None = None  # transitorios relacionados precalculados en el índice (None = calcular)
 
 
 @dataclass
@@ -75,7 +76,8 @@ def _desde_indice(datos: dict) -> Norma:
         norm_id=datos["norm_id"], nombre=datos["nombre"], titulo=datos.get("titulo") or datos["nombre"],
         url=datos["fuente_url"], origen="precargada", leido=datos.get("leido"),
         articulos=[Articulo(a["articulo"], a["texto"], transitorio=a.get("transitorio", False),
-                            modificaciones=a.get("modificaciones", [])) for a in datos["articulos"]],
+                            modificaciones=a.get("modificaciones", []),
+                            transitorios=a.get("transitorios_relacionados")) for a in datos["articulos"]],
         advertencias=[datos["advertencia"]] if datos.get("advertencia") else [])
 
 
@@ -132,6 +134,8 @@ def transitorios_relacionados(norma: Norma, art: Articulo, max_leyes: int = 3) -
     """Artículos transitorios de las leyes que modificaron `art` y que lo mencionan: pueden graduar o postergar su
     aplicación. Solo para normas precargadas (sus notas al margen dicen qué ley tocó cada artículo).
     Cada ley consultada gasta 1 crédito de Croma la primera vez (queda en caché)."""
+    if art.transitorios is not None:  # precalculados con scripts/precargar_transitorios.py: no gastan créditos
+        return art.transitorios
     if norma.origen != "precargada" or not art.modificaciones:
         return []
     numeros = list(dict.fromkeys(m.replace(".", "") for nota in art.modificaciones for m in _RE_LEY_NOTA.findall(nota)))

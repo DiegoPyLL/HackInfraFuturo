@@ -35,6 +35,8 @@ from hif import config
 from hif.http import ServiceError
 
 CROMA_MCP_URL = os.environ.get("CROMA_MCP_URL", "https://api.croma.run/mcp")
+# Nuestro propio MCP (hif/servidor_mcp.py --http). La Ley Clara lo usa si está corriendo; si no, va directo.
+CHILE_LAW_MCP_URL = os.environ.get("CHILE_LAW_MCP_URL", "http://127.0.0.1:8000/mcp")
 FIRECRAWL_MCP = ("npx", "-y", "firecrawl-mcp@3.42.0")
 ELEVENLABS_MCP = ("uvx", "--from", "elevenlabs-mcp==0.12.2", "elevenlabs-mcp")
 # Carpeta de trabajo de ElevenLabs MCP: solo lee audios de aquí (su límite de seguridad). Está en .gitignore.
@@ -70,11 +72,37 @@ def servidor(nombre: str) -> Servidor:
             "ELEVENLABS_MCP_BASE_PATH": str(ELEVENLABS_DIR),
             "ELEVENLABS_MCP_OUTPUT_MODE": "resources",  # el audio vuelve en la respuesta, no queda en disco
         })
+    if nombre == "chile-law":
+        return Servidor("chile-law", url=CHILE_LAW_MCP_URL)
     raise KeyError(f"No hay servidor MCP para {nombre!r}")
 
 
+_alcance: dict[str, tuple[float, bool]] = {}
+
+
+def _alcanzable(url: str, segundos: float = 0.3, recordar: float = 15.0) -> bool:
+    """¿Hay algo escuchando en el host:puerto de `url`? Conexión TCP rápida, recordada `recordar` segundos."""
+    import socket
+    import time
+    from urllib.parse import urlparse
+    ahora, previo = time.monotonic(), _alcance.get(url)
+    if previo and ahora - previo[0] < recordar:
+        return previo[1]
+    partes = urlparse(url)
+    try:
+        with socket.create_connection((partes.hostname, partes.port or (443 if partes.scheme == "https" else 80)), segundos):
+            ok = True
+    except OSError:
+        ok = False
+    _alcance[url] = (ahora, ok)
+    return ok
+
+
 def disponible(nombre: str) -> bool:
-    """Tiene llave y, si corre local, el comando existe. No toca la red ni levanta nada."""
+    """Tiene llave y, si corre local, el comando existe. No toca la red ni levanta nada.
+    Excepción: chile-law (nuestro propio MCP) está disponible si su servidor está escuchando."""
+    if nombre == "chile-law":
+        return _alcanzable(CHILE_LAW_MCP_URL)
     if config.missing(nombre):
         return False
     comando = {"firecrawl": FIRECRAWL_MCP, "elevenlabs": ELEVENLABS_MCP}.get(nombre)
@@ -263,6 +291,11 @@ def croma_law(norm_id: str, offset: int = 0, limit: int = 500) -> dict[str, Any]
 
 def firecrawl_scrape(url: str) -> dict[str, Any]:
     return datos(call("firecrawl", "firecrawl_scrape", {"url": url, "formats": ["markdown"], "onlyMainContent": True}))
+
+
+def chile_law(herramienta: str, **args: Any) -> dict[str, Any]:
+    """Llama una herramienta de nuestro MCP chile-law (ej. chile_law("chile_law_read", law="Código del Trabajo"))."""
+    return datos(call("chile-law", herramienta, args))
 
 
 def elevenlabs_tts(text: str, voice_id: str = "", language: str = "es") -> bytes:
