@@ -25,7 +25,7 @@ Ojo: la CChC (Cámara Chilena de la Construcción) auspicia el evento. Mejor ide
 |---|---|---|---|
 | 1 | [Letrero Claro](01-letrero-claro.md) | Rodrigo | Foto al letrero de obra ▶ qué es, qué dice la ley y qué puede hacer la vecina, con firma colectiva |
 | 2 | [Carga de Barrio](02-carga-de-barrio.md) | Rodrigo | Suma todos los edificios que vienen y muestra si alcanzan colegios, consultorio, plazas y transporte |
-| 3 | _pendiente_ | | |
+| 3 | [PropIA](03-propia.md) | Diego | Agente que investiga una propiedad antes de comprar: qué te pueden construir al frente y qué riesgos tiene (demo en Estación Central) |
 | 4 | _pendiente_ | | |
 | 5 | _pendiente_ | | |
 
