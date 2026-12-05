@@ -74,7 +74,7 @@ def clave_ley(ley: str) -> str:
 def _desde_indice(datos: dict) -> Norma:
     return Norma(
         norm_id=datos["norm_id"], nombre=datos["nombre"], titulo=datos.get("titulo") or datos["nombre"],
-        url=datos["fuente_url"], origen="precargada", leido=datos.get("leido"),
+        url=datos["fuente_url"], origen="precargada", leido=datos.get("leido"), version_fecha=datos.get("version_fecha"),
         articulos=[Articulo(a["articulo"], a["texto"], transitorio=a.get("transitorio", False),
                             modificaciones=a.get("modificaciones", []),
                             transitorios=a.get("transitorios_relacionados")) for a in datos["articulos"]],

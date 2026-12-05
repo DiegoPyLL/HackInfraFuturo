@@ -2,6 +2,14 @@
 
 Resultado de la entrevista del 5-dic-2026 (skill `/interview`). Cierre de entregas: **domingo 6-dic, 10:30**. Equipo: una persona + Claude.
 
+> **Cambio de track (5-dic, tarde):** los tracks oficiales cambiaron y el equipo quedó inscrito en
+> **«Sociedad, Ciudades y Territorio»** («La información con que se planifican las ciudades está dispersa y es ilegible.
+> Construye software que la ordene y la haga entendible»). La arquitectura no cambia; cambia el contenido de la demo:
+> la **Ley General de Urbanismo y Construcciones** (precargada, con los transitorios de las leyes 20.958, 21.718 y 21.442)
+> reemplaza al Código del Trabajo como documento principal, y la pregunta estrella pasa a ser **«¿Qué tiene que aportar
+> al espacio público un proyecto inmobiliario?»**. Guion vigente: [docs/DEMO.md](../docs/DEMO.md); pitch:
+> [docs/PITCH.md](../docs/PITCH.md). Lo laboral de abajo queda como segundo ejemplo.
+
 ## 1. Objetivo
 
 Ganar el track **Agent-ready government** de Hack Infra Futuro: *"Datos y sistemas públicos que un agente pueda consultar y usar."*
