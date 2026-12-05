@@ -12,7 +12,8 @@ from modulos.comun import PESTANAS, aviso_otro_tema, encabezado, ejecutar, mostr
 
 PERFILES = ["Estudiante", "Trabajador/a", "Adulto mayor"]  # por defecto; cada documento puede definir los suyos
 ICONOS = {"Estudiante": ":material/school:", "Trabajador/a": ":material/work:", "Adulto mayor": ":material/elderly:",
-          "Apoderado/a": ":material/family_restroom:", "Docente": ":material/co_present:"}
+          "Apoderado/a": ":material/family_restroom:", "Docente": ":material/co_present:",
+          "Vecino/a": ":material/home:", "Municipio": ":material/account_balance:", "Inmobiliaria": ":material/apartment:"}
 
 
 def perfiles(doc):

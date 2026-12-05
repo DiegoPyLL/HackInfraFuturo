@@ -106,10 +106,15 @@ _VACIAS = set("que de la el en y a los las del se por con no una un para es al l
               "puedo puede pueden mi mis tu cual cuales cuanto cuanta cuantos cuantas hoy debe deben ley chile".split())
 
 
+def _raiz(p):
+    """Raíz tosca para buscar: sin plural y truncada a 5 letras ("aportar"/"aporte" → "aport", "horas" → "hora")."""
+    p = p[:-2] if p.endswith("es") and len(p) > 5 else p[:-1] if p.endswith("s") and len(p) > 4 else p
+    return p[:5]
+
+
 def _palabras(texto):
-    """Palabras con contenido, sin tildes y con un recorte simple del plural ("horas" y "hora" cuentan igual)."""
-    return [p[:-2] if p.endswith("es") and len(p) > 5 else p[:-1] if p.endswith("s") and len(p) > 4 else p
-            for p in re.findall(r"\w+", normalizar(texto)) if len(p) > 2 and p not in _VACIAS]
+    """Raíces de las palabras con contenido, sin tildes (ver _raiz)."""
+    return [_raiz(p) for p in re.findall(r"\w+", normalizar(texto)) if len(p) > 2 and p not in _VACIAS]
 
 
 def _raices(texto):
@@ -124,13 +129,23 @@ _SINONIMOS = {
     "casa": "distancia teletrabajo", "remoto": "distancia teletrabajo", "teletrabajo": "distancia",
     "extra": "extraordinaria", "permiso": "permiso licencia", "embarazo": "maternidad fuero", "embarazada": "maternidad fuero",
     "renunciar": "renuncia", "jefe": "empleador", "sindicato": "sindical",
+    # urbanismo
+    "inmobiliario": "densificacion proyecto", "inmobiliaria": "densificacion proyecto", "edificio": "edificacion",
+    "construyo": "construccion permiso multa", "ampliar": "ampliacion permiso", "vivienda": "vivienda edificacion",
+    "barrio": "espacio publico", "plaza": "espacio publico", "multa": "multa infraccion", "terreno": "predio terreno",
 }
 
 
+_SINONIMOS_RAIZ = {}
+
+
 def _terminos(consulta):
+    if not _SINONIMOS_RAIZ:
+        for k, v in _SINONIMOS.items():
+            _SINONIMOS_RAIZ.setdefault(_raiz(normalizar(k)), set()).update(_palabras(v))
     terminos = _raices(consulta)
     for t in list(terminos):
-        terminos |= set(_palabras(_SINONIMOS.get(t, "")))
+        terminos |= _SINONIMOS_RAIZ.get(t, set())
     return terminos
 
 
