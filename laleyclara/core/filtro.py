@@ -18,7 +18,7 @@ def clasificar(texto, doc, tipo="pregunta"):
     """Devuelve DENTRO, FUERA, OTRO_TEMA u OPINION. Si el modelo responde algo inesperado, se toma la opción prudente."""
     if guardrail.es_manipulacion(texto):  # capa 1: se rechaza sin llamar a la IA
         return OPINION
-    datos = complete(prompts.FILTRO, f"{para_prompt(doc)}\n\nTIPO DE ENTRADA: {tipo}\n{guardrail.delimitar(texto)}", tarea="filtro")
+    datos = complete(prompts.FILTRO, f"{para_prompt(doc, texto)}\n\nTIPO DE ENTRADA: {tipo}\n{guardrail.delimitar(texto)}", tarea="filtro")
     categoria = str(datos.get("categoria", "")).strip()
     return categoria if categoria in (DENTRO, FUERA, OTRO_TEMA, OPINION) else OPINION
 

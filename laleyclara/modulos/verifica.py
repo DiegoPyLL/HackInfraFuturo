@@ -32,7 +32,7 @@ def comparar(texto, doc):
     categoria = filtro.clasificar(texto, doc, tipo="afirmación")
     if categoria in (filtro.OPINION, filtro.OTRO_TEMA):
         return {"categoria": categoria}
-    datos = complete(prompts.VERIFICA, f"{para_prompt(doc)}\n\nAFIRMACIÓN A COMPARAR:\n{guardrail.delimitar(texto)}")
+    datos = complete(prompts.VERIFICA, f"{para_prompt(doc, texto)}\n\nAFIRMACIÓN A COMPARAR:\n{guardrail.delimitar(texto)}")
     comparaciones = []
     for c in datos.get("comparaciones") or []:
         if isinstance(c, dict):

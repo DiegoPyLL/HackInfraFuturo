@@ -4,6 +4,7 @@ Ejecutar con:  streamlit run app.py
 La cuenta es opcional y por defecto está desactivada (ver modulos/cuenta.py). Lo que escribe la persona vive
 solo en st.session_state; se guarda únicamente si ella lo autoriza al votar una respuesta (ver core/votos.py).
 """
+import os
 from html import escape
 
 import streamlit as st
@@ -37,7 +38,12 @@ def inicio():
     externa = st.session_state.get("ley_externa")
     if externa:  # la norma buscada en Ley Chile va primero y queda elegida
         titulos = {externa["titulo"]: externa["id"], **{t: a for t, a in titulos.items() if a != externa["id"]}}
-    elegido = st.selectbox("Documento", list(titulos)) if len(titulos) > 1 else next(iter(titulos))
+    opciones = list(titulos)
+    predeterminado = next((d["titulo"] for d in catalogo if d.get("predeterminado")), None)
+    if os.getenv("DOCUMENTO_PREDETERMINADO", "1") == "0":  # las pruebas abren el primero de la lista
+        predeterminado = None
+    inicial = 0 if externa or predeterminado not in opciones else opciones.index(predeterminado)
+    elegido = st.selectbox("Documento", opciones, index=inicial) if len(titulos) > 1 else next(iter(titulos))
     archivo = titulos[elegido]
     if st.session_state.get("doc_actual") != archivo:  # al cambiar de documento se borran los resultados
         for clave in ("exp", "ver", "est", "faq_abierta", "ver_texto", "ver_recortado", "ver_archivo",
@@ -74,6 +80,8 @@ def inicio():
     if doc.get("recortado"):
         st.warning("Esta norma es muy larga y solo cargamos su primera parte. Si tu duda es sobre un artículo del final, "
                    "revisa el texto oficial.", icon=":material/content_cut:")
+    if doc.get("advertencias"):
+        st.warning(" ".join(doc["advertencias"]), title="Sobre esta fuente", icon=":material/info:")
     st.info("**Esta herramienta usa inteligencia artificial.** Puede equivocarse: revisa el texto oficial y decide tú.",
             icon=":material/smart_toy:")
 

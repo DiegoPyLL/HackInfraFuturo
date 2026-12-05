@@ -1,4 +1,5 @@
 """Carga un documento oficial (PDF o TXT) y lo segmenta por artículo, conservando la página."""
+import math
 import re
 from collections import Counter
 from pathlib import Path
@@ -27,9 +28,16 @@ RE_PAGINA_TXT = re.compile(r"(?im)^-{3,}\s*p[áa]gina\s*\d*\s*-{3,}[ \t]*$|\f")
 
 
 def listar():
-    """Documentos registrados en catalogo.yaml (con su fuente oficial) cuyo archivo existe."""
+    """Documentos registrados en catalogo.yaml (con su fuente oficial) cuyo archivo existe, más las normas servidas por
+    chile-law (`norma:`), que quedan con `archivo` = "ley:<norma>"."""
     catalogo = yaml.safe_load((CARPETA / "catalogo.yaml").read_text(encoding="utf-8")) or {}
-    return [d for d in catalogo.get("documentos") or [] if (CARPETA / d["archivo"]).exists()]
+    salida = []
+    for d in catalogo.get("documentos") or []:
+        if d.get("norma"):
+            salida.append({**d, "archivo": f"ley:{d['norma']}"})
+        elif (CARPETA / d["archivo"]).exists():
+            salida.append(d)
+    return salida
 
 
 def _sin_repetidas(paginas):
@@ -82,13 +90,103 @@ fragmentar = _fragmentos  # lo usa core/ley_chile.py para páginas web oficiales
 
 def cargar(archivo):
     """Devuelve los metadatos del catálogo más los fragmentos del documento."""
+    if str(archivo).startswith("ley:"):  # norma servida por chile-law
+        from core import ley_chile
+        return ley_chile.cargar(archivo)
     meta = next(d for d in listar() if d["archivo"] == archivo)
     fragmentos = _fragmentos(_paginas(CARPETA / archivo))
     return {**meta, "fragmentos": fragmentos, "texto_norm": " ".join(f["norm"] for f in fragmentos)}
 
 
-def para_prompt(doc):
-    """Documento completo para el contexto del modelo, con etiquetas de artículo y página."""
-    partes = [f"TÍTULO: {doc['titulo']}", "=== INICIO DEL DOCUMENTO ==="]
-    partes += [f"[{donde(f, ' | ')}]\n{f['texto']}" for f in doc["fragmentos"]]
+LIMITE_COMPLETO = 150_000   # caracteres: hasta aquí el documento va entero al modelo (todas las leyes del catálogo)
+LIMITE_EXTRACTO = 60_000    # para normas enormes (el Código del Trabajo, ~600 mil): solo los artículos relevantes
+MAX_ARTICULOS_EXTRACTO = 30
+_VACIAS = set("que de la el en y a los las del se por con no una un para es al lo como mas pero sus le ya o este "
+              "si porque esta entre cuando muy sin sobre tambien me hasta hay donde quien desde todo nos durante "
+              "puedo puede pueden mi mis tu cual cuales cuanto cuanta cuantos cuantas hoy debe deben ley chile".split())
+
+
+def _palabras(texto):
+    """Palabras con contenido, sin tildes y con un recorte simple del plural ("horas" y "hora" cuentan igual)."""
+    return [p[:-2] if p.endswith("es") and len(p) > 5 else p[:-1] if p.endswith("s") and len(p) > 4 else p
+            for p in re.findall(r"\w+", normalizar(texto)) if len(p) > 2 and p not in _VACIAS]
+
+
+def _raices(texto):
+    return set(_palabras(texto))
+
+
+# Cómo pregunta la gente → cómo lo dice la ley (raíces de _palabras). Ayuda al extracto de normas enormes.
+_SINONIMOS = {
+    "vacacione": "feriado", "vacacion": "feriado", "sueldo": "remuneracion", "salario": "remuneracion",
+    "despedir": "despido termino indemnizacion", "despido": "termino indemnizacion", "echar": "despido termino",
+    "pagan": "indemnizacion remuneracion", "finiquito": "finiquito termino indemnizacion",
+    "casa": "distancia teletrabajo", "remoto": "distancia teletrabajo", "teletrabajo": "distancia",
+    "extra": "extraordinaria", "permiso": "permiso licencia", "embarazo": "maternidad fuero", "embarazada": "maternidad fuero",
+    "renunciar": "renuncia", "jefe": "empleador", "sindicato": "sindical",
+}
+
+
+def _terminos(consulta):
+    terminos = _raices(consulta)
+    for t in list(terminos):
+        terminos |= set(_palabras(_SINONIMOS.get(t, "")))
+    return terminos
+
+
+def extracto(doc, consulta, limite=LIMITE_EXTRACTO):
+    """Los fragmentos más relevantes para `consulta`, en el orden del documento, más los transitorios relacionados de
+    los elegidos (doc["relacionados"]: artículo -> etiquetas de fragmentos anexos). Puntaje: palabras de la consulta
+    que aparecen en el fragmento, con más peso si están en su etiqueta o son poco frecuentes en el documento."""
+    terminos = _terminos(consulta)
+    fragmentos = doc["fragmentos"]
+    if not terminos:
+        return fragmentos[:MAX_ARTICULOS_EXTRACTO]
+    # BM25: cuántas veces aparece cada término (con saturación), qué tan raro es en el documento y el largo del
+    # fragmento; bono si el término está al comienzo (la primera frase suele decir de qué trata el artículo).
+    conteos = [Counter(_palabras(f["texto"])) for f in fragmentos]
+    largos = [sum(c.values()) or 1 for c in conteos]
+    promedio = sum(largos) / len(largos)
+    df = Counter(t for c in conteos for t in terminos if c[t])
+    n = len(fragmentos)
+    puntajes = []
+    for i, (f, c, largo) in enumerate(zip(fragmentos, conteos, largos)):
+        inicio = set(_palabras(f["texto"][:180]))
+        puntaje = 0.0
+        for t in terminos:
+            if not c[t]:
+                continue
+            idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
+            tf = c[t] * 2.2 / (c[t] + 1.2 * (0.25 + 0.75 * largo / promedio))
+            puntaje += idf * tf * (1.6 if t in inicio else 1.0)
+        if puntaje:
+            puntajes.append((-puntaje, i))
+    elegidos, total = set(), 0
+    for _, i in sorted(puntajes)[:MAX_ARTICULOS_EXTRACTO]:
+        total += len(fragmentos[i]["texto"])
+        if total > limite and elegidos:
+            break
+        elegidos.add(i)
+    etiquetas = {fragmentos[i]["articulo"] for i in elegidos}
+    anexos = {e for a in etiquetas for e in (doc.get("relacionados") or {}).get(a, [])}
+    elegidos |= {i for i, f in enumerate(fragmentos) if f["articulo"] in anexos}
+    return [fragmentos[i] for i in sorted(elegidos)]
+
+
+def para_prompt(doc, consulta=""):
+    """El documento para el contexto del modelo, con etiquetas de artículo y página.
+
+    Entero si cabe. Si es enorme, solo los artículos relevantes para `consulta` (y sus transitorios relacionados): las
+    citas se verifican igual contra el documento completo."""
+    fragmentos = doc["fragmentos"]
+    nota = ""
+    if sum(len(f["texto"]) for f in fragmentos) > LIMITE_COMPLETO:
+        fragmentos = extracto(doc, consulta)
+        nota = (f"(EXTRACTO: los {len(fragmentos)} fragmentos más relevantes para la consulta, de "
+                f"{len(doc['fragmentos'])}. Si la respuesta no está aquí, di que no aparece en el extracto.)")
+    partes = [f"TÍTULO: {doc['titulo']}"]
+    if doc.get("advertencias"):
+        partes.append("ADVERTENCIAS DE LA FUENTE:\n" + "\n".join(f"- {a}" for a in doc["advertencias"]))
+    partes += [p for p in (nota, "=== INICIO DEL DOCUMENTO ===") if p]
+    partes += [f"[{donde(f, ' | ')}]\n{f['texto']}" for f in fragmentos]
     return "\n\n".join(partes + ["=== FIN DEL DOCUMENTO ==="])

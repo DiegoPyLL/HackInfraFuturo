@@ -55,10 +55,15 @@ def test_resolver_precargada_y_croma():
 def test_transitorios_que_graduan_el_articulo_22():
     codigo = fuentes.resolver("Código del Trabajo")
     art22 = fuentes.articulo(codigo, "22")
-    rel = fuentes.transitorios_relacionados(codigo, art22)
-    assert [(r["ley"], r["articulo"]) for r in rel] == [("Ley 21.561", "Artículo primero transitorio")]
-    assert "cuarenta y dos horas al tercer año" in rel[0]["texto"]
-    assert fuentes.transitorios_relacionados(codigo, fuentes.articulo(codigo, "1")) == []  # sin leyes recientes
+    # precalculados en el índice (scripts/precargar_transitorios.py): sin llamadas a Croma
+    guardados = fuentes.transitorios_relacionados(codigo, art22)
+    assert ("Ley 21.561", "Artículo primero transitorio") in [(r["ley"], r["articulo"]) for r in guardados]
+    assert "cuarenta y dos horas al tercer año" in next(r for r in guardados if "primero" in r["articulo"])["texto"]
+    # calculados en vivo (Croma simulado) cuando el índice no los trae
+    from dataclasses import replace
+    vivo = fuentes.transitorios_relacionados(codigo, replace(art22, transitorios=None))
+    assert [(r["ley"], r["articulo"]) for r in vivo] == [("Ley 21.561", "Artículo primero transitorio")]
+    assert fuentes.transitorios_relacionados(codigo, replace(fuentes.articulo(codigo, "1"), transitorios=None)) == []
 
 
 def test_verify_citation_ok_con_transitorios_y_falla_con_pasaje_cercano():
