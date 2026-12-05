@@ -39,3 +39,5 @@ def cache_y_metricas_aislados(monkeypatch, tmp_path):
     """El caché de respuestas y las métricas escriben en una carpeta temporal por prueba."""
     monkeypatch.setenv("CACHE_RESPUESTAS_ARCHIVO", str(tmp_path / "respuestas.db"))
     monkeypatch.setenv("METRICAS_ARCHIVO", str(tmp_path / "llamadas.jsonl"))
+    monkeypatch.setenv("VIGILANCIA_CARPETA", str(tmp_path / "vigilancia"))
+    monkeypatch.setenv("VIGILANCIA_PAUSA", "0")
