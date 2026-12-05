@@ -5,6 +5,7 @@
 | Firecrawl  | `npx -y firecrawl-mcp` (stdio)                 | En tu computador (Node)                  |
 | ElevenLabs | `uvx --from elevenlabs-mcp elevenlabs-mcp`     | En tu computador (uv, entorno aislado)   |
 | Croma      | https://api.croma.run/mcp (streamable HTTP)    | Alojado por Croma: no publica uno local  |
+| Bóveda     | `python -m hif.servidor_boveda --escritura`    | En tu computador (nuestro, sin llave)    |
 
 Los servidores locales igual llaman a la nube de cada sponsor con su llave: MCP cambia el protocolo, no elimina la
 red. Las llaves salen de `hif.config` (el `.env` de la raíz) y se pasan como variables de entorno solo al proceso
@@ -22,6 +23,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import threading
 import uuid
 from collections.abc import Iterable
@@ -53,6 +55,7 @@ class Servidor:
     url: str = ""  # HTTP remoto
     entorno: dict[str, str] = field(default_factory=dict)
     cabeceras: dict[str, str] = field(default_factory=dict)
+    cwd: str = ""  # carpeta de trabajo del proceso local
 
 
 def servidor(nombre: str) -> Servidor:
@@ -62,6 +65,10 @@ def servidor(nombre: str) -> Servidor:
         return Servidor("croma", url=CROMA_MCP_URL, cabeceras={"Authorization": f"Bearer {llave}"})
     if nombre == "firecrawl":
         return Servidor("firecrawl", FIRECRAWL_MCP, entorno={"FIRECRAWL_API_KEY": config.get("firecrawl")["FIRECRAWL_API_KEY"]})
+    if nombre == "boveda":  # la bóveda de investigaciones (hif/servidor_boveda.py): nuestra, local y sin llave
+        from hif.boveda import raiz_por_defecto
+        return Servidor("boveda", (sys.executable, "-m", "hif.servidor_boveda", "--escritura"),
+                        entorno={"HIF_BOVEDA": str(raiz_por_defecto())}, cwd=str(config.ROOT))
     if nombre == "elevenlabs":
         ELEVENLABS_DIR.mkdir(parents=True, exist_ok=True)
         return Servidor("elevenlabs", ELEVENLABS_MCP, entorno={
@@ -74,6 +81,8 @@ def servidor(nombre: str) -> Servidor:
 
 def disponible(nombre: str) -> bool:
     """Tiene llave y, si corre local, el comando existe. No toca la red ni levanta nada."""
+    if nombre == "boveda":
+        return True
     if config.missing(nombre):
         return False
     comando = {"firecrawl": FIRECRAWL_MCP, "elevenlabs": ELEVENLABS_MCP}.get(nombre)
@@ -98,7 +107,7 @@ class _Conexion:
         from mcp.client.stdio import stdio_client
         base = {k: v for k, v in os.environ.items() if _RED.match(k)}
         return stdio_client(StdioServerParameters(command=self.srv.comando[0], args=list(self.srv.comando[1:]),
-                                                  env={**base, **self.srv.entorno}))
+                                                  env={**base, **self.srv.entorno}, cwd=self.srv.cwd or None))
 
     async def correr(self) -> None:
         from mcp import ClientSession
@@ -255,10 +264,31 @@ def firecrawl_scrape(url: str) -> dict[str, Any]:
     return datos(call("firecrawl", "firecrawl_scrape", {"url": url, "formats": ["markdown"], "onlyMainContent": True}))
 
 
-def elevenlabs_tts(text: str, voice_id: str = "", language: str = "es") -> bytes:
+def firecrawl_search(query: str, limit: int = 6, location: str = "") -> list[dict[str, Any]]:
+    """Resultados web de Firecrawl: [{url, title, description}]. Solo la fuente `web` (sin proveedores Alexandria)."""
+    args: dict[str, Any] = {"query": query, "limit": limit, "sources": ["web"]}
+    if location:
+        args["location"] = location
+    try:
+        d = datos(call("firecrawl", "firecrawl_search", args))
+    except ServiceError:
+        if not location:
+            raise
+        args.pop("location")  # una ubicación que Firecrawl no reconoce no debe dejar la búsqueda sin resultados
+        d = datos(call("firecrawl", "firecrawl_search", args))
+    d = d.get("data", d) if isinstance(d, dict) else d
+    web = d.get("web", []) if isinstance(d, dict) else d  # v3 agrupa por fuente; las versiones antiguas, lista plana
+    return [r for r in web or [] if isinstance(r, dict) and r.get("url")]
+
+
+def elevenlabs_tts(text: str, voice_id: str = "", language: str = "es", model_id: str = "", **voz: float) -> bytes:
+    """`voz` acepta los ajustes del servidor: stability, similarity_boost, style, speed."""
     args: dict[str, Any] = {"text": text, "language": language}
     if voice_id:
         args["voice_id"] = voice_id
+    if model_id:
+        args["model_id"] = model_id
+    args.update({k: v for k, v in voz.items() if k in ("stability", "similarity_boost", "style", "speed")})
     return binario(call("elevenlabs", "text_to_speech", args))
 
 

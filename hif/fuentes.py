@@ -16,6 +16,11 @@ from urllib.parse import urlparse
 DOMINIOS_OFICIALES = (
     "bcn.cl", "leychile.cl", "diariooficial.interior.gob.cl", "camara.cl", "senado.cl", "pjud.cl", "gob.cl",
     "cmfchile.cl", "contraloria.cl", "sii.cl",
+    # servicios del Estado de Chile que no usan gob.cl (el flujo del #9 los consulta a menudo)
+    "sernac.cl", "suseso.cl", "spensiones.cl", "mineduc.cl", "supereduc.cl", "minsal.cl", "fonasa.cl", "ispch.cl",
+    "registrocivil.cl", "servel.cl", "cplt.cl", "portaltransparencia.cl", "tribunalconstitucional.cl",
+    "fiscaliadechile.cl", "dpp.cl", "inapi.cl", "junaeb.cl", "sence.cl", "chilecompra.cl", "mercadopublico.cl",
+    "tesoreria.cl", "aduana.cl", "bcentral.cl", "tdlc.cl", "conaf.cl", "minvu.cl",
     # otros países: diarios oficiales y congresos
     "boe.es", "dof.gob.mx", "argentina.gob.ar", "infoleg.gob.ar", "gov.co", "gob.pe", "congress.gov", "europa.eu",
 )

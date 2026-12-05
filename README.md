@@ -7,6 +7,7 @@ Base para el agente que vamos a presentar en [Hack Infra Futuro](https://hackinf
 3. **Clientes y scripts** que validan cada llave y bajan lo que el agente necesita de cada servicio.
 
 4. **La app: [La Ley Clara](laleyclara/)** (antes Fuente Clara), montada sobre esta plantilla. Explica cualquier ley chilena en lenguaje claro con citas verificadas por código, compara cadenas y posts con el texto oficial y prepara solicitudes de transparencia.
+5. **Investiga tu caso ([issue #9](https://github.com/DiegoPyLL/HackInfraFuturo/issues/9))**: un equipo de agentes (contexto, investigador, entrega) con un secretario que narra con voz de ElevenLabs. Decisiones y riesgos en [docs/FLUJO.md](docs/FLUJO.md).
 
 El agente (loop de herramientas y demo) es lo siguiente. El fine-tuning de un modelo propio está en el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2).
 
@@ -62,6 +63,24 @@ python -m hif.servidor_mcp                # el agente como servidor MCP para otr
 | `buscar_norma` | Busca normas en Ley Chile | No |
 
 Cada paso registra tokens de entrada, salida y caché, y su costo en USD (`Respuesta.pasos`, `Respuesta.costo_usd`).
+
+## Investiga tu caso: flujo de agentes (issue #9)
+
+La persona cuenta su situación (escribiendo o dictando). El **agente de contexto** pregunta lo que falta (máximo 3 preguntas por ronda) y define el caso: contexto, problemática, objetivo y preguntas de investigación. El **investigador** busca y lee por MCP (Firecrawl en la web, Croma para leyes chilenas) y archiva en la bóveda solo citas literales que el código verifica. Un **revisor** con contexto limpio vuelve a la pregunta original: si falta algo, se busca. La **entrega** responde la duda con sus citas, lista las fuentes utilizadas y deja el seguimiento (próximos pasos, preguntas abiertas y la opción de seguir investigando). El **secretario** cuenta cada paso en voz alta y en texto.
+
+| Pieza | Dónde | Qué la hace confiable |
+|---|---|---|
+| La caja | [hif/caja.py](hif/caja.py) | Rechaza la manipulación evidente sin IA, oculta RUT, correos y teléfonos, y bloquea cifras sin respaldo |
+| La bóveda | [hif/boveda.py](hif/boveda.py), `python -m hif.servidor_boveda` | Markdown con `[[enlaces]]` (Obsidian la abre tal cual), escritura atómica, SHA-256 por nota, servidor MCP de solo lectura para otros agentes |
+| Los agentes | [hif/flujo/](hif/flujo/), instrucciones en [prompts/flujo/](prompts/flujo/) | Contexto sin herramientas y con JSON fijo; hallazgos verificados con [hif/verify.py](hif/verify.py); limpieza de contexto del lado de la API |
+| La pantalla | [laleyclara/modulos/investigar.py](laleyclara/modulos/investigar.py) | Corre en un hilo aparte; el secretario suena en cola y todo queda en texto |
+
+```bash
+python scripts/investigar.py --demo --voz "Me despidieron mientras estaba con licencia médica"   # gasta tokens y créditos
+cd laleyclara && python scripts/ensayar_investigar.py   # la pantalla con el flujo simulado: ensayar la demo sin gastar
+```
+
+Otros agentes lo usan por MCP con `investigar_caso` y `seguir_investigacion` (en `python -m hif.servidor_mcp`). Por defecto razona Claude Opus 5.5 y narra Claude Haiku 5.5; se cambian por agente con `HIF_MODELO_*` (ver `.env.example`). `HIF_LIMITES=demo` achica el presupuesto de búsquedas y lecturas para que una corrida en vivo dure menos.
 
 ## La Ley Clara (laleyclara/)
 
@@ -137,8 +156,10 @@ hif/http.py           cliente httpx compartido + ServiceError
 hif/mcp.py            cliente MCP de los sponsors (lo usa laleyclara/)
 hif/agente.py         loop del agente con verificación de citas dentro del loop
 hif/verify.py         verificación dura de citas · hif/fuentes.py registro de fuentes
-hif/servidor_mcp.py   el agente como servidor MCP
-prompts/              instrucciones del agente, versionadas
+hif/servidor_mcp.py   el agente como servidor MCP (incluye investigar_caso)
+hif/caja.py           filtros sin IA del flujo · hif/boveda.py bóveda Markdown · hif/servidor_boveda.py su MCP
+hif/flujo/            agentes del #9: contexto, investigador, entrega, secretario y orquestador
+prompts/              instrucciones del agente, versionadas (prompts/flujo/: las de los agentes del #9)
 hif/services/         un módulo por servicio + REGISTRY
 scripts/              set_keys.py · check.py · fetch.py
 docs/BASES.md         bases del evento
