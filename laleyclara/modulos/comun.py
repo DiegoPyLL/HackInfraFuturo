@@ -7,7 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from core import filtro, limites, votos
+from core import cache_respuestas, filtro, limites, metricas, votos
 from core.citas import donde
 from core.llm import ErrorLLM
 from modulos import cuenta
@@ -76,20 +76,50 @@ def ejecutar(funcion, *args, previo=None):
         st.toast("Ya hicimos esta consulta. Espera unos segundos.",
                  icon=":material/hourglass_top:")
         return previo
+    nombre = getattr(funcion, "__name__", str(funcion))
+    k, doc = _clave_cache(nombre, args)
+    guardada = cache_respuestas.leer(k) if k else None
+    if guardada:  # misma pregunta sobre la misma versión del documento: no se llama al modelo
+        metricas.registrar("cache", nombre, 0.0, ok=True, acierto=True)
+        cuenta.contar_consulta(_MODULOS.get(nombre, nombre))
+        r, traza = guardada["respuesta"], guardada["traza"]
+        r.update(id=uuid.uuid4().hex[:12], entrada=args[0], documento=st.session_state.get("doc_actual"),
+                 traza=traza, desde_cache=True)
+        return r
     if not permitir_consulta():
         return None
     try:
-        with st.spinner("Leyendo el documento…"):
+        with st.spinner("Leyendo el documento…"), metricas.medir("modelo", nombre):
             r = filtro.revisar_respuesta(funcion(*args))  # guardrail, capa 3
     except ErrorLLM as e:
         # El detalle técnico va solo a la consola de quien corre la app (nunca el texto de la persona).
         print(f"[La Ley Clara] Falló la llamada a la IA: {e}", file=sys.stderr)
         st.error("Intenta de nuevo en un momento.", title="No pudimos obtener respuesta", icon=":material/cloud_off:")
         return None
-    cuenta.contar_consulta(_MODULOS.get(funcion.__name__, funcion.__name__))
-    r.update(id=uuid.uuid4().hex[:12], entrada=args[0], documento=st.session_state.get("doc_actual"),
-             traza=votos.traza())
+    cuenta.contar_consulta(_MODULOS.get(nombre, nombre))
+    traza = votos.traza()
+    if k and vale_guardar(r):
+        cache_respuestas.guardar(k, nombre, args[0], doc, {"respuesta": dict(r), "traza": traza})
+    r.update(id=uuid.uuid4().hex[:12], entrada=args[0], documento=st.session_state.get("doc_actual"), traza=traza)
     return r
+
+
+def _clave_cache(nombre, args):
+    """Clave del caché si la consulta es cacheable (texto + documento), o (None, None)."""
+    doc = next((a for a in args if isinstance(a, dict) and a.get("fragmentos")), None)
+    if not doc or not args or not isinstance(args[0], str):
+        return None, None
+    extras = [a for a in args[1:] if a is not doc and isinstance(a, (str, int, float, type(None)))]  # perfil…
+    return cache_respuestas.clave(nombre, args[0], doc, extras), doc
+
+
+def vale_guardar(r):
+    """Solo se guardan respuestas completas. Una respuesta bloqueada o sin citas comprobadas se vuelve a intentar."""
+    if r.get("bloqueada"):
+        return False
+    if r.get("categoria") in (filtro.OPINION, filtro.OTRO_TEMA, filtro.FUERA):
+        return True
+    return bool(r.get("frases") or r.get("comparaciones") or r.get("borrador"))
 
 
 def _al_votar(r, pestana):
@@ -116,6 +146,9 @@ def _al_detallar(r):
 def valorar(r, pestana):
     """Voto 👍/👎 bajo cada respuesta. Con 👎 pide el motivo y, solo si la persona autoriza, guarda el texto."""
     rid, estado = r["id"], st.session_state.get("votos", {}).get(r["id"])
+    if r.get("desde_cache"):
+        st.caption(":material/bolt: Respuesta guardada: alguien ya preguntó esto sobre esta misma versión del "
+                   "documento. Si la ley cambia, se vuelve a consultar.")
     with st.container(key=f"fc-voto-{rid}"):
         if estado is None:
             st.caption("¿Te sirvió esta respuesta?")
