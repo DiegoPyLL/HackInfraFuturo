@@ -33,7 +33,7 @@ Requiere Python 3.11 o más nuevo. Son los mismos pasos que corre el CI:
 git clone https://github.com/DiegoPyLL/HackInfraFuturo.git
 cd HackInfraFuturo
 python -m venv .venv
-.venv\Scriptsctivate                    # Mac/Linux: source .venv/bin/activate
+.venvScriptsctivate                   # Mac/Linux: source .venv/bin/activate
 pip install -e ".[dev]"                   # la plantilla y el MCP (hif/)
 pip install -r laleyclara/requirements-dev.txt
 copy .env.example .env                    # Mac/Linux: cp .env.example .env
