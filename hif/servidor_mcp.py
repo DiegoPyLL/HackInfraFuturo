@@ -1,78 +1,335 @@
-"""El agente de normativa como servidor MCP local: otros agentes (Claude Desktop, Claude Code, el de otro equipo) lo usan
-como herramienta. Es el lado "agent-ready" del proyecto.
+"""chile-law: la ley chilena lista para agentes, como servidor MCP. Cualquier agente (claude.ai, Claude Code, el de otro
+equipo) consulta normas chilenas y nunca cita algo que no esté en el texto oficial vigente.
 
-    python -m hif.servidor_mcp        # stdio
+    python -m hif.servidor_mcp                  # stdio (Claude Desktop / Claude Code)
+    python -m hif.servidor_mcp --http           # streamable HTTP en http://127.0.0.1:8000/mcp (para ngrok)
+    python -m hif.servidor_mcp --http --port 9000 --host 0.0.0.0
 
-En Claude Desktop o Claude Code (`claude mcp add`):
-    {"command": "python", "args": ["-m", "hif.servidor_mcp"], "cwd": "<ruta a HackInfraFuturo>"}
+Claude Code:   claude mcp add chile-law -- python -m hif.servidor_mcp        (desde la raíz del repo)
+claude.ai:     Settings → Connectors → Add custom connector → https://<dominio-ngrok>/mcp
 
-Herramientas:
-- consultar_normativa: pregunta en lenguaje natural -> respuesta con citas verificadas por código (usa Claude).
-- verificar_cita: comprueba sin IA si un texto está literal en un artículo de una ley chilena. Determinista.
-- buscar_norma: busca normas chilenas en Ley Chile (Croma).
+Herramientas (nombres en inglés, descripciones en inglés y español, contenido en español):
+- chile_law_search            buscar normas (Ley Chile vía Croma + normas precargadas como el Código del Trabajo)
+- chile_law_read              leer artículos con su versión, advertencias y transitorios que gradúan su aplicación
+- chile_law_search_articles   buscar dentro de los artículos
+- verify_citation             verificar una cita sin IA; si falla, devuelve el pasaje oficial más cercano
+- chile_law_history           qué leyes la modificaron, desde cuándo y qué artículos tocaron
+- chile_law_current_version   versión vigente y si cambió desde una fecha
+- chile_law_in_practice       fallos y dictámenes que la mencionan (Corte Suprema, TC, Contraloría, DT, SUSESO)
+- ask_chile_law               respuesta completa con citas verificadas (usa nuestro Claude; con tope diario)
+
+Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
+tope de peticiones por IP. Ver .plans/producto-final-demo-spec.md.
 """
 
 from __future__ import annotations
 
-from typing import Any, Literal
+import argparse
+import re
+from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
 from hif import agente, mcp
-from hif.fuentes import Registro
-from hif.verify import verificar_cita as _verificar
+from hif.http import ServiceError
+from hif.normativa import contexto, fuentes, historial, indice, presupuesto, verificacion
 
-servidor = FastMCP(
-    "normativa-chile",
-    instructions=("Normativa chilena con citas verificadas. Usa verificar_cita para comprobar una cita que ya tienes "
-                  "(no gasta IA); consultar_normativa para preguntas abiertas (más lenta, usa Claude)."),
-)
-MAX_LECTURAS = 10  # verificar_cita lee la norma completa: hasta 10 llamadas a Croma de 200 partes
+INSTRUCCIONES = """\
+Chilean law, agent-ready. Official texts from Ley Chile (Biblioteca del Congreso Nacional) via Croma, plus preloaded
+codes (e.g. Código del Trabajo). Workflow: chile_law_search → chile_law_read (read `warnings` and
+`related_transitory_provisions`: a later law may phase in or postpone what an article says) → verify_citation before
+quoting any text to the user. Never present a quote that verify_citation did not accept.
+
+Ley chilena lista para agentes. Flujo: chile_law_search → chile_law_read (lee `warnings` y
+`related_transitory_provisions`: una ley posterior puede graduar o postergar lo que dice un artículo) → verify_citation
+antes de citar. Nunca muestres una cita que verify_citation no haya aceptado. Las respuestas van en español."""
+
+servidor = FastMCP("chile-law", instructions=INSTRUCCIONES)
+MAX_ARTICULOS_LECTURA = 25
+MAX_CARACTERES_LECTURA = 40_000
 
 
-@servidor.tool()
-def consultar_normativa(pregunta: str, modo: Literal["busqueda", "comparacion", "voz"] = "busqueda") -> dict[str, Any]:
-    """Responde una pregunta sobre normativa chilena (u otros países, en modo comparacion) en lenguaje claro.
+def _no_encontrada(ley: str) -> dict:
+    return {"error": {"code": "law_not_found", "message": f"Law {ley!r} not found. Use chile_law_search.",
+                      "mensaje": f"No encontramos la norma {ley!r}. Búscala con chile_law_search."}}
 
-    Cada cita del resultado fue verificada con código contra el texto oficial; las que no calzaron vienen en
-    `descartadas`. Incluye fuentes leídas, advertencias (derogaciones, límites) y el costo de la consulta en USD.
-    """
+
+def _fuente_caida(exc: Exception) -> dict:
+    return {"error": {"code": "source_unavailable", "message": "The source did not respond. Try again in a moment.",
+                      "mensaje": "La fuente no respondió. Intenta en un momento.", "detail": str(exc)[:200]}}
+
+
+def _con_presupuesto(funcion, *args, ia: bool = False, **kwargs) -> Any:
+    """Ejecuta una herramienta dentro del presupuesto diario; errores de la fuente vuelven como error estructurado."""
+    tope = presupuesto.excedido(necesita_ia=ia)
+    if tope:
+        return tope
     try:
-        r = agente.consultar(pregunta, modos=(modo,))
-    except agente.ErrorAgente as exc:
-        return {"error": str(exc)}
-    d = r.a_dict()
-    d.pop("pasos")
+        with presupuesto.Gasto() as gasto:
+            resultado = funcion(*args, **kwargs)
+            if isinstance(resultado, dict) and "_costo_usd" in resultado:
+                gasto.usd += resultado.pop("_costo_usd") or 0.0
+            return resultado
+    except ServiceError as exc:
+        return _fuente_caida(exc)
+
+
+def _articulo_dict(norma: fuentes.Norma, a: fuentes.Articulo, con_transitorios: bool = True) -> dict:
+    d = {"article": a.articulo, "text": a.texto, "transitory": a.transitorio, "repealed": a.derogado,
+         "version_date": a.version_fecha or norma.version_fecha}
+    if a.modificaciones:
+        d["amended_by"] = a.modificaciones
+    if con_transitorios:
+        relacionados = fuentes.transitorios_relacionados(norma, a)
+        if relacionados:
+            d["related_transitory_provisions"] = relacionados
     return d
 
 
+def _cabecera(norma: fuentes.Norma) -> dict:
+    return {"law": norma.nombre, "title": norma.titulo, "norm_id": norma.norm_id, "official_url": norma.url,
+            "source": norma.origen, "version_date": norma.version_fecha, "read_date": norma.leido,
+            "repealed": norma.derogada, "warnings": list(norma.advertencias)}
+
+
+# ---------- herramientas ----------
+
 @servidor.tool()
-def verificar_cita(norm_id: str, articulo: str, texto_citado: str) -> dict[str, Any]:
-    """Comprueba, sin IA, si `texto_citado` aparece literal (tolerando tildes, mayúsculas y espacios) en `articulo` de
-    la norma chilena `norm_id` vigente. `norm_id` acepta '276363' o 'Ley 20285'. Úsala antes de mostrar una cita legal.
+def chile_law_search(query: str = "", number: str = "", type: str = "") -> dict[str, Any]:
+    """Search Chilean laws, codes, DFL, DL and decrees. / Busca leyes, códigos, DFL, DL y decretos chilenos.
+
+    `query`: words in Spanish (e.g. "jornada de trabajo", "Código del Trabajo"); `number`: e.g. "21561";
+    `type`: ley | codigo | dfl | dl | decreto | tratado | auto_acordado. Returns norm_id (use it in the other tools),
+    name, title, current version date and whether it is repealed. Also matches preloaded codes by name.
     """
-    registro = Registro()
-    herramientas = agente.Herramientas(registro)
-    desde = 0
-    for _ in range(MAX_LECTURAS):
-        texto = herramientas.leer_norma(norm_id, desde)
-        if not registro.fuentes:
-            return {"ok": False, "motivo": texto}
-        marca = "llama leer_norma con desde="
-        if marca not in texto:
-            break
-        desde = int(texto.rsplit(marca, 1)[1].split(".")[0])
-    fuente = next(iter(registro.fuentes.values()))
-    r = _verificar({"fuente_id": fuente.fuente_id, "articulo": articulo, "texto_citado": texto_citado}, registro)
-    return {"ok": r.ok, "motivo": r.motivo, "articulo_real": r.articulo_real, "advertencias": r.advertencias,
-            "norma": fuente.titulo, "url": fuente.url, "vigente_desde": fuente.vigencia}
+    def buscar():
+        resultados = []
+        for n in indice.disponibles():
+            nombres = " ".join([n["nombre"], *n.get("nombres_comunes", [])])
+            if query and all(p in indice.normalizar(nombres) for p in indice.normalizar(query).split()):
+                resultados.append({"norm_id": n["norm_id"], "name": n["nombre"], "title": n.get("titulo"),
+                                   "source": "precargada", "read_date": n.get("leido"), "version_date": None})
+        if mcp.disponible("croma"):
+            datos = mcp.croma_laws_search(query, per_page=8, number=number, type=type)
+            for r in datos.get("results") or []:
+                resultados.append({"norm_id": str(r.get("norm_id")), "name": agente._nombre(r.get("name")),
+                                   "title": r.get("title"), "source": "croma", "version_date": r.get("current_version_date"),
+                                   "published": r.get("publication_date"), "repealed": bool(r.get("repealed"))})
+        return {"results": resultados, "count": len(resultados)}
+    return _con_presupuesto(buscar)
 
 
 @servidor.tool()
-def buscar_norma(consulta: str = "", numero: str = "", tipo: str = "") -> str:
-    """Busca leyes, códigos, DFL, DL y decretos chilenos en Ley Chile. Devuelve norm_id, nombre, título y si está derogada."""
-    return agente.Herramientas(Registro()).buscar_norma(consulta, numero, tipo)
+def chile_law_read(law: str, article: str = "", offset: int = 0, limit: int = 10) -> dict[str, Any]:
+    """Read the official text of a Chilean law, by article. / Lee el texto oficial de una norma, por artículo.
+
+    `law`: norm_id, "Ley 21.561", "21561" or a preloaded name ("Código del Trabajo"). `article`: e.g. "22",
+    "Artículo 152 quáter G", "1 transitorio"; empty = read articles in order from `offset` (`limit` up to 25).
+    Each article comes with its version date, the laws that amended it and `related_transitory_provisions`:
+    transitory articles of later laws that phase in or postpone it (e.g. Ley 21.561 phases the 40-hour week in by
+    stages). Always read `warnings` before answering what applies today.
+    """
+    def leer():
+        norma = fuentes.resolver(law)
+        if norma is None:
+            return _no_encontrada(law)
+        salida = _cabecera(norma)
+        if article:
+            a = fuentes.articulo(norma, article)
+            if a is None:
+                return {**salida, "error": {"code": "article_not_found",
+                                            "message": f"{article!r} not found in {norma.nombre}.",
+                                            "mensaje": f"No encontramos {article!r} en {norma.nombre}. Prueba chile_law_search_articles."}}
+            d = _articulo_dict(norma, a)
+            if d.get("related_transitory_provisions"):
+                salida["warnings"].append(
+                    f"{a.articulo} fue modificado por una ley con artículos transitorios que regulan cuándo y cómo se "
+                    "aplica (ver related_transitory_provisions). Lo que dice el texto refundido puede no regir todavía.")
+            return {**salida, "articles": [d]}
+        inicio, cuantos = max(0, int(offset)), max(1, min(int(limit), MAX_ARTICULOS_LECTURA))
+        articulos, total = [], 0
+        for a in norma.articulos[inicio:inicio + cuantos]:
+            total += len(a.texto)
+            if total > MAX_CARACTERES_LECTURA and articulos:
+                break
+            articulos.append(_articulo_dict(norma, a, con_transitorios=False))
+        siguiente = inicio + len(articulos)
+        return {**salida, "articles": articulos, "offset": inicio, "total_articles": len(norma.articulos),
+                "next_offset": siguiente if siguiente < len(norma.articulos) else None}
+    return _con_presupuesto(leer)
+
+
+@servidor.tool()
+def chile_law_search_articles(query: str, law: str = "") -> dict[str, Any]:
+    """Find the articles that say something. / Busca los artículos que dicen algo.
+
+    `query`: words in Spanish, all must appear (e.g. "horas extraordinarias"). `law` (optional): limit to one law.
+    Without `law`, searches every law in Ley Chile (via Croma) and the preloaded codes.
+    """
+    def buscar():
+        items = []
+        objetivo = fuentes.resolver(law) if law else None
+        if law and objetivo is None:
+            return _no_encontrada(law)
+        locales = [objetivo] if objetivo and objetivo.origen == "precargada" else (
+            [] if objetivo else [fuentes.resolver(n["norm_id"]) for n in indice.disponibles()])
+        for norma in filter(None, locales):
+            for a in fuentes.buscar_en(norma, query, limite=8):
+                items.append({"law": norma.nombre, "norm_id": norma.norm_id, "article": a.articulo,
+                              "text": a.texto[:1500], "source": norma.origen, "official_url": norma.url})
+        if (not objetivo or objetivo.origen == "croma") and mcp.disponible("croma"):
+            datos = mcp.croma_articles_search(query, norm_id=objetivo.norm_id if objetivo else "", per_page=8)
+            for r in datos.get("results") or []:
+                items.append({"law": agente._nombre(r.get("norm_name")), "norm_id": str(r.get("norm_id")),
+                              "article": agente._etiqueta(r), "text": (r.get("text") or "")[:1500], "source": "croma",
+                              "version_date": r.get("version_date"), "official_url": agente._url_bcn(r.get("norm_id"))})
+        return {"results": items, "count": len(items)}
+    return _con_presupuesto(buscar)
+
+
+@servidor.tool()
+def verify_citation(law: str, article: str, quoted_text: str) -> dict[str, Any]:
+    """Check, without AI, that a quote is literally in the official article. / Verifica sin IA que una cita esté literal.
+
+    Accents, case and spacing do not matter; light typos are tolerated except in numbers, deadlines and negations
+    ("cuarenta" never passes for "cuarenta y cinco"). If it fails, returns `closest_official_passage` (the most similar
+    official passage and its article) so you can correct the quote. If it passes, it may include
+    `related_transitory_provisions` when a later law phases the article in. Use it before showing any legal quote.
+    """
+    return _con_presupuesto(verificacion.verificar, law, article, quoted_text)
+
+
+_RE_NOTA = re.compile(r"(?:\bLey|\bLEY|\bL\.)\s*N?[°º]?\s*(\d{1,2}\.?\d{3})(?:.*?D\.O\.\s*(\d{2})\.(\d{2})\.(\d{4}))?")
+
+
+def _historial_desde_notas(norma: fuentes.Norma) -> dict:
+    """Para normas precargadas: qué leyes modificaron qué artículos, desde las notas al margen de la BCN."""
+    leyes: dict[str, dict] = {}
+    for a in norma.articulos:
+        for nota in a.modificaciones:
+            m = _RE_NOTA.search(nota)
+            if not m:
+                continue
+            numero = m.group(1).replace(".", "")
+            d = leyes.setdefault(numero, {"law": agente._nombre(f"Ley {numero}"), "published": None, "articles": []})
+            if m.group(2) and not d["published"]:
+                d["published"] = f"{m.group(4)}-{m.group(3)}-{m.group(2)}"
+            if a.articulo not in d["articles"]:
+                d["articles"].append(a.articulo)
+    cambios = sorted(leyes.values(), key=lambda d: d["published"] or "0000", reverse=True)
+    return {"changes": cambios, "note": "Desde las notas al margen de Ley Chile: qué ley tocó cada artículo y su fecha "
+                                        "de publicación en el Diario Oficial (las más antiguas no traen fecha)."}
+
+
+@servidor.tool()
+def chile_law_history(law: str) -> dict[str, Any]:
+    """Which laws amended this one, since when, and which articles they touched. / Historial de modificaciones.
+
+    For laws in Croma: every version with the amending law, effective date and the articles whose current text comes
+    from it. For preloaded codes: the amending laws and articles, from the official margin notes.
+    """
+    def armar():
+        norma = fuentes.resolver(law)
+        if norma is None:
+            return _no_encontrada(law)
+        if norma.origen == "precargada":
+            return {**_cabecera(norma), **_historial_desde_notas(norma)}
+        datos = mcp.croma_law(norma.norm_id, offset=0, limit=500)
+        h = historial.armar(datos["norm"])
+        return {**_cabecera(norma), "published": h["publicacion"], "versions": h["versiones"],
+                "changes": [{"since": c["desde"], "law": c["ley"], "type": c["tipo"], "title": c["titulo"],
+                             "articles": c["articulos"], "official_url": c["url"]} for c in h["cambios"]],
+                "unchanged_articles": len(h["originales"])}
+    return _con_presupuesto(armar)
+
+
+@servidor.tool()
+def chile_law_current_version(law: str, since: str = "") -> dict[str, Any]:
+    """Current version date of a law and whether it changed after `since` (YYYY-MM-DD). / Versión vigente.
+
+    Use it to know if a text you already have is outdated.
+    """
+    def version():
+        norma = fuentes.resolver(law)
+        if norma is None:
+            return _no_encontrada(law)
+        salida = _cabecera(norma)
+        if norma.origen == "precargada":
+            fechas = [c["published"] for c in _historial_desde_notas(norma)["changes"] if c["published"]]
+            salida["latest_amendment_published"] = max(fechas) if fechas else None
+            salida["changed_since"] = bool(since and fechas and max(fechas) > since)
+        else:
+            salida["changed_since"] = bool(since and norma.version_fecha and norma.version_fecha > since)
+        return salida
+    return _con_presupuesto(version)
+
+
+@servidor.tool()
+def chile_law_in_practice(law: str) -> dict[str, Any]:
+    """How courts and agencies apply a law: rulings and opinions that cite it. / Cómo se aplica: fallos y dictámenes.
+
+    Supreme Court, Constitutional Court, Contraloría, Dirección del Trabajo and SUSESO (official records via Croma,
+    up to 3 per source with the total). Works for numbered laws ("Ley 21.643").
+    """
+    def buscar():
+        clave = fuentes.clave_ley(law)
+        m = re.fullmatch(r"Ley (\d+)", clave)
+        numero = m.group(1) if m else contexto.numero_ley({"titulo": (fuentes.resolver(law) or fuentes.Norma(
+            "", "", "", "", "", [])).nombre})
+        if not numero:
+            return {"error": {"code": "not_a_numbered_law", "message": "Works for numbered laws, e.g. 'Ley 21.643'.",
+                              "mensaje": "Funciona con leyes numeradas, por ejemplo 'Ley 21.643'."}}
+        if not mcp.disponible("croma"):
+            return _fuente_caida(ServiceError("croma", "sin llave"))
+        r = contexto.buscar_por_numero(numero)
+        return {"law": agente._nombre(f"Ley {numero}"), "sources": [
+            {"source": f["nombre"], "what": f["que_es"], "total": f["total"], "total_is_exact": f["exacto"],
+             "items": f["items"], "error": f["error"]} for f in r["fuentes"]],
+            "note": "Registros oficiales tal como los publica cada organismo."}
+    return _con_presupuesto(buscar)
+
+
+@servidor.tool()
+def ask_chile_law(question: str) -> dict[str, Any]:
+    """Full answer to a question about Chilean law, with every quote verified by code. / Respuesta completa verificada.
+
+    Uses our own Claude (slower, daily spend cap). Prefer the data tools above if you can reason yourself.
+    """
+    def preguntar():
+        try:
+            r = agente.consultar(question, modos=("busqueda",))
+        except agente.ErrorAgente as exc:
+            return {"error": {"code": "agent_error", "message": str(exc), "mensaje": str(exc)}}
+        d = r.a_dict()
+        d.pop("pasos", None)
+        d["_costo_usd"] = d.get("costo_usd", 0.0)
+        return d
+    return _con_presupuesto(preguntar, ia=True)
+
+
+# ---------- arranque ----------
+
+def app_http():
+    """La app ASGI del modo HTTP, con el tope por IP. Sin protección de DNS rebinding: el host público es el de ngrok."""
+    from mcp.server.transport_security import TransportSecuritySettings
+    servidor.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+    servidor.settings.stateless_http = True
+    return presupuesto.TopePorIP(servidor.streamable_http_app())
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="chile-law: servidor MCP de normativa chilena")
+    p.add_argument("--http", action="store_true", help="streamable HTTP en /mcp (por defecto, stdio)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    args = p.parse_args()
+    if not args.http:
+        servidor.run()
+        return
+    import uvicorn
+    print(f"chile-law en http://{args.host}:{args.port}/mcp  (exponer con: ngrok http --url=<dominio> {args.port})")
+    uvicorn.run(app_http(), host=args.host, port=args.port, log_level="info")
 
 
 if __name__ == "__main__":
-    servidor.run()
+    main()

@@ -52,16 +52,32 @@ Las instrucciones viven en [prompts/](prompts/): `base.md` y `fuera_de_contexto.
 ```bash
 python scripts/agente.py "¿Cuánto plazo tiene un organismo para responder una solicitud de transparencia?"
 python scripts/evaluar_agente.py --si     # tests/casos_agente.json contra la API real (gasta tokens y créditos)
-python -m hif.servidor_mcp                # el agente como servidor MCP para otros agentes
+python -m hif.servidor_mcp                # chile-law: la ley chilena como servidor MCP (--http para publicarlo)
 ```
 
-**El agente como servidor MCP** ([hif/servidor_mcp.py](hif/servidor_mcp.py)): cualquier agente lo puede usar como herramienta. Por ejemplo, Claude Code: `claude mcp add normativa -- python -m hif.servidor_mcp` desde la raíz del repo.
+**chile-law: la ley chilena lista para agentes** ([hif/servidor_mcp.py](hif/servidor_mcp.py)). Servidor MCP que cualquier agente puede conectar: consulta normas chilenas y nunca cita algo que no esté en el texto oficial vigente. Las herramientas tienen nombres en inglés y descripciones en inglés y español; el contenido va en español.
 
-| Herramienta | Qué hace | Usa IA |
+```bash
+python -m hif.servidor_mcp                    # stdio: claude mcp add chile-law -- python -m hif.servidor_mcp
+python -m hif.servidor_mcp --http --port 8000 # HTTP en /mcp; se publica con: ngrok http --url=<dominio> 8000
+```
+
+En claude.ai: Settings → Connectors → Add custom connector → `https://<dominio>/mcp`.
+
+| Herramienta | Qué hace | Costo |
 |---|---|---|
-| `consultar_normativa` | Pregunta abierta, devuelve respuesta con citas verificadas, fuentes, advertencias y costo | Sí |
-| `verificar_cita` | ¿Este texto está literal en este artículo de esta ley vigente? | No: es determinista |
-| `buscar_norma` | Busca normas en Ley Chile | No |
+| `chile_law_search` | Busca normas (Ley Chile vía Croma + normas precargadas como el Código del Trabajo) | 1 crédito |
+| `chile_law_read` | Lee artículos con su versión, las leyes que los modificaron y **los transitorios de leyes posteriores que gradúan su aplicación** | 0–2 |
+| `chile_law_search_articles` | Busca dentro de los artículos | 0–1 |
+| `verify_citation` | ¿Este texto está literal en este artículo? Sin IA; si falla, devuelve **el pasaje oficial más cercano** | 0–1 |
+| `chile_law_history` | Qué leyes la modificaron, desde cuándo y qué artículos tocaron | 0–1 |
+| `chile_law_current_version` | Versión vigente y si cambió desde una fecha | 0–1 |
+| `chile_law_in_practice` | Fallos y dictámenes que la mencionan (Corte Suprema, TC, Contraloría, DT, SUSESO) | 5–10 |
+| `ask_chile_law` | Respuesta completa con citas verificadas (usa nuestro Claude) | Claude |
+
+Por qué importan los transitorios: el art. 22 del Código del Trabajo dice «cuarenta horas», pero el artículo primero transitorio de la Ley 21.561 fija 44, 42 y 40 horas por etapas. Hoy rigen 42. `chile_law_read` y `verify_citation` devuelven ese transitorio junto al artículo.
+
+**Público con límites** ([hif/normativa/presupuesto.py](hif/normativa/presupuesto.py)): tope diario de 500 créditos de Croma (`MCP_TOPE_CREDITOS`) y de USD 10 en Claude (`MCP_TOPE_USD`). Pasado el tope responde `budget_exceeded` sin botar el servidor. En HTTP hay además un tope de 300 peticiones por hora por IP (`MCP_TOPE_IP_HORA`). La capa compartida con La Ley Clara vive en [hif/normativa/](hif/normativa/).
 
 Cada paso registra tokens de entrada, salida y caché, y su costo en USD (`Respuesta.pasos`, `Respuesta.costo_usd`).
 
@@ -139,7 +155,9 @@ hif/http.py           cliente httpx compartido + ServiceError
 hif/mcp.py            cliente MCP de los sponsors (lo usa laleyclara/)
 hif/agente.py         loop del agente con verificación de citas dentro del loop
 hif/verify.py         verificación dura de citas · hif/fuentes.py registro de fuentes
-hif/servidor_mcp.py   el agente como servidor MCP
+hif/servidor_mcp.py   chile-law: servidor MCP público (8 herramientas)
+hif/normativa/        capa compartida: fuentes, índice precargado, verificación, historial, contexto, presupuesto
+hif/normas/           normas precargadas por artículo (Código del Trabajo)
 prompts/              instrucciones del agente, versionadas
 hif/services/         un módulo por servicio + REGISTRY
 scripts/              set_keys.py · check.py · fetch.py
