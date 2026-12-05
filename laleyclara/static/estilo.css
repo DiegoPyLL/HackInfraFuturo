@@ -683,3 +683,12 @@ html[data-fc-contraste] .fc-pie { border-top-width: 2px; }
 .fc-excepciones-nota { margin: .625rem 0 0; font-size: calc(.8125rem * var(--fc-escala-texto)); color: var(--fc-excepcion-titulo, #713F12); }
 html[data-fc-contraste] .fc-excepciones { background-color: var(--fc-resaltador); border-color: var(--fc-borde); --fc-excepcion-texto: var(--fc-resaltador-texto); --fc-excepcion-titulo: var(--fc-resaltador-texto); }
 html[data-fc-contraste] .fc-excepciones-titulo, html[data-fc-contraste] .fc-excepciones-nota { color: var(--fc-resaltador-texto) !important; }
+
+/* «Cómo se aplica esta ley»: fallos y dictámenes oficiales (modulos/contexto.py) */
+.fc-contexto { margin: .75rem 0 1rem; }
+.fc-contexto-que { margin: 0 0 .375rem; font-size: calc(.875rem * var(--fc-escala-texto)); color: var(--fc-texto-3); }
+.fc-contexto-lista { margin: 0; padding-left: 1.25rem; }
+.fc-contexto-lista li { margin: 0 0 .625rem; font-size: calc(.9375rem * var(--fc-escala-texto)); line-height: 1.5; color: var(--fc-texto); }
+.fc-contexto-fecha { color: var(--fc-texto-3); font-variant-numeric: tabular-nums; }
+.fc-contexto-detalle { color: var(--fc-texto-2); }
+.fc-contexto-lista a { color: var(--fc-accion); font-weight: 600; }
