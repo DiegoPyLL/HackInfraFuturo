@@ -28,7 +28,7 @@ def preparar_solicitud(duda, doc):
     categoria = filtro.clasificar(duda, doc)
     if categoria in (filtro.OPINION, filtro.OTRO_TEMA):
         return {"categoria": categoria}
-    datos = complete(prompts.TRANSPARENCIA, f"{para_prompt(doc)}\n\nDUDA DE LA PERSONA:\n{guardrail.delimitar(duda)}")
+    datos = complete(prompts.TRANSPARENCIA, f"{para_prompt(doc, duda)}\n\nDUDA DE LA PERSONA:\n{guardrail.delimitar(duda)}")
     cfg = cargar_config()
     organismo = str(datos.get("organismo", "")).strip() or "[ORGANISMO]"
     borrador = cfg["plantilla"]["texto"].format(

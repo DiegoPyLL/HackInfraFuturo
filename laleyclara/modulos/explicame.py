@@ -60,7 +60,7 @@ def explicar(pregunta, perfil, doc):
     if categoria != filtro.DENTRO:
         return {"categoria": categoria}  # FUERA, OTRO_TEMA u OPINION: no se llama al modelo de respuesta
     perfil_txt = perfil if perfil in perfiles(doc) else "ninguno"
-    datos = complete(prompts.EXPLICAME, f"{para_prompt(doc)}\n\nPERFIL: {perfil_txt}\nPREGUNTA:\n{guardrail.delimitar(pregunta)}")
+    datos = complete(prompts.EXPLICAME, f"{para_prompt(doc, pregunta)}\n\nPERFIL: {perfil_txt}\nPREGUNTA:\n{guardrail.delimitar(pregunta)}")
     en_documento = str(datos.get("en_documento")).lower() == "true"
     frases, sin_cita, revisadas = _frases(datos.get("frases"), doc)
     que_cambia, _, revisadas_perfil = _frases(datos.get("que_cambia_para_ti"), doc)

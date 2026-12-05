@@ -41,3 +41,4 @@ def cache_y_metricas_aislados(monkeypatch, tmp_path):
     monkeypatch.setenv("METRICAS_ARCHIVO", str(tmp_path / "llamadas.jsonl"))
     monkeypatch.setenv("VIGILANCIA_CARPETA", str(tmp_path / "vigilancia"))
     monkeypatch.setenv("VIGILANCIA_PAUSA", "0")
+    monkeypatch.setenv("DOCUMENTO_PREDETERMINADO", "0")  # la app abre el primero del catálogo, no el Código del Trabajo

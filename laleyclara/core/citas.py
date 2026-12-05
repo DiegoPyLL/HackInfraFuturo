@@ -32,14 +32,16 @@ def verificar(citas, doc):
         literal = " ".join(str(cita.get("texto_literal", "")).split())
         buscado = normalizar(literal).strip(" .,;:\"'")
         palabras = len(buscado.split())
-        fragmento = None
-        if PALABRAS_MINIMAS <= palabras <= PALABRAS_MAXIMAS:
-            fragmento = next((f for f in doc["fragmentos"] if buscado in f["norm"]), None)
-        ok = fragmento is not None
-
         articulo, pagina = str(cita.get("articulo", "?")), cita.get("pagina", "?")
         if articulo.isdigit():
             articulo = f"Artículo {articulo}"
+        fragmento = None
+        if PALABRAS_MINIMAS <= palabras <= PALABRAS_MAXIMAS:
+            candidatos = [f for f in doc["fragmentos"] if buscado in f["norm"]]
+            # si el mismo texto está en varios artículos, se queda el que la cita nombra (si es uno de ellos)
+            fragmento = next((f for f in candidatos if normalizar(f["articulo"]) == normalizar(articulo)),
+                             candidatos[0] if candidatos else None)
+        ok = fragmento is not None
         if ok:
             articulo, pagina = fragmento["articulo"], fragmento["pagina"]
         resultado.append({"articulo": articulo, "pagina": pagina, "texto_literal": literal, "verificada": ok})

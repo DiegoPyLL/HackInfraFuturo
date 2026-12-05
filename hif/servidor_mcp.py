@@ -152,7 +152,7 @@ def chile_law_read(law: str, article: str = "", offset: int = 0, limit: int = 10
             total += len(a.texto)
             if total > MAX_CARACTERES_LECTURA and articulos:
                 break
-            articulos.append(_articulo_dict(norma, a, con_transitorios=False))
+            articulos.append(_articulo_dict(norma, a))  # transitorios: precalculados en el índice o [] (sin costo)
         siguiente = inicio + len(articulos)
         return {**salida, "articles": articulos, "offset": inicio, "total_articles": len(norma.articulos),
                 "next_offset": siguiente if siguiente < len(norma.articulos) else None}
