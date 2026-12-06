@@ -77,8 +77,8 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         if len(pregunta) > MAX_PREGUNTA:
             return JSONResponse({"error": f"La pregunta es muy larga (máximo {MAX_PREGUNTA} caracteres)."},
                                 status_code=400)
-        if modo_demo:
-            return JSONResponse(demo.responder(pregunta, perfil))
+        if modo_demo:  # `lente`: la de la respuesta anterior, para las preguntas de seguimiento
+            return JSONResponse(demo.responder(pregunta, perfil, str(datos.get("lente") or "")))
         try:
             return JSONResponse(await run_in_threadpool(_respuesta_agente, pregunta, perfil))
         except Exception:  # el detalle va al log, no a la persona
