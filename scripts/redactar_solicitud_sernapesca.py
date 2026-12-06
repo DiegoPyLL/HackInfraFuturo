@@ -118,8 +118,14 @@ def referencia_area(area: dict, radio_km: float) -> str:
     return f"a menos de {radio_km:g} km del área protegida «{area['nombre']}» ({area['tipo']})"
 
 
+CONECTORES = {"de", "del", "la", "las", "los", "el", "al", "y", "en", "a", "con", "por", "sur", "norte", "este",
+              "oeste", "noreste", "noroeste", "sureste", "suroeste"}
+
+
 def _titulo(texto: str) -> str:
-    return " ".join(w.capitalize() if len(w) > 2 else w.lower() for w in texto.lower().split())
+    """«SUR DE PUNTA CAICAÉN, ISLA CALBUCO» ▶ «Sur de Punta Caicaén, Isla Calbuco» (el primer término va con mayúscula)."""
+    palabras = texto.lower().split()
+    return " ".join(w if i and w.strip(",") in CONECTORES else w.capitalize() for i, w in enumerate(palabras))
 
 
 def redactar(centros: list[dict], referencia: str, desde: int = DESDE) -> str:
