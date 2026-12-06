@@ -114,7 +114,7 @@ async def investigar_ruta(request: Request) -> StreamingResponse | JSONResponse:
 
 
 async def preguntar_ruta(request: Request) -> JSONResponse:
-    """Contrato del chatbot: {"pregunta", "perfil": vecino|municipio|profesional|<perfil del motor>, "lugar"?, "lente"?}."""
+    """Contrato de respuesta (hif/zona/contrato.py): {"pregunta", "perfil": vecino|municipio|profesional|<perfil del motor>, "lugar"?, "lente"?}."""
     try:
         cuerpo = await request.json()
     except ValueError:

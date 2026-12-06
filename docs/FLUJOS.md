@@ -1,88 +1,30 @@
-# Los tres flujos del producto
+# Los flujos del producto
 
-Qué hace cada puerta de entrada, cómo se conectan y qué falta. Sirve para repartir el trabajo. Estado al **6-dic-2026, 01:30**, revisado contra `main` y contra la demo corriendo (cada acción y destinatario de abajo salió de una pregunta real a `--demo`).
+Qué hace cada puerta de entrada, cómo se conectan y qué falta. Sirve para repartir el trabajo. Estado al **6-dic-2026, 01:30**, revisado contra `main` y contra la demo corriendo.
+
+**El flujo 1, el chat «Lo que viene» (`chatbot/`, con `/calle`), se quitó el 6-dic-2026:** queda una sola app, la búsqueda sobre el globo. Los flujos 2 y 3 conservan su número para no romper las referencias de issues y PR.
 
 **Leyenda:** ✅ está en `main` · 🟡 hay un PR abierto · ⬜ falta.
 
 | # | Flujo | Para qué | Dónde se abre |
 |---|---|---|---|
-| 1 | **«Lo que viene»**, el chat | Preguntarle en simple por tres territorios (Estación Central, Mejillones, Calbuco) y salir con un borrador para actuar | `http://localhost:8080/` |
-| 2 | **«¿Qué pasa en tu zona?»**, el agente investigador | Investigar **cualquier lugar de Chile** en vivo, en 4 etapas, con ficha y tablero de calidad de vida | `http://localhost:8080/globo/` (o `pnpm dev` en `dashboard/`, :5173) |
-| 3 | **`/globo/`**, el globo 3D | Ver dónde cae lo que se emite al aire: chimeneas, viento y estaciones, con la pluma simulada | Botón del chat en Mejillones → `/globo/?lugar=Mejillones&…` |
+| 2 | **«¿Qué pasa en tu zona?»**, el agente investigador | Investigar **cualquier lugar de Chile** en vivo, en 4 etapas, con ficha y tablero de calidad de vida | `pnpm dev` en `dashboard/` → `http://localhost:5173` |
+| 3 | **El globo 3D** de afectación del aire | Ver dónde cae lo que se emite al aire: chimeneas, viento y estaciones, con la pluma simulada | Dentro del flujo 2, en zonas con fuentes emisoras precargadas (hoy, Mejillones) |
 
 ## Cómo se conectan
 
 ```mermaid
 flowchart LR
-    U(["Persona"]) --> CHAT["1 · Lo que viene<br/>chat · localhost:8080/"]
-    U --> ZONA["2 · ¿Qué pasa en tu zona?<br/>dashboard · /globo/"]
-    CHAT -- "botón «Ver la afectación<br/>del aire en 3D» (Mejillones)" --> GLOBO["3 · Globo 3D<br/>/globo/?lugar=Mejillones"]
-    ZONA --- GLOBO
-    CHAT --> DEMO[("Datos precargados<br/>data/lentes/")]
-    ZONA --> MOTOR["Motor de zonas<br/>hif/zona/ · /globo/api"]
+    U(["Persona"]) --> ZONA["2 · ¿Qué pasa en tu zona?<br/>dashboard · localhost:5173"]
+    ZONA --- GLOBO["3 · Globo 3D<br/>afectación del aire"]
+    ZONA --> MOTOR["Motor de zonas<br/>hif/zona/ · /api"]
     GLOBO --> MOTOR
-    MOTOR --> DEMO
+    MOTOR --> DEMO[("Datos precargados<br/>data/lentes/")]
     MOTOR --> VIVO["Fuentes en vivo<br/>GeoIDE · INE · Sernageomin<br/>Firecrawl · Open-Meteo"]
-    CHAT -.-> CALLE["/calle · reportes de vecinos"]
+    MOTOR -.-> CALLE["Capa Calle<br/>reportes de vecinos (hif/calle.py)"]
 ```
 
-Los flujos 2 y 3 son **la misma app** (el dashboard de Diego, `dashboard/`). El 2 es la investigación completa y el 3 es su vista de afectación del aire sobre el globo. El chat la sirve compilada en `/globo/` (PR #94).
-
-> ⚠️ **Brecha importante:** el chat (flujo 1) **no llama al motor de zonas**.
-> - En modo demo (`--demo`) responde con `chatbot/demo.py` sobre los mismos datos precargados.
-> - En modo real (sin `--demo`) usa el **agente legal** (`hif.agente`).
->
-> Conectar el chat al motor `hif/zona` (contrato de #33) es trabajo pendiente. Mientras tanto, las lentes del chat solo existen en la demo.
-
----
-
-## 1 · «Lo que viene»: el chat
-
-**Quién lo usa:** una vecina de Estación Central, un vecino de Mejillones, un pescador de Calbuco. **Código:** [chatbot/](../chatbot/) · respuestas de la demo en [chatbot/demo.py](../chatbot/demo.py).
-
-```mermaid
-flowchart TD
-    P["Pregunta escrita<br/>o lugar elegido en el mapa"] --> LUG{"¿Qué lugar?<br/>palabras clave"}
-    LUG -->|"Calbuco, salmonera"| MAR["🐟 Mar · Calbuco"]
-    LUG -->|"Mejillones"| IND["⛏️ Industria · Mejillones"]
-    LUG -->|"construir, pisos, terreno"| LEG["🏙️ Respuesta legal<br/>LGUC art. 116 + mapa y ficha"]
-    LUG -->|"Estación Central"| CIU["🏙️ Ciudad · Estación Central"]
-    IND & CIU --> TEMA{"¿De qué habla?"}
-    TEMA -->|"otra cosa"| T0["Qué proyectos vienen (SEIA)"]
-    TEMA -->|"cumplir, sanción, multa"| T1["Promesa vs. historial (SMA)"]
-    TEMA -->|"aire, humo, polvo"| T2["Calidad del aire (SINCA)"]
-    TEMA -->|"agua, desaladora"| T3["Derechos de agua (DGA)"]
-    T0 & T1 & T2 & T3 & MAR & LEG --> RESP["Respuesta en simple + mapa (también sin red)<br/>+ ficha + fuentes ✔ ≈ ?"]
-    RESP --> ACC["¿A quién le pregunto?<br/>borrador para que la persona lo envíe"]
-    IND --> BOTON["Botón «Ver la afectación del aire en 3D» → flujo 3"]
-```
-
-**Qué responde cada lente hoy** (verificado contra la demo):
-
-| Lente | Datos precargados | Pregunta de prueba | Acción que propone |
-|---|---|---|---|
-| 🏙️ **Ciudad** · Estación Central | Censo 181.049 · SEIA 310 (2 en calificación) · SMA 119 (22 sancionatorios) · aire · agua · relaves | «¿Pueden construir un edificio de 30 pisos al lado?» | Pedir el **Certificado de Informaciones Previas** → DOM de Estación Central (con cita LGUC art. 116 ✔) |
-| | | «¿Qué proyectos vienen a Estación Central?» | Opinar sobre un proyecto en evaluación → SEA RM |
-| | | «¿Las empresas de Estación Central cumplen lo que prometieron?» | Preguntar por un programa de cumplimiento → SMA |
-| | | «¿Cómo está el aire en Estación Central?» | Pedir una estación de monitoreo en la comuna → Seremi MMA RM |
-| ⛏️ **Industria** · Mejillones | Censo 14.084 · SEIA 650 (7 en calificación) · SMA 96 (12 sancionatorios) · fichas SNIFA · aire · agua · relaves | «Vivo en Mejillones, ¿qué proyectos vienen?» | Opinar sobre un proyecto en evaluación → SEA Antofagasta, **+ botón al globo 3D** |
-| | | «¿Las empresas de Mejillones cumplen lo que prometieron?» | Preguntar por un programa de cumplimiento → SMA |
-| | | «¿Cómo está el aire en Mejillones?» | Pedir que se mida el aire → Seremi MMA Antofagasta |
-| 🐟 **Mar** · Calbuco | Censo 36.474 · SEIA 427 · SMA 242 (19 sancionatorios) · SNIFA · concesiones y solicitudes (SUBPESCA) · ECMPO · áreas protegidas · caletas | «¿Qué le hacen las salmoneras al mar de Calbuco?» | Pedir a **Sernapesca** el estado ambiental de las salmoneras cerca del humedal Caicaén |
-
-Las preguntas sobre agua responden con la DGA, pero todavía no proponen una acción.
-
-| Pieza del flujo 1 | Estado | Issue / PR | Quién |
-|---|---|---|---|
-| Tres lentes con datos reales en la demo | ✅ | #34, #35, #36 | Rodrigo |
-| Mapa que funciona sin red | ✅ | #72 (PR #86) | Rodrigo |
-| Botón al globo 3D (Mejillones) | ✅ | PR #94 | Rodrigo, sobre el globo de Diego |
-| Calle: reportes de vecinos en `/calle`, en el mapa y con contador en la ficha | ✅ | #38, #81 | Jorge, Rodrigo |
-| Calbuco responde según la pregunta y el chat recuerda la comuna | 🟡 | PR #75 | Rodrigo |
-| **Ciudad:** ¿alcanzan colegios, CESFAM, plazas y buses? (permisos INE, SIEDU, MINEDUC, DEIS, OSM, BIP) | ⬜ | #34 | Vafcen, Rodrigo |
-| Una sola pantalla para la demo | 🟡 | #72 | Vafcen |
-| Audios de demo para Calle (20 a 30) | ⬜ | #82 | Rodrigo |
-| El chat real usa el motor de zonas | ⬜ | #33 | Diego |
+Los flujos 2 y 3 son **la misma app** (el dashboard de Diego, `dashboard/`). El 2 es la investigación completa y el 3 es su vista de afectación del aire sobre el globo. `pnpm dev` levanta la web (Vite) y la API del motor (`hif/zona/api.py`).
 
 ---
 
@@ -114,7 +56,7 @@ flowchart TD
 2. **Investigando.** La consulta pasa a una píldora arriba, con el botón «Nueva consulta». A la derecha aparecen los 4 pasos, y en el paso 2 se ven las fuentes en vivo. Si falta el lugar, el paso 1 lo pregunta ahí mismo.
 3. **Listo.** Los pasos se pliegan en una línea («Revisamos 9 fuentes en 38 s»). Debajo va **En simple**, luego las acciones, y el detalle en pliegues cerrados: calidad de vida, proyectos, promesa vs. historial y ficha completa.
 
-Con `?lugar=…&pregunta=…`, como en el botón del chat, la pantalla se salta la portada.
+Con `?lugar=…&pregunta=…` en el enlace, la pantalla se salta la portada.
 
 **Con el agente de ElevenLabs, AnIA** (si hay `ELEVENLABS_API_KEY` y `ELEVENLABS_AGENT_ID` en `.env` o `.env.local`), la portada es una conversación, por texto o con el botón **Hablar**. AnIA abre con «¡Hola! Soy AnIA, ¿en qué te puedo ayudar?»:
 
@@ -173,20 +115,19 @@ Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../
 | Las 4 etapas en streaming, para cualquier lugar de Chile | ✅ | PR #61 |
 | **Toma acción**: pasos con canal, plazo y carta; seguimiento; mensaje a los vecinos | 🟡 | Rama `feat/tomar-accion`. Probado contra Mejillones en vivo |
 | Fuentes en vivo (GeoIDE, INE, Sernageomin, Firecrawl) | ✅ | Firecrawl es la más lenta; `ZONA_FIRECRAWL=0` la apaga |
-| Servido por el chat en `/globo/` | ✅ | PR #94 · compilar una vez: `cd dashboard && npx pnpm install && npx pnpm build:globo` |
 | **Etapa 4 (explicar en simple)** | ⬜ | Falta `MISTRAL_API_KEY` en el `.env` de la demo. Sin ella sale la ficha, sin explicación. La tiene Diego |
 | Radar de prensa (búsqueda web) | ⬜ | También usa Mistral |
 
 ---
 
-## 3 · `/globo/`: el globo 3D de afectación del aire
+## 3 · El globo 3D de afectación del aire
 
-**Quién lo usa:** el vecino de Mejillones que tocó el botón del chat, o cualquiera que investigue en el flujo 2 una zona con fuentes emisoras precargadas (hoy, Mejillones). **Código:** [hif/zona/afectacion.py](../hif/zona/afectacion.py) · [dashboard/src/globo/](../dashboard/src/globo/) · [chatbot/globo.py](../chatbot/globo.py).
+**Quién lo usa:** cualquiera que investigue en el flujo 2 una zona con fuentes emisoras precargadas (hoy, Mejillones). **Código:** [hif/zona/afectacion.py](../hif/zona/afectacion.py) · [dashboard/src/globo/](../dashboard/src/globo/).
 
 ```mermaid
 flowchart TD
-    B["Botón del chat (Mejillones)<br/>o investigación del flujo 2"] --> URL["/globo/?lugar=Mejillones&lente=industria<br/>la consulta ya viene escrita"]
-    URL --> INV["Corre la investigación del flujo 2<br/>vía /globo/api/investigar"]
+    B["Investigación del flujo 2<br/>o enlace con la consulta"] --> URL["?lugar=Mejillones&lente=industria<br/>la consulta ya viene escrita"]
+    URL --> INV["Corre la investigación del flujo 2<br/>vía /api/investigar"]
     INV --> AF["Evento «afectacion»"]
     AF --> FU["Fuentes emisoras<br/>SEIA y SMA con ubicación ✔<br/>agrupadas por chimenea<br/>emisión tipo según DS 40"]
     AF --> VI["Viento hora a hora<br/>de ayer a mañana (Open-Meteo)"]
@@ -201,7 +142,7 @@ flowchart TD
 
 | Pieza del flujo 3 | Estado | Nota |
 |---|---|---|
-| Pluma, chimeneas, viento y estaciones SINCA en Mejillones | ✅ | PR #84 (Diego); dentro del chat con el PR #94 |
+| Pluma, chimeneas, viento y estaciones SINCA en Mejillones | ✅ | PR #84 (Diego) |
 | Tarda en aparecer | ⚠️ | La pluma sale cuando termina la investigación (~30 a 45 s, por Firecrawl) |
 | **Globo bonito** (satélite y relieve) | ⬜ | Token gratis de Cesium ion → `CESIUM_ION_TOKEN` en `.env`. O la llave de navegador de Google de Diego, con Map Tiles API |
 | Afectación en Estación Central y Calbuco | ⬜ | Hoy solo Mejillones tiene las fuentes emisoras con ubicación |
@@ -209,23 +150,21 @@ flowchart TD
 
 ---
 
-## Para correr los tres
+## Para correrlo
 
 ```bash
 uv sync
-cd dashboard && npx pnpm install && npx pnpm build:globo && cd ..   # una vez, para los flujos 2 y 3
-python -m chatbot.servidor --demo                                    # http://localhost:8080
+cd dashboard && npx pnpm install && npx pnpm dev   # API en 127.0.0.1:8765 + web en http://localhost:5173
 ```
 
-- **Flujo 1:** `http://localhost:8080/` y las preguntas de la tabla de la lente.
-- **Flujo 2:** `http://localhost:8080/globo/`. Escribe un lugar de Chile y una pregunta. Con el agente: pon `ELEVENLABS_API_KEY` en `.env.local`, corre `python scripts/crear_agente_voz.py`, pega el `ELEVENLABS_AGENT_ID` que te muestra y reinicia el servidor.
-- **Flujo 3:** en el chat pregunta «Vivo en Mejillones, ¿qué proyectos vienen?» y toca **Ver la afectación del aire en 3D**.
+- **Flujo 2:** `http://localhost:5173`. Escribe un lugar de Chile y una pregunta. Con el agente: pon `ELEVENLABS_API_KEY` en `.env.local`, corre `python scripts/crear_agente_voz.py`, pega el `ELEVENLABS_AGENT_ID` que te muestra y reinicia `pnpm dev`.
+- **Flujo 3:** investiga Mejillones, por ejemplo con `http://localhost:5173/?lugar=Mejillones&lente=industria&pregunta=¿Cómo afectan al aire las chimeneas?`.
 
 ## Pendientes, por persona
 
 | Quién | Qué | Flujo |
 |---|---|---|
-| **Diego** | `MISTRAL_API_KEY` y la llave de navegador de Google (o un `CESIUM_ION_TOKEN`) para el `.env` de la demo · conectar el chat real al motor de zonas (#33) · hacer público el repo (#73) | 1, 2, 3 |
-| **Vafcen** | Una sola pantalla para la demo (#72) · lente Ciudad: ¿alcanzan los servicios? (#34) · pitch y video (#40) | 1 |
-| **Jorge** | Capa Cielo (#39, PR #66) · data centers (#79, propuesta) · integrar Calle al motor y al MCP (#85, sin asignar) | 1, 3 |
-| **Rodrigo** | Calbuco según la pregunta (PR #75) · audios de Calle (#82) · entrega: hora de cierre, README (PR #87), datos personales (#73) | 1 |
+| **Diego** | `MISTRAL_API_KEY` y la llave de navegador de Google (o un `CESIUM_ION_TOKEN`) para el `.env` de la demo · hacer público el repo (#73) | 2, 3 |
+| **Vafcen** | Lente Ciudad: ¿alcanzan los servicios? (#34) · pitch y video (#40) | 2 |
+| **Jorge** | Capa Cielo (#39, PR #66) · data centers (#79, propuesta) · integrar Calle al motor y al MCP (#85, sin asignar) | 2, 3 |
+| **Rodrigo** | Audios de Calle (#82) · entrega: hora de cierre, README (PR #87), datos personales (#73) | 2 |
