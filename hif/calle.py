@@ -3,16 +3,17 @@
     audio ─(ElevenLabs STT)→ texto ─(se descarta el audio)
     texto ─(reglas por lente)→ tema + gravedad ─(ocultar_datos)→ texto anonimizado
     GPS | dirección (Nominatim) | proyecto elegido → lat/lon → proyecto más cercano (≤ RADIO_M)
-                                                  → se guarda solo lat/lon redondeadas (~100 m)
+                                                  → se guarda solo lat/lon redondeadas (~100 m en ciudad,
+                                                    ~500 m en industria y mar)
 
 Tres lentes con sus temas: ciudad (ruido, faena, vereda cerrada, falta de agua), industria (polvo, olor,
 camiones) y mar (mortandad, basura de centros de cultivo, olor, marea roja). Los temas de obra pública
 (faena, vereda cerrada) viven dentro de ciudad.
 
 Privacidad (Ley 21.719): **nunca se guarda el audio** (se transcribe y se descarta), **nunca se guarda la
-dirección** (solo lat/lon redondeadas a 3 decimales), la caché de geocodificación vive solo en memoria y
-el texto se guarda sin RUT, correos ni teléfonos (`hif.privacidad.ocultar_datos`, la misma de los votos
-de La Ley Clara).
+dirección** (solo lat/lon redondeadas: ~100 m en ciudad, ~500 m en industria y mar), la caché de geocodificación
+vive solo en memoria, el texto se guarda sin RUT, correos, teléfonos ni nombres de personas (`hif.privacidad`) y
+los reportes se borran solos a los `RETENCION_DIAS` (los de demostración no vencen). Ver `docs/PRIVACIDAD.md`.
 
 La clasificación es por palabras clave, no con IA: gratis, instantánea, no inventa y muestra por qué
 clasificó así (`motivo`). Los proyectos salen de `hif.zona.herramientas.buscar_proyectos` (motor del #33, precargas
@@ -44,6 +45,7 @@ RADIO_M = 1000       # más lejos que esto, el reporte queda en el mapa pero sin
 DECIMALES = 3        # 0,001° ≈ 111 m de latitud (≈ 93 m de longitud en Santiago)
 PASO_RURAL = 0.005   # fuera de la ciudad, ~500 m: con pocas casas, 100 m puede identificar una (issue #100)
 RETENCION_DIAS = 90  # los reportes se borran solos después de este plazo (Ley 21.719, issue #100)
+RADIO_ZONA_M = 25_000  # como hif.zona.lentes.RADIO_PRECARGA_M: el territorio precargado que le corresponde a un punto
 MAX_TEXTO = 4000
 AVISO = "Reportes de vecinos: no están verificados. Muestran lo que la gente cuenta, no un hecho comprobado."
 
@@ -242,10 +244,11 @@ class ReporteInvalido(ValueError):
 _escritura = threading.Lock()
 
 
-def _ref(p: dict[str, Any], lat: float, lon: float) -> dict[str, Any]:
+def _ref(p: dict[str, Any], lat: float, lon: float, rural: bool = False) -> dict[str, Any]:
     d = distancia_m(lat, lon, p["lat"], p["lon"])
+    paso = 500 if rural else 100  # con la misma precisión que la ubicación: si no, la distancia la delata
     return {"id": p["id"], "nombre": p["nombre"], "lente": p["lente"],
-            "distancia_m": int(round(d, -2)), "ejemplo": bool(p.get("ejemplo"))}  # a 100 m, como la ubicación
+            "distancia_m": int(round(d / paso) * paso), "ejemplo": bool(p.get("ejemplo"))}
 
 
 def procesar_reporte(
@@ -308,21 +311,24 @@ def procesar_reporte(
     if elegido is None:
         cerca = cercanos(lat, lon, RADIO_M, lente)
         elegido = cerca[0] if cerca else None
-    proyecto = _ref(elegido, lat, lon) if elegido else None
     lente_final: Lente = lente or (elegido["lente"] if elegido else detectar_lente(texto))
+    rural = es_rural(lat, lon, lente_final)
+    proyecto = _ref(elegido, lat, lon, rural) if elegido else None
 
     reporte = {
         "id": uuid.uuid4().hex[:12],
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         **clasificar(texto, lente_final),  # se clasifica con el texto original…
         "texto": ocultar_nombres(ocultar_datos(texto)),  # …y se guarda sin RUT, correos, teléfonos ni nombres
-        **dict(zip(("lat", "lon"), redondear(lat, lon, lente_final))),
+        **dict(zip(("lat", "lon"), redondear(lat, lon, rural))),
+        "precision_m": 500 if rural else 100,
         "ubicacion": fuente,
         "proyecto": proyecto,
         "verificado": False,
         "ejemplo": ejemplo,
     }
     if guardar:
+        purgar_vencidos()  # cada vez que se guarda uno nuevo, se borran los vencidos
         with _escritura:
             REPORTES.parent.mkdir(parents=True, exist_ok=True)
             with REPORTES.open("a", encoding="utf-8") as f:
@@ -330,39 +336,73 @@ def procesar_reporte(
     return reporte
 
 
-def redondear(lat: float, lon: float, lente: str | None) -> tuple[float, float]:
+def _zona_rural(lat: float, lon: float, zonas: list[tuple[float, float, str]]) -> bool:
+    cerca = [(distancia_m(lat, lon, la, lo), lente) for la, lo, lente in zonas]
+    cerca = [x for x in cerca if x[0] <= RADIO_ZONA_M]
+    return bool(cerca) and min(cerca)[1] != "ciudad"
+
+
+def _zonas() -> list[tuple[float, float, str]]:
+    """Centro y lente de cada territorio precargado (`data/lentes/`): Calbuco es mar aunque el reporte diga ciudad."""
+    try:
+        from hif.zona import lentes
+        return [(*p["centroide"][:2], p["lente"]) for p in lentes.precargas().values() if p.get("centroide")]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
+def es_rural(lat: float, lon: float, lente: str | None, zonas: list[tuple[float, float, str]] | None = None) -> bool:
+    """Industria o mar, por la lente del reporte o por el territorio precargado más cercano (a menos de 25 km)."""
+    return lente != "ciudad" or _zona_rural(lat, lon, _zonas() if zonas is None else zonas)
+
+
+def redondear(lat: float, lon: float, rural: bool) -> tuple[float, float]:
     """Ubicación aproximada: ~100 m en la ciudad y ~500 m en industria y mar, donde hay menos casas."""
-    if lente == "ciudad":
+    if not rural:
         return round(lat, DECIMALES), round(lon, DECIMALES)
     return round(round(lat / PASO_RURAL) * PASO_RURAL, 4), round(round(lon / PASO_RURAL) * PASO_RURAL, 4)
 
 
-def vencido(reporte: dict[str, Any], hoy: datetime | None = None) -> bool:
-    """Un reporte de demostración no vence; uno real, a los RETENCION_DIAS."""
-    if reporte.get("ejemplo"):
-        return False
+def _fecha(valor: Any) -> datetime | None:
     try:
-        fecha = datetime.fromisoformat(reporte.get("fecha", ""))
+        fecha = datetime.fromisoformat(str(valor))
     except ValueError:
-        return True  # sin fecha legible no se puede saber cuándo vence: no se conserva
-    return ((hoy or datetime.now(timezone.utc)) - fecha).days > RETENCION_DIAS
+        return None
+    return fecha if fecha.tzinfo else fecha.replace(tzinfo=timezone.utc)  # sin zona horaria: se toma como UTC
 
 
-def purgar_vencidos() -> int:
-    """Borra del archivo los reportes vencidos. Devuelve cuántos borró."""
-    if not REPORTES.exists():
-        return 0
+def vencido(reporte: Any, hoy: datetime | None = None) -> bool:
+    """Un reporte de demostración no vence; uno real, a los RETENCION_DIAS. Sin fecha legible, no se conserva."""
+    if not isinstance(reporte, dict):
+        return True
+    if reporte.get("ejemplo") is True:
+        return False
+    fecha = _fecha(reporte.get("fecha"))
+    return fecha is None or ((hoy or datetime.now(timezone.utc)) - fecha).days > RETENCION_DIAS
+
+
+def purgar_vencidos(hoy: datetime | None = None) -> int:
+    """Borra del archivo los reportes vencidos y las líneas ilegibles. Devuelve cuántas líneas borró.
+
+    Corre cada vez que se guarda o se lista un reporte. Escribe en un archivo temporal y lo reemplaza de una vez,
+    así un corte a mitad de camino no deja el archivo a medias.
+    """
     with _escritura:
-        lineas = REPORTES.read_text(encoding="utf-8").splitlines()
+        try:
+            lineas = REPORTES.read_text(encoding="utf-8").splitlines()
+        except FileNotFoundError:
+            return 0
         quedan = []
         for linea in lineas:
             try:
-                if not vencido(json.loads(linea)):
+                if not vencido(json.loads(linea), hoy):
                     quedan.append(linea)
             except ValueError:
                 continue
         if len(quedan) != len(lineas):
-            REPORTES.write_text("".join(linea + "\n" for linea in quedan), encoding="utf-8")
+            temporal = REPORTES.with_name(REPORTES.name + ".tmp")
+            temporal.write_text("".join(linea + "\n" for linea in quedan), encoding="utf-8")
+            temporal.replace(REPORTES)
     return len(lineas) - len(quedan)
 
 
@@ -371,13 +411,18 @@ def listar_reportes() -> list[dict[str, Any]]:
     purgar_vencidos()
     if not REPORTES.exists():
         return []
-    salida = []
+    salida, zonas = [], _zonas()
     for linea in REPORTES.read_text(encoding="utf-8").splitlines():
         try:
-            salida.append(json.loads(linea))
-        except ValueError:
+            r = json.loads(linea)
+            # Se vuelve a redondear al leer: los reportes guardados antes del #100 tienen ~100 m también en el campo.
+            rural = es_rural(r["lat"], r["lon"], r.get("lente"), zonas)
+            r["lat"], r["lon"] = redondear(r["lat"], r["lon"], rural)
+            r["precision_m"] = 500 if rural else 100
+        except (ValueError, TypeError, KeyError):
             continue
-    return sorted(salida, key=lambda r: r.get("fecha", ""), reverse=True)
+        salida.append(r)
+    return sorted(salida, key=lambda r: str(r.get("fecha", "")), reverse=True)
 
 
 def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio_m: float = RADIO_M,
