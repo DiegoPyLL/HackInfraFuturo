@@ -33,7 +33,7 @@ from datetime import datetime, timezone
 from typing import Any, Literal
 
 from hif.config import ROOT
-from hif.privacidad import ocultar_datos
+from hif.privacidad import ocultar_datos, ocultar_nombres
 from hif.zona.recolectar import distancia_m
 
 Lente = Literal["ciudad", "industria", "mar"]
@@ -42,6 +42,8 @@ LENTES: tuple[Lente, ...] = ("ciudad", "industria", "mar")
 REPORTES = ROOT / "data" / "processed" / "reportes_vecinos.jsonl"
 RADIO_M = 1000       # más lejos que esto, el reporte queda en el mapa pero sin proyecto asociado
 DECIMALES = 3        # 0,001° ≈ 111 m de latitud (≈ 93 m de longitud en Santiago)
+PASO_RURAL = 0.005   # fuera de la ciudad, ~500 m: con pocas casas, 100 m puede identificar una (issue #100)
+RETENCION_DIAS = 90  # los reportes se borran solos después de este plazo (Ley 21.719, issue #100)
 MAX_TEXTO = 4000
 AVISO = "Reportes de vecinos: no están verificados. Muestran lo que la gente cuenta, no un hecho comprobado."
 
@@ -313,9 +315,8 @@ def procesar_reporte(
         "id": uuid.uuid4().hex[:12],
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         **clasificar(texto, lente_final),  # se clasifica con el texto original…
-        "texto": ocultar_datos(texto),     # …y se guarda sin RUT, correos ni teléfonos
-        "lat": round(lat, DECIMALES),
-        "lon": round(lon, DECIMALES),
+        "texto": ocultar_nombres(ocultar_datos(texto)),  # …y se guarda sin RUT, correos, teléfonos ni nombres
+        **dict(zip(("lat", "lon"), redondear(lat, lon, lente_final))),
         "ubicacion": fuente,
         "proyecto": proyecto,
         "verificado": False,
@@ -329,8 +330,45 @@ def procesar_reporte(
     return reporte
 
 
+def redondear(lat: float, lon: float, lente: str | None) -> tuple[float, float]:
+    """Ubicación aproximada: ~100 m en la ciudad y ~500 m en industria y mar, donde hay menos casas."""
+    if lente == "ciudad":
+        return round(lat, DECIMALES), round(lon, DECIMALES)
+    return round(round(lat / PASO_RURAL) * PASO_RURAL, 4), round(round(lon / PASO_RURAL) * PASO_RURAL, 4)
+
+
+def vencido(reporte: dict[str, Any], hoy: datetime | None = None) -> bool:
+    """Un reporte de demostración no vence; uno real, a los RETENCION_DIAS."""
+    if reporte.get("ejemplo"):
+        return False
+    try:
+        fecha = datetime.fromisoformat(reporte.get("fecha", ""))
+    except ValueError:
+        return True  # sin fecha legible no se puede saber cuándo vence: no se conserva
+    return ((hoy or datetime.now(timezone.utc)) - fecha).days > RETENCION_DIAS
+
+
+def purgar_vencidos() -> int:
+    """Borra del archivo los reportes vencidos. Devuelve cuántos borró."""
+    if not REPORTES.exists():
+        return 0
+    with _escritura:
+        lineas = REPORTES.read_text(encoding="utf-8").splitlines()
+        quedan = []
+        for linea in lineas:
+            try:
+                if not vencido(json.loads(linea)):
+                    quedan.append(linea)
+            except ValueError:
+                continue
+        if len(quedan) != len(lineas):
+            REPORTES.write_text("".join(linea + "\n" for linea in quedan), encoding="utf-8")
+    return len(lineas) - len(quedan)
+
+
 def listar_reportes() -> list[dict[str, Any]]:
     """Todos los reportes guardados, del más nuevo al más antiguo. Ignora líneas corruptas."""
+    purgar_vencidos()
     if not REPORTES.exists():
         return []
     salida = []
@@ -393,5 +431,5 @@ def capa_reportes(rv: dict[str, Any]) -> dict[str, Any]:
              for r in rv.get("reportes") or []]
     return {"id": "reportes_vecinos", "titulo": "Reportes de vecinos (no verificados)", "tipo": "reporte_vecino",
             **FUENTE_CAPA, "fecha": (rv.get("ultimo") or "")[:10], "certeza": "aproximado", "visible": True,
-            "nota": f"{rv.get('aviso') or AVISO} Ubicación aproximada (~100 m).", "total": len(feats),
+            "nota": f"{rv.get('aviso') or AVISO} Ubicación aproximada (~100 m en ciudad, ~500 m fuera de ella).", "total": len(feats),
             "geojson": {"type": "FeatureCollection", "features": feats}}

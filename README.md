@@ -66,6 +66,10 @@ Sin `--demo` responde el agente real (Claude con herramientas). Necesita las lla
 
 Un link abre el chat con una pregunta ya hecha, útil para un QR: `http://localhost:8080/?q=¿Qué le hacen las salmoneras al mar de Calbuco?`
 
+## Privacidad
+
+No se guarda audio ni dirección. Los reportes de vecinos se guardan sin RUT, correos, teléfonos ni nombres, con ubicación aproximada, por 90 días, y no se le pasan al modelo. Qué datos se envían a qué servicio y en qué país: [docs/PRIVACIDAD.md](docs/PRIVACIDAD.md) (Ley 21.719).
+
 ## Para otros agentes
 
 Las herramientas del motor también se publican por MCP en el servidor `chile-law`, para que cualquier agente (por ejemplo, el Claude del jurado) las use con las mismas garantías:

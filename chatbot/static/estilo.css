@@ -457,3 +457,6 @@ body.chateando .pie { display: none; }
 .cielo-botones { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
 .cielo-botones button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; cursor: pointer; }
 .cielo-botones button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+/* Aviso antes de grabar un reporte (issue #100, Ley 21.719) */
+.aviso-privacidad { font-size: .9rem; line-height: 1.45; margin: 0 0 .75rem; padding: .6rem .75rem; border-left: 3px solid currentColor; opacity: .9; }
