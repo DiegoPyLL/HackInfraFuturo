@@ -5,8 +5,8 @@ import {
   createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined, DistanceDisplayCondition,
   Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate, LabelStyle,
   Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection,
-  PolylineDashMaterialProperty, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType, Terrain,
-  Transforms, VerticalOrigin, Viewer,
+  PolylineDashMaterialProperty, Rectangle, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType,
+  SingleTileImageryProvider, Terrain, Transforms, VerticalOrigin, Viewer,
 } from "cesium";
 import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -119,6 +119,8 @@ export default function Globo(props: Props) {
     ds.show = !apagadasRef.current[id];
     grupos.current.set(id, [...(grupos.current.get(id) ?? []), ds]);
   };
+  // Las capas con `imagen` (luz nocturna, #105) son ImageryLayer del globo: se prenden igual, con `show`.
+  const imagenes = useRef(new Map<string, ImageryLayer>());
   const alElegir = useRef(onPrecarga);
   alElegir.current = onPrecarga;
   const alLugar = useRef(onLugar);
@@ -325,6 +327,35 @@ export default function Globo(props: Props) {
     };
   }, [viewer, lugar, proyectos, modo]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ---------- capas de imagen sobre el terreno (luz nocturna, #105) ----------
+  useEffect(() => {
+    // En google3d no hay globo (globe: false) ni dónde pegar la imagen: el control de capas lo avisa.
+    if (!viewer || !lugar || !viewer.scene.globe) return;
+    let vivo = true;
+    const propias = new Map<string, ImageryLayer>();
+    for (const capa of proyectos?.capas ?? []) {
+      const im = capa.imagen;
+      if (!im) continue;
+      SingleTileImageryProvider.fromUrl(im.url, { rectangle: Rectangle.fromDegrees(im.oeste, im.sur, im.este, im.norte) })
+        .then((proveedor) => {
+          if (!vivo || viewer.isDestroyed()) return;
+          const capaImagen = viewer.imageryLayers.addImageryProvider(proveedor);
+          capaImagen.alpha = 0.85; // semitransparente: se lee el terreno debajo
+          capaImagen.show = !apagadasRef.current[capa.id];
+          propias.set(capa.id, capaImagen);
+          imagenes.current.set(capa.id, capaImagen);
+          viewer.scene.requestRender();
+        }).catch(() => {});
+    }
+    return () => {
+      vivo = false;
+      for (const [id, capaImagen] of propias) {
+        if (imagenes.current.get(id) === capaImagen) imagenes.current.delete(id);
+        if (!viewer.isDestroyed()) viewer.imageryLayers.remove(capaImagen, true);
+      }
+    };
+  }, [viewer, lugar, proyectos]);
+
   // ---------- suelo de fuentes y estaciones, y la pluma ----------
   const fuentes = afectacion?.fuentes ?? [];
   const estaciones = afectacion?.aire?.estaciones ?? [];
@@ -477,6 +508,7 @@ export default function Globo(props: Props) {
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
     for (const [id, lista] of grupos.current) lista.forEach((d) => { d.show = !apagadas[id]; });
+    for (const [id, capaImagen] of imagenes.current) capaImagen.show = !apagadas[id];
     if (pluma.current) pluma.current.coleccion.show = !apagadas[CAPAS_AIRE.pluma];
     setSeleccion((sel) => {
       if (sel?.tipo === "fuente" && apagadas[CAPAS_AIRE.fuentes]) return null;
