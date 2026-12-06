@@ -5,6 +5,7 @@ data/comunas/ (versionado: la demo no sale a la red).
     uv run python scripts/precargar_comunas.py --solo-indice
     uv run python scripts/precargar_comunas.py --solo-limites
     uv run python scripts/precargar_comunas.py --solo-icvu    # nivel ICVU 2025 de 99 comunas (página /indice)
+    uv run python scripts/precargar_comunas.py --colegios     # recalcula solo la matrícula escolar, sin bajar lo demás
 
 - data/comunas/indice.json: por comuna, el valor y el percentil nacional de cada indicador, el puntaje de cada
   dimensión y el lugar en el país, tal como los calcula hif/zona/indice.py (#119), con la fuente y la fecha de cada
@@ -122,6 +123,38 @@ def precargar_indice(regiones: dict[str, dict[str, str]]) -> Path:
     if not calc:
         raise SystemExit("Sin data/nacional/: corre scripts/precargar_nacional.py censo delitos areas_verdes retc "
                          "salud escuelas")
+    return _escribir_indice(calc, regiones, {f: cercanos.fuente(f) for f in indice.FUENTES})
+
+
+def actualizar_colegios() -> Path:
+    """Recalcula indice.json con la matrícula escolar (data/nacional/escuelas.csv y poblacion_edad_escolar.csv), sin
+    volver a bajar las demás bases: toma los valores guardados en indice.json, cambia solo «colegios» y vuelve a
+    calcular dimensiones y lugar con hif/zona/indice.py. Necesita scripts/precargar_nacional.py escuelas edad_escolar."""
+    matricula = indice.matricula_por_cut()
+    if matricula is None:
+        raise SystemExit("Faltan escuelas.csv o poblacion_edad_escolar.csv en data/nacional/: corre "
+                         "scripts/precargar_nacional.py escuelas edad_escolar")
+    guardado = json.loads((CARPETA / "indice.json").read_text(encoding="utf-8"))
+    v = {}
+    for cut, c in guardado["comunas"].items():
+        pob = c.get("poblacion")
+        v[cut] = {**c["valores"], "comuna": c["comuna"], "region": c["region"], "poblacion": pob,
+                  "areas_verdes_dudoso": c.get("areas_verdes_dudoso", False),
+                  "colegios": matricula.get(cut)}
+    sin_comuna = sorted(set(matricula) - set(v))
+    if sin_comuna:
+        print(f"  ⚠ matrícula con un código de comuna que el índice no tiene: {', '.join(sin_comuna)}")
+    regiones = {cut: {"cut_reg": c["cut_reg"], "region": c["region"]} for cut, c in guardado["comunas"].items()}
+    fuentes = {**guardado.get("fuentes", {}), "escuelas": cercanos.fuente("escuelas"),
+               "poblacion_edad_escolar": cercanos.fuente("poblacion_edad_escolar")}
+    # Los demás percentiles quedan como se publicaron (se calcularon con los valores sin redondear).
+    fijos = {ind: {cut: c["percentiles"].get(ind) for cut, c in guardado["comunas"].items()
+                   if c["percentiles"].get(ind) is not None}
+             for ind, *_ in indice.INDICADORES if ind != "colegios"}
+    return _escribir_indice(indice.calcular_desde(v, fijos), regiones, fuentes)
+
+
+def _escribir_indice(calc: dict, regiones: dict[str, dict[str, str]], fuentes: dict[str, dict[str, str]]) -> Path:
     comunas = {}
     for cut, r in calc.items():
         v = r["valores"]
@@ -135,7 +168,6 @@ def precargar_indice(regiones: dict[str, dict[str, str]]) -> Path:
             "areas_verdes_dudoso": v.get("areas_verdes_dudoso") or False,
         }
     sin_region = sorted(r["comuna"] for c, r in comunas.items() if not r["cut_reg"])
-    fuentes = {f: cercanos.fuente(f) for f in indice.FUENTES}
     salida = {
         "generado": date.today().isoformat(),
         "nota": "Percentil nacional entre las comunas con dato (0 a 100, más es mejor). Calculado con "
@@ -195,10 +227,14 @@ def main() -> None:
     g.add_argument("--solo-indice", action="store_true")
     g.add_argument("--solo-limites", action="store_true")
     g.add_argument("--solo-icvu", action="store_true")
+    g.add_argument("--colegios", action="store_true", help="recalcula indice.json solo con la matrícula escolar")
     a = p.parse_args()
     CARPETA.mkdir(parents=True, exist_ok=True)
     if a.solo_icvu:
         precargar_icvu()
+        return
+    if a.colegios:
+        actualizar_colegios()
         return
     regiones = _regiones_guardadas() if a.solo_indice else precargar_limites()
     if not a.solo_limites:

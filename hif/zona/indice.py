@@ -36,13 +36,14 @@ INDICADORES = (
      "VE 06 · Acceso a áreas verdes (SINIM)"),
     ("salud_aps", "Centros de atención primaria y urgencia por 10 mil hab.", "servicios", 1,
      "SM 01 · Cobertura de salud primaria (aprox.)"),
-    ("colegios", "Establecimientos educacionales por 10 mil hab.", "servicios", 1, ""),
+    ("colegios", "Matrícula escolar por cada 100 niños y jóvenes de 5 a 17 años", "servicios", 1,
+     "SC 01 · Acceso a educación (aprox.)"),
 )
 DIMENSIONES = {"servicios_basicos": "Servicios básicos", "seguridad": "Seguridad", "medio_ambiente": "Medio ambiente",
                "servicios": "Salud y educación cercanas", "conectividad": "Conectividad digital"}
 NIVELES_ICVU = {"Bajo": 1, "Medio bajo": 2, "Medio alto": 3, "Alto": 4}
 FUENTES = ("censo2024_comunas", "delitos_comunas", "emisiones_retc", "areas_verdes_comunas", "salud", "escuelas",
-           "poblacion_comunas")
+           "poblacion_comunas", "poblacion_edad_escolar")
 
 
 def _por_cut(nombre: str) -> dict[str, dict[str, str]]:
@@ -57,6 +58,25 @@ def _conteo_por_cut(nombre: str, filtro=None) -> dict[str, int]:
     return n
 
 
+def matricula_por_cut() -> dict[str, float] | None:
+    """Matrícula de los colegios de la comuna por cada 100 personas de 5 a 17 años, con clave CUT de 5 dígitos. No
+    cuenta edificios (en el campo hay muchas escuelas chicas: «colegios por habitante» medía ruralidad) sino cupos.
+    Puede pasar de 100 en comunas que reciben alumnos de otras. None si falta alguna de las dos bases."""
+    if not cercanos.tabla("escuelas") or not cercanos.tabla("poblacion_edad_escolar"):
+        return None
+    matricula: dict[str, int] = {}
+    for f in cercanos.tabla("escuelas"):
+        if f.get("cut"):
+            k = f["cut"].zfill(5)
+            matricula[k] = matricula.get(k, 0) + int(cercanos.numero(f.get("matricula")))
+    salida = {}
+    for f in cercanos.tabla("poblacion_edad_escolar"):
+        edad = cercanos.numero(f.get("edad_5_17"))
+        if f.get("cut") and edad:
+            salida[f["cut"].zfill(5)] = 100 * matricula.get(f["cut"].zfill(5), 0) / edad
+    return salida
+
+
 @lru_cache(maxsize=1)
 def valores() -> dict[str, dict[str, Any]]:
     """Valor crudo de cada indicador por comuna (clave: código CUT). None = sin dato."""
@@ -67,7 +87,7 @@ def valores() -> dict[str, dict[str, Any]]:
     for f in cercanos.tabla("emisiones_retc"):
         mp25[f["cut"]] = mp25.get(f["cut"], 0.0) + cercanos.numero(f["mp25_t"])
     aps = _conteo_por_cut("salud", lambda f: f["categoria"] in ("aps", "urgencia")) if cercanos.tabla("salud") else None
-    colegios = _conteo_por_cut("escuelas") if cercanos.tabla("escuelas") else None
+    colegios = matricula_por_cut()
     salida: dict[str, dict[str, Any]] = {}
     for cut, c in censo.items():
         n = {k: cercanos.numero(v) for k, v in c.items() if k not in ("cut", "comuna", "region")}
@@ -88,7 +108,7 @@ def valores() -> dict[str, dict[str, Any]]:
             "areas_verdes": (cercanos.numero(v["m2_por_habitante"])
                              if v and v.get("m2_por_habitante") and v.get("dudoso") != "True" else None),
             "salud_aps": 1e4 * aps.get(cut, 0) / pob if pob and aps is not None else None,
-            "colegios": 1e4 * colegios.get(cut, 0) / pob if pob and colegios is not None else None,
+            "colegios": colegios.get(cut.zfill(5)) if colegios is not None else None,
             "areas_verdes_dudoso": bool(v and v.get("dudoso") == "True"),
         }
     return salida
@@ -114,8 +134,18 @@ def _percentiles(serie: dict[str, float], sentido: int) -> dict[str, float]:
 @lru_cache(maxsize=1)
 def calcular() -> dict[str, dict[str, Any]]:
     """Por comuna: percentil de cada indicador, puntaje de cada dimensión, puntaje total y lo que falta."""
-    v = valores()
-    pct = {ind: _percentiles({c: x[ind] for c, x in v.items() if x[ind] is not None}, s)
+    return calcular_desde(valores())
+
+
+def calcular_desde(v: dict[str, dict[str, Any]],
+                    fijos: dict[str, dict[str, float | None]] | None = None) -> dict[str, dict[str, Any]]:
+    """Lo mismo que calcular(), a partir de valores ya armados ({cut: {comuna, region, <indicador>: valor, ...}}).
+    Sirve para recalcular data/comunas/indice.json cuando cambia una sola base (scripts/precargar_comunas.py).
+
+    `fijos` ({indicador: {cut: percentil}}) deja esos percentiles tal cual en vez de recalcularlos: los valores
+    guardados en indice.json van redondeados y, recalculados, el redondeo inventa empates que mueven el percentil."""
+    pct = {ind: (fijos[ind] if fijos and ind in fijos else
+                 _percentiles({c: x[ind] for c, x in v.items() if x[ind] is not None}, s))
            for ind, _, _, s, _ in INDICADORES}
     salida: dict[str, dict[str, Any]] = {}
     for cut, x in v.items():

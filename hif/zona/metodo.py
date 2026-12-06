@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from hif.zona import cercanos, precios
-from hif.zona.comunas import FUENTE_DE, UNIDADES
+from hif.zona.comunas import ADVERTENCIA_COLEGIOS, ADVERTENCIA_DELITOS, FUENTE_DE, UNIDADES
 from hif.zona.indice import DIMENSIONES, INDICADORES, NIVELES_ICVU, spearman
 
 CARPETA = Path(__file__).resolve().parents[2] / "data" / "comunas"
@@ -85,6 +85,8 @@ def metodo(comuna: str = "") -> dict[str, Any]:
             "id": ind, "nombre": nombre, "dimension": dim, "sentido": sentido, "unidad": UNIDADES[ind],
             "icvu_equivalente": equivalente, "fuente": f.get("fuente", ""), "url": f.get("url", ""),
             "fecha": f.get("fecha", ""), "responsable": f.get("responsable", ""), "con_dato": con_dato,
+            "advertencia": ADVERTENCIA_DELITOS if ind in ("delitos", "violentos")
+            else ADVERTENCIA_COLEGIOS if ind == "colegios" else "",
             "validacion": (val or {}).get("indicadores", {}).get(ind)})
     dimensiones = [{"id": dim, "nombre": nombre, "indicadores": [i for i, _, d, *_ in INDICADORES if d == dim],
                     "validacion": (val or {}).get("dimensiones", {}).get(dim)} for dim, nombre in DIMENSIONES.items()]

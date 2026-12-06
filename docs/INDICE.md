@@ -29,8 +29,10 @@ Cada comuna recibe un percentil de 0 a 100 en cada indicador, frente a las 346 c
 | Hogares que se calefaccionan con leña (%) | Medio ambiente | Censo 2024 (INE) | — |
 | Áreas verdes con mantenimiento (m²/hab.) | Medio ambiente | SINIM (SUBDERE) y Censo 2024 | VE 06 · Acceso a áreas verdes |
 | Centros de atención primaria y urgencia por 10 mil hab. | Salud y educación | MINSAL (feb. 2026) | SM 01 (aproximado) |
-| Establecimientos educacionales por 10 mil hab. | Salud y educación | MINEDUC 2026 | — |
+| Matrícula escolar por cada 100 niños y jóvenes de 5 a 17 años | Salud y educación | MINEDUC 2026 y Censo 2024 (INE) | SC 01 · Acceso a educación (aproximado) |
 | Hogares con internet fija (%) | Conectividad digital | Censo 2024 (INE) | — |
+
+**Colegios: se cuentan cupos, no edificios.** Hasta el 6 de diciembre de 2026 el indicador era «establecimientos por 10 mil habitantes», y además no tenía datos: el RAR del MINEDUC no se pudo abrir al generar el índice. Con los datos recuperados, ese indicador medía sobre todo lo rural que es una comuna (correlación de −0,73 con la población), porque en el campo hay muchas escuelas chicas. Ahora es la matrícula de los colegios de la comuna por cada 100 personas de 5 a 17 años. La población de 5 a 17 años se estima con los grupos de 5 años del Censo 2024: 5–9, más 10–14, más 3/5 de 15–19. Puede pasar de 100: incluye párvulos y adultos de esos colegios, y alumnos que viven en otra comuna (Providencia llega a 197). Para recalcular solo este indicador: `python scripts/precargar_nacional.py escuelas edad_escolar` y `python scripts/precargar_comunas.py --colegios`.
 
 **Cuando falta un dato, se dice.** Un indicador sin dato no se rellena con un promedio. La comuna lo lleva en «faltan» y su texto dice «Sin dato en: …». Si el municipio declaró al SINIM una superficie de áreas verdes que cambió 5 veces o más de un año a otro, el dato se marca como dudoso y no se usa. Le pasa a 24 comunas; Buin, por ejemplo, declaró 27,8 millones de m² en 2024 y 438 mil en 2025.
 
@@ -40,16 +42,16 @@ El ICVU (CChC e Instituto de Estudios Urbanos UC) es un índice independiente qu
 
 | Nivel ICVU 2025 | Comunas | Puntaje promedio en nuestro índice |
 |---|---|---|
-| Bajo | 39 | 57,2 |
-| Medio bajo | 33 | 62,9 |
-| Medio alto | 14 | 64,7 |
-| Alto | 13 | 68,2 |
+| Bajo | 39 | 60,3 |
+| Medio bajo | 33 | 66,7 |
+| Medio alto | 14 | 69,1 |
+| Alto | 13 | 74,7 |
 
 - **El orden coincide:** el puntaje promedio sube con cada nivel del ICVU.
-- **La correlación de rangos de Spearman es 0,465:** moderada y positiva.
-- **Hay 10 discrepancias fuertes:** Chillán Viejo, Concepción, Conchalí, Concón, El Bosque, La Granja, La Pintana, Padre Hurtado, Pedro Aguirre Cerda y Santiago.
-  - Casi todas son comunas del Gran Santiago con muy buenos servicios básicos y conectividad, pero bajas en lo que el ICVU mide y este índice no: empleo, ingresos, negocios y vivienda.
-  - Santiago y Concepción salen más bajo aquí porque se cuentan centros de salud y colegios por habitante, y en una comuna central la gente los usa aunque viva en otra.
+- **La correlación de rangos de Spearman es 0,572:** moderada y positiva. Era 0,466 antes de recuperar la matrícula escolar.
+- **Hay 5 discrepancias fuertes:** Conchalí, El Bosque, La Granja, Padre Hurtado y Pedro Aguirre Cerda.
+  - Son comunas del Gran Santiago con muy buenos servicios básicos y conectividad, pero bajas en lo que el ICVU mide y este índice no: empleo, ingresos, negocios y vivienda.
+  - Los centros de salud se siguen contando por habitante: en una comuna central la gente los usa aunque viva en otra.
 
 ## 3. Validación de cada texto
 

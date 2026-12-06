@@ -53,3 +53,26 @@ def test_ruta_api():
     from hif.zona.api import app
     r = TestClient(app).get("/api/indice/metodo", params={"comuna": "Calbuco"})
     assert r.status_code == 200 and r.json()["ejemplo"]["comuna"] == "Calbuco"
+
+
+def test_colegios_cuenta_matricula_por_cada_100_de_5_a_17_anos(monkeypatch):
+    from hif.zona import cercanos, indice
+    tablas = {
+        "escuelas": ({"cut": "1101", "matricula": "300"}, {"cut": "1101", "matricula": "200"},
+                     {"cut": "13114", "matricula": "1500"}),
+        "poblacion_edad_escolar": ({"cut": "1101", "edad_5_17": "1000"}, {"cut": "13114", "edad_5_17": "1000"},
+                                   {"cut": "13115", "edad_5_17": "800"}),
+    }
+    monkeypatch.setattr(cercanos, "tabla", lambda nombre: tablas.get(nombre, ()))
+    m = indice.matricula_por_cut()
+    # clave CUT de 5 dígitos; una comuna sin colegios queda en 0, no sin dato; puede pasar de 100 (alumnos de afuera)
+    assert m == {"01101": 50.0, "13114": 150.0, "13115": 0.0}
+    monkeypatch.setattr(cercanos, "tabla", lambda nombre: tablas["escuelas"] if nombre == "escuelas" else ())
+    assert indice.matricula_por_cut() is None
+
+
+def test_el_indice_publicado_trae_matricula_en_todas_las_comunas_con_su_fuente():
+    m = metodo.metodo()
+    col = next(i for i in m["indicadores"] if i["id"] == "colegios")
+    assert col["con_dato"] >= 340 and "MINEDUC" in col["fuente"] and "5 a 17" in col["unidad"]
+    assert "párvulos" in col["advertencia"]

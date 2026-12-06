@@ -16,6 +16,8 @@ Escribe en data/nacional/:
 - icvu_comunas.csv: nivel del Índice de Calidad de Vida Urbana 2015 y 2025 (CChC e Instituto de Estudios Urbanos UC).
 - areas_verdes_comunas.csv: m² de áreas verdes con mantenimiento por habitante (SINIM, SUBDERE, y Censo 2024).
 - poblacion_comunas.csv: población censada por comuna (Censo 2024).
+- poblacion_edad_escolar.csv: población de 5 a 17 años por comuna (Censo 2024, estimada desde los grupos de 5 años),
+  para la matrícula escolar del índice comparativo.
 - internet_fija_comunas.csv: conexiones de internet fija residenciales por comuna (SUBTEL) y los proveedores con
   presencia en la región (participación regional por empresa: SUBTEL no publica empresas por comuna).
 - luminica_comunas.csv: comunas declaradas Áreas Astronómicas (D.S. 2/2023 MINCIENCIA), con la exigencia más
@@ -40,6 +42,7 @@ import csv
 import html
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -205,6 +208,24 @@ DEPENDENCIA = {"1": "municipal", "2": "particular subvencionado", "3": "particul
                "4": "administración delegada", "5": "Servicio Local de Educación Pública"}
 
 
+def _abridor_rar() -> tuple[str, bool] | None:
+    """Programa para abrir el RAR del MINEDUC y si es bsdtar: bsdtar, unrar o el tar de Windows 10+, que es bsdtar
+    (libarchive) y abre RAR. El tar de GNU (Git Bash, Linux) no sirve."""
+    if h := shutil.which("bsdtar"):
+        return h, True
+    if h := shutil.which("unrar"):
+        return h, False
+    candidatos = [shutil.which("tar"), str(Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "tar.exe")]
+    for tar in filter(None, candidatos):
+        try:
+            version = subprocess.run([tar, "--version"], capture_output=True, text=True, timeout=10).stdout
+        except OSError:
+            continue
+        if "bsdtar" in version:
+            return tar, True
+    return None
+
+
 def _directorio_csv(desde: Path | None) -> tuple[str, str]:
     """El CSV del Directorio Oficial: el archivo dado, o el RAR más reciente de la página del MINEDUC."""
     if desde:
@@ -213,13 +234,14 @@ def _directorio_csv(desde: Path | None) -> tuple[str, str]:
     rars = sorted(set(re.findall(r'href="([^"]+Directorio[^"]+\.rar)"', pagina, re.I)),
                   key=lambda u: re.findall(r"(20\d\d)", u)[-1] if re.findall(r"(20\d\d)", u) else "")
     url = rars[-1]
-    herramienta = shutil.which("bsdtar") or shutil.which("unrar")
-    if not herramienta:
+    abridor = _abridor_rar()
+    if not abridor:
         raise SystemExit("Falta bsdtar o unrar para abrir el RAR del MINEDUC: descárgalo y usa --desde archivo.csv")
+    herramienta, es_bsdtar = abridor
     with tempfile.TemporaryDirectory() as tmp:
         rar = Path(tmp) / "directorio.rar"
         rar.write_bytes(bajar(url))
-        orden = [herramienta, "-xf", str(rar)] if herramienta.endswith("bsdtar") else [herramienta, "x", str(rar)]
+        orden = [herramienta, "-xf", str(rar)] if es_bsdtar else [herramienta, "x", str(rar)]
         subprocess.run(orden, cwd=tmp, check=True, capture_output=True)
         csvs = sorted(Path(tmp).glob("*.csv"))
         return csvs[0].read_text(encoding="utf-8-sig", errors="replace"), url
@@ -523,6 +545,36 @@ def _poblacion() -> dict[str, int]:
     return {f[4]: int(numero(f[6])) for f in filas}
 
 
+def edad_escolar(desde: Path | None) -> None:
+    """Población de 5 a 17 años por comuna. El Censo 2024 la publica en grupos de 5 años (hoja 4 del cuadro D1): se
+    suman 5-9 y 10-14, más 3/5 de 15-19 (las edades 15, 16 y 17, suponiendo el grupo parejo)."""
+    datos = desde.read_bytes() if desde else bajar(
+        CENSO.replace("2025/05/", "2025/03/") + "D1_Poblacion-censada-por-sexo-y-edad-en-grupos-quinquenales.xlsx")
+    z, hojas = hojas_xlsx(datos)
+    comunas: dict[str, dict] = {}
+    cabecera = None
+    for f in filas_xlsx(z, hojas["4"]):
+        if cabecera is None:
+            if f and f[0] == "Código región":
+                cabecera = f
+            continue
+        if len(f) < 8 or not f[4].isdigit() or f[4] == "0":
+            continue
+        c = comunas.setdefault(f[4], {"cut": f[4], "comuna": f[5]})
+        grupo = f[6].strip()
+        if grupo in ("5 a 9", "10 a 14", "15 a 19"):
+            c["edad_" + grupo.replace(" a ", "_")] = int(numero(f[7]))
+    filas = []
+    for c in sorted(comunas.values(), key=lambda c: int(c["cut"])):
+        if all(k in c for k in ("edad_5_9", "edad_10_14", "edad_15_19")):
+            c["edad_5_17"] = round(c["edad_5_9"] + c["edad_10_14"] + 0.6 * c["edad_15_19"])
+            filas.append(c)
+    escribir("poblacion_edad_escolar", filas, {
+        "fuente": "INE · Censo 2024, población censada por grupos de edad quinquenal y comuna", "url": CENSO_PAGINA,
+        "responsable": "Instituto Nacional de Estadísticas (INE)", "fecha": "2025-03-27",
+        "nota": "edad_5_17 = 5-9 + 10-14 + 3/5 de 15-19 (estimación: el Censo publica grupos de 5 años)."})
+
+
 def _sinim(c: httpx.Client, ruta: str, pares: list[tuple[str, str]]) -> dict:
     r = c.post(f"{SINIM}/{ruta}", content=urlencode(pares))
     r.raise_for_status()
@@ -758,7 +810,7 @@ def sigex(desde: Path | None) -> None:
                 "el titular solo si es una persona jurídica."})
 
 
-TAREAS = ("salud", "escuelas", "carabineros", "censo", "areas_verdes", "luminica", "icvu", "retc", "delitos",
+TAREAS = ("salud", "escuelas", "edad_escolar", "carabineros", "censo", "areas_verdes", "luminica", "icvu", "retc", "delitos",
           "internet_fija", "aerodromos", "aerovias", "pistas", "mineria", "pasivos", "sigex")
 
 

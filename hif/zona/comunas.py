@@ -20,11 +20,14 @@ CARPETA = Path(__file__).resolve().parents[2] / "data" / "comunas"
 # Cómo se dice cada indicador en el globo: unidad corta del valor y, si aplica, la advertencia que lo acompaña.
 UNIDADES = {"alcantarillado": "%", "agua_red": "%", "internet_fija": "%", "lena": "%",
             "delitos": "por 100 mil hab.", "violentos": "por 100 mil hab.", "mp25": "t/año por 10 mil hab.",
-            "areas_verdes": "m²/hab.", "salud_aps": "por 10 mil hab.", "colegios": "por 10 mil hab."}
+            "areas_verdes": "m²/hab.", "salud_aps": "por 10 mil hab.", "colegios": "por cada 100 de 5 a 17 años"}
 FUENTE_DE = {"alcantarillado": "censo2024_comunas", "agua_red": "censo2024_comunas", "internet_fija": "censo2024_comunas",
              "lena": "censo2024_comunas", "delitos": "delitos_comunas", "violentos": "delitos_comunas",
              "mp25": "emisiones_retc", "areas_verdes": "areas_verdes_comunas", "salud_aps": "salud",
              "colegios": "escuelas"}
+ADVERTENCIA_COLEGIOS = ("Cupos ocupados en los colegios de la comuna, no edificios. Puede pasar de 100: incluye párvulos y "
+                        "adultos de esos colegios y alumnos que viven en otra comuna. La población de 5 a 17 años se "
+                        "estima con los grupos de 5 años del Censo 2024.")
 ADVERTENCIA_DELITOS = ("Casos policiales: denuncias y detenciones en flagrancia. Lo que no se denuncia no aparece, así "
                        "que una tasa más baja no prueba que haya menos delitos.")
 
@@ -98,7 +101,8 @@ def indicadores() -> list[dict[str, Any]]:
             continue
         salida.append({"id": ind, "tipo": "indicador", "nombre": nombre, "dimension": dim, "sentido": sentido,
                        "unidad": UNIDADES[ind], **f,
-                       "advertencia": ADVERTENCIA_DELITOS if ind in ("delitos", "violentos") else ""})
+                       "advertencia": ADVERTENCIA_DELITOS if ind in ("delitos", "violentos")
+                       else ADVERTENCIA_COLEGIOS if ind == "colegios" else ""})
     return salida + precios.indicadores()   # «Precio de la vivienda»: eje aparte, no entra al puntaje
 
 

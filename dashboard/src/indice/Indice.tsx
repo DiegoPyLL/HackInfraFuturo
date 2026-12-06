@@ -13,6 +13,7 @@ interface Rho { rho: number | null; n: number }
 interface Indicador {
   id: string; nombre: string; dimension: string; sentido: number; unidad: string; icvu_equivalente: string;
   fuente: string; url: string; fecha: string; responsable: string; con_dato: number; validacion: Rho | null;
+  advertencia: string;
 }
 interface Dimension { id: string; nombre: string; indicadores: string[]; validacion: Rho | null }
 interface Comuna {
@@ -508,6 +509,9 @@ function NoMide({ datos, e }: { datos: Metodo; e: Ejemplo }) {
         {parciales.map((i) => (
           <li key={i.id}><strong>{i.nombre.split(" (")[0]}:</strong> {i.con_dato} de {datos.total} comunas con dato.
             {i.id === "areas_verdes" && " Si un municipio declaró una superficie que cambió cinco veces o más de un año a otro, el dato se descarta por dudoso."}</li>
+        ))}
+        {datos.indicadores.filter((i) => i.advertencia && !["delitos", "violentos"].includes(i.id)).map((i) => (
+          <li key={`adv-${i.id}`}><strong>{i.nombre.split(" (")[0]}:</strong> {i.advertencia}</li>
         ))}
         <li><strong>Delitos:</strong> son casos policiales (denuncias y detenciones). Lo que no se denuncia no aparece, así
           que una tasa baja no prueba que haya menos delitos.</li>
