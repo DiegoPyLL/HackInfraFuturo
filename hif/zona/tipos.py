@@ -40,6 +40,11 @@ class Lugar:
     region_nombre: str = ""
     nombre: str = ""  # cómo lo llama OpenStreetMap
     alcance: str = "punto"  # punto (dirección), sector (localidad o barrio) o comuna
+    # «Quilicura cerca del aeropuerto» (hif.zona.referencia): el radio que alcanza la referencia, su nombre en
+    # OpenStreetMap y una frase que dice cómo se eligió el punto (la ficha y la explicación la muestran).
+    radio: int = 0
+    referencia: str = ""
+    nota: str = ""
 
     @property
     def ubicado(self) -> bool:
@@ -47,8 +52,9 @@ class Lugar:
 
     @property
     def radio_m(self) -> int:
-        """Radio de búsqueda alrededor del lugar: una dirección mira la cuadra; un sector o una comuna, más."""
-        return {"punto": 500, "sector": 1500, "comuna": 1500}.get(self.alcance, 1000)
+        """Radio de búsqueda alrededor del lugar: una dirección mira la cuadra; un sector o una comuna, más; un lugar
+        relativo, hasta su referencia."""
+        return self.radio or {"punto": 500, "sector": 1500, "comuna": 1500}.get(self.alcance, 1000)
 
 
 @dataclass

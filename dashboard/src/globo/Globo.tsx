@@ -16,8 +16,9 @@ import type {
   Afectacion, CapaComunas, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, PropsComuna,
   Proyectos,
 } from "../tipos";
-import { configurarControles, duracion } from "./camara";
+import { configurarControles, duracion, volarAEsfera } from "./camara";
 import { colorNorma, principal } from "./colores";
+import { ordenarEtiquetas } from "./etiquetas";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
 
@@ -103,6 +104,19 @@ function colorDe(p: FeatureMapa["properties"], capa?: string): string {
 function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
   const h = a?.viento?.horas[Math.min(hora, (a.viento.horas.length || 1) - 1)];
   return h ? { vel: h.vel_ms, dir: h.dir_grados } : VIENTO_QUIETO;
+}
+
+/**
+ * Las estaciones de aire que entran al encuadre de la pluma: las que están hasta 5 km más lejos del lugar que la fuente
+ * más lejana; si ninguna, la más cercana. Las estaciones de una comuna sin medición propia pueden estar en otra ciudad
+ * (las de Colina, en Santiago, a 17–33 km): sin este filtro, el encuadre se va a esa ciudad y el lugar queda en el borde.
+ */
+function estacionesCercanas(centro: Cartesian3 | null, fuentes: Cartesian3[], estaciones: Cartesian3[]): Cartesian3[] {
+  if (!centro || !estaciones.length) return estaciones;
+  const alcance = Math.max(0, ...fuentes.map((p) => Cartesian3.distance(centro, p))) + 5000;
+  const cerca = estaciones.filter((p) => Cartesian3.distance(centro, p) <= alcance);
+  if (cerca.length) return cerca;
+  return [estaciones.reduce((a, b) => (Cartesian3.distance(centro, b) < Cartesian3.distance(centro, a) ? b : a))];
 }
 
 export default function Globo(props: Props) {
@@ -420,18 +434,18 @@ export default function Globo(props: Props) {
       if (!vivo || viewer.isDestroyed()) return;
       suelos.current = { fuentes: f, estaciones: e };
       setSuelosListos((n) => n + 1);
-      // encuadre: las chimeneas y las estaciones, mirando de lado a la pluma
+      // encuadre: el lugar, las chimeneas y las estaciones cercanas, mirando de lado a la pluma
       const hoy = fuentes.map((x, i) => [x, i] as const).filter(([x]) => x.intensidad.hoy > 0);
-      const pos = [...(hoy.length ? hoy : fuentes.map((x, i) => [x, i] as const))
-                     .map(([x, i]) => Cartesian3.fromDegrees(x.lon, x.lat, f[i])),
-                   ...estaciones.map((x, i) => Cartesian3.fromDegrees(x.lon, x.lat, e[i]))];
+      const posFuentes = (hoy.length ? hoy : fuentes.map((x, i) => [x, i] as const))
+        .map(([x, i]) => Cartesian3.fromDegrees(x.lon, x.lat, f[i]));
+      const posEstaciones = estaciones.map((x, i) => Cartesian3.fromDegrees(x.lon, x.lat, e[i]));
+      const centro = lugar ? Cartesian3.fromDegrees(lugar.lon, lugar.lat) : null;
+      const pos = [...(centro ? [centro] : []), ...posFuentes, ...estacionesCercanas(centro, posFuentes, posEstaciones)];
       if (!pos.length) return;
       const esfera = BoundingSphere.fromPoints(pos);
       const hacia = (vientoDe(afectacion, afectacion.viento?.ahora ?? 0).dir + 180) % 360;
-      encuadrar("Encuadrar la pluma", () => viewer.camera.flyToBoundingSphere(esfera, {
-        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-35),
-                                      Math.max(esfera.radius * 2.2, 8000)), duration: duracion(2.5),
-      }));
+      encuadrar("Encuadrar la pluma", () => volarAEsfera(viewer, esfera, CMath.toRadians(hacia - 90), CMath.toRadians(-35),
+                                                          Math.max(esfera.radius * 2.2, 8000), 2.5));
     })();
     return () => {
       vivo = false;
@@ -682,6 +696,21 @@ export default function Globo(props: Props) {
   }, [viewer, featuresComunas]);
   const comunaPorCut = useMemo(() => new Map((featuresComunas ?? []).map((f) => [f.properties.cut, f.properties])),
                                [featuresComunas]);
+
+  // ---------- etiquetas que no se pisan: si dos chocan en pantalla, se ve la de más prioridad ----------
+  useEffect(() => {
+    if (!viewer) return;
+    let antes = 0;
+    let pendiente = 0;
+    const ordenar = () => { if (!viewer.isDestroyed() && ordenarEtiquetas(viewer)) viewer.scene.requestRender(); };
+    const quitar = viewer.scene.postRender.addEventListener(() => {
+      const ahora = performance.now();
+      if (ahora - antes >= 150) { antes = ahora; ordenar(); return; }
+      // la cámara se detuvo dentro de la ventana: un último ajuste para que no queden pisadas al final
+      if (!pendiente) pendiente = window.setTimeout(() => { pendiente = 0; antes = performance.now(); ordenar(); }, 160);
+    });
+    return () => { quitar(); window.clearTimeout(pendiente); };
+  }, [viewer]);
 
   // ---------- marcar desde el panel ----------
   useEffect(() => {
