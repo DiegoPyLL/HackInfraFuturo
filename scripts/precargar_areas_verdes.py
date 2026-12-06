@@ -258,12 +258,14 @@ def armar(slug: str, carpeta: Path, fecha: str, url_extracto: str = "", hoy: str
 def anotar_fuente(slug: str, datos: dict) -> None:
     """Suma (o reemplaza) la entrada «areas_verdes» en data/lentes/<slug>/fuentes.json."""
     ruta = RAIZ / "data" / "lentes" / slug / "fuentes.json"
-    fuentes = [f for f in json.loads(ruta.read_text(encoding="utf-8")) if f.get("id") != "areas_verdes"]
+    original = ruta.read_text(encoding="utf-8")
+    fuentes = [f for f in json.loads(original) if f.get("id") != "areas_verdes"]
     m = datos["metadata"]
     fuentes.append({"id": "areas_verdes", "nombre": f"{FUENTE} ({PAGINA})", "leido": m["fecha_consulta"],
                     "archivo": "areas_verdes.geojson", "registros": m["total"], "fecha_corte": m["fecha_corte"],
                     "certeza": "≈"})
-    ruta.write_text(json.dumps(fuentes, ensure_ascii=False, indent=1), encoding="utf-8")
+    fin = "\n" if original.endswith("\n") else ""  # respeta el final del archivo, para no ensuciar el diff
+    ruta.write_text(json.dumps(fuentes, ensure_ascii=False, indent=1) + fin, encoding="utf-8")
 
 
 def main() -> None:
