@@ -5,10 +5,10 @@ const $ = (sel) => document.querySelector(sel);
 
 const EJEMPLOS = [
   "¿Qué pueden construir al lado de mi casa?",
-  "¿Necesito permiso para ampliar mi casa?",
+  "Vivo en Mejillones. ¿Qué proyectos vienen?",
+  "¿Las empresas de Mejillones cumplen lo que prometieron?",
+  "Vivo en Calbuco. ¿Qué proyectos hay cerca de mi casa?",
   "¿Qué tiene que aportar un edificio nuevo al barrio?",
-  "¿Cuándo puedo opinar sobre el plan regulador de mi comuna?",
-  "¿Quién responde por los permisos de edificación?",
 ];
 const PASOS_PENSANDO = [
   "Buscando en las fuentes oficiales…",
@@ -73,7 +73,12 @@ function urlSegura(u) {
   } catch { return null; }
 }
 
-function bajar() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
+// Con el mapa al centro (#72), en escritorio la que tiene scroll es la columna de la conversación, no la ventana.
+function bajar() {
+  const columna = document.querySelector("#principal");
+  if (columna && getComputedStyle(columna).overflowY === "auto") columna.scrollTo({ top: columna.scrollHeight, behavior: "smooth" });
+  else window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
 
 function iconoMarca() {
   const s = el("span", { class: "marca-icono", "aria-hidden": "true" });
@@ -109,9 +114,57 @@ function piezaCitas(citas) {
   return el("div", {}, fila, detalles);
 }
 
+// ---------- mapa al centro (#72) ----------
+// El mapa es el protagonista: vive en el panel grande y cada respuesta lo mueve. En el mensaje queda un botón
+// para volver a esa vista. Sin panel (otra página), la respuesta trae su propia tarjeta de mapa, como antes.
+const panelMapa = $("#panel-mapa");
+const lienzoMapa = $("#lienzo-mapa");
+const botonesLente = $("#lentes-mapa");
+let mapaActual = null; // el `mapa` que se ve en el panel
+const CASOS = { ciudad: "Ciudad", industria: "Industria y minería", mar: "Mar y acuicultura" };
+
+function marcarLente(slug) {
+  botonesLente?.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lente === slug)));
+}
+
+function mostrarEnMapa(mapa, { enfocar = false } = {}) {
+  if (!lienzoMapa || !window.ChileMapa) return false;
+  lienzoMapa.firstElementChild?.destruirMapa?.();
+  const lienzo = el("div", { class: "lienzo" });
+  lienzoMapa.replaceChildren(lienzo);
+  window.ChileMapa.dibujar(lienzo, mapa, { central: true });
+  mapaActual = mapa;
+  marcarLente(mapa.lente);
+  // En el celular el mapa queda arriba de la conversación: al pedirlo, se sube hasta él.
+  if (enfocar && window.matchMedia("(max-width: 900px)").matches) panelMapa?.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+}
+
+(async () => {
+  if (!botonesLente || !window.ChileMapa) return;
+  const cfg = await window.ChileMapa.config();
+  const lentes = cfg.lentes || {};
+  for (const [slug, l] of Object.entries(lentes)) {
+    botonesLente.append(el("button", {
+      type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
+      onclick: () => mostrarEnMapa({ lente: slug, etiqueta: l.titulo }),
+    }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
+  }
+  // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
+  const pedida = new URLSearchParams(location.search).get("lente");
+  const inicial = lentes[pedida] ? pedida : lentes.calbuco ? "calbuco" : Object.keys(lentes)[0];
+  if (mapaActual) marcarLente(mapaActual.lente); // una respuesta llegó antes que la configuración
+  else if (inicial) mostrarEnMapa({ lente: inicial, etiqueta: lentes[inicial].titulo });
+})();
+
 function piezaMapa(mapa) {
   const conPunto = typeof mapa?.lat === "number" && typeof mapa?.lon === "number";
   if (!mapa || (!conPunto && !mapa.lente)) return null;
+  if (mostrarEnMapa(mapa)) {
+    return el("button", {
+      class: "ver-en-mapa", type: "button", onclick: () => mostrarEnMapa(mapa, { enfocar: true }),
+    }, el("span", { "aria-hidden": "true", text: "📍" }), `Ver en el mapa: ${mapa.etiqueta || "la ubicación consultada"}`);
+  }
   const tarjeta = el("div", { class: "tarjeta tarjeta-mapa" });
   // mapa.js elige Google Maps o OpenStreetMap según la llave que entregue el servidor (#43).
   if (window.ChileMapa) window.ChileMapa.dibujar(tarjeta, mapa);

@@ -123,6 +123,16 @@ def test_enriquecer_suma_los_hechos_y_la_demo_los_cuenta(tmp_path):
     assert "snifa_fichas" in demo.cumplen(res)["fuentes"]
 
 
+def test_ids_lente_suma_los_sancionatorios_de_las_concesiones(tmp_path):
+    destino = _lente(tmp_path)  # resumen.json cita la ficha 1809
+    conc = {"type": "FeatureCollection", "features": [
+        {"properties": {"sma_sancionatorios": [{"url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1247"},
+                                               {"url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1809"}]}},
+        {"properties": {}}]}
+    (destino / "concesiones_acuicultura.geojson").write_text(json.dumps(conc), encoding="utf-8")
+    assert snifa.ids_lente(destino) == ["1809", "1247"]
+
+
 def test_sin_fichas_la_respuesta_queda_como_antes(tmp_path):
     res = json.loads((_lente(tmp_path) / "resumen.json").read_text(encoding="utf-8"))
     assert demo.que_incumplieron(res["promesa_vs_historial"]) == ""

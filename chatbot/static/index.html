@@ -10,7 +10,7 @@
   <link rel="preload" href="/static/marca/Archivo-ExtraBoldItalic.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="/static/estilo.css">
 </head>
-<body>
+<body class="con-mapa">
   <a class="saltar" href="#principal">Saltar al contenido</a>
 
   <div class="aviso-prototipo" role="note">
@@ -25,11 +25,22 @@
       <span class="marca-nombre">Chile Claro</span>
     </a>
     <nav class="nav" aria-label="Principal">
+      <a href="/calle">Reportar</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#fuentes">Fuentes</a>
       <button class="boton-nuevo" id="nueva" type="button" hidden>Nueva conversación</button>
     </nav>
   </header>
+
+  <div class="escritorio">
+  <!-- Mapa al centro (#72): el panel grande que mueven las respuestas. app.js lo dibuja con mapa.js. -->
+  <aside class="panel-mapa" id="panel-mapa" aria-label="Mapa del territorio">
+    <div class="panel-lentes">
+      <span class="panel-lentes-etiqueta" id="t-lentes">Elige un lugar</span>
+      <div class="lentes-mapa" id="lentes-mapa" role="group" aria-labelledby="t-lentes"></div>
+    </div>
+    <div class="lienzo-mapa" id="lienzo-mapa"></div>
+  </aside>
 
   <main id="principal">
     <!-- Portada: se oculta al enviar la primera pregunta -->
@@ -61,17 +72,17 @@
           <span class="ejemplo-icono" aria-hidden="true">🏢</span>
           <span>Prueba «¿Pueden construir un edificio de 30 pisos al lado de mi casa?»</span>
         </button>
-        <button class="ejemplo" type="button" data-pregunta="¿Necesito permiso de la municipalidad para ampliar mi casa?">
-          <span class="ejemplo-icono" aria-hidden="true">🔨</span>
-          <span>Prueba «¿Necesito permiso para ampliar mi casa?»</span>
+        <button class="ejemplo" type="button" data-pregunta="Vivo en Mejillones. ¿Qué proyectos vienen a mi comuna?">
+          <span class="ejemplo-icono" aria-hidden="true">🏭</span>
+          <span>Prueba «Vivo en Mejillones. ¿Qué proyectos vienen?»</span>
         </button>
-        <button class="ejemplo" type="button" data-pregunta="¿Qué tiene que aportar al espacio público un proyecto inmobiliario?">
-          <span class="ejemplo-icono" aria-hidden="true">🌳</span>
-          <span>Prueba «¿Qué tiene que aportar un edificio al barrio?»</span>
+        <button class="ejemplo" type="button" data-pregunta="¿Las empresas de Mejillones cumplen lo que prometieron?">
+          <span class="ejemplo-icono" aria-hidden="true">⚖️</span>
+          <span>Prueba «¿Las empresas cumplen lo que prometieron?»</span>
         </button>
-        <button class="ejemplo" type="button" data-pregunta="¿Cuándo y cómo puedo opinar sobre un cambio al plan regulador de mi comuna?">
-          <span class="ejemplo-icono" aria-hidden="true">🗳️</span>
-          <span>Prueba «¿Cuándo puedo opinar sobre el plan regulador?»</span>
+        <button class="ejemplo" type="button" data-pregunta="Vivo en Calbuco, cerca de las salmoneras. ¿Qué proyectos hay cerca de mi casa?">
+          <span class="ejemplo-icono" aria-hidden="true">🐟</span>
+          <span>Prueba «Vivo en Calbuco. ¿Qué hay cerca de mi casa?»</span>
         </button>
       </div>
 
@@ -102,7 +113,15 @@
 
     <!-- Conversación -->
     <section class="conversacion" id="conversacion" aria-live="polite" hidden></section>
+
+    <!-- El pie va dentro de la columna de la conversación: en escritorio la página ocupa la pantalla justa (#72). -->
+    <footer class="pie" id="pie">
+      <p><strong>Chile Claro</strong> · Ordenamos la información con que se planifica tu ciudad.</p>
+      <p>Datos de fuentes públicas oficiales. Prototipo hecho en Hack Infra Futuro 2026; no es un sitio del Gobierno de Chile.</p>
+      <p class="pie-firma">Un prototipo de <img src="/static/marca/volutus.svg" alt="Volutus" width="89" height="16"></p>
+    </footer>
   </main>
+  </div>
 
   <!-- Barra de chat fija, visible durante la conversación -->
   <form class="dock" id="form-dock" autocomplete="off" hidden>
@@ -119,12 +138,6 @@
     </div>
     <p class="dock-nota">Explica y cita la norma; no es asesoría legal ni reemplaza el Certificado de Informaciones Previas. Tu conversación no se guarda.</p>
   </form>
-
-  <footer class="pie" id="pie">
-    <p><strong>Chile Claro</strong> · Ordenamos la información con que se planifica tu ciudad.</p>
-    <p>Datos de fuentes públicas oficiales. Prototipo hecho en Hack Infra Futuro 2026; no es un sitio del Gobierno de Chile.</p>
-    <p class="pie-firma">Un prototipo de <img src="/static/marca/volutus.svg" alt="Volutus" width="89" height="16"></p>
-  </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="/static/mapa.js"></script>
