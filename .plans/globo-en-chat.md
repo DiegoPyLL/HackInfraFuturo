@@ -11,7 +11,7 @@ Que la página de la demo (el chat, `python -m chatbot.servidor`) muestre el glo
 
 ## Pasos
 
-- [x] Dashboard con base configurable: `api.ts` y `main.tsx` usan `import.meta.env.BASE_URL` (en desarrollo sigue siendo `/`). Script `build:globo` = `vite build --base /globo/ --outDir dist-globo`.
+- [x] Dashboard con base configurable: `api.ts` y `main.tsx` usan `import.meta.env.BASE_URL` (en desarrollo sigue siendo `/`). Script `build:globo` = `vite build --mode globo --outDir dist-globo` (la base `/globo/` está en `vite.config.ts`).
 - [x] `chatbot/servidor.py`: `Mount("/globo", …)` con las rutas de `hif.zona.api.app` + `StaticFiles(dashboard/dist-globo, html=True)`. Sin compilar, `/globo/` explica cómo compilar.
 - [x] Botón: el servidor agrega `enlaces[]` a la respuesta de Mejillones, y `app.js` los dibuja (función `piezaEnlaces`).
 - [x] Compilar (`cd dashboard && npx pnpm install && npx pnpm build:globo`) y probar `/globo` y la API de afectación.
@@ -19,14 +19,17 @@ Que la página de la demo (el chat, `python -m chatbot.servidor`) muestre el glo
 
 ## Resultado (6-dic, ~01:00)
 
-- Funciona de punta a punta en : el chat de Mejillones muestra «Ver más → Ver la afectación del aire en 3D»;  carga el globo con la consulta ya escrita;  devuelve 60 fuentes emisoras (31 hoy) y el viento de Open-Meteo.
-- : 260 pruebas pasan (4 nuevas en ).
+- Funciona de punta a punta con `--demo`:
+  - el chat de Mejillones muestra «Ver más → Ver la afectación del aire en 3D»;
+  - `/globo/` carga el globo con la consulta ya escrita;
+  - `/globo/api/herramientas/afectacion` devuelve 60 fuentes emisoras (31 hoy) y el viento de Open-Meteo.
+- `pytest`: 260 pruebas pasan (4 nuevas en `tests/test_globo.py`).
 - **Arreglos de paso:**
-  -  (solo Windows) en  y : sin ella,  () botaba el servidor al arrancar en Windows. Instalar con  o .
-  - La base  va en  (), porque Git Bash convierte  en una ruta de disco.
--  cambia al compilar y está versionado: **no commitearlo** ().
-- La pluma aparece cuando termina la investigación; el recolector de Firecrawl (plan regulador en la web municipal) es el más lento. Con  se apaga.
-- **Sin subir:** los commits están solo en local, en la rama . Para subir:  y abrir un PR a .
+  - `tzdata` (solo en Windows) en `pyproject.toml` y `uv.lock`. Sin ella, `hif/zona/afectacion.py` (`ZoneInfo("America/Santiago")`) botaba el servidor al arrancar en Windows. Se instala con `uv sync` o `uv pip install tzdata`.
+  - La base `/globo/` va en `vite.config.ts` (`--mode globo`), porque Git Bash convierte `--base /globo/` en una ruta de disco.
+- `dashboard/tsconfig.tsbuildinfo` cambia al compilar y está versionado: **no commitearlo** (`git checkout -- dashboard/tsconfig.tsbuildinfo`).
+- La pluma aparece cuando termina la investigación. El recolector más lento es el de Firecrawl (plan regulador en la web municipal); se apaga con `ZONA_FIRECRAWL=0`.
+- **Sin subir:** los commits están solo en local, en la rama `feat/globo-en-chat`. Para subir: `git push -u origin feat/globo-en-chat` y abrir un PR a `main`.
 
 ## Cuidado: otros frentes en los mismos archivos
 
