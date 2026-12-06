@@ -175,3 +175,51 @@ def test_demo_responde_las_tres_preguntas(tmp_path):
     assert "NO₂ 4.2 ppbv" in r[2]["texto"] and "SO₂" in r[2]["texto"]
     fuentes = {f["id"] for f in json.loads((destino / "fuentes.json").read_text(encoding="utf-8"))}
     assert fuentes == {"seia", "sma", "sinca"}
+
+
+# --- DGA ------------------------------------------------------------------------------------------------------
+from hif.lentes import dga  # noqa: E402
+
+CAB_DGA = ["N°", "Código de \nExpediente", "Comuna", "Nombre Solicitante",
+           "Fecha de Resolución/ Envío al Juez/ Inscripción C.B.R.", "Tipo Derecho", "Naturaleza del Agua",
+           "Clasificación Fuente", "Uso del Agua", "Ejercicio del Derecho", "Caudal Anual Prom", "Unidad de Caudal",
+           "UTM Norte Captación (m)", "UTM Este Captación (m)", "Huso", "Datum", "Latitud Captación", "Datum"]
+
+
+class _HojaFalsa:
+    def __init__(self, filas):
+        self.filas, self.nrows = filas, len(filas)
+
+    def row_values(self, i):
+        return self.filas[i]
+
+
+def test_dga_lee_comuna_y_convierte_caudal(monkeypatch, tmp_path):
+    import xlrd
+    filas = [[""] * len(CAB_DGA), CAB_DGA,
+             [1.0, "ND-0203-1", "Mejillones  ", "SANITARIA X", "07/08/2006", "Consuntivo", "Subterranea", "Acuifero",
+              "Otros Usos", "Permanente", "2,5000", "Lt/s", "7444007.5", "353483.4", "19", "1956", "", ""],
+             [2.0, "ND-0203-2", "MEJILLONES", "MINERA Y", "01/01/2010", "No Consuntivo", "Superficial", "Rio",
+              "Riego", "Eventual", "31,536", "m3/año", "0.0", "0.0", "", "", "", ""],
+             [3.0, "ND-0203-3", "Antofagasta", "OTRO", "", "Consuntivo", "Subterranea", "", "", "", "100", "Lt/s",
+              "", "", "", "", "", ""]]
+    monkeypatch.setattr(xlrd, "open_workbook", lambda _: type("L", (), {"sheet_by_index": lambda self, i: _HojaFalsa(filas)})())
+    der = dga.leer(tmp_path / "x.xls", "Mejillones")
+    assert [d["expediente"] for d in der] == ["ND-0203-1", "ND-0203-2"]
+    assert der[0]["fecha_resolucion"] == "07/08/2006" and der[0]["caudal_l_s"] == 2.5
+    assert der[0]["certeza"] == "≈" and abs(der[0]["lat"] + 23.1) < 0.02  # datum 1956: aproximada
+    assert der[1]["caudal_l_s"] == 0.001 and der[1]["certeza"] == "?"  # 31,536 m³/año = 0,001 l/s; sin UTM
+    r = dga.resumen(der, [{"nombre": "Planta Desalinizadora Z", "estado": "Aprobado", "tipologia_descripcion": ""},
+                          {"nombre": "Puerto", "estado": "Aprobado", "tipologia_descripcion": ""}])
+    assert r["derechos"] == 2 and r["por_naturaleza_l_s"]["Subterranea"] == 2.5
+    assert [d["nombre"] for d in r["desaladoras_seia"]] == ["Planta Desalinizadora Z"]
+
+
+def test_demo_agua_es_la_cuarta_pregunta(tmp_path):
+    destino = tmp_path / "out"
+    precarga.escribir(destino, "mejillones", "Mejillones", SEIA, _csvs(tmp_path))
+    precarga.escribir_agua(destino, [{"titular": "SANITARIA X", "tipo": "Consuntivo", "naturaleza": "Subterranea",
+                                      "uso": "", "caudal_l_s": 9.6}])
+    r = demo.respuestas(destino, 2026)
+    assert len(r) == 4 and r[3]["pregunta"] == demo.PREGUNTA_AGUA
+    assert "9,6 l/s" in r[3]["texto"] and "subterránea" in r[3]["texto"] and "Sanitaria X" in r[3]["texto"]
