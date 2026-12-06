@@ -59,6 +59,51 @@
   "registros": 21
  },
  {
+  "id": "subtel_cobertura_movil",
+  "nombre": "SUBTEL · Coberturas Operadoras Móviles, 4G y 5G declaradas por Claro, Entel, Movistar y WOM (https://licancabur.subtel.gob.cl/portal/apps/webappviewer/index.html?id=a37e8753e4c149b39e6d1cab8379e9d5&locale=es)",
+  "leido": "2026-12-06",
+  "archivo": "cobertura_movil.geojson",
+  "registros": 7,
+  "fecha_corte": "2026-08-25",
+  "nota_fecha": "SUBTEL no publica la fecha de corte de cada declaración: es la fecha de modificación de los servicios en su portal (ítems ArcGIS).",
+  "certeza": "≈"
+ },
+ {
+  "id": "cead_casos_policiales",
+  "nombre": "CEAD · Estadísticas delictuales, casos policiales, tasa por 100 mil habitantes de la comuna, la región y el país (https://cead.minsegpublica.gob.cl/estadisticas-delictuales/)",
+  "leido": "2026-12-06",
+  "corte": "2025-12-31",
+  "certeza": "✔",
+  "archivo": "seguridad.json",
+  "registros": 5
+ },
+ {
+  "id": "dpa_limite_comunal",
+  "nombre": "División Político-Administrativa 2018 · comunas (SUBDERE, IGM e INE, vía IDE Chile) (https://rest-sit.mop.gob.cl/arcgis/rest/services/INTEROP/SERVICIO_DPA/MapServer/1)",
+  "leido": "2026-12-06",
+  "certeza": "✔",
+  "archivo": "seguridad.json",
+  "registros": 1
+ },
+ {
+  "id": "carabineros_cuarteles",
+  "nombre": "Carabineros de Chile · Cuarteles de Carabineros, copia de terceros de la capa oficial (https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A)",
+  "leido": "2026-12-06",
+  "corte": "2024-10-08",
+  "certeza": "≈",
+  "archivo": "comisarias.geojson",
+  "registros": 11
+ },
+ {
+  "id": "cead_unidades_pdi",
+  "nombre": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI) (https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/)",
+  "leido": "2026-12-06",
+  "corte": "sin fecha publicada",
+  "certeza": "✔",
+  "archivo": "comisarias.geojson",
+  "registros": 1
+ },
+ {
   "id": "luz",
   "nombre": "NASA Black Marble (VNP46A2, VIIRS Suomi NPP) vía NASA GIBS (https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi, capa VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance)",
   "leido": "2026-12-06",
