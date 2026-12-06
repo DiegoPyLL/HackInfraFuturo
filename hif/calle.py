@@ -323,23 +323,3 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio_m
         "reportes": rs,
     }
 
-
-# Definición para el agente (formato de herramientas de la Claude API). Falta sumarla a hif.agente y al MCP.
-HERRAMIENTA = {
-    "name": "reportes_vecinos",
-    "description": (
-        "Reportes de vecinos (por voz, anonimizados y NO verificados) cerca de un punto o de un proyecto: "
-        "tema, gravedad y fecha, con un resumen por tema y gravedad. Úsala para contrastar lo que dicen los "
-        "papeles con lo que cuenta la gente. Preséntalos siempre como reportes, nunca como hechos."
-    ),
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "lat": {"type": "number"},
-            "lon": {"type": "number"},
-            "radio_m": {"type": "number", "description": f"Radio en metros (por defecto {RADIO_M})"},
-            "lente": {"type": "string", "enum": list(LENTES)},
-            "id_proyecto": {"type": "string"},
-        },
-    },
-}

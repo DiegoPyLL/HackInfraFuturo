@@ -72,7 +72,7 @@ Un solo motor para el dashboard y para el chatbot Chile Claro ([chatbot/](chatbo
   - `no_sabemos[{dato, solicitud}]`;
   - `acciones[]` («¿A quién le pregunto?»: observación SEIA, denuncia SMA y transparencia; solo borradores);
   - `aclaracion`: si falta el lugar, lo pregunta; si falta el perfil, ofrece elegirlo sin detener la búsqueda.
-- **Herramientas sueltas por HTTP**: `GET /api/herramientas/{proyectos,indicadores,fiscalizacion}`. **Por MCP**: `buscar_proyectos`, `indicadores`, `fiscalizacion` e `investigar_zona` en `chile-law`.
+- **Herramientas sueltas por HTTP**: `GET /api/herramientas/{proyectos,indicadores,fiscalizacion}`. **Por MCP**: `buscar_proyectos`, `indicadores`, `fiscalizacion`, `investigar_zona` y `reportes_vecinos` (capa Calle: reportes de vecinos anonimizados y no verificados) en `chile-law`. Los reportes de vecinos también entran a la ficha del chat como una capa «no verificado».
 - **Perfiles como prompts** ([prompts/zona/perfiles/](prompts/zona/perfiles/)): busco dónde vivir, vivo aquí, trabajo aquí, construyo o invierto, y municipio. La ficha es la misma; cambian el orden y el siguiente paso.
 - **Verificador**: un dato sin fuente no entra a la ficha. Un dato en vivo sin fecha lleva la de la consulta. Una cita que no es literal no se muestra. Por eso los datos precargados se escriben en frases cortas, fáciles de citar tal cual.
 
