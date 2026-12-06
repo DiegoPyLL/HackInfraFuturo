@@ -19,7 +19,7 @@ from hif.lentes.sma import normalizar
 
 FUENTE = "DGA · Derechos de aprovechamiento de aguas concedidos (https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/)"
 URL = "https://dga.mop.gob.cl/uploads/sites/13/2026/11/Derechos_Concedidos_{region}_Region.xls"
-REGIONES = {"mejillones": "II", "calbuco": "X", "estacion central": "XIII"}
+REGIONES = {"mejillones": "II", "calbuco": "X", "estacion central": "XIII", "colina": "XIII"}
 A_LITROS_POR_SEGUNDO = {"lt/s": 1.0, "l/s": 1.0, "m3/s": 1000.0, "m3/año": 1000 / 31_536_000,
                         "mm3/año": 1e9 / 31_536_000}
 DESALADORA = re.compile(r"desal|agua de mar|osmosis|ósmosis", re.I)
