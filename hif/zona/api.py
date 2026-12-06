@@ -22,6 +22,7 @@ El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rut
     GET  /api/voz/sesion   → {signed_url}  (503 si falta ELEVENLABS_API_KEY o ELEVENLABS_AGENT_ID)
     POST /api/voz/leer     {frases: [{tono, texto}]} → audio/mpeg (voz a7NxsR5B1mpwgpVa10g3, eleven_v4)
     POST /api/hallazgo     {tipo, descripcion, lugar?, guardar?} → tarjeta con a quién acudir y el borrador
+    POST /api/comparar     {lugares: [...]} → {resumen, con_ia}  (reporte conjunto de 2 a 6 lugares)
 
 Solo escucha en 127.0.0.1: es para uso local.
 """
@@ -40,7 +41,7 @@ from starlette.responses import FileResponse, JSONResponse, Response, StreamingR
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import afectacion, contrato, hallazgos, herramientas, investigar, lentes, llm, paginas, plan, voz
+from hif.zona import afectacion, comparar, contrato, hallazgos, herramientas, investigar, lentes, llm, paginas, plan, voz
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -203,6 +204,20 @@ async def voz_leer(request: Request) -> Response:
     return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
+async def comparar_ruta(request: Request) -> JSONResponse:
+    """Resumen comparativo del reporte conjunto: {lugares: [{nombre, pregunta, respuesta, metricas, puntos, hallazgos,
+    accion}]} → {resumen, con_ia, motivo?}. Las cifras del resumen se revisan con código (hif/zona/comparar.py)."""
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    try:
+        lugares = comparar.normalizar(cuerpo)
+    except comparar.EntradaInvalida as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse(await run_in_threadpool(comparar.comparar, lugares))
+
+
 async def hallazgo_ruta(request: Request) -> JSONResponse:
     try:
         cuerpo = await request.json()
@@ -277,6 +292,7 @@ app = Starlette(routes=[
     Route("/api/voz/sesion", voz_sesion),
     Route("/api/voz/leer", voz_leer, methods=["POST"]),
     Route("/api/hallazgo", hallazgo_ruta, methods=["POST"]),
+    Route("/api/comparar", comparar_ruta, methods=["POST"]),
 ])
 
 

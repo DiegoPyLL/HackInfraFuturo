@@ -120,21 +120,35 @@ Con `?lugar=…&pregunta=…`, como en el botón del chat, la pantalla se salta 
 
 - La persona se presenta, cuenta qué está haciendo y qué le preocupa.
 - Cada cosa que **declara** (una servidumbre, una empresa que contamina, el aire) queda anotada con a quién acudir y un borrador. Lleva la marca «declaración tuya, no verificada» y se guarda como reporte de vecino anónimo solo si la persona lo pide.
-- Cuando el agente sabe el lugar y la pregunta, investiga: el globo vuela, aparecen los pasos y el agente explica el **reporte corto** en 3 o 4 frases.
+- Cuando el agente sabe el lugar y la pregunta, empieza a investigar y **sigue conversando**. Cuando termina, cuenta el **reporte corto** en 3 o 4 frases y el globo vuela a ese lugar.
+
+**Varios lugares a la vez** (por ejemplo Temuco, Copiapó y Vallenar):
+- Si la persona nombra varios lugares, AnIA lanza una investigación por lugar. Corren en paralelo, hasta 3 a la vez; las demás esperan en fila.
+- Arriba del globo hay una pestaña por lugar, con su avance (`2/4`, `✓`, `⚠`): tocarla lleva el panel y el globo a ese lugar. Los otros lugares quedan como pines en el globo.
+- **+ Otro lugar** lanza la misma pregunta en otro lugar sin hablar con AnIA; ella se entera y lo cuenta al terminar.
+- Con 2 o más lugares listos aparece **Reporte de los N**, que también se le puede pedir a AnIA. Trae los lugares lado a lado, una tabla con las mismas cifras en cada uno («—» es sin dato, no cero) y un resumen comparativo escrito con IA.
+  - El código revisa cada número del resumen (`POST /api/comparar`, [hif/zona/comparar.py](../hif/zona/comparar.py)). Si alguno no está en los datos, o si no hay IA, el resumen se arma con las cifras.
+  - **Descargar PDF** imprime solo el reporte.
+- Con el plan gratis de Firecrawl (~10 lecturas por minuto), 3 lugares a la vez pueden dejar fuentes web sin dato; `ZONA_FIRECRAWL=0` las apaga. Mistral reintenta solo ante el límite de velocidad.
 
 **La voz de AnIA:**
 - El botón **Hablar** abre la voz. Después solo enciende o apaga el micrófono; aunque esté apagado, AnIA sigue respondiendo con voz.
-- Mientras AnIA habla, o mientras suena la respuesta, el micrófono queda en pausa.
-- La respuesta final suena sola: en voz la dice AnIA y, por texto, se reproduce la narración del reporte.
+- **Se la puede interrumpir:** el micrófono queda abierto mientras habla, y el navegador cancela el eco. Si la persona le habla encima, AnIA se calla y escucha; un «ajá» no la corta. El botón **Callar** (o la tecla Esc) la calla sin hablar.
+- **No rellena silencios:** espera a que la persona termine la idea y no pregunta «¿sigues ahí?».
+- **La respuesta suena sola y una voz a la vez:** cuando termina algo, la pantalla se lo avisa a AnIA solo cuando nadie está hablando, de a un lugar. Por voz lo dice ella. Por texto, además, se reproduce la narración del reporte, en fila, y se corta al escribir.
+- En una sala con mucho eco, `?microfono=turnos` vuelve a pausar el micrófono mientras suena una voz (y queda el botón Callar).
 
 El reporte corto (una frase, 3 cifras, 2 puntos con fuente, lo que declaraste y 1 acción) se puede **escuchar** con la voz `a7NxsR5B1mpwgpVa10g3` (`eleven_v4`). El resto queda tras **Ver todo el detalle**.
 
-Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../hif/zona/voz.py), [hif/zona/hallazgos.py](../hif/zona/hallazgos.py), [prompts/zona/agente_voz.md](../prompts/zona/agente_voz.md) y [dashboard/src/agente.ts](../dashboard/src/agente.ts).
+**Configuración del agente:** [hif/zona/voz.py](../hif/zona/voz.py). Espera 30 s de silencio antes de tomar el turno (antes eran 7), deja terminar la idea (`patient`), no usa muletillas y cada conversación dura hasta 30 min. Las herramientas responden al tiro: lo largo llega después como «[Aviso de la app]». **Si cambias la configuración o el prompt, vuelve a correr `python scripts/crear_agente_voz.py`**; el script también suma a los eventos del agente los que necesita la pantalla (`interruption`, `vad_score`, `agent_response_correction`).
+
+Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../hif/zona/voz.py), [hif/zona/hallazgos.py](../hif/zona/hallazgos.py), [prompts/zona/agente_voz.md](../prompts/zona/agente_voz.md), [dashboard/src/agente.ts](../dashboard/src/agente.ts) (turnos y avisos), [dashboard/src/investigaciones.ts](../dashboard/src/investigaciones.ts) (varios lugares) y [dashboard/src/conjunto.ts](../dashboard/src/conjunto.ts) (reporte conjunto).
 
 | Pieza del flujo 2 | Estado | Nota |
 |---|---|---|
 | Una sola pantalla: portada → pasos → respuesta | ✅ | Rama `feat/una-pantalla` |
 | Agente de ElevenLabs (texto y voz), hallazgos y reporte corto | ✅ | Rama `feat/una-pantalla`. Agente creado con `scripts/crear_agente_voz.py`; probado en vivo por texto y por voz |
+| Varios lugares en paralelo, interrupciones, avisos y reporte conjunto con PDF | 🟡 | Rama `feat/una-pantalla`. Probado en vivo por texto con el agente actualizado (3 lugares a la vez, un hallazgo mientras corren, cada resultado contado solo y el reporte conjunto). Falta probar por voz: interrumpir y el eco con parlantes |
 | Las 4 etapas en streaming, para cualquier lugar de Chile | ✅ | PR #61 |
 | Fuentes en vivo (GeoIDE, INE, Sernageomin, Firecrawl) | ✅ | Firecrawl es la más lenta; `ZONA_FIRECRAWL=0` la apaga |
 | Servido por el chat en `/globo/` | ✅ | PR #94 · compilar una vez: `cd dashboard && npx pnpm install && npx pnpm build:globo` |
