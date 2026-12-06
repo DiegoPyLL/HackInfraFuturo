@@ -32,25 +32,40 @@ Después del reporte, «Toma acción» (hif/zona/actuar.py):
     POST /api/actuar       {lugar, datos, proyectos, hallazgos, sugerido, acciones} → {pasos, emergencias, aviso}
     POST /api/mensaje      {texto, lat?, lon?, lugar?} → mensaje anónimo a los vecinos (capa Calle, no verificado)
 
+Documentación (OpenAPI 3.1: FastAPI para /v1, hif/zona/openapi.py para /api):
+
+    GET  /api/openapi.json → la especificación
+    GET  /api/docs         → Swagger UI   ·   GET /api/redoc → ReDoc
+
+La API por comuna y recurso, para personas y agentes (hif/zona/api_v1.py):
+
+    GET  /v1/comunas/ñuñoa/hospitales     (y proyectos, sanciones, derechos-agua, comisarias…)
+    POST /v1/comunas/ñuñoa/preguntar      (y reclamar, plan-de-accion, comparar)
+
+El servidor MCP (hif/servidor_mcp.py: ley chilena y las herramientas por comuna) en la misma app, por HTTP:
+
+    POST /mcp                              (streamable HTTP, sin sesiones, con tope por IP)
+
 Solo escucha en 127.0.0.1: es para uso local.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import logging
 from typing import Any
 
-from starlette.applications import Starlette
+from fastapi import FastAPI
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import (actuar, afectacion, clima, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
-                      metodo, metricas, paginas, plan, voz)
+from hif.zona import (actuar, afectacion, api_v1, clima, comparar, comunas, contrato, hallazgos, herramientas,
+                      investigar, lentes, llm, metodo, metricas, openapi, paginas, plan, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -342,7 +357,23 @@ async def cielo_imagen(request: Request):
     return FileResponse(ruta, media_type="image/png")
 
 
-app = Starlette(routes=[
+@contextlib.asynccontextmanager
+async def _ciclo(_app):
+    """Arranca el servidor MCP montado en /mcp (hif/servidor_mcp.py) junto con la API."""
+    from hif import servidor_mcp
+    async with servidor_mcp.ciclo_http():
+        yield
+
+
+def _ruta_mcp():
+    from hif import servidor_mcp
+    return servidor_mcp.ruta_http("/mcp")
+
+
+app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url="/api/openapi.json",
+              docs_url="/api/docs", redoc_url="/api/redoc", swagger_ui_oauth2_redirect_url=None, lifespan=_ciclo,
+              routes=[
+    _ruta_mcp(),
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
     Route("/api/preguntar", preguntar_ruta, methods=["POST"]),
@@ -365,6 +396,16 @@ app = Starlette(routes=[
     Route("/api/actuar", actuar_ruta, methods=["POST"]),
     Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
 ])
+api_v1.instalar(app)
+
+
+def _especificacion() -> dict[str, Any]:
+    if app.openapi_schema is None:
+        app.openapi_schema = openapi.combinar(app)
+    return app.openapi_schema
+
+
+app.openapi = _especificacion
 
 
 def main() -> None:

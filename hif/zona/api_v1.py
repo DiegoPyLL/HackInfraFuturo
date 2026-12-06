@@ -1,0 +1,547 @@
+"""Las rutas `/v1`: la API por comuna y recurso (hif/zona/recursos.py), con FastAPI y Pydantic v2.
+
+    GET  /v1/comunas                                  las 346 y su cobertura
+    GET  /v1/recursos                                 el catálogo: qué recursos hay, sus filtros y acciones
+    GET  /v1/comunas/{comuna}                         ficha: índice, recursos y acciones disponibles
+    GET  /v1/comunas/{comuna}/{recurso}               hospitales, proyectos, sanciones, derechos-agua, vivienda…
+    POST /v1/comunas/{comuna}/preguntar               investigación con IA (Mistral)
+    POST /v1/comunas/{comuna}/reclamar                a quién acudir y el borrador
+    POST /v1/comunas/{comuna}/plan-de-accion          pasos con plazo legal
+    POST /v1/comunas/{comuna}/comparar                frente a otras comunas, con el índice
+    GET  /v1/proyectos/{id}                           seia:891 o sma:10522
+    GET  /v1/proyectos/{id}/fiscalizacion             promesa (RCA) vs. historial (SMA)
+    GET  /v1/proyectos/{id}/satelite                  Sentinel-2 antes y después (indicativo)
+
+Validación y limpieza (lo que FastAPI y Pydantic hacen por cada petición, antes de tocar los datos):
+- Cada parámetro tiene tipo, largo y rango; un parámetro desconocido (`?estdo=…`) es un 422, no se ignora en silencio.
+- Los textos libres se recortan, pierden los caracteres de control y pasan por `privacidad.ocultar_datos` (RUT, correos,
+  teléfonos) antes de llegar a la IA o a un borrador.
+- Las respuestas se validan contra su modelo: lo que no está declarado no sale.
+- Los errores no repiten lo que mandó el cliente.
+- CORS abierto solo para `/v1` y solo para GET: cualquier sitio puede leer los datos públicos, nadie puede gastar
+  nuestra IA desde otro sitio.
+
+`tests/test_api_v1_fuzz.py` lo comprueba con Schemathesis, que genera peticiones válidas e inválidas desde la
+especificación OpenAPI. Las rutas `/api/*` que usa el globo no cambian.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import logging
+import re
+from typing import Annotated, Any, Literal
+
+from fastapi import APIRouter, Body, FastAPI, Path, Query, Request
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, create_model
+from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.cors import CORSMiddleware
+from starlette.types import ASGIApp, Receive, Scope, Send
+
+from hif.privacidad import ocultar_datos
+from hif.zona import hallazgos, recursos
+
+log = logging.getLogger("hif.zona.api_v1")
+
+# ---------- tipos de entrada ----------
+
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
+def _limpiar(texto: str) -> str:
+    """Sin caracteres de control, espacios repetidos ni datos personales (RUT, correos, teléfonos)."""
+    return ocultar_datos(" ".join(_CONTROL.sub(" ", texto).split()))
+
+
+TextoLibre = Annotated[str, AfterValidator(_limpiar)]
+VISIBLE = r"[^\s\x00-\x1f\x7f]"  # al menos un carácter visible: lo que el esquema puede exigir antes de limpiar
+NombreComuna = Annotated[str, Field(min_length=1, max_length=60, pattern=r"^[\w.'’-][\w .'’-]*$",
+                                    description="Nombre con o sin tildes (`ñuñoa`, `Ñuñoa`, `nunoa`), slug o CUT.",
+                                    examples=["ñuñoa"])]
+IdProyecto = Annotated[str, Path(pattern=r"^((seia|sma):)?\d{1,12}$", max_length=17,
+                                 description="`seia:<id>` (proyecto del SEIA), `sma:<id>` (unidad fiscalizable) o "
+                                             "solo el número (SEIA).", examples=["seia:308"])]
+Lente = Literal["ciudad", "industria", "mar"]
+Perfil = Literal["vecino", "municipio", "profesional", "busco_vivir", "vivo_aqui", "trabajo_aqui", "construyo"]
+TipoHallazgo = Literal[tuple(hallazgos.TIPOS)]  # type: ignore[valid-type]
+
+ComunaPath = Annotated[str, Path(min_length=1, max_length=60, pattern=r"^[\w .'’-]+$",
+                                 description="Nombre con o sin tildes (`ñuñoa`, `Ñuñoa`, `nunoa`), slug o código CUT "
+                                             "(`13120`).", examples=["ñuñoa"])]
+RecursoPath = Annotated[str, Path(min_length=1, max_length=40, pattern=r"^[a-z-]+$",
+                                  description="El tema. Uno de: " + ", ".join(f"`{r}`" for r in recursos.CATALOGO),
+                                  json_schema_extra={"enum": list(recursos.CATALOGO)}, examples=["hospitales"])]
+
+
+class Entrada(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+FILTROS = sorted({f for r in recursos.CATALOGO.values() for f in r.filtros})
+
+
+class _ConsultaBase(Entrada):
+    cercanos: bool = Field(False, description="Incluir lo de las comunas vecinas que trae la precarga.")
+    q: TextoLibre | None = Field(None, max_length=100, description="Texto a buscar en nombre, tipo, unidad, titular o "
+                                                                   "dirección.")
+    lat: float | None = Field(None, ge=-90, le=-17, description="Latitud (Chile). Con `lon`, ordena por distancia; sola, se ignora (lo dice `avisos`).")
+    lon: float | None = Field(None, ge=-110, le=-66, description="Longitud (Chile).")
+    radio: float = Field(0, ge=0, le=100_000, description="Con lat/lon: solo hasta estos metros (0 = sin tope).")
+    limite: int = Field(recursos.LIMITE_DEFECTO, ge=1, le=recursos.LIMITE_MAXIMO, description="Filas por página.")
+    desde: int = Field(0, ge=0, le=1_000_000, description="Desde qué fila (ver `siguiente`).")
+    formato: Literal["json", "geojson", "csv"] = Field("json", description="`geojson`: FeatureCollection de puntos; "
+                                                                           "`csv`: planilla con las filas de la página.")
+
+
+ConsultaRecurso = create_model(  # los filtros exactos de todos los recursos; cada respuesta dice cuáles aplican
+    "ConsultaRecurso", __base__=_ConsultaBase,
+    **{f: (str | None, Field(None, min_length=1, max_length=80, pattern=r"^[\w.,'’()/-][\w .,'’()/-]*$",
+                             description="Filtro exacto, sin importar tildes ni mayúsculas. Solo en los recursos que "
+                                         "lo listan en `filtros_posibles`.")) for f in FILTROS})
+
+
+class PreguntarIn(Entrada):
+    pregunta: TextoLibre = Field(min_length=1, max_length=500, pattern=VISIBLE, examples=["¿Qué edificios vienen cerca del estadio?"])
+    lugar: TextoLibre | None = Field(None, max_length=200, description="Dirección o referencia dentro de la comuna.")
+    perfil: Perfil | None = None
+    lente: Lente | None = None
+
+
+class ReclamarIn(Entrada):
+    descripcion: TextoLibre = Field(min_length=1, max_length=500, pattern=VISIBLE,
+                                    examples=["Una obra trabaja con maquinaria de noche"])
+    tipo: TipoHallazgo = "otro"  # type: ignore[valid-type]
+
+
+class CompararIn(Entrada):
+    con: list[NombreComuna] = Field(min_length=1, max_length=9, examples=[["providencia", "la florida"]])
+
+
+class _Libre(BaseModel):
+    """Piezas del reporte que manda la pantalla: se aceptan campos extra (los acota y limpia hif/zona/actuar.py)."""
+    model_config = ConfigDict(extra="allow", str_strip_whitespace=True, str_max_length=1500)
+
+
+class PlanIn(Entrada):
+    lugar: dict[str, str] | None = Field(None, description="{nombre?}; la comuna sale de la ruta.")
+    datos: list[_Libre] = Field([], max_length=80, description="{clave, etiqueta, valor, fuente, url, fecha, hallazgo}")
+    proyectos: list[_Libre] = Field([], max_length=40, description="{nombre, estado, tipo, url, titular, multa_uta…}")
+    hallazgos: list[_Libre] = Field([], max_length=12, description="{tipo, descripcion}")
+    sugerido: _Libre | None = None
+    acciones: list[_Libre] = Field([], max_length=8)
+
+
+# ---------- tipos de salida ----------
+
+class FuenteDato(BaseModel):
+    fuente: str
+    url: str = ""
+    responsable: str = ""
+    fecha: str = Field("", description="Corte del dato.")
+    consultado: str = Field("", description="Cuándo lo leímos.")
+    certeza: str = Field("", description="oficial · aproximado · sin_confirmar (vacío si la fuente no lo dice).")
+    nota: str = ""
+
+
+class ComunaRef(BaseModel):
+    slug: str
+    nombre: str
+    cut: str | None = None
+    region: str | None = None
+    centroide: list[float] | None = None
+    datos_al: str | None = None
+
+
+class NoSabemos(BaseModel):
+    que: str
+    por_que: str
+    como: str = Field("", description="Cómo conseguirlo.")
+
+
+class RespuestaRecurso(BaseModel):
+    comuna: ComunaRef
+    recurso: str
+    titulo: str
+    descripcion: str
+    cobertura: Literal["completa", "parcial", "sin_datos"]
+    total: int = Field(description="Filas después de los filtros.")
+    desde: int
+    mostrados: int
+    datos: list[dict[str, Any]] = Field(description="Una fila por elemento, cada una con su `certeza`.")
+    resumen: dict[str, Any] = Field({}, description="Conteos (por estado, categoría…) y `fuera_de_la_comuna`.")
+    fuentes: list[FuenteDato]
+    certeza: str | None = Field(None, description="oficial · aproximado · sin_confirmar · mixta")
+    consultado: str | None = None
+    no_sabemos: list[NoSabemos]
+    avisos: list[str] = Field(description="Lo que hay que decir al mostrar estos datos.")
+    filtros_posibles: list[str] = []
+    siguiente: str | None = Field(None, description="URL de la próxima página.")
+
+
+class RecursoRef(BaseModel):
+    id: str
+    grupo: str
+    titulo: str
+    descripcion: str
+    url: str
+    disponible: bool
+
+
+class AccionRef(BaseModel):
+    id: str
+    url: str
+    metodo: str
+    descripcion: str
+
+
+class Ficha(BaseModel):
+    comuna: ComunaRef
+    cobertura: Literal["completa", "parcial"]
+    poblacion: float | None = None
+    indice: dict[str, Any] | None = None
+    recursos: list[RecursoRef]
+    acciones: list[AccionRef]
+    no_sabemos: list[NoSabemos]
+
+
+class ComunaFila(BaseModel):
+    slug: str
+    nombre: str
+    cut: str | None = None
+    region: str | None = None
+    cobertura: Literal["completa", "parcial"]
+    url: str
+
+
+class Comunas(BaseModel):
+    total: int
+    completas: int
+    comunas: list[ComunaFila]
+
+
+class RecursoCatalogo(BaseModel):
+    id: str
+    grupo: str
+    titulo: str
+    descripcion: str
+    filtros: list[str]
+    todas_las_comunas: bool = Field(description="True si está también en comunas sin precarga.")
+    ejemplo: str
+
+
+class Catalogo(BaseModel):
+    recursos: list[RecursoCatalogo]
+    acciones: list[AccionRef]
+    certezas: dict[str, str]
+
+
+class ProyectoOut(BaseModel):
+    proyecto: dict[str, Any]
+    comuna: ComunaRef
+    relacionados: dict[str, str]
+
+
+class ComparacionFila(BaseModel):
+    comuna: ComunaRef
+    puntaje: float | None = None
+    lugar: int | None = None
+    de: int | None = None
+    dimensiones: dict[str, Any] | None = None
+    percentiles: dict[str, Any] | None = None
+    valores: dict[str, Any] | None = None
+
+
+class Comparacion(BaseModel):
+    comunas: list[ComparacionFila]
+    mejor: str | None
+    desconocidas: list[dict[str, Any]]
+    fuentes: list[FuenteDato]
+    avisos: list[str]
+
+
+class AccionReclamo(BaseModel):
+    titulo: str
+    destinatario: str
+    canal: str
+    url: str = ""
+    borrador: str
+
+
+class Reclamo(BaseModel):
+    tipo: str
+    etiqueta: str
+    descripcion: str
+    aviso: str = ""
+    lugar: str = ""
+    accion: AccionReclamo
+
+
+class Plan(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    pasos: list[dict[str, Any]]
+    emergencias: list[dict[str, Any]] = []
+    aviso: str = ""
+
+
+class ErrorV1(BaseModel):
+    error: str
+    sugerencias: list[str] = []
+
+
+class ProblemaCampo(BaseModel):
+    campo: str
+    problema: str
+
+
+class ErrorValidacion(BaseModel):
+    error: str
+    detalle: list[ProblemaCampo]
+
+
+class NoEncontrado(Exception):
+    def __init__(self, error: str, sugerencias: list[str] | None = None, status: int = 404):
+        super().__init__(error)
+        self.error, self.sugerencias, self.status = error, sugerencias or [], status
+
+
+def _no_encontrado(exc: LookupError, que: str) -> NoEncontrado:
+    sugerencias = getattr(exc, "sugerencias", [])
+    texto = f"No conozco {que} «{getattr(exc, 'nombre', exc)}»."
+    if sugerencias:
+        texto += " ¿Quisiste decir " + " o ".join(f"«{s}»" for s in sugerencias) + "?"
+    return NoEncontrado(texto, sugerencias)
+
+
+ERRORES = {400: {"model": ErrorV1, "description": "El cuerpo no es JSON válido"},
+           404: {"model": ErrorV1, "description": "No existe (con sugerencias)"},
+           422: {"model": ErrorValidacion, "description": "Parámetros inválidos"}}
+
+router = APIRouter(prefix="/v1", responses=ERRORES)
+TAG_COMUNA, TAG_PROYECTO = "Por comuna (v1)", "Proyectos (v1)"
+
+
+def _extra(gasto: str = "ninguno", mcp: str | None = None) -> dict[str, Any]:
+    return {"x-gasto": gasto, **({"x-mcp": mcp} if mcp else {})}
+
+
+def _resolver(comuna: str) -> dict[str, Any]:
+    try:
+        return recursos.resolver(comuna)
+    except recursos.ComunaDesconocida as exc:
+        raise _no_encontrado(exc, "la comuna") from None
+
+
+# ---------- lectura ----------
+
+@router.get("/comunas", tags=[TAG_COMUNA], response_model=Comunas, summary="Las 346 comunas",
+            openapi_extra=_extra(mcp="comuna"))
+async def comunas() -> dict[str, Any]:
+    """Cada comuna con su slug, región y cobertura: `completa` si tiene todos los recursos, `parcial` si solo el índice
+    y los precios."""
+    filas = await run_in_threadpool(recursos.listar)
+    return {"total": len(filas), "completas": sum(1 for f in filas if f["cobertura"] == "completa"), "comunas": filas}
+
+
+@router.get("/recursos", tags=[TAG_COMUNA], response_model=Catalogo, summary="Catálogo de recursos y acciones",
+            openapi_extra=_extra())
+async def catalogo() -> dict[str, Any]:
+    """Qué se puede pedir de cada comuna, con qué filtros, y qué acciones hay. Las certezas: ✔ oficial, ≈ aproximado,
+    ? sin confirmar."""
+    return {"recursos": [{"id": r.id, "grupo": r.grupo, "titulo": r.titulo, "descripcion": r.descripcion,
+                          "filtros": list(r.filtros), "todas_las_comunas": r.todas,
+                          "ejemplo": f"/v1/comunas/nunoa/{r.id}"} for r in recursos.CATALOGO.values()],
+            "acciones": [{"id": a, "url": f"/v1/comunas/{{comuna}}/{a}", "metodo": "POST", "descripcion": d}
+                         for a, d in recursos.ACCIONES.items()],
+            "certezas": {"oficial": "✔ dato de la fuente oficial, tal cual",
+                         "aproximado": "≈ inferido (por ejemplo, la ubicación) o de una fuente no oficial",
+                         "sin_confirmar": "? no verificado (por ejemplo, reportes de vecinos)"}}
+
+
+@router.get("/comunas/{comuna}", tags=[TAG_COMUNA], response_model=Ficha, summary="Ficha de una comuna",
+            openapi_extra=_extra(mcp="comuna"))
+async def ficha(comuna: ComunaPath) -> dict[str, Any]:
+    """Población, puntaje del índice comparativo y los recursos y acciones con su URL y si hay datos. Un agente
+    debería empezar aquí."""
+    try:
+        return await run_in_threadpool(recursos.ficha, comuna)
+    except recursos.ComunaDesconocida as exc:
+        raise _no_encontrado(exc, "la comuna") from None
+
+
+# ---------- acciones ----------
+
+@router.post("/comunas/{comuna}/preguntar", tags=[TAG_COMUNA], summary="Preguntar sobre la comuna (IA)",
+             response_model=dict[str, Any], openapi_extra=_extra("mistral, firecrawl", "investigar_zona"),
+             responses={500: {"model": ErrorV1, "description": "Falló la investigación"}})
+async def preguntar(comuna: ComunaPath, cuerpo: Annotated[PreguntarIn, Body()]) -> Any:
+    """La investigación completa, acotada a la comuna: clasifica, recolecta (también fuentes en vivo), explica en
+    simple y verifica cada cifra y cita con código. Tarda de 10 a 60 s. Responde en el contrato de `POST
+    /api/preguntar`."""
+    from hif.zona import contrato
+    c = _resolver(comuna)
+    lugar = f"{cuerpo.lugar}, {c['nombre']}" if cuerpo.lugar else c["nombre"]
+    try:
+        return await run_in_threadpool(contrato.preguntar, cuerpo.pregunta, cuerpo.perfil or "", lugar,
+                                       cuerpo.lente or c.get("lente") or "")
+    except Exception:
+        log.exception("preguntar falló")
+        raise NoEncontrado("Algo falló en la investigación. Intenta de nuevo en un momento.", status=500) from None
+
+
+@router.post("/comunas/{comuna}/reclamar", tags=[TAG_COMUNA], response_model=Reclamo,
+             summary="Reclamar: a quién acudir", openapi_extra=_extra(mcp="reclamar"))
+async def reclamar(comuna: ComunaPath, cuerpo: Annotated[ReclamarIn, Body()]) -> dict[str, Any]:
+    """Un problema concreto ▶ el organismo competente, el canal y un borrador sin datos personales. No guarda ni envía
+    nada."""
+    c = _resolver(comuna)
+    return hallazgos.hallazgo(cuerpo.tipo, cuerpo.descripcion, comuna=c["nombre"])
+
+
+@router.post("/comunas/{comuna}/plan-de-accion", tags=[TAG_COMUNA], response_model=Plan, summary="Plan de acción",
+             openapi_extra=_extra())
+async def plan_de_accion(comuna: ComunaPath, cuerpo: Annotated[PlanIn, Body()]) -> dict[str, Any]:
+    """Lo encontrado (datos, proyectos, hallazgos) ▶ pasos ante quién, por qué canal, en qué plazo legal y con qué
+    fundamento, con borradores."""
+    from hif.zona import actuar
+    c = _resolver(comuna)
+    entrada = cuerpo.model_dump(exclude_none=True)
+    entrada["lugar"] = {**(entrada.get("lugar") or {}), "comuna": c["nombre"]}
+    try:
+        return actuar.plan(actuar.normalizar(entrada))
+    except actuar.EntradaInvalida as exc:
+        raise NoEncontrado(str(exc), status=422) from None
+
+
+@router.post("/comunas/{comuna}/comparar", tags=[TAG_COMUNA], response_model=Comparacion,
+             summary="Comparar con otras comunas", openapi_extra=_extra(mcp="comparar_con"))
+async def comparar(comuna: ComunaPath, cuerpo: Annotated[CompararIn, Body()]) -> dict[str, Any]:
+    """Puntaje, lugar, dimensiones y valores del índice comparativo (validado contra el ICVU 2025), tal cual: sin
+    IA."""
+    c = _resolver(comuna)
+    return await run_in_threadpool(recursos.comparar, c["nombre"], cuerpo.con)
+
+
+# La ruta genérica va después de las acciones: así un método equivocado en /reclamar dice «Allow: POST».
+
+def _csv(r: dict[str, Any]) -> str:
+    filas = r["datos"]
+    columnas: list[str] = []
+    for f in filas:
+        columnas += [k for k in f if k not in columnas]
+    salida = io.StringIO()
+    w = csv.DictWriter(salida, fieldnames=columnas or ["sin_datos"], extrasaction="ignore")
+    w.writeheader()
+    for f in filas:
+        w.writerow({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in f.items()})
+    return salida.getvalue()
+
+
+@router.get("/comunas/{comuna}/{recurso}", tags=[TAG_COMUNA], response_model=RespuestaRecurso,
+            summary="Un recurso de la comuna", openapi_extra=_extra(mcp="consultar"),
+            responses={200: {"content": {"application/geo+json": {"schema": {"type": "object"}},
+                                         "text/csv": {"schema": {"type": "string"}}}}})
+async def recurso(comuna: ComunaPath, recurso: RecursoPath,
+                  consulta: Annotated[ConsultaRecurso, Query()]) -> Any:  # type: ignore[valid-type]
+    """Lo precargado de la comuna sobre un tema, con fuente, fecha y certeza en cada fila. Por defecto, solo lo que
+    está dentro de la comuna (`resumen.fuera_de_la_comuna` dice cuánto hay cerca). Los titulares que no son empresa u
+    organismo salen como «Persona natural (no se muestra)»."""
+    rec = recursos.CATALOGO.get(recurso)
+    filtros = {f: getattr(consulta, f) for f in (rec.filtros if rec else ()) if getattr(consulta, f)}
+    try:
+        r = await run_in_threadpool(lambda: recursos.consultar(
+            comuna, recurso, filtros=filtros, cercanos_=consulta.cercanos, q=consulta.q or "", lat=consulta.lat,
+            lon=consulta.lon, radio_m=consulta.radio, limite=consulta.limite, desde=consulta.desde))
+    except recursos.ComunaDesconocida as exc:
+        raise _no_encontrado(exc, "la comuna") from None
+    except recursos.RecursoDesconocido as exc:
+        raise _no_encontrado(exc, "el recurso") from None
+    if consulta.formato == "geojson":
+        return JSONResponse(recursos.geojson(r), media_type="application/geo+json")
+    if consulta.formato == "csv":
+        nombre = f"{r['comuna']['slug']}-{r['recurso']}.csv"
+        return Response(_csv(r), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{nombre}"'})
+    return r
+
+
+# ---------- proyectos ----------
+
+@router.get("/proyectos/{id}", tags=[TAG_PROYECTO], response_model=ProyectoOut,
+            summary="Un proyecto o unidad fiscalizable", openapi_extra=_extra(mcp="proyecto"))
+async def proyecto(id: IdProyecto) -> dict[str, Any]:
+    """Lo que hay del proyecto en lo precargado y la comuna donde está."""
+    r = await run_in_threadpool(recursos.proyecto, id)
+    if r is None:
+        raise NoEncontrado(f"No encontré «{id}» en lo precargado. Usa seia:<id> o sma:<id>.")
+    return r
+
+
+@router.get("/proyectos/{id}/fiscalizacion", tags=[TAG_PROYECTO], response_model=dict[str, Any],
+            summary="Promesa vs. historial", openapi_extra=_extra(mcp="fiscalizacion"))
+async def fiscalizacion(id: IdProyecto) -> dict[str, Any]:
+    """Lo que prometió en su RCA frente a fiscalizaciones, sancionatorios y multas de la SMA."""
+    from hif.zona import herramientas
+    base = await run_in_threadpool(recursos.proyecto, id)
+    if base is None:
+        raise NoEncontrado(f"No encontré «{id}» en lo precargado. Usa seia:<id> o sma:<id>.")
+    return await run_in_threadpool(herramientas.fiscalizacion, base["proyecto"]["id"], base["comuna"]["slug"])
+
+
+@router.get("/proyectos/{id}/satelite", tags=[TAG_PROYECTO], response_model=dict[str, Any],
+            summary="Imagen satelital antes y después", openapi_extra=_extra(mcp="imagen_satelital"))
+async def satelite(id: IdProyecto) -> dict[str, Any]:
+    """Sentinel-2 con índice de cambio. Indicativo (≈): nunca es prueba de avance ni de incumplimiento. Si la imagen
+    no está guardada, se consulta Earth Search (gratis, sin cuenta)."""
+    from hif.zona import herramientas
+    base = await run_in_threadpool(recursos.proyecto, id)
+    if base is None:
+        raise NoEncontrado(f"No encontré «{id}» en lo precargado. Usa seia:<id> o sma:<id>.")
+    return await run_in_threadpool(herramientas.imagen_satelital, base["proyecto"]["id"], "")
+
+
+# ---------- instalación en la app ----------
+
+class _CorsSoloV1:
+    """CORS abierto para GET en /v1 (datos públicos); el resto de la app queda como estaba."""
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+        self.cors = CORSMiddleware(app, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"],
+                                   max_age=3600)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope.get("path", "").startswith("/v1/"):
+            await self.cors(scope, receive, send)
+        else:
+            await self.app(scope, receive, send)
+
+
+def instalar(app: FastAPI) -> None:
+    app.include_router(router)
+
+    @app.exception_handler(NoEncontrado)
+    async def _error(_: Request, exc: NoEncontrado) -> JSONResponse:
+        return JSONResponse({"error": exc.error, "sugerencias": exc.sugerencias}, status_code=exc.status)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def _http(request: Request, exc: StarletteHTTPException) -> Response:
+        if not request.url.path.startswith("/v1/"):  # las rutas /api siguen como siempre
+            return await http_exception_handler(request, exc)
+        mensaje = {400: "El cuerpo no es JSON válido.", 404: "No existe esa ruta. Mira /v1/recursos.",
+                   405: "Método no permitido en esta ruta."}.get(exc.status_code, str(exc.detail)[:200])
+        return JSONResponse({"error": mensaje, "sugerencias": []}, status_code=exc.status_code,
+                            headers=getattr(exc, "headers", None))
+
+    @app.exception_handler(RequestValidationError)
+    async def _invalido(_: Request, exc: RequestValidationError) -> JSONResponse:
+        detalle = [{"campo": ".".join(str(x) for x in e.get("loc", ()) if x not in ("body", "query", "path")) or "-",
+                    "problema": str(e.get("msg", ""))[:200]} for e in exc.errors()]
+        return JSONResponse({"error": "Parámetros inválidos.", "detalle": detalle}, status_code=422)
+
+    app.add_middleware(_CorsSoloV1)

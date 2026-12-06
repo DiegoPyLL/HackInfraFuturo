@@ -6,6 +6,7 @@ Lo usan los reportes de vecinos de la capa Calle (`hif/calle.py`).
 from __future__ import annotations
 
 import re
+from typing import Any
 
 _DATOS_PERSONALES = [
     (re.compile(r"(?<!\d)\d{1,2}\.?\d{3}\.?\d{3}-[\dkK](?![\w])"), "[RUT]"),
@@ -57,3 +58,24 @@ def _reemplazar(m: re.Match[str]) -> str:
 def ocultar_nombres(texto: str) -> str:
     """«el capataz Juan Pérez» → «el capataz [NOMBRE]». El rol se mantiene: sirve para entender el reporte."""
     return _NOMBRE_PERSONA.sub(_reemplazar, texto)
+
+
+# Titulares de proyectos, derechos de agua y sancionatorios (SEIA, DGA, SMA): muchos son personas naturales. La API
+# muestra solo los que se reconocen como empresa u organismo; el resto sale como PERSONA_NATURAL. Es deliberadamente
+# conservador: una empresa sin forma jurídica reconocible queda oculta, nunca al revés.
+PERSONA_NATURAL = "Persona natural (no se muestra)"
+_JURIDICA = re.compile(
+    r"\b(s\.?\s?a\.?|s\.?p\.?a\.?|spa|ltda\.?|limitada|e\.?i\.?r\.?l\.?|s\.?a\.?c\.?|sociedad|soc\.|empresa|compa[nñ][ií]a|"
+    r"cia\.?|corporaci[oó]n|fundaci[oó]n|cooperativa|asociaci[oó]n|comunidad|municipalidad|ilustre|ministerio|"
+    r"servicio|serviu|direcci[oó]n|gobierno|fisco|universidad|instituto|colegio|club|iglesia|obispado|arzobispado|"
+    r"junta|comit[eé]|sindicato|banco|holding|inversiones|inmobiliaria|constructora|agr[ií]cola|forestal|minera|"
+    r"pesquera|aguas|el[eé]ctrica|energ[ií]a|transmisora|generadora|ingenier[ií]a|inc\.?|ltd\.?|corp\.?|llc|gmbh|"
+    r"s\.?a\.?s\.?|ej[eé]rcito|armada|fuerza a[eé]rea|carabineros|hospital|codelco|enap|metro)\b", re.IGNORECASE)
+
+
+def titular_publico(nombre: Any) -> str:
+    """El titular si es empresa u organismo; si no, PERSONA_NATURAL (Ley 21.719: datos personales)."""
+    texto = str(nombre or "").strip()
+    if not texto:
+        return ""
+    return texto if _JURIDICA.search(texto) else PERSONA_NATURAL

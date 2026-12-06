@@ -1,0 +1,252 @@
+# La API, el MCP y el agente: qué ofrecemos de verdad
+
+Mapa de lo que tiene «Lo que viene» recopilado, qué se puede ofrecer con eso, cuál es nuestra diferencia y cómo pasar
+de una búsqueda con IA a una solución agéntica. Cifras al 6 de diciembre de 2026, de `GET /api/metricas`.
+
+**La forma recomendada de usar la API es por comuna y recurso:** `GET /v1/comunas/ñuñoa/hospitales`. Ver la sección 4.
+
+Documentación de los endpoints: `GET /api/docs` (Swagger UI), `GET /api/redoc` (ReDoc) y `GET /api/openapi.json`,
+con la API corriendo (`cd dashboard && npx pnpm dev`, o `python -m hif.zona.api`). FastAPI genera la parte `/v1`
+desde sus modelos; las rutas `/api` del globo se describen en [hif/zona/openapi.py](../hif/zona/openapi.py), y
+[tests/test_openapi.py](../tests/test_openapi.py) falla si una queda sin documentar.
+
+## 1. Lo que tenemos
+
+**345 de las 346 comunas tienen datos completos** (todas menos Antártica): los 18,5 millones de habitantes del Censo
+2024. Las 346 tienen el índice comparativo.
+
+| Qué | Cuánto (345 comunas) | Fuente |
+|---|---|---|
+| Proyectos evaluados | 65.939 (32.498 aprobados, 493 en calificación) | SEIA |
+| Unidades fiscalizables | 22.516 | SMA · SNIFA |
+| Fiscalizaciones | 60.085 | SMA |
+| Procedimientos sancionatorios | 3.637 (959 en curso), 301.686 UTA en multas | SMA · SNIFA (3.548 fichas leídas con Firecrawl) |
+| Derechos de agua | 155.168 | DGA |
+| Establecimientos de salud | 22.204 | MINSAL |
+| Áreas verdes, relaves, internet fija, comisarías, delitos, calidad del agua, sanitarias, cobertura móvil, luz nocturna | En todas o casi todas (ver la tabla de recursos en la sección 4) | OSM, Sernageomin, SUBTEL, Carabineros, CEAD, DGA, SISS, NASA |
+| Registros en total | ~1,07 millones | `GET /api/metricas` |
+| Fuentes consultadas en vivo | 69 (planes reguladores de todas las regiones, intercomunales, riesgos, alertas, minería, aeródromos…) | [hif/zona/fuentes.csv](../hif/zona/fuentes.csv) |
+| Canales de acción | 12 organismos, con plazo legal y fundamento (Transparencia 20 días hábiles, SMA 60, SISS 30, Sernapesca 10, Lobby 3…) | [hif/zona/actuar.py](../hif/zona/actuar.py) |
+| Ley chilena | Ley Chile (BCN) vía Croma, con citas verificadas literalmente | [hif/servidor_mcp.py](../hif/servidor_mcp.py) |
+
+## 2. Nuestra diferencia
+
+Los datos son públicos: cualquiera puede bajar el SEIA o el SNIFA. Lo que no existe en ninguna parte es esto:
+
+1. **El cruce entre promesa e historial.** El SEIA dice qué se aprobó y la SMA qué se fiscalizó y sancionó, pero ningún
+   sitio los muestra juntos. Nosotros unimos el proyecto con su unidad fiscalizable, sus fiscalizaciones y sus multas
+   (`promesa_vs_historial`, `/api/herramientas/fiscalizacion`).
+2. **El futuro de un lugar.** Lo aprobado que todavía no se construye y lo que está en trámite, convertido en escenarios
+   del tablero: hoy, con lo aprobado y con lo que está en trámite. De ahí viene el nombre «Lo que viene».
+3. **La certeza de cada dato.** Cada dato dice si es ✔ oficial, ≈ aproximado o ? sin confirmar, con su fuente y su fecha.
+   El texto de la IA pasa por código antes de mostrarse ([validar.py](../hif/zona/validar.py), [verify.py](../hif/verify.py)):
+   una cifra o una cita que no está en los datos se quita. Un agente puede confiar en lo que le damos.
+4. **Del hallazgo a la acción.** No terminamos en un dato. Indicamos ante qué organismo acudir, por qué canal, en qué
+   plazo legal y con qué fundamento, y entregamos el borrador. Nunca enviamos nada a nombre de la persona.
+5. **Lo que no sabemos también se dice.** Cuando falta un dato aparece «Sin dato», con la solicitud de transparencia
+   sugerida para pedirlo, y nunca «no hay».
+
+En una frase: **le decimos a cualquier persona o agente qué viene a su barrio, si quienes lo construyen han cumplido
+antes y qué puede hacer al respecto, con cada dato comprobable.**
+
+## 3. Lo que podemos ofrecer, y lo que no
+
+| Pregunta | ¿Responde bien? | Con qué |
+|---|---|---|
+| ¿Qué proyectos vienen cerca de este punto? | Sí, en 345 comunas | `/v1/comunas/{c}/proyectos` |
+| ¿Esta empresa o proyecto ha cumplido? | Sí, si está en el SEIA y tiene unidad SMA | `fiscalizacion` |
+| ¿Cómo está mi comuna frente a otras? | Sí, en las 346 | `/v1/comunas/{c}/comparar` |
+| ¿Qué hospitales, comisarías o plazas hay? | Sí, en 345 comunas | `/v1/comunas/{c}/hospitales`… |
+| ¿Cuánto empeoraría el tablero si se construye lo aprobado? | Sí, como escenario | `/v1/comunas/{c}/indicadores` |
+| ¿Qué dice la ley sobre esto? | Sí, con cita literal verificada | `chile_law_*`, `verify_citation` |
+| ¿A quién reclamo y en qué plazo? | Sí, para 12 organismos | `hallazgo`, `actuar` |
+| ¿Qué se respira y de dónde viene? | Indicativo: es un modelo, no una medición | `afectacion` |
+| ¿La obra avanzó o cumplió? (satélite) | Indicativo (≈): nunca sirve como prueba | `imagen_satelital` |
+| ¿Qué dicen los vecinos? | Todavía no: hay 0 reportes reales | `reportes` |
+
+Límites que hay que decir siempre:
+- **Foto del 6 de diciembre.** Lo precargado no se actualiza solo, salvo dos monitores de Firecrawl (SEIA diario y
+  SNIFA semanal), y lo que traen esos monitores no se guarda todavía. Ver la fase 2 en la sección 5.
+- **Muchas ubicaciones son aproximadas (≈).** En las primeras 52 comunas fue el 47 % de los datos. Cada fila trae su
+  certeza, y lo que no tiene coordenadas exactas se cuenta, pero no se filtra por distancia.
+- **Datos personales.** El SEIA, SUBPESCA y la DGA traen a personas naturales como titulares. La API `/v1` muestra
+  solo los titulares que se reconocen como empresa u organismo; los demás salen como «Persona natural (no se muestra)»
+  (`privacidad.titular_publico`). En Calbuco, por ejemplo, se ocultan 135 de 200 titulares de derechos de agua. Nunca
+  se cruza ni se busca por persona ([PRIVACIDAD.md](PRIVACIDAD.md)).
+
+## 4. La API por comuna y recurso (`/v1`)
+
+La forma recomendada, para personas y agentes. Se lee como se pregunta: *la comuna y lo que quiero saber*.
+
+```
+GET  /v1/comunas                          las 346, con su cobertura
+GET  /v1/recursos                         el catálogo: recursos, filtros, acciones y qué significa cada certeza
+GET  /v1/comunas/ñuñoa                    ficha: población, índice, recursos y acciones (un agente parte aquí)
+GET  /v1/comunas/ñuñoa/hospitales         un recurso
+POST /v1/comunas/ñuñoa/preguntar          una acción
+GET  /v1/proyectos/seia:308               un proyecto, y /fiscalizacion o /satelite
+```
+
+**Recursos** (lectura, sin IA ni gasto, en 345 comunas salvo donde se indica):
+
+| Grupo | Recursos |
+|---|---|
+| Salud | `salud`, `hospitales`, `cesfam`, `urgencias`, `clinicas` |
+| Seguridad | `comisarias`, `delitos` |
+| Proyectos | `proyectos`, `unidades-fiscalizables`, `sanciones` (343) |
+| Agua | `derechos-agua`, `calidad-agua`, `sanitario` |
+| Entorno | `aire`, `areas-verdes` (339), `relaves`, `luz` (344) |
+| Conectividad | `internet` (342), `cobertura-movil` |
+| Población | `censo`, `indicadores`, `indice` (346), `vivienda` (346: SII en todas; precio de mercado en ~107) |
+| Vecinos | `reportes` |
+
+**Acciones** (POST): `preguntar` (con IA: Mistral y Firecrawl), `reclamar` (organismo, canal y borrador; no guarda ni
+envía nada), `plan-de-accion` y `comparar` (con el índice, sin IA).
+
+**Parámetros de los recursos:** `?cercanos=true` (incluye lo de las comunas vecinas que trae la precarga), `?q=texto`,
+filtros exactos como `?estado=en_tramite` (cada respuesta dice cuáles admite en `filtros_posibles`), `?lat&lon&radio`
+(ordena por distancia), `?limite&desde` (paginación) y `?formato=geojson` o `?formato=csv` (planilla para descargar).
+Cualquier sitio web puede leer `/v1` con GET (CORS abierto); las acciones POST y las rutas `/api` no.
+
+**La misma envoltura en todas las respuestas**, para que la fuente y la certeza vengan siempre:
+
+```json
+{
+  "comuna": {"slug": "nunoa", "nombre": "Ñuñoa", "cut": "13120", "datos_al": "2026-12-06"},
+  "recurso": "hospitales", "cobertura": "completa", "total": 1, "mostrados": 1,
+  "datos": [{"nombre": "Hospital Carabineros", "direccion": "Simón Bolívar 2200", "urgencia": true,
+             "certeza": "oficial", "lat": -33.45, "lon": -70.61}],
+  "resumen": {"por_categoria": {"hospital": 1}, "fuera_de_la_comuna": 31},
+  "fuentes": [{"fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)", "certeza": "oficial", "…": "…"}],
+  "certeza": "oficial", "no_sabemos": [], "avisos": [], "filtros_posibles": ["prestador"], "siguiente": null
+}
+```
+
+Un nombre mal escrito devuelve 404 con sugerencias («ñuñuoa» ▸ «Ñuñoa», «hospital» ▸ «hospitales»). Para sumar un
+recurso basta una entrada en `CATALOGO` de [hif/zona/recursos.py](../hif/zona/recursos.py): aparece solo en la API, en
+Swagger y en el MCP.
+
+**En el MCP** (`https://<host>/mcp`, en la misma app que la API), el mismo árbol: la herramienta `comuna` (ficha), la herramienta `consultar(comuna, recurso, filtros…)`,
+`proyecto`, `comparar_con`, `reclamar`, y la plantilla de recursos `comuna://{comuna}/{recurso}`. Son pocas
+herramientas genéricas que el agente puede explorar, en vez de una por tema.
+
+### Cómo se construye y se valida
+
+Antes de cerrar la API buscamos qué usan los desarrolladores a diario para crear y sanear endpoints (6 de diciembre
+de 2026):
+
+| Qué | Para qué | Reputación | Decisión |
+|---|---|---|---|
+| [FastAPI](https://github.com/fastapi/fastapi) | Crear los endpoints y generar OpenAPI/Swagger desde los tipos | ~105.000 ⭐, MIT, el framework de APIs más usado en Python | **Usado** en `/v1`. Está construido sobre Starlette, así que las rutas `/api` del globo siguen igual |
+| [Pydantic v2](https://github.com/pydantic/pydantic) | Validar y limpiar lo que entra y lo que sale | ~30.000 ⭐, MIT, la base de FastAPI | **Usado**: cada parámetro y cuerpo tiene tipo, largo, rango y patrón |
+| [Schemathesis](https://github.com/schemathesis/schemathesis) | Probar la API con peticiones generadas desde su OpenAPI, válidas e inválidas | ~3.900 ⭐, MIT | **Usado** en `tests/test_api_v1_fuzz.py` |
+| Skill `fastapi-expert` ([Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills), ~12.600 ⭐, MIT) | Guía para que un agente escriba APIs con FastAPI | Comunidad; Anthropic no publica una skill oficial para esto | **Tomamos su flujo** (esquemas ▸ endpoints ▸ seguridad ▸ pruebas ▸ revisar `/docs`). No la instalamos: su contenido es sobre JWT y bases de datos SQL, que no usamos |
+
+Lo que hace `/v1` con cada petición, antes de tocar los datos ([hif/zona/api_v1.py](../hif/zona/api_v1.py)):
+
+- **Tipos, largos, rangos y patrones** en cada parámetro: la comuna solo admite letras, espacios, puntos, apóstrofes y
+  guiones; `lat` y `lon` tienen que caer en Chile; `limite` va de 1 a 1.000.
+- **Un parámetro desconocido es un error (422)**, no se ignora: `?estdo=aprobado` avisa en vez de devolver todo sin
+  filtrar.
+- **Los cuerpos rechazan campos de más**, y los textos libres pierden los caracteres de control y los datos personales
+  (RUT, correos y teléfonos, con `privacidad.ocultar_datos`) antes de llegar a la IA o a un borrador.
+- **Las respuestas se validan contra su modelo**: lo que no está declarado no sale.
+- **Los errores no repiten lo que mandó el cliente** y tienen siempre la forma `{"error", "sugerencias"}` o
+  `{"error", "detalle": [{campo, problema}]}`.
+- **Titulares**: los que no son empresa u organismo salen como «Persona natural (no se muestra)».
+
+Schemathesis encontró 4 problemas reales mientras armábamos esto, y quedaron corregidos:
+
+1. `lat` sin `lon` daba un 422 que la especificación no podía anunciar. Ahora se ignora y se avisa.
+2. Un método equivocado en `/reclamar` respondía `Allow: GET`. La ruta genérica quedó después de las acciones.
+3. Un cuerpo que no es JSON daba un 400 sin documentar y con otro formato.
+4. Un texto de solo espacios cumplía la especificación, pero quedaba vacío al limpiarlo.
+
+Corre con 30 casos por endpoint en la suite normal; se probó también con 150.
+
+### Las rutas `/api/*` (las del globo)
+
+Siguen igual. Esta es su correspondencia con el MCP:
+
+| Endpoint | Herramienta MCP | Gasto |
+|---|---|---|
+| `POST /api/preguntar` | `investigar_zona` | Mistral, Firecrawl |
+| `POST /api/investigar` (NDJSON) | — | Mistral, Firecrawl |
+| `GET /api/herramientas/proyectos` | `buscar_proyectos` | — |
+| `GET /api/herramientas/indicadores` | `indicadores` | — |
+| `GET /api/herramientas/fiscalizacion` | `fiscalizacion` | — |
+| `GET /api/herramientas/afectacion` | **falta** | — |
+| `GET /api/herramientas/imagen_satelital` | `imagen_satelital` | — |
+| `GET /api/herramientas/reportes` | `reportes_vecinos` | — |
+| `GET /api/comunas` | `comparar_con` | — |
+| `GET /api/metricas` | **falta** | — |
+| `POST /api/hallazgo` | `reclamar` | — |
+| `POST /api/actuar` | **falta** | — |
+| `POST /api/comparar` | **falta** | Mistral |
+| `POST /api/mensaje` | — (no se ofrece a agentes: escribe en el mapa público) | — |
+| — | `chile_law_*` (8 herramientas) | Croma, Claude (`ask_chile_law`) |
+| `/api/salud`, `/api/mapa/config`, `/api/voz/*`, `/api/cielo/*` | — (solo pantalla) | ElevenLabs (voz) |
+
+Estas rutas no tienen modelos Pydantic, así que se describen a mano en [hif/zona/openapi.py](../hif/zona/openapi.py) y se juntan con lo que genera FastAPI en una sola especificación (`/api/openapi.json`, `/api/docs`, `/api/redoc`). Cada operación lleva `x-gasto` y, si existe, `x-mcp`. El servidor MCP se llama hoy `chile-law` y mezcla los
+dos productos; hay que renombrarlo o separarlo.
+
+## 5. De la búsqueda a la solución agéntica
+
+### Dónde estamos
+
+Hoy, `investigar` es un **flujo fijo**: clasificar ▸ recolectar ▸ armar ficha ▸ explicar. La IA interviene en dos
+puntos y el camino es siempre el mismo. Funciona bien para una pregunta, pero no sigue pistas, no recuerda nada y no
+actúa por iniciativa propia.
+
+### A dónde vamos
+
+Un agente que **decide qué herramientas usar, sigue pistas y vuelve sobre un caso**. Nuestras garantías actuales son
+sus barandas: certeza, verificación de citas, privacidad y nunca enviar a nombre de nadie.
+
+```mermaid
+flowchart LR
+    P[Persona, municipio<br/>u otro agente] -->|pregunta o encargo| A{Agente<br/>planifica}
+    A -->|elige| H[Herramientas<br/>proyectos · fiscalización · indicadores<br/>ley · satélite · comunas]
+    H --> A
+    A -->|pregunta| M[(Almacén<br/>páginas, versiones,<br/>casos)]
+    M --> A
+    A --> V[Verificador<br/>cifras y citas contra los datos]
+    V -->|lo que pasa| R[Reporte con certeza<br/>y plan de acción]
+    V -->|lo que no pasa| A
+    W[Monitores<br/>SEIA · SNIFA · web] -->|cambió algo| M
+    M -->|cambio relevante<br/>en un caso| A
+```
+
+Cuatro encargos que el flujo fijo no puede hacer:
+
+1. **Investigar siguiendo pistas.** «¿Qué viene a Mejillones?» ▸ encuentra un proyecto aprobado ▸ ve que su titular
+   tiene sanciones en otra comuna ▸ busca la norma infringida ▸ verifica la cita ▸ lo marca como hallazgo. Hoy cada uno
+   de esos pasos existe por separado; falta el bucle que los encadene.
+2. **Peritar un proyecto.** Comparar lo que prometió la RCA con las fiscalizaciones, el satélite y los reportes
+   vecinales, y entregar hallazgos con certeza. [peritaje.py](../hif/zona/peritaje.py) es la base.
+3. **Vigilar.** «Avísame si cambia algo en mi comuna». Los monitores detectan el cambio, el agente decide si importa (por
+   ejemplo, se abrió un período de participación ciudadana) y avisa con la acción y su plazo.
+4. **Seguir un caso.** La persona envió una solicitud de transparencia. El agente recuerda el plazo de 20 días hábiles y,
+   si vence sin respuesta, propone el amparo ante el Consejo para la Transparencia con el borrador listo.
+
+### Qué falta construir, por fases
+
+| Fase | Qué | Por qué |
+|---|---|---|
+| 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API. Falta: `afectacion`, `metricas` y `actuar` en el MCP; renombrar el servidor | Que todo lo que hace la app lo pueda hacer un agente |
+| 2 | **Almacén** (SQLite + búsqueda de texto FTS5): cada página leída con Firecrawl o por monitor se guarda con su fecha y hash, más una tabla de versiones y entidades enlazadas (proyecto ▸ unidad SMA ▸ sanción) | Dejar de perder lo que se scrapea; herramientas `cambios(desde)` y `buscar_en_lo_recolectado` |
+| 3 | **Bucle del agente**: el modelo con *tool use* sobre las herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. El flujo fijo queda como camino rápido para preguntas simples | Que siga pistas y cruce fuentes por su cuenta |
+| 4 | **Casos y vigilancia**: un caso guarda el lugar, el proyecto, las acciones tomadas y sus plazos, y los monitores despiertan al agente cuando algo cambia | Que actúe por iniciativa propia y haga seguimiento |
+
+Lo que no haría:
+- **LangChain u otro framework de agentes.** El bucle de *tool use* con el SDK del modelo son unas 200 líneas. Nuestro
+  valor está en las herramientas y en el verificador, no en la orquestación.
+- **RAG sobre trozos sueltos.** Las preguntas son de lugar y de entidad, así que primero se filtra por comuna, proyecto
+  o fecha, y la búsqueda semántica queda solo como complemento dentro del almacén.
+- **Buscar por persona.** Solo por empresa, proyecto o lugar.
+
+### Gasto
+
+Por ahora, lo que se puede abrir sin llave es todo lo marcado `x-gasto: ninguno`, que lee datos precargados. Lo que usa
+Mistral, Firecrawl o Claude va con tope diario (hoy [presupuesto.py](../hif/normativa/presupuesto.py) cubre Croma y
+Claude; falta sumar Mistral y Firecrawl) y, en público, con llave por cliente.

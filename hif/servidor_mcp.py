@@ -33,6 +33,7 @@ tope de peticiones por IP. Ver docs/TECNICO.md.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import re
 from typing import Any
 
@@ -50,7 +51,13 @@ quoting any text to the user. Never present a quote that verify_citation did not
 
 Ley chilena lista para agentes. Flujo: chile_law_search → chile_law_read (lee `warnings` y
 `related_transitory_provisions`: una ley posterior puede graduar o postergar lo que dice un artículo) → verify_citation
-antes de citar. Nunca muestres una cita que verify_citation no haya aceptado. Las respuestas van en español."""
+antes de citar. Nunca muestres una cita que verify_citation no haya aceptado. Las respuestas van en español.
+
+Places in Chile (Lo que viene): comuna → consultar(comuna, recurso) for any topic (hospitales, proyectos, sanciones,
+derechos-agua, comisarias, delitos, aire, internet, censo, indice…), proyecto(id) → fiscalizacion(id). Every answer
+carries sources, dates and certainty (oficial · aproximado · sin_confirmar) and `avisos`: show them with the data.
+Lugares de Chile: comuna → consultar(comuna, recurso); proyecto(id) → fiscalizacion(id). Muestra fuentes, certeza y
+avisos junto con los datos."""
 
 servidor = FastMCP("chile-law", instructions=INSTRUCCIONES)
 MAX_ARTICULOS_LECTURA = 25
@@ -455,15 +462,135 @@ def investigar_zona(pregunta: str, lugar: str = "", perfil: str = "") -> dict[st
     return _con_presupuesto(investigar)
 
 
+# ---------- por comuna y recurso (hif/zona/recursos.py, la API /v1) ----------
+
+def _recursos_o_error(funcion, *args, **kwargs) -> Any:
+    from hif.zona import recursos
+    try:
+        return _con_presupuesto(funcion, *args, **kwargs)
+    except recursos.ComunaDesconocida as exc:
+        return {"error": {"code": "unknown_commune", "message": f"Unknown commune «{exc.nombre}».",
+                          "mensaje": f"No conozco la comuna «{exc.nombre}».", "sugerencias": exc.sugerencias}}
+    except recursos.RecursoDesconocido as exc:
+        return {"error": {"code": "unknown_resource", "message": f"Unknown resource «{exc.nombre}».",
+                          "mensaje": f"No conozco el recurso «{exc.nombre}».", "sugerencias": exc.sugerencias,
+                          "recursos": list(recursos.CATALOGO)}}
+
+
+@servidor.tool()
+def comuna(comuna: str) -> dict[str, Any]:
+    """Start here for any Chilean commune: population, comparative index and the resources available. / Ficha.
+
+    comuna: name with or without accents ("ñuñoa", "Ñuñoa", "nunoa"), slug or CUT code ("13120"). Returns the list of
+    resources you can pass to `consultar` and whether each has data, plus actions. Unknown names return suggestions.
+    """
+    from hif.zona import recursos
+    return _recursos_o_error(recursos.ficha, comuna)
+
+
+@servidor.tool()
+def consultar(comuna: str, recurso: str, filtros: dict[str, str] | None = None, q: str = "", cercanos: bool = False,
+              lat: float | None = None, lon: float | None = None, radio: float = 0, limite: int = 50,
+              desde: int = 0) -> dict[str, Any]:
+    """One topic of a commune, from preloaded official data, with sources and certainty. / Un recurso de la comuna.
+
+    recurso: salud, hospitales, cesfam, urgencias, clinicas, comisarias, delitos, proyectos, unidades-fiscalizables,
+    sanciones, derechos-agua, calidad-agua, sanitario, aire, areas-verdes, relaves, luz, internet, cobertura-movil,
+    censo, indicadores, indice, vivienda, reportes. filtros: exact matches on the fields listed in `filtros_posibles`
+    (e.g. {"estado": "en_tramite"} for proyectos). cercanos: include what the preload has from neighboring communes.
+    lat/lon: sort by distance (radio in meters limits it). Paginate with limite/desde. Titulares that are not a company
+    or public body come as «Persona natural (no se muestra)»: never try to identify them. Show `avisos` with the data.
+    """
+    from hif.zona import recursos
+    return _recursos_o_error(recursos.consultar, comuna, recurso, filtros=filtros or {}, cercanos_=cercanos, q=q,
+                             lat=lat, lon=lon, radio_m=radio, limite=min(max(limite, 1), 200), desde=desde)
+
+
+@servidor.tool()
+def proyecto(id: str) -> dict[str, Any]:
+    """A SEIA project ("seia:308") or SMA unit ("sma:17971"): status, titular, investment, commune. / Un proyecto.
+
+    Then use `fiscalizacion` for promise vs. record and `imagen_satelital` for the before/after.
+    """
+    from hif.zona import recursos
+    r = _recursos_o_error(recursos.proyecto, id)
+    return r if r is not None else {"error": {"code": "not_found", "message": f"No preloaded project «{id}».",
+                                              "mensaje": f"No encontré «{id}» en lo precargado."}}
+
+
+@servidor.tool()
+def comparar_con(comuna: str, con: list[str]) -> dict[str, Any]:
+    """A commune vs. 1 to 9 others on the comparative index (no AI, figures as computed). / Comparar comunas.
+
+    Score 0–100, rank among 346, dimensions, percentiles and raw values. The index does not measure jobs, income or
+    housing.
+    """
+    from hif.zona import recursos
+    return _recursos_o_error(recursos.comparar, comuna, con[:9])
+
+
+@servidor.tool()
+def reclamar(comuna: str, descripcion: str, tipo: str = "") -> dict[str, Any]:
+    """A concrete problem in a commune ▶ competent agency, channel and a draft. Sends nothing. / A quién acudir.
+
+    tipo: agua, aire, ruido, obra, basura, otro… The draft has no personal data; the person sends it themselves.
+    """
+    from hif.zona import hallazgos, recursos
+
+    def reclamo():
+        return hallazgos.hallazgo(tipo, descripcion[:500], comuna=recursos.resolver(comuna)["nombre"])
+    return _recursos_o_error(reclamo)
+
+
+@servidor.resource("comuna://{comuna}/{recurso}", mime_type="application/json",
+                   description="Un recurso de una comuna (lo mismo que GET /v1/comunas/{comuna}/{recurso}).")
+def recurso_de_comuna(comuna: str, recurso: str) -> str:
+    import json
+
+    from hif.zona import recursos
+    return json.dumps(_recursos_o_error(recursos.consultar, comuna, recurso, limite=200), ensure_ascii=False,
+                      default=str)
+
+
 # ---------- arranque ----------
 
-def app_http():
-    """La app ASGI del modo HTTP, con el tope por IP. Sin protección de DNS rebinding: el host público es el de ngrok."""
+def _configurar_http() -> None:
+    """Sin sesiones (cada petición es independiente) y sin protección de DNS rebinding: el host es público."""
     from mcp.server.transport_security import TransportSecuritySettings
     servidor.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
     servidor.settings.stateless_http = True
+
+
+def app_http():
+    """La app ASGI del modo HTTP solo (`--http`), con el tope por IP."""
+    _configurar_http()
     return presupuesto.TopePorIP(servidor.streamable_http_app())
 
+
+# ---------- montado en la API (/mcp en hif/zona/api.py) ----------
+
+class _ManejadorMcp:
+    """ASGI: pasa cada petición al session manager vigente (se crea uno nuevo en cada arranque de la API)."""
+
+    async def __call__(self, scope, receive, send) -> None:
+        await servidor.session_manager.handle_request(scope, receive, send)
+
+
+@contextlib.asynccontextmanager
+async def ciclo_http(_app=None):
+    """El ciclo de vida que necesita /mcp dentro de otra app. `run()` vale una vez por session manager, así que cada
+    arranque (uvicorn --reload, cada TestClient) crea uno nuevo."""
+    _configurar_http()
+    servidor._session_manager = None
+    servidor.streamable_http_app()
+    async with servidor.session_manager.run():
+        yield
+
+
+def ruta_http(ruta: str = "/mcp"):
+    """La ruta /mcp para montar en otra app Starlette o FastAPI, con el mismo tope por IP que el modo --http."""
+    from starlette.routing import Route
+    return Route(ruta, endpoint=presupuesto.TopePorIP(_ManejadorMcp()), methods=["GET", "POST", "DELETE"])
 
 def main() -> None:
     p = argparse.ArgumentParser(description="chile-law: servidor MCP de normativa chilena")
