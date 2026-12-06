@@ -29,6 +29,13 @@ const OSTEP = Number(args.ostep ?? 0)
 const OFFS = OSTEP > 0
   ? Array.from({ length: Math.round(2 / OSTEP) + 1 }, (_, i) => Math.round((-1 + i * OSTEP) * 1000) / 1000)
   : [-1, -0.95, -0.9, -0.85, -0.8, -0.7, -0.6, -0.45, -0.25, 0, 0.25, 0.45, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 1]
+// offsets for the first contact only (depth 0), so the first return angle can be searched finer
+const OSTEP0 = Number(args.ostep0 ?? 0)
+const OFFS0 = OSTEP0 > 0
+  ? Array.from({ length: Math.round(2 / OSTEP0) + 1 }, (_, i) => Math.round((-1 + i * OSTEP0) * 10000) / 10000)
+  : OFFS
+// serve positions to try as roots (split this range across processes to search in parallel)
+const SX_MIN = Number(args.sxmin ?? 24), SX_MAX = Number(args.sxmax ?? W - 24)
 const MODES = (args.modes ?? '0').split(',').map(Number)
 const DROP_DEPTH = Number(args.drop ?? 0)   // allow drop & re-serve at depths < this
 const DSTEP = Number(args.dstep ?? 6)
@@ -154,7 +161,7 @@ function tryWin(node) {
 
 // roots: every serve position
 let frontier = []
-for (let sx = 24; sx <= W - 24; sx += SERVE_STEP) {
+for (let sx = Math.max(24, SX_MIN); sx <= Math.min(W - 24, SX_MAX); sx += SERVE_STEP) {
   const s = create(seed, 18000)
   advance(s, sx, true)
   frontier.push({ s, parent: null, inputs: [sx | 0x8000] })
@@ -183,7 +190,7 @@ while (frontier.length && Date.now() - t0 < TIME) {
     if (best && node.s.ticks >= best.ticks) continue
     const picks = node.s.extras.length > 0 ? PICKS : [0]
     for (const mode of MODES) for (const pick of picks) {
-      for (const v of OFFS) {
+      for (const v of (depth === 0 ? OFFS0 : OFFS)) {
         const r = segment(node.s, v, mode, pick)
         if (!r) continue
         const child = { s: r.s, parent: node, inputs: r.inputs }
