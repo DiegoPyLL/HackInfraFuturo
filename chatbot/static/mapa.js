@@ -2,16 +2,21 @@
 // Usa Google Maps si el servidor entrega una llave de navegador; si no, Leaflet + OpenStreetMap.
 // Dibuja: el punto consultado con un radio de 500 m, los proyectos cercanos coloreados por certeza
 // (✔ ≈ ?), un buscador de direcciones y la foto de Street View del punto.
+// Lee los proyectos tal como los dejan las lentes (data/lentes/<slug>/proyectos.geojson):
+// Features GeoJSON u objetos planos, con `nombre` o `titulo`. Los que caen en la misma coordenada
+// (p. ej., los ≈ ubicados en el centro de la comuna) se agrupan en un solo pin con el número.
 // Todo texto del servidor entra con textContent: nunca como HTML.
 
 (() => {
   const RADIO_M = 500;
+  const MAX_LISTA = 12; // proyectos listados por grupo; el resto se resume en «y N más»
   const CERTEZA = {
-    "✔": { color: "#0e7a6d", texto: "Dato oficial y vigente" },
-    "≈": { color: "#b7791f", texto: "Aproximado" },
-    "?": { color: "#6b778a", texto: "Sin dato público" },
+    "✔": { color: "#0e7a6d", texto: "Dato oficial y vigente", orden: 0 },
+    "≈": { color: "#b7791f", texto: "Aproximado", orden: 1 },
+    "?": { color: "#6b778a", texto: "Sin dato público", orden: 2 },
   };
   const certeza = (c) => CERTEZA[c] || CERTEZA["?"];
+  const simbolo = (c) => (CERTEZA[c] ? c : "?");
 
   function nodo(tag, attrs = {}, ...hijos) {
     const n = document.createElement(tag);
@@ -24,6 +29,55 @@
     return n;
   }
 
+  // Solo enlaces http(s): un `javascript:` en los datos no debe llegar a un href.
+  function urlSegura(s) {
+    try {
+      const u = new URL(String(s));
+      return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+    } catch { return null; }
+  }
+
+  function enlace(href, texto) {
+    const url = urlSegura(href);
+    return url ? nodo("a", { href: url, target: "_blank", rel: "noopener", text: texto }) : nodo("span", { text: texto });
+  }
+
+  // ---------- datos: Feature GeoJSON u objeto plano → {lat, lon, titulo, certeza, …} ----------
+  function normalizar(x) {
+    if (!x || typeof x !== "object") return null;
+    const esFeature = x.type === "Feature";
+    const p = { ...(esFeature ? x.properties || {} : x) };
+    if (esFeature && x.geometry?.type === "Point" && !(Number.isFinite(p.lat) && Number.isFinite(p.lon))) {
+      [p.lon, p.lat] = x.geometry.coordinates || [];
+    }
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return null;
+    p.titulo ??= p.nombre;
+    p.certeza = simbolo(p.certeza);
+    return p;
+  }
+
+  function aPuntos(lista) {
+    const fuente = Array.isArray(lista) ? lista : lista?.type === "FeatureCollection" ? lista.features : [];
+    return (fuente || []).map(normalizar).filter(Boolean);
+  }
+
+  const relevancia = (p) => (p.sancionatorios?.length || 0) * 1000 + (p.multa_total_uta || 0) * 10 + (p.fiscalizaciones || 0);
+
+  function agrupar(puntos) {
+    const grupos = new Map();
+    for (const p of puntos) {
+      const k = `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+      if (!grupos.has(k)) grupos.set(k, { lat: p.lat, lon: p.lon, items: [] });
+      grupos.get(k).items.push(p);
+    }
+    for (const g of grupos.values()) {
+      // el color del grupo es el del dato menos seguro: nunca se ve más certeza de la que hay
+      g.certeza = g.items.reduce((a, p) => (certeza(p.certeza).orden > certeza(a).orden ? p.certeza : a), "✔");
+      g.items.sort((a, b) => relevancia(b) - relevancia(a));
+    }
+    return [...grupos.values()];
+  }
+
   // ---------- configuración y carga de Google Maps (una sola vez por página) ----------
   let configuracion;
   function config() {
@@ -31,6 +85,15 @@
       .then((r) => (r.ok ? r.json() : { proveedor: "osm" }))
       .catch(() => ({ proveedor: "osm" }));
     return configuracion;
+  }
+
+  const lentesCargadas = new Map();
+  function cargarLente(slug) {
+    if (!lentesCargadas.has(slug)) {
+      lentesCargadas.set(slug, fetch(`/api/mapa/lente/${encodeURIComponent(slug)}`)
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    }
+    return lentesCargadas.get(slug);
   }
 
   let googleListo;
@@ -54,12 +117,13 @@
   function mapaGoogle(caja, centro, mapId) {
     const g = window.google.maps;
     const m = new g.Map(caja, {
-      center: { lat: centro.lat, lng: centro.lon }, zoom: 16, mapId: mapId || "DEMO_MAP_ID",
+      center: { lat: centro.lat, lng: centro.lon }, zoom: centro.zoom || 16, mapId: mapId || "DEMO_MAP_ID",
       gestureHandling: "cooperative", streetViewControl: true, mapTypeControl: true, fullscreenControl: true,
     });
     const info = new g.InfoWindow();
-    const pin = (color, escala) => new g.marker.PinElement({
+    const pin = (color, escala, glifo) => new g.marker.PinElement({
       background: color, borderColor: "#ffffff", glyphColor: "#ffffff", scale: escala,
+      ...(glifo ? { glyph: glifo } : {}),
     }).element;
     let principal, radio;
     return {
@@ -68,7 +132,7 @@
         radio?.setMap(null);
         principal = new g.marker.AdvancedMarkerElement({
           map: m, position: { lat: p.lat, lng: p.lon }, title: p.etiqueta || "Punto consultado",
-          content: pin("#0a5c52", 1.2),
+          content: pin("#0a5c52", 1.2), zIndex: 1000,
         });
         radio = new g.Circle({
           map: m, center: { lat: p.lat, lng: p.lon }, radius: RADIO_M,
@@ -76,10 +140,11 @@
         });
         m.panTo({ lat: p.lat, lng: p.lon });
       },
-      agregarProyecto(p, contenido) {
+      agregarGrupo(grupo, titulo, contenido) {
+        const n = grupo.items.length;
         const mk = new g.marker.AdvancedMarkerElement({
-          map: m, position: { lat: p.lat, lng: p.lon }, title: `${p.certeza || "?"} ${p.titulo || "Proyecto"}`,
-          content: pin(certeza(p.certeza).color, 0.9), gmpClickable: true,
+          map: m, position: { lat: grupo.lat, lng: grupo.lon }, title: titulo,
+          content: pin(certeza(grupo.certeza).color, n > 1 ? 1.15 : 0.9, n > 1 ? String(n) : null), gmpClickable: true,
         });
         mk.addListener("click", () => { info.setContent(contenido()); info.open({ map: m, anchor: mk }); });
       },
@@ -94,7 +159,7 @@
 
   function mapaLeaflet(caja, centro) {
     const L = window.L;
-    const m = L.map(caja, { scrollWheelZoom: false }).setView([centro.lat, centro.lon], 16);
+    const m = L.map(caja, { scrollWheelZoom: false }).setView([centro.lat, centro.lon], centro.zoom || 16);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
     let capa;
     return {
@@ -106,10 +171,16 @@
         L.circle([p.lat, p.lon], { radius: RADIO_M, color: "#0e7a6d", weight: 1, fillOpacity: .06 }).addTo(capa);
         m.panTo([p.lat, p.lon]);
       },
-      agregarProyecto(p, contenido) {
-        const c = certeza(p.certeza).color;
-        L.circleMarker([p.lat, p.lon], { radius: 7, color: "#fff", weight: 2, fillColor: c, fillOpacity: 1 })
-          .bindPopup(() => contenido()).addTo(m);
+      agregarGrupo(grupo, titulo, contenido) {
+        const n = grupo.items.length;
+        const color = certeza(grupo.certeza).color;
+        const capaPunto = n > 1
+          // el html del ícono solo lleva un número y un color de la tabla CERTEZA: nada que venga de los datos
+          ? L.marker([grupo.lat, grupo.lon], { title: titulo, icon: L.divIcon({
+              className: "mapa-grupo", iconSize: [30, 30],
+              html: `<span style="background:${color}">${Number(n)}</span>` }) })
+          : L.circleMarker([grupo.lat, grupo.lon], { radius: 7, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1 });
+        capaPunto.bindPopup(() => contenido(), { maxWidth: 300 }).addTo(m);
       },
       encuadrar(puntos) {
         if (puntos.length >= 2) m.fitBounds(puntos.map((p) => [p.lat, p.lon]), { padding: [30, 30] });
@@ -117,22 +188,86 @@
     };
   }
 
-  // ---------- piezas de la tarjeta ----------
-  function popupProyecto(p) {
-    return () => nodo("div", { class: "mapa-popup" },
-      nodo("strong", { text: p.titulo || "Proyecto" }),
-      nodo("div", { class: "mapa-popup-certeza", text: `${p.certeza || "?"} ${certeza(p.certeza).texto}` }),
-      p.detalle ? nodo("div", { text: p.detalle }) : null);
+  // ---------- ficha de un proyecto (campos de la lente SEIA + SMA, todos opcionales) ----------
+  function detalleProyecto(p) {
+    const partes = [];
+    partes.push(nodo("div", { class: "mapa-popup-certeza",
+      text: `${p.certeza} ${p.origen_ubicacion || certeza(p.certeza).texto}` }));
+    const meta = p.tipo === "unidad_sma"
+      ? ["Unidad fiscalizada por la SMA", p.categoria, p.subcategoria]
+      : [p.estado, p.titular, p.presentacion,
+         Number.isFinite(p.inversion_mmusd) && p.inversion_mmusd > 0 ? `US$ ${p.inversion_mmusd} MM` : "",
+         p.fecha_presentacion];
+    const textoMeta = meta.filter(Boolean).join(" · ");
+    if (textoMeta) partes.push(nodo("div", { text: textoMeta }));
+    if (p.detalle) partes.push(nodo("div", { text: p.detalle }));
+
+    const sanc = Array.isArray(p.sancionatorios) ? p.sancionatorios : [];
+    if (sanc.length || p.fiscalizaciones) {
+      const sma = [
+        p.fiscalizaciones ? `${p.fiscalizaciones} fiscalizaciones` : "",
+        sanc.length ? `${sanc.length} ${sanc.length === 1 ? "proceso sancionatorio" : "procesos sancionatorios"}` : "",
+        p.multa_total_uta > 0 ? `multas por ${p.multa_total_uta} UTA` : "",
+      ].filter(Boolean).join(" · ");
+      partes.push(nodo("div", { class: "mapa-popup-sma", text: `SMA: ${sma}` }));
+      if (sanc.length) {
+        const ul = nodo("ul", { class: "mapa-popup-lista" });
+        for (const s of sanc.slice(0, 3)) {
+          ul.append(nodo("li", {}, enlace(s.link, s.expediente || "Expediente"),
+            ` · ${[s.estado, s.multa_uta ? `${s.multa_uta} UTA` : ""].filter(Boolean).join(" · ")}`));
+        }
+        if (sanc.length > 3) ul.append(nodo("li", { text: `y ${sanc.length - 3} más` }));
+        partes.push(ul);
+      }
+    }
+    if (urlSegura(p.link)) {
+      partes.push(nodo("div", {}, enlace(p.link, p.tipo === "unidad_sma" ? "Ficha en SNIFA ↗" : "Expediente oficial ↗")));
+    }
+    return partes;
   }
 
+  function popupGrupo(grupo) {
+    return () => {
+      const caja = nodo("div", { class: "mapa-popup" });
+      const items = grupo.items;
+      if (items.length === 1) {
+        caja.append(nodo("strong", { text: items[0].titulo || "Proyecto" }), ...detalleProyecto(items[0]));
+        return caja;
+      }
+      caja.append(nodo("strong", { text: `${items.length} proyectos en este punto` }));
+      const origen = [...new Set(items.map((p) => p.origen_ubicacion).filter(Boolean))];
+      if (grupo.certeza !== "✔") {
+        caja.append(nodo("div", { class: "mapa-popup-certeza",
+          text: `${grupo.certeza} ${origen.length === 1 ? origen[0] : "Ubicación aproximada: no es la posición exacta de cada uno"}` }));
+      }
+      const lista = nodo("div", { class: "mapa-popup-grupo" });
+      for (const p of items.slice(0, MAX_LISTA)) {
+        lista.append(nodo("details", {}, nodo("summary", { text: `${p.certeza} ${p.titulo || "Proyecto"}` }),
+          ...detalleProyecto(p)));
+      }
+      caja.append(lista);
+      if (items.length > MAX_LISTA) {
+        caja.append(nodo("div", { class: "mapa-popup-mas", text: `y ${items.length - MAX_LISTA} más (primero los con fiscalizaciones y sanciones)` }));
+      }
+      return caja;
+    };
+  }
+
+  function tituloGrupo(grupo) {
+    const n = grupo.items.length;
+    return n > 1 ? `${grupo.certeza} ${n} proyectos` : `${grupo.certeza} ${grupo.items[0].titulo || "Proyecto"}`;
+  }
+
+  // ---------- piezas de la tarjeta ----------
   function leyenda(puntos) {
-    const usados = [...new Set(puntos.map((p) => (CERTEZA[p.certeza] ? p.certeza : "?")))];
+    const usados = [...new Set(puntos.map((p) => p.certeza))].sort((a, b) => certeza(a).orden - certeza(b).orden);
     if (!usados.length) return null;
     const l = nodo("div", { class: "mapa-leyenda", "aria-label": "Certeza de cada proyecto" });
     for (const c of usados) {
+      const n = puntos.filter((p) => p.certeza === c).length;
       const punto = nodo("span", { class: "mapa-leyenda-punto", "aria-hidden": "true" });
       punto.style.background = certeza(c).color;
-      l.append(nodo("span", {}, punto, `${c} ${certeza(c).texto}`));
+      l.append(nodo("span", {}, punto, `${c} ${certeza(c).texto} (${n})`));
     }
     return l;
   }
@@ -185,41 +320,51 @@
 
   // ---------- punto de entrada ----------
   // Recibe la tarjeta (ya creada por app.js) y el campo `mapa` de la respuesta:
-  // {lat, lon, etiqueta, puntos?: [{lat, lon, titulo, certeza: "✔"|"≈"|"?", detalle}]}
+  //   {lat?, lon?, etiqueta?, lente?: "mejillones", puntos?: [Feature GeoJSON | {lat, lon, titulo|nombre, certeza, …}]}
+  // Con `lente`, suma los proyectos de data/lentes/<lente>/proyectos.geojson. Sin lat/lon, centra en la lente.
   async function dibujar(tarjeta, mapa) {
     const caja = nodo("div", { class: "mapa", role: "region", "aria-label": `Mapa: ${mapa.etiqueta || "ubicación consultada"}` });
-    const puntos = (mapa.puntos || []).filter((p) => typeof p.lat === "number" && typeof p.lon === "number");
+    const zonaLeyenda = nodo("div");
     const zonaFoto = nodo("div");
+    const hayPunto = Number.isFinite(mapa.lat) && Number.isFinite(mapa.lon);
     let adaptador;
     let cfgActual = { proveedor: "osm" };
     const elegir = (p) => {
       adaptador?.marcarPrincipal(p);
       zonaFoto.replaceChildren(fotoCalle(p, cfgActual));
     };
-    tarjeta.append(caja, leyenda(puntos) || "", buscador(elegir), zonaFoto);
+    tarjeta.append(caja, zonaLeyenda, buscador(elegir), zonaFoto);
 
-    cfgActual = await config();
+    const [cfg, geoLente] = await Promise.all([config(), mapa.lente ? cargarLente(mapa.lente) : null]);
+    cfgActual = cfg;
+    const lente = cfg.lentes?.[mapa.lente];
+    const centro = hayPunto ? { lat: mapa.lat, lon: mapa.lon, zoom: 16 } : lente;
+    if (!centro) { tarjeta.remove(); return; } // ni punto ni lente conocida: no hay qué mostrar
+    const puntos = [...aPuntos(mapa.puntos), ...aPuntos(geoLente)];
+    const grupos = agrupar(puntos);
+    zonaLeyenda.replaceChildren(leyenda(puntos) || "");
+
     // Leaflet y Google necesitan el contenedor ya en el DOM.
     await new Promise(requestAnimationFrame);
     try {
-      if (cfgActual.proveedor === "google" && cfgActual.clave) {
-        await cargarGoogle(cfgActual.clave);
-        adaptador = mapaGoogle(caja, mapa, cfgActual.map_id);
+      if (cfg.proveedor === "google" && cfg.clave) {
+        await cargarGoogle(cfg.clave);
+        adaptador = mapaGoogle(caja, centro, cfg.map_id);
         tarjeta.dataset.proveedor = "google";
       } else {
         if (!window.L) throw new Error("sin Leaflet");
-        adaptador = mapaLeaflet(caja, mapa);
+        adaptador = mapaLeaflet(caja, centro);
         tarjeta.dataset.proveedor = "osm";
       }
     } catch {
       caja.append(nodo("div", { class: "mapa-falla", text: "No se pudo cargar el mapa (sin conexión)." }));
-      zonaFoto.replaceChildren(fotoCalle(mapa, cfgActual));
+      if (hayPunto) zonaFoto.replaceChildren(fotoCalle(mapa, cfg));
       return;
     }
-    elegir(mapa);
-    puntos.forEach((p) => adaptador.agregarProyecto(p, popupProyecto(p)));
-    adaptador.encuadrar([mapa, ...puntos]);
+    if (hayPunto) elegir(mapa);
+    grupos.forEach((g) => adaptador.agregarGrupo(g, tituloGrupo(g), popupGrupo(g)));
+    adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos]);
   }
 
-  window.ChileMapa = { dibujar };
+  window.ChileMapa = { dibujar, normalizar, agrupar };
 })();

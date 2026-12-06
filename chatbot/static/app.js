@@ -108,7 +108,8 @@ function piezaCitas(citas) {
 }
 
 function piezaMapa(mapa) {
-  if (!mapa || typeof mapa.lat !== "number" || typeof mapa.lon !== "number") return null;
+  const conPunto = typeof mapa?.lat === "number" && typeof mapa?.lon === "number";
+  if (!mapa || (!conPunto && !mapa.lente)) return null;
   const tarjeta = el("div", { class: "tarjeta tarjeta-mapa" });
   // mapa.js elige Google Maps o OpenStreetMap según la llave que entregue el servidor (#43).
   if (window.ChileMapa) window.ChileMapa.dibujar(tarjeta, mapa);
