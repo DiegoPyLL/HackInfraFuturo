@@ -143,15 +143,13 @@ def test_reportes_vecinos_filtros():
 
 
 def test_geocodificar_cache_solo_en_memoria(monkeypatch, datos_temporales):
+    from hif.services import nominatim
+    from hif.services.google_maps import Lugar
+
     llamadas = []
-
-    class Resp:
-        def raise_for_status(self): pass
-        def json(self): return [{"lat": "-33.45", "lon": "-70.66", "display_name": "Alameda 100"}]
-
-    import httpx
-    monkeypatch.setattr(httpx, "get", lambda *a, **k: llamadas.append(k) or Resp())
-    monkeypatch.setattr(calle, "_ultima_consulta", 0.0)
+    monkeypatch.setattr(nominatim, "geocodificar", lambda d, limite=5: llamadas.append(d) or [
+        Lugar(lat=-33.45, lon=-70.66, direccion="Alameda 100", place_id="osm:x", precision="house",
+              comuna="Santiago", region="RM")])
     assert calle.geocodificar("Alameda 100, Santiago") == {"lat": -33.45, "lon": -70.66}
     assert calle.geocodificar("alameda 100 santiago")["lon"] == -70.66  # misma clave normalizada
     assert len(llamadas) == 1

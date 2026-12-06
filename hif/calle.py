@@ -24,7 +24,6 @@ from __future__ import annotations
 import json
 import re
 import threading
-import time
 import unicodedata
 import uuid
 from collections.abc import Callable
@@ -139,38 +138,30 @@ def clasificar(texto: str, lente: Lente) -> dict[str, Any]:
     }
 
 
-# ---------- geocodificación (Nominatim; caché solo en memoria y 1 consulta por segundo) ----------
+# ---------- geocodificación (Nominatim de hif.services; caché solo en memoria) ----------
 
-NOMINATIM = "https://nominatim.openstreetmap.org/search"
 _geo_lock = threading.Lock()
 _geo_cache: dict[str, dict[str, float] | None] = {}
-_ultima_consulta = 0.0
 
 
 def geocodificar(direccion: str) -> dict[str, float] | None:
-    """`{lat, lon}` de una dirección en Chile, o None. La caché vive en memoria: nunca se escribe a disco."""
-    global _ultima_consulta
+    """`{lat, lon}` de una dirección en Chile, o None. La caché vive en memoria: nunca se escribe a disco.
+
+    Usa `hif.services.nominatim`, que respeta el límite de 1 consulta por segundo junto con el buscador del mapa.
+    """
     clave = normalizar(direccion).strip()
     if not clave:
         return None
     with _geo_lock:
         if clave in _geo_cache:
             return _geo_cache[clave]
-        import httpx
+    from hif.services import nominatim
 
-        from hif.http import USER_AGENT
-
-        espera = 1.0 - (time.monotonic() - _ultima_consulta)
-        if espera > 0:
-            time.sleep(espera)
-        _ultima_consulta = time.monotonic()
-        resp = httpx.get(NOMINATIM, params={"q": direccion, "format": "jsonv2", "countrycodes": "cl", "limit": 1},
-                         headers={"User-Agent": USER_AGENT, "Accept-Language": "es"}, timeout=15)
-        resp.raise_for_status()
-        hits = resp.json()
-        hallado = {"lat": float(hits[0]["lat"]), "lon": float(hits[0]["lon"])} if hits else None
+    lugares = nominatim.geocodificar(direccion, limite=1)
+    hallado = {"lat": lugares[0].lat, "lon": lugares[0].lon} if lugares else None
+    with _geo_lock:
         _geo_cache[clave] = hallado
-        return hallado
+    return hallado
 
 
 # ---------- transcripción ----------
