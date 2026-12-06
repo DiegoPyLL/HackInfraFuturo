@@ -19,10 +19,11 @@ const SERVICIOS: Record<string, { color: string; texto: string }> = {
   emision: { color: "#8d6e63", texto: "Industrias que declaran emisiones (RETC)" },
 };
 
-function colorDe(p: FeatureMapa["properties"]): string {
+function colorDe(p: FeatureMapa["properties"], capa?: string): string {
+  if (p.color) return p.color;
   if (p.tipo === "area_protegida") return COLOR_PROTEGIDA;
   if (p.tipo === "caleta") return "#ffffff";
-  return p.estado ? ESTADO[p.estado].color : "#8a8f98";
+  return p.estado ? ESTADO[p.estado].color : capa ?? "#8a8f98";
 }
 
 function etiqueta(p: FeatureMapa["properties"]): string {
@@ -91,7 +92,7 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
           <GeoJSON key={c.id} data={c.geojson as unknown as ObjetoGeo}
                    style={(f) => {
                      const p = (f as unknown as FeatureMapa).properties;
-                     const color = colorDe(p);
+                     const color = colorDe(p, c.color);
                      return { color, weight: 1.5, fillColor: color, fillOpacity: p.tipo === "area_protegida" ? 0.18 : 0.45 };
                    }}
                    pointToLayer={(f, latlng) => {
@@ -100,7 +101,7 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
                      return L.circleMarker(latlng, {
                        radius: p.tipo === "permiso" ? Math.min(12, 4 + Math.sqrt(p.peso || 1)) : hueco ? 5 : 6,
                        color: hueco ? COLOR_LUGAR : "#ffffff", weight: hueco ? 1.5 : 2,
-                       fillColor: colorDe(p), fillOpacity: hueco ? 1 : 0.92,
+                       fillColor: colorDe(p, c.color), fillOpacity: hueco ? 1 : 0.92,
                      });
                    }}
                    onEachFeature={(f, capa) => capa.bindTooltip(etiqueta((f as unknown as FeatureMapa).properties))} />

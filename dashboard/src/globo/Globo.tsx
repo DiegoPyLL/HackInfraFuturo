@@ -80,6 +80,13 @@ function etiqueta(texto: string, lejos = 14000) {
   };
 }
 
+/** Color de un feature: el suyo propio, el de su estado, el de la capa o gris. */
+function colorDe(p: FeatureMapa["properties"], capa?: string): string {
+  if (p.color) return p.color;
+  if (p.tipo === "area_protegida") return COLOR_PROTEGIDA;
+  return p.estado ? ESTADO[p.estado].color : capa ?? "#8a8f98";
+}
+
 function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
   const h = a?.viento?.horas[Math.min(hora, (a.viento.horas.length || 1) - 1)];
   return h ? { vel: h.vel_ms, dir: h.dir_grados } : VIENTO_QUIETO;
@@ -235,7 +242,7 @@ export default function Globo(props: Props) {
         if (f.geometry.type !== "Point") { poligonos.push(f); continue; }
         const [lon, lat] = f.geometry.coordinates as [number, number];
         const p = f.properties;
-        const color = p.tipo === "area_protegida" ? COLOR_PROTEGIDA : p.estado ? ESTADO[p.estado].color : "#8a8f98";
+        const color = colorDe(p, capa.color);
         puntos.entities.add({
           position: Cartesian3.fromDegrees(lon, lat),
           point: { pixelSize: p.tipo === "permiso" ? Math.min(12, 5 + Math.sqrt(p.peso || 1)) : 6,
@@ -253,8 +260,7 @@ export default function Globo(props: Props) {
           if (!vivo || viewer.isDestroyed()) return;
           for (const ent of g.entities.values) {
             const p = ent.properties?.getValue(JulianDate.now()) as FeatureMapa["properties"];
-            const color = Color.fromCssColorString(p.tipo === "area_protegida" ? COLOR_PROTEGIDA
-              : p.estado ? ESTADO[p.estado].color : "#8a8f98");
+            const color = Color.fromCssColorString(colorDe(p, capa.color));
             if (ent.polygon) {
               ent.polygon.material = new ColorMaterialProperty(color.withAlpha(p.tipo === "area_protegida" ? 0.2 : 0.5));
               ent.polygon.outline = new ConstantProperty(false);
