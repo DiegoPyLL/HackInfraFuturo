@@ -3,7 +3,9 @@ import { useAgente, type Agente } from "./agente";
 import { comparar, mapaConfig, salud as pedirSalud } from "./api";
 import { AclaracionVista } from "./componentes/Acciones";
 import { Actuar, type PedidoAccion } from "./componentes/Actuar";
-import { carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, textoPasoAgente, textoPasosAgente } from "./actuar";
+import {
+  carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, sectorDe, textoPasoAgente, textoPasosAgente, vigilarAvisos,
+} from "./actuar";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas } from "./componentes/ControlCapas";
@@ -94,6 +96,8 @@ export function App() {
   const pedido = useRef<AbortController | null>(null);
   // lo que AnIA abrió en «Toma acción» con tomar_accion (un paso y lo que contó la persona para la carta)
   const [pedidoAccion, setPedidoAccion] = useState<PedidoAccion>();
+  // los plazos de «Mis trámites» que la persona pidió que le avisemos (con la app abierta)
+  useEffect(() => vigilarAvisos(), []);
 
   useEffect(() => {
     pedirSalud().then(setSalud).catch(() => setSinApi(true));
@@ -215,7 +219,9 @@ export function App() {
       setPedidoAccion({ inv: x.id, paso: elegido?.id ?? "", detalles: elegido ? detalles : "", n: Date.now() });
       if (paso && !elegido) return `No encontré «${paso}» entre los pasos.\n${textoPasosAgente(plan, etiquetaLugar(x))}`;
       if (!elegido) return textoPasosAgente(plan, etiquetaLugar(x));
-      return textoPasoAgente(elegido, carta(elegido, leerDatos(), x.s.lugar?.comuna ?? "", hoyIso(), detalles), !!detalles);
+      const datos = leerDatos();
+      return textoPasoAgente(elegido, carta(elegido, datos, x.s.lugar?.comuna ?? "", hoyIso(), detalles,
+                                              sectorDe(x.s.lugar, datos)), !!detalles);
     },
     resumenLugares,
     // AnIA empieza a contar un lugar: el globo va ahí (salvo que la persona esté mirando el reporte conjunto)
