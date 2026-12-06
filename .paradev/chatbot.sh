@@ -3,6 +3,7 @@
 # para que dos workspaces no choquen.
 set -eu
 export PATH="$HOME/.local/bin:$PATH"
+export PYTHONUNBUFFERED=1
 puerto="$(python3 - "${PUERTO:-8080}" <<'PY'
 import socket, sys
 p = int(sys.argv[1])
