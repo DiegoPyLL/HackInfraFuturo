@@ -57,14 +57,14 @@ Funciona en todo Chile: la región decide qué servicios de GeoIDE se consultan 
 
 ### Lo que viene (#33): lentes, contrato del chatbot y herramientas
 
-Un solo motor para el dashboard y para el chatbot Chile Claro ([chatbot/](chatbot/)):
+Un solo motor para el dashboard y para el chat «Lo que viene» ([chatbot/](chatbot/)):
 
 - **Lentes** ([hif/zona/lentes.py](hif/zona/lentes.py)): ciudad 🏙️, industria y minería ⛏️, mar y acuicultura 🐟. Primero manda la pregunta, después los datos precargados del lugar ([data/lentes/](data/lentes/): Mejillones, Calbuco) y, si no hay nada, ciudad.
 - **Herramientas** ([hif/zona/herramientas.py](hif/zona/herramientas.py)), las mismas en la API, el MCP y el motor:
   - `buscar_proyectos(lente, lat, lon, radio)`: proyectos del SEIA, unidades de la SMA, concesiones y solicitudes de acuicultura (SUBPESCA) y permisos del INE. Cada uno trae su estado: aprobado, en trámite, sancionado o fiscalizado. Lo que tiene ubicación aproximada (≈) se cuenta, pero no se dibuja.
   - `indicadores(lente, zona)`: tablero de calidad de vida con Aire, Agua, Verde y ecosistema, Servicios, Trabajo, Fiscalización y Riesgos. Trae escenarios «hoy · con lo aprobado · con lo que está en trámite» (por ejemplo, Calbuco: 223 ▶ 250 concesiones). «Sin dato» nunca se muestra como «no hay»: cada falta trae el borrador de la solicitud de transparencia.
   - `fiscalizacion(proyecto)`: lo que prometió (su RCA) frente a las fiscalizaciones y sanciones de la SMA.
-- **Contrato del chatbot**: `POST /api/preguntar {"pregunta", "perfil": vecino|municipio|profesional, "lugar"?, "lente"?}` ([hif/zona/contrato.py](hif/zona/contrato.py)). Devuelve lo que Chile Claro ya dibuja (`respuesta`, `citas`, `fuentes`, `mapa`, `ficha`, `accion`) y además:
+- **Contrato del chatbot**: `POST /api/preguntar {"pregunta", "perfil": vecino|municipio|profesional, "lugar"?, "lente"?}` ([hif/zona/contrato.py](hif/zona/contrato.py)). Devuelve lo que el chat ya dibuja (`respuesta`, `citas`, `fuentes`, `mapa`, `ficha`, `accion`) y además:
   - `lente`;
   - `mapa.capas[]`: GeoJSON con tipo, estado, fuente y fecha, junto con `encender` y `marcar`;
   - `tablero` y `escenarios`;

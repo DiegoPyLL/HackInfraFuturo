@@ -29,13 +29,15 @@ from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
 from hif.zona import clasificar as clasificador
-from hif.zona import herramientas, lentes, llm, paginas, plan, radar, recolectar
+from hif.zona import afectacion, herramientas, lentes, llm, paginas, plan, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts" / "zona"
 PROMPT_EXPLICAR = PROMPTS / "explicar.md"
 # Radio mínimo de proyectos por lente: una planta o un centro de cultivo afecta más allá de la cuadra.
 RADIO_MIN = {"ciudad": 0, "industria": 5000, "mar": 10000}
+# Lo que se respira viene de más lejos que los proyectos «cerca»: la pluma toma las chimeneas a 15 km.
+RADIO_AIRE = 15000
 MAX_REPORTES = 20  # reportes de vecinos que viajan con la respuesta; el resumen cuenta todos
 MAX_REPORTES_MAPA = 300  # puntos de la capa «Reportes de vecinos» del mapa
 FUERA_DE_ALCANCE = ("Eso no lo podemos responder: no damos precios ni plusvalía, no damos veredictos legales sobre "
@@ -140,12 +142,14 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
     tablero = herramientas.indicadores(c.lente, lugar.comuna, lat=lugar.lat, lon=lugar.lon, datos=datos,
                                        proyectos=proyectos)
     promesa = herramientas.promesa_vs_historial(proyectos["precarga"], lugar.lat, lugar.lon, radio)
+    aire = afectacion.afectacion(c.lente, lugar.lat, lugar.lon, max(radio, RADIO_AIRE) if radio else 0,
+                                 comuna=lugar.comuna)
     radio_reportes = radio or max(lugar.radio_m, calle.RADIO_M)
     todos = calle.reportes_vecinos(lugar.lat, lugar.lon, radio_reportes, c.lente)
     if todos["total"]:  # la capa se suma a las del motor: el mapa común la dibuja como cualquier otra
         proyectos["capas"].append(calle.capa_reportes({**todos, "reportes": todos["reportes"][:MAX_REPORTES_MAPA]}))
     reportes = {**todos, "radio_m": radio_reportes, "reportes": todos["reportes"][:MAX_REPORTES]}
-    return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa,
+    return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa, "afectacion": aire,
             "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
             "reportes_vecinos": reportes}
 
@@ -307,6 +311,7 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         yield _evento("fuente", id="lente", nombre="Herramientas de la lente", estado="error", ms=0, detalle=str(exc)[:200])
     if extra:
         yield _evento("proyectos", **extra["proyectos"])
+        yield _evento("afectacion", **extra["afectacion"])
         yield _evento("tablero", **extra["tablero"])
         yield _evento("promesa", lente=c.lente, items=extra["promesa"])
         yield _evento("acciones", lente=c.lente, items=extra["acciones"])
