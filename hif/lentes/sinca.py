@@ -31,7 +31,8 @@ PARAMETROS = {
     "0002": ("NO", "ppbv"), "0003": ("NO₂", "ppbv"), "0NOX": ("NOx", "ppbv"),
     "0004": ("CO", "ppmv"), "0008": ("O₃", "ppbv"),
 }
-# Normas primarias de calidad (valores a confirmar con el agente de normativa antes de citarlos)
+# Normas primarias de calidad. Verificadas el 5-dic-2026 en Ley Chile (BCN): MP10 idNorma=1176988,
+# MP2,5 idNorma=1025202, SO₂ DS 104/2018; y en normasaire.mma.gob.cl.
 NORMAS = {
     "PM10": {"decreto": "DS 12/2021 MMA", "diaria": 130, "anual": 50},
     "PM25": {"decreto": "DS 12/2011 MMA", "diaria": 50, "anual": 20},
@@ -125,9 +126,10 @@ def leer_csv_diario(texto: str) -> list[tuple[str, float, str]]:
         if len(partes) < 5 or not partes[0].strip().isdigit():
             continue
         f = partes[0].strip()
+        siglo = "19" if int(f[:2]) > date.today().year % 100 else "20"  # AAMMDD: hay series desde 1997
         for estado, v in zip(("validado", "preliminar", "no validado"), partes[2:5]):
             if v.strip():
-                filas.append((f"20{f[:2]}-{f[2:4]}-{f[4:6]}", float(v.replace(",", ".")), estado))
+                filas.append((f"{siglo}{f[:2]}-{f[2:4]}-{f[4:6]}", float(v.replace(",", ".")), estado))
                 break
     return filas
 
@@ -243,5 +245,5 @@ def resumen_aire(aire: dict) -> dict:
             "parametros_medidos_hoy_en_comuna": aire["parametros_medidos_hoy_en_comuna"],
             "parametros_que_se_dejaron_de_medir_en_comuna": aire["parametros_que_se_dejaron_de_medir_en_comuna"],
             "estaciones": estaciones,
-            "advertencia": "Promedios anuales orientativos con datos diarios (validados, preliminares o no validados, "
-                           "ver aire.json); la norma se evalúa por trienios y los valores de norma deben verificarse."}
+            "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no "
+                           "validados, y la norma se evalúa con promedios de tres años."}

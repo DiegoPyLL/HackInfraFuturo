@@ -37,7 +37,33 @@ def offset_para(fila_inicial: int) -> int:
     return fila_inicial // 10 + 1
 
 
+class PaginaMuyGrande(Exception):
+    """El buscador cortó la conexión con una página grande: hay que pedir páginas más chicas."""
+
+
+def _post(c: httpx.Client, form: dict, por_pagina: int, intentos: int = 3) -> dict:
+    """POST al buscador con reintentos: a veces corta la conexión sin responder."""
+    for i in range(intentos):
+        try:
+            return _json(c.post("buscarProyectoResumenAction.php", data=form))
+        except (httpx.RemoteProtocolError, httpx.ReadTimeout, httpx.ConnectError):
+            if i == intentos - 1:
+                if por_pagina > 100:
+                    raise PaginaMuyGrande from None
+                raise
+            time.sleep(2 * (i + 1))
+    raise AssertionError("inalcanzable")
+
+
 def descargar(comuna_id: int, por_pagina: int = 1000, pausa: float = 0.5) -> list[dict]:
+    """Todos los registros crudos del buscador; si la página grande falla, reintenta con páginas de 100."""
+    try:
+        return _descargar(comuna_id, por_pagina, pausa)
+    except PaginaMuyGrande:
+        return _descargar(comuna_id, 100, pausa)
+
+
+def _descargar(comuna_id: int, por_pagina: int, pausa: float) -> list[dict]:
     """Todos los registros crudos del buscador para la comuna (sin repetidos).
 
     `por_pagina` debe ser múltiplo de 10. Con 1000 casi toda comuna sale en una sola consulta.
@@ -52,7 +78,7 @@ def descargar(comuna_id: int, por_pagina: int = 1000, pausa: float = 0.5) -> lis
             form = {k: "" for k in CAMPOS_VACIOS} | {
                 "selectComuna": str(comuna_id), "tipoPresentacion": "AMBOS",
                 "offset": str(offset_para(inicio)), "limit": str(por_pagina)}
-            d = _json(c.post("buscarProyectoResumenAction.php", data=form))
+            d = _post(c, form, por_pagina)
             filas = d.get("data") or []
             for f in filas:
                 registros.setdefault(str(f.get("EXPEDIENTE_ID")), f)
