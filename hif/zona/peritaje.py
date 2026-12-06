@@ -576,6 +576,16 @@ def datos_comuna(nombre: str) -> list[Dato]:
                           fecha=cercanos.fuente("delitos_comunas")["fecha"], valor=texto,
                           advertencia=(falta + " " if falta else "") + "No mide empleo, ingresos, negocios ni "
                                       "vivienda, que sí pesan en el ICVU."))
+    from hif.zona import precios  # precio de la vivienda: eje aparte del índice, no entra a su puntaje
+    if texto := precios.texto_comuna(nombre):
+        f = precios.fuente("aguila" if precios.de_comuna(nombre)["valores"]["venta_m2"] is not None
+                           else "sii_bienes_raices")
+        datos.append(Dato("precios.comuna", etiqueta="Precio de la vivienda", certeza="aproximado", capa="entorno",
+                          fuente="Índice de precios Aguila (CC BY 4.0) y SII, Estadísticas de Bienes Raíces",
+                          url=f["url"], responsable="Aguila Inmobiliaria y Servicio de Impuestos Internos (SII)",
+                          fecha=f["fecha"], valor=texto,
+                          advertencia="Precios pedidos en avisos, no de compraventas cerradas. No entra al puntaje "
+                                      "del índice: más caro no es mejor."))
     if cercanos.tabla("luminica_comunas"):
         base = _base_nacional("luminica_comunas", capa="norma")
         if cercanos.de_comuna("luminica_comunas", nombre):

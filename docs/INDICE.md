@@ -84,3 +84,27 @@ El ICVU (CChC e Instituto de Estudios Urbanos UC) es un índice independiente qu
 - **Red hidrográfica oficial:** no hay una capa consultable de quebradas. Se usa OpenStreetMap, marcado como aproximado.
 - **Brillo nocturno medido:** no hay una medición oficial. Solo se informa si la comuna es Área Astronómica (norma lumínica).
 - **Suelos contaminados:** el catastro del MMA no tiene un servicio consultable.
+
+## 6. Precio de la vivienda: un eje aparte
+
+El precio **no entra al puntaje**. «Más caro» no es «mejor» y, si entrara, el índice terminaría midiendo ingresos. Va en el globo como el grupo «Precio de la vivienda (no entra al índice)» del botón «Comunas», con su propia escala naranja: más claro, más barata; más oscuro, más cara. El código está en `hif/zona/precios.py` y los datos en `data/comunas/precios.json`, que se versiona para que la demo funcione sin red:
+
+```
+uv run python scripts/precargar_precios.py
+```
+
+| Indicador | Fuente | Cobertura |
+|---|---|---|
+| Calidad de vida frente a su precio | Índice comparativo frente al precio de venta de Aguila | Comunas con avisos suficientes (107) |
+| Precio de venta por m² (UF) | Índice de precios Aguila, CC BY 4.0: mediana de avisos de casas y departamentos, ponderada por la cantidad de avisos | 107 comunas (30 avisos o más por tipo) |
+| Arriendo por m² al mes ($) | Índice de precios Aguila, CC BY 4.0 | Comunas con 30 avisos de arriendo o más |
+| Predios exentos de contribuciones (%) | SII, Estadísticas de Bienes Raíces por comuna, predios no agrícolas | 345 comunas (falta Antártica) |
+| Avalúo fiscal promedio por predio (millones de $) | SII, ídem | 345 comunas |
+
+**Calidad frente a precio** es el percentil del puntaje del índice menos el percentil del precio de venta, calculado solo entre las comunas que tienen los dos. Si una comuna da +50, está 50 puntos de percentil más arriba en calidad de vida que en precio: rinde más de lo que cuesta. En la Región Metropolitana encabezan Conchalí, El Bosque y Cerro Navia; abajo quedan Providencia y Santiago. A nivel país, las más negativas son balnearios (Puchuncaví, Zapallar, Pucón), donde el precio lo fija la segunda vivienda.
+
+**Por qué el % de exentos y no el avalúo.** De las cifras del SII, el % de predios exentos es la que mejor sigue al precio de mercado: correlación de rangos de Spearman de −0,83 con la mediana de Aguila en las 107 comunas que tienen las dos. El avalúo promedio llega a 0,60, porque lo inflan la industria y el comercio (Mejillones queda sobre Vitacura). El avalúo mediano no sirve: cada estacionamiento y cada bodega es un predio aparte, y por eso Vitacura queda bajo La Pintana.
+
+**Lo que no se usa:**
+- **Portal Inmobiliario.** Es de Mercado Libre, que cerró la búsqueda de su API (responde 403) y no permite raspar el sitio.
+- **SoSafe.** No tiene datos abiertos y su app no se raspa (ver `docs/solicitudes/sosafe.md`). Además, cubriría solo las comunas donde se usa la app y mediría cuánto se usa más que la inseguridad.
