@@ -1,8 +1,16 @@
 """El agente de ElevenLabs del globo: conversa (por texto o por voz), anota hallazgos e investiga.
 
     persona ──texto o voz──▶ agente (ElevenLabs Agents) ──herramientas de cliente──▶ el navegador
-                                                          · anotar_hallazgo → POST /api/hallazgo (hif/zona/hallazgos.py)
-                                                          · investigar      → POST /api/investigar (las 4 etapas)
+                                                          · anotar_hallazgo  → POST /api/hallazgo (hif/zona/hallazgos.py)
+                                                          · investigar       → POST /api/investigar (las 4 etapas)
+                                                          · reporte_conjunto → POST /api/comparar (hif/zona/comparar.py)
+                                                          · mostrar_lugar    → el globo y el panel
+
+- Las herramientas responden al tiro: lo largo (una investigación, el resumen comparativo) sigue en el navegador y,
+  al terminar, la pantalla se lo cuenta al agente con un mensaje que empieza con «[Aviso de la app» (`AVISO`). Así
+  la conversación no se bloquea mientras se investigan varios lugares a la vez.
+- Turnos: el agente espera a que la persona termine la idea, no rellena los silencios y se deja interrumpir
+  (`TURNO`). El navegador deja el micrófono abierto mientras el agente habla: el eco lo cancela el navegador.
 
 - El agente se crea o actualiza con `python scripts/crear_agente_voz.py` a partir de `config_agente()` y del prompt
   `prompts/zona/agente_voz.md`. Su id va en `ELEVENLABS_AGENT_ID` (`.env.local`).
@@ -30,8 +38,28 @@ NOMBRE = f"{NOMBRE_AGENTE} · ¿Qué pasa en tu zona?"  # nombre del agente en e
 PROMPT = config.ROOT / "prompts" / "zona" / "agente_voz.md"
 # Con esto abre AnIA cada conversación: la pantalla lo muestra de entrada y el agente lo dice al conectarse.
 PRIMER_MENSAJE = f"¡Hola! Soy {NOMBRE_AGENTE}, ¿en qué te puedo ayudar?"
-ESPERA_INVESTIGAR = 120  # s: el máximo que ElevenLabs espera a una herramienta de cliente
 PRIVACIDAD = {"record_voice": False, "retention_days": 30}
+# Prefijo de los mensajes que manda la pantalla (no los dijo la persona): el prompt le explica al agente qué hacer.
+AVISO = "[Aviso de la app"
+# s: el navegador responde cada herramienta al tiro. Lo largo llega después como aviso, no bloquea la conversación.
+ESPERA_HERRAMIENTA = 20
+# Turnos (por defecto ElevenLabs re-engancha a los 7 s de silencio y corta la conversación a los 10 min).
+TURNO = {
+    "turn_timeout": 30,  # s: el máximo documentado; con 7 hablaba sola en cada silencio
+    "turn_eagerness": "patient",  # deja terminar la idea antes de responder
+    "soft_timeout_config": {"timeout_seconds": -1},  # sin muletillas («Hhmmmm...yeah.») mientras piensa
+    # un «ajá» mientras el agente habla no lo corta (coincidencia exacta: «sí, pero…» sí interrumpe)
+    "interruption_ignore_terms": ["ajá", "aja", "mhm", "ya", "ok", "okey", "claro", "sí", "si"],
+}
+DURACION_MAXIMA = 1800  # s: media hora para trabajar varios lugares sin que se corte la conversación
+# Para quedarse callada cuando se cumple el turno sin nada nuevo, o cuando la persona pide un momento. ElevenLabs no
+# la guarda si va en el mismo PATCH que la lista de herramientas: scripts/crear_agente_voz.py la manda aparte.
+HERRAMIENTAS_INTEGRADAS = {"skip_turn": {"type": "system", "name": "skip_turn", "description": "",
+                                         "params": {"system_tool_type": "skip_turn"}}}
+# Eventos que el navegador necesita además de los de siempre: cortar la voz al interrumpir, saber cuándo habla la
+# persona (para no pisarla con un aviso) y el texto de lo que el agente alcanzó a decir. Los suma
+# scripts/crear_agente_voz.py a la lista que ya tiene el agente (que no se pisa: el SDK necesita audio, ping, etc.).
+EVENTOS_CLIENTE = ("interruption", "vad_score", "agent_response_correction")
 
 # tono → etiqueta de audio de ElevenLabs. Solo estos: el texto de la pantalla no puede meter etiquetas propias.
 TONOS = {"calma": "[calm]", "serio": "[serious]", "cercano": "[warm]", "enfasis": "[focused]"}
@@ -48,43 +76,87 @@ def puede_narrar() -> bool:
     return bool(config.value("ELEVENLABS_API_KEY"))
 
 
+def _herramienta(nombre: str, descripcion: str, parametros: dict[str, Any]) -> dict[str, Any]:
+    """Herramienta de cliente (corre en el navegador). Sin muletilla antes («Déjame revisar…»): el navegador
+    responde al tiro y el agente confirma después en una frase."""
+    return {"type": "client", "name": nombre, "description": descripcion, "expects_response": True,
+            "response_timeout_secs": ESPERA_HERRAMIENTA, "pre_tool_speech": "off", "parameters": parametros}
+
+
 def _herramientas() -> list[dict[str, Any]]:
     perfiles = list(plan.PERFILES)
     return [
-        {
-            "type": "client", "name": "anotar_hallazgo", "expects_response": True, "response_timeout_secs": 20,
-            "description": ("Anota algo concreto que la persona declaró haber encontrado o vivido: una servidumbre en "
-                            "la escritura, una empresa que contamina, el aire, el agua, una obra, un riesgo. "
-                            "Devuelve a quién acudir. Un hallazgo por llamada."),
-            "parameters": {
+        _herramienta(
+            "anotar_hallazgo",
+            ("Anota algo concreto que la persona declaró haber encontrado o vivido: una servidumbre en "
+             "la escritura, una empresa que contamina, el aire, el agua, el alcantarillado, ruido, luz de noche, "
+             "una obra, un riesgo (quebrada, tsunami, volcán), la seguridad. "
+             "Devuelve a quién acudir. Un hallazgo por llamada."),
+            {
                 "type": "object", "required": ["tipo", "descripcion"],
                 "properties": {
                     "tipo": {"type": "string", "enum": list(hallazgos.TIPOS),
                              "description": "El tipo más cercano; «otro» si ninguno calza."},
                     "descripcion": {"type": "string",
                                     "description": "Lo que declaró, en una o dos frases y en sus palabras, sin datos personales."},
-                    "lugar": {"type": "string", "description": "Comuna o sector, si lo dijo."},
+                    "lugar": {"type": "string", "description": "Comuna o sector al que se refiere."},
                 },
-            },
-        },
-        {
-            "type": "client", "name": "investigar", "expects_response": True,
-            "response_timeout_secs": ESPERA_INVESTIGAR,
-            "description": ("Revisa las fuentes oficiales del lugar y muestra el resultado en el mapa. Devuelve la "
-                            "pregunta de la persona, la respuesta directa a esa pregunta y los resultados (cifras y "
-                            "puntos con fuente). Llámala cuando sepas el lugar y qué quiere saber."),
-            "parameters": {
+            }),
+        _herramienta(
+            "investigar",
+            ("Empieza a revisar las fuentes oficiales de UN lugar y lo muestra en el mapa. Responde de inmediato, "
+             "sin esperar el resultado: el resultado llega después como un mensaje «[Aviso de la app]». Para varios "
+             "lugares, llámala una vez por lugar, seguidas. Llámala cuando sepas el lugar y qué quiere saber."),
+            {
                 "type": "object", "required": ["lugar", "pregunta"],
                 "properties": {
-                    "lugar": {"type": "string", "description": "Comuna, sector o dirección en Chile."},
+                    "lugar": {"type": "string", "description": "Comuna, sector o dirección en Chile. Un solo lugar."},
                     "pregunta": {"type": "string",
                                  "description": ("La pregunta de la persona con sus mismas palabras (puedes corregir la "
                                                  "ortografía). Si no la hizo explícita, la que mejor resume lo que quiere "
                                                  "saber. No le sumes lo que declaró: eso ya va en anotar_hallazgo.")},
                     "perfil": {"type": "string", "enum": perfiles, "description": "Quién pregunta."},
                 },
-            },
-        },
+            }),
+        _herramienta(
+            "reporte_conjunto",
+            ("Arma el reporte de varios lugares ya investigados (lado a lado, una tabla con las mismas cifras y un "
+             "resumen comparativo) y lo abre en el panel, con descarga en PDF. Responde de inmediato: el resumen "
+             "comparativo llega después como «[Aviso de la app]»."),
+            {
+                "type": "object", "required": [],
+                "properties": {
+                    "lugares": {"type": "array", "items": {"type": "string", "description": "Un lugar ya investigado."},
+                                "description": "Los lugares que nombró la persona. Vacío: todos los que estén listos."},
+                },
+            }),
+        _herramienta(
+            "mostrar_lugar",
+            "Lleva el mapa y el panel a un lugar que ya se está investigando o que ya se investigó.",
+            {
+                "type": "object", "required": ["lugar"],
+                "properties": {"lugar": {"type": "string", "description": "El lugar, como lo nombró la persona."}},
+            }),
+        _herramienta(
+            "tomar_accion",
+            ("Ayuda a la persona a actuar sobre lo que encontró: reclamar, denunciar, pedir información, participar en "
+             "el SEIA o pedir una reunión. Sin `paso`, abre «Toma acción» en el panel y devuelve los pasos posibles "
+             "(a quién, por qué canal, en qué plazo). Con `paso`, abre ese paso con su carta lista y devuelve cómo "
+             "enviarla y qué falta completar. Con `detalles`, suma a la carta lo que contó la persona (qué, dónde, "
+             "desde cuándo). Nunca envía nada: la persona revisa y envía ella."),
+            {
+                "type": "object", "required": [],
+                "properties": {
+                    "lugar": {"type": "string", "description": "El lugar ya investigado. Vacío: el que se está mirando."},
+                    "paso": {"type": "string",
+                             "description": ("El paso que eligió la persona: su número en la lista que devolviste, o "
+                                             "en palabras («denunciar a la empresa», «pedir los datos del aire»).")},
+                    "detalles": {"type": "string",
+                                 "description": ("Lo que la persona contó para la carta, en sus palabras: qué pasa, dónde "
+                                                 "y desde cuándo. Sin nombre, RUT, correo ni teléfono: esos los escribe "
+                                                 "ella en la pantalla.")},
+                },
+            }),
     ]
 
 
@@ -102,8 +174,14 @@ def config_agente(voz_agente: str = VOZ) -> dict[str, Any]:
             "agent": {
                 "first_message": PRIMER_MENSAJE,
                 "language": "es",
-                "prompt": {"prompt": PROMPT.read_text(encoding="utf-8"), "tools": _herramientas()},
+                "prompt": {
+                    "prompt": PROMPT.read_text(encoding="utf-8"),
+                    "tools": _herramientas(),
+                    "built_in_tools": HERRAMIENTAS_INTEGRADAS,
+                },
             },
+            "turn": TURNO,
+            "conversation": {"max_duration_seconds": DURACION_MAXIMA},
             "tts": {"voice_id": voz_agente, "model_id": MODELO},
         },
         "platform_settings": {
@@ -113,6 +191,12 @@ def config_agente(voz_agente: str = VOZ) -> dict[str, Any]:
             "privacy": PRIVACIDAD,
         },
     }
+
+
+def eventos_cliente(actuales: list[str] | None) -> list[str]:
+    """Los eventos que ya recibe el navegador más `EVENTOS_CLIENTE`, sin repetir y en el mismo orden."""
+    lista = [e for e in actuales or [] if isinstance(e, str)]
+    return lista + [e for e in EVENTOS_CLIENTE if e not in lista]
 
 
 def sesion() -> str:

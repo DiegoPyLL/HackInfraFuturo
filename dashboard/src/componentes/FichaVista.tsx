@@ -3,7 +3,7 @@ import type { Capa, Dato, Ficha, Hecho, Tema } from "../tipos";
 const CAPAS: Record<Capa, { titulo: string; bajada: string }> = {
   norma: { titulo: "Norma", bajada: "Qué permite el plan regulador en este lugar" },
   construccion: { titulo: "Construcción", bajada: "Qué se aprobó y qué viene" },
-  entorno: { titulo: "Entorno", bajada: "Patrimonio y lo que rodea al lugar" },
+  entorno: { titulo: "Entorno", bajada: "Patrimonio, agua, servicios, seguridad y lo que rodea al lugar" },
   alertas: { titulo: "Alertas y riesgos", bajada: "Riesgos oficiales y problemas recientes" },
 };
 
@@ -14,7 +14,8 @@ const CERTEZA = {
 } as const;
 
 const ICONO_TEMA: Record<string, string> = {
-  inundacion: "🌊", incendios: "🔥", industrial: "🏭", relaves: "⛏️", residuos: "🗑️", agua: "💧",
+  inundacion: "🌧️", remocion: "⛰️", tsunami: "🌊", volcanico: "🌋", incendios: "🔥", industrial: "🏭", relaves: "⛏️",
+  residuos: "🗑️", agua: "💧",
 };
 
 const miles = (n: unknown) => Number(n ?? 0).toLocaleString("es-CL");

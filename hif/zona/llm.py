@@ -9,9 +9,12 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
+import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypeVar
 
 from hif import config
 from hif.http import ServiceError, json_or_raise
@@ -19,6 +22,27 @@ from hif.services import mistral
 
 MODELO = os.environ.get("ZONA_MODELO", "mistral-medium-latest")
 MODELO_RAPIDO = os.environ.get("ZONA_MODELO_RAPIDO", "mistral-small-latest")
+# Con varias investigaciones a la vez se comparte el cupo de Mistral (por organización y por modelo). Ante un 429
+# (límite de velocidad) o un 5xx pasajero se reintenta con espera exponencial, como recomienda la documentación
+# (mistral/como-funciona.md). Si la cuenta está en modo gratis (límite 0), reintentar no sirve y se ve el error.
+REINTENTOS = 2
+T = TypeVar("T")
+
+
+def _esperar(segundos: float) -> None:
+    time.sleep(segundos)
+
+
+def _con_reintentos(llamada: Callable[[], T]) -> T:
+    for intento in range(REINTENTOS + 1):
+        try:
+            return llamada()
+        except ServiceError as exc:
+            pasajero = exc.status == 429 or (exc.status or 0) >= 500
+            if not pasajero or intento == REINTENTOS:
+                raise
+            _esperar(2 ** (intento + 1) + random.random())
+    raise AssertionError("inalcanzable")
 
 
 def disponible() -> bool:
@@ -53,8 +77,9 @@ def _json(texto: str) -> dict[str, Any]:
 
 def json_chat(system: str, user: str, *, modelo: str = MODELO, max_tokens: int = 3000,
               uso: Uso | None = None, nombre: str = "json") -> dict[str, Any]:
-    datos = mistral.chat([{"role": "system", "content": system}, {"role": "user", "content": user}], model=modelo,
-                         response_format={"type": "json_object"}, max_tokens=max_tokens, temperature=0.1)
+    datos = _con_reintentos(lambda: mistral.chat(
+        [{"role": "system", "content": system}, {"role": "user", "content": user}], model=modelo,
+        response_format={"type": "json_object"}, max_tokens=max_tokens, temperature=0.1))
     if uso is not None:
         uso.sumar(datos.get("usage"), nombre)
     eleccion = datos["choices"][0]
@@ -71,9 +96,11 @@ def buscar_web(instrucciones: str, consulta: str, *, modelo: str = MODELO, uso: 
     """
     body = {"model": modelo, "store": False, "instructions": instrucciones, "inputs": consulta,
             "tools": [{"type": "web_search"}], "completion_args": {"temperature": 0.2}}
-    with mistral._http() as h:
-        h.timeout = 120.0
-        datos = json_or_raise("mistral", h.post("/conversations", json=body))
+    def llamar() -> dict[str, Any]:
+        with mistral._http() as h:
+            h.timeout = 120.0
+            return json_or_raise("mistral", h.post("/conversations", json=body))
+    datos = _con_reintentos(llamar)
     if uso is not None:
         uso.sumar(datos.get("usage"), nombre)
     bloques: list[dict[str, Any]] = []

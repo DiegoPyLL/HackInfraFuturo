@@ -1,0 +1,84 @@
+# Índice comparativo de comunas y validación contra el ICVU
+
+Este documento explica tres cosas:
+
+1. el índice que compara comunas con las mismas bases oficiales que usa la búsqueda;
+2. cómo se valida cada texto que produce la búsqueda contra su base real;
+3. qué se comprobó de las cifras del ICVU del pitch (PR #103) y qué no se pudo comprobar.
+
+El código está en `hif/zona/indice.py` y `hif/zona/validar.py`. Para correr todas las validaciones:
+
+```
+python scripts/precargar_nacional.py todo   # baja las bases a data/nacional/
+python scripts/validar_textos.py            # textos, índice vs. ICVU y lo que falta
+```
+
+## 1. El índice comparativo
+
+Cada comuna recibe un percentil de 0 a 100 en cada indicador, frente a las 346 comunas del país. Más alto es mejor. El percentil de una dimensión es el promedio de sus indicadores, y el puntaje de la comuna es el promedio de sus dimensiones.
+
+| Indicador | Dimensión | Fuente | Equivalente en el ICVU |
+|---|---|---|---|
+| Viviendas con alcantarillado (%) | Servicios básicos | Censo 2024 (INE) | SM 06 · Servicios sanitarios (SISS) |
+| Viviendas con agua de la red pública (%) | Servicios básicos | Censo 2024 (INE) | — |
+| Casos policiales por 100 mil hab. | Seguridad | CEAD 2025 | VE 04 · Seguridad |
+| Delitos violentos por 100 mil hab. | Seguridad | CEAD 2025 | SC 05 · Violencia |
+| MP2,5 declarado por industrias (t/año por 10 mil hab.) | Medio ambiente | RETC 2025 (MMA) | SM 04 · Emisiones (RETC) |
+| Hogares que se calefaccionan con leña (%) | Medio ambiente | Censo 2024 (INE) | — |
+| Áreas verdes con mantenimiento (m²/hab.) | Medio ambiente | SINIM (SUBDERE) y Censo 2024 | VE 06 · Acceso a áreas verdes |
+| Centros de atención primaria y urgencia por 10 mil hab. | Salud y educación | MINSAL (feb. 2026) | SM 01 (aproximado) |
+| Establecimientos educacionales por 10 mil hab. | Salud y educación | MINEDUC 2026 | — |
+| Hogares con internet fija (%) | Conectividad digital | Censo 2024 (INE) | — |
+
+**Cuando falta un dato, se dice.** Un indicador sin dato no se rellena con un promedio. La comuna lo lleva en «faltan» y su texto dice «Sin dato en: …». Si el municipio declaró al SINIM una superficie de áreas verdes que cambió 5 veces o más de un año a otro, el dato se marca como dudoso y no se usa. Le pasa a 24 comunas; Buin, por ejemplo, declaró 27,8 millones de m² en 2024 y 438 mil en 2025.
+
+## 2. Validación contra el ICVU 2025
+
+El ICVU (CChC e Instituto de Estudios Urbanos UC) es un índice independiente que cubre 99 comunas. Si nuestras bases están bien leídas, las comunas que el ICVU pone en nivel alto deberían quedar más arriba en nuestro índice.
+
+| Nivel ICVU 2025 | Comunas | Puntaje promedio en nuestro índice |
+|---|---|---|
+| Bajo | 39 | 57,2 |
+| Medio bajo | 33 | 62,9 |
+| Medio alto | 14 | 64,7 |
+| Alto | 13 | 68,2 |
+
+- **El orden coincide:** el puntaje promedio sube con cada nivel del ICVU.
+- **La correlación de rangos de Spearman es 0,465:** moderada y positiva.
+- **Hay 10 discrepancias fuertes:** Chillán Viejo, Concepción, Conchalí, Concón, El Bosque, La Granja, La Pintana, Padre Hurtado, Pedro Aguirre Cerda y Santiago.
+  - Casi todas son comunas del Gran Santiago con muy buenos servicios básicos y conectividad, pero bajas en lo que el ICVU mide y este índice no: empleo, ingresos, negocios y vivienda.
+  - Santiago y Concepción salen más bajo aquí porque se cuentan centros de salud y colegios por habitante, y en una comuna central la gente los usa aunque viva en otra.
+
+## 3. Validación de cada texto
+
+`hif/zona/validar.py` vuelve a revisar cada frase de la ficha que sale de un archivo nacional (Censo 2024, CEAD, SINIM, ICVU, norma lumínica e índice). No usa el código que escribió la frase: toma la fila de la base, calcula de nuevo las cifras y comprueba que cada número de la frase esté entre ellas, o que sea una constante declarada (un año, un decreto, un estándar como «10 m² por habitante»).
+
+- **Resultado:** 3.103 frases de las 346 comunas, **0 fallas**.
+- **Prueba de que detecta errores:** si en el texto de Calbuco «33,0 %» se cambia por «38,0 %», la validación falla (`tests/test_peritaje.py`).
+- **Las frases de servicios en vivo** (tsunami, volcanes, DGA, SISS, SMA) las sigue verificando `hif.verify` cuando el modelo las cita.
+
+## 4. Las cifras del ICVU en el pitch (PR #103)
+
+| Cifra del PITCH.md | Resultado | Cómo se comprobó |
+|---|---|---|
+| 39 comunas en nivel bajo en el ICVU 2025 | ✔ | Conteo de las 99 comunas del informe 2015–2025: 13 alto, 14 medio alto, 33 medio bajo, 39 bajo. |
+| 3.998.196 habitantes en esas 39 comunas | ✔ | Suma de la población del Censo 2024 de esas 39 comunas: da exactamente 3.998.196. |
+| Las 99 comunas son cerca del 80 % de la población | ✔ | 14.654.114 de 18.480.432 habitantes (79,3 %). |
+| Mejillones (14 mil) y Calbuco (36 mil) no están en el ICVU | ✔ | Censo 2024: 14.084 y 36.474 habitantes; no aparecen entre las 99. |
+| ICVU 2024: salud y medioambiente es la dimensión peor evaluada (64 % en medio bajo o bajo) | **No verificado** | El texto del PDF del ICVU 2024 no se puede extraer: las fuentes están incrustadas sin texto legible. Hay que revisarlo a mano en el informe. |
+
+## 5. Lo que no tenemos
+
+**Del ICVU:**
+- **Puntajes por dimensión de cada comuna.** Los PDF publicados traen el nivel general y flechas de cambio por dimensión, pero las flechas son imágenes. Solo se usa el nivel general 2015 y 2025.
+- **Comunas de menos de 50 mil habitantes** (247 de 346): el ICVU no las cubre. La búsqueda lo dice y propone pedir los indicadores SIEDU al INE.
+
+**Del índice comparativo:**
+- **Dimensiones que no mide:** empleo e ingresos (CASEN), negocios (SII) y vivienda (hacinamiento y calidad de la construcción). Son las que más pesan en las discrepancias con el ICVU.
+
+**De las bases nacionales:**
+- **Categoría de desempeño de los colegios:** la base descargable de la Agencia de Calidad llega a 2019. Se remite al buscador oficial con el RBD de cada colegio.
+- **Calidad del agua potable por dirección:** la SISS publica el cumplimiento de la NCh 409 por servicio, no por punto. La búsqueda deja el borrador de la solicitud.
+- **Red hidrográfica oficial:** no hay una capa consultable de quebradas. Se usa OpenStreetMap, marcado como aproximado.
+- **Brillo nocturno medido:** no hay una medición oficial. Solo se informa si la comuna es Área Astronómica (norma lumínica).
+- **Suelos contaminados:** el catastro del MMA no tiene un servicio consultable.

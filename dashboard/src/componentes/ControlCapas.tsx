@@ -1,11 +1,11 @@
 import { useState } from "react";
-import type { Afectacion, CapaMapa, Certeza } from "../tipos";
+import type { Afectacion, CapaMapa, Certeza, ImagenCapa } from "../tipos";
 import { CERTEZA, fechaCorta, miles } from "./comun";
 
 /** Las capas del aire no vienen en `proyectos.capas`: el globo las dibuja aparte y las prende con estas llaves. */
 export const CAPAS_AIRE = { fuentes: "aire:fuentes", pluma: "aire:pluma", sinca: "aire:sinca" } as const;
 
-interface Interruptor { id: string; titulo: string; detalle: string; certeza: Certeza }
+interface Interruptor { id: string; titulo: string; detalle: string; certeza: Certeza; imagen?: ImagenCapa }
 
 function interruptoresAire(a?: Afectacion): Interruptor[] {
   if (!a) return [];
@@ -28,10 +28,27 @@ function interruptoresAire(a?: Afectacion): Interruptor[] {
 }
 
 function interruptoresLugar(capas: CapaMapa[]): Interruptor[] {
-  return capas.filter((c) => c.total).map((c) => ({
-    id: c.id, titulo: c.titulo, certeza: c.certeza,
-    detalle: `${miles(c.total)} · ${c.fuente}${c.fecha && !c.fuente.includes(c.fecha) ? `, ${fechaCorta(c.fecha)}` : ""}`,
+  // una capa de imagen (luz nocturna, #105) no trae features, pero se muestra igual
+  return capas.filter((c) => c.total || c.imagen).map((c) => ({
+    id: c.id, titulo: c.titulo, certeza: c.certeza, imagen: c.imagen,
+    detalle: `${c.imagen ? "Imagen" : miles(c.total)} · ${c.fuente}${c.fecha && !c.fuente.includes(c.fecha)
+      ? `, ${fechaCorta(c.fecha)}` : ""}`,
   }));
+}
+
+/** La rampa de color de una capa de imagen, con sus valores. En google3d el globo no tiene superficie donde pegarla. */
+function Rampa({ im }: { im: ImagenCapa }) {
+  const n = im.leyenda.length;
+  const fondo = `linear-gradient(to right, ${im.leyenda.map((p, k) => `${p.color} ${(100 * k) / Math.max(1, n - 1)}%`).join(", ")})`;
+  return (
+    <span style={{ display: "flex", flexDirection: "column", gap: 2, marginTop: 4 }}>
+      <span aria-hidden="true" style={{ height: 8, borderRadius: 4, background: fondo }} />
+      <small style={{ display: "flex", justifyContent: "space-between", fontVariantNumeric: "tabular-nums" }}>
+        {im.leyenda.map((p) => <span key={p.valor}>{miles(p.valor, p.valor % 1 ? 1 : 0)}{p.valor >= im.tope ? "+" : ""}</span>)}
+      </small>
+      <small>{im.unidad} · no se ve en el modo Google 3D</small>
+    </span>
+  );
 }
 
 function Fila({ i, encendida, onCambiar }: { i: Interruptor; encendida: boolean; onCambiar: (id: string) => void }) {
@@ -42,6 +59,7 @@ function Fila({ i, encendida, onCambiar }: { i: Interruptor; encendida: boolean;
       <span className="capa-texto">
         <span className="capa-titulo">{i.titulo}</span>
         <small>{i.detalle}</small>
+        {i.imagen && <Rampa im={i.imagen} />}
       </span>
       <span className={`capa-certeza sello-${i.certeza}`} title={c.texto} aria-label={c.texto}>{c.icono}</span>
     </label>
@@ -52,10 +70,14 @@ function Fila({ i, encendida, onCambiar }: { i: Interruptor; encendida: boolean;
  * Prende y apaga las capas del globo: las del aire (fuentes, pluma y SINCA) y las que trae el lugar
  * (`proyectos.capas`). Apagar una capa solo la esconde: el globo no se rehace ni mueve la cámara.
  */
-export function ControlCapas({ capas, afectacion, apagadas, onCambiar }: {
+export function ControlCapas({ capas, afectacion, apagadas, onCambiar, abierto: abiertoFuera, onAbrir }: {
   capas: CapaMapa[]; afectacion?: Afectacion; apagadas: Record<string, boolean>; onCambiar: (id: string) => void;
+  /** Para abrirlo desde afuera (junto a «Comunas», solo uno abierto a la vez); sin esto, se maneja solo. */
+  abierto?: boolean; onAbrir?: (abierto: boolean) => void;
 }) {
-  const [abierto, setAbierto] = useState(false);
+  const [abiertoPropio, setAbiertoPropio] = useState(false);
+  const abierto = abiertoFuera ?? abiertoPropio;
+  const setAbierto = onAbrir ?? setAbiertoPropio;
   const aire = interruptoresAire(afectacion);
   const lugar = interruptoresLugar(capas);
   const todas = [...aire, ...lugar];

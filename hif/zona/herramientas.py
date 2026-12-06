@@ -2,8 +2,9 @@
 
 - `buscar_proyectos(lente, lat, lon, radio_m)`: proyectos, concesiones y permisos cerca, cada uno con su estado
   (aprobado, en trámite, en construcción, sancionado), y las capas GeoJSON del mapa.
-- `indicadores(lente, zona)`: el tablero de calidad de vida (Aire · Agua · Verde y ecosistema · Servicios · Trabajo ·
-  Fiscalización · Riesgos) y los escenarios: hoy, con lo aprobado y con lo que está en trámite.
+- `indicadores(lente, zona)`: el tablero de calidad de vida (Aire · Agua · Verde y ecosistema · Servicios · Seguridad ·
+  Conectividad · Ruido y luz · Calidad de vida urbana · Trabajo · Fiscalización · Riesgos) y los escenarios: hoy, con
+  lo aprobado y con lo que está en trámite. Una dimensión puede tener varias filas.
 - `fiscalizacion(proyecto)`: lo que prometió (su RCA) frente a lo que muestra la SMA (fiscalizaciones y sanciones).
 - `imagen_satelital(proyecto, zona)`: Sentinel-2 antes y después del sitio de la lente (capa Cielo, #39), con un índice
   de cambio. Es inferencia satelital, indicativa: va aparte de los datos oficiales y no entra en las citas.
@@ -45,8 +46,10 @@ _PLURAL = {"Humedal (inventario nacional)": "humedales del inventario nacional",
            "Sitio prioritario (Ley 19.300)": "sitios prioritarios (Ley 19.300)"}
 
 DIMENSIONES = (("aire", "Aire", "💨"), ("agua", "Agua", "💧"), ("verde", "Verde y ecosistema", "🌿"),
-               ("servicios", "Servicios", "🏥"), ("trabajo", "Trabajo", "🧰"), ("fiscalizacion", "Fiscalización", "🔎"),
-               ("riesgos", "Riesgos", "⚠️"))
+               ("servicios", "Servicios", "🏥"), ("seguridad", "Seguridad", "🛡️"),
+               ("conectividad", "Conectividad", "📶"), ("ruido_luz", "Ruido y luz", "🔊"),
+               ("calidad_vida", "Calidad de vida urbana", "🏙️"), ("trabajo", "Trabajo", "🧰"),
+               ("fiscalizacion", "Fiscalización", "🔎"), ("riesgos", "Riesgos", "⚠️"))
 
 
 # ---------- lectura de las precargas ----------
@@ -149,10 +152,14 @@ def _punto(p: dict[str, Any]) -> dict[str, Any]:
 
 
 def _capa(id_: str, titulo: str, tipo: str, base: dict[str, str], fecha: str, features: list[dict[str, Any]], *,
-          visible: bool = True, certeza: str = "oficial", nota: str = "") -> dict[str, Any]:
-    return {"id": id_, "titulo": titulo, "tipo": tipo, "fuente": base["fuente"], "url": base["url"],
+          visible: bool = True, certeza: str = "oficial", nota: str = "", color: str = "") -> dict[str, Any]:
+    """Una capa del mapa. `color` pinta la capa entera; la propiedad `color` de un feature pinta solo ese feature."""
+    capa = {"id": id_, "titulo": titulo, "tipo": tipo, "fuente": base["fuente"], "url": base["url"],
             "responsable": base["responsable"], "fecha": fecha, "certeza": certeza, "visible": visible, "nota": nota,
             "total": len(features), "geojson": {"type": "FeatureCollection", "features": features}}
+    if color:
+        capa["color"] = color
+    return capa
 
 
 def capa_permisos(puntos: list[dict[str, Any]], fecha: str = "2022–2023") -> dict[str, Any]:
@@ -261,6 +268,10 @@ def buscar_proyectos(lente: str, lat: float, lon: float, radio_m: int = 0, *, co
             proyectos += [{**f["properties"], "titular": "", "url": INE["url"], "responsable": INE["responsable"]}
                           for f in capa["geojson"]["features"]]
 
+    from hif.zona import temas  # cada indicador del globo (#104) suma sus capas desde su propio archivo
+    capas += temas.capas(temas.Zona(slug=slug, comuna=precarga["comuna"] if precarga else comuna, lente=lente,
+                                    fecha=fecha, lat=lat, lon=lon, radio_m=radio_m))
+
     resumen = {e: sum(1 for p in proyectos if p["estado"] == e) for e in ESTADOS}
     resumen.update(otros_estados=otros, sin_ubicacion_precisa=sin_ubicacion)
     proyectos.sort(key=lambda p: (_ORDEN.get(p["estado"], 9), p.get("distancia_m") is None, p.get("distancia_m") or 0))
@@ -292,12 +303,50 @@ def _solicitud(destinatario: str, texto: str) -> dict[str, str]:
             "borrador": f"Solicito, conforme a la Ley 20.285, {texto}"}
 
 
+def _de(d: Dato, dimension: str, indicador: str, *, estandar: str = "", nota: str = "",
+        solicitud: dict[str, str] | None = None) -> dict[str, Any]:
+    """Una fila del tablero a partir de un dato de la ficha (misma frase, misma fuente). Si el dato es «sin dato»,
+    la fila lo dice y trae cómo pedirlo, como cualquier otra."""
+    if d.certeza == "sin_dato":
+        return _celda(dimension, indicador, estandar=estandar, nota=d.valor,
+                      solicitud=solicitud or _solicitud(d.responsable or "el organismo que publica el dato",
+                                                        f"el dato «{indicador}» actualizado y su fuente."))
+    return _celda(dimension, indicador, d.valor, fuente=d.fuente, url=d.url, fecha=d.fecha, responsable=d.responsable,
+                  certeza=d.certeza, estandar=estandar, nota=nota or d.advertencia)
+
+
+def _datos_peritaje(comuna: str, lat: float | None, lon: float | None, datos: list[Dato] | None) -> dict[str, Dato]:
+    """Los datos del peritaje por clave: los de la ficha si vienen; si no, los que salen de archivos (sin red)."""
+    from hif.zona import peritaje
+    por = {d.clave: d for d in datos or []}
+    if comuna and not any(k.startswith(("censo.", "seguridad.", "luminica.", "indice.")) for k in por):
+        por.update({d.clave: d for d in peritaje.datos_comuna(comuna)})
+    if lat is not None and lon is not None and not any(k.startswith(("escuelas.", "salud.")) for k in por):
+        lugar = Lugar(comuna, lat, lon, comuna=comuna, alcance="punto")
+        por.update({d.clave: d for d in peritaje.servicios(lugar) + peritaje.emisiones(lugar)})
+    return por
+
+
+def _primero(por: dict[str, Dato], *claves: str) -> Dato | None:
+    return next((por[k] for k in claves if k in por), None)
+
+
+def _juntar(por: dict[str, Dato], *claves: str) -> Dato | None:
+    """Varias frases del mismo tema en una fila (escasez, acuífero y agotamiento del agua)."""
+    ds = [por[k] for k in claves if k in por]
+    if not ds:
+        return None
+    return Dato(ds[0].clave, ds[0].capa, ds[0].etiqueta, " ".join(d.valor for d in ds), ds[0].fuente, url=ds[0].url,
+                fecha=ds[0].fecha, responsable=ds[0].responsable, certeza=ds[0].certeza,
+                advertencia=" ".join(d.advertencia for d in ds if d.advertencia))
+
+
 def _riesgos(datos: list[Dato] | None) -> dict[str, Any]:
     if datos is None:
         return _celda("riesgos", "Áreas de riesgo del plan y relaves cercanos", nota="No se consultó en esta llamada.",
                       solicitud=_solicitud("SEREMI MINVU", "las áreas de riesgo definidas en los planes reguladores "
                                                            "vigentes de la comuna."))
-    hallazgos = [d for d in datos if d.extra.get("hallazgo") and d.grupo in ("riesgo", "relaves")]
+    hallazgos = [d for d in datos if d.extra.get("hallazgo") and d.grupo in ("riesgo", "relaves", "tsunami", "volcan")]
     base = next((d for d in datos if d.grupo in ("riesgo", "relaves")), None)
     if hallazgos:
         d = hallazgos[0]
@@ -389,14 +438,43 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
     fecha = precarga["generado"] if precarga else ""
     tablero: list[dict[str, Any]] = []
 
+    por = _datos_peritaje(comuna, lat, lon, datos)
     tablero.append(_aire(slug, comuna))
+    for clave, indicador, estandar in (
+            ("contaminacion.zona_saturada", "Zona saturada o latente", "Ley 19.300, art. 43 y 44: plan de prevención o "
+                                                                       "descontaminación"),
+            ("emisiones.retc", "Emisiones industriales declaradas (RETC)", ""),
+            ("censo.lena", "Calefacción a leña (Censo 2024)", "")):
+        if d := por.get(clave):
+            tablero.append(_de(d, "aire", indicador, estandar=estandar))
+    if lente == "mar":
+        tablero.append(_celda(
+            "agua", "Calidad del agua y del fondo marino", nota="Sin fuente pública consultable por coordenadas.",
+            solicitud=_solicitud("SERNAPESCA", f"los resultados de las INFA de los centros de cultivo de {comuna} de "
+                                               f"los últimos tres años.")))
+    if d := _primero(por, "agua.sanitaria", "agua.rural"):
+        tablero.append(_de(d, "agua", "Quién da el agua potable"))
+    elif lente != "mar":
+        tablero.append(_celda("agua", "Quién da el agua potable", nota="No se consultó el territorio de la sanitaria.",
+                              solicitud=_solicitud("Superintendencia de Servicios Sanitarios (SISS)",
+                                                   f"qué empresa sanitaria atiende {comuna} y su territorio operacional.")))
+    if d := _juntar(por, "agua.escasez", "agua.acuifero", "agua.agotamiento"):
+        tablero.append(_de(d, "agua", "Escasez hídrica y acuíferos (DGA)"))
+    else:
+        tablero.append(_celda("agua", "Escasez hídrica y acuíferos (DGA)",
+                              solicitud=_solicitud("Dirección General de Aguas (DGA)",
+                                                   f"los decretos de escasez hídrica vigentes y las áreas de restricción "
+                                                   f"de aguas subterráneas que incluyan a {comuna}.")))
+    for clave, indicador in (("censo.agua", "Origen del agua (Censo 2024)"),
+                             ("censo.alcantarillado", "Alcantarillado (Censo 2024)")):
+        if d := por.get(clave):
+            tablero.append(_de(d, "agua", indicador))
     tablero.append(_celda(
-        "agua", "Calidad del agua y del fondo marino" if lente == "mar" else "Agua potable y cauces",
-        nota="Sin fuente pública consultable por coordenadas.",
-        solicitud=_solicitud("SERNAPESCA", f"los resultados de las INFA de los centros de cultivo de {comuna} de los "
-                                           f"últimos tres años.") if lente == "mar" else
-        _solicitud("Dirección General de Aguas (DGA)", f"los derechos de aprovechamiento de aguas otorgados en {comuna} "
-                                                       f"desde 2020 y las mediciones de calidad de los cauces cercanos.")))
+        "agua", "Calidad del agua potable", estandar="NCh 409/1 (agua potable), fiscaliza la SISS",
+        nota="La SISS publica el cumplimiento por servicio, no por dirección.",
+        solicitud=_solicitud("Superintendencia de Servicios Sanitarios (SISS)",
+                             f"los resultados del control de calidad del agua potable (NCh 409) del servicio que "
+                             f"abastece {comuna}, de los últimos 12 meses, con los parámetros fuera de norma.")))
     protegidas = _features(slug, "areas_protegidas.geojson") if slug else []
     if protegidas:
         cerca = sum(1 for f in protegidas if (f.get("properties") or {}).get("concesiones_a_menos_de_2km"))
@@ -412,16 +490,74 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
             fuente=MMA["fuente"], url=MMA["url"], responsable=MMA["responsable"],
             fecha=(protegidas[0].get("properties") or {}).get("fecha_consulta") or fecha,
             nota="Que no haya un área marina protegida en la capa es «sin dato», no «no hay»."))
-    else:
+    if (d := por.get("areas_verdes.comuna")) and d.certeza != "sin_dato":
+        tablero.append(_de(d, "verde", "Área verde con mantenimiento por habitante",
+                           estandar="10 m² por habitante (SIEDU, CNDU e INE)"))
+    elif not protegidas:
         tablero.append(_celda(
             "verde", "Área verde pública por habitante", estandar="10 m² por habitante (SIEDU, CNDU e INE)",
+            nota=d.valor if d else "",
             solicitud=_solicitud(f"Municipalidad de {comuna}", "la superficie de áreas verdes públicas mantenidas por "
                                                                "el municipio, por unidad vecinal.")))
-    tablero.append(_celda(
-        "servicios", "Distancia a colegio, consultorio y plaza", estandar="Estándares de acceso del SIEDU (CNDU e INE)",
-        solicitud=_solicitud(f"Municipalidad de {comuna}", "la matrícula y capacidad de los establecimientos de "
-                                                           "educación y salud primaria de la comuna, y los proyectos "
-                                                           "nuevos aprobados para ampliarlos.")))
+    servicios = [(por[k], i) for k, i in (("escuelas.cercanas", "Colegios y jardines cercanos"),
+                                          ("escuelas.comuna", "Colegios y jardines de la comuna"),
+                                          ("salud.cercana", "Hospital, consultorio y urgencia más cercanos"),
+                                          ("salud.comuna", "Salud en la comuna")) if k in por]
+    for d, indicador in servicios:
+        tablero.append(_de(d, "servicios", indicador, estandar="Estándares de acceso del SIEDU (CNDU e INE)"))
+    if not servicios:
+        tablero.append(_celda(
+            "servicios", "Distancia a colegio, consultorio y plaza", estandar="Estándares de acceso del SIEDU (CNDU e INE)",
+            solicitud=_solicitud(f"Municipalidad de {comuna}", "la matrícula y capacidad de los establecimientos de "
+                                                               "educación y salud primaria de la comuna, y los proyectos "
+                                                               "nuevos aprobados para ampliarlos.")))
+    if d := por.get("seguridad.comuna"):
+        tablero.append(_de(d, "seguridad", "Casos policiales por 100 mil habitantes (CEAD)"))
+    else:
+        tablero.append(_celda("seguridad", "Casos policiales por 100 mil habitantes (CEAD)",
+                              solicitud=_solicitud("Subsecretaría de Prevención del Delito",
+                                                   f"las estadísticas de casos policiales de {comuna} de los últimos dos "
+                                                   f"años, por familia de delitos.")))
+    if d := _primero(por, "carabineros.cercano", "carabineros.comuna"):
+        tablero.append(_de(d, "seguridad", "Carabineros cercanos"))
+    # #112: SoSafe es una app privada sin datos abiertos ni API de lectura; no se raspa. Se pide a la municipalidad.
+    tablero.append(_celda("seguridad", "Reportes vecinales en SoSafe",
+                          nota="SoSafe no publica datos abiertos. Mientras tanto, mira los reportes de vecinos de esta "
+                               "herramienta (anónimos y no verificados).",
+                          solicitud=_solicitud(f"Municipalidad de {comuna}",
+                                               "el número de reportes recibidos por la aplicación SoSafe en la comuna "
+                                               "en los últimos 12 meses, por categoría y por mes, agregados y sin "
+                                               "datos personales.")))
+    if d := por.get("censo.internet"):
+        tablero.append(_de(d, "conectividad", "Internet fija, móvil y satelital (Censo 2024)",
+                           nota="Lo que declararon los hogares. La cobertura móvil por sector está en los Mapas de "
+                                "Cobertura Digital de SUBTEL; el internet satelital llega a todo el país con antena propia."))
+    else:
+        tablero.append(_celda("conectividad", "Internet en los hogares",
+                              solicitud=_solicitud("Subsecretaría de Telecomunicaciones (SUBTEL)",
+                                                   f"los accesos a internet fijo por tecnología en {comuna}.")))
+    if d := por.get("conectividad.internet_fija"):  # #99: conexiones fijas residenciales que informan las empresas
+        tablero.append(_de(d, "conectividad", "Conexiones de internet fija en el hogar (SUBTEL)"))
+    if d := por.get("contaminacion.ruido"):
+        tablero.append(_de(d, "ruido_luz", "Zonificación de ruido (SMA)", estandar="D.S. 38/2011 (ruido de fuentes fijas)"))
+    else:
+        tablero.append(_celda("ruido_luz", "Ruido", estandar="D.S. 38/2011 (ruido de fuentes fijas)",
+                              nota="La SMA no tiene zonificada esta localidad.",
+                              solicitud=_solicitud(f"Municipalidad de {comuna} (Dirección de Obras)",
+                                                   "la zona del plan regulador que aplica al D.S. 38/2011 en el sector y "
+                                                   "las denuncias por ruido de los últimos dos años.")))
+    if d := por.get("luminica.norma"):
+        tablero.append(_de(d, "ruido_luz", "Norma lumínica (D.S. 1/2022)"))
+    siedu = _solicitud("Instituto Nacional de Estadísticas (INE)", f"los indicadores del Sistema de Indicadores y "
+                                                                     f"Estándares de Desarrollo Urbano (SIEDU) "
+                                                                     f"disponibles para {comuna}.")
+    for clave, indicador in (("calidad_vida.icvu", "Índice de Calidad de Vida Urbana 2025 (CChC y UC)"),
+                             ("indice.comuna", "Índice comparativo con bases oficiales")):
+        if d := por.get(clave):
+            tablero.append(_de(d, "calidad_vida", indicador, solicitud=siedu))
+    if not any(c["dimension"] == "calidad_vida" for c in tablero):
+        tablero.append(_celda("calidad_vida", "Índice de Calidad de Vida Urbana 2025 (CChC y UC)",
+                              nota="El ICVU cubre 99 comunas de más de 50 mil habitantes.", solicitud=siedu))
     caletas = _features(slug, "caletas.geojson") if slug else []
     if caletas and lente == "mar":
         pescadores = sum((f["properties"].get("NROPESM") or 0) + (f["properties"].get("NROPESH") or 0) for f in caletas)
@@ -453,7 +589,18 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
                                                                               f"procedimientos sancionatorios de "
                                                                               f"unidades ubicadas en {comuna}.")))
     tablero.append(_riesgos(datos))
+    for clave, indicador in (("tsunami.zona", "Tsunami (SENAPRED)"), ("tsunami.profundidad", "Tsunami: profundidad (SHOA)"),
+                             ("volcan.peligro", "Peligro volcánico (SENAPRED)"), ("volcan.cercano", "Volcanes cercanos"),
+                             ("quebradas.cercanas", "Quebradas y cauces (OpenStreetMap)")):
+        if d := por.get(clave):
+            tablero.append(_de(d, "riesgos", indicador, solicitud=_solicitud(
+                f"Municipalidad de {comuna} (Dirección de Obras)", "las áreas de riesgo y las franjas de protección de "
+                                                                  "cauces y quebradas del plan regulador vigente.")))
     tablero += _data_centers(slug, comuna, fecha)
+    from hif.zona import temas  # cada indicador del globo (#104) suma sus celdas desde su propio archivo
+    tablero += temas.celdas(temas.Zona(slug=slug, comuna=comuna, lente=lente, fecha=fecha, lat=lat, lon=lon))
+    orden = [d for d, _, _ in DIMENSIONES]
+    tablero.sort(key=lambda c: orden.index(c["dimension"]))  # estable: cada dimensión junta sus filas
     return {"lente": lente, "zona": comuna, "precarga": slug, "tablero": tablero,
             "escenarios": escenarios(lente, slug, datos, proyectos)}
 

@@ -1,4 +1,4 @@
-import type { Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
+import type { ComunasMapa, Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
 
 // Prefijo de la API: "/api" en desarrollo; "/globo/api" cuando el chat sirve el dashboard compilado (pnpm build:globo).
 const API = `${import.meta.env.BASE_URL}api`;
@@ -12,6 +12,13 @@ export async function salud(): Promise<Salud> {
 /** Qué globo usar: Google 3D, Cesium ion u OSM (solo llaves de navegador). */
 export async function mapaConfig(): Promise<MapaConfig> {
   const r = await fetch(`${API}/mapa/config`);
+  if (!r.ok) throw new Error(`La API respondió ${r.status}`);
+  return r.json();
+}
+
+/** Comunas comparadas (#128): las de la región de `comuna`, las de una región («02») o las de todo Chile («todas»). */
+export async function comunas(q: { comuna?: string; region?: string }): Promise<ComunasMapa> {
+  const r = await fetch(`${API}/comunas?${new URLSearchParams(q as Record<string, string>)}`);
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
   return r.json();
 }
@@ -70,6 +77,15 @@ export async function anotarHallazgo(h: { tipo: string; descripcion: string; lug
                                           lat?: number; lon?: number }): Promise<Hallazgo> {
   const r = await fetch(`${API}/hallazgo`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(h),
+  });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+/** El resumen comparativo del reporte conjunto: sus cifras se revisan con código en la API (hif/zona/comparar.py). */
+export async function comparar(cuerpo: unknown, senal?: AbortSignal): Promise<{ resumen: string; con_ia: boolean; motivo?: string }> {
+  const r = await fetch(`${API}/comparar`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: senal,
   });
   if (!r.ok) throw await error(r);
   return r.json();

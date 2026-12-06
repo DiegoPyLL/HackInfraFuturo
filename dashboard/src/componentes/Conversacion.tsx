@@ -1,14 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import type { Agente, Item } from "../agente";
 
-function Burbuja({ it }: { it: Item }) {
+function Burbuja({ it, onLugar }: { it: Item; onLugar?: (id: string) => void }) {
   if (it.tipo === "persona") return <li className="burbuja burbuja-persona">{it.texto}</li>;
   if (it.tipo === "agente") return <li className="burbuja burbuja-agente">{it.texto}</li>;
   if (it.tipo === "aviso") return <li className="hilo-aviso">{it.texto}</li>;
   if (it.tipo === "investigando") {
+    const texto = <><span aria-hidden>🔎</span> Revisando fuentes oficiales{it.lugar ? ` de ${it.lugar}` : ""}…</>;
     return (
-      <li className="hilo-evento">
-        <span aria-hidden>🔎</span> Revisando fuentes oficiales{it.lugar ? ` de ${it.lugar}` : ""}…
+      <li className="hilo-fila">
+        {onLugar ? <button type="button" className="hilo-evento" onClick={() => onLugar(it.inv)}>{texto}</button>
+          : <span className="hilo-evento">{texto}</span>}
+      </li>
+    );
+  }
+  if (it.tipo === "listo") {
+    const { inv } = it;
+    return (
+      <li className="hilo-fila">
+        <button type="button" className={it.ok ? "hilo-listo" : "hilo-listo con-aviso"}
+                onClick={inv && onLugar ? () => onLugar(inv) : undefined} disabled={!inv || !onLugar}>
+          {it.ok ? "✓" : "⚠"} {it.texto}{inv && onLugar ? " · ver" : ""}
+        </button>
       </li>
     );
   }
@@ -30,13 +43,15 @@ interface Props {
   compacta?: boolean;
   /** Si el agente no responde: investigar directo con lo que la persona escribió (el motor saca el lugar del texto). */
   onDirecto?: (texto: string) => void;
+  /** Tocar «Revisando Temuco…» o «✓ Temuco listo» lleva el globo y el panel a ese lugar. */
+  onLugar?: (id: string) => void;
 }
 
 /** La conversación con el agente de ElevenLabs: por texto, o por voz si la persona toca el micrófono. */
-export function Conversacion({ agente, compacta, onDirecto }: Props) {
+export function Conversacion({ agente, compacta, onDirecto, onLugar }: Props) {
   const [texto, setTexto] = useState("");
   const hilo = useRef<HTMLOListElement>(null);
-  const { items, estado, voz, microfono, silenciado, narrando, pensando, hablando, error } = agente;
+  const { items, estado, voz, microfono, silenciado, narrando, pensando, hablando, callada, error } = agente;
 
   useEffect(() => {
     const el = hilo.current;
@@ -55,11 +70,11 @@ export function Conversacion({ agente, compacta, onDirecto }: Props) {
   const estadoTexto = estado === "conectando" ? "Conectando con AnIA…"
     : estado === "error" ? (compacta ? "AnIA no respondió. Escribe de nuevo para reintentar." : `No pudimos hablar con AnIA: ${error}`)
     : enVoz ? (
-      hablando ? (microfono ? "AnIA está hablando · el micrófono espera" : "AnIA está hablando")
-      : narrando ? "Suena la respuesta · el micrófono espera"
+      hablando ? (callada ? "AnIA se calló" : microfono && !silenciado ? "AnIA está hablando · puedes interrumpirla" : "AnIA está hablando")
+      : narrando ? "Suena la respuesta · Esc la detiene"
       : !microfono ? "Micrófono apagado · AnIA sigue respondiendo con voz"
       : silenciado ? "Micrófono en pausa…" : "Te escucho. Habla cuando quieras.")
-    : narrando ? "Suena la respuesta…" : "";
+    : narrando ? "Suena la respuesta · escribe o pulsa Esc para detenerla" : "";
   // el botón: «Hablar» abre la voz; después solo enciende o apaga el micrófono (la voz de AnIA sigue)
   const boton = !voz ? { clase: "microfono", texto: "Hablar", etiqueta: "Hablar con AnIA", pulsado: false, tachado: false }
     : microfono ? { clase: silenciado ? "microfono activo en-pausa" : "microfono activo", texto: silenciado ? "En pausa" : "Micrófono",
@@ -70,7 +85,7 @@ export function Conversacion({ agente, compacta, onDirecto }: Props) {
     <div className={compacta ? "conversacion conversacion-compacta" : "conversacion"}>
       {items.length > 0 && (
         <ol className="hilo" ref={hilo} aria-live="polite" aria-label="Conversación con el agente">
-          {items.map((it) => <Burbuja key={it.id} it={it} />)}
+          {items.map((it) => <Burbuja key={it.id} it={it} onLugar={onLugar} />)}
           {pensando && <li className="burbuja burbuja-agente burbuja-pensando" aria-label="El agente está escribiendo"><span /><span /><span /></li>}
         </ol>
       )}
@@ -86,7 +101,7 @@ export function Conversacion({ agente, compacta, onDirecto }: Props) {
         <textarea id={compacta ? "mensaje-panel" : "mensaje"} className="caja-texto" rows={compacta ? 1 : 2} maxLength={1000}
                   value={texto} autoFocus={!compacta}
                   placeholder={items.length ? "Escribe tu respuesta…" : "Cuéntale a AnIA qué está pasando con tu casa o tu barrio…"}
-                  onChange={(e) => setTexto(e.target.value)}
+                  onChange={(e) => { setTexto(e.target.value); agente.escribiendo(); }}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) enviar(e); }} />
         <div className="caja-pie">
           <button type="button" className={boton.clase} onClick={agente.alternarMicrofono}
@@ -98,6 +113,14 @@ export function Conversacion({ agente, compacta, onDirecto }: Props) {
             </svg>
             <span>{boton.texto}</span>
           </button>
+          {enVoz && hablando && !callada && (
+            <button type="button" className="callar" onClick={() => agente.callar()} title="Callar a AnIA (Esc)">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" />
+              </svg>
+              <span>Callar</span>
+            </button>
+          )}
           {estadoTexto && <span className={estado === "error" ? "caja-estado caja-estado-error" : "caja-estado"}>{estadoTexto}</span>}
           <button className="enviar" type="submit" disabled={!texto.trim()} aria-label="Enviar">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

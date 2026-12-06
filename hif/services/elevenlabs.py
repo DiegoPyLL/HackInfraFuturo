@@ -84,6 +84,12 @@ def actualizar_agente(agent_id: str, cuerpo: dict[str, Any]) -> dict[str, Any]:
         return json_or_raise("elevenlabs", h.patch(f"/v1/convai/agents/{agent_id}", json=cuerpo))
 
 
+def obtener_agente(agent_id: str) -> dict[str, Any]:
+    """La configuración completa del agente, con los valores por defecto que puso ElevenLabs."""
+    with _http() as h:
+        return json_or_raise("elevenlabs", h.get(f"/v1/convai/agents/{agent_id}"))
+
+
 def check() -> CheckResult:
     """Valida la llave leyendo la suscripción (gratis)."""
     sub = subscription()

@@ -20,16 +20,34 @@ def test_config_del_agente_voz_modelo_y_herramientas():
     assert agente["language"] == "es"
     assert agente["first_message"] == voz.PRIMER_MENSAJE == "¡Hola! Soy AnIA, ¿en qué te puedo ayudar?"
     nombres = {t["name"]: t for t in agente["prompt"]["tools"]}
-    assert set(nombres) == {"anotar_hallazgo", "investigar"}
+    assert set(nombres) == {"anotar_hallazgo", "investigar", "reporte_conjunto", "mostrar_lugar", "tomar_accion"}
     assert all(t["type"] == "client" and t["expects_response"] for t in nombres.values())
-    assert nombres["investigar"]["response_timeout_secs"] <= 120  # el máximo que acepta ElevenLabs
+    # el navegador responde al tiro y lo largo llega como aviso: sin muletillas ni conversación bloqueada
+    assert all(t["pre_tool_speech"] == "off" and t["response_timeout_secs"] <= 20 for t in nombres.values())
+    assert "una vez por lugar" in nombres["investigar"]["description"]
+    assert "Nunca envía nada" in nombres["tomar_accion"]["description"]
+    assert set(nombres["tomar_accion"]["parameters"]["properties"]) == {"lugar", "paso", "detalles"}
     assert set(nombres["anotar_hallazgo"]["parameters"]["properties"]["tipo"]["enum"]) == set(hallazgos.TIPOS)
     assert "anotar_hallazgo" in agente["prompt"]["prompt"]
+    assert voz.AVISO in agente["prompt"]["prompt"] and "skip_turn" in agente["prompt"]["prompt"]
+    assert agente["prompt"]["built_in_tools"]["skip_turn"]["params"] == {"system_tool_type": "skip_turn"}
+    # turnos: no habla sola en cada silencio, deja terminar la idea, sin muletillas y sin cortarse a los 10 min
+    turno = c["conversation_config"]["turn"]
+    assert turno["turn_timeout"] == 30 and turno["turn_eagerness"] == "patient"
+    assert turno["soft_timeout_config"]["timeout_seconds"] == -1 and "ajá" in turno["interruption_ignore_terms"]
+    assert c["conversation_config"]["conversation"]["max_duration_seconds"] == 1800
     # la pantalla abre en solo texto: el agente tiene que permitir sobrescribirlo
     assert c["platform_settings"]["overrides"]["conversation_config_override"]["conversation"]["text_only"] is True
     assert c["platform_settings"]["privacy"]["record_voice"] is False
     # otra voz para el agente (si la pedida no está en «Mis voces»); la narración no cambia de voz
     assert voz.config_agente("otra")["conversation_config"]["tts"]["voice_id"] == "otra"
+
+
+def test_eventos_de_cliente_se_suman_sin_pisar_los_del_agente():
+    actuales = ["audio", "interruption", "agent_response", "user_transcript"]
+    eventos = voz.eventos_cliente(actuales)
+    assert eventos[:4] == actuales  # los de siempre, en su orden (el SDK los necesita)
+    assert set(voz.EVENTOS_CLIENTE) <= set(eventos) and eventos.count("interruption") == 1
 
 
 def test_hallazgo_servidumbre_con_borrador_y_sin_datos_personales():

@@ -1,53 +1,35 @@
-import { useEffect, useRef, useState } from "react";
-import { anotarHallazgo, leer } from "../api";
+import { useState } from "react";
+import { anotarHallazgo } from "../api";
 import { frasesNarracion, type Condensado } from "../reporte";
-import type { Cita, Hallazgo } from "../tipos";
+import type { Cita, Frase, Hallazgo } from "../tipos";
+import { tocar, useVoces } from "../voces";
 import { Borrador } from "./comun";
 import { Desplegable } from "./Recorrido";
 
-/** «▶ Escuchar»: lee el reporte. Con `auto` empieza solo apenas aparece la respuesta final. */
-function Escuchar({ c, auto, onSonando }: { c: Condensado; auto?: boolean; onSonando?: (sonando: boolean) => void }) {
-  const [estado, setEstado] = useState<"listo" | "cargando" | "sonando" | "error">("listo");
+/** «▶ Escuchar»: lee en voz alta por el canal único de narración (voces.ts): si sonaba otra cosa, la corta. */
+export function Escuchar({ clave, frases }: { clave: string; frases: Frase[] }) {
+  const { sonando, cargando } = useVoces();
   const [error, setError] = useState("");
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const avisar = useRef(onSonando);
-  avisar.current = onSonando;
-  useEffect(() => () => { audio.current?.pause(); avisar.current?.(false); }, []);
-
-  const tocar = async (automatico = false) => {
-    if (estado === "sonando") { audio.current?.pause(); setEstado("listo"); avisar.current?.(false); return; }
-    setEstado("cargando");
+  const estado = cargando === clave ? "cargando" : sonando === clave ? "sonando" : "listo";
+  const alTocar = async () => {
+    setError("");
     try {
-      const blob = await leer(frasesNarracion(c));
-      const a = new Audio(URL.createObjectURL(blob));
-      audio.current = a;
-      a.onended = () => { setEstado("listo"); avisar.current?.(false); };
-      avisar.current?.(true); // el micrófono se pausa antes de que suene
-      await a.play();
-      setEstado("sonando");
+      await tocar({ clave, frases });
     } catch (e) {
-      avisar.current?.(false);
-      if (automatico) { setEstado("listo"); return; } // el navegador no dejó sonar solo: queda el botón
       setError((e as Error).message);
-      setEstado("error");
     }
   };
-
-  const yaSono = useRef(false);
-  useEffect(() => {
-    if (auto && !yaSono.current) { yaSono.current = true; void tocar(true); }
-  }, [auto]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
-      <button type="button" className="boton-escuchar" onClick={() => void tocar()} disabled={estado === "cargando"} aria-pressed={estado === "sonando"}>
+      <button type="button" className="boton-escuchar" onClick={() => void alTocar()} aria-pressed={estado === "sonando"}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          {estado === "sonando"
-            ? <path d="M8 6v12M16 6v12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-            : <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />}
+          {estado === "listo"
+            ? <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+            : <path d="M8 6v12M16 6v12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />}
         </svg>
         {estado === "cargando" ? "Preparando…" : estado === "sonando" ? "Pausar" : "Escuchar"}
       </button>
-      {estado === "error" && <p className="nota nota-error">{error}</p>}
+      {error && <p className="nota nota-error">{error}</p>}
     </>
   );
 }
@@ -91,7 +73,7 @@ export function HallazgoTarjeta({ h }: { h: Hallazgo }) {
 }
 
 /** La fuente de un dato, en una pastilla: ✔ si es oficial, «no oficial» si viene de la web o la prensa. */
-function Fuente({ cita }: { cita: Cita }) {
+export function Fuente({ cita }: { cita: Cita }) {
   return (
     <a className={cita.oficial ? "reporte-fuente" : "reporte-fuente reporte-fuente-prensa"} href={cita.url || undefined}
        target="_blank" rel="noreferrer" title={`«${cita.texto_citado}»`}>
@@ -102,23 +84,22 @@ function Fuente({ cita }: { cita: Cita }) {
 
 interface Props {
   c: Condensado;
+  /** Identifica la narración de este reporte (la investigación): la que suena sola usa la misma. */
+  clave: string;
   puedeLeer: boolean;
-  /** La respuesta final suena sola (cuando AnIA no la está diciendo ya con su voz). */
-  autoplay?: boolean;
-  /** Avisa cuándo suena, para pausar el micrófono mientras tanto. */
-  onSonando?: (sonando: boolean) => void;
   detalle: boolean;
   onDetalle: () => void;
 }
 
-/** «Tu reporte»: lo esencial en un minuto. El resto queda tras «Ver todo el detalle». */
-export function Reporte({ c, puedeLeer, autoplay, onSonando, detalle, onDetalle }: Props) {
+/** «Tu reporte»: lo esencial en un minuto. El resto queda tras «Ver todo el detalle». La respuesta final suena sola
+ *  desde App (una a la vez, por voces.ts); aquí queda el botón para volver a escucharla. */
+export function Reporte({ c, clave, puedeLeer, detalle, onDetalle }: Props) {
   const [borrador, setBorrador] = useState(false);
   return (
     <section className="reporte" aria-labelledby="titulo-reporte">
       <header className="reporte-cabeza">
         <p className="antetitulo" id="titulo-reporte">Tu reporte{c.lugar ? ` · ${c.lugar}` : ""}</p>
-        {puedeLeer && (c.respuesta || c.cifras.length > 0) && <Escuchar c={c} auto={autoplay} onSonando={onSonando} />}
+        {puedeLeer && (c.respuesta || c.cifras.length > 0) && <Escuchar clave={clave} frases={frasesNarracion(c)} />}
       </header>
 
       {c.pregunta && (
