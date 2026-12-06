@@ -280,6 +280,29 @@ def test_una_fuente_caida_no_bota_la_investigacion(sin_red, monkeypatch):
     assert salida["respuesta"]["disponible"] is False  # sin IA: ficha sí, explicación no
 
 
+def test_sin_llave_la_persona_ve_un_texto_simple_y_el_equipo_el_log(sin_red, monkeypatch, caplog):
+    """R7: «Falta MISTRAL_API_KEY en .env» es para el equipo; la persona ve que la ficha trae los datos."""
+    monkeypatch.setattr(llm, "disponible", lambda: False)
+    with caplog.at_level("WARNING", logger="hif.zona.investigar"):
+        salida = investigar.investigar_todo("¿Qué van a construir?", "Buin")
+    motivo = salida["respuesta"]["motivo"]
+    assert motivo == investigar.SIN_EXPLICACION and "ficha" in motivo
+    assert "MISTRAL" not in motivo and ".env" not in motivo
+    assert "MISTRAL_API_KEY" in caplog.text
+
+
+def test_si_falla_el_modelo_la_persona_no_ve_el_error(sin_red, monkeypatch, caplog):
+    monkeypatch.setattr(llm, "disponible", lambda: False)
+
+    def caido(*_):
+        raise ServiceError("mistral", "HTTP 429")
+    monkeypatch.setattr(investigar, "explicar", caido)
+    with caplog.at_level("WARNING", logger="hif.zona.investigar"):
+        salida = investigar.investigar_todo("¿Qué van a construir?", "Buin")
+    assert salida["respuesta"]["motivo"] == investigar.SIN_EXPLICACION
+    assert "429" in caplog.text
+
+
 def test_api_entrega_ndjson(monkeypatch):
     from starlette.testclient import TestClient
     from hif.zona import api

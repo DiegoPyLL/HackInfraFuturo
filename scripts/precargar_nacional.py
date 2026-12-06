@@ -503,7 +503,7 @@ def icvu(desde: Path | None) -> None:
         "fuente": "ICVU 2025 · Índice de Calidad de Vida Urbana (CChC e Instituto de Estudios Urbanos UC)",
         "url": ICVU_URL, "responsable": "Cámara Chilena de la Construcción e Instituto de Estudios Urbanos UC",
         "fecha": "2026-04-23",
-        "nota": "Nivel (alto, medio alto, medio bajo o bajo) de 99 comunas de más de 50 mil habitantes. Mide "
+        "nota": "Nivel (alto, medio alto, medio bajo o bajo) de 99 comunas: todas las de 50 mil habitantes o más y 9 más chicas. Mide "
                 "condiciones urbanas (trabajo, negocios, cultura, movilidad, salud y medio ambiente, vivienda), no la "
                 "felicidad de las personas. Es un estudio académico y gremial, no una estadística oficial del Estado."})
 

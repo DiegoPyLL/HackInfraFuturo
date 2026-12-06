@@ -557,7 +557,7 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
             tablero.append(_de(d, "calidad_vida", indicador, solicitud=siedu))
     if not any(c["dimension"] == "calidad_vida" for c in tablero):
         tablero.append(_celda("calidad_vida", "Índice de Calidad de Vida Urbana 2025 (CChC y UC)",
-                              nota="El ICVU cubre 99 comunas de más de 50 mil habitantes.", solicitud=siedu))
+                              nota="El ICVU cubre 99 comunas: todas las de 50 mil habitantes o más y 9 más chicas.", solicitud=siedu))
     caletas = _features(slug, "caletas.geojson") if slug else []
     if caletas and lente == "mar":
         pescadores = sum((f["properties"].get("NROPESM") or 0) + (f["properties"].get("NROPESH") or 0) for f in caletas)

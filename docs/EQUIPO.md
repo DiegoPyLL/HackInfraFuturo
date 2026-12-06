@@ -1,6 +1,6 @@
 # Para el equipo: todo lo necesario para levantar, presentar y terminar
 
-Hack Infra Futuro 2026 · track **Sociedad, Ciudades y Territorio** · cierre de entregas **domingo 6-dic, 10:30**.
+Hack Infra Futuro 2026 · track **Sociedad, Ciudades y Territorio** · cierre de entregas **domingo 6-dic, 13:00** (formulario hasta las 13:00; ventana 13:00–13:45).
 
 > *«La información con que se planifican las ciudades está dispersa y es ilegible. Construye software que la ordene y la haga entendible.»*
 

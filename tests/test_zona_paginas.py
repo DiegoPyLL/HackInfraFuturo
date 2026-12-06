@@ -9,18 +9,8 @@ import pytest
 from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
-from hif.lentes.capitales import PRECARGAS
-from hif.zona import investigar, lentes, paginas
+from hif.zona import investigar, paginas
 from hif.zona.tipos import Ficha, Lugar
-
-
-@pytest.fixture(autouse=True)
-def solo_las_lentes_de_la_demo(monkeypatch):
-    """Estas pruebas usan lugares sin precarga (Punta Arenas, Buin, Puente Alto). Las capitales y el Gran Santiago
-    (hif/lentes/capitales.py) también viven en data/lentes/ y cubren esos lugares, así que aquí se dejan solo las cuatro
-    lentes de la demo; que el globo descubra las nuevas lo prueba tests/test_capitales.py."""
-    todas = lentes.precargas()
-    monkeypatch.setattr(lentes, "precargas", lambda: {s: p for s, p in todas.items() if s not in PRECARGAS})
 
 BUIN = Lugar("Buin", -33.7327, -70.7426, comuna="Buin", region="CL-RM", nombre="Buin", alcance="comuna")
 PUENTE_ALTO = Lugar("Puente Alto", -33.61, -70.57, comuna="Puente Alto", region="CL-RM", nombre="Puente Alto",
@@ -144,6 +134,7 @@ def test_seia_web_no_corre_donde_hay_precarga(fc):
     assert fc.llamadas == []
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_tareas_con_y_sin_firecrawl(monkeypatch):
     from hif.zona import llm
     from hif.zona.tipos import Clasificacion
@@ -166,6 +157,7 @@ def test_disponible_se_apaga_con_la_variable(monkeypatch):
     assert paginas.disponible()
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_investigar_con_firecrawl_de_punta_a_punta(fc, monkeypatch):
     from hif.zona import llm, recolectar
     monkeypatch.setattr(llm, "disponible", lambda: False)

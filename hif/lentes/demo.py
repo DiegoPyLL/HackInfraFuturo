@@ -137,7 +137,11 @@ def que_incumplieron(pvh: list[dict], maximo: int = 2) -> str:
                          f"incumple las RCA {_lista(numeros)}" if len(rcas) == 2 else
                          f"incumple {len(rcas)} RCA ({_lista(numeros)})")
         if h.get("multa_uta"):
-            extra.append(f"multa de {_uta(h['multa_uta'])} UTA" + (", pagada" if s.get("estado_pago") == "Pagada" else ""))
+            # la multa de un hecho no es la del procedimiento (suma todos los hechos): si difieren, se dicen las dos
+            multa = f"multa de {_uta(h['multa_uta'])} UTA"
+            if s.get("multa_uta") and round(s["multa_uta"]) != round(h["multa_uta"]):
+                multa += f" por este hecho ({_uta(s['multa_uta'])} UTA en total)"
+            extra.append(multa + (", pagada" if s.get("estado_pago") == "Pagada" else ""))
         frases.append(f"{u['unidad'].title()} ({s['expediente']}, {', '.join(extra)}): «{_corto(h['hecho'])}»")
     texto += " Los casos más graves:" + "".join(f"\n• {f}." for f in frases)
     if len(destacados) > maximo:  # el chat era angosto: el resto iba en el popup de cada pin

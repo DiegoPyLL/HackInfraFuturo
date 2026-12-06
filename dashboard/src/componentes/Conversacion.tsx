@@ -121,6 +121,14 @@ export function Conversacion({ agente, compacta, onDirecto, onLugar }: Props) {
               <span>Callar</span>
             </button>
           )}
+          {(estado === "conectado" || estado === "conectando") && (
+            <button type="button" className="callar" onClick={() => agente.terminar()} title="Terminar la conversación con AnIA">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+              <span>Terminar</span>
+            </button>
+          )}
           {estadoTexto && <span className={estado === "error" ? "caja-estado caja-estado-error" : "caja-estado"}>{estadoTexto}</span>}
           <button className="enviar" type="submit" disabled={!texto.trim()} aria-label="Enviar">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

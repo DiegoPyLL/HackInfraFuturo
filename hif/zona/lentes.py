@@ -65,11 +65,18 @@ def es_data_center(pregunta: str) -> bool:
 
 
 def precarga_data_centers() -> dict[str, Any] | None:
-    """La precarga con data centers (data_centers.json), para las preguntas que no dicen dónde."""
-    todas = precargas()
-    # Primero las lentes de la demo (Colina, #79): varias capitales y comunas precargadas también traen data_centers.json
-    orden = sorted(todas, key=lambda s: s not in LENTE_DE_PRECARGA)
-    return next((todas[s] for s in orden if (DATOS / s / "data_centers.json").is_file()), None)
+    """La precarga con data centers (data_centers.json), para las preguntas que no dicen dónde: Colina, la de la
+    demo (#79); si no está, la que tiene más proyectos de data centers."""
+    con = {s: p for s, p in precargas().items() if (DATOS / s / "data_centers.json").is_file()}
+    if "colina" in con:
+        return con["colina"]
+
+    def cuantos(s: str) -> int:
+        try:
+            return len(json.loads((DATOS / s / "data_centers.json").read_text(encoding="utf-8")).get("proyectos", []))
+        except (OSError, ValueError, AttributeError):
+            return 0
+    return con[max(con, key=cuantos)] if con else None
 
 
 def precarga_para(comuna: str = "", lat: float | None = None, lon: float | None = None) -> dict[str, Any] | None:

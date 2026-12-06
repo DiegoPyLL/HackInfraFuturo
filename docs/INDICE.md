@@ -65,13 +65,15 @@ El ICVU (CChC e Instituto de Estudios Urbanos UC) es un índice independiente qu
 | 3.998.196 habitantes en esas 39 comunas | ✔ | Suma de la población del Censo 2024 de esas 39 comunas: da exactamente 3.998.196. |
 | Las 99 comunas son cerca del 80 % de la población | ✔ | 14.654.114 de 18.480.432 habitantes (79,3 %). |
 | Mejillones (14 mil) y Calbuco (36 mil) no están en el ICVU | ✔ | Censo 2024: 14.084 y 36.474 habitantes; no aparecen entre las 99. |
-| ICVU 2024: salud y medioambiente es la dimensión peor evaluada (64 % en medio bajo o bajo) | **No verificado** | El texto del PDF del ICVU 2024 no se puede extraer: las fuentes están incrustadas sin texto legible. Hay que revisarlo a mano en el informe. |
+| Ciudades intermedias en nivel bajo: de 12 a 18 de 29 entre 2015 y 2025 | ✔ | Documento ICVU 2025, Tablas 1 y 2 (41,4 % y 62,1 % de 29) y Conclusiones. |
+| El ICVU solo mide comunas de más de 50 mil habitantes | ✘ **Corregido** | El documento 2025 no fija ese umbral. Cruzando las 99 con el Censo 2024: están todas las de 50 mil o más y 9 más chicas, la menor Chillán Viejo (32.688). |
+| ICVU 2024: salud y medioambiente es la dimensión peor evaluada (64 % en medio bajo o bajo) | **Retirado del pitch** | El PDF 2024 no se puede leer como texto y el informe 2025 no lo dice. |
 
 ## 5. Lo que no tenemos
 
 **Del ICVU:**
 - **Puntajes por dimensión de cada comuna.** Los PDF publicados traen el nivel general y flechas de cambio por dimensión, pero las flechas son imágenes. Solo se usa el nivel general 2015 y 2025.
-- **Comunas de menos de 50 mil habitantes** (247 de 346): el ICVU no las cubre. La búsqueda lo dice y propone pedir los indicadores SIEDU al INE.
+- **Las 247 comunas fuera del ICVU** (todas de menos de 50 mil habitantes): el índice no las cubre. La búsqueda lo dice y propone pedir los indicadores SIEDU al INE.
 
 **Del índice comparativo:**
 - **Dimensiones que no mide:** empleo e ingresos (CASEN), negocios (SII) y vivienda (hacinamiento y calidad de la construcción). Son las que más pesan en las discrepancias con el ICVU.

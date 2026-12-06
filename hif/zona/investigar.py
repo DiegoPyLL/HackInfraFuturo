@@ -223,17 +223,25 @@ def _verificar_puntos(puntos: Any, registro: Registro) -> tuple[list[dict], list
     return buenos, fallas
 
 
+# Lo que ve la persona cuando no hay explicación. El motivo técnico va solo al log: es para el equipo.
+SIN_EXPLICACION = ("La explicación en lenguaje simple no está disponible ahora. "
+                   "La ficha de abajo trae los datos, cada uno con su fuente.")
+
+
 def explicar(c: Clasificacion, ficha: Ficha, uso: llm.Uso | None = None) -> dict[str, Any]:
     if not llm.disponible():
-        return {"disponible": False, "motivo": "Falta MISTRAL_API_KEY en .env: la ficha sale igual, sin la explicación."}
+        log.warning("Falta MISTRAL_API_KEY en .env: la ficha sale igual, sin la explicación.")
+        return {"disponible": False, "motivo": SIN_EXPLICACION}
     registro = Registro()
     for f in ficha.fuentes():
         registro.agregar(f)
+    # «Quilicura cerca del aeropuerto»: el modelo debe saber que el punto se infirió y cómo.
+    ubicacion = f"Cómo ubicamos el lugar: {_limpiar(ficha.lugar.nota)}\n" if ficha.lugar.nota else ""
     entrada = (f"<consulta>\n{_limpiar(c.pregunta)}\n</consulta>\n"
                f"Tipo: {c.tipo} · Perfil: {c.perfil} · Lente: {lentes.LENTES.get(c.lente, {}).get('nombre', c.lente)}"
                f" · Lugar: {ficha.lugar.nombre} ({ficha.lugar.alcance}), comuna de "
-               f"{ficha.lugar.comuna}, {ficha.lugar.region_nombre} · Hoy: {date.today().isoformat()}\n\n"
-               f"{_documentos(ficha)}")
+               f"{ficha.lugar.comuna}, {ficha.lugar.region_nombre} · Hoy: {date.today().isoformat()}\n"
+               f"{ubicacion}\n{_documentos(ficha)}")
     sistema = PROMPT_EXPLICAR.read_text(encoding="utf-8") + _perfil_prompt(c.perfil)
     datos = llm.json_chat(sistema, entrada, uso=uso, nombre="explicar")
     puntos, fallas = _verificar_puntos(datos.get("puntos"), registro)
@@ -349,7 +357,8 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
     try:
         respuesta = explicar(c, ficha, uso)
     except (ServiceError, ValueError, KeyError) as exc:
-        respuesta = {"disponible": False, "motivo": f"La explicación no se pudo generar ({exc}). La ficha sigue válida."}
+        log.warning("La explicación no se pudo generar (%s). La ficha sigue válida.", exc)
+        respuesta = {"disponible": False, "motivo": SIN_EXPLICACION}
     yield _evento("respuesta", **respuesta)
     yield _evento("fin", segundos=round(time.monotonic() - t0, 1), uso=asdict(uso))
 

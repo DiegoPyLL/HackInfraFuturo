@@ -46,6 +46,7 @@ ESPERA_HERRAMIENTA = 20
 # Turnos (por defecto ElevenLabs re-engancha a los 7 s de silencio y corta la conversación a los 10 min).
 TURNO = {
     "turn_timeout": 30,  # s: el máximo documentado; con 7 hablaba sola en cada silencio
+    "silence_end_call_timeout": -1,  # el silencio no corta la llamada (la pantalla además evita que hable sola)
     "turn_eagerness": "patient",  # deja terminar la idea antes de responder
     "soft_timeout_config": {"timeout_seconds": -1},  # sin muletillas («Hhmmmm...yeah.») mientras piensa
     # un «ajá» mientras el agente habla no lo corta (coincidencia exacta: «sí, pero…» sí interrumpe)
