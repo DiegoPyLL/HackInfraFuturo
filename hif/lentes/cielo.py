@@ -268,7 +268,7 @@ def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = Tr
     c = centro(sitio)
     salida = comun | {"lugar": lugar, "lente": sitio.get("lente"), "proyecto": sitio.get("proyecto"),
                       "certeza_poligono": sitio.get("certeza_poligono"), "origen_poligono": sitio.get("origen_poligono"),
-                      "centro": {"lat": c[0], "lon": c[1]} if c else None}
+                      "centro": {"lat": c[0], "lon": c[1]} if c else None, "poligono": sitio.get("poligono")}
     resultado_json = carpeta / "resultado.json"
     r, vieja = None, False
     if resultado_json.exists():
