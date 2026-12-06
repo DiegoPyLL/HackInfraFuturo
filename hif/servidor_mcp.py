@@ -388,7 +388,7 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio: 
 
 @servidor.tool()
 def investigar_zona(pregunta: str, lugar: str = "", perfil: str = "") -> dict[str, Any]:
-    """Full zone investigation in the Chile Claro chatbot contract. / Investigación completa de una zona.
+    """Full zone investigation in the «Lo que viene» chat contract. / Investigación completa de una zona.
 
     perfil: vecino | municipio | profesional (or busco_vivir, vivo_aqui, trabajo_aqui, construyo). Uses Mistral for
     classification and the plain-language answer; every citation is verified by code against the collected data.

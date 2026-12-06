@@ -1,4 +1,4 @@
-# Chatbot «Chile Claro»
+# Chat «Lo que viene»
 
 Interfaz de chat inspirada en America.gov: una portada con una sola pregunta y, al enviarla, una conversación con la barra de chat fija abajo. Responde con el agente de normativa (`hif.agente`), que verifica cada cita contra el texto oficial.
 
@@ -70,5 +70,5 @@ Hoy el agente real devuelve `respuesta`, `citas`, `advertencias` y `fuentes`. `m
 
 - Cada pregunta va sola: el agente todavía no recibe el historial de la conversación.
 - El mapa y las teselas vienen de internet (unpkg y OpenStreetMap). Sin red, la tarjeta del mapa avisa y el resto funciona.
-- El nombre «Chile Claro» es provisorio: está en `index.html` y en `app.js`.
+- Antes se llamó «Chile Claro». El nombre está en `index.html`, `calle.html` y `app.js` (#72).
 - No usa colores, escudos ni marcas del Gobierno de Chile, y la barra superior avisa que no es un sitio oficial.
