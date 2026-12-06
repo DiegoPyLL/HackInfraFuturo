@@ -155,7 +155,7 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
         proyectos["capas"].append(calle.capa_reportes({**todos, "reportes": todos["reportes"][:MAX_REPORTES_MAPA]}))
     reportes = {**todos, "radio_m": radio_reportes, "reportes": todos["reportes"][:MAX_REPORTES]}
     return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa, "afectacion": aire,
-            "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
+            "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"], perfil=c.perfil, datos=datos),
             "reportes_vecinos": reportes,
             "cielo": _cielo(proyectos["precarga"], lugar, radio)}
 

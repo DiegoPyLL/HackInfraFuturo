@@ -89,7 +89,8 @@ def _herramientas() -> list[dict[str, Any]]:
         _herramienta(
             "anotar_hallazgo",
             ("Anota algo concreto que la persona declaró haber encontrado o vivido: una servidumbre en "
-             "la escritura, una empresa que contamina, el aire, el agua, una obra, un riesgo. "
+             "la escritura, una empresa que contamina, el aire, el agua, el alcantarillado, ruido, luz de noche, "
+             "una obra, un riesgo (quebrada, tsunami, volcán), la seguridad. "
              "Devuelve a quién acudir. Un hallazgo por llamada."),
             {
                 "type": "object", "required": ["tipo", "descripcion"],
