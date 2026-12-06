@@ -223,3 +223,21 @@ def test_demo_agua_es_la_cuarta_pregunta(tmp_path):
     r = demo.respuestas(destino, 2026)
     assert len(r) == 4 and r[3]["pregunta"] == demo.PREGUNTA_AGUA
     assert "9,6 l/s" in r[3]["texto"] and "subterránea" in r[3]["texto"] and "Sanitaria X" in r[3]["texto"]
+
+
+def test_relaves_en_el_geojson_sin_pisar_el_tipo_ni_duplicar(tmp_path):
+    destino = tmp_path / "out"
+    precarga.escribir(destino, "mejillones", "Mejillones", SEIA, _csvs(tmp_path))
+    geo_ruta = destino / "proyectos.geojson"
+    geo = json.loads(geo_ruta.read_text(encoding="utf-8"))
+    geo["features"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [-70.3, -22.7]},
+                            "properties": {"tipo": "TRANQUE DE RELAVE", "origen_ubicacion": "Catastro de relaves 2026 (WGS84)"}})
+    geo_ruta.write_text(json.dumps(geo), encoding="utf-8")  # así quedó con el error de antes
+    datos = {"en_comuna": 1, "radio_km": 25, "por_estado": {"INACTIVO": 1}, "depositos": [
+        {"id": 1, "instalacion": "MICHILLA", "empresa": "MINERA", "tipo_deposito": "TRANQUE DE RELAVE",
+         "estado": "INACTIVO", "comuna": "Mejillones", "en_comuna": True, "tonelaje_autorizado_t": 1,
+         "lat": -22.74, "lon": -70.29, "certeza": "✔"}]}
+    for _ in range(2):
+        precarga.escribir_relaves(destino, datos)
+    tipos = [f["properties"]["tipo"] for f in json.loads(geo_ruta.read_text(encoding="utf-8"))["features"]]
+    assert tipos.count("deposito_relaves") == 1 and "TRANQUE DE RELAVE" not in tipos
