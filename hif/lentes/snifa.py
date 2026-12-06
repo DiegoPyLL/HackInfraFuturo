@@ -36,7 +36,10 @@ def _con_reintentos(scrape: Callable[[str], dict], url: str, intentos: int = 5) 
         try:
             return scrape(url)
         except Exception as e:  # hif.http.ServiceError trae status; otros clientes, solo el texto
-            if getattr(e, "status", None) != 429 and "429" not in str(e) or n == intentos - 1:
+            # 429 (límite de lecturas) o una lectura que no respondió a tiempo: se reintenta
+            espera = getattr(e, "status", None) == 429 or "429" in str(e)
+            lenta = "Timeout" in type(e).__name__ or "timed out" in str(e).lower()
+            if not (espera or lenta) or n == intentos - 1:
                 raise
             m = re.search(r"retry after (\d+)s", str(e))
             time.sleep(int(m.group(1)) + 1 if m else 20)
