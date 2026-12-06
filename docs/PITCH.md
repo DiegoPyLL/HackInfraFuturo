@@ -19,6 +19,8 @@ Las láminas [pitch-laminas.html](pitch-laminas.html) ([PDF](pitch-laminas.pdf))
 
 El flujo va en vivo: con `--demo`, el servidor responde cada una de las cinco preguntas del guion en menos de 0,1 s (medido el 6-dic). En el navegador, las teclas 1, 2 y 3 saltan al comienzo de cada bloque y N muestra las notas del orador. Si el chat funciona, después de la lámina 4 se salta con la tecla 3.
 
+Si se edita el HTML, el PDF se regenera con `uv run --with playwright python scripts/laminas_pdf.py`, que también avisa si algo se sale de su lámina (`--capturas <carpeta>` guarda un PNG por lámina).
+
 ## La frase
 
 **«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta en un chat con mapa, con la fuente de cada número.»**
