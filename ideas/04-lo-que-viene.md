@@ -16,13 +16,15 @@
 
 No son tres productos. Es **un motor con tres lentes**: cambian las fuentes, las capas del mapa y los indicadores; el flujo, la interfaz y las garantías son los mismos.
 
+**Relación con el [plan maestro de PropIA](03-propia.md):** PropIA es el motor (un agente para todo Chile, con registro de fuentes y certeza ✔ ≈ ?). Lo que viene son tres lentes de ese motor para la demo. La pregunta «¿qué viene y cómo me cambia la vida?» es una de las dudas de PropIA, llevada a la industria y al mar, donde el riesgo no es solo urbanístico.
+
 ## Qué toma de cada idea del equipo
 
 | Idea | Autor | Qué se lleva al mashup | Qué se deja |
 |---|---|---|---|
 | **Ficha Territorial** | Rodrigo | La **base**: chatbot al estilo America.gov, mapa y ficha **dentro de la respuesta**, organismo responsable por dato, citas verificadas con chile-law, «¿A quién le pregunto?» | Plusvalía y SUBTEL quedan como tarjetas opcionales de la lente Ciudad |
 | **Carga de Barrio** | Rodrigo | El **efecto acumulado**: sumar todos los proyectos y mostrar en cuál se cruza la línea, con estándares **SIEDU** | Isócronas a pie (si no alcanza el tiempo, radio fijo) |
-| **PropIA** | Diego | El **perfil por entrevista** (¿vives, compras, inviertes?) que prioriza lo que importa a cada uno, y **Estación Central** como comuna de la demo urbana (PRC nuevo, 12 pisos, norma en litigio en el TC) | La búsqueda de propiedades para comprar |
+| **PropIA · plan maestro** | Diego | El **motor para todo Chile**: el agente elige las fuentes según el lugar, con un **registro de fuentes** (sumar un territorio es agregar una fila) y **niveles de certeza ✔ ≈ ?** («sin dato» nunca es «sin riesgo»). Los **perfiles** (busco dónde vivir · vivo aquí · construyo o invierto · municipio), **«A mí me pasa»**, **«Vigilar esta cuadra»** y el agente que muestra en vivo qué fuente revisa. La sección **«¿Es un lugar seguro?»** con las áreas de riesgo de GeoIDE (✔ probado en Antofagasta). **Estación Central** como demo urbana | El mapa de la comuna por perfil y la contaminación visual (los recorta el mismo plan maestro) |
 | **¿Y mi obra?** | Jorge | **Papel, Calle y Cielo**: (1) BIP + Mercado Público para las obras públicas de la zona; (2) **reportes de vecinos por voz** en el mapa; (3) **Sentinel-2 antes y después**, que en minería y salmoneras vale aún más. El **semáforo con nivel de confianza** | El seguimiento del atraso de cada obra como producto central (queda como capa de la lente Ciudad) |
 | **Letrero Claro** | Rodrigo | La **foto como entrada**: sacarle foto al letrero de una obra o al cartel de una concesión y que el chat la reconozca | La firma colectiva (queda como borrador de observación o reclamo) |
 | **Flujo ideal (#9)** | Equipo | Agente de contexto que pregunta cuando falta información, investigador que guarda lo que encuentra, **secretario por voz** que narra los hallazgos (ElevenLabs) | El grafo de investigación completo (roadmap) |
@@ -54,7 +56,14 @@ No son tres productos. Es **un motor con tres lentes**: cambian las fuentes, las
 | **Trabajo** | Comercio local | Empleo comprometido en la RCA | Pesca artesanal (registro de SERNAPESCA) vs. empleo salmonero |
 | **Fiscalización** | Contraloría y fallos (Croma) | Sanciones y procedimientos SMA | Sanciones SMA, antibióticos y mortalidades (SERNAPESCA) |
 
-Cada celda muestra **valor, estándar o norma de referencia, fuente, fecha y organismo responsable**. Si un dato no existe, se dice y se ofrece la solicitud de transparencia.
+Cada celda muestra **valor, estándar o norma de referencia, fuente, fecha, organismo responsable y nivel de certeza** (de PropIA):
+- ✔ dato oficial del punto y vigente;
+- ≈ aproximado: zona general, capa más vieja que el último plan conocido o valor leído de un PDF;
+- ? no hay dato público; se ofrece la solicitud de transparencia.
+
+Hay una fila más, **Riesgos del lugar**: áreas de riesgo del plan regulador (GeoIDE, 16 regiones), tsunami en la costa (SHOA) y remoción en masa (SERNAGEOMIN). Pesa en las tres lentes: quebradas en Antofagasta y tsunami en Mejillones y Chiloé.
+
+**Lo que sigue después de la respuesta** (de PropIA): «A mí me pasa» (el vecino marca cómo lo afecta, con QR) y «Vigilar esta cuadra» (aviso si aparece un proyecto nuevo, una sanción o un cambio del plan; reutiliza la vigilancia diaria de leyes).
 
 ### Escenarios, no predicciones
 
@@ -71,7 +80,7 @@ La proyección se muestra como **Hoy → Con lo aprobado → Con todo lo en trá
 | Todas | **BIP + Mercado Público** (idea de Jorge) | Obras públicas de la zona y sus licitaciones | Ticket de Mercado Público por pedir (Clave Única) |
 | Todas | **Sentinel-2** (Copernicus) | Imagen antes y después de 1 sitio por lente | Extra; preparar de antemano |
 | Ciudad | **INE** permisos de edificación georreferenciados | Edificios que vienen | Por verificar |
-| Ciudad | **GeoIDE MINVU** PRMS | Zona del plan en un punto | ✔ Probado |
+| Todas | **GeoIDE MINVU** (`IPT`, 76 servicios) | PRC de las 16 regiones, PRI, metropolitanos, límites urbanos, **áreas de riesgo** | ✔ Probado por Diego. Ojo: en Estación Central la capa cita el Decreto 301 de 1993, no el PRC de 2025 → ≈ y se dice |
 | Ciudad | **Croma · Red Movilidad** | Paraderos y recorridos | ✔ Probado |
 | Ciudad | **SIEDU**, OSM, MINEDUC, DEIS | Estándares, áreas verdes, colegios, salud | Por verificar |
 | Industria | **SINCA** (MMA) | Calidad del aire por estación | Por verificar que haya estación en Mejillones |
