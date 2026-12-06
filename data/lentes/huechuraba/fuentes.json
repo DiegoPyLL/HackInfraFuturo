@@ -1,0 +1,76 @@
+[
+ {
+  "id": "seia",
+  "nombre": "SEIA · buscador de proyectos (https://seia.sea.gob.cl/busqueda/buscarProyecto.php)",
+  "leido": "2026-12-06",
+  "registros": 262
+ },
+ {
+  "id": "sma",
+  "nombre": "SMA · SNIFA datos abiertos (https://snifa.sma.gob.cl/DatosAbiertos)",
+  "leido": "2026-12-06",
+  "registros": {
+   "UF_Instrumentos": 112,
+   "Sancionatorios": 13,
+   "Fiscalizaciones": 45
+  }
+ },
+ {
+  "id": "sinca",
+  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
+  "leido": "2026-12-06",
+  "archivo": "aire.json",
+  "registros": {
+   "Quilicura": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D30",
+   "Cerro Navia": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D18"
+  }
+ },
+ {
+  "id": "censo2024",
+  "nombre": "INE · Censo de Población y Vivienda 2024, tabulados (https://censo2024.ine.gob.cl/estadisticas/)",
+  "leido": "2026-12-06",
+  "archivo": "censo.json",
+  "registros": [
+   "D1.2 2. Población censada por sexo y razón hombre-mujer, según comuna.",
+   "D1.4 4. Población censada por sexo y razón hombre-mujer, según grupos de edad quinquenal y comuna.",
+   "V1.2 2. Viviendas particulares y colectivas censadas, según comuna.",
+   "V1.4 4. Viviendas particulares censadas por estado de ocupación, según comuna.",
+   "V1.6 6. Hogares censados y promedio de personas por hogar, según comuna."
+  ]
+ },
+ {
+  "id": "relaves",
+  "nombre": "SERNAGEOMIN · Catastro Nacional de Depósitos de Relaves 2026 (https://www.sernageomin.cl/catastro-relaves.html)",
+  "leido": "2026-12-06",
+  "archivo": "relaves.json",
+  "registros": 0
+ },
+ {
+  "id": "dga",
+  "nombre": "DGA · Derechos de aprovechamiento de aguas concedidos (https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/)",
+  "leido": "2026-12-06",
+  "archivo": "agua.json",
+  "registros": 96
+ },
+ {
+  "id": "data_centers",
+  "nombre": "SEIA · data centers de la comuna, con RCA de cada ficha (https://seia.sea.gob.cl/busqueda/buscarProyecto.php)",
+  "leido": "2026-12-06",
+  "archivo": "data_centers.json",
+  "registros": 2
+ },
+ {
+  "id": "dga_escasez",
+  "nombre": "DGA · Planilla decretos zonas de escasez hídrica 2008–2026, versión 04-09-2026 (https://dga.mop.gob.cl/uploads/sites/13/2024/07/Decretos_zonas_escasez_historico_04-09-2026.xls)",
+  "leido": "2026-12-06",
+  "archivo": "data_centers.json",
+  "registros": 0
+ },
+ {
+  "id": "ds38",
+  "nombre": "Ley Chile · DS 38/2011 del Ministerio del Medio Ambiente, norma de emisión de ruidos generados por fuentes que indica (https://www.bcn.cl/leychile/navegar?idNorma=1040928)",
+  "leido": "2026-12-06",
+  "archivo": "data_centers.json",
+  "registros": 1
+ }
+]

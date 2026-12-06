@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "punta-arenas",
+  "caja": [
+   -71.0934,
+   -53.3758,
+   -70.756,
+   -52.9391
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98306256,
+     -53.28226311
+    ]
+   },
+   "properties": {
+    "id": "dga:12585001",
+    "red": "DGA",
+    "cod_bna": "12585001",
+    "nombre": "Rio Tres Brazos Antes Bt. Sendos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punta Arenas",
+    "vigente": true,
+    "desde": "1899-12-31",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas Orientales de la Peninsula Brunswick",
+    "actualizado": "2022-07-01",
+    "lat": -53.28226311,
+    "lon": -70.98306256,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96294058,
+     -53.23010037
+    ]
+   },
+   "properties": {
+    "id": "dga:12585002",
+    "red": "DGA",
+    "cod_bna": "12585002",
+    "nombre": "Rio Legnadura Antes Bt Sendos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punta Arenas",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas Orientales de la Peninsula Brunswick",
+    "actualizado": "2022-07-01",
+    "lat": -53.23010037,
+    "lon": -70.96294058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98819148,
+     -53.14155515
+    ]
+   },
+   "properties": {
+    "id": "dga:12586001",
+    "red": "DGA",
+    "cod_bna": "12586001",
+    "nombre": "Rio Las Minas En Bt. Sendos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punta Arenas",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas Orientales de la Peninsula Brunswick",
+    "actualizado": "2022-07-01",
+    "lat": -53.14155515,
+    "lon": -70.98819148,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.89216577,
+     -53.1622341
+    ]
+   },
+   "properties": {
+    "id": "dga:12586002",
+    "red": "DGA",
+    "cod_bna": "12586002",
+    "nombre": "Rio Las Minas En Desembocadura (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punta Arenas",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas Orientales de la Peninsula Brunswick",
+    "actualizado": "2022-07-01",
+    "lat": -53.1622341,
+    "lon": -70.89216577,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.93894765,
+     -53.12648089
+    ]
+   },
+   "properties": {
+    "id": "dga:12586003",
+    "red": "DGA",
+    "cod_bna": "12586003",
+    "nombre": "Estero Llau-Llau Antes Bt. Esmag (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punta Arenas",
+    "vigente": true,
+    "desde": "1997-03-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas Orientales de la Peninsula Brunswick",
+    "actualizado": "2022-07-01",
+    "lat": -53.12648089,
+    "lon": -70.93894765,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87452217,
+     -53.11504298
+    ]
+   },
+   "properties": {
+    "id": "dga:12586008",
+    "red": "DGA",
+    "cod_bna": "12586008",
+    "nombre": "Estero Llau-Llau En Desembocadura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punta Arenas",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas Orientales de la Peninsula Brunswick",
+    "actualizado": "2022-07-01",
+    "lat": -53.11504298,
+    "lon": -70.87452217,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}
