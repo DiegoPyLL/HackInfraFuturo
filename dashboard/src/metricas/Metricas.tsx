@@ -42,23 +42,29 @@ const datosCerteza = (c: Certeza) => c.verificado + c.aproximado + c.sin_confirm
 /** Una fila por región o ciudad, con la suma de sus comunas. */
 interface Grupo {
   nombre: string; comunas: number; poblacion: number; acciones_abiertas: number; en_calificacion: number;
-  sancionatorios_en_curso: number; seia_proyectos: number; sancionatorios: number; multa_uta: number; certeza: Certeza;
+  sancionatorios_en_curso: number; seia_proyectos: number; seia_aprobados: number; sancionatorios: number;
+  sma_unidades: number; multa_uta: number; certeza: Certeza;
 }
 function agrupar(filas: Lente[], clave: "region" | "ciudad"): Grupo[] {
   const salida = new Map<string, Grupo>();
   for (const l of filas) {
     const g = salida.get(l[clave]) ?? { nombre: l[clave], comunas: 0, poblacion: 0, acciones_abiertas: 0, en_calificacion: 0,
-      sancionatorios_en_curso: 0, seia_proyectos: 0, sancionatorios: 0, multa_uta: 0,
+      sancionatorios_en_curso: 0, seia_proyectos: 0, seia_aprobados: 0, sancionatorios: 0, sma_unidades: 0, multa_uta: 0,
       certeza: { verificado: 0, aproximado: 0, sin_confirmar: 0 } };
     g.comunas += 1; g.poblacion += l.poblacion; g.acciones_abiertas += l.acciones_abiertas;
     g.en_calificacion += l.en_calificacion; g.sancionatorios_en_curso += l.sancionatorios_en_curso;
-    g.seia_proyectos += l.seia_proyectos; g.sancionatorios += l.sancionatorios; g.multa_uta += l.multa_uta;
+    g.seia_proyectos += l.seia_proyectos; g.seia_aprobados += l.seia_aprobados; g.sancionatorios += l.sancionatorios;
+    g.sma_unidades += l.sma_unidades; g.multa_uta += l.multa_uta;
     g.certeza.verificado += l.certeza.verificado; g.certeza.aproximado += l.certeza.aproximado;
     g.certeza.sin_confirmar += l.certeza.sin_confirmar;
     salida.set(l[clave], g);
   }
   return [...salida.values()];
 }
+
+/** Tasa por cada `base` habitantes, con un decimal si es chica. */
+const tasa = (x: number, poblacion: number, base: number) => (poblacion ? Math.round((x / poblacion) * base * 10) / 10 : 0);
+const decimal = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 1 });
 
 /** «SEIA · buscador de proyectos (https://…)» ▶ «SEIA · buscador de proyectos». */
 const sinUrl = (t: string) => t.replace(/\s*\(https?:[^)]*\)/g, "").replace(/\s*\([^)]*https?:[^)]*\)/g, "");
@@ -198,6 +204,21 @@ export function Metricas() {
             <TablaGrupos grupos={ciudades} titulo="Ciudad" />
           </Seccion>
 
+          <Seccion titulo="Cómo se reparte" nota="Qué parte del total pone cada región. Se muestran las 4 más grandes; el resto va en «Otras». Para comparar regiones entre sí, mejor las barras de arriba.">
+            <div className="met-donas">
+              <Dona titulo="Personas que viven ahí" unidad="habitantes" partes={regiones.map((g) => ({ nombre: g.nombre, valor: g.poblacion }))} />
+              <Dona titulo="Acciones abiertas" unidad="acciones" partes={regiones.map((g) => ({ nombre: g.nombre, valor: g.acciones_abiertas }))} />
+              <Dona titulo="Multas de la SMA" unidad="UTA" partes={regiones.map((g) => ({ nombre: g.nombre, valor: g.multa_uta }))} />
+              <Dona titulo="Proyectos del SEIA por estado" unidad="proyectos" otras="Otros estados"
+                    partes={Object.entries(filas.reduce<Record<string, number>>((s, l) => {
+                      for (const [k, v] of Object.entries(l.seia_por_estado)) s[k] = (s[k] ?? 0) + v;
+                      return s;
+                    }, {})).map(([nombre, valor]) => ({ nombre, valor }))} />
+            </div>
+          </Seccion>
+
+          <PorHabitante regiones={regiones} ciudades={ciudades} filas={filas} />
+
           <Verificacion filas={filas} regiones={regiones} pruebas={datos.pruebas} />
 
           <Seccion titulo="Fuentes oficiales" nota="Cada fuente, en cuántas comunas está precargada y cuántos registros se leyeron (todas las comunas).">
@@ -229,6 +250,93 @@ export function Metricas() {
 }
 
 // ---------- piezas ----------
+
+interface Parte { nombre: string; valor: number }
+const SLOTS = 4; // 4 con nombre + «Otras»: validado con la skill dataviz (claro y oscuro, también el cierre de la dona)
+
+/** Dona de una sola distribución: las 4 partes más grandes y el resto en «Otras». Leyenda con nombre, valor y %,
+ *  así el color nunca es la única pista. Al pasar el mouse (o con el teclado en la leyenda) se destaca una parte. */
+function Dona({ titulo, unidad, partes, otras = "Otras" }: { titulo: string; unidad: string; partes: Parte[]; otras?: string }) {
+  const [activa, setActiva] = useState<string>();
+  const orden = partes.filter((x) => x.valor > 0).sort((a, b) => b.valor - a.valor);
+  const total = orden.reduce((s, x) => s + x.valor, 0);
+  const visibles: (Parte & { clase: string })[] = orden.slice(0, SLOTS).map((x, i) => ({ ...x, clase: `met-cat-${i + 1}` }));
+  const resto = orden.slice(SLOTS);
+  if (resto.length) visibles.push({ nombre: resto.length === 1 ? resto[0].nombre : `${otras} (${resto.length})`,
+                                    valor: resto.reduce((s, x) => s + x.valor, 0), clase: "met-cat-otras" });
+  const R = 52, C = 2 * Math.PI * R, HUECO = visibles.length > 1 ? 2 : 0;
+  let acumulado = 0;
+  const foco = visibles.find((x) => x.nombre === activa);
+  return (
+    <figure className="met-dona">
+      <figcaption>{titulo} <small>({unidad})</small></figcaption>
+      {total === 0 ? <p className="met-nota">Sin datos en este grupo.</p> : (
+        <div className="met-dona-cuerpo">
+          <svg viewBox="0 0 140 140" role="img" aria-label={`${titulo}: ${visibles.map((x) => `${x.nombre} ${pct(x.valor, total)}%`).join(", ")}`}
+               onMouseLeave={() => setActiva(undefined)}>
+            <g transform="rotate(-90 70 70)">
+              {visibles.map((x) => {
+                const largo = (x.valor / total) * C;
+                const arco = <circle key={x.nombre} className={`met-dona-arco ${x.clase}${activa && activa !== x.nombre ? " tenue" : ""}`}
+                                     cx="70" cy="70" r={R} strokeDasharray={`${Math.max(0.5, largo - HUECO)} ${C}`}
+                                     strokeDashoffset={-acumulado} onMouseEnter={() => setActiva(x.nombre)} />;
+                acumulado += largo;
+                return arco;
+              })}
+            </g>
+            <text x="70" y="66" className="met-dona-centro">{foco ? `${pct(foco.valor, total)}%` : corto(total)}</text>
+            <text x="70" y="84" className="met-dona-sub">{foco ? foco.nombre.slice(0, 18) : "total"}</text>
+          </svg>
+          <ul className="met-leyenda">
+            {visibles.map((x) => (
+              <li key={x.nombre} tabIndex={0} className={activa === x.nombre ? "activa" : ""}
+                  onMouseEnter={() => setActiva(x.nombre)} onMouseLeave={() => setActiva(undefined)}
+                  onFocus={() => setActiva(x.nombre)} onBlur={() => setActiva(undefined)}>
+                <span className={`met-muestra ${x.clase}`} aria-hidden="true" />
+                <span className="met-leyenda-nombre">{x.nombre}</span>
+                <span className="met-leyenda-valor">{pct(x.valor, total)}% <small>· {corto(x.valor)}</small></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </figure>
+  );
+}
+
+/** Métricas realistas: por habitante y como tasa, para comparar una región chica con la Metropolitana. */
+function PorHabitante({ regiones, ciudades, filas }: { regiones: Grupo[]; ciudades: Grupo[]; filas: Lente[] }) {
+  const pob = suma(filas, "poblacion");
+  const total = { acciones: suma(filas, "acciones_abiertas"), proyectos: suma(filas, "seia_proyectos"),
+                  aprobados: suma(filas, "seia_aprobados"), multas: suma(filas, "multa_uta"),
+                  sancionatorios: suma(filas, "sancionatorios"), unidades: suma(filas, "sma_unidades") };
+  const fila = (g: Grupo, valor: number, extra: string): Fila => ({ id: g.nombre, etiqueta: g.nombre, valor,
+    detalle: [extra, `${n(g.comunas)} ${g.comunas === 1 ? "comuna" : "comunas"} · ${corto(g.poblacion)} habitantes`] });
+  return (
+    <Seccion titulo="En proporción a la población"
+             nota="Los totales favorecen a la región más poblada. Estas tasas comparan en igualdad: por habitante o por unidad fiscalizada. Ojo: la población es la de las comunas precargadas de cada región, no la de toda la región.">
+      <div className="met-tiles">
+        <Tile etiqueta="Acciones abiertas por 100 mil hab." valor={decimal.format(tasa(total.acciones, pob, 1e5))} destacado
+              detalle={`${n(total.acciones)} acciones · ${corto(pob)} habitantes`} />
+        <Tile etiqueta="Proyectos SEIA por 10 mil hab." valor={decimal.format(tasa(total.proyectos, pob, 1e4))}
+              detalle={`${pct(total.aprobados, total.proyectos)}% aprobados`} />
+        <Tile etiqueta="Multas por 10 mil hab." valor={`${decimal.format(tasa(total.multas, pob, 1e4))} UTA`} detalle="lo cursado por la SMA" />
+        <Tile etiqueta="Sancionatorios por 100 unidades SMA" valor={decimal.format(tasa(total.sancionatorios, total.unidades, 100))}
+              detalle={`${n(total.sancionatorios)} procesos en ${n(total.unidades)} unidades`} />
+      </div>
+      <div className="met-dos">
+        <Barras titulo="Acciones abiertas por 100 mil habitantes, por región" unidad="por 100 mil hab." todas
+                filas={regiones.map((g) => fila(g, tasa(g.acciones_abiertas, g.poblacion, 1e5), `${n(g.acciones_abiertas)} acciones abiertas`))} />
+        <Barras titulo="Multas por 10 mil habitantes, por región" unidad="UTA por 10 mil hab." todas
+                filas={regiones.map((g) => fila(g, tasa(g.multa_uta, g.poblacion, 1e4), `${n(g.multa_uta)} UTA en total`))} />
+        <Barras titulo="Sancionatorios por cada 100 unidades fiscalizables, por región" unidad="por 100 unidades" todas
+                filas={regiones.map((g) => fila(g, tasa(g.sancionatorios, g.sma_unidades, 100), `${n(g.sancionatorios)} procesos en ${n(g.sma_unidades)} unidades`))} />
+        <Barras titulo="Proyectos SEIA por 10 mil habitantes, por ciudad" unidad="por 10 mil hab."
+                filas={ciudades.map((g) => fila(g, tasa(g.seia_proyectos, g.poblacion, 1e4), `${n(g.seia_proyectos)} proyectos · ${pct(g.seia_aprobados, g.seia_proyectos)}% aprobados`))} />
+      </div>
+    </Seccion>
+  );
+}
 
 function filaGrupo(g: Grupo, valor: number): Fila {
   return { id: g.nombre, etiqueta: g.nombre, valor, detalle: [
@@ -362,7 +470,7 @@ function Barras({ titulo, unidad, filas, todas: siempreTodas, orden: modo }: { t
             <span className="met-barra-nombre">{f.etiqueta}</span>
             <span className="met-barra-pista">
               <span className="met-barra" style={{ width: `${(f.valor / max) * 100}%` }} />
-              <span className="met-barra-valor">{corto(f.valor)}</span>
+              <span className="met-barra-valor">{Number.isInteger(f.valor) ? corto(f.valor) : decimal.format(f.valor)}</span>
             </span>
           </li>
         ))}
@@ -375,7 +483,7 @@ function Barras({ titulo, unidad, filas, todas: siempreTodas, orden: modo }: { t
       {tip && (
         <div className="met-tip" role="tooltip" style={{ left: tip.x, top: tip.y }}>
           <strong>{tip.f.etiqueta}</strong>
-          <span>{n(tip.f.valor)} {unidad}</span>
+          <span>{Number.isInteger(tip.f.valor) ? n(tip.f.valor) : decimal.format(tip.f.valor)} {unidad}</span>
           {tip.f.detalle.map((d) => <small key={d}>{d}</small>)}
         </div>
       )}
