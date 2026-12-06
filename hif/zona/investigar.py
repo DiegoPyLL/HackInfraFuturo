@@ -235,11 +235,13 @@ def explicar(c: Clasificacion, ficha: Ficha, uso: llm.Uso | None = None) -> dict
     registro = Registro()
     for f in ficha.fuentes():
         registro.agregar(f)
+    # «Quilicura cerca del aeropuerto»: el modelo debe saber que el punto se infirió y cómo.
+    ubicacion = f"Cómo ubicamos el lugar: {_limpiar(ficha.lugar.nota)}\n" if ficha.lugar.nota else ""
     entrada = (f"<consulta>\n{_limpiar(c.pregunta)}\n</consulta>\n"
                f"Tipo: {c.tipo} · Perfil: {c.perfil} · Lente: {lentes.LENTES.get(c.lente, {}).get('nombre', c.lente)}"
                f" · Lugar: {ficha.lugar.nombre} ({ficha.lugar.alcance}), comuna de "
-               f"{ficha.lugar.comuna}, {ficha.lugar.region_nombre} · Hoy: {date.today().isoformat()}\n\n"
-               f"{_documentos(ficha)}")
+               f"{ficha.lugar.comuna}, {ficha.lugar.region_nombre} · Hoy: {date.today().isoformat()}\n"
+               f"{ubicacion}\n{_documentos(ficha)}")
     sistema = PROMPT_EXPLICAR.read_text(encoding="utf-8") + _perfil_prompt(c.perfil)
     datos = llm.json_chat(sistema, entrada, uso=uso, nombre="explicar")
     puntos, fallas = _verificar_puntos(datos.get("puntos"), registro)

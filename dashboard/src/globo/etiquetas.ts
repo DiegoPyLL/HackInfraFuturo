@@ -30,7 +30,8 @@ export function ordenarEtiquetas(v: Viewer): boolean {
   const candidatas: { ent: Entity; prioridad: number; distancia: number; caja: Caja }[] = [];
   for (let i = 0; i < v.dataSources.length; i++) {
     const ds = v.dataSources.get(i);
-    const prioridad = PRIORIDAD[ds.name] ?? (ds.name.startsWith("capa:") ? 1 : undefined);
+    const nombre = ds.name ?? ""; // hay fuentes sin nombre (p. ej. un GeoJsonDataSource creado sin él)
+    const prioridad = PRIORIDAD[nombre] ?? (nombre.startsWith("capa:") ? 1 : undefined);
     if (prioridad === undefined || !ds.show) continue;
     for (const ent of ds.entities.values) {
       const etiqueta = ent.label;

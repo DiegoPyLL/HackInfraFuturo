@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import Path
 
 from hif.http import ServiceError
-from hif.zona import lentes, llm, territorio
+from hif.zona import lentes, llm, referencia, territorio
 from hif.zona.tipos import LENTES, PERFILES, TIPOS, Clasificacion
 
 PROMPT = Path(__file__).resolve().parents[2] / "prompts" / "zona" / "clasificar.md"
@@ -49,7 +49,7 @@ def _lugar_en(pregunta: str) -> str:
 
 def por_reglas(pregunta: str, lugar: str = "") -> Clasificacion:
     t = _sin_tildes(pregunta)
-    lugar = lugar or _lugar_en(pregunta)
+    lugar = referencia.con_referencia(lugar or _lugar_en(pregunta), pregunta)
     tipo = next((tipo for tipo, patron in _REGLAS if re.search(patron, t)), "general")
     perfil = ("vivo_aqui" if re.search(r"\bmi (casa|barrio|calle|cuadra|depto|departamento)|vivo en|al lado", t) else
               "trabajo_aqui" if re.search(r"trabajo en|soy (pescador|buzo|alguero|mariscador|trabajador)|mi caleta|"
@@ -84,6 +84,7 @@ def clasificar(pregunta: str, lugar: str = "", perfil: str = "", uso: llm.Uso | 
         c.lente = lente
     if lugar.strip():
         c.lugar = lugar.strip()  # lo que escribió la persona manda: el modelo solo lo completa si faltaba
+    c.lugar = referencia.con_referencia(c.lugar, pregunta)  # «cerca del aeropuerto» no se pierde
     if lentes.es_data_center(pregunta):  # #79: lente industria y, sin lugar, el territorio con data centers
         c.lente = lente if lente in LENTES else "industria"
         if not c.lugar and (p := lentes.precarga_data_centers()):
