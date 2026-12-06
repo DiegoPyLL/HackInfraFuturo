@@ -46,7 +46,7 @@
  },
  {
   "pregunta": "¿Alguna ha sido sancionada?",
-  "texto": "Sí. La SMA tiene 5 procedimientos sancionatorios contra centros de acuicultura de la comuna, identificados por su código de centro. El mayor: DELIFISH FARMING SPA, centro 102833 (Sur Punta Redonda, Isla Guar), expediente D-103-2018, terminado con sanción, con una multa de 8.914 UTA (unidades tributarias anuales). Otros: SALMONES AYSÉN S.A. (D-209-2022, en curso); SAYSEN II SPA (D-063-2016, terminado: la empresa cumplió un programa de cumplimiento, sin multa); MOWI CHILE S.A. (F-022-2015, terminado: la empresa cumplió un programa de cumplimiento, sin multa). Fuente: SMA, SNIFA datos abiertos.",
+  "texto": "Sí. La SMA tiene 5 procedimientos sancionatorios contra centros de acuicultura de la comuna, identificados por su código de centro. El mayor: DELIFISH FARMING SPA, centro 102833 (Sur Punta Redonda, Isla Guar), expediente D-103-2018, terminado con sanción, con una multa de 8.914 UTA (unidades tributarias anuales), ya pagada.\n\n**Qué incumplió, según la ficha de SNIFA:** «No se mantuvo en el Centro de cultivo Punta Redonda las condiciones de seguridad apropiadas ni elementos de cultivo de óptima calidad y resistencia según la RCA N° 2040/2001 y RCA N° 539/2011, cuya consecuencia fue el escape masivo ejemplares desde el Centro» (gravísimo, incumple las RCA 2040/2001 y 539/2011). La SMA lo sancionó a nombre de MOWI CHILE S.A.; la concesión figura a nombre de DELIFISH FARMING SPA.\n\nOtros:\n• SALMONES AYSÉN S.A. (D-209-2022, gravísimo, incumple la RCA 770/2012 · en curso)\n• SAYSEN II SPA (D-063-2016, grave, incumple la RCA 78/2013 · terminado: la empresa cumplió un programa de cumplimiento, sin multa)\n• AQUACHILE MAULLIN LTDA. (F-022-2025, grave, incumple las RCA 325/2013, 433/2002 y 530/2006 · con un programa de cumplimiento en ejecución)\n\nEn esos procedimientos, la SMA consideró 9 hechos (2 gravísimos, 3 graves y 4 leves); 9 incumplen una RCA, es decir, lo que el centro se comprometió a hacer cuando se aprobó. Fuente: SMA, SNIFA datos abiertos y fichas de cada procedimiento.",
   "casos": [
    {
     "codigo": 102833,
@@ -55,7 +55,51 @@
     "expediente": "D-103-2018",
     "estado": "Terminado - Sanción",
     "multa_uta": 8914.0,
-    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1809"
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1809",
+    "hechos": [
+     {
+      "hecho": "No se mantuvo en el Centro de cultivo Punta Redonda las condiciones de seguridad apropiadas ni elementos de cultivo de óptima calidad y resistencia según la RCA N° 2040/2001 y RCA N° 539/2011, cuya consecuencia fue el escape masivo ejemplares desde el Centro. Lo anterior se expresa en:\n1. Utilización de correntometría efectuada el año 2011 en la memoria de cálculo de fondeos para la instalación del Centro el año 2017.\n2. No considerar la totalidad de la líneas de respeto de los fondeos recomendada en la memoria de cálculo respectiva.\n3. Evidencia de desalineación de los módulos del centro.\n4. Desgaste de los sistemas de unión, redes y líneas de fondeos.\n5. Ausencia de boyas frente a jaulas 102, 103 y 105.\n6. No mantener registro de nuevas mantenciones semestrales validadas por especialista idóneo.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "2040/2001",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3956"
+       },
+       {
+        "sigla": "RCA",
+        "numero": "539/2011",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5846743"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "gravísima",
+      "sancion": "Multa de una a diez mil U.T.A.",
+      "multa_uta": 8909.0
+     },
+     {
+      "hecho": "Mantener y operar instalaciones de apoyo en tierra para el cultivo de Salmones del Centro Punta Redonda, no destinadas a la operación del sistema de ensilaje.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "2040/2001",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3956"
+       },
+       {
+        "sigla": "RCA",
+        "numero": "539/2011",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5846743"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "leve",
+      "sancion": "Multa de una a diez mil U.T.A.",
+      "multa_uta": 4.5
+     }
+    ],
+    "gravedad_max": "gravísima",
+    "titular_sma": "MOWI CHILE S.A.",
+    "estado_pago": "Pagada",
+    "snifa_leido": "2026-12-05"
    },
    {
     "codigo": 100195,
@@ -64,7 +108,37 @@
     "expediente": "D-209-2022",
     "estado": "En curso",
     "multa_uta": null,
-    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3038"
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3038",
+    "hechos": [
+     {
+      "hecho": "No mantuvo en el centro de cultivo “Canal Huito” las condiciones mínimas de seguridad establecidas en su RCA N°770/2012, en la etapa de operación, de acuerdo a las condiciones oceanográficas del área concesionada, cuya consecuencia fue el escape masivo de ejemplares desde el Centro. Lo anterior se expresa en lo siguiente:\n-La memoria de cálculo de fondeo de módulo 100 del año 2017, no cuenta con antecedentes fehacientes de corrientes oceanográficas imperantes del sector de emplazamiento, lo cual es parte de las bases para el diseño y adecuada instalación del módulo.\n-No realizó las respectivas verificaciones semestrales y anuales de los módulos de cultivo, sus elementos conformantes y el sistema de fondeo completo.\n-En relación a las redes (artes de cultivo), no se realizaron las revisiones diarias comprometidas en la evaluación ambiental para evitar el escape de peces de la jaula 104.\n-Se realizó la instalación deficiente de un tensor que aumentó el desgaste del material que componía la malla pecera y que no fue detectada oportunamente.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "770/2012",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6557154"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "gravísima"
+     },
+     {
+      "hecho": "Implementación tardía del plan de acción ante contingencias de escape de peces.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "770/2012",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6557154"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "grave"
+     }
+    ],
+    "gravedad_max": "gravísima",
+    "titular_sma": "SALMONES AYSEN S.A.",
+    "estado_pago": "",
+    "snifa_leido": "2026-12-05"
    },
    {
     "codigo": 104066,
@@ -73,16 +147,25 @@
     "expediente": "D-063-2016",
     "estado": "Terminado - PDC Satisfactorio",
     "multa_uta": null,
-    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1435"
-   },
-   {
-    "codigo": 100622,
-    "titular": "MOWI CHILE S.A.",
-    "ubicacion": "Caleta Alfaro, Isla Guar",
-    "expediente": "F-022-2015",
-    "estado": "Terminado - PDC Satisfactorio",
-    "multa_uta": null,
-    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1247"
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1435",
+    "hechos": [
+     {
+      "hecho": "No ejecutar el “Plan de Contingencia, ensilaje de mortalidad masiva en centros de cultivos Australis Mar S.A.” con la celeridad que éste establece.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "78/2013",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7150047"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "grave"
+     }
+    ],
+    "gravedad_max": "grave",
+    "titular_sma": "AUSTRALIS MAR S.A",
+    "estado_pago": "",
+    "snifa_leido": "2026-12-05"
    },
    {
     "codigo": 100219,
@@ -91,13 +174,93 @@
     "expediente": "F-022-2025",
     "estado": "Programa de Cumplimiento en ejecución",
     "multa_uta": null,
-    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4188"
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4188",
+    "hechos": [
+     {
+      "hecho": "Superar la producción máxima autorizada en el CES CHIDGUAPI (RNA 100219) durante el ciclo productivo ocurrido entre 16 de enero de 2023 y 03 de septiembre de 2023.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "325/2013",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8068020"
+       },
+       {
+        "sigla": "RCA",
+        "numero": "433/2002",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3683"
+       },
+       {
+        "sigla": "RCA",
+        "numero": "530/2006",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1252997"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "grave"
+     }
+    ],
+    "gravedad_max": "grave",
+    "titular_sma": "AQUACHILE MAULLIN LIMITADA",
+    "estado_pago": "",
+    "snifa_leido": "2026-12-05"
+   },
+   {
+    "codigo": 100622,
+    "titular": "MOWI CHILE S.A.",
+    "ubicacion": "Caleta Alfaro, Isla Guar",
+    "expediente": "F-022-2015",
+    "estado": "Terminado - PDC Satisfactorio",
+    "multa_uta": null,
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1247",
+    "hechos": [
+     {
+      "hecho": "Se constata la existencia de una plataforma de acopio de insumos acuícolas no contemplada en el proyecto evaluado ambientalmente y la modificación de la función del pontón de habitabilidad y almacenamiento.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "495/2012",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6607224"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "leve"
+     },
+     {
+      "hecho": "No se adoptan las medidas necesarias para evitar el vertimiento de residuos sólidos que tienen como causa la actividad acuícola, se detecta la presencia de restos de planzas en el fondo marino bajo la plataforma flotante de acopio de residuos.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "495/2012",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6607224"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "leve"
+     },
+     {
+      "hecho": "CES no cuenta con la certificación anual por parte de un profesional o entidad debidamente calificada respectos de las condiciones de seguridad de los módulos de cultivo y fondeo.",
+      "instrumentos": [
+       {
+        "sigla": "RCA",
+        "numero": "495/2012",
+        "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6607224"
+       }
+      ],
+      "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+      "clasificacion": "leve"
+     }
+    ],
+    "gravedad_max": "leve",
+    "titular_sma": "MOWI CHILE S.A.",
+    "estado_pago": "",
+    "snifa_leido": "2026-12-05"
    }
   ],
   "mapa": "concesiones_acuicultura.geojson (las que tienen sma_sancionatorios)",
   "fuentes": [
    "sma",
-   "subpesca"
+   "subpesca",
+   "snifa_fichas"
   ]
  }
 ]

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lo que viene · Reporta lo que pasa en tu barrio</title>
+  <meta name="description" content="Cuenta en un audio qué pasa cerca de tu casa. Lo ubicamos en el mapa junto al proyecto más cercano.">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body class="pagina-calle">
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <div class="aviso-prototipo" role="note">
+    Prototipo de Hack Infra Futuro 2026 · <strong>No es un sitio oficial del Gobierno de Chile</strong>
+  </div>
+
+  <header class="cabecera">
+    <a class="marca" href="/" aria-label="Lo que viene, inicio">
+      <span class="marca-icono" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 17.5l4.5 4.5L23 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="marca-nombre">Lo que viene</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Preguntar</a>
+      <a href="/calle" aria-current="page">Reportar</a>
+    </nav>
+  </header>
+
+  <main id="principal" class="calle">
+    <h1 class="calle-titulo">¿Qué está pasando cerca de tu casa?</h1>
+    <p class="bajada">Cuéntalo en un audio: ruido, polvo, olores, camiones, peces muertos, una vereda cerrada. Lo ponemos en el mapa junto al proyecto más cercano, para que lo que cuentan los vecinos se vea al lado de lo que dicen los papeles.</p>
+
+    <form class="tarjeta calle-form" id="form-reporte" autocomplete="off">
+      <fieldset>
+        <legend>1. ¿Dónde vives?</legend>
+        <div class="lentes" role="radiogroup" aria-label="Tipo de territorio">
+          <label><input type="radio" name="lente" value="" checked> <span>No sé</span></label>
+          <label><input type="radio" name="lente" value="ciudad"> <span>🏙️ Ciudad</span></label>
+          <label><input type="radio" name="lente" value="industria"> <span>⛏️ Industria y minería</span></label>
+          <label><input type="radio" name="lente" value="mar"> <span>🐟 Mar y acuicultura</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Cuéntanos qué pasa</legend>
+        <div class="grabadora">
+          <button class="boton-grabar" id="grabar" type="button" aria-pressed="false">
+            <span class="punto-rec" aria-hidden="true"></span><span id="grabar-texto">Grabar audio</span>
+          </button>
+          <span class="grabadora-estado" id="grabar-estado" role="status"></span>
+        </div>
+        <audio id="escuchar" controls hidden></audio>
+        <label class="campo">
+          <span>O sube un audio</span>
+          <input type="file" id="archivo" accept="audio/*">
+        </label>
+        <label class="campo">
+          <span>O escríbelo</span>
+          <textarea id="texto" rows="3" maxlength="4000" placeholder="Ejemplo: pasan camiones toda la noche y levantan polvo."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. ¿Dónde es?</legend>
+        <div class="botones">
+          <button class="boton" id="ubicarme" type="button">Usar mi ubicación</button>
+          <span class="boton-nota" id="ubicacion-estado" role="status"></span>
+        </div>
+        <label class="campo">
+          <span>O escribe la dirección</span>
+          <input type="text" id="direccion" maxlength="300" placeholder="Calle, número y comuna">
+        </label>
+        <label class="campo">
+          <span>O elige el proyecto</span>
+          <select id="proyecto"><option value="">— No sé cuál es —</option></select>
+        </label>
+      </fieldset>
+
+      <div class="botones">
+        <button class="boton boton-principal" id="enviar-reporte" type="submit">Enviar reporte</button>
+        <span class="boton-nota" id="envio-estado" role="status"></span>
+      </div>
+      <p class="dock-nota">No guardamos tu audio ni tu dirección: solo el texto, sin RUT, correos ni teléfonos, y un punto aproximado (~100 m). No pedimos tu nombre.</p>
+    </form>
+
+    <section id="resultado" aria-live="polite"></section>
+
+    <section class="tarjeta" aria-labelledby="t-mapa">
+      <p class="tarjeta-titulo" id="t-mapa">Reportes de vecinos</p>
+      <p class="nota-mapa">Son relatos de vecinos: no están verificados.</p>
+      <div class="mapa mapa-grande" id="mapa" role="img" aria-label="Mapa con los proyectos y los reportes de vecinos"></div>
+      <ul class="leyenda" aria-label="Leyenda">
+        <li><span class="bola proyecto"></span>Proyecto</li>
+        <li><span class="bola alta"></span>Gravedad alta</li>
+        <li><span class="bola media"></span>Media</li>
+        <li><span class="bola baja"></span>Baja</li>
+      </ul>
+      <ul class="lista-reportes" id="lista-reportes"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Lo que viene</strong> · Ordenamos la información con que se planifica tu ciudad.</p>
+    <p>Transcripción con ElevenLabs. Mapa © OpenStreetMap. Prototipo hecho en Hack Infra Futuro 2026; no es un sitio del Gobierno de Chile.</p>
+  </footer>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/calle.js"></script>
+</body>
+</html>

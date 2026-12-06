@@ -1,60 +1,159 @@
-# Demo en la mesa · track «Sociedad, Ciudades y Territorio»
+# Demo en la mesa · «Lo que viene»
 
-> «La información con que se planifican las ciudades está dispersa y es ilegible. Construye software que la ordene y la haga entendible.»
+Track 01 · Sociedad, Ciudades y Territorio. El jurado evalúa en la mesa, con el software funcionando: **la demo es el pitch**. Este documento sigue el guion y los números de [PITCH.md](PITCH.md) (PR #65). Todos los datos son del 5 de diciembre de 2026 y vienen de los archivos de `data/lentes/`.
 
-**Qué mostramos:** la normativa con que se planifica y construye una ciudad, ordenada y entendible.
-- **chile-law** (servidor MCP) ordena la Ley General de Urbanismo y Construcciones artículo por artículo, junto a las leyes que la gradúan, los fallos y dictámenes que la aplican y su historial. Cualquier agente lo usa.
-- **La Ley Clara** la hace entendible para un vecino, un municipio o una inmobiliaria, con cada frase respaldada por una cita verificada.
+> **«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta en un chat con mapa, con la fuente de cada número.»**
+
+## Qué mostramos
+
+Mostramos un **chat con mapa**. Cada respuesta mueve el mapa al lugar de la pregunta. Cada número muestra su fuente, su fecha y su nivel de certeza (✔ ≈ ?).
+
+Es **un motor con tres lentes**. Una lente es un territorio con sus propias fuentes y capas del mapa. El flujo de la conversación y las reglas sobre los datos son iguales en las tres.
+
+| Lente | Persona | Qué muestra |
+|---|---|---|
+| 🐟 **Calbuco** (mar) | Pescador artesanal | Concesiones de salmón, sanciones y lo que no se sabe del fondo marino |
+| 🏙️ **Estación Central** (ciudad) | Vecina | Proyectos con evaluación ambiental, la calidad del aire y las instalaciones fiscalizadas |
+| ⛏️ **Mejillones** (industria) | Vecino | Proyectos en calificación, el aire que ya no se mide y lo que cada proyecto prometió frente a lo que el Estado le fiscalizó |
+
+Debajo hay **8 bases de datos de 7 organismos**:
+
+- **SEA**, Servicio de Evaluación Ambiental: el **SEIA** (Sistema de Evaluación de Impacto Ambiental), donde está cada proyecto y su **RCA** (Resolución de Calificación Ambiental, que fija lo que el proyecto se comprometió a hacer).
+- **SMA**, Superintendencia del Medio Ambiente: los datos abiertos de **SNIFA** (su sistema de fiscalización) y las fichas de cada procedimiento sancionatorio.
+- **INE**, Instituto Nacional de Estadísticas: el Censo 2024.
+- **Ministerio del Medio Ambiente**: **SINCA**, la red pública que mide la calidad del aire.
+- **DGA**, Dirección General de Aguas: los derechos de agua.
+- **SERNAGEOMIN**, Servicio Nacional de Geología y Minería: los depósitos de relaves.
+- **SUBPESCA**, Subsecretaría de Pesca y Acuicultura: las concesiones de acuicultura.
+
+El jurado también puede consultar estos datos desde su propio Claude, por **MCP** (Model Context Protocol, el estándar con que un asistente de IA se conecta a herramientas externas).
 
 ## 30 minutos antes de cada mesa
 
-1. **Publicar el MCP**, si no está arriba: `powershell -ExecutionPolicy Bypass -File scripts\publicar_mcp.ps1` (deja esa terminal abierta).
-2. **Ensayo automático**: `cd laleyclara` y `python scripts/ensayo_demo.py`. Tiene que terminar en «Todo listo para la mesa»:
-   - el MCP responde desde internet;
-   - La Ley Clara carga la LGUC vía MCP;
-   - la pregunta estrella trae los arts. 175 y 179 y el transitorio de la Ley 20.958;
-   - las 7 respuestas de la demo quedan **en caché** (responden al instante aunque falle la red o el modelo).
-3. **La app**: `cd laleyclara` y `streamlit run app.py`. Abre la LGUC por defecto.
-4. **QR del conector** a mano: [docs/demo/qr-conector-chile-law.png](demo/qr-conector-chile-law.png) (`https://rekindle-backtrack-prancing.ngrok-free.dev/mcp`).
-5. **Respaldo de conexión**: celular con datos listo para compartir internet.
+Hazlo en el computador que presenta, en este orden:
+
+1. **Levanta el chat** en una terminal y déjala abierta:
+   ```sh
+   uv run python -m chatbot.servidor --demo     # datos precargados: sin llaves ni créditos
+   ```
+   Abre http://localhost:8080. Con `--demo`, el chat responde al instante con los datos de `data/lentes/` y no llama al modelo. Sin `--demo` responde el agente real (Claude + Croma), que gasta créditos. Más detalles en [chatbot/README.md](../chatbot/README.md).
+2. **Corre el ensayo automático** en otra terminal:
+   ```sh
+   uv run python scripts/ensayo_lo_que_viene.py
+   ```
+   El ensayo levanta su propio chat en `--demo`, en un puerto libre (nunca el 8080), y bloquea la red. Después envía las 15 preguntas precargadas de las tres lentes. Al final imprime una tabla con una fila por lente y pregunta, y estas columnas:
+   - **llega**: el chat responde sin error;
+   - **texto**: la respuesta es la de esa pregunta, no la de otra;
+   - **fuentes**: la respuesta trae al menos una fuente con enlace;
+   - **mapa**: el mapa va a la lente y muestra sus proyectos;
+   - **ms**: el tiempo de respuesta en milisegundos.
+
+   Termina con «Todo listo para la mesa» solo si las 15 preguntas pasan y el chat no intentó salir a la red. Si no aparece esa frase, no empieces la mesa: arregla la falla o pasa al plan B.
+
+   **Requisito:** el ensayo pasa solo con los PR #75 (Calbuco responde según la pregunta y el chat recuerda la comuna) y #86 (mapa sin red) fusionados en `main`. El script está en la rama `feat/ensayo-lo-que-viene`.
+3. **Publica el MCP**, si no está arriba: `scripts/publicar_mcp.sh`, y deja esa terminal abierta. En otra terminal, `uv run python scripts/probar_mcp_publico.py https://rekindle-backtrack-prancing.ngrok-free.dev/mcp` tiene que terminar en `Todo OK`. La instalación y los detalles están en [PUBLICAR_MCP.md](PUBLICAR_MCP.md).
+4. **Ten a mano el QR del conector**, impreso o en el celular: [docs/demo/qr-conector-chile-law.png](demo/qr-conector-chile-law.png). El QR abre `https://rekindle-backtrack-prancing.ngrok-free.dev/mcp`.
+5. **Prepara el hotspot del celular**: datos móviles encendidos y la red guardada en el computador. Así te cambias en segundos si falla el wifi del evento.
+6. **Deja la pantalla lista**: el chat en la portada y en pantalla completa, y el video de respaldo abierto en otra ventana.
 
 ## Guion de 3 minutos
 
+Una persona habla y otra maneja el computador. **El bloque de Calbuco va completo, sin cortes.** Escribe cada pregunta tal como aparece aquí. Cada pregunta del bloque de 1:30 nombra la comuna: así el chat cambia de lente.
+
 | Tiempo | Qué se dice | Qué se muestra |
 |---|---|---|
-| 0:00–0:20 | «Para saber qué puede construirse en un terreno o qué debe aportar un edificio al barrio, hay que juntar una ley de 1975 modificada decenas de veces, leyes posteriores que la aplican por etapas, dictámenes de Contraloría y el avalúo del SII. Esa información existe, pero nadie la puede leer junta.» | La LGUC abierta en La Ley Clara: «Texto vigente vía chile-law (MCP)». |
-| 0:20–1:10 | «Una vecina pregunta: ¿qué tiene que aportar al espacio público un proyecto inmobiliario?» | **Explícame** con la pregunta de ejemplo y el perfil *Vecino/a*. La respuesta, frase por frase, con las citas de los arts. 175 y 179 **y el transitorio de la Ley 20.958**, que cambia el destino de los aportes en comunas sin plan regulador. |
-| 1:10–1:40 | «Ninguna frase sale sin su texto oficial. Si alguien dice algo falso, lo comparamos.» | **Verifica esto** con «Los edificios nuevos no pagan nada por el impacto que generan en el barrio»: la comparación con el texto oficial. |
-| 1:40–2:00 | «Y si la ley no responde, preparamos la pregunta al Estado.» | **Pregúntale al Estado**: «¿Cuánto ha recaudado mi municipio por aportes al espacio público y en qué obras lo gastó?», con el borrador de solicitud de transparencia. |
-| 2:00–2:45 | «Todo esto está disponible para cualquier agente. Agréguenlo a su Claude.» | Pasar el **QR**. En el claude.ai del jurado: Settings → Connectors → Add custom connector → la URL. Que pregunten lo que quieran sobre urbanismo. |
-| 2:45–3:00 | «La normativa de la ciudad, ordenada y entendible, para personas y para agentes. Sin una cita inventada.» | Panel de métricas (`python scripts/metricas.py`): latencia, créditos y respuestas desde caché. |
+| 0:00–0:20 | «Un pescador de Calbuco quiere saber qué le pasa a su mar. Para saber si las salmoneras cumplen, tendría que revisar cuatro portales. Nadie lo hace.» | La portada del chat. |
+| 0:20–0:45 | Se escribe: **«Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer?»** | **45 concesiones de salmón** (de 223 de acuicultura) y **4 solicitudes nuevas**; 3 de ellas son de Cermaq en Isla Puluqui. El mapa va a Calbuco. Fuente: SUBPESCA. |
+| 0:45–1:05 | Se escribe: **«¿Alguna ha sido sancionada?»** «Juntamos lo que prometió con lo que el Estado le fiscalizó.» | **Una multa de 8.914 UTA, unos $7.787 millones** (expediente D-103-2018, centro Punta Redonda, Isla Guar). La causa fue un escape masivo de peces, que incumplió las RCA 2040/2001 y 539/2011. Fuente: SMA, SNIFA. |
+| 1:05–1:30 | Se escribe: **«¿Cómo está el fondo marino donde están?»** «No hay dato, y el chat lo dice.» | «No hay dato público por centro». El humedal Caicaén tiene **8 concesiones de salmón a menos de 2 km**. Abajo aparece **la solicitud a Sernapesca, lista para enviar**: la persona la revisa y la envía ella misma. |
+| 1:30–2:05 | «El mismo motor en dos ciudades, con la misma pregunta.» Se escribe: **«¿Cómo está el aire en Estación Central?»** y después **«¿Cómo está el aire en Mejillones?»** | Estación Central: la comuna no tiene estación. En Parque O'Higgins, a 3,5 km, el **MP10 es 64,8 µg/m³N y el límite anual es 50**. Mejillones: **MP10 y SO₂ sin medición pública** (MP10 desde 2009, SO₂ desde 2008). |
+| 2:05–2:35 | «Debajo hay un sistema: 8 bases de datos de 7 organismos. Sumar una comuna es un comando.» | La ficha de la respuesta: cada dato con su fuente, su organismo, su fecha y su certeza ✔ ≈ ?. |
+| 2:35–3:00 | «Chile tiene 346 comunas. Esto es información para participar a tiempo, no para frenar proyectos.» | El mapa de Calbuco. Si el jurado quiere probar, pasa el **QR**. |
 
-**Preguntas sugeridas para el jurado en su Claude.** Las herramientas que usan están probadas contra el MCP; ensayarlas en un Claude propio antes de la mesa:
-- «¿Necesito permiso de la municipalidad para ampliar mi casa? Cita la ley.»
-- «¿Qué aportes al espacio público exige la Ley General de Urbanismo y desde cuándo rigen?»
-- «Verifica esta cita: 'Los proyectos que conlleven crecimiento urbano por densificación no deberán realizar aportes al espacio público' (LGUC, art. 175).» `verify_citation` la rechaza y devuelve el texto real: «Los proyectos que conlleven crecimiento urbano por densificación deberán dar cumplimiento a lo dispuesto en el artículo 70…».
-- «¿Cómo ha aplicado Contraloría la Ley 20.958?» (`chile_law_in_practice`: 45 dictámenes de Contraloría, 2 fallos de la Corte Suprema y 2 del TC).
+Términos del guion:
+- **UTA**: unidad tributaria anual, la unidad en que la SMA fija las multas.
+- **MP10**: material particulado de 10 micrones o menos. **MP2,5**: de 2,5 micrones o menos. **SO₂**: dióxido de azufre.
+- **µg/m³N**: microgramos por metro cúbico normalizado.
+
+**Qué no decimos:**
+- Que algo «va a empeorar».
+- Que algo está bien donde no hay dato.
+- Que Estación Central *incumple* la norma del aire. El promedio de un año es orientativo, y la norma se evalúa con tres años. Decimos «supera el límite anual».
+- Que una empresa es culpable. La sanción la decide la SMA.
+- Que funciona algo que todavía no está en `main`, como el satélite o la voz.
+
+### Las preguntas de cada lente
+
+Estas son las preguntas exactas de `demo.json` (y de `demo_mar.json` en Calbuco), con el dato principal de cada respuesta. Sirven para el ensayo y para seguir la conversación si el jurado pregunta otra cosa.
+
+**Calbuco** · `data/lentes/calbuco/demo_mar.json` (las del guion)
+
+| Pregunta | Dato principal |
+|---|---|
+| Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer? | 223 concesiones de acuicultura, 45 de salmónidos; 27 solicitudes en trámite, 4 de salmónidos |
+| ¿Cómo está el fondo marino donde están? | No hay dato público por centro; 8 concesiones de salmón a menos de 2 km del humedal Caicaén |
+| ¿Alguna ha sido sancionada? | 5 procedimientos contra centros de acuicultura; el mayor, 8.914 UTA (D-103-2018) |
+
+**Calbuco** · `data/lentes/calbuco/demo.json`
+
+| Pregunta | Dato principal |
+|---|---|
+| Vivo en Calbuco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen? | 36.474 habitantes; 427 proyectos en el SEIA desde 1993, 308 aprobados y 0 en calificación |
+| ¿Esas empresas cumplen lo que prometieron? | La SMA fiscaliza 242 instalaciones: 582 fiscalizaciones y 19 procedimientos sancionatorios |
+| ¿Cómo está el aire y qué cambia con lo que viene? | No hay estación SINCA en la comuna; la más cercana, Mirasol, está a 37 km |
+| ¿Y el agua? ¿Quién la usa? | 405 derechos de agua de la DGA, por 5.155,4 l/s |
+
+**Estación Central** · `data/lentes/estacion-central/demo.json`
+
+| Pregunta | Dato principal |
+|---|---|
+| Vivo en Estación Central. ¿Qué proyectos hay cerca de mi casa y cuáles vienen? | 181.049 habitantes; 2 proyectos en calificación: Ruta 78 (US$ 915 millones) y Ruta 68 (US$ 570 millones) |
+| ¿Esas empresas cumplen lo que prometieron? | La SMA fiscaliza 119 instalaciones: 86 fiscalizaciones y 22 procedimientos sancionatorios |
+| ¿Cómo está el aire y qué cambia con lo que viene? | Parque O'Higgins, a 3,5 km: MP10 64,8 µg/m³N (límite anual 50) y MP2,5 20,7 (límite 20) |
+| ¿Y el agua? ¿Quién la usa? | 17 derechos de agua de la DGA, por 589,7 l/s |
+
+**Mejillones** · `data/lentes/mejillones/demo.json`
+
+| Pregunta | Dato principal |
+|---|---|
+| Vivo en Mejillones. ¿Qué proyectos hay cerca de mi casa y cuáles vienen? | 14.084 habitantes; 7 proyectos en calificación; el mayor, El Abra, de US$ 7.500 millones |
+| ¿Esas empresas cumplen lo que prometieron? | La SMA fiscaliza 96 instalaciones: 490 fiscalizaciones y 12 procedimientos sancionatorios |
+| ¿Cómo está el aire y qué cambia con lo que viene? | Hoy solo se miden óxidos de nitrógeno, bajo la norma; CO, MP10, O₃ y SO₂ se dejaron de medir |
+| ¿Y el agua? ¿Quién la usa? | 3 derechos de agua de la DGA (9,6 l/s); en el SEIA hay 9 proyectos de desalación |
+
+**Ojo con las preguntas que no nombran la comuna.** Sin el PR #75, el chat no sabe a qué lente pertenece una pregunta como «¿Alguna ha sido sancionada?» y responde con un mensaje genérico. En ese caso, nombra la comuna en cada pregunta: «¿Alguna salmonera de Calbuco ha sido sancionada?». Con el PR #75 fusionado, el chat usa la comuna de la respuesta anterior, y Calbuco responde cada pregunta según su tema.
+
+**Preguntas sugeridas para el jurado en su Claude**, por MCP. No están probadas contra el MCP publicado: ensáyalas antes en un Claude propio.
+- «¿Qué proyectos hay cerca del centro de Mejillones y alguno tiene sanciones de la SMA?» (herramientas `buscar_proyectos` y `fiscalizacion`)
+- «¿Qué prometió la salmonera de Punta Redonda, en Calbuco, y qué le fiscalizó la SMA?» (`fiscalizacion`)
+- «¿Cómo está el aire en Estación Central? Dime la fuente y la fecha.» (`indicadores`)
 
 ## Si algo falla
 
 | Falla | Plan B |
 |---|---|
-| Se cae la red | La Ley Clara funciona sin MCP: carga la LGUC directo desde el índice precargado, y las respuestas de la demo salen de la caché. Pasar a hotspot del celular. |
-| El túnel de ngrok no responde | Volver a correr `scripts\publicar_mcp.ps1`; la URL no cambia. Mostrar el MCP desde Claude Code local (`claude mcp add chile-law -- python -m hif.servidor_mcp`). |
-| El modelo no responde | Las 7 preguntas de la demo están en caché. Para otra pregunta, mostrar el video. |
-| Todo lo anterior | **Video grabado** de la demo completa (ver abajo). |
+| Se cae la red | El modo `--demo` no necesita internet para responder: los datos están precargados en `data/lentes/`. Cámbiate al hotspot del celular. En `main`, el mapa base (OpenStreetMap y la biblioteca Leaflet) se descarga de internet: sin red no carga, la tarjeta del mapa lo avisa y el resto de la respuesta funciona. El PR #86 deja el mapa funcionando sin red. |
+| El modelo no responde | La demo usa `--demo`, que no llama al modelo: las respuestas salen de los datos precargados. Si levantaste el agente real, reinicia con `uv run python -m chatbot.servidor --demo`. |
+| El túnel de ngrok no responde | Corre de nuevo `scripts/publicar_mcp.sh`: la URL no cambia. Si el túnel no vuelve, muestra el MCP desde Claude Code local: `claude mcp add chile-law -- uv run python -m hif.servidor_mcp`. |
+| Fallan todos los anteriores | Muestra **el video grabado** de la demo completa (ver abajo), que ya está abierto en otra ventana. |
 
-## Grabar el video (antes del cierre de entregas, 10:30)
+## Grabar el video
 
-- **Windows**: Win + G (Xbox Game Bar) → grabar, o OBS Studio si está instalado. 1080p, sin audio del sistema.
-- Seguir el guion de arriba, con la caché tibia para que no haya esperas. 2,5 a 3 minutos.
-- Guardar en `out/` (no va al repo) y subirlo donde pida la entrega.
+**Plazo: antes del cierre de entregas, el domingo 6 de diciembre a las 13:00.** La plataforma del evento abre la ventana de entrega de 13:00 a 13:45. No lo dejes para el final.
+
+- **OBS Studio** (Linux): una escena con la ventana del navegador, en 1080p y sin audio del sistema. Agrega el micrófono si alguien narra. Graba en MP4 o MKV.
+- **Grabador de GNOME**: `Ctrl+Shift+Alt+R` abre la herramienta de captura. Elige grabar la pantalla o una ventana. Para detener, usa el botón rojo de la barra superior. El video queda en formato WebM en la carpeta `Screencasts`, dentro de Vídeos. Prueba antes con una grabación corta.
+- Sigue el guion de arriba con el chat en `--demo`, para que no haya esperas. El video dura entre 2,5 y 3 minutos.
+- Guarda el video en `out/` (esa carpeta no va al repo) y súbelo donde lo pida la entrega.
 
 ## Preguntas probables del jurado
 
-- **¿En qué se diferencia de preguntarle a ChatGPT?** El modelo solo no sabe qué versión de la ley rige ni cita literal. Cada cita nuestra se verifica con código contra el texto oficial; si no está literal, no se muestra. Además leemos los transitorios de las leyes posteriores: la Ley 20.958 cambia cuándo y cómo se aplican los arts. 175 a 179.
-- **¿De dónde salen los datos?** Ley Chile, de la Biblioteca del Congreso Nacional (leído desde bcn.cl). Las leyes que la modifican, dictámenes de Contraloría, fallos y el avalúo del SII vienen de Croma (sponsor). Todo con enlace oficial.
-- **¿Qué pasa cuando la ley cambia?** Una vigilancia diaria detecta la versión nueva, borra las respuestas guardadas de esa ley y avisa (workflow «Vigilar leyes»). El caché es por versión: nunca entrega una respuesta de un texto que ya cambió.
-- **¿Escala a otras normas?** Sí: `scripts/precargar_norma.py <idNorma>` agrega cualquier norma de Ley Chile en minutos (así entraron la LGUC y el Código del Trabajo). Lo que Croma ya tiene se lee directo.
-- **¿Cuánto cuesta operarlo?** Las lecturas cuestan 1 crédito de Croma y quedan en caché. El MCP público tiene un tope diario (500 créditos + USD 10) y por IP.
-- **¿Y la Ordenanza General (OGUC)?** Es el siguiente paso: la página de bcn.cl carga su texto por partes y requiere otra forma de lectura. Las leyes que la modifican ya están en Croma.
+- **¿De dónde salen los datos del SEIA y de la SMA?** Del SEIA, el buscador público de proyectos del SEA (`seia.sea.gob.cl`), que entrega los datos en JSON sin clave. De la SMA, los datos abiertos de SNIFA (`snifa.sma.gob.cl/DatosAbiertos`): las instalaciones fiscalizadas con su ubicación, las fiscalizaciones y los procedimientos sancionatorios con su multa en UTA. El código unifica las dos fuentes con el identificador de cada proyecto en el SEIA. Lo que incumplió cada centro sale de la ficha de su procedimiento. Leímos todo el 5 de diciembre de 2026, y cada respuesta enlaza a su fuente.
+- **¿Qué pasa con un dato sin fuente?** No se muestra. Cada número sale con su fuente, su fecha y el organismo responsable. Si no hay dato público, el chat lo dice y prepara una solicitud al organismo. Ejemplo: Sernapesca no publica el estado del fondo marino de cada centro en Calbuco, y el chat ofrece el borrador para pedírselo. «Sin dato» nunca significa «sin riesgo».
+- **¿Qué significa la certeza ✔ ≈ ?** ✔ es un dato oficial del lugar y vigente. ≈ es un dato aproximado: de una zona general, de una capa antigua o leído de un PDF. ? significa que no hay dato público. En el mapa, ✔ marca la ubicación oficial de la SMA y ≈ una ubicación aproximada. Ejemplo: en Mejillones, 179 proyectos tienen ubicación ✔ y 471 ≈, porque el SEIA no publica coordenadas.
+- **¿Por qué no usar el SEIA directamente?** Cada servicio publica solo sus datos, y ninguno permite buscar por dirección. Nosotros juntamos esos datos.
+- **¿Y los edificios de Estación Central?** No pasan por el SEIA: los permisos los da la Dirección de Obras Municipales. El chat lo dice y ofrece pedir el Certificado de Informaciones Previas.
+- **¿Sirve para frenar proyectos?** No. También muestra quién cumplió: en Mejillones, 6 casos terminaron sin multa. En Calbuco, una salmonera terminó su procedimiento sin multa porque cumplió un programa de cumplimiento.
+- **¿Por qué no un chat de IA cualquiera?** Un chat de IA general inventa números. Aquí el código calcula cada número desde la fuente.
+- **¿Cuánto es la multa en pesos?** 8.914 UTA × $873.624 (UTA de diciembre, según el SII) = unos $7.787 millones.
+- **¿Funciona en otra comuna?** Sí, se agrega con un comando. Hoy están Calbuco, Estación Central y Mejillones.

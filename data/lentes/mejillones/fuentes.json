@@ -16,18 +16,6 @@
   }
  },
  {
-  "id": "sinca",
-  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
-  "leido": "2026-12-05",
-  "archivo": "aire.json",
-  "registros": {
-   "Juan Jose Latorre": "https://sinca.mma.gob.cl/index.php/estacion/index/id/279",
-   "Jardín Infantil Integra": "https://sinca.mma.gob.cl/index.php/estacion/index/id/1",
-   "Compañía de Bomberos": "https://sinca.mma.gob.cl/index.php/estacion/index/id/4",
-   "Ferrocarriles": "https://sinca.mma.gob.cl/index.php/estacion/index/id/66"
-  }
- },
- {
   "id": "censo2024",
   "nombre": "INE · Censo de Población y Vivienda 2024, tabulados (https://censo2024.ine.gob.cl/estadisticas/)",
   "leido": "2026-12-05",
@@ -53,5 +41,24 @@
   "leido": "2026-12-05",
   "archivo": "agua.json",
   "registros": 3
+ },
+ {
+  "id": "sinca",
+  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
+  "leido": "2026-12-05",
+  "archivo": "aire.json",
+  "registros": {
+   "Juan Jose Latorre": "https://sinca.mma.gob.cl/index.php/estacion/index/id/279",
+   "Jardín Infantil Integra": "https://sinca.mma.gob.cl/index.php/estacion/index/id/1",
+   "Compañía de Bomberos": "https://sinca.mma.gob.cl/index.php/estacion/index/id/4",
+   "Ferrocarriles": "https://sinca.mma.gob.cl/index.php/estacion/index/id/66"
+  }
+ },
+ {
+  "id": "snifa_fichas",
+  "nombre": "SMA · SNIFA, fichas de procedimientos sancionatorios, leídas con Firecrawl (https://snifa.sma.gob.cl/Sancionatorio)",
+  "leido": "2026-12-05",
+  "archivo": "sancionatorios_snifa.json",
+  "registros": 12
  }
 ]

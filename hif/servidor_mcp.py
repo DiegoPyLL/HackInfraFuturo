@@ -18,6 +18,12 @@ Herramientas (nombres en inglés, descripciones en inglés y español, contenido
 - chile_law_in_practice       fallos y dictámenes que la mencionan (Corte Suprema, TC, Contraloría, DT, SUSESO)
 - ask_chile_law               respuesta completa con citas verificadas (usa nuestro Claude; con tope diario)
 
+Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industria y mar; datos de data/lentes/):
+- buscar_proyectos            proyectos, concesiones y permisos cerca de un punto, con su estado
+- indicadores                 tablero de calidad de vida y escenarios (hoy, con aprobados, con en trámite)
+- fiscalizacion               lo que prometió un proyecto (RCA) frente a fiscalizaciones y sanciones de la SMA
+- investigar_zona             la investigación completa de una zona, en el contrato del chatbot (usa Mistral)
+
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
 tope de peticiones por IP. Ver .plans/producto-final-demo-spec.md.
 """
@@ -305,6 +311,68 @@ def ask_chile_law(question: str) -> dict[str, Any]:
         d["_costo_usd"] = d.get("costo_usd", 0.0)
         return d
     return _con_presupuesto(preguntar, ia=True)
+
+
+# ---------- Lo que viene (#33): herramientas del agente de zonas ----------
+
+def _sin_geometria(capas: list[dict]) -> list[dict]:
+    return [{k: v for k, v in c.items() if k != "geojson"} for c in capas]
+
+
+@servidor.tool()
+def buscar_proyectos(lente: str, lat: float, lon: float, radio: int = 0) -> dict[str, Any]:
+    """Projects near a point in Chile, each with its status (approved, under review, sanctioned). / Proyectos cerca.
+
+    lente: ciudad | industria | mar. radio in meters (0 = whole preloaded commune). Reads SEIA, SMA, SUBPESCA and MMA
+    data preloaded in data/lentes/<place>/ (today: Mejillones, Calbuco) and, for ciudad, INE building permits live.
+    Items with approximate location (≈) are counted but not filtered by radius. Lo que falta vuelve en `no_sabemos`.
+    """
+    from hif.zona import herramientas
+
+    def buscar():
+        r = herramientas.buscar_proyectos(lente, lat, lon, radio)
+        return {**r, "capas": _sin_geometria(r["capas"])}
+    return _con_presupuesto(buscar)
+
+
+@servidor.tool()
+def indicadores(lente: str, zona: str) -> dict[str, Any]:
+    """Quality-of-life dashboard and scenarios for a commune. / Tablero de calidad de vida y escenarios de una comuna.
+
+    Rows: Aire, Agua, Verde y ecosistema, Servicios, Trabajo, Fiscalización, Riesgos. Every value has source and date;
+    missing data says «Sin dato» with a suggested transparency request (never «no hay»). Escenarios: hoy, con aprobados,
+    con en trámite, estándar y fuente.
+    """
+    from hif.zona import herramientas
+    return _con_presupuesto(herramientas.indicadores, lente, zona)
+
+
+@servidor.tool()
+def fiscalizacion(proyecto: str, zona: str = "") -> dict[str, Any]:
+    """What a project promised (its RCA) vs. SMA inspections and sanctions. / Promesa vs. historial de un proyecto.
+
+    proyecto: SEIA id ("seia:891"), SMA unit id ("sma:10522") or part of the name. zona: optional preloaded commune.
+    The RCA conditions themselves are in the resolution PDF (link included); this tool does not summarize them.
+    """
+    from hif.zona import herramientas
+    return _con_presupuesto(herramientas.fiscalizacion, proyecto, zona)
+
+
+@servidor.tool()
+def investigar_zona(pregunta: str, lugar: str = "", perfil: str = "") -> dict[str, Any]:
+    """Full zone investigation in the «Lo que viene» chat contract. / Investigación completa de una zona.
+
+    perfil: vecino | municipio | profesional (or busco_vivir, vivo_aqui, trabajo_aqui, construyo). Uses Mistral for
+    classification and the plain-language answer; every citation is verified by code against the collected data.
+    """
+    from hif.zona import contrato
+
+    def investigar():
+        r = contrato.preguntar(pregunta, perfil, lugar)
+        if r.get("mapa"):
+            r["mapa"] = {**r["mapa"], "capas": _sin_geometria(r["mapa"]["capas"])}
+        return r
+    return _con_presupuesto(investigar)
 
 
 # ---------- arranque ----------

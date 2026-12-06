@@ -22,7 +22,16 @@ def centroide(unidades: list[dict]) -> tuple[float, float] | None:
     return statistics.median(p[0] for p in pts), statistics.median(p[1] for p in pts)
 
 
-def unir(proyectos: list[dict], unidades: list[dict], centro: tuple[float, float] | None) -> dict:
+MAX_KM_UNIDAD = 60  # una unidad SMA más lejos del centro de la comuna no ubica al proyecto (oficinas, trazados)
+
+
+def _cerca(u: dict, centro: tuple[float, float] | None, max_km: float = MAX_KM_UNIDAD) -> bool:
+    return bool(u["lat"] and u["lon"]) and (centro is None or
+                                            sinca.distancia_km(centro, (u["lat"], u["lon"])) <= max_km)
+
+
+def unir(proyectos: list[dict], unidades: list[dict], centro: tuple[float, float] | None,
+         max_km: float = MAX_KM_UNIDAD) -> dict:
     """GeoJSON: un punto por proyecto SEIA (+ las unidades SMA que no calzan con ningún proyecto)."""
     por_id_sea: dict[str, list[dict]] = {}
     for u in unidades:
@@ -33,12 +42,16 @@ def unir(proyectos: list[dict], unidades: list[dict], centro: tuple[float, float
     features, usadas = [], set()
     for p in proyectos:
         ufs = list({u["id"]: u for u in por_id_sea.get(p["id"], [])}.values())
-        con_coord = [u for u in ufs if u["lat"] and u["lon"]]
+        con_coord = [u for u in ufs if _cerca(u, centro, max_km)]
+        lejanas = [u for u in ufs if u["lat"] and u["lon"] and not _cerca(u, centro, max_km)]
         if con_coord:
             lat, lon, certeza = con_coord[0]["lat"], con_coord[0]["lon"], "✔"
             origen = f"Unidad fiscalizable SMA {con_coord[0]['id']} (IdSea = {p['id']})"
         elif centro:
-            (lat, lon), certeza, origen = centro, "≈", "Centroide de la comuna (sin unidad SMA con coordenadas)"
+            (lat, lon), certeza = centro, "≈"
+            origen = ("Centroide de la comuna (sin unidad SMA con coordenadas)" if not lejanas else
+                      f"Centroide de la comuna: su unidad SMA está a "
+                      f"{sinca.distancia_km(centro, (lejanas[0]['lat'], lejanas[0]['lon'])):.0f} km, fuera de la comuna")
         else:
             continue
         usadas.update(u["id"] for u in ufs)
@@ -53,10 +66,16 @@ def unir(proyectos: list[dict], unidades: list[dict], centro: tuple[float, float
     for u in unidades:
         if u["id"] in usadas or not (u["lat"] and u["lon"]):
             continue
-        features.append(_punto(u["lon"], u["lat"], {
+        if _cerca(u, centro, max_km):
+            lat, lon, certeza, origen = u["lat"], u["lon"], "✔", "Coordenadas SMA"
+        else:  # la SMA la asigna a la comuna, pero sus coordenadas caen lejos: dato dudoso
+            (lat, lon), certeza = centro, "≈"
+            origen = (f"Centroide de la comuna: las coordenadas SMA caen a "
+                      f"{sinca.distancia_km(centro, (u['lat'], u['lon'])):.0f} km")
+        features.append(_punto(lon, lat, {
             "tipo": "unidad_sma", "id": u["id"], "nombre": u["nombre"], "categoria": u["categoria"],
-            "subcategoria": u["subcategoria"], "link": u["link"], "certeza_ubicacion": "✔",
-            "origen_ubicacion": "Coordenadas SMA", "sancionatorios": u["sancionatorios"],
+            "subcategoria": u["subcategoria"], "link": u["link"], "certeza_ubicacion": certeza,
+            "origen_ubicacion": origen, "sancionatorios": u["sancionatorios"],
             "multa_total_uta": u["multa_total_uta"], "fiscalizaciones": u["fiscalizaciones"]["total"],
         }))
     return {"type": "FeatureCollection", "features": features}
@@ -102,14 +121,14 @@ def resumen(slug: str, comuna: str, proyectos: list[dict], unidades: list[dict],
 
 
 def escribir(destino: Path, slug: str, comuna: str, crudos_seia: list[dict], rutas_sma: dict[str, Path],
-             centro: tuple[float, float] | None = None) -> dict:
+             centro: tuple[float, float] | None = None, max_km: float = MAX_KM_UNIDAD) -> dict:
     proyectos = [seia.normalizar(f) for f in crudos_seia]
     uf = sma.leer_csv(rutas_sma["UF_Instrumentos"], comuna)
     sanc = sma.leer_csv(rutas_sma["Sancionatorios"], comuna)
     fisc = sma.leer_csv(rutas_sma["Fiscalizaciones"], comuna)
     unidades = sma.unidades(uf, sanc, fisc)
     centro = centro or centroide(unidades)
-    geo = unir(proyectos, unidades, centro)
+    geo = unir(proyectos, unidades, centro, max_km)
     res = resumen(slug, comuna, proyectos, unidades, geo)
     res["centroide"] = list(centro) if centro else None
 
@@ -164,17 +183,19 @@ def escribir_relaves(destino: Path, datos: dict) -> dict:
     """relaves.json (SERNAGEOMIN) + resumen["relaves"] + fuente, y los depósitos como puntos en proyectos.geojson."""
     r = {"en_comuna": datos["en_comuna"], "cercanos": len(datos["depositos"]) - datos["en_comuna"],
          "radio_km": datos["radio_km"], "por_estado": datos["por_estado"],
-         "depositos": [{k: d[k] for k in ("instalacion", "empresa", "tipo", "estado", "comuna", "en_comuna",
+         "depositos": [{k: d[k] for k in ("instalacion", "empresa", "tipo_deposito", "estado", "comuna", "en_comuna",
                                           "tonelaje_autorizado_t")} for d in datos["depositos"]]}
     agregar(destino, "relaves", relaves.FUENTE, "relaves.json", datos, "relaves", r, len(datos["depositos"]))
     ruta_geo = destino / "proyectos.geojson"
     geo = json.loads(ruta_geo.read_text(encoding="utf-8"))
-    geo["features"] = [f for f in geo["features"] if f["properties"]["tipo"] != "deposito_relaves"]
+    # Fuera los depósitos de una lectura anterior (también los de antes del arreglo, cuyo «tipo» era el del catastro)
+    geo["features"] = [f for f in geo["features"] if f["properties"]["tipo"] != "deposito_relaves"
+                       and not str(f["properties"].get("origen_ubicacion", "")).startswith("Catastro de relaves")]
     for d in datos["depositos"]:
         if d["lat"] and d["lon"]:
             geo["features"].append(_punto(d["lon"], d["lat"], {
-                "tipo": "deposito_relaves", "nombre": d["instalacion"], **{k: v for k, v in d.items()
-                                                                        if k not in ("lat", "lon", "certeza")},
+                "nombre": d["instalacion"], **{k: v for k, v in d.items() if k not in ("lat", "lon", "certeza")},
+                "tipo": "deposito_relaves",  # después del resto: no lo pisa el tipo de depósito del catastro
                 "certeza_ubicacion": "✔", "origen_ubicacion": "Catastro de relaves 2026 (WGS84)"}))
     ruta_geo.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
     return r

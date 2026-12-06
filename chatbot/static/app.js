@@ -1,14 +1,14 @@
-// Chile Claro · lógica del chat. Sin frameworks ni build: se edita y se recarga.
+// Lo que viene · lógica del chat. Sin frameworks ni build: se edita y se recarga.
 // Todo texto que viene del servidor se inserta con textContent (o escapado) para evitar inyección de HTML.
 
 const $ = (sel) => document.querySelector(sel);
 
 const EJEMPLOS = [
   "¿Qué pueden construir al lado de mi casa?",
-  "¿Necesito permiso para ampliar mi casa?",
+  "Vivo en Mejillones. ¿Qué proyectos vienen?",
+  "¿Las empresas de Mejillones cumplen lo que prometieron?",
+  "Vivo en Calbuco. ¿Qué proyectos hay cerca de mi casa?",
   "¿Qué tiene que aportar un edificio nuevo al barrio?",
-  "¿Cuándo puedo opinar sobre el plan regulador de mi comuna?",
-  "¿Quién responde por los permisos de edificación?",
 ];
 const PASOS_PENSANDO = [
   "Buscando en las fuentes oficiales…",
@@ -22,6 +22,8 @@ const conversacion = $("#conversacion");
 const dock = $("#form-dock");
 const botonNuevo = $("#nueva");
 let enviando = false;
+// Lente de la última respuesta con mapa: en --demo, una pregunta que no nombra la comuna sigue en esa lente.
+let ultimaLente = null;
 
 // ---------- placeholder que rota en la portada ----------
 (() => {
@@ -71,7 +73,12 @@ function urlSegura(u) {
   } catch { return null; }
 }
 
-function bajar() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
+// Con el mapa al centro (#72), en escritorio la que tiene scroll es la columna de la conversación, no la ventana.
+function bajar() {
+  const columna = document.querySelector("#principal");
+  if (columna && getComputedStyle(columna).overflowY === "auto") columna.scrollTo({ top: columna.scrollHeight, behavior: "smooth" });
+  else window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
 
 function iconoMarca() {
   const s = el("span", { class: "marca-icono", "aria-hidden": "true" });
@@ -107,9 +114,58 @@ function piezaCitas(citas) {
   return el("div", {}, fila, detalles);
 }
 
+// ---------- mapa al centro (#72) ----------
+// El mapa es el protagonista: vive en el panel grande y cada respuesta lo mueve. En el mensaje queda un botón
+// para volver a esa vista. Sin panel (otra página), la respuesta trae su propia tarjeta de mapa, como antes.
+const panelMapa = $("#panel-mapa");
+const lienzoMapa = $("#lienzo-mapa");
+const botonesLente = $("#lentes-mapa");
+let mapaActual = null; // el `mapa` que se ve en el panel
+const CASOS = { ciudad: "Ciudad", industria: "Industria y minería", mar: "Mar y acuicultura" };
+
+function marcarLente(slug) {
+  botonesLente?.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lente === slug)));
+}
+
+function mostrarEnMapa(mapa, { enfocar = false } = {}) {
+  if (!lienzoMapa || !window.ChileMapa) return false;
+  lienzoMapa.firstElementChild?.destruirMapa?.();
+  const lienzo = el("div", { class: "lienzo" });
+  lienzoMapa.replaceChildren(lienzo);
+  window.ChileMapa.dibujar(lienzo, mapa, { central: true });
+  mapaActual = mapa;
+  marcarLente(mapa.lente);
+  // En el celular el mapa queda arriba de la conversación: al pedirlo, se sube hasta él.
+  if (enfocar && window.matchMedia("(max-width: 900px)").matches) panelMapa?.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+}
+
+(async () => {
+  if (!botonesLente || !window.ChileMapa) return;
+  const cfg = await window.ChileMapa.config();
+  const lentes = cfg.lentes || {};
+  for (const [slug, l] of Object.entries(lentes)) {
+    botonesLente.append(el("button", {
+      type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
+      // Elegir un lugar en el mapa también decide la lente de la próxima pregunta que no nombre la comuna.
+      onclick: () => { ultimaLente = slug; mostrarEnMapa({ lente: slug, etiqueta: l.titulo }); },
+    }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
+  }
+  // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
+  const pedida = new URLSearchParams(location.search).get("lente");
+  const inicial = lentes[pedida] ? pedida : lentes.calbuco ? "calbuco" : Object.keys(lentes)[0];
+  if (mapaActual) marcarLente(mapaActual.lente); // una respuesta llegó antes que la configuración
+  else if (inicial) mostrarEnMapa({ lente: inicial, etiqueta: lentes[inicial].titulo });
+})();
+
 function piezaMapa(mapa) {
   const conPunto = typeof mapa?.lat === "number" && typeof mapa?.lon === "number";
   if (!mapa || (!conPunto && !mapa.lente)) return null;
+  if (mostrarEnMapa(mapa)) {
+    return el("button", {
+      class: "ver-en-mapa", type: "button", onclick: () => mostrarEnMapa(mapa, { enfocar: true }),
+    }, el("span", { "aria-hidden": "true", text: "📍" }), `Ver en el mapa: ${mapa.etiqueta || "la ubicación consultada"}`);
+  }
   const tarjeta = el("div", { class: "tarjeta tarjeta-mapa" });
   // mapa.js elige Google Maps o OpenStreetMap según la llave que entregue el servidor (#43).
   if (window.ChileMapa) window.ChileMapa.dibujar(tarjeta, mapa);
@@ -177,12 +233,26 @@ function agregarPensando() {
   const estado = el("span", { text: PASOS_PENSANDO[0] });
   const puntos = el("span", { class: "puntos", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
   const msg = el("div", { class: "msg msg-agente" },
-    el("div", { class: "encabezado" }, iconoMarca(), "Chile Claro"),
+    el("div", { class: "encabezado" }, iconoMarca(), "Lo que viene"),
     el("div", { class: "pensando", role: "status" }, puntos, estado));
   conversacion.append(msg);
   let i = 0;
   const t = setInterval(() => { i = (i + 1) % PASOS_PENSANDO.length; estado.textContent = PASOS_PENSANDO[i]; }, 2600);
   return { msg, parar: () => clearInterval(t) };
+}
+
+// Enlaces a otras vistas (por ejemplo, el globo 3D de afectación del aire en /globo/).
+// Solo rutas del mismo sitio ("/…") o http(s); se abren en otra pestaña para no perder la conversación.
+function piezaEnlaces(enlaces) {
+  const validos = (enlaces || []).filter((e) => e?.url && (e.url.startsWith("/") || urlSegura(e.url)));
+  if (!validos.length) return null;
+  const t = el("div", { class: "tarjeta" }, el("p", { class: "tarjeta-titulo", text: "Ver más" }));
+  for (const e of validos) {
+    t.append(el("div", { class: "accion" },
+      e.descripcion ? el("p", { class: "para", text: e.descripcion }) : null,
+      el("a", { class: "boton", href: e.url, target: "_blank", rel: "noopener", text: e.titulo || "Abrir" })));
+  }
+  return t;
 }
 
 function pintarRespuesta(msg, r) {
@@ -194,6 +264,7 @@ function pintarRespuesta(msg, r) {
     piezaMapa(r.mapa) || "",
     piezaFicha(r.ficha) || "",
     piezaAccion(r.accion) || "",
+    piezaEnlaces(r.enlaces) || "",
     piezaFuentes(r.fuentes) || "",
   );
 }
@@ -226,12 +297,16 @@ async function enviar(pregunta, perfil) {
   bajar();
   try {
     const res = await fetch("/api/preguntar", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, perfil }),
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pregunta, perfil, lente: ultimaLente }),
     });
     const datos = await res.json().catch(() => ({}));
     parar();
     if (!res.ok) pintarError(msg, datos.error || "No pudimos responder ahora.");
-    else pintarRespuesta(msg, datos);
+    else {
+      if (datos.mapa?.lente) ultimaLente = datos.mapa.lente;
+      pintarRespuesta(msg, datos);
+    }
   } catch {
     parar();
     pintarError(msg, "No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.");
