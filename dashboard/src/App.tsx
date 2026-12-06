@@ -35,6 +35,8 @@ import { encolar } from "./voces";
 
 // CesiumJS pesa ~3 MB: el globo se carga aparte, después de la primera pantalla.
 const Globo = lazy(() => import("./globo/Globo"));
+/** `VITE_SOLO_RESPUESTA=1`: versión solo con la respuesta y el contraste (lo prometido vs. el historial), sin «Toma acción». */
+const SOLO_RESPUESTA = import.meta.env.VITE_SOLO_RESPUESTA === "1";
 
 /** Una sección de detalle, cerrada hasta que la persona la abre. */
 function Pliegue({ titulo, resumen, children }: { titulo: string; resumen?: string; children: ReactNode }) {
@@ -124,7 +126,7 @@ export function App() {
     if (ag?.conversando) {
       ag.avisar({
         clave: x.id, titulo: `Terminó la investigación #${x.n}: ${lugar}.`, ok, inv: x.id,
-        texto: textoAgente(c, final) + (ok ? "\nPara actuar: hay pasos listos en «Toma acción» (reclamar, denunciar, pedir "
+        texto: textoAgente(c, final) + (ok && !SOLO_RESPUESTA ? "\nPara actuar: hay pasos listos en «Toma acción» (reclamar, denunciar, pedir "
           + "información o participar, con la carta escrita). Ofrécelos y, si quiere, usa tomar_accion." : ""),
         etiqueta: ok ? `${lugar} listo` : `${lugar}: ${final.aclaracion?.bloquea ? "falta un dato" : final.fuera ? "fuera de alcance" : "no se pudo terminar"}`,
       });
@@ -441,7 +443,8 @@ export function App() {
                   {s.error && <p className="aviso aviso-error">{s.error}</p>}
                   {s.fuera && <section className="tarjeta"><p className="antetitulo">Fuera de alcance</p><p>{s.fuera}</p></section>}
                   {listoReporte && actual && (
-                    <Reporte c={condensado} clave={actual.id} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)} />
+                    <Reporte c={condensado} clave={actual.id} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)}
+                             soloRespuesta={SOLO_RESPUESTA} />
                   )}
                   {!s.fuera && corriendo && s.etapa >= 3 && (
                     <section className="reporte reporte-esperando" aria-busy>
@@ -449,7 +452,13 @@ export function App() {
                       <p className="esqueleto" /><p className="esqueleto corto" />
                     </section>
                   )}
-                  {listoReporte && detalle && (
+                  {listoReporte && SOLO_RESPUESTA && !!s.promesa?.length && (
+                    <section className="tarjeta">
+                      <p className="antetitulo">Contraste: lo que prometieron frente a su historial</p>
+                      <PromesaVista items={s.promesa} onMarcar={marcar} />
+                    </section>
+                  )}
+                  {listoReporte && detalle && !SOLO_RESPUESTA && (
                     <>
                       {s.respuesta && <Simple r={s.respuesta} />}
                       {(s.tablero || s.proyectos || s.promesa?.length || s.ficha) && (
@@ -480,7 +489,7 @@ export function App() {
                     </>
                   )}
                   {/* después de todo el informe: qué hacer, ante quién y en qué plazo (las acciones de la lente van aquí) */}
-                  {listoReporte && actual && (
+                  {listoReporte && actual && !SOLO_RESPUESTA && (
                     <Actuar key={actual.id} s={s} hallazgos={hallazgosActual} pregunta={condensado.pregunta}
                             pedido={pedidoAccion?.inv === actual.id ? pedidoAccion : undefined} />
                   )}
