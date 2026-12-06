@@ -11,6 +11,31 @@ Abre http://localhost:8080. Con `--host 0.0.0.0` se abre en la red local, por ej
 
 **Link directo a una pregunta** (para un QR o la demo): `http://localhost:8080/?q=¿Necesito permiso para ampliar mi casa?&perfil=vecino`
 
+## Capa Calle de «Lo que viene»: reportes de vecinos por voz (issue #38)
+
+En `/calle` (enlace «Reportar»), una persona elige su territorio (ciudad, industria o mar, o «no sé»), graba o sube un audio o lo escribe, e indica dónde es: su ubicación, una dirección o el proyecto. El servidor transcribe el audio con ElevenLabs, lo clasifica por tema y gravedad, y lo asocia al proyecto más cercano (a menos de 1 km). La lógica está en [hif/calle.py](../hif/calle.py).
+
+- **Temas por lente:** ciudad (ruido, faena, vereda cerrada, falta de agua; los de obra pública van aquí), industria (polvo, olor, camiones) y mar (mortandad, basura de centros de cultivo, olor, marea roja). La lente es la que eligió la persona; si no eligió, la del proyecto asociado; si no hay proyecto, la que sugieren las palabras.
+- **Clasificación por palabras clave, sin IA:** es gratis, instantánea y muestra por qué clasificó así. Gravedad alta (daño a personas o algo masivo), media (dura o se repite) o baja.
+- **Proyectos:** salen de `hif.proyectos.buscar_proyectos`, **interfaz pendiente del #33**. Mientras tanto devuelve [ejemplos ilustrativos](../hif/proyectos_demo.json) (Estación Central, Mejillones, Calbuco), marcados como tales.
+- **Privacidad (Ley 21.719):** el audio se transcribe y se descarta; la dirección se geocodifica (Nominatim, con caché solo en memoria) y se descarta; se guarda solo lat/lon redondeadas (~100 m) y el texto sin RUT, correos ni teléfonos (`hif.privacidad.ocultar_datos`). No se pide nombre ni contacto. Archivo: `data/processed/reportes_vecinos.jsonl`.
+- **No verificado:** la herramienta `reportes_vecinos` y la página dicen siempre que son relatos de vecinos, no hechos comprobados.
+- **En `--demo`** no se llama a ElevenLabs: un audio sin texto recibe una transcripción de ejemplo, marcada en pantalla.
+- **El micrófono y el GPS** solo funcionan en `localhost` o con HTTPS. Desde un celular en la red local, usa el túnel (ngrok) o sube un archivo.
+
+Audios de prueba para la demo (CSV con `archivo, texto, lat, lon, direccion, proyecto, lente`):
+
+```bash
+python scripts/cargar_audios.py audios/reportes.csv --probar    # muestra la clasificación sin guardar
+python scripts/cargar_audios.py audios/reportes.csv             # transcribe con ElevenLabs y guarda
+```
+
+| Ruta | Qué hace |
+|---|---|
+| `GET /api/proyectos[?lente=]` | Proyectos a los que se puede asociar un reporte |
+| `GET /api/reportes[?lat&lon&radio_m&lente&proyecto]` | Herramienta `reportes_vecinos`: reportes del más nuevo al más antiguo, con resumen por tema y gravedad y el aviso de que no están verificados |
+| `POST /api/reportes` | Formulario multipart: `audio` (archivo) o `texto`; `lat` + `lon`, `direccion` o `proyecto`; `lente` opcional. Responde 201 con el reporte |
+
 ## Archivos
 
 | Archivo | Qué hace |
@@ -20,6 +45,7 @@ Abre http://localhost:8080. Con `--host 0.0.0.0` se abre en la red local, por ej
 | `static/index.html` | Portada (saludo, caja de pregunta, ejemplos, confianza) y barra de chat |
 | `static/estilo.css` | Estilos. Colores y radios en variables al inicio |
 | `static/app.js` | Lógica del chat, sin frameworks ni build: se edita y se recarga |
+| `static/calle.html`, `static/calle.js` | Página «Reportar» de la capa Calle: lente, grabadora, ubicación y mapa de reportes |
 
 ## Contrato de `POST /api/preguntar`
 
