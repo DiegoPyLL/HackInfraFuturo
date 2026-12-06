@@ -14,6 +14,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from hif.lentes.sma import estado_llano as estado  # estados de la SMA en castellano llano, compartidos con demo.json
 from redactar_solicitud_sernapesca import ID_ACCION, PERSONA, POR_QUE, _titulo, titular  # mismo directorio scripts/
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -27,19 +28,6 @@ def _leer(carpeta: Path, nombre: str):
     datos = json.loads(ruta.read_text(encoding="utf-8"))
     return datos["features"] if isinstance(datos, dict) and "features" in datos else datos
 
-
-ESTADOS = {
-    "Terminado - Sanción": "terminado con sanción",
-    "Terminado - Absolución": "terminado con absolución",
-    "Terminado - PDC Satisfactorio": "terminado: la empresa cumplió un programa de cumplimiento, sin multa",
-    "Programa de Cumplimiento en ejecución": "con un programa de cumplimiento en ejecución",
-    "En curso": "en curso",
-    "Suspendido": "suspendido",
-}
-
-
-def estado(texto: str) -> str:
-    return ESTADOS.get(texto, texto.lower())
 
 
 def _miles(n: float) -> str:
