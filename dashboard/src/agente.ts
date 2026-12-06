@@ -137,7 +137,9 @@ export function useAgente(opciones: Opciones) {
     },
     onDisconnect: () => { setEstado("apagado"); setPensando(false); esperandoDesde.current = 0; },
     onError: (m) => { setEstado("error"); setError(String(m)); setPensando(false); },
-    onMessage: ({ message, role }) => {
+    onMessage: ({ message: crudo, role }) => {
+      // algunos modelos escriben «skip_turn» en vez de llamar la herramienta: eso no va al hilo
+      const message = role === "agent" ? crudo?.replace(/\bskip_turn\b/gi, "").trim() : crudo;
       if (!message?.trim()) return;
       if (role === "agent") {
         esperandoDesde.current = 0;
