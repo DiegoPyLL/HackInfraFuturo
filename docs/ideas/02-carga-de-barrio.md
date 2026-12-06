@@ -61,4 +61,4 @@ Recorte si se complica: un círculo de 1 km en vez de la zona a pie.
 
 **Puntaje estimado:** Impacto 32/35 · Creatividad 20/25 · Funcionalidad 20/25 · Técnica 12/15 = **~84/100**
 
-Spec completa: [../.plans/carga-de-barrio-spec.md](../../.plans/carga-de-barrio-spec.md)
+Spec completa: `carga-de-barrio-spec.md` (archivada en el historial de git)

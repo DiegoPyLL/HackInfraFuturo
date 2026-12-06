@@ -8,7 +8,7 @@ Resumen de **toda** la documentación de Croma (`docs.usecroma.com`), leída el 
 
 - 12 países o ámbitos, **158 fuentes** y **470 endpoints** según el catálogo vivo de hoy. La página de introducción dice 145 y 436, porque está desactualizada.
 - Cada endpoint es también una **herramienta MCP**, así que Claude o cualquier agente lo puede llamar directo.
-- Es sponsor de Hack Infra. Para todos: 1 mes Hobby (20.000 créditos). Premios: 1.º lugar 3 meses Pro por integrante; 2.º y 3.º, 2 meses Standard. Ver [docs/BASES.md](../docs/BASES.md).
+- Es sponsor de Hack Infra. Para todos: 1 mes Hobby (20.000 créditos). Premios: 1.º lugar 3 meses Pro por integrante; 2.º y 3.º, 2 meses Standard. Ver [docs/BASES.md](../../docs/BASES.md).
 
 ## Los 5 conceptos que explican todo
 
@@ -72,12 +72,12 @@ Con los 20.000 créditos del plan Hobby alcanzan para unas **20.000 llamadas a L
 | [catalogo.md](catalogo.md) | Los **470 endpoints** de los 12 países: herramienta MCP, modo, costo y qué hace (generado) |
 | [fuente/llms-full.txt](fuente/llms-full.txt) | La documentación original completa, 2,3 MB, para buscar con grep |
 
-Ya estaban en el repo: [docs/vendor/croma/](../docs/vendor/croma/), con `llms.txt`, `openapi.json` y `catalog.json`.
+Ya estaban en el repo: [docs/vendor/croma/](../../docs/vendor/croma/), con `llms.txt`, `openapi.json` y `catalog.json`.
 
 ## Cómo lo usa hoy el proyecto
 
-- [hif/services/croma.py](../hif/services/croma.py) es el cliente REST: Ley Chile (`norms-search`, `norm`, `articles-search`), sanciones de la CMF, Poder Judicial, búsqueda web y extracción.
-- [hif/mcp.py](../hif/mcp.py) se usa vía MCP desde La Ley Clara y el agente con `croma_laws_search`, `croma_articles_search` y `croma_law`.
+- [hif/services/croma.py](../../hif/services/croma.py) es el cliente REST: Ley Chile (`norms-search`, `norm`, `articles-search`), sanciones de la CMF, Poder Judicial, búsqueda web y extracción.
+- [hif/mcp.py](../../hif/mcp.py) se usa vía MCP desde el agente con `croma_laws_search`, `croma_articles_search` y `croma_law`.
 
 ## Enlaces
 

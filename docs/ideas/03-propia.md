@@ -234,6 +234,6 @@ Plataforma web: front en el navegador y una API que corre el agente. Reutiliza e
 | Idea | Qué aporta al plan maestro | Spec |
 |---|---|---|
 | **PropIA** | La pregunta, el agente que investiga, los perfiles, el siguiente paso, la vigilancia y los niveles de certeza | Este documento |
-| **[Letrero Claro](01-letrero-claro.md)** | La foto del letrero como forma de entrar, la jurisprudencia de Contraloría y la Corte, las cartas y la firma colectiva | [letrero-claro-spec.md](../../.plans/letrero-claro-spec.md) |
-| **[Carga de Barrio](02-carga-de-barrio.md)** | La suma de proyectos contra colegios, salud, plazas y transporte, los estándares SIEDU, el gráfico de rebalse y las señales de vecinos | [carga-de-barrio-spec.md](../../.plans/carga-de-barrio-spec.md) |
+| **[Letrero Claro](01-letrero-claro.md)** | La foto del letrero como forma de entrar, la jurisprudencia de Contraloría y la Corte, las cartas y la firma colectiva | letrero-claro-spec.md (especificación archivada en el historial de git) |
+| **[Carga de Barrio](02-carga-de-barrio.md)** | La suma de proyectos contra colegios, salud, plazas y transporte, los estándares SIEDU, el gráfico de rebalse y las señales de vecinos | carga-de-barrio-spec.md (especificación archivada en el historial de git) |
 | **[Ficha Territorial](ficha-territorial.md)** | Las fuentes, quién responde por cada dato y las pruebas de GeoIDE | — |

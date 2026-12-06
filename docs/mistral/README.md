@@ -62,11 +62,11 @@ Como referencia, una respuesta de La Ley Clara con unos 6.000 tokens de entrada 
 | [modelos.md](modelos.md) | Los modelos activos, deprecados y retirados, con id, contexto, precio y reemplazo (generado con `python scripts/catalogo_mistral.py`) |
 | [fuente/llms-full.txt](fuente/llms-full.txt) | La documentación original completa, 10 MB, para buscar con grep |
 
-En [docs/vendor/mistral/](../docs/vendor/mistral/) están `llms.txt` (el índice de la documentación) y `openapi.yaml` (la especificación de todos los endpoints). Se actualizan con `python scripts/fetch.py --docs-only --only mistral`.
+En [docs/vendor/mistral/](../../docs/vendor/mistral/) están `llms.txt` (el índice de la documentación) y `openapi.yaml` (la especificación de todos los endpoints). Se actualizan con `python scripts/fetch.py --docs-only --only mistral`.
 
 ## Cómo lo usa hoy el proyecto
 
-- [hif/services/mistral.py](../hif/services/mistral.py) es el cliente REST, con `httpx` y sin SDK. Tiene `ask()`, `chat()`, `embed()`, `models()`, `text_of()` y `check()`. Las llaves (`MISTRAL_API_KEY` y, de forma opcional, `MISTRAL_MODEL`) se declaran en [hif/config.py](../hif/config.py), y el servicio es opcional en `scripts/check.py`.
+- [hif/services/mistral.py](../../hif/services/mistral.py) es el cliente REST, con `httpx` y sin SDK. Tiene `ask()`, `chat()`, `embed()`, `models()`, `text_of()` y `check()`. Las llaves (`MISTRAL_API_KEY` y, de forma opcional, `MISTRAL_MODEL`) se declaran en [hif/config.py](../../hif/config.py), y el servicio es opcional en `scripts/check.py`.
   - Usa `base_url="https://api.mistral.ai/v1"` (formato nativo). Para el SDK `openai`, Mistral indica `https://api.mistral.ai/openai/v1`.
   - Si se activa `LLM_RAZONAMIENTO=high` con Mistral, `content` llega como lista y `_parsear()` falla. Con `none`, o sin la variable, funciona.
 

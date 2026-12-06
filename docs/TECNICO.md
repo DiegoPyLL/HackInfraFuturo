@@ -119,7 +119,7 @@ El stack es lo que aparece en la página oficial del evento, más Claude como LL
 | Servicio | Módulo | Para qué | Auth | Validación en `check.py` |
 |---|---|---|---|---|
 | **Claude** (Anthropic) | [claude.py](../hif/services/claude.py) | Cerebro del agente (`claude-opus-5-5`) | `ANTHROPIC_API_KEY` o `ant auth login` | `models.retrieve`, gratis |
-| Mistral AI *(opcional)* | [mistral.py](../hif/services/mistral.py) | LLM alternativo, embeddings y OCR ([mistral/](../mistral/README.md)) | Bearer | Respuesta de 1 token (~USD 0,000003); su lista de modelos no detecta el modo gratis |
+| Mistral AI *(opcional)* | [mistral.py](../hif/services/mistral.py) | LLM alternativo, embeddings y OCR ([docs/mistral/](mistral/README.md)) | Bearer | Respuesta de 1 token (~USD 0,000003); su lista de modelos no detecta el modo gratis |
 | **Payku** | [payku.py](../hif/services/payku.py) | Cobros, webhooks y pagos (track de sponsor) | Bearer token público + firma HMAC con el privado | Consulta de una transacción inexistente, gratis |
 | **Croma** | [croma.py](../hif/services/croma.py) | Leyes, fallos, sanciones CMF, SII, Contraloría; búsqueda y extracción web | Bearer | 1 búsqueda dataset = **1 crédito** |
 | **Firecrawl** | [firecrawl.py](../hif/services/firecrawl.py) | Scraping y búsqueda web | Bearer | Saldo de créditos, gratis |
@@ -159,7 +159,7 @@ hif/services/         un módulo por servicio + REGISTRY
 scripts/              set_keys.py · check.py · fetch.py
 docs/BASES.md         bases del evento
 docs/vendor/          docs públicas de cada API (OpenAPI, catálogos, markdown para IA)
-croma/, mistral/      resumen y mecánica de cada proveedor, catálogo y documentación original
+docs/croma/, docs/mistral/  resumen y mecánica de cada proveedor, catálogo y documentación original
 data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
 hif/zona/             agente investigador de zonas: clasificar, recolectar, radar, investigar, lentes, herramientas, contrato, api

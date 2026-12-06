@@ -45,4 +45,4 @@ Streamlit (La Ley Clara) con una pestaña nueva, «Mi barrio», y una página de
 
 **Puntaje estimado:** Impacto 28/35 · Creatividad 18/25 · Funcionalidad 22/25 · Técnica 13/15 = **~81/100**
 
-Spec completa: [../.plans/letrero-claro-spec.md](../../.plans/letrero-claro-spec.md)
+Spec completa: `letrero-claro-spec.md` (archivada en el historial de git)
