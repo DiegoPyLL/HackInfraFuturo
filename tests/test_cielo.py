@@ -136,7 +136,9 @@ def _sitio(base: Path, lugar: str, **extra) -> Path:
 def _cache(carpeta: Path):
     r = cielo.indice_cambio({"nir": rejilla(0.02)}, {"nir": pintar(rejilla(0.02), range(2, 6), range(2, 6), 0.2)},
                             CUADRADO, T, bandas=["nir"])
-    (carpeta / "resultado.json").write_text(json.dumps(RESULTADO | {"indice": r}), encoding="utf-8")
+    sitio = json.loads((carpeta / "sitio.json").read_text(encoding="utf-8"))
+    (carpeta / "resultado.json").write_text(json.dumps(RESULTADO | {"indice": r, "sitio_clave": cielo.sitio_clave(sitio)}),
+                                            encoding="utf-8")
     (carpeta / "antes.png").write_bytes(b"png")
     (carpeta / "despues.png").write_bytes(b"png")
 
@@ -359,3 +361,84 @@ def test_mcp_imagen_satelital():
     assert r["antes"]["stac"].startswith("https://earth-search.aws.element84.com/")
     assert servidor_mcp.imagen_satelital()["error"]["code"] == "missing_argument"
     assert "INDICATIVE" in servidor_mcp.imagen_satelital.__doc__
+
+
+# ---------- lo que salió de la revisión ----------
+
+def test_lectura_separa_lo_que_sube_de_lo_que_baja():
+    r = {"indice": "brillo", "pixeles_validos": 3597, "pct_cambio": 24.4, "pct_sube": 19.2, "pct_baja": 5.2,
+         "area_ha": 36.0}
+    assert cielo.lectura(r) == ("Entre las dos fechas, el brillo subió en el 19% del polígono, unas 6,9 ha, y bajó "
+                                "en otro 5% (cambio parcial). Es una inferencia satelital, indicativa.")
+
+
+def test_atribucion_de_copernicus():
+    assert cielo.atribucion("2018-09-16", "2025-09-19") == "Contiene datos modificados de Copernicus Sentinel 2018–2025."
+    assert cielo.atribucion("2025-01-01", "2025-03-01") == "Contiene datos modificados de Copernicus Sentinel 2025."
+    assert cielo.atribucion(None, None) == "Contiene datos modificados de Copernicus Sentinel."
+
+
+def test_cache_vieja_se_advierte_o_se_recalcula(tmp_path, monkeypatch):
+    carpeta = _sitio(tmp_path, "calbuco")
+    _cache(carpeta)
+    s = json.loads((carpeta / "sitio.json").read_text(encoding="utf-8"))
+    s["despues"]["ventana"] = ["2024-12-01", "2025-03-31"]  # alguien cambió las fechas y no recalculó
+    (carpeta / "sitio.json").write_text(json.dumps(s), encoding="utf-8")
+
+    out = cielo.imagen_satelital("calbuco", base=tmp_path, en_vivo=False)
+    assert out["estado"] == "listo" and any("otra versión de sitio.json" in a for a in out["advertencias"])
+    assert out["atribucion"].startswith("Contiene datos modificados de Copernicus Sentinel")
+
+    llamadas = []
+    monkeypatch.setattr(cielo, "_calcular_en_vivo", lambda c, sitio: llamadas.append(c) or None)
+    cielo.imagen_satelital("calbuco", base=tmp_path)  # en vivo: intenta recalcular; si falla, queda la vieja
+    assert llamadas == [carpeta]
+
+
+def test_cache_corrupta_no_rompe(tmp_path, monkeypatch):
+    carpeta = _sitio(tmp_path, "calbuco")
+    (carpeta / "resultado.json").write_text("{", encoding="utf-8")
+    assert cielo.imagen_satelital("calbuco", base=tmp_path, en_vivo=False)["estado"] == "pendiente"
+
+
+def test_centro_del_sitio():
+    assert cielo.centro({"punto": {"lat": -23.0, "lon": -70.4, "radio_m": 250}}) == (-23.0, -70.4)
+    lat, lon = cielo.centro({"poligono": CUADRADO})
+    assert lat == pytest.approx(-41.7004) and lon == pytest.approx(-72.9996)
+    assert cielo.centro({}) is None
+
+
+def test_el_agente_no_muestra_un_sitio_lejano(monkeypatch):
+    from hif.zona import investigar
+    from hif.zona.tipos import Lugar
+    ec = cielo.imagen_satelital("estacion-central", en_vivo=False)["centro"]
+    cerca = Lugar("x", ec["lat"] + 0.003, ec["lon"], comuna="Estación Central", alcance="punto")
+    lejos = Lugar("x", ec["lat"] + 0.05, ec["lon"], comuna="Estación Central", alcance="punto")  # ~5,5 km
+    assert investigar._cielo("estacion-central", cerca, 500)["lugar"] == "estacion-central"
+    assert investigar._cielo("estacion-central", lejos, 500) is None
+    assert investigar._cielo("estacion-central", lejos, 0)["lugar"] == "estacion-central"  # la comuna entera
+    assert investigar._cielo("", cerca, 500) is None
+    monkeypatch.setattr(investigar.herramientas, "imagen_satelital", lambda **k: 1 / 0)
+    assert investigar._cielo("estacion-central", cerca, 500) is None  # un error no bota las otras herramientas
+
+
+def test_despues_se_elige_cerca_en_el_anio(monkeypatch):
+    pytest.importorskip("rasterio")
+    pytest.importorskip("pystac_client")
+    import numpy as np
+    from datetime import datetime, timezone
+
+    from hif.lentes import cielo_stac
+
+    def item(fecha):
+        i = _Item(fecha, fecha, 10.0, {})
+        return i
+
+    nubes = {"2025-12-20": 0.0, "2025-10-01": 3.0, "2025-09-25": 40.0}
+    monkeypatch.setattr(cielo_stac, "nubes_en_poligono", lambda it, m, d: (nubes[it.id], np.zeros((1, 1), bool)))
+    candidatos = [item(f) for f in nubes]
+    ref = datetime(2018, 9, 29, tzinfo=timezone.utc)
+    elegido = cielo_stac.elegir(candidatos, None, None, "EPSG:32718", fecha_ref=ref)
+    assert elegido[0].id == "2025-10-01"   # 3% de nube es tolerable y está a 2 días en el año; la de 40% no
+    assert cielo_stac.elegir(candidatos, None, None, "EPSG:32718")[0].id == "2025-12-20"  # sin referencia: la más limpia
+    assert cielo_stac._dias_del_anio(datetime(2025, 12, 20), datetime(2026, 1, 5)) == 16

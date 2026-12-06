@@ -4,7 +4,8 @@ Consulta Earth Search (STAC + COG en AWS Open Data, sin cuenta) con el polígono
 
     uv sync --extra cielo
     uv run python scripts/preparar_cielo.py calbuco mejillones
-    uv run python scripts/preparar_cielo.py --todos --forzar
+    uv run python scripts/preparar_cielo.py --todos            # los que faltan o cuyo sitio.json cambió
+    uv run python scripts/preparar_cielo.py --todos --forzar   # todos
 
 Pasos y decisiones en docs/CIELO.md.
 """
@@ -39,9 +40,12 @@ def main() -> None:
         if not sitio.get("poligono"):
             print(f"{lugar}: pendiente (sin polígono)")
             continue
-        if (carpeta / "resultado.json").exists() and not args.forzar:
-            print(f"{lugar}: ya tiene caché (usa --forzar para recalcular)")
-            continue
+        cache = carpeta / "resultado.json"
+        if cache.exists() and not args.forzar:
+            if json.loads(cache.read_text(encoding="utf-8")).get("sitio_clave") == cielo.sitio_clave(sitio):
+                print(f"{lugar}: la caché está al día (usa --forzar para recalcular)")
+                continue
+            print(f"{lugar}: sitio.json cambió desde el último cálculo; se recalcula")
         t0 = time.monotonic()
         r = cielo_stac.preparar(carpeta, sitio)
         e, i = r["escenas"], r["indice"]

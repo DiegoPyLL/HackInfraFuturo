@@ -14,6 +14,7 @@ en `cielo_stac.py` (extra opcional `cielo`); este módulo es Python puro y lee l
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
@@ -32,6 +33,7 @@ FUENTE = {
     "producto": "Sentinel-2 L2A, colección 1 (sentinel-2-c1-l2a)",
     "resolucion_m": 10,
     "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+    "licencia": "Datos Sentinel de Copernicus: uso libre con atribución",
 }
 # Umbral por píxel desde el que se cuenta como «cambió». Reflectancia L2A en 0–1; NDVI en −1–1.
 UMBRALES = {"brillo": 0.05, "ndvi": 0.15}
@@ -165,10 +167,14 @@ def lectura(r: dict, fecha_antes: str = "", fecha_despues: str = "") -> str:
         nivel = "cambio localizado"
     else:
         return f"{periodo}, no se ve un cambio apreciable. Es una inferencia satelital, indicativa."
-    sentido = "subió" if r["pct_sube"] >= r["pct_baja"] else "bajó"
-    superficie = f", unas {ha:.1f} ha".replace(".", ",") if ha else ""
-    return (f"{periodo}, {nombre} {sentido} en el {pct:.0f}% del polígono{superficie} ({nivel}). "
-            "Es una inferencia satelital, indicativa.")
+    # Cada sentido con su propio %: sumarlos y decir «subió» exageraría lo que subió.
+    sube = r["pct_sube"] >= r["pct_baja"]
+    principal, otro = (r["pct_sube"], r["pct_baja"]) if sube else (r["pct_baja"], r["pct_sube"])
+    ha_principal = principal / 100 * (r.get("area_ha") or 0)
+    superficie = f", unas {ha_principal:.1f} ha".replace(".", ",") if ha_principal else ""
+    resto = f", y {'bajó' if sube else 'subió'} en otro {otro:.0f}%" if otro >= 5 else ""
+    return (f"{periodo}, {nombre} {'subió' if sube else 'bajó'} en el {principal:.0f}% del polígono{superficie}"
+            f"{resto} ({nivel}). Es una inferencia satelital, indicativa.")
 
 
 # ---------- la herramienta del chat ----------
@@ -180,6 +186,36 @@ def ruta_imagen(lugar: str, archivo: str, base: Path | None = None) -> Path | No
         return None
     ruta = base / lugar / "cielo" / archivo
     return ruta if ruta.is_file() else None
+
+
+CLAVES_SITIO = ("poligono", "indice", "bandas", "umbral", "max_nubes_escena", "margen_m")
+
+
+def sitio_clave(sitio: dict) -> str:
+    """Huella de lo que define el cálculo: si cambia sitio.json (polígono, fechas, índice…), la caché ya no sirve."""
+    datos = {k: sitio.get(k) for k in CLAVES_SITIO}
+    datos["ventanas"] = [(sitio.get("antes") or {}).get("ventana"), (sitio.get("despues") or {}).get("ventana")]
+    return hashlib.sha1(json.dumps(datos, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def centro(sitio: dict) -> tuple[float, float] | None:
+    """(lat, lon) del sitio: su punto si lo tiene, o el centro del recuadro de su polígono."""
+    if (p := sitio.get("punto")) and p.get("lat") is not None:
+        return p["lat"], p["lon"]
+    g = sitio.get("poligono")
+    if not g:
+        return None
+    polis = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    xs = [pt[0] for poli in polis for pt in poli[0]]
+    ys = [pt[1] for poli in polis for pt in poli[0]]
+    return (min(ys) + max(ys)) / 2, (min(xs) + max(xs)) / 2
+
+
+def atribucion(*fechas: str | None) -> str:
+    """La que exige la licencia de los datos Sentinel, con los años de las escenas usadas."""
+    anios = sorted({f[:4] for f in fechas if f})
+    rango = f" {anios[0]}–{anios[-1]}" if len(anios) > 1 else f" {anios[0]}" if anios else ""
+    return f"Contiene datos modificados de Copernicus Sentinel{rango}."
 
 
 def _sitios(base: Path) -> list[tuple[str, Path, dict]]:
@@ -229,15 +265,21 @@ def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = Tr
                                    "«sin cambios».", "sitios_disponibles": disponibles}
 
     lugar, carpeta, sitio = hallado
+    c = centro(sitio)
     salida = comun | {"lugar": lugar, "lente": sitio.get("lente"), "proyecto": sitio.get("proyecto"),
-                      "certeza_poligono": sitio.get("certeza_poligono"), "origen_poligono": sitio.get("origen_poligono")}
+                      "certeza_poligono": sitio.get("certeza_poligono"), "origen_poligono": sitio.get("origen_poligono"),
+                      "centro": {"lat": c[0], "lon": c[1]} if c else None}
     resultado_json = carpeta / "resultado.json"
+    r, vieja = None, False
     if resultado_json.exists():
-        r = json.loads(resultado_json.read_text(encoding="utf-8"))
-    elif sitio.get("poligono") and en_vivo:
-        r = _calcular_en_vivo(carpeta, sitio)
-    else:
-        r = None
+        try:
+            r = json.loads(resultado_json.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            log.warning("Cielo: caché ilegible en %s (%s)", resultado_json, exc)
+        vieja = bool(r) and r.get("sitio_clave") != sitio_clave(sitio)
+    if (not r or vieja) and sitio.get("poligono") and en_vivo:
+        r = _calcular_en_vivo(carpeta, sitio) or r
+        vieja = bool(r) and r.get("sitio_clave") != sitio_clave(sitio)
     if not r:
         return salida | {"estado": "pendiente", "pendiente": sitio.get("pendiente") or [],
                          "mensaje": "La imagen satelital de este sitio no está disponible. Dilo así: «sin dato» no "
@@ -246,6 +288,9 @@ def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = Tr
     rel = Path("data", "lentes", lugar, "cielo")  # ruta que sirve el chatbot
     indice = r["indice"]
     advertencias = [ADVERTENCIA_BASE] + list(sitio.get("advertencias") or [])
+    if vieja:
+        advertencias.append("La imagen se calculó con otra versión de sitio.json: hay que recalcularla "
+                            "(scripts/preparar_cielo.py).")
     if sitio.get("certeza_poligono") == "≈":
         advertencias.append("El área es aproximada (recuadro alrededor del punto del proyecto), no su polígono oficial.")
     if indice.get("pixeles_validos", 0) < PIXELES_MINIMOS:
@@ -269,6 +314,7 @@ def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = Tr
         "limites_imagen": r.get("limites_imagen"),
         "calculado": r.get("calculado"),
         "lectura": lectura(indice, imagenes["antes"]["fecha"] or "", imagenes["despues"]["fecha"] or ""),
+        "atribucion": atribucion(imagenes["antes"]["fecha"], imagenes["despues"]["fecha"]),
         "advertencias": advertencias,
     }
 

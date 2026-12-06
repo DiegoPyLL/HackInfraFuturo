@@ -305,5 +305,7 @@
  "advertencias": [
   "En el mar se usa el brillo del infrarrojo (nir): el agua es oscura y las balsas reflejan. Cambia también con el oleaje, el reflejo del sol y las floraciones algales.",
   "Una balsa jaula mide de 3 a 5 píxeles: se ve el módulo, no el detalle."
- ]
+ ],
+ "umbral": 0.02,
+ "umbral_por_que": "El agua despejada en el infrarrojo está casi en 0 (mediana −0,003 a 0,001 en estas escenas). A 10 m, un píxel de balsa mezcla pasillos con agua y sube a 0,03–0,05: con el umbral general de 0,05 casi no se cuenta. 0,02 es unas 4 veces el ruido del agua. Medido el 2026-12-05 sobre las dos escenas elegidas (con 0,05: sube el 1,4%; con 0,02: el 19%)."
 }
