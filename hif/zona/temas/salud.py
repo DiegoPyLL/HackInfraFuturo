@@ -62,5 +62,6 @@ def capas(z: Zona) -> list[dict[str, Any]]:
         "salud", "Hospitales, urgencias y CESFAM", "salud",
         {"fuente": fuente["fuente"], "url": fuente["url"], "responsable": fuente["responsable"]},
         fuente.get("corte") or datos.get("consultado", ""), feats, visible=False, color=CATEGORIAS["hospital"][1],
+        leyenda=[CATEGORIAS[k][::-1] for k in CATEGORIAS if any(f["properties"]["categoria"] == k for f in feats)],
         nota=f"{leyenda}. Registro oficial del MINSAL (DEIS): no dice si hay horas disponibles ni listas de espera. "
              "Distancias en línea recta. Emergencias: 131 (SAMU).")]

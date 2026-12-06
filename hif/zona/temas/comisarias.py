@@ -64,5 +64,7 @@ def capas(z: Zona) -> list[dict[str, Any]]:
     return [herramientas._capa(
         "comisarias", "Comisarías y cuarteles de la PDI", "comisaria", BASE, datos.get("consultado", ""), feats,
         visible=False, certeza="aproximado", color=COLOR["carabineros"],
+        leyenda=[(COLOR[i], t) for i, t in (("carabineros", "Carabineros"), ("pdi", "PDI"))
+                 if any(f["properties"]["color"] == COLOR[i] for f in feats)],
         nota="Verde: Carabineros (copia de terceros de la capa oficial, ubicación ≈). Azul: PDI (directorio oficial "
              "del CEAD ✔). Distancias en línea recta. Emergencias: 133 Carabineros, 134 PDI.")]

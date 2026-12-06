@@ -169,3 +169,12 @@ def test_script_recorta_a_la_comuna():
     assert pc.recortar([_cuadrado(50, 50, 51, 51)["coordinates"]], limite) == (None, 0.0)
     assert pc.para_dibujar(shape(_cuadrado(0, 0, 0.001, 0.001))) is None  # islote de ~1 m²: no se dibuja
     assert shapely
+
+
+def test_la_capa_trae_su_leyenda_de_operadores_a_la_vista():
+    from hif.zona.temas import Zona, cobertura_movil
+    capas = cobertura_movil.capas(Zona(slug="estacion-central", comuna="Estación Central", lente="ciudad"))
+    for capa in capas:
+        assert [l["texto"] for l in capa["leyenda"]] == sorted(l["texto"] for l in capa["leyenda"])
+        assert {(l["color"], l["texto"]) for l in capa["leyenda"]} <= {(c, op) for op, (c, _) in cobertura_movil.OPERADORES.items()}
+        assert "superponen" in capa["leyenda_nota"]

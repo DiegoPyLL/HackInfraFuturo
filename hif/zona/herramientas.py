@@ -152,13 +152,19 @@ def _punto(p: dict[str, Any]) -> dict[str, Any]:
 
 
 def _capa(id_: str, titulo: str, tipo: str, base: dict[str, str], fecha: str, features: list[dict[str, Any]], *,
-          visible: bool = True, certeza: str = "oficial", nota: str = "", color: str = "") -> dict[str, Any]:
-    """Una capa del mapa. `color` pinta la capa entera; la propiedad `color` de un feature pinta solo ese feature."""
+          visible: bool = True, certeza: str = "oficial", nota: str = "", color: str = "",
+          leyenda: list[tuple[str, str]] | None = None, leyenda_nota: str = "") -> dict[str, Any]:
+    """Una capa del mapa. `color` pinta la capa entera; la propiedad `color` de un feature pinta solo ese feature.
+    `leyenda`: (color, qué significa) de cada color de la capa; el globo la muestra a la vista mientras está prendida."""
     capa = {"id": id_, "titulo": titulo, "tipo": tipo, "fuente": base["fuente"], "url": base["url"],
             "responsable": base["responsable"], "fecha": fecha, "certeza": certeza, "visible": visible, "nota": nota,
             "total": len(features), "geojson": {"type": "FeatureCollection", "features": features}}
     if color:
         capa["color"] = color
+    if leyenda:
+        capa["leyenda"] = [{"color": c, "texto": t} for c, t in leyenda]
+        if leyenda_nota:
+            capa["leyenda_nota"] = leyenda_nota
     return capa
 
 
