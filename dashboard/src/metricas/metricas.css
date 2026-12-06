@@ -152,3 +152,6 @@ body:has(.met-pres) { overflow: hidden; }
 @keyframes met-progreso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .met-pres-ayuda { margin: 0; padding: 10px 24px 14px; font-size: 12.5px; color: var(--texto-2); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .met-pres-lamina { animation: none; } }
+
+.met-en-carga { margin: 8px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; padding: 4px 12px; border-radius: 999px; background: var(--acento-suave); color: var(--texto); box-shadow: inset 0 0 0 1px var(--acento-borde); }
+.met-en-carga span { color: var(--acento); }

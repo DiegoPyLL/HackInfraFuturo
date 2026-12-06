@@ -63,6 +63,9 @@ function agrupar(filas: Lente[], clave: "region" | "ciudad"): Grupo[] {
   return [...salida.values()];
 }
 
+/** Aviso de la precarga en curso (6-dic-2026, 12:48: unas 4 horas más). Cuando termine, dejarlo en "". */
+const EN_CARGA = "El resto de las ciudades se termina de precargar hoy, cerca de las 17:00.";
+
 // ---------- los casos de la demo y el link al globo ----------
 
 const PREGUNTA_LENTE: Record<string, string> = {
@@ -125,6 +128,7 @@ export function Metricas() {
             Calculado con los datos oficiales precargados, sin red.
             {datos && ` Actualizado el ${fechaLarga(datos.generado.slice(0, 10))} a las ${datos.generado.slice(11, 16)}.`}
           </p>
+          {EN_CARGA && <p className="met-en-carga"><span aria-hidden="true">⟳</span> {EN_CARGA}</p>}
         </div>
         <span className="met-cabeza-botones">
           <a className="boton-secundario" href="?presentar">▶ Modo presentación</a>
@@ -158,7 +162,8 @@ export function Metricas() {
 
           <Seccion titulo="Cobertura" nota="Lo que alguien puede preguntar hoy sin esperar una investigación nueva.">
             <div className="met-tiles">
-              <Tile etiqueta="Comunas precargadas" valor={n(filas.length)} detalle={`de ${datos.lentes.length} en total`} />
+              <Tile etiqueta="Comunas precargadas" valor={n(filas.length)}
+                    detalle={`de ${datos.lentes.length} en total${EN_CARGA ? " · el resto de las ciudades, hoy cerca de las 17:00" : ""}`} />
               <Tile etiqueta="Personas que viven ahí" valor={corto(suma(filas, "poblacion"))} detalle="Censo 2024" />
               <Tile etiqueta="Registros oficiales leídos" valor={corto(suma(filas, "registros"))}
                     detalle={`${datos.fuentes.length} fuentes distintas`} />
@@ -786,7 +791,7 @@ function laminas(datos: Datos): Lamina[] {
   const salida: Lamina[] = [{
     antetitulo: "Lo que viene · 4 casos, 52 comunas", cifra: n(total("acciones_abiertas")),
     texto: "acciones abiertas hoy en las comunas precargadas: proyectos donde todavía se puede opinar y sancionatorios en curso",
-    contexto: `${n(total("en_calificacion"))} proyectos en calificación · ${n(total("sancionatorios_en_curso"))} sancionatorios en curso`,
+    contexto: `${n(total("en_calificacion"))} proyectos en calificación · ${n(total("sancionatorios_en_curso"))} sancionatorios en curso${EN_CARGA ? `. ${EN_CARGA}` : ""}`,
     fuente: "SEIA y SMA",
   }];
   for (const [slug, caso] of Object.entries(CASOS)) {
