@@ -88,7 +88,22 @@ HERRAMIENTAS = [
             "url": {"type": "string", "description": "URL https completa."},
         }, "required": ["url"], "additionalProperties": False},
     },
-    calle.HERRAMIENTA,  # Capa Calle (#81): lo que cuentan los vecinos, no verificado
+    {
+        # Capa Calle (#81): lo que cuentan los vecinos, no verificado. El esquema vive aquí y no en hif.calle,
+        # para que el agente no dependa de cómo la capa Calle publica la herramienta en el MCP (#85).
+        "name": "reportes_vecinos",
+        "description": (
+            "Reportes de vecinos (por voz, anonimizados y NO verificados) cerca de un punto o de un proyecto: "
+            "tema, gravedad y fecha, con un resumen por tema y gravedad. Úsala para contrastar lo que dicen los "
+            "papeles con lo que cuenta la gente. Preséntalos siempre como reportes, nunca como hechos, y no los cites."),
+        "input_schema": {"type": "object", "properties": {
+            "lat": {"type": "number"},
+            "lon": {"type": "number"},
+            "radio_m": {"type": "number", "description": f"Radio en metros (por defecto {calle.RADIO_M})."},
+            "lente": {"type": "string", "enum": list(calle.LENTES)},
+            "id_proyecto": {"type": "string", "description": "Id del proyecto, ej. 'seia:891' o 'sma:15996'."},
+        }, "additionalProperties": False},
+    },
     {
         "name": "responder",
         "description": (
