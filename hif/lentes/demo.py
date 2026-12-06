@@ -220,6 +220,9 @@ def respuestas(destino: Path, anio_actual: int) -> list[dict]:
               {"pregunta": PREGUNTAS[2]} | aire(res, viene["en_calificacion"], anio_actual)]
     if res.get("agua"):
         salida.append({"pregunta": PREGUNTA_AGUA} | agua(res))
+    if res.get("data_centers") and (destino / "data_centers.json").is_file():  # #79
+        from hif.lentes import datacenters
+        salida.append(datacenters.entrada_demo(json.loads((destino / "data_centers.json").read_text(encoding="utf-8"))))
     if res.get("censo", {}).get("poblacion"):
         c = res["censo"]
         salida[0]["texto"] = (f"{res['comuna']} tiene {c['poblacion']:,} habitantes (Censo 2024). ".replace(",", ".")
