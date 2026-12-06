@@ -85,5 +85,9 @@ export function reducir(s: Estado, a: Accion): Estado {
       return { ...s, fase: "error", error: e.mensaje };
     case "fin":
       return { ...s, fase: s.fase === "error" ? "error" : "listo", etapa: s.fuera || s.aclaracion?.bloquea ? 1 : 5, fin: { segundos: e.segundos, uso: e.uso } };
+    default:
+      // Un evento que esta pantalla todavía no muestra (por ejemplo «cielo» o «reportes_vecinos») se ignora:
+      // sin esto el estado quedaría undefined y la pantalla se caería a mitad de la investigación.
+      return s;
   }
 }
