@@ -83,6 +83,23 @@ def responder(pregunta: str, perfil: str) -> dict:
                              "Saluda atentamente,\n[nombre]"),
             },
         }
+    if "mejillones" in q:
+        return {
+            **base,
+            "respuesta": (
+                "En el mapa están los **proyectos del SEIA** de Mejillones y las **unidades que fiscaliza la SMA**. "
+                "Los pines con número agrupan proyectos en el mismo punto: los ≈ no tienen ubicación exacta y se "
+                "muestran en el centro de la comuna. Toca un pin para ver su estado, sus fiscalizaciones y sanciones."
+            ),
+            "citas": [],
+            "fuentes": [
+                {"titulo": "SEIA · Servicio de Evaluación Ambiental", "url": "https://seia.sea.gob.cl", "oficial": True,
+                 "vigencia": ""},
+                {"titulo": "SNIFA · Superintendencia del Medio Ambiente", "url": "https://snifa.sma.gob.cl",
+                 "oficial": True, "vigencia": ""},
+            ],
+            "mapa": {"lente": "mejillones", "etiqueta": "Mejillones"},
+        }
     return {
         **base,
         "respuesta": (

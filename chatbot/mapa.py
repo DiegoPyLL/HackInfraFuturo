@@ -3,6 +3,7 @@
     GET /api/mapa/config                → {proveedor: "google" | "osm", clave, map_id, lentes}
     GET /api/mapa/buscar?q=dirección    → {lugares: [{lat, lon, direccion, comuna, region, precision}]}
     GET /api/mapa/streetview?lat=&lon=  → JPEG (404 si no hay foto)
+    GET /api/mapa/lente/<slug>         → data/lentes/<slug>/proyectos.geojson tal cual (404 si aún no existe)
 
 Las llamadas a Google con la llave de servidor pasan por aquí, así esa llave nunca llega al navegador.
 El navegador solo recibe GOOGLE_MAPS_BROWSER_KEY, que debe estar restringida por dominio.
@@ -12,11 +13,12 @@ Sin llaves (o en --demo) todo sigue funcionando: el mapa usa OpenStreetMap y la 
 from __future__ import annotations
 
 import logging
+import re
 from functools import lru_cache
 
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import JSONResponse, Response
+from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Route
 
 from hif import config
@@ -26,12 +28,14 @@ from hif.services import google_maps
 log = logging.getLogger("chatbot.mapa")
 MAX_CONSULTA = 200
 
-# Centro de cada lente de la demo (#34, #35, #36). zoom de Google/Leaflet.
+# Lentes de la demo (#34, #35, #36), con los slugs de data/lentes/<slug>/. Centro y zoom de Google/Leaflet.
 LENTES = {
-    "ciudad": {"titulo": "Estación Central", "lat": -33.4535, "lon": -70.6905, "zoom": 15},
-    "industria": {"titulo": "Mejillones", "lat": -23.1000, "lon": -70.4500, "zoom": 13},
-    "mar": {"titulo": "Calbuco", "lat": -41.7730, "lon": -73.1300, "zoom": 12},
+    "estacion-central": {"caso": "ciudad", "titulo": "Estación Central", "lat": -33.4535, "lon": -70.6905, "zoom": 15},
+    "mejillones": {"caso": "industria", "titulo": "Mejillones", "lat": -23.0910, "lon": -70.4114, "zoom": 12},
+    "calbuco": {"caso": "mar", "titulo": "Calbuco", "lat": -41.7730, "lon": -73.1300, "zoom": 12},
 }
+DATOS_LENTES = config.ROOT / "data" / "lentes"
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 # Búsquedas de ejemplo para --demo: sin llave ni red.
 _DEMO = [
@@ -120,8 +124,16 @@ def rutas(modo_demo: bool) -> list[Route]:
             return Response(status_code=404)
         return Response(img, media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
 
+    async def lente(request: Request):
+        slug = request.path_params["slug"]
+        ruta = DATOS_LENTES / slug / "proyectos.geojson"
+        if not SLUG.fullmatch(slug) or len(slug) > 40 or not ruta.is_file():
+            return JSONResponse({"error": "Esa lente todavía no tiene datos."}, status_code=404)
+        return FileResponse(ruta, media_type="application/geo+json")
+
     return [
         Route("/api/mapa/config", config_mapa),
+        Route("/api/mapa/lente/{slug}", lente),
         Route("/api/mapa/buscar", buscar),
         Route("/api/mapa/streetview", streetview),
     ]

@@ -85,7 +85,7 @@ def test_config_no_expone_la_llave_de_servidor(monkeypatch):
     monkeypatch.setenv("GOOGLE_MAPS_BROWSER_KEY", "llave-navegador")
     d = c.get("/api/mapa/config").json()
     assert d["proveedor"] == "google" and d["clave"] == "llave-navegador" and d["map_id"] == "DEMO_MAP_ID"
-    assert set(d["lentes"]) == {"ciudad", "industria", "mar"}
+    assert set(d["lentes"]) == {"estacion-central", "mejillones", "calbuco"}  # slugs de data/lentes/
 
 
 def test_demo_usa_osm_y_busquedas_de_ejemplo(monkeypatch):
@@ -122,3 +122,25 @@ def test_demo_trae_proyectos_con_certeza():
     puntos = r.json()["mapa"]["puntos"]
     assert {p["certeza"] for p in puntos} == {"✔", "≈", "?"}
     assert all(google_maps.en_chile(p["lat"], p["lon"]) for p in puntos)
+
+
+def test_lente_sirve_el_geojson_tal_cual(tmp_path, monkeypatch):
+    # Formato de data/lentes/<slug>/proyectos.geojson (PR #49): properties con lat, lon, certeza y nombre.
+    (tmp_path / "mejillones").mkdir()
+    geo = ('{"type": "FeatureCollection", "features": [{"type": "Feature", '
+           '"geometry": {"type": "Point", "coordinates": [-70.41, -23.09]}, '
+           '"properties": {"lat": -23.09, "lon": -70.41, "certeza": "≈", "nombre": "Terminal"}}]}')
+    (tmp_path / "mejillones" / "proyectos.geojson").write_text(geo, encoding="utf-8")
+    monkeypatch.setattr(mapa, "DATOS_LENTES", tmp_path)
+    c = TestClient(crear_app(modo_demo=True))
+    r = c.get("/api/mapa/lente/mejillones")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("application/geo+json")
+    assert r.json()["features"][0]["properties"]["nombre"] == "Terminal"
+    assert c.get("/api/mapa/lente/calbuco").status_code == 404  # todavía sin datos
+    for malo in ("..", "Mejillones", "a_b", "-x"):
+        assert c.get(f"/api/mapa/lente/{malo}").status_code == 404
+
+
+def test_demo_mejillones_pide_la_lente():
+    r = TestClient(crear_app(modo_demo=True)).post("/api/preguntar", json={"pregunta": "¿Qué hay en Mejillones?"})
+    assert r.json()["mapa"]["lente"] in mapa.LENTES
