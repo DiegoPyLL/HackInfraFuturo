@@ -11,6 +11,7 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/proyectos?lente=mar&lat=-41.77&lon=-73.13&radio=10000
     GET /api/herramientas/indicadores?lente=industria&zona=Mejillones
     GET /api/herramientas/fiscalizacion?proyecto=seia:891
+    GET /api/herramientas/reportes?lente=mar&zona=Calbuco      (reportes de vecinos, no verificados: capa Calle)
 
 Solo escucha en 127.0.0.1: es para uso local.
 """
@@ -133,6 +134,22 @@ async def fiscalizacion_ruta(request: Request) -> JSONResponse:
     return JSONResponse(herramientas.fiscalizacion(proyecto, request.query_params.get("zona", "")))
 
 
+async def reportes_ruta(request: Request) -> JSONResponse:
+    """Reportes de vecinos (capa Calle, #38): resumen, lista y la capa GeoJSON del mapa. No verificados."""
+    from hif import calle
+
+    lente = request.query_params.get("lente") or None
+    if lente is not None and lente not in calle.LENTES:
+        return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
+    lat, lon = _numero(request, "lat"), _numero(request, "lon")
+    zona = request.query_params.get("zona", "")
+    if (lat is None or lon is None) and zona and (p := lentes.precarga_para(zona)):
+        lat, lon = p["centroide"]
+    r = await run_in_threadpool(calle.reportes_vecinos, lat, lon, _numero(request, "radio") or calle.RADIO_M, lente,
+                                request.query_params.get("proyecto") or None)
+    return JSONResponse({**r, "capa": calle.capa_reportes(r)})
+
+
 app = Starlette(routes=[
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
@@ -140,6 +157,7 @@ app = Starlette(routes=[
     Route("/api/herramientas/proyectos", proyectos_ruta),
     Route("/api/herramientas/indicadores", indicadores_ruta),
     Route("/api/herramientas/fiscalizacion", fiscalizacion_ruta),
+    Route("/api/herramientas/reportes", reportes_ruta),
 ])
 
 

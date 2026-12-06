@@ -120,6 +120,20 @@ def test_proyecto_por_id_y_reporte_real_en_ciudad():
     assert r["lente"] == "ciudad" and r["proyecto"]["id"] == cerca[0]["id"]
 
 
+def test_capa_reportes_con_el_formato_del_motor(datos_temporales):
+    calle.procesar_reporte(texto="cientos de peces muertos", lat=-41.79, lon=-73.10, **FALSOS)
+    capa = calle.capa_reportes(calle.reportes_vecinos())
+    assert {"id", "titulo", "tipo", "fuente", "url", "responsable", "fecha", "certeza", "visible", "nota", "total",
+            "geojson"} <= capa.keys()
+    assert capa["certeza"] in {"oficial", "aproximado", "sin_dato"} and capa["total"] == 1
+    f = capa["geojson"]["features"][0]
+    assert f["geometry"] == {"type": "Point", "coordinates": [-73.1, -41.79]}
+    props = f["properties"]
+    assert props["tipo"] == "reporte_vecino" and props["estado"] is None  # estado: solo los de proyectos
+    assert props["verificacion"] == "Reporte ciudadano, no verificado" and props["detalle"].startswith(props["verificacion"])
+    assert props["fuente"] and props["fecha"] and props["nombre"] == "Mortandad"
+
+
 def test_reporte_gps_toma_lente_del_proyecto(datos_temporales):
     r = calle.procesar_reporte(texto="Hay salmones muertos flotando cerca del centro", lat=-41.7905, lon=-73.1003,
                                **FALSOS)

@@ -16,7 +16,8 @@ de La Ley Clara).
 
 La clasificación es por palabras clave, no con IA: gratis, instantánea, no inventa y muestra por qué
 clasificó así (`motivo`). Los proyectos salen de `hif.zona.herramientas.buscar_proyectos` (motor del #33, precargas
-de `data/lentes/`); solo se asocian los que tienen ubicación precisa (✔).
+de `data/lentes/`); solo se asocian los que tienen ubicación precisa (✔). Los reportes se ven en el mapa común como
+una capa más (`capa_reportes`), con el mismo formato que las capas del motor.
 Un reporte de vecino **no está verificado**: la herramienta `reportes_vecinos` lo dice siempre.
 """
 
@@ -369,3 +370,28 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio_m
     }
 
 
+
+# ---------- capa del mapa común (mismo formato que las capas de hif.zona.herramientas) ----------
+
+FUENTE_CAPA = {"fuente": "Reportes de vecinos · capa Calle", "url": "", "responsable": "Vecinos (reporte ciudadano)"}
+ESTADO_REPORTE = "Reporte ciudadano, no verificado"
+
+
+def capa_reportes(rv: dict[str, Any]) -> dict[str, Any]:
+    """`reportes_vecinos(...)` como capa GeoJSON del mapa: {id, titulo, tipo, fuente, …, geojson}.
+
+    `estado` va en null porque los estados del contrato son de proyectos (aprobado, en trámite…): la marca de
+    «reporte ciudadano, no verificado» va en `detalle` y `verificacion`, que el mapa muestra en el tooltip.
+    """
+    feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["lon"], r["lat"]]},
+              "properties": {"id": f"reporte:{r['id']}", "nombre": r["tema_etiqueta"], "tipo": "reporte_vecino",
+                             "estado": None, "verificacion": ESTADO_REPORTE,
+                             "detalle": f"{ESTADO_REPORTE} · gravedad {r['gravedad']}",
+                             "gravedad": r["gravedad"], "lente": r.get("lente"), "texto": r["texto"],
+                             "proyecto": (r.get("proyecto") or {}).get("id"), "fuente": FUENTE_CAPA["fuente"],
+                             "fecha": (r.get("fecha") or "")[:10], "certeza": "≈", "lat": r["lat"], "lon": r["lon"]}}
+             for r in rv.get("reportes") or []]
+    return {"id": "reportes_vecinos", "titulo": "Reportes de vecinos (no verificados)", "tipo": "reporte_vecino",
+            **FUENTE_CAPA, "fecha": (rv.get("ultimo") or "")[:10], "certeza": "aproximado", "visible": True,
+            "nota": f"{rv.get('aviso') or AVISO} Ubicación aproximada (~100 m).", "total": len(feats),
+            "geojson": {"type": "FeatureCollection", "features": feats}}

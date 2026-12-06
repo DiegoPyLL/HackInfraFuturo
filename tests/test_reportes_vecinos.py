@@ -65,3 +65,33 @@ def test_contrato_sin_reportes_no_agrega_capa():
     r = contrato.construir(salida)
     assert r["reportes_vecinos"] is None
     assert all("vecinos" not in c["titulo"] for c in r["ficha"]["capas"])
+
+
+def test_la_capa_llega_al_mapa_comun():
+    c = Clasificacion(pregunta="¿Qué pasa con las salmoneras?", lente="mar")
+    lugar = Lugar(texto="Calbuco", lat=CALBUCO[0], lon=CALBUCO[1], comuna="Calbuco", alcance="punto")
+    extra = investigar.herramientas_lente(c, lugar, [])
+    capas = {k["id"]: k for k in extra["proyectos"]["capas"]}
+    assert "reportes_vecinos" in capas and capas["reportes_vecinos"]["total"] == 2
+    assert "seia" in capas  # las capas del motor siguen ahí
+    salida = {"respuesta": {"respuesta": "Hola", "puntos": []}, "ficha": {"datos": [], "hechos": [], "foco": []},
+              "lugar": {"lat": CALBUCO[0], "lon": CALBUCO[1], "nombre": "Calbuco"}, "proyectos": extra["proyectos"],
+              "tablero": {}, "lente": {"lente": "mar"}}
+    mapa = contrato.construir(salida)["mapa"]
+    assert "reportes_vecinos" in [k["id"] for k in mapa["capas"]] and "reportes_vecinos" in mapa["encender"]
+    assert "reporte" not in " ".join(mapa["marcar"])  # «marcar» sigue siendo solo de proyectos
+
+
+def test_ruta_de_herramientas():
+    from starlette.testclient import TestClient
+    from hif.zona import api
+    r = TestClient(api.app).get("/api/herramientas/reportes?lente=mar&zona=Calbuco&radio=20000")
+    assert r.status_code == 200
+    d = r.json()
+    assert d["total"] == 2 and d["capa"]["id"] == "reportes_vecinos" and len(d["capa"]["geojson"]["features"]) == 2
+    assert TestClient(api.app).get("/api/herramientas/reportes?lente=luna").status_code == 400
+
+
+def test_mcp_entrega_la_capa_sin_geometria():
+    r = servidor_mcp.reportes_vecinos(lente="mar")
+    assert r["capas"][0]["id"] == "reportes_vecinos" and "geojson" not in r["capas"][0]
