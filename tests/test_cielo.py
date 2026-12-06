@@ -459,3 +459,36 @@ def test_capa_cielo_en_el_mapa_del_contrato(zona_sin_red):
     from hif.zona import herramientas
     assert herramientas.capa_cielo(None) is None
     assert herramientas.capa_cielo({"estado": "pendiente"}) is None
+
+
+# ---------- chat «Chile Claro» en modo --demo: sin red ni llaves, desde la caché ----------
+
+def test_demo_del_chat_trae_cielo_en_el_mapa():
+    from chatbot import demo
+    for pregunta, lugar in (("¿Qué pasa con las salmoneras de Calbuco?", "calbuco"),
+                            ("¿Qué proyectos vienen a Mejillones?", "mejillones"),
+                            ("¿Pueden construir 30 pisos al lado?", "estacion-central")):
+        c = demo.responder(pregunta, "vecino")["mapa"]["cielo"]
+        assert c["antes"]["url"] == f"/api/cielo/{lugar}/antes.png", lugar
+        assert c["tipo_dato"] == cielo.TIPO_DATO and c["lectura"].endswith("indicativa.") and c["limites"]
+        assert c["atribucion"].startswith("Contiene datos modificados de Copernicus Sentinel")
+    assert "mapa" not in demo.responder("hola", "vecino")
+
+
+def test_demo_no_muestra_un_sitio_lejano_del_punto():
+    from chatbot import demo
+    assert demo._cielo({"lente": "estacion-central", "lat": -33.4535, "lon": -70.6905}) is not None  # ~300 m
+    assert demo._cielo({"lente": "estacion-central", "lat": -33.50, "lon": -70.6905}) is None       # ~5 km
+    assert demo._cielo({"lente": "no-existe"}) is None and demo._cielo({}) is None
+
+
+def test_servidor_del_chat_sirve_las_miniaturas():
+    from starlette.testclient import TestClient
+    from chatbot import servidor
+    cliente = TestClient(servidor.crear_app(modo_demo=True))
+    r = cliente.get("/api/cielo/calbuco/despues.png")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png" and r.content[:4] == b"\x89PNG"
+    assert cliente.get("/api/cielo/calbuco/sitio.json").status_code == 404
+    assert cliente.get("/api/cielo/x/antes.png").status_code == 404
+    p = cliente.post("/api/preguntar", json={"pregunta": "¿Qué pasa en Calbuco?", "perfil": "vecino"}).json()
+    assert cliente.get(p["mapa"]["cielo"]["antes"]["url"]).status_code == 200

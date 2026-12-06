@@ -62,7 +62,7 @@ Salida (la interfaz dibuja cada pieza solo si viene):
 | `mapa` `{lat, lon, etiqueta}` | Mapa (Leaflet + OpenStreetMap) con el punto y un radio de 500 m |
 | `ficha` `{titulo, capas[{titulo, items[{dato, valor, fuente, responsable, fecha}]}]}` | Tarjetas desplegables por capa (Territorio, Sociedad, Ciudad) |
 | `accion` `{titulo, destinatario, borrador}` | «¿A quién le pregunto?» con el borrador editable y un botón para copiarlo |
-| `cielo` `{estado, lectura, antes{fecha, url}, despues{fecha, url}, indice, advertencias, limites_imagen}` o `null` | Capa Cielo (#39): imagen satelital antes y después, siempre con la etiqueta «Inferencia satelital, indicativa». Ver `docs/CIELO.md` |
+| `mapa.cielo` `{lectura, antes{fecha, url}, despues{fecha, url}, limites, atribucion, …}` | Capa Cielo (#39): bloque plegable «Satélite antes y después» bajo el mapa (funciona sin red) y botones para superponer cada imagen en el mapa. Siempre con la etiqueta «Inferencia satelital, indicativa». Ver `docs/CIELO.md` |
 
 Hoy el agente real devuelve `respuesta`, `citas`, `advertencias` y `fuentes`. `mapa`, `ficha` y `accion` se ven en `--demo`. Para que salgan con datos reales, el agente tiene que sumar esas herramientas (GeoIDE, SII, INE, Red Movilidad); la interfaz no necesita cambios.
 
