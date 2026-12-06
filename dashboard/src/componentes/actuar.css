@@ -1,0 +1,82 @@
+/* «Toma acción» (Actuar.tsx): mismos tokens que estilos.css (radios, sombras, acento #116492). */
+
+.actuar { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--sombra-borde); animation: entrar 320ms var(--ease-out) both; }
+.actuar-cabeza { display: flex; flex-direction: column; gap: 2px; }
+.actuar-cabeza .antetitulo { margin: 0; color: var(--acento); }
+.actuar-cabeza h3 { margin: 0; font-size: 19px; letter-spacing: -.015em; }
+.actuar-bloque { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.actuar-bloque .antetitulo { margin: 0; }
+
+.boton-principal { display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; color: #fff; background: var(--acento); border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; transition: scale 150ms ease-out, background-color 150ms ease-out; }
+.boton-principal:not(:disabled):active { scale: .96; }
+@media (hover: hover) { .boton-principal:hover { background: var(--acento-fuerte); } }
+a.boton-secundario { display: inline-flex; align-items: center; text-decoration: none; }
+.boton-secundario:disabled { opacity: .55; cursor: default; }
+
+/* tus datos */
+.actuar-datos { border-radius: var(--r-interno); background: var(--superficie-2); }
+.actuar-datos summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; cursor: pointer; font-size: 14px; font-weight: 600; list-style: none; }
+.actuar-datos summary::-webkit-details-marker { display: none; }
+.actuar-datos summary small { font-weight: 400; color: var(--texto-2); }
+.actuar-datos-cuerpo { display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 10px; }
+.campo { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--texto-2); }
+.campo input { font: inherit; font-size: 14px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 7px 10px; }
+.campo input:focus-visible, .paso-carta:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.casilla { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; }
+
+/* los pasos */
+.pasos-accion { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.paso-accion { border-radius: var(--r-interno); background: var(--superficie); box-shadow: var(--sombra-borde); }
+.paso-accion.urgencia-alta { box-shadow: inset 3px 0 0 var(--acento), var(--sombra-borde); }
+.paso-accion.paso-pedido { box-shadow: 0 0 0 2px var(--acento), var(--sombra-flotante); }
+.paso-cabeza { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.paso-numero { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acento-suave); color: var(--acento); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.paso-titulos { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.paso-titulos strong { font-size: 15px; line-height: 1.35; text-wrap: pretty; }
+.paso-etiquetas { display: flex; flex-wrap: wrap; gap: 4px; }
+.paso-destinatario { color: var(--texto-2); font-size: 12.5px; }
+.paso-tipo { background: var(--acento-suave); color: var(--acento); }
+.paso-tipo-denuncia, .paso-tipo-reclamo { background: var(--serio-suave); color: var(--serio); }
+.paso-tipo-participacion, .paso-tipo-reunion { background: var(--bueno-suave); color: var(--bueno); }
+.paso-tipo-prevencion { background: var(--aviso-suave); color: var(--aviso); }
+.sello-urgente { background: var(--acento); color: #fff; }
+.paso-cabeza .pliegue-flecha { margin-top: 4px; color: var(--texto-2); }
+
+.paso-cuerpo { display: flex; flex-direction: column; gap: 12px; padding: 0 14px 14px 48px; }
+.paso-bloque { display: flex; flex-direction: column; gap: 6px; }
+.paso-bloque .antetitulo { margin: 0; }
+.paso-porque { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.paso-porque .reporte-fuente { white-space: normal; max-width: 100%; }
+.paso-canales, .paso-botones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.paso-como { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; color: var(--texto-2); }
+.paso-plazos p { margin: 0; font-size: 13.5px; }
+.paso-plazos small { color: var(--texto-2); }
+.paso-nota { font-size: 13.5px; }
+.paso-carta { font: 13.5px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--texto); background: var(--superficie-2); border: 1px solid var(--borde); border-radius: var(--r-interno); padding: 10px 12px; resize: vertical; width: 100%; box-sizing: border-box; }
+.paso-seguimiento { padding-top: 10px; border-top: 1px solid var(--borde); }
+.paso-seguimiento > .boton-secundario { align-self: flex-start; }
+.seguimiento-form { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; }
+
+/* mis trámites */
+.tramites { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: var(--r-interno); background: var(--acento-suave); }
+.tramites .antetitulo { margin: 0; color: var(--acento-fuerte); }
+.tramites ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tramite { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--superficie); font-size: 14px; }
+.tramite small { color: var(--texto-2); }
+.tramite-estado { font-weight: 600; }
+.tramite-aviso .tramite-estado { color: var(--aviso); }
+.tramite-serio .tramite-estado { color: var(--serio); }
+.tramite-bien .tramite-estado { color: var(--bueno); }
+.tramite-botones { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -6px; }
+
+.actuar-emergencias { margin: 0; padding-top: 12px; border-top: 1px solid var(--borde); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
+.chip-tel { height: 28px; font-size: 13px; text-decoration: none; }
+
+@media (max-width: 520px) {
+  .paso-cuerpo { padding-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actuar { animation: none; }
+  .boton-principal:not(:disabled):active { scale: none; }
+}

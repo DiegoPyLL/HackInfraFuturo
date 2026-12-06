@@ -22,6 +22,12 @@ El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rut
     GET  /api/voz/sesion   → {signed_url}  (503 si falta ELEVENLABS_API_KEY o ELEVENLABS_AGENT_ID)
     POST /api/voz/leer     {frases: [{tono, texto}]} → audio/mpeg (voz a7NxsR5B1mpwgpVa10g3, eleven_v4)
     POST /api/hallazgo     {tipo, descripcion, lugar?, guardar?} → tarjeta con a quién acudir y el borrador
+    POST /api/comparar     {lugares: [...]} → {resumen, con_ia}  (reporte conjunto de 2 a 6 lugares)
+
+Después del reporte, «Toma acción» (hif/zona/actuar.py):
+
+    POST /api/actuar       {lugar, datos, proyectos, hallazgos, sugerido, acciones} → {pasos, emergencias, aviso}
+    POST /api/mensaje      {texto, lat?, lon?, lugar?} → mensaje anónimo a los vecinos (capa Calle, no verificado)
 
 Solo escucha en 127.0.0.1: es para uso local.
 """
@@ -40,7 +46,8 @@ from starlette.responses import FileResponse, JSONResponse, Response, StreamingR
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import afectacion, contrato, hallazgos, herramientas, investigar, lentes, llm, paginas, plan, voz
+from hif.zona import (actuar, afectacion, comparar, contrato, hallazgos, herramientas, investigar, lentes, llm, paginas,
+                      plan, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -203,6 +210,20 @@ async def voz_leer(request: Request) -> Response:
     return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
+async def comparar_ruta(request: Request) -> JSONResponse:
+    """Resumen comparativo del reporte conjunto: {lugares: [{nombre, pregunta, respuesta, metricas, puntos, hallazgos,
+    accion}]} → {resumen, con_ia, motivo?}. Las cifras del resumen se revisan con código (hif/zona/comparar.py)."""
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    try:
+        lugares = comparar.normalizar(cuerpo)
+    except comparar.EntradaInvalida as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse(await run_in_threadpool(comparar.comparar, lugares))
+
+
 async def hallazgo_ruta(request: Request) -> JSONResponse:
     try:
         cuerpo = await request.json()
@@ -229,6 +250,43 @@ async def hallazgo_ruta(request: Request) -> JSONResponse:
             log.exception("no se pudo guardar el hallazgo")
             h["error_guardar"] = "No pudimos guardarlo ahora. Intenta de nuevo en un momento."
     return JSONResponse(h)
+
+
+async def actuar_ruta(request: Request) -> JSONResponse:
+    """«Toma acción»: el plan de pasos del reporte. Sin datos personales: la carta se firma en el navegador."""
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    try:
+        entrada = actuar.normalizar(cuerpo)
+    except actuar.EntradaInvalida as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse(actuar.plan(entrada))
+
+
+async def mensaje_ruta(request: Request) -> JSONResponse:
+    """Un mensaje anónimo a los vecinos: queda en el mapa como reporte de la capa Calle, sin RUT, correos ni teléfonos."""
+    from hif import calle
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    texto = str(cuerpo.get("texto") or "").strip() if isinstance(cuerpo, dict) else ""
+    if not texto:
+        return JSONResponse({"error": "Escribe el mensaje."}, status_code=400)
+    lat, lon = cuerpo.get("lat"), cuerpo.get("lon")
+    try:
+        r = await run_in_threadpool(lambda: calle.procesar_reporte(
+            texto=texto, lat=float(lat) if isinstance(lat, (int, float)) else None,
+            lon=float(lon) if isinstance(lon, (int, float)) else None,
+            direccion=str(cuerpo.get("lugar") or "").strip()[:200] or None))
+    except calle.ReporteInvalido as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    except Exception:  # noqa: BLE001
+        log.exception("no se pudo guardar el mensaje")
+        return JSONResponse({"error": "No pudimos guardarlo ahora. Intenta de nuevo en un momento."}, status_code=502)
+    return JSONResponse({"id": r["id"], "texto": r["texto"], "verificado": False})
 
 
 async def reportes_ruta(request: Request) -> JSONResponse:
@@ -277,6 +335,9 @@ app = Starlette(routes=[
     Route("/api/voz/sesion", voz_sesion),
     Route("/api/voz/leer", voz_leer, methods=["POST"]),
     Route("/api/hallazgo", hallazgo_ruta, methods=["POST"]),
+    Route("/api/comparar", comparar_ruta, methods=["POST"]),
+    Route("/api/actuar", actuar_ruta, methods=["POST"]),
+    Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
 ])
 
 
