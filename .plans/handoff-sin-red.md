@@ -33,17 +33,19 @@ uv run --with shapely python scripts/precargar_base_offline.py --overpass https:
 #   otros: https://overpass-api.de/api/interpreter · https://overpass.kumi.systems/api/interpreter
 
 # tests (sin red)
-uv run --extra dev pytest -q                                   # 245 passed al cerrar esta nota
+uv run --extra dev pytest -q                                   # 265 passed al cerrar esta nota
 
-# probar SIN internet: Edge sin ventana, bloqueando todo DNS salvo localhost (usar localhost, no 127.0.0.1)
-"/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --hide-scrollbars \
-  "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1" --window-size=1440,900 \
-  --virtual-time-budget=12000 --screenshot=C:/ruta/captura.png "http://localhost:8090/?lente=calbuco"
+# probar SIN internet: Edge instalado vía Playwright, tiempo real, bloquea todo salvo el servidor local
+uv run --with playwright python scripts/probar_sin_red.py http://localhost:8090 C:/ruta/capturas
+#   ojo: las capturas de Edge sin ventana con --virtual-time-budget no repintan el mapa tras una respuesta
 ```
 
 ## Probado
-- Sin internet (regla de DNS de arriba): Calbuco, Mejillones y Estación Central muestran tierra y mar, rutas, localidades y todos los pines. La regla «la costa deja la tierra a la izquierda» clasificó bien islas y costa.
+- Sin internet (`scripts/probar_sin_red.py`): la portada, una respuesta de Calbuco y el cambio a Mejillones muestran tierra y mar, rutas, localidades y todos los pines. Solo se bloquean las teselas de OSM, sin errores de JavaScript y con un solo mapa vivo. La regla «la costa deja la tierra a la izquierda» clasificó bien islas y costa.
+- Arreglada una carrera: si otra respuesta reemplazaba el panel mientras el mapa esperaba su base, el mapa viejo quedaba vivo. Ahora se destruye.
+- Las rutas van recortadas al área del mapa base (fuera de ella el fondo es gris). Mejora posible cuando Overpass responda: subir `MARGEN_GRADOS` para que el área llene la vista inicial.
 - En Estación Central se quitaron los lugares `neighbourhood` (condominios que se encimaban): quedan 11 nombres.
+- Windows: `hif/zona/afectacion.py` fallaba al importar sin `tzdata` (venía de #84). Arreglado aparte en #89 (respaldo UTC−3).
 
 ## Pendiente
 - [ ] Marcar #86 como listo y mergear (ver coordinación). Después, marcar en #72 la tarea «funcione sin red».
