@@ -180,6 +180,7 @@ Las cuentas son opcionales: el chat, el mapa, el globo y `/calle` funcionan igua
   2. Crea un «ID de cliente de OAuth» de tipo «Aplicación web».
   3. En «URI de redireccionamiento autorizados», agrega `<URL_BASE_PUBLICA>/auth/google/callback`. Por ejemplo, `https://tu-tunel.ngrok-free.dev/auth/google/callback`. Para probar en tu computador, agrega también `http://localhost:8080/auth/google/callback`.
   4. Copia el ID y el secreto en tu `.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) y define `URL_BASE_PUBLICA` con la URL del túnel, sin `/` final.
+- **Vincular Google borra la contraseña.** El registro con correo no comprueba el correo. Si la cuenta se quedara con su contraseña, alguien podría registrar el correo de otra persona y entrar a su historial cuando esa persona use Google. Por eso, al vincular, `entrar_con_google` borra la contraseña y cambia la generación de sesión: las cookies anteriores dejan de valer.
 - **Sin red al arrancar:** el servidor solo habla con Google cuando alguien pulsa «Continuar con Google». El ensayo (`scripts/ensayo_lo_que_viene.py`) sigue pasando sin red.
 
 ## Seguridad y créditos

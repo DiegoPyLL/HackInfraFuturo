@@ -37,13 +37,16 @@ def _seguro(conexion: HTTPConnection) -> bool:
     return conexion.url.scheme == "https" or conexion.headers.get("x-forwarded-proto") == "https"
 
 
-def usuario_id(conexion: HTTPConnection, firmador: c.Firmador) -> int | None:
+def usuario_sesion(conexion: HTTPConnection, firmador: c.Firmador, cuentas: c.Cuentas) -> c.Usuario | None:
+    """El usuario de la cookie, solo si la firma es válida y su generación coincide con la base."""
     datos = firmador.leer("sesion", conexion.cookies.get(c.COOKIE_SESION))
-    return int(datos["u"]) if datos and isinstance(datos.get("u"), int) else None
+    if not datos or not isinstance(datos.get("u"), int) or not isinstance(datos.get("g"), int):
+        return None
+    return cuentas.sesion(datos["u"], datos["g"])
 
 
 def _iniciar_sesion(resp: Response, conexion: HTTPConnection, firmador: c.Firmador, usuario: c.Usuario) -> Response:
-    resp.set_cookie(c.COOKIE_SESION, firmador.firmar("sesion", {"u": usuario.id}, c.DURACION_SESION),
+    resp.set_cookie(c.COOKIE_SESION, firmador.firmar("sesion", {"u": usuario.id, "g": usuario.gen}, c.DURACION_SESION),
                     max_age=c.DURACION_SESION, httponly=True, samesite="lax", secure=_seguro(conexion), path="/")
     return resp
 
@@ -65,8 +68,7 @@ async def _json(request: Request) -> dict | None:
 
 def rutas(cuentas: c.Cuentas, firmador: c.Firmador) -> list[Route]:
     def actual(request: Request) -> c.Usuario | None:
-        uid = usuario_id(request, firmador)
-        return cuentas.usuario(uid) if uid else None
+        return usuario_sesion(request, firmador, cuentas)
 
     def sin_sesion():
         return JSONResponse({"error": "Inicia sesión para ver tus consultas."}, status_code=401)
@@ -196,8 +198,8 @@ class HistorialGlobo:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope.get("method") != "POST" or scope.get("path") not in RUTAS_GLOBO:
             return await self.app(scope, receive, send)
-        uid = usuario_id(HTTPConnection(scope), self.firmador)
-        if not uid:
+        usuario = await run_in_threadpool(usuario_sesion, HTTPConnection(scope), self.firmador, self.cuentas)
+        if not usuario:
             return await self.app(scope, receive, send)
 
         mensajes, cuerpo = [], b""
@@ -216,20 +218,21 @@ class HistorialGlobo:
 
         async def enviar(m):
             if m["type"] == "http.response.start" and m.get("status") == 200:
-                await run_in_threadpool(self._guardar, uid, cuerpo)
+                await run_in_threadpool(self._guardar, usuario, cuerpo)
             await send(m)
 
         await self.app(scope, recibir, enviar)
 
-    def _guardar(self, uid: int, cuerpo: bytes) -> None:
+    def _guardar(self, usuario: c.Usuario, cuerpo: bytes) -> None:
         import json
 
         try:
             d = json.loads(cuerpo)
             pregunta = str(d.get("pregunta") or "").strip()
-            if pregunta and self.cuentas.usuario(uid):
+            # Se vuelve a comprobar la sesión: las credenciales pudieron cambiar mientras el globo respondía.
+            if pregunta and self.cuentas.sesion(usuario.id, usuario.gen):
                 lugar = str(d.get("lugar") or "").strip()[:80]
-                self.cuentas.guardar_consulta(uid, pregunta, origen="globo", lente=lugar or str(d.get("lente") or ""),
+                self.cuentas.guardar_consulta(usuario.id, pregunta, origen="globo", lente=lugar or str(d.get("lente") or ""),
                                               perfil=str(d.get("perfil") or ""))
         except Exception:  # el historial nunca debe romper el globo
             log.exception("no se pudo guardar la consulta del globo")

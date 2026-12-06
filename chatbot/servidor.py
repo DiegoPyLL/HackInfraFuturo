@@ -83,13 +83,15 @@ def _numero(v) -> float | None:
         return None
 
 
-def _anotar(registro: cuentas.Cuentas, uid: int | None, pregunta: str, perfil: str, lente: str, r: dict) -> None:
-    """Guarda la consulta del chat en el historial, solo con sesión. Un fallo aquí no afecta la respuesta."""
-    if not uid:
+def _anotar(registro: cuentas.Cuentas, usuario: cuentas.Usuario | None, pregunta: str, perfil: str, lente: str,
+            r: dict) -> None:
+    """Guarda la consulta del chat en el historial, solo con sesión vigente. Un fallo aquí no afecta la respuesta."""
+    # Se vuelve a comprobar la generación: las credenciales pudieron cambiar mientras el agente respondía.
+    if not usuario or not registro.sesion(usuario.id, usuario.gen):
         return
     try:
         lente = str((r.get("mapa") or {}).get("lente") or lente or "")
-        registro.guardar_consulta(uid, pregunta, origen="chat", lente=lente, perfil=perfil,
+        registro.guardar_consulta(usuario.id, pregunta, origen="chat", lente=lente, perfil=perfil,
                                   resumen=str(r.get("respuesta") or ""))
     except Exception:
         log.exception("no se pudo guardar la consulta en el historial")
@@ -187,9 +189,9 @@ def crear_app(modo_demo: bool = False, ruta_cuentas: Path | str | None = None) -
                 log.exception("falló el agente")
                 return JSONResponse({"error": "No pudimos responder ahora. Intenta de nuevo en un momento."},
                                     status_code=502)
-        uid = cuentas_web.usuario_id(request, firmador)
-        if uid:
-            await run_in_threadpool(_anotar, registro, uid, pregunta, perfil, lente, r)
+        usuario = await run_in_threadpool(cuentas_web.usuario_sesion, request, firmador, registro)
+        if usuario:
+            await run_in_threadpool(_anotar, registro, usuario, pregunta, perfil, lente, r)
         return JSONResponse(r)
 
     async def cielo_imagen(request: Request):

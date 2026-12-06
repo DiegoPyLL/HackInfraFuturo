@@ -5,8 +5,10 @@ para que la persona la vuelva a abrir. Sin sesión no se guarda nada.
 
 - Base: SQLite en `data/cuentas.sqlite` (ignorada por git). Se crea sola con `iniciar()`.
 - Contraseñas: `hashlib.scrypt` con sal aleatoria por usuario. Nunca se guardan en texto.
-- Sesión: cookie firmada con HMAC-SHA256 (`SESION_SECRETO`). No guarda datos, solo el id del usuario y el
-  vencimiento. Si la cuenta se elimina, la cookie deja de valer.
+- Sesión: cookie firmada con HMAC-SHA256 (`SESION_SECRETO`). No guarda datos, solo el id del usuario, su
+  generación de sesión (`sesion_gen`) y el vencimiento. Cada pedido compara la generación con la base: cuando
+  cambian las credenciales (por ejemplo, al vincular Google), la generación sube y las cookies anteriores dejan de
+  valer. Si la cuenta se elimina, la cookie tampoco vale.
 - Google: OpenID Connect con código de autorización. `state` y `nonce` viajan en una cookie firmada de corta
   vida. El ID token se verifica con las llaves públicas de Google (firma, audiencia, emisor y vencimiento) usando
   PyJWT. Solo sale a la red cuando alguien pulsa el botón de Google: importar este módulo no hace llamadas.
@@ -62,6 +64,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     hash_contrasena TEXT,
     google_sub TEXT UNIQUE,
     nombre TEXT NOT NULL DEFAULT '',
+    sesion_gen INTEGER NOT NULL DEFAULT 0,
     creado TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
 CREATE TABLE IF NOT EXISTS consultas (
@@ -93,6 +96,7 @@ class Usuario:
     nombre: str
     con_contrasena: bool
     con_google: bool
+    gen: int = 0  # generación de sesión: va en la cookie y no se muestra
 
     def a_dict(self) -> dict:
         return {"correo": self.correo, "nombre": self.nombre,
@@ -112,6 +116,10 @@ class Cuentas:
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
         with self._con() as con:
             con.executescript(ESQUEMA)
+            # Bases creadas antes de `sesion_gen`: se agrega la columna sin tocar los datos.
+            columnas = {f["name"] for f in con.execute("PRAGMA table_info(usuarios)")}
+            if "sesion_gen" not in columnas:
+                con.execute("ALTER TABLE usuarios ADD COLUMN sesion_gen INTEGER NOT NULL DEFAULT 0")
 
     def _con(self) -> sqlite3.Connection:
         con = sqlite3.connect(self.ruta, timeout=10)
@@ -128,11 +136,17 @@ class Cuentas:
         if fila is None:
             return None
         return Usuario(id=fila["id"], correo=fila["correo"], nombre=fila["nombre"],
-                       con_contrasena=bool(fila["hash_contrasena"]), con_google=bool(fila["google_sub"]))
+                       con_contrasena=bool(fila["hash_contrasena"]), con_google=bool(fila["google_sub"]),
+                       gen=fila["sesion_gen"])
 
     def usuario(self, usuario_id: int) -> Usuario | None:
         with self._con() as con:
             return self._usuario(con.execute("SELECT * FROM usuarios WHERE id = ?", (usuario_id,)).fetchone())
+
+    def sesion(self, usuario_id: int, gen: int) -> Usuario | None:
+        """El usuario solo si existe y la generación de la cookie es la actual (las credenciales no cambiaron)."""
+        u = self.usuario(usuario_id)
+        return u if u and u.gen == gen else None
 
     # --- correo y contraseña ---
 
@@ -183,7 +197,7 @@ class Cuentas:
                     raise GoogleInvalido("correo ligado a otro sub")
                 # Google demostró quién es dueño del correo; la contraseña nunca se verificó y pudo crearla otra
                 # persona («toma de cuenta anticipada»). Se borra: desde ahora la cuenta entra solo con Google.
-                con.execute("UPDATE usuarios SET google_sub = ?, hash_contrasena = NULL, "
+                con.execute("UPDATE usuarios SET google_sub = ?, hash_contrasena = NULL, sesion_gen = sesion_gen + 1, "
                             "nombre = CASE WHEN nombre = '' THEN ? ELSE nombre END WHERE id = ?",
                             (sub, nombre.strip()[:80], fila["id"]))
                 usuario_id = fila["id"]
