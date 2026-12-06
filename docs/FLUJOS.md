@@ -108,8 +108,17 @@ flowchart TD
     E4 --> ACC2["Acciones: observación SEIA, denuncia SMA,<br/>transparencia · lo que no sabemos"]
 ```
 
+**Cómo se ve (una sola pantalla sobre el globo):**
+
+1. **Portada.** El globo queda de fondo, tras un velo claro. Arriba va la pregunta «¿Qué pasa en tu zona?» y una caja de texto con lugar opcional. Abajo, «¿Quién pregunta?» con los perfiles y un ejemplo por zona precargada.
+2. **Investigando.** La consulta pasa a una píldora arriba, con el botón «Nueva consulta». A la derecha aparecen los 4 pasos, y en el paso 2 se ven las fuentes en vivo. Si falta el lugar, el paso 1 lo pregunta ahí mismo.
+3. **Listo.** Los pasos se pliegan en una línea («Revisamos 9 fuentes en 38 s»). Debajo va **En simple**, luego las acciones, y el detalle en pliegues cerrados: calidad de vida, proyectos, promesa vs. historial y ficha completa.
+
+Con `?lugar=…&pregunta=…`, como en el botón del chat, la pantalla se salta la portada.
+
 | Pieza del flujo 2 | Estado | Nota |
 |---|---|---|
+| Una sola pantalla: portada → pasos → respuesta | ✅ | Rama `feat/una-pantalla` |
 | Las 4 etapas en streaming, para cualquier lugar de Chile | ✅ | PR #61 |
 | Fuentes en vivo (GeoIDE, INE, Sernageomin, Firecrawl) | ✅ | Firecrawl es la más lenta; `ZONA_FIRECRAWL=0` la apaga |
 | Servido por el chat en `/globo/` | ✅ | PR #94 · compilar una vez: `cd dashboard && npx pnpm install && npx pnpm build:globo` |

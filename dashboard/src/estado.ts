@@ -25,10 +25,11 @@ export interface Estado {
 
 export const INICIAL: Estado = { fase: "inicio", etapa: 0, fuentes: {} };
 
-export type Accion = { tipo: "empezar" } | { tipo: "evento"; e: Evento } | { tipo: "fallo"; mensaje: string };
+export type Accion = { tipo: "empezar" } | { tipo: "reiniciar" } | { tipo: "evento"; e: Evento } | { tipo: "fallo"; mensaje: string };
 
 export function reducir(s: Estado, a: Accion): Estado {
   if (a.tipo === "empezar") return { ...INICIAL, fase: "corriendo", etapa: 1 };
+  if (a.tipo === "reiniciar") return INICIAL;
   if (a.tipo === "fallo") return { ...s, fase: "error", error: a.mensaje };
   const e = a.e;
   switch (e.evento) {
