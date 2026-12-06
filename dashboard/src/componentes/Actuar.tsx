@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  carta, cuerpoPlan, dejarMensaje, descargar, enlaceReporte, fechaLarga, guardarDatos, guardarTramites, habilesHasta,
-  hoyIso, ics, imprimirCarta, leerDatos, leerTramites, mailto, nuevoTramite, pedirPlan, pendientes, whatsapp,
+  carta, cuerpoPlan, dejarMensaje, descargar, enlaceReporte, faltanPersonales, fechaLarga, guardarDatos, guardarTramites,
+  habilesHasta, hoyIso, ics, imprimirCarta, leerDatos, leerTramites, mailto, nuevoTramite, pedirPermisoAviso, pedirPlan,
+  pendientes, puedeAvisar, sectorDe, whatsapp,
   type DatosPersonales, type Paso, type PlanAccion, type TipoPaso, type Tramite,
 } from "../actuar";
 import type { Estado } from "../estado";
@@ -64,6 +65,7 @@ export function Actuar({ s, hallazgos, pregunta, pedido }: Props) {
 
   const lugar = s.lugar?.nombre ?? plan?.lugar ?? "";
   const comuna = s.lugar?.comuna ?? plan?.comuna ?? "";
+  const sector = sectorDe(s.lugar, datos);
   const pasos = plan?.pasos ?? [];
   const visibles = todos ? pasos : pasos.slice(0, VISIBLES);
 
@@ -85,8 +87,9 @@ export function Actuar({ s, hallazgos, pregunta, pedido }: Props) {
           <DatosVista datos={datos} onDatos={cambiarDatos} recordar={recordar} onRecordar={cambiarRecordar} />
           <ol className="pasos-accion">
             {visibles.map((p, i) => (
-              <PasoVista key={p.id} p={p} n={i + 1} datos={datos} comuna={comuna} lugar={lugar} pregunta={pregunta}
-                         abiertoInicial={i === 0} pedido={pedido?.paso === p.id ? pedido : undefined} />
+              <PasoVista key={p.id} p={p} n={i + 1} datos={datos} onDatos={cambiarDatos} comuna={comuna} sector={sector}
+                         lugar={lugar} pregunta={pregunta} abiertoInicial={i === 0}
+                         pedido={pedido?.paso === p.id ? pedido : undefined} />
             ))}
           </ol>
           {pasos.length > VISIBLES && (
@@ -146,9 +149,9 @@ function DatosVista({ datos, onDatos, recordar, onRecordar }: {
 
 // ---------- un paso ----------
 
-function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedido }: {
-  p: Paso; n: number; datos: DatosPersonales; comuna: string; lugar: string; pregunta: string; abiertoInicial: boolean;
-  pedido?: PedidoAccion;
+function PasoVista({ p, n, datos, onDatos, comuna, sector, lugar, pregunta, abiertoInicial, pedido }: {
+  p: Paso; n: number; datos: DatosPersonales; onDatos: (d: DatosPersonales) => void; comuna: string; sector: string;
+  lugar: string; pregunta: string; abiertoInicial: boolean; pedido?: PedidoAccion;
 }) {
   const [abierto, setAbierto] = useState(abiertoInicial || !!pedido);
   const [detalles, setDetalles] = useState(pedido?.detalles ?? "");
@@ -170,12 +173,13 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
   const [fecha, setFecha] = useState(hoyIso);
   const [folio, setFolio] = useState("");
   const c = p.canal;
-  const generada = p.borrador ? carta(p, datos, comuna, undefined, detalles) : "";
+  const generada = p.borrador ? carta(p, datos, comuna, undefined, detalles, sector) : "";
   const texto = editado ?? generada;
   const faltan = pendientes(texto);
 
   const copiar = async () => {
     await navigator.clipboard.writeText(texto);
+    irAEnviar();
     setCopiado(true);
     setTimeout(() => setCopiado(false), 1800);
   };
@@ -184,7 +188,34 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
     guardarTramites([t, ...leerTramites()]);
     setAnotado(t);
     setEnviando(false);
+    setSalio(false);
   };
+
+  // La persona fue a enviar (portal, correo, PDF o copió la carta): al volver a la pestaña le preguntamos si lo envió
+  // y, con un «Sí», queda anotado con su plazo. Nada se envía por ella.
+  const [salio, setSalio] = useState(false);
+  const [volvio, setVolvio] = useState(false);
+  const seguimiento = useRef<HTMLDivElement>(null);
+  const irAEnviar = () => {
+    if (anotado || p.tipo === "prevencion") return;
+    setSalio(true);
+    setVolvio(false);
+  };
+  useEffect(() => {
+    if (!salio) return;
+    const alVolver = () => {
+      if (document.visibilityState !== "visible") return;
+      setVolvio(true);
+      setTimeout(() => seguimiento.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    };
+    document.addEventListener("visibilitychange", alVolver);
+    return () => document.removeEventListener("visibilitychange", alVolver);
+  }, [salio]);
+  // los campos que faltaban al abrir el paso quedan a la vista mientras se escriben (si no, desaparecerían a la
+  // primera letra); con todo listo, el recuadro lo confirma
+  const [pedidos] = useState(() => faltanPersonales(datos));
+  const faltanDatos = p.borrador && editado === undefined ? pedidos : [];
+  const quedan = faltanDatos.filter((x) => !datos[x.clave].trim()).length;
   const invitacion = `${p.titulo}${lugar ? ` (${lugar})` : ""}. ${p.nota || "Si te pasa lo mismo, súmate: entre más vecinos, más peso."}`
     + `\nRevisa el reporte: ${enlaceReporte(lugar, pregunta)}`;
 
@@ -227,14 +258,14 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
           <div className="paso-bloque">
             <p className="antetitulo">Dónde y cómo</p>
             <div className="paso-canales">
-              {c.web && <a className="boton-principal" href={c.web.url} target="_blank" rel="noreferrer">{c.web.etiqueta} ↗</a>}
-              {c.formulario && <a className="boton-secundario" href={c.formulario} target="_blank" rel="noreferrer">Formulario (PDF) ↗</a>}
+              {c.web && <a className="boton-principal" href={c.web.url} target="_blank" rel="noreferrer" onClick={irAEnviar}>{c.web.etiqueta} ↗</a>}
+              {c.formulario && <a className="boton-secundario" href={c.formulario} target="_blank" rel="noreferrer" onClick={irAEnviar}>Formulario (PDF) ↗</a>}
               {c.telefono && (
                 <a className="boton-secundario" href={`tel:${c.telefono.numero}`}>
                   Llamar al {c.telefono.texto}{c.telefono.horario ? ` (${c.telefono.horario})` : ""}
                 </a>
               )}
-              {c.correo && <a className="boton-secundario" href={mailto(c.correo, p.asunto, texto)}>Escribir a {c.correo}</a>}
+              {c.correo && <a className="boton-secundario" href={mailto(c.correo, p.asunto, texto)} onClick={irAEnviar}>Escribir a {c.correo}</a>}
               {c.buscar && (
                 <a className="boton-secundario" href={c.buscar.url} target="_blank" rel="noreferrer"
                    title="Búsqueda web: no es un canal oficial">{c.buscar.etiqueta} ↗</a>
@@ -278,6 +309,23 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
           {p.borrador && (
             <div className="paso-bloque">
               <p className="antetitulo">Tu carta, lista para enviar</p>
+              {faltanDatos.length > 0 && (
+                <div className="carta-faltan">
+                  <p className="nota">
+                    {quedan === 0 ? "✓ Tus datos ya están en la carta." : `Para firmarla ${quedan === 1 ? "falta un dato tuyo" : `faltan ${quedan} datos tuyos`}.`}
+                    {" "}No salen de este navegador y se usan en todas las cartas.
+                  </p>
+                  <div className="campos">
+                    {faltanDatos.map((x) => (
+                      <label className="campo" key={x.clave}>
+                        <span>{x.etiqueta}</span>
+                        <input type={x.tipo} autoComplete={x.auto || undefined} value={datos[x.clave]}
+                               onChange={(e) => onDatos({ ...datos, [x.clave]: e.target.value })} />
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
               <textarea className="paso-carta" value={texto} rows={12} aria-label={`Carta: ${p.asunto}`}
                         onChange={(e) => setEditado(e.target.value)} />
               {faltan.length > 0 && (
@@ -285,8 +333,8 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
               )}
               <div className="paso-botones">
                 <button type="button" className="boton-secundario" onClick={copiar}>{copiado ? "Copiada ✔" : "Copiar la carta"}</button>
-                <a className="boton-secundario" href={mailto(c.correo ?? "", p.asunto, texto)}>Abrir en mi correo</a>
-                <button type="button" className="boton-secundario" onClick={() => imprimirCarta(p.asunto, texto)}>Descargar PDF</button>
+                <a className="boton-secundario" href={mailto(c.correo ?? "", p.asunto, texto)} onClick={irAEnviar}>Abrir en mi correo</a>
+                <button type="button" className="boton-secundario" onClick={() => { imprimirCarta(p.asunto, texto); irAEnviar(); }}>Descargar PDF</button>
                 {p.colectivo && (
                   <a className="boton-secundario" href={whatsapp(invitacion)} target="_blank" rel="noreferrer">Invitar vecinos por WhatsApp</a>
                 )}
@@ -298,12 +346,22 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
           )}
 
           {p.tipo !== "prevencion" && (
-            <div className="paso-bloque paso-seguimiento">
+            <div className={`paso-bloque paso-seguimiento${salio && volvio ? " paso-pregunta" : ""}`} ref={seguimiento}>
               {anotado ? (
-                <p className="nota">
-                  ✓ Lo anotamos en «Mis trámites».
-                  {anotado.vence ? ` Te deben responder hasta el ${fechaLarga(anotado.vence)} (aprox.).` : ""}
-                </p>
+                <Anotado t={anotado} />
+              ) : salio && !enviando ? (
+                <div className="seguimiento-form" role="group" aria-label="¿Lo enviaste?">
+                  <p className="seguimiento-pregunta">
+                    <strong>¿Ya lo enviaste a {p.destinatario}?</strong>{" "}
+                    {c.plazo?.dias ? `Si es así, anotamos que te deben responder en ${c.plazo.dias} días hábiles.` : "Si es así, lo anotamos en «Mis trámites»."}
+                  </p>
+                  <label className="campo"><span>N° de solicitud o folio (opcional)</span>
+                    <input value={folio} onChange={(e) => setFolio(e.target.value)} />
+                  </label>
+                  <button type="button" className="boton-principal" onClick={anotar}>Sí, anótalo</button>
+                  <button type="button" className="boton-secundario" onClick={() => setSalio(false)}>Todavía no</button>
+                  <button type="button" className="enlace" onClick={() => setEnviando(true)}>Lo envié otro día</button>
+                </div>
               ) : enviando ? (
                 <div className="seguimiento-form">
                   <label className="campo"><span>¿Cuándo lo enviaste?</span>
@@ -313,7 +371,7 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
                     <input value={folio} onChange={(e) => setFolio(e.target.value)} />
                   </label>
                   <button type="button" className="boton-principal" onClick={anotar}>Anotar</button>
-                  <button type="button" className="enlace" onClick={() => setEnviando(false)}>Cancelar</button>
+                  <button type="button" className="enlace" onClick={() => { setEnviando(false); setFecha(hoyIso()); }}>Cancelar</button>
                 </div>
               ) : (
                 <button type="button" className="boton-secundario" onClick={() => setEnviando(true)}>
@@ -325,6 +383,43 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedid
         </div>
       </Desplegable>
     </li>
+  );
+}
+
+// ---------- recién anotado: recordatorios ----------
+
+/** Lo que se ofrece apenas se anota un trámite: el recordatorio de calendario y, si se puede, un aviso del navegador. */
+function Anotado({ t }: { t: Tramite }) {
+  const [aviso, setAviso] = useState<"" | "listo" | "negado">(t.avisar ? "listo" : "");
+  const avisar = async () => {
+    if (!(await pedirPermisoAviso())) return setAviso("negado");
+    guardarTramites(leerTramites().map((x) => (x.id === t.id ? { ...x, avisar: true } : x)));
+    setAviso("listo");
+  };
+  const negadoAntes = puedeAvisar() && Notification.permission === "denied";
+  return (
+    <div className="anotado">
+      <p className="nota">
+        ✓ Lo anotamos en «Mis trámites»{t.folio ? ` (N° ${t.folio})` : ""}.
+        {t.vence ? ` Te deben responder hasta el ${fechaLarga(t.vence)} (aprox.).` : ""}
+      </p>
+      {t.vence && (
+        <div className="paso-botones">
+          <button type="button" className="boton-principal" onClick={() => descargar(`plazo-${t.id}.ics`, ics(t), "text/calendar")}>
+            Agregar el plazo a mi calendario
+          </button>
+          {puedeAvisar() && !negadoAntes && aviso === "" && (
+            <button type="button" className="boton-secundario" onClick={avisar}>Avisarme en este navegador</button>
+          )}
+        </div>
+      )}
+      {aviso === "listo" && (
+        <p className="nota">✓ Te avisaremos un día hábil antes y cuando venza, al abrir esta página. El calendario te avisa aunque no la abras.</p>
+      )}
+      {(aviso === "negado" || (negadoAntes && t.vence)) && (
+        <p className="nota">El navegador no permite avisos de esta página: usa el recordatorio de calendario.</p>
+      )}
+    </div>
   );
 }
 

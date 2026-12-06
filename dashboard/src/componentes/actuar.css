@@ -80,3 +80,17 @@ a.boton-secundario { display: inline-flex; align-items: center; text-decoration:
   .actuar { animation: none; }
   .boton-principal:not(:disabled):active { scale: none; }
 }
+
+/* datos que faltan para firmar, justo sobre la carta */
+.carta-faltan { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; padding: 10px 12px;
+  border: 1px dashed var(--borde); border-radius: 12px; }
+.carta-faltan .nota { margin: 0; }
+
+/* al volver de enviar: la pregunta se marca para que se vea */
+.seguimiento-pregunta { flex-basis: 100%; margin: 0; font-size: 14px; }
+.paso-seguimiento.paso-pregunta { border-radius: 12px; padding: 10px 12px; box-shadow: 0 0 0 2px var(--acento);
+  animation: pregunta-aparece 0.4s ease-out; }
+@keyframes pregunta-aparece { from { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .paso-seguimiento.paso-pregunta { animation: none; } }
+.anotado { display: flex; flex-direction: column; gap: 8px; }
+.anotado .nota { margin: 0; }
