@@ -1,23 +1,41 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
+import { useAgente } from "./agente";
 import { investigar, mapaConfig, salud as pedirSalud } from "./api";
 import { AccionesVista, AclaracionVista } from "./componentes/Acciones";
-import { Buscador } from "./componentes/Buscador";
+import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
-import { Etapas, Fuentes } from "./componentes/Etapas";
+import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
+import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
 import { Mapa } from "./componentes/Mapa";
 import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
+import { Desplegable, Recorrido } from "./componentes/Recorrido";
+import { Reporte } from "./componentes/Reporte";
 import { Simple } from "./componentes/Simple";
 import { TableroVista } from "./componentes/Tablero";
-import { INICIAL, reducir } from "./estado";
+import { INICIAL, reducir, type Accion, type Estado } from "./estado";
+import { condensar } from "./reporte";
 import type { Consulta, EscenarioId, MapaConfig, Marca, Salud } from "./tipos";
 
 // CesiumJS pesa ~3 MB: el globo se carga aparte, después de la primera pantalla.
 const Globo = lazy(() => import("./globo/Globo"));
 
-const NOMBRE_GLOBO: Record<MapaConfig["proveedor"], string> = {
-  google3d: "Google 3D", ion: "Cesium ion · terreno y edificios OSM", osm: "OpenStreetMap",
-};
+/** Una sección de detalle, cerrada hasta que la persona la abre. */
+function Pliegue({ titulo, resumen, children }: { titulo: string; resumen?: string; children: ReactNode }) {
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <section className="pliegue">
+      <button type="button" className="pliegue-cabeza" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
+        <span className="pliegue-titulo">{titulo}</span>
+        {resumen && <span className="pliegue-resumen">{resumen}</span>}
+        <svg className="pliegue-flecha" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <Desplegable abierto={abierto}><div className="pliegue-cuerpo">{children}</div></Desplegable>
+    </section>
+  );
+}
 
 export function App() {
   const [s, despachar] = useReducer(reducir, INICIAL);
@@ -30,7 +48,6 @@ export function App() {
   const control = useRef<AbortController | null>(null);
   const ultima = useRef<Consulta | null>(null);
   const [marca, setMarca] = useState<Marca>();
-  const [forzar, setForzar] = useState<Partial<Consulta> & { n: number }>();
   const [escenario, setEscenario] = useState<EscenarioId>("hoy");
   const [hora, setHora] = useState(0);
 
@@ -40,24 +57,43 @@ export function App() {
     return { lugar: q.get("lugar") ?? "", pregunta: q.get("pregunta") ?? "", perfil: q.get("perfil") ?? "",
              lente: q.get("lente") ?? "" };
   });
+  // Con ?lugar=…&pregunta=… (el botón del chat) se salta la portada: la consulta ya viene escrita.
+  const [consulta, setConsulta] = useState<Consulta | null>(() => (inicial.lugar && inicial.pregunta ? inicial : null));
+  // Lo que precarga la portada: la URL la primera vez; vacío después de «Nueva consulta».
+  const [semilla, setSemilla] = useState<Consulta>(inicial);
+  const [perfil, setPerfil] = useState(inicial.perfil || "vivo_aqui");
+  const [detalle, setDetalle] = useState(false);
 
   useEffect(() => {
     pedirSalud().then(setSalud).catch(() => setSinApi(true));
     mapaConfig().then(setConfig).catch(() => setConfig({ proveedor: "osm", google_key: null, cesium_token: null }));
   }, []);
 
-  const buscar = async (consulta: Consulta) => {
+  /** Corre la investigación y entrega el estado final (lo usa la herramienta `investigar` del agente). */
+  const buscar = async (consulta: Consulta): Promise<Estado> => {
     ultima.current = consulta;
+    setConsulta(consulta);
+    setPanel(true);
+    setDetalle(false);
     setMarca(undefined);
     control.current?.abort();
     control.current = new AbortController();
-    despachar({ tipo: "empezar" });
+    // el mismo reductor, en paralelo, para tener el estado final sin esperar a React
+    let final = INICIAL;
+    const aplicar = (a: Accion) => { final = reducir(final, a); despachar(a); };
+    aplicar({ tipo: "empezar" });
     try {
-      await investigar(consulta, (e) => despachar({ tipo: "evento", e }), control.current.signal);
+      await investigar(consulta, (e) => aplicar({ tipo: "evento", e }), control.current.signal);
     } catch (err) {
-      if ((err as Error).name !== "AbortError") despachar({ tipo: "fallo", mensaje: (err as Error).message });
+      if ((err as Error).name !== "AbortError") aplicar({ tipo: "fallo", mensaje: (err as Error).message });
     }
+    return final;
   };
+
+  const conAgente = !!salud?.voz;
+  const agente = useAgente({ onInvestigar: buscar, perfil: salud?.perfiles[perfil] ?? perfil, comuna: s.lugar?.comuna,
+                             saludo: salud?.agente?.saludo });
+  const condensado = useMemo(() => condensar(s, agente.hallazgos, consulta?.pregunta), [s, agente.hallazgos, consulta]);
 
   const autoCorrida = useRef(false);
   useEffect(() => {
@@ -74,11 +110,23 @@ export function App() {
   }, [s.afectacion]);
 
   const corriendo = s.fase === "corriendo";
+  const enInicio = !consulta;
+
+  const nuevaConsulta = () => {
+    control.current?.abort();
+    ultima.current = null;
+    setConsulta(null);
+    setSemilla({ lugar: "", pregunta: "", perfil: consulta?.perfil ?? "", lente: "" });
+    setMarca(undefined);
+    setDetalle(false);
+    agente.reiniciar();
+    if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
+    despachar({ tipo: "reiniciar" });
+  };
 
   const aclarar = (valor: string) => {
     if (!s.aclaracion || !ultima.current) return;
     const cambio = { [s.aclaracion.campo]: valor };
-    setForzar({ ...cambio, n: Date.now() });
     void buscar({ ...ultima.current, ...cambio });
   };
   const marcar = useCallback((m: Marca) => setMarca({ ...m, id: `${m.id}:${Date.now()}` }), []);
@@ -89,7 +137,6 @@ export function App() {
     const ejemplo = salud?.ejemplos.find((x) => x.lugar.toLowerCase() === p?.comuna.toLowerCase());
     if (!p) return;
     const consulta = ejemplo ?? { lugar: p.comuna, pregunta: salud!.lentes[p.lente].pregunta, perfil: "vivo_aqui", lente: p.lente };
-    setForzar({ ...consulta, n: Date.now() });
     void buscar(consulta);
   }, [salud]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -102,14 +149,18 @@ export function App() {
 
   const hayPluma = !!s.afectacion?.fuentes.length;
 
+  const listoReporte = s.fase === "listo" || (s.fase === "error" && !!s.ficha);
+  const perfilNombre = consulta?.perfil ? salud?.perfiles[consulta.perfil] : undefined;
+  const fuentesListas = Object.values(s.fuentes).length;
+
   return (
-    <div className="app-globo">
+    <div className={enInicio ? "app-globo en-inicio" : "app-globo"}>
       <div className="globo">
         {config && !sinGlobo && (
           <Suspense fallback={<div className="globo-cargando">Cargando el globo…</div>}>
             <Globo config={config} lugar={s.lugar} proyectos={s.proyectos} afectacion={s.afectacion}
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
-                   onModo={setModo} onFallo={setSinGlobo} />
+                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} />
           </Suspense>
         )}
         {sinGlobo && (
@@ -118,82 +169,100 @@ export function App() {
             <Mapa lugar={s.lugar} ficha={s.ficha} proyectos={s.proyectos} marca={marca} />
           </div>
         )}
+        <div className="globo-velo" aria-hidden />
       </div>
 
-      <header className="barra-superior">
-        <div className="barra-titulo">
-          <p className="marca">Agente investigador de zonas</p>
-          <h1>¿Qué pasa en tu zona?</h1>
-        </div>
-        <Buscador salud={salud} corriendo={corriendo} onBuscar={buscar} inicial={inicial} forzar={forzar} />
-        <div className="barra-estado">
-          <span className={salud?.ia ? "estado-ia estado-ia-ok" : "estado-ia"}>
-            {sinApi ? "API apagada" : salud ? (salud.ia ? `IA: ${salud.modelo}` : "Sin IA: solo ficha") : "Conectando…"}
-          </span>
-          {modo && <span className="estado-ia">Globo: {NOMBRE_GLOBO[modo]}</span>}
-        </div>
-      </header>
-
-      {sinApi && (
-        <p className="aviso aviso-flotante">
-          No hay conexión con la API local. Corre <code>pnpm dev</code> en <code>dashboard/</code> (levanta la API y la web).
-        </p>
-      )}
-
-      {s.fase === "inicio" && !sinApi && (
-        <p className="pista-inicio tarjeta">
-          Toca una zona naranja del globo o escribe un lugar arriba. En Mejillones verás de dónde sale lo que se respira.
-        </p>
-      )}
-
-      {s.fase !== "inicio" && (
-        <aside className={panel ? "panel abierto" : "panel"} aria-label="Lo que encontramos">
-          <button type="button" className="panel-asa" onClick={() => setPanel(!panel)} aria-expanded={panel}>
-            {panel ? "Ocultar ›" : "‹ Detalle"}
-          </button>
-          {panel && (
-            <div className="panel-contenido">
-              <Etapas s={s} />
-              {s.clasificacion && (
-                <p className="motivo">
-                  {s.lente && (
-                    <span className="sello sello-lente" title={`Lente elegida por ${s.lente.motivo}`}>
-                      <span aria-hidden>{s.lente.icono}</span> Lente {s.lente.nombre.toLowerCase()}
-                    </span>
-                  )}
-                  {s.clasificacion.motivo}
-                </p>
+      {enInicio ? (
+        <main className="capa-inicio">
+          {conAgente ? (
+            <section className={agente.items.length ? "inicio inicio-conversando" : "inicio"} aria-labelledby="titulo-inicio">
+              {!agente.items.length && (
+                <>
+                  {/* AnIA abre la conversación con su pregunta; al escribir, queda como su primer mensaje del hilo */}
+                  <h1 id="titulo-inicio" className="inicio-titulo">{agente.saludo}</h1>
+                  <p className="inicio-bajada">Te ayudo a entender qué pasa en tu casa o tu barrio con datos oficiales. Escríbeme o toca «Hablar».</p>
+                </>
               )}
-              {s.aclaracion && <AclaracionVista a={s.aclaracion} onElegir={aclarar} deshabilitado={corriendo && s.aclaracion.bloquea} />}
+              <Conversacion agente={agente}
+                            onDirecto={(t) => void buscar({ pregunta: t.slice(0, 500), lugar: "", perfil, lente: "" })} />
+              {!agente.items.length && (
+                <>
+                  <Perfiles salud={salud} perfil={perfil} onPerfil={setPerfil} />
+                  <Sugerencias salud={salud} onElegir={(x) => agente.enviar(`Estoy en ${x.lugar}. ${x.pregunta}`)} />
+                </>
+              )}
+            </section>
+          ) : (
+            <Inicio salud={salud} sinApi={sinApi} inicial={semilla} onBuscar={buscar} />
+          )}
+        </main>
+      ) : (
+        <>
+          <BarraConsulta consulta={consulta} lugar={s.lugar?.nombre} perfil={s.clasificacion?.perfil_nombre ?? perfilNombre}
+                         onNueva={nuevaConsulta} />
+
+          <aside className={panel ? "panel abierto" : "panel"} aria-label="Lo que encontramos">
+            <button type="button" className="panel-asa" onClick={() => setPanel(!panel)} aria-expanded={panel}
+                    aria-label={panel ? "Ocultar el panel" : "Mostrar el panel"}>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path d={panel ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {!panel && <span>Resultados</span>}
+            </button>
+            <div className="panel-contenido" hidden={!panel}>
+              {sinApi && <p className="aviso">No hay conexión con la API. Corre <code>pnpm dev</code> en <code>dashboard/</code>.</p>}
+              {conAgente && <Conversacion agente={agente} compacta />}
+              <Recorrido s={s} aclaracion={s.aclaracion &&
+                <AclaracionVista a={s.aclaracion} onElegir={aclarar} deshabilitado={corriendo && s.aclaracion.bloquea} />} />
               {s.error && <p className="aviso aviso-error">{s.error}</p>}
               {s.fuera && <section className="tarjeta"><p className="antetitulo">Fuera de alcance</p><p>{s.fuera}</p></section>}
-              {!s.fuera && (
+              {!s.fuera && listoReporte && (
+                <Reporte c={condensado} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)}
+                         autoplay={!(agente.voz && agente.estado === "conectado")} onSonando={agente.setNarrando} />
+              )}
+              {!s.fuera && corriendo && s.etapa >= 3 && (
+                <section className="reporte reporte-esperando" aria-busy>
+                  <p className="antetitulo">Armando tu reporte…</p>
+                  <p className="esqueleto" /><p className="esqueleto corto" />
+                </section>
+              )}
+              {!s.fuera && listoReporte && detalle && (
                 <>
-                  {(s.etapa >= 3 || s.respuesta) && <Simple r={s.respuesta} />}
-                  {s.tablero && <TableroVista t={s.tablero} onAire={s.afectacion?.aire ? verEstaciones : undefined} />}
-                  {s.proyectos && <ProyectosVista p={s.proyectos} onMarcar={marcar} />}
-                  {s.promesa && <PromesaVista items={s.promesa} onMarcar={marcar} />}
+                  {s.respuesta && <Simple r={s.respuesta} />}
                   {s.acciones && <AccionesVista items={s.acciones} />}
-                  {s.ficha && <FichaVista ficha={s.ficha} />}
-                  <Fuentes fuentes={s.fuentes} />
-                  {s.fin && (
-                    <p className="nota">
-                      Listo en {s.fin.segundos.toLocaleString("es-CL")} s · {s.fin.uso.busquedas} búsquedas web ·{" "}
-                      {(s.fin.uso.entrada + s.fin.uso.salida).toLocaleString("es-CL")} tokens
-                    </p>
+                  {(s.tablero || s.proyectos || s.promesa?.length || s.ficha) && (
+                    <div className="pliegues">
+                      {s.tablero && (
+                        <Pliegue titulo="Calidad de vida"
+                                 resumen={`${s.tablero.tablero.filter((c) => c.certeza !== "sin_dato").length} de ${s.tablero.tablero.length} con dato`}>
+                          <TableroVista t={s.tablero} onAire={s.afectacion?.aire ? verEstaciones : undefined} />
+                        </Pliegue>
+                      )}
+                      {s.proyectos && (
+                        <Pliegue titulo="Proyectos cerca" resumen={`${s.proyectos.total.toLocaleString("es-CL")}`}>
+                          <ProyectosVista p={s.proyectos} onMarcar={marcar} />
+                        </Pliegue>
+                      )}
+                      {!!s.promesa?.length && (
+                        <Pliegue titulo="Lo que prometieron" resumen={`${s.promesa.length} empresas`}>
+                          <PromesaVista items={s.promesa} onMarcar={marcar} />
+                        </Pliegue>
+                      )}
+                      {s.ficha && (
+                        <Pliegue titulo="Ficha completa" resumen={`${s.ficha.datos.length} datos · ${fuentesListas} fuentes`}>
+                          <FichaVista ficha={s.ficha} />
+                        </Pliegue>
+                      )}
+                    </div>
                   )}
-                  <p className="nota">
-                    Datos públicos: GeoIDE (MINVU), INE, Sernageomin, SEIA, SMA, SINCA, SUBPESCA, MMA, Open-Meteo y
-                    OpenStreetMap. La prensa se marca como no oficial. Cada cita se verifica con código contra su fuente.
-                  </p>
                 </>
               )}
             </div>
-          )}
-        </aside>
+          </aside>
+        </>
       )}
 
-      {hayPluma && s.afectacion && (
+      {!enInicio && hayPluma && s.afectacion && (
         <ControlAfectacion a={s.afectacion} escenario={escenario} onEscenario={setEscenario} hora={hora} onHora={setHora}
                            fondoOscuro={modo !== "osm"} />
       )}

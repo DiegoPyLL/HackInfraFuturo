@@ -173,6 +173,10 @@ export type Evento =
 
 export interface Salud {
   ok: boolean; ia: boolean; firecrawl: boolean; globo?: MapaConfig["proveedor"]; modelo: string; modelo_rapido: string;
+  /** Hay agente de ElevenLabs (llave + ELEVENLABS_AGENT_ID) y se puede leer en voz alta (solo llave). */
+  voz?: boolean; narrar?: boolean;
+  /** AnIA: el nombre y el saludo con que abre la conversación (hif/zona/voz.py). */
+  agente?: { nombre: string; saludo: string };
   perfiles: Record<string, string>; ejemplos: Consulta[];
   lentes: Record<LenteId, { nombre: string; icono: string; pregunta: string }>;
   precargas: Record<string, { slug: string; comuna: string; lente: LenteId; generado: string; centroide?: [number, number] }>;
@@ -180,3 +184,13 @@ export interface Salud {
 }
 
 export interface Consulta { lugar: string; pregunta: string; perfil: string; lente?: string }
+
+// ---------- Agente de ElevenLabs (hif/zona/voz.py) y hallazgos que declara la persona (hif/zona/hallazgos.py) ----------
+
+export interface Hallazgo {
+  tipo: string; etiqueta: string; icono: string; descripcion: string; aviso: string; lugar: string;
+  accion: { titulo: string; destinatario: string; canal: string; url: string; borrador: string };
+  guardado?: string; error_guardar?: string;
+}
+
+export interface Frase { tono: "calma" | "serio" | "cercano" | "enfasis"; texto: string }

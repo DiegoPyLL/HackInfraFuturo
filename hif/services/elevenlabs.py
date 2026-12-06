@@ -64,6 +64,26 @@ def stt(audio: bytes | Path, filename: str = "audio.mp3", model_id: str = STT_MO
         return json_or_raise("elevenlabs", h.post("/v1/speech-to-text", data=data, files={"file": (filename, audio)}))
 
 
+# ---------- agentes (Agents Platform, antes Conversational AI) ----------
+
+def signed_url(agent_id: str) -> str:
+    """URL firmada (dura unos minutos) para que el navegador abra una conversación sin ver la llave."""
+    with _http() as h:
+        return json_or_raise("elevenlabs", h.get("/v1/convai/conversation/get-signed-url",
+                                                 params={"agent_id": agent_id}))["signed_url"]
+
+
+def crear_agente(cuerpo: dict[str, Any]) -> str:
+    """Crea un agente y devuelve su agent_id."""
+    with _http() as h:
+        return json_or_raise("elevenlabs", h.post("/v1/convai/agents/create", json=cuerpo))["agent_id"]
+
+
+def actualizar_agente(agent_id: str, cuerpo: dict[str, Any]) -> dict[str, Any]:
+    with _http() as h:
+        return json_or_raise("elevenlabs", h.patch(f"/v1/convai/agents/{agent_id}", json=cuerpo))
+
+
 def check() -> CheckResult:
     """Valida la llave leyendo la suscripción (gratis)."""
     sub = subscription()
