@@ -16,18 +16,6 @@
   }
  },
  {
-  "id": "sinca",
-  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
-  "leido": "2026-12-05",
-  "archivo": "aire.json",
-  "registros": {
-   "Juan Jose Latorre": "https://sinca.mma.gob.cl/index.php/estacion/index/id/279",
-   "Jardín Infantil Integra": "https://sinca.mma.gob.cl/index.php/estacion/index/id/1",
-   "Compañía de Bomberos": "https://sinca.mma.gob.cl/index.php/estacion/index/id/4",
-   "Ferrocarriles": "https://sinca.mma.gob.cl/index.php/estacion/index/id/66"
-  }
- },
- {
   "id": "censo2024",
   "nombre": "INE · Censo de Población y Vivienda 2024, tabulados (https://censo2024.ine.gob.cl/estadisticas/)",
   "leido": "2026-12-05",
@@ -41,6 +29,13 @@
   ]
  },
  {
+  "id": "relaves",
+  "nombre": "SERNAGEOMIN · Catastro Nacional de Depósitos de Relaves 2026 (https://www.sernageomin.cl/catastro-relaves.html)",
+  "leido": "2026-12-05",
+  "archivo": "relaves.json",
+  "registros": 1
+ },
+ {
   "id": "dga",
   "nombre": "DGA · Derechos de aprovechamiento de aguas concedidos (https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/)",
   "leido": "2026-12-05",
@@ -48,11 +43,16 @@
   "registros": 3
  },
  {
-  "id": "relaves",
-  "nombre": "SERNAGEOMIN · Catastro Nacional de Depósitos de Relaves 2026 (https://www.sernageomin.cl/catastro-relaves.html)",
+  "id": "sinca",
+  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
   "leido": "2026-12-05",
-  "archivo": "relaves.json",
-  "registros": 1
+  "archivo": "aire.json",
+  "registros": {
+   "Juan Jose Latorre": "https://sinca.mma.gob.cl/index.php/estacion/index/id/279",
+   "Jardín Infantil Integra": "https://sinca.mma.gob.cl/index.php/estacion/index/id/1",
+   "Compañía de Bomberos": "https://sinca.mma.gob.cl/index.php/estacion/index/id/4",
+   "Ferrocarriles": "https://sinca.mma.gob.cl/index.php/estacion/index/id/66"
+  }
  },
  {
   "id": "snifa_fichas",

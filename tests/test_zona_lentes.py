@@ -48,7 +48,8 @@ def test_precargas_se_descubren_desde_disco():
     p = lentes.precargas()
     assert {"mejillones", "calbuco"} <= set(p)
     assert p["calbuco"]["lente"] == "mar" and p["mejillones"]["generado"] == "2026-12-05"
-    assert lentes.precarga_para("", -33.45, -70.69) is None  # Santiago está lejos de ambas
+    assert lentes.precarga_para("", -33.45, -70.69)["slug"] == "estacion-central"  # #34: Santiago ya tiene precarga
+    assert lentes.precarga_para("", -53.16, -70.91) is None  # Punta Arenas está lejos de todas
 
 
 def test_clasificar_valida_la_lente_del_modelo(monkeypatch):
