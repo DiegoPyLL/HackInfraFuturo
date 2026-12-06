@@ -64,6 +64,31 @@ body:has(.met) { overflow: auto; height: auto; }
 .met-estado-aviso strong { color: var(--aviso); }
 .met-estado-serio strong { color: var(--serio); }
 
+/* Juego «¿Cuál tiene más?» */
+.met-juego { background: linear-gradient(135deg, var(--acento-suave), var(--superficie) 70%); box-shadow: inset 0 0 0 1px var(--acento-borde); }
+.met-juego-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.met-juego-marcador { margin: 0; display: flex; gap: 14px; font-size: 13.5px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.met-juego-marcador strong { color: var(--texto); font-size: 16px; }
+.met-juego-pregunta { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.3; }
+.met-juego-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.met-juego-opcion { font: inherit; color: var(--texto); text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; min-height: 96px; border-radius: var(--r-interno); border: 2px solid var(--borde); background: var(--superficie); cursor: pointer; transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s; }
+.met-juego-opcion:not(:disabled):hover { transform: translateY(-2px); border-color: var(--acento); box-shadow: var(--sombra-flotante); }
+.met-juego-opcion:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.met-juego-opcion:disabled { cursor: default; }
+.met-juego-comuna { font-size: 20px; font-weight: 650; }
+.met-juego-region { font-size: 13px; color: var(--texto-2); }
+.met-juego-dato { margin-top: 6px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.met-juego-opcion.gana { border-color: var(--bueno); background: var(--bueno-suave, var(--superficie)); }
+.met-juego-opcion.gana .met-juego-dato::before { content: "▲ "; color: var(--bueno); }
+.met-juego-opcion.pierde { border-color: var(--serio); }
+.met-juego-opcion.revelada, .met-juego-opcion.pierde { opacity: 0.85; }
+.met-juego-resultado { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.met-juego-resultado p { margin: 0; font-size: 15px; }
+.met-juego-resultado small { color: var(--texto-2); }
+.met-juego-bien > span { color: var(--bueno); font-weight: 700; }
+.met-juego-mal > span { color: var(--serio); font-weight: 700; }
+@media (max-width: 560px) { .met-juego-opciones { grid-template-columns: 1fr; } }
+
 /* Dona: 4 posiciones categóricas + «Otras» en gris (validadas con la skill dataviz, claro y oscuro) */
 .met { --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-otras: #8a98a8; }
 @media (prefers-color-scheme: dark) {
@@ -94,3 +119,7 @@ body:has(.met) { overflow: auto; height: auto; }
   .met-dos { grid-template-columns: 1fr; }
   .met-barras li { grid-template-columns: 96px 1fr; }
 }
+.met-boton { font: inherit; font-size: 14px; font-weight: 600; color: var(--superficie); background: var(--acento); border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: scale 150ms ease-out, background-color 150ms ease-out; }
+.met-boton:active { scale: .96; }
+.met-boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (hover: hover) { .met-boton:hover { background: var(--acento-fuerte); } }

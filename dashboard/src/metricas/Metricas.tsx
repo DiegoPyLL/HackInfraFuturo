@@ -141,6 +141,8 @@ export function Metricas() {
             </div>
           </Seccion>
 
+          <Juego filas={filas} />
+
           <Seccion titulo="Dónde se puede actuar hoy"
                    nota="Proyectos en calificación ambiental (se puede opinar en el SEIA) y procesos sancionatorios en curso en la SMA (se puede denunciar si siguen incumpliendo). Son las acciones que «Toma acción» arma con carta y plazo.">
             <div className="met-tiles">
@@ -250,6 +252,103 @@ export function Metricas() {
 }
 
 // ---------- piezas ----------
+
+// ---------- juego «¿Cuál tiene más?» ----------
+
+interface Pregunta { titulo: string; valor: (l: Lente) => number | null; formato: (x: number) => string; fuente: string }
+const PREGUNTAS: Pregunta[] = [
+  { titulo: "¿Cuál tiene más multas de la SMA por habitante?", valor: (l) => (l.poblacion ? l.multa_uta / l.poblacion * 1e4 : null),
+    formato: (x) => `${decimal.format(x)} UTA por 10 mil hab.`, fuente: "SMA y Censo 2024" },
+  { titulo: "¿Cuál tiene más proyectos en el SEIA por habitante?", valor: (l) => (l.poblacion ? l.seia_proyectos / l.poblacion * 1e4 : null),
+    formato: (x) => `${decimal.format(x)} proyectos por 10 mil hab.`, fuente: "SEIA y Censo 2024" },
+  { titulo: "¿Dónde hay más acciones abiertas hoy?", valor: (l) => l.acciones_abiertas,
+    formato: (x) => `${n(x)} acciones abiertas`, fuente: "SEIA (en calificación) y SMA (en curso)" },
+  { titulo: "¿Cuál tiene más procesos sancionatorios por cada 100 unidades fiscalizables?",
+    valor: (l) => (l.sma_unidades ? l.sancionatorios / l.sma_unidades * 100 : null),
+    formato: (x) => `${decimal.format(x)} por 100 unidades`, fuente: "SMA (SNIFA)" },
+  { titulo: "¿Cuál tiene más habitantes?", valor: (l) => l.poblacion || null, formato: (x) => `${n(x)} habitantes`, fuente: "Censo 2024 (INE)" },
+  { titulo: "¿Cuál tiene más proyectos en calificación (donde todavía se puede opinar)?", valor: (l) => l.en_calificacion,
+    formato: (x) => `${n(x)} en calificación`, fuente: "SEIA" },
+];
+const RECORD = "lqv-metricas-record";
+
+interface Ronda { p: Pregunta; a: Lente; b: Lente }
+
+function nuevaRonda(filas: Lente[], antes?: Ronda): Ronda | null {
+  for (let intento = 0; intento < 60; intento++) {
+    const p = PREGUNTAS[Math.floor(Math.random() * PREGUNTAS.length)];
+    if (antes && p === antes.p && PREGUNTAS.length > 1 && intento < 30) continue;
+    const con = filas.filter((l) => (p.valor(l) ?? 0) > 0);
+    if (con.length < 2) continue;
+    const a = con[Math.floor(Math.random() * con.length)];
+    const b = con[Math.floor(Math.random() * con.length)];
+    const va = p.valor(a)!, vb = p.valor(b)!;
+    // sin empates ni casi empates: la diferencia tiene que notarse (al menos 10%)
+    if (a.slug === b.slug || Math.abs(va - vb) / Math.max(va, vb) < 0.1) continue;
+    return { p, a, b };
+  }
+  return null;
+}
+
+/** Dos comunas, una pregunta: la persona elige y se revela el dato con su fuente. Puntaje, racha y récord. */
+function Juego({ filas }: { filas: Lente[] }) {
+  const [ronda, setRonda] = useState<Ronda | null>(() => nuevaRonda(filas));
+  const [elegida, setElegida] = useState<string>();
+  const [puntos, setPuntos] = useState({ bien: 0, jugadas: 0, racha: 0 });
+  const [record, setRecord] = useState(() => Number(localStorage.getItem(RECORD) || 0));
+  useEffect(() => { setRonda(nuevaRonda(filas)); setElegida(undefined); }, [filas]);
+  if (!ronda) return null;
+  const { p, a, b } = ronda;
+  const ganadora = p.valor(a)! > p.valor(b)! ? a.slug : b.slug;
+  const acerto = elegida === ganadora;
+  const elegir = (slug: string) => {
+    if (elegida) return;
+    setElegida(slug);
+    const bien = slug === ganadora;
+    const racha = bien ? puntos.racha + 1 : 0;
+    setPuntos({ bien: puntos.bien + (bien ? 1 : 0), jugadas: puntos.jugadas + 1, racha });
+    if (racha > record) { setRecord(racha); localStorage.setItem(RECORD, String(racha)); }
+  };
+  const siguiente = () => { setRonda(nuevaRonda(filas, ronda)); setElegida(undefined); };
+  return (
+    <section className="met-seccion met-juego" aria-live="polite">
+      <div className="met-juego-cabeza">
+        <h2>¿Cuál tiene más?</h2>
+        <p className="met-juego-marcador">
+          <span><strong>{puntos.bien}</strong> de {puntos.jugadas}</span>
+          <span>Racha <strong>{puntos.racha}</strong>{puntos.racha >= 3 ? " 🔥" : ""}</span>
+          <span>Récord <strong>{record}</strong></span>
+        </p>
+      </div>
+      <p className="met-juego-pregunta">{p.titulo}</p>
+      <div className="met-juego-opciones">
+        {[a, b].map((l) => {
+          const estado = !elegida ? "" : l.slug === ganadora ? " gana" : l.slug === elegida ? " pierde" : " revelada";
+          return (
+            <button key={l.slug} type="button" className={`met-juego-opcion${estado}`} onClick={() => elegir(l.slug)}
+                    disabled={!!elegida} aria-pressed={elegida === l.slug}>
+              <span className="met-juego-comuna">{l.comuna}</span>
+              <span className="met-juego-region">{l.region}</span>
+              {elegida && <span className="met-juego-dato">{p.formato(p.valor(l)!)}</span>}
+            </button>
+          );
+        })}
+      </div>
+      {elegida ? (
+        <div className="met-juego-resultado">
+          <p className={acerto ? "met-juego-bien" : "met-juego-mal"}>
+            <span aria-hidden="true">{acerto ? "✓" : "✕"}</span> {acerto ? "¡Bien!" : "No esta vez."}{" "}
+            {(ganadora === a.slug ? a : b).comuna} tiene {decimal.format(Math.max(p.valor(a)!, p.valor(b)!) / Math.min(p.valor(a)!, p.valor(b)!))} veces más.
+            <small> Fuente: {p.fuente}.</small>
+          </p>
+          <button type="button" className="met-boton" onClick={siguiente} autoFocus>Siguiente →</button>
+        </div>
+      ) : (
+        <p className="met-nota">Toca la comuna que crees. Juega con las comunas del filtro de arriba.</p>
+      )}
+    </section>
+  );
+}
 
 interface Parte { nombre: string; valor: number }
 const SLOTS = 4; // 4 con nombre + «Otras»: validado con la skill dataviz (claro y oscuro, también el cierre de la dona)
