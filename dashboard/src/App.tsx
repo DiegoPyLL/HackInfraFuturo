@@ -1,7 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
-import { useAgente } from "./agente";
-import { investigar, mapaConfig, salud as pedirSalud } from "./api";
-import { AccionesVista, AclaracionVista } from "./componentes/Acciones";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useAgente, type Agente } from "./agente";
+import { comparar, mapaConfig, salud as pedirSalud } from "./api";
+import { AclaracionVista } from "./componentes/Acciones";
+import { Actuar, type PedidoAccion } from "./componentes/Actuar";
+import { carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, textoPasoAgente, textoPasosAgente } from "./actuar";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas } from "./componentes/ControlCapas";
@@ -12,11 +14,20 @@ import { Mapa } from "./componentes/Mapa";
 import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
 import { Desplegable, Recorrido } from "./componentes/Recorrido";
 import { Reporte } from "./componentes/Reporte";
+import { ReporteConjunto, type ResumenConjunto } from "./componentes/ReporteConjunto";
 import { Simple } from "./componentes/Simple";
 import { TableroVista } from "./componentes/Tablero";
-import { INICIAL, reducir, type Accion, type Estado } from "./estado";
-import { condensar } from "./reporte";
+import {
+  armarConjunto, claveConjunto, cuerpoComparar, frasesConjunto, textoAgenteConjunto, unir, type FilaConjunto,
+} from "./conjunto";
+import { INICIAL, type Estado } from "./estado";
+import {
+  CONJUNTO, conReporte, etiquetaLugar, hallazgosDe, MAX_EN_CURSO, mismoLugar, terminada, useInvestigaciones,
+  type Investigacion, type Investigaciones,
+} from "./investigaciones";
+import { condensar, frasesNarracion, textoAgente } from "./reporte";
 import type { Consulta, EscenarioId, MapaConfig, Marca, Proyectos, Salud } from "./tipos";
+import { encolar } from "./voces";
 
 // CesiumJS pesa ~3 MB: el globo se carga aparte, después de la primera pantalla.
 const Globo = lazy(() => import("./globo/Globo"));
@@ -38,16 +49,23 @@ function Pliegue({ titulo, resumen, children }: { titulo: string; resumen?: stri
   );
 }
 
+/** Cómo va cada lugar, en una línea por lugar (para AnIA). */
+function estadoLugar(x: Investigacion): string {
+  if (x.enEspera) return "en fila";
+  if (x.s.fase === "corriendo") return `revisando, paso ${Math.min(Math.max(x.s.etapa, 1), 4)} de 4`;
+  if (conReporte(x.s)) return "lista";
+  if (x.s.aclaracion?.bloquea) return `falta un dato: ${x.s.aclaracion.pregunta}`;
+  if (x.s.fuera) return "fuera de alcance";
+  return "con error";
+}
+
 export function App() {
-  const [s, despachar] = useReducer(reducir, INICIAL);
   const [salud, setSalud] = useState<Salud>();
   const [sinApi, setSinApi] = useState(false);
   const [config, setConfig] = useState<MapaConfig>();
   const [modo, setModo] = useState<MapaConfig["proveedor"]>();
   const [sinGlobo, setSinGlobo] = useState("");
   const [panel, setPanel] = useState(true);
-  const control = useRef<AbortController | null>(null);
-  const ultima = useRef<Consulta | null>(null);
   const [marca, setMarca] = useState<Marca>();
   const [escenario, setEscenario] = useState<EscenarioId>("hoy");
   const [hora, setHora] = useState(0);
@@ -60,49 +78,165 @@ export function App() {
     return { lugar: q.get("lugar") ?? "", pregunta: q.get("pregunta") ?? "", perfil: q.get("perfil") ?? "",
              lente: q.get("lente") ?? "" };
   });
-  // Con ?lugar=…&pregunta=… (el botón del chat) se salta la portada: la consulta ya viene escrita.
-  const [consulta, setConsulta] = useState<Consulta | null>(() => (inicial.lugar && inicial.pregunta ? inicial : null));
   // Lo que precarga la portada: la URL la primera vez; vacío después de «Nueva consulta».
   const [semilla, setSemilla] = useState<Consulta>(inicial);
   const [perfil, setPerfil] = useState(inicial.perfil || "vivo_aqui");
   const [detalle, setDetalle] = useState(false);
+  // el reporte conjunto: qué lugares entran (todos los listos, o los que pidió la persona) y su resumen comparativo
+  const [idsConjunto, setIdsConjunto] = useState<string[]>();
+  const [resumen, setResumen] = useState<ResumenConjunto>();
+  const pedido = useRef<AbortController | null>(null);
+  // lo que AnIA abrió en «Toma acción» con tomar_accion (un paso y lo que contó la persona para la carta)
+  const [pedidoAccion, setPedidoAccion] = useState<PedidoAccion>();
 
   useEffect(() => {
     pedirSalud().then(setSalud).catch(() => setSinApi(true));
     mapaConfig().then(setConfig).catch(() => setConfig({ proveedor: "osm", google_key: null, cesium_token: null }));
   }, []);
 
-  /** Corre la investigación y entrega el estado final (lo usa la herramienta `investigar` del agente). */
-  const buscar = async (consulta: Consulta): Promise<Estado> => {
-    ultima.current = consulta;
-    setConsulta(consulta);
-    setPanel(true);
-    setDetalle(false);
-    setMarca(undefined);
-    control.current?.abort();
-    control.current = new AbortController();
-    // el mismo reductor, en paralelo, para tener el estado final sin esperar a React
-    let final = INICIAL;
-    const aplicar = (a: Accion) => { final = reducir(final, a); despachar(a); };
-    aplicar({ tipo: "empezar" });
-    try {
-      await investigar(consulta, (e) => aplicar({ tipo: "evento", e }), control.current.signal);
-    } catch (err) {
-      if ((err as Error).name !== "AbortError") aplicar({ tipo: "fallo", mensaje: (err as Error).message });
+  // lo último de cada cosa, para lo que corre fuera del render (el fin de una investigación, el resumen comparativo)
+  const vivo = useRef<{ agente?: Agente; salud?: Salud; inv?: Investigaciones }>({});
+
+  /** Terminó un lugar: AnIA lo cuenta apenas nadie esté hablando; sin su voz, suena la narración (una a la vez). */
+  const alTerminar = (x: Investigacion, final: Estado) => {
+    const { agente: ag, salud: sa, inv: iv } = vivo.current;
+    const lista = iv?.actual() ?? [];
+    const c = condensar(final, hallazgosDe(x, ag?.hallazgos ?? [], lista), x.consulta.pregunta);
+    const lugar = etiquetaLugar(x);
+    const ok = conReporte(final);
+    if (ag?.conversando) {
+      ag.avisar({
+        clave: x.id, titulo: `Terminó la investigación #${x.n}: ${lugar}.`, ok, inv: x.id,
+        texto: textoAgente(c, final) + (ok ? "\nPara actuar: hay pasos listos en «Toma acción» (reclamar, denunciar, pedir "
+          + "información o participar, con la carta escrita). Ofrécelos y, si quiere, usa tomar_accion." : ""),
+        etiqueta: ok ? `${lugar} listo` : `${lugar}: ${final.aclaracion?.bloquea ? "falta un dato" : final.fuera ? "fuera de alcance" : "no se pudo terminar"}`,
+      });
     }
-    return final;
+    if (!ag?.enVoz && sa?.narrar && ok && (c.respuesta || c.cifras.length)) encolar({ clave: x.id, frases: frasesNarracion(c) });
+  };
+  const inv = useInvestigaciones(alTerminar);
+
+  const actual = inv.lista.find((x) => x.id === inv.foco);
+  const s = actual?.s ?? INICIAL;
+  const consulta = actual?.consulta ?? null;
+  const enInicio = inv.lista.length === 0;
+  const enConjunto = inv.foco === CONJUNTO;
+
+  const resumenLugares = () => inv.actual().map((x) => `#${x.n} ${etiquetaLugar(x)} (${estadoLugar(x)})`).join("; ");
+
+  /** El reporte corto de un lugar, como lo recibe AnIA. */
+  const digest = (x: Investigacion) => {
+    const lista = inv.actual();
+    return textoAgente(condensar(x.s, hallazgosDe(x, vivo.current.agente?.hallazgos ?? [], lista), x.consulta.pregunta), x.s);
+  };
+
+  const enfocarLugar = useCallback((id: string) => {
+    inv.enfocar(id);
+    setPanel(true);
+  }, [inv.enfocar]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Pide el resumen comparativo; cuando llega, AnIA lo cuenta (o suena la narración, sin su voz). */
+  const pedirResumen = (filas: FilaConjunto[]) => {
+    const clave = claveConjunto(filas);
+    pedido.current?.abort();
+    const control = new AbortController();
+    pedido.current = control;
+    setResumen({ clave, estado: "cargando" });
+    comparar(cuerpoComparar(filas), control.signal).then((r) => {
+      if (control.signal.aborted) return;
+      setResumen({ clave, estado: "listo", texto: r.resumen, conIa: r.con_ia, motivo: r.motivo });
+      const { agente: ag, salud: sa } = vivo.current;
+      if (ag?.conversando) {
+        ag.avisar({ clave: `conjunto:${clave}`, titulo: `Listo el resumen comparativo de ${unir(filas.map((f) => f.nombre))}.`,
+                    texto: textoAgenteConjunto(filas, r.resumen, r.con_ia), etiqueta: `Reporte de ${filas.length} lugares listo`,
+                    ok: true, conjunto: true });
+      }
+      if (!ag?.enVoz && sa?.narrar) encolar({ clave: `conjunto:${clave}`, frases: frasesConjunto(filas, r.resumen) });
+    }).catch((e) => {
+      if (control.signal.aborted) return;
+      setResumen({ clave, estado: "error", motivo: `No pudimos armar el resumen: ${(e as Error).message}` });
+    });
+  };
+
+  /** Abre el reporte conjunto (todos los lugares listos, o los nombrados) y pide su resumen si hace falta. */
+  const abrirConjunto = (nombres: string[] = []): FilaConjunto[] => {
+    const lista = inv.actual();
+    const listos = lista.filter((x) => conReporte(x.s));
+    const elegidos = nombres.length ? listos.filter((x) => nombres.some((n) => mismoLugar(n, x))) : listos;
+    if (elegidos.length < 2) return [];
+    const ids = nombres.length ? elegidos.map((x) => x.id) : undefined;
+    const filas = armarConjunto(lista, vivo.current.agente?.hallazgos ?? [], ids);
+    setIdsConjunto(ids);
+    inv.enfocar(CONJUNTO);
+    setPanel(true);
+    if (!resumen || resumen.clave !== claveConjunto(filas) || resumen.estado === "error") pedirResumen(filas);
+    return filas;
   };
 
   const conAgente = !!salud?.voz;
-  const agente = useAgente({ onInvestigar: buscar, perfil: salud?.perfiles[perfil] ?? perfil, comuna: s.lugar?.comuna,
-                             saludo: salud?.agente?.saludo });
-  const condensado = useMemo(() => condensar(s, agente.hallazgos, consulta?.pregunta), [s, agente.hallazgos, consulta]);
+  const agente = useAgente({
+    onInvestigar: (c) => {
+      const r = inv.lanzar(c);
+      setPanel(true);
+      return { ...r, listo: !r.nueva && terminada(r.inv.s) ? digest(r.inv) : undefined };
+    },
+    onConjunto: (nombres) => {
+      const filas = abrirConjunto(nombres);
+      if (filas.length < 2) {
+        return `Para el reporte conjunto hacen falta al menos dos lugares listos. Ahora: ${resumenLugares() || "ninguno"}.`;
+      }
+      return `Abrí en el panel el reporte de ${unir(filas.map((f) => f.nombre))}. El resumen comparativo llega en unos `
+        + "segundos como «[Aviso de la app]»: no lo adelantes; confirma en una frase.";
+    },
+    onMostrar: (texto) => {
+      const x = inv.actual().find((y) => mismoLugar(texto, y));
+      if (!x) return `No encuentro «${texto}» entre los lugares de esta conversación (${resumenLugares() || "todavía ninguno"}). Para revisarlo, usa investigar.`;
+      enfocarLugar(x.id);
+      return `Listo: el mapa y el panel muestran ${etiquetaLugar(x)} (#${x.n}, ${estadoLugar(x)}).`;
+    },
+    onAccion: async ({ lugar, paso, detalles }) => {
+      const lista = inv.actual();
+      const x = (lugar ? lista.find((y) => mismoLugar(lugar, y)) : undefined)
+        ?? lista.find((y) => y.id === inv.foco && conReporte(y.s)) ?? [...lista].reverse().find((y) => conReporte(y.s));
+      if (!x) {
+        return lugar ? `No encuentro «${lugar}» entre los lugares de esta conversación (${resumenLugares() || "ninguno"}). `
+          + "Para actuar primero hay que investigarlo." : "Todavía no hay un reporte listo: primero hay que investigar un lugar.";
+      }
+      if (!conReporte(x.s)) return `${etiquetaLugar(x)} todavía se está revisando; los pasos aparecen cuando termine.`;
+      enfocarLugar(x.id);
+      const plan = await pedirPlan(cuerpoPlan(x.s, hallazgosDe(x, vivo.current.agente?.hallazgos ?? [], lista)));
+      const elegido = paso ? elegirPaso(plan.pasos, paso) : undefined;
+      setPedidoAccion({ inv: x.id, paso: elegido?.id ?? "", detalles: elegido ? detalles : "", n: Date.now() });
+      if (paso && !elegido) return `No encontré «${paso}» entre los pasos.\n${textoPasosAgente(plan, etiquetaLugar(x))}`;
+      if (!elegido) return textoPasosAgente(plan, etiquetaLugar(x));
+      return textoPasoAgente(elegido, carta(elegido, leerDatos(), x.s.lugar?.comuna ?? "", hoyIso(), detalles), !!detalles);
+    },
+    resumenLugares,
+    // AnIA empieza a contar un lugar: el globo va ahí (salvo que la persona esté mirando el reporte conjunto)
+    onAvisoEntregado: (a) => {
+      if (a.conjunto) inv.enfocar(CONJUNTO);
+      else if (a.inv && inv.foco !== CONJUNTO && inv.actual().some((x) => x.id === a.inv)) enfocarLugar(a.inv);
+    },
+    perfil: salud?.perfiles[perfil] ?? perfil, comuna: s.lugar?.comuna, saludo: salud?.agente?.saludo,
+  });
+  vivo.current = { agente, salud, inv };
+
+  const hallazgosActual = useMemo(() => hallazgosDe(actual, agente.hallazgos, inv.lista), [actual, agente.hallazgos, inv.lista]);
+  const condensado = useMemo(() => condensar(s, hallazgosActual, consulta?.pregunta), [s, hallazgosActual, consulta]);
+  const filas = useMemo(() => armarConjunto(inv.lista, agente.hallazgos, idsConjunto), [inv.lista, agente.hallazgos, idsConjunto]);
+  const desactualizado = !!resumen && resumen.clave !== claveConjunto(filas) && filas.length >= 2;
+
+  /** Corre una consulta desde la pantalla (portada sin agente, pines, ?lugar=&pregunta=) y la muestra. */
+  const buscar = (c: Consulta) => {
+    setPanel(true);
+    inv.lanzar(c, { enfocar: true });
+  };
 
   const autoCorrida = useRef(false);
   useEffect(() => {
     if (salud && inicial.lugar && inicial.pregunta && !autoCorrida.current) {
       autoCorrida.current = true;
-      void buscar(inicial);
+      buscar(inicial);
     }
   }, [salud]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -111,26 +245,39 @@ export function App() {
     setEscenario("hoy");
     setHora(s.afectacion?.viento?.ahora ?? 0);
   }, [s.afectacion]);
+  // al cambiar de lugar, el detalle se cierra y la marca del mapa se va
+  useEffect(() => {
+    setDetalle(false);
+    setMarca(undefined);
+  }, [inv.foco]);
 
   const corriendo = s.fase === "corriendo";
-  const enInicio = !consulta;
 
   const nuevaConsulta = () => {
-    control.current?.abort();
-    ultima.current = null;
-    setConsulta(null);
+    inv.reiniciar();
+    pedido.current?.abort();
+    setResumen(undefined);
+    setIdsConjunto(undefined);
     setSemilla({ lugar: "", pregunta: "", perfil: consulta?.perfil ?? "", lente: "" });
-    setMarca(undefined);
-    setDetalle(false);
     agente.reiniciar();
     if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
-    despachar({ tipo: "reiniciar" });
+  };
+
+  /** «+ Otro lugar»: la misma pregunta en otro lugar, en paralelo. AnIA se entera y lo contará al terminar. */
+  const agregarLugar = (lugar: string) => {
+    const base = consulta ?? inv.actual()[inv.actual().length - 1]?.consulta;
+    if (!base) return;
+    const r = inv.lanzar({ ...base, lugar, lente: "" }, { enfocar: true });
+    setPanel(true);
+    if (r.nueva) {
+      agente.contar(`La persona agregó desde la pantalla otro lugar: ${lugar} (investigación #${r.inv.n}, con la pregunta `
+        + `«${base.pregunta}»). Su resultado te llegará como «[Aviso de la app]».`);
+    }
   };
 
   const aclarar = (valor: string) => {
-    if (!s.aclaracion || !ultima.current) return;
-    const cambio = { [s.aclaracion.campo]: valor };
-    void buscar({ ...ultima.current, ...cambio });
+    if (!s.aclaracion || !actual) return;
+    inv.relanzar(actual.id, { [s.aclaracion.campo]: valor });
   };
   const marcar = useCallback((m: Marca) => setMarca({ ...m, id: `${m.id}:${Date.now()}` }), []);
 
@@ -140,7 +287,7 @@ export function App() {
     const ejemplo = salud?.ejemplos.find((x) => x.lugar.toLowerCase() === p?.comuna.toLowerCase());
     if (!p) return;
     const consulta = ejemplo ?? { lugar: p.comuna, pregunta: salud!.lentes[p.lente].pregunta, perfil: "vivo_aqui", lente: p.lente };
-    void buscar(consulta);
+    buscar(consulta);
   }, [salud]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const verEstaciones = () => {
@@ -150,8 +297,13 @@ export function App() {
              lon: es.reduce((a, e) => a + e.lon, 0) / es.length, distancia: 9000 });
   };
 
-  const hayPluma = !!s.afectacion?.fuentes.length;
+  // los otros lugares, como pines en el globo; en el reporte conjunto, la cámara los encuadra a todos
+  const pines = useMemo(() => inv.lista.filter((x) => x.id !== inv.foco && x.s.lugar).map((x) => (
+    { id: x.id, nombre: etiquetaLugar(x), lat: x.s.lugar!.lat, lon: x.s.lugar!.lon, listo: conReporte(x.s) })), [inv.lista, inv.foco]);
+  const encuadre = useMemo(() => (enConjunto ? pines.filter((p) => filas.some((f) => f.id === p.id)) : undefined),
+                            [enConjunto, pines, filas]);
 
+  const hayPluma = !!s.afectacion?.fuentes.length;
   const apagadas = useMemo(() => ({
     ...Object.fromEntries((s.proyectos?.capas ?? []).map((c) => [c.id, !c.visible])),
     ...(ajustesCapas.de === s.proyectos ? ajustesCapas.cambios : {}),
@@ -160,7 +312,7 @@ export function App() {
     de: s.proyectos, cambios: { ...(a.de === s.proyectos ? a.cambios : {}), [id]: !apagadas[id] },
   }));
 
-  const listoReporte = s.fase === "listo" || (s.fase === "error" && !!s.ficha);
+  const listoReporte = conReporte(s);
   const perfilNombre = consulta?.perfil ? salud?.perfiles[consulta.perfil] : undefined;
   const fuentesListas = Object.values(s.fuentes).length;
 
@@ -171,7 +323,9 @@ export function App() {
           <Suspense fallback={<div className="globo-cargando">Cargando el globo…</div>}>
             <Globo config={config} lugar={s.lugar} proyectos={s.proyectos} afectacion={s.afectacion}
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
-                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} apagadas={apagadas} />
+                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio}
+                   lugares={pines} onLugar={enfocarLugar} encuadre={encuadre}
+                   apagadas={apagadas} />
           </Suspense>
         )}
         {sinGlobo && (
@@ -195,7 +349,7 @@ export function App() {
                 </>
               )}
               <Conversacion agente={agente}
-                            onDirecto={(t) => void buscar({ pregunta: t.slice(0, 500), lugar: "", perfil, lente: "" })} />
+                            onDirecto={(t) => buscar({ pregunta: t.slice(0, 500), lugar: "", perfil, lente: "" })} />
               {!agente.items.length && (
                 <>
                   <Perfiles salud={salud} perfil={perfil} onPerfil={setPerfil} />
@@ -209,8 +363,11 @@ export function App() {
         </main>
       ) : (
         <>
-          <BarraConsulta consulta={consulta} lugar={s.lugar?.nombre} perfil={s.clasificacion?.perfil_nombre ?? perfilNombre}
-                         onNueva={nuevaConsulta} />
+          <BarraConsulta consulta={enConjunto ? null : consulta} lugar={s.lugar?.nombre}
+                         perfil={enConjunto ? undefined : s.clasificacion?.perfil_nombre ?? perfilNombre}
+                         investigaciones={inv.lista} foco={inv.foco}
+                         onFoco={(f) => (f === CONJUNTO ? abrirConjunto() : enfocarLugar(f))}
+                         onQuitar={inv.quitar} onAgregar={agregarLugar} onNueva={nuevaConsulta} />
 
           <aside className={panel ? "panel abierto" : "panel"} aria-label="Lo que encontramos">
             <button type="button" className="panel-asa" onClick={() => setPanel(!panel)} aria-expanded={panel}
@@ -222,49 +379,67 @@ export function App() {
             </button>
             <div className="panel-contenido" hidden={!panel}>
               {sinApi && <p className="aviso">No hay conexión con la API. Corre <code>pnpm dev</code> en <code>dashboard/</code>.</p>}
-              {conAgente && <Conversacion agente={agente} compacta />}
-              <Recorrido s={s} aclaracion={s.aclaracion &&
-                <AclaracionVista a={s.aclaracion} onElegir={aclarar} deshabilitado={corriendo && s.aclaracion.bloquea} />} />
-              {s.error && <p className="aviso aviso-error">{s.error}</p>}
-              {s.fuera && <section className="tarjeta"><p className="antetitulo">Fuera de alcance</p><p>{s.fuera}</p></section>}
-              {!s.fuera && listoReporte && (
-                <Reporte c={condensado} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)}
-                         autoplay={!(agente.voz && agente.estado === "conectado")} onSonando={agente.setNarrando} />
-              )}
-              {!s.fuera && corriendo && s.etapa >= 3 && (
-                <section className="reporte reporte-esperando" aria-busy>
-                  <p className="antetitulo">Armando tu reporte…</p>
-                  <p className="esqueleto" /><p className="esqueleto corto" />
-                </section>
-              )}
-              {!s.fuera && listoReporte && detalle && (
+              {conAgente && <Conversacion agente={agente} compacta onLugar={enfocarLugar} />}
+              {enConjunto ? (
+                filas.length >= 2 ? (
+                  <ReporteConjunto filas={filas} resumen={resumen} desactualizado={desactualizado} puedeLeer={!!salud?.narrar}
+                                   onActualizar={() => { setIdsConjunto(undefined); pedirResumen(armarConjunto(inv.lista, agente.hallazgos)); }}
+                                   onLugar={enfocarLugar} />
+                ) : (
+                  <p className="aviso">El reporte conjunto necesita al menos dos lugares listos.</p>
+                )
+              ) : (
                 <>
-                  {s.respuesta && <Simple r={s.respuesta} />}
-                  {s.acciones && <AccionesVista items={s.acciones} />}
-                  {(s.tablero || s.proyectos || s.promesa?.length || s.ficha) && (
-                    <div className="pliegues">
-                      {s.tablero && (
-                        <Pliegue titulo="Calidad de vida"
-                                 resumen={`${s.tablero.tablero.filter((c) => c.certeza !== "sin_dato").length} de ${s.tablero.tablero.length} con dato`}>
-                          <TableroVista t={s.tablero} onAire={s.afectacion?.aire ? verEstaciones : undefined} />
-                        </Pliegue>
+                  {actual?.enEspera && (
+                    <p className="aviso">En fila: empieza apenas termine uno de los {MAX_EN_CURSO} lugares que se están revisando.</p>
+                  )}
+                  <Recorrido s={s} aclaracion={s.aclaracion &&
+                    <AclaracionVista a={s.aclaracion} onElegir={aclarar} deshabilitado={corriendo && s.aclaracion.bloquea} />} />
+                  {s.error && <p className="aviso aviso-error">{s.error}</p>}
+                  {s.fuera && <section className="tarjeta"><p className="antetitulo">Fuera de alcance</p><p>{s.fuera}</p></section>}
+                  {listoReporte && actual && (
+                    <Reporte c={condensado} clave={actual.id} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)} />
+                  )}
+                  {!s.fuera && corriendo && s.etapa >= 3 && (
+                    <section className="reporte reporte-esperando" aria-busy>
+                      <p className="antetitulo">Armando tu reporte…</p>
+                      <p className="esqueleto" /><p className="esqueleto corto" />
+                    </section>
+                  )}
+                  {listoReporte && detalle && (
+                    <>
+                      {s.respuesta && <Simple r={s.respuesta} />}
+                      {(s.tablero || s.proyectos || s.promesa?.length || s.ficha) && (
+                        <div className="pliegues">
+                          {s.tablero && (
+                            <Pliegue titulo="Calidad de vida"
+                                     resumen={`${s.tablero.tablero.filter((c) => c.certeza !== "sin_dato").length} de ${s.tablero.tablero.length} con dato`}>
+                              <TableroVista t={s.tablero} onAire={s.afectacion?.aire ? verEstaciones : undefined} />
+                            </Pliegue>
+                          )}
+                          {s.proyectos && (
+                            <Pliegue titulo="Proyectos cerca" resumen={`${s.proyectos.total.toLocaleString("es-CL")}`}>
+                              <ProyectosVista p={s.proyectos} onMarcar={marcar} />
+                            </Pliegue>
+                          )}
+                          {!!s.promesa?.length && (
+                            <Pliegue titulo="Lo que prometieron" resumen={`${s.promesa.length} empresas`}>
+                              <PromesaVista items={s.promesa} onMarcar={marcar} />
+                            </Pliegue>
+                          )}
+                          {s.ficha && (
+                            <Pliegue titulo="Ficha completa" resumen={`${s.ficha.datos.length} datos · ${fuentesListas} fuentes`}>
+                              <FichaVista ficha={s.ficha} />
+                            </Pliegue>
+                          )}
+                        </div>
                       )}
-                      {s.proyectos && (
-                        <Pliegue titulo="Proyectos cerca" resumen={`${s.proyectos.total.toLocaleString("es-CL")}`}>
-                          <ProyectosVista p={s.proyectos} onMarcar={marcar} />
-                        </Pliegue>
-                      )}
-                      {!!s.promesa?.length && (
-                        <Pliegue titulo="Lo que prometieron" resumen={`${s.promesa.length} empresas`}>
-                          <PromesaVista items={s.promesa} onMarcar={marcar} />
-                        </Pliegue>
-                      )}
-                      {s.ficha && (
-                        <Pliegue titulo="Ficha completa" resumen={`${s.ficha.datos.length} datos · ${fuentesListas} fuentes`}>
-                          <FichaVista ficha={s.ficha} />
-                        </Pliegue>
-                      )}
-                    </div>
+                    </>
+                  )}
+                  {/* después de todo el informe: qué hacer, ante quién y en qué plazo (las acciones de la lente van aquí) */}
+                  {listoReporte && actual && (
+                    <Actuar key={actual.id} s={s} hallazgos={hallazgosActual} pregunta={condensado.pregunta}
+                            pedido={pedidoAccion?.inv === actual.id ? pedidoAccion : undefined} />
                   )}
                 </>
               )}
@@ -273,11 +448,11 @@ export function App() {
         </>
       )}
 
-      {!enInicio && config && !sinGlobo && (
+      {!enInicio && !enConjunto && config && !sinGlobo && (
         <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa} />
       )}
 
-      {!enInicio && hayPluma && s.afectacion && (
+      {!enInicio && !enConjunto && hayPluma && s.afectacion && (
         <ControlAfectacion a={s.afectacion} escenario={escenario} onEscenario={setEscenario} hora={hora} onHora={setHora}
                            fondoOscuro={modo !== "osm"} />
       )}
