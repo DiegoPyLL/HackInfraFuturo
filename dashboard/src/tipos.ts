@@ -1,0 +1,140 @@
+// Espejo de hif/zona/tipos.py y de los eventos de hif/zona/investigar.py.
+
+export type Certeza = "oficial" | "aproximado" | "sin_dato";
+export type Capa = "norma" | "construccion" | "entorno" | "alertas";
+
+export interface Punto { lat: number; lon: number; tipo: "permiso" | "relave" | "proyecto"; etiqueta: string; peso: number }
+
+export interface Dato {
+  clave: string; capa: Capa; etiqueta: string; valor: string; fuente: string; url: string; fecha: string;
+  responsable: string; certeza: Certeza; advertencia: string; tema: string; puntos: Punto[];
+  extra: Record<string, unknown>;
+}
+
+export interface Referencia { titulo: string; url: string; medio: string }
+export interface Hecho { texto: string; fecha: string; tema: string; busqueda: "radar" | "pista"; referencias: Referencia[] }
+export interface Tema { id: string; nombre: string; icono: string; activo: boolean; oficial: string[]; prensa: number; nota: string }
+
+export interface Lugar {
+  texto: string; lat: number; lon: number; comuna: string; region: string; region_nombre: string; nombre: string;
+  alcance: "punto" | "sector" | "comuna"; radio_m: number;
+}
+
+export interface Ficha {
+  lugar: Lugar; datos: Dato[]; hechos: Hecho[]; radar: Tema[]; errores: { id: string; nombre: string; detalle: string }[];
+  foco: Capa[]; descartados?: { clave: string; etiqueta: string; motivo: string }[];
+}
+
+export interface Clasificacion {
+  pregunta: string; tipo: string; perfil: string; lugar: string; horizonte: string; motivo: string;
+  tipo_nombre: string; perfil_nombre: string; con_ia: boolean; lente: string;
+}
+
+// ---------- Lo que viene (#33): lentes y herramientas del agente ----------
+
+export type LenteId = "ciudad" | "industria" | "mar";
+export type EstadoProyecto = "aprobado" | "en_tramite" | "en_construccion" | "sancionado" | "fiscalizado";
+
+export interface LenteInfo {
+  lente: LenteId; nombre: string; icono: string; pregunta: string; motivo: string; precarga: string; precarga_comuna: string;
+}
+
+export interface Proyecto {
+  id: string; tipo: string; nombre: string; titular: string; estado: EstadoProyecto; estado_fuente?: string;
+  fecha: string; url: string; lat: number; lon: number; certeza: string; distancia_m?: number | null;
+  inversion_mmusd?: number | null; superficie_ha?: number | null; tipologia?: string; procedimientos?: number;
+  multa_uta?: number; fiscalizaciones?: number; fuente: string;
+}
+
+/** GeoJSON tal como lo arma hif/zona/herramientas.py (puntos y polígonos, con tipo, estado, fuente y fecha). */
+export interface FeatureMapa {
+  type: "Feature";
+  geometry: { type: string; coordinates: unknown };
+  properties: { id: string; nombre: string; tipo: string; estado: EstadoProyecto | null; fuente: string; fecha: string;
+                url?: string; certeza?: string; titular?: string; detalle?: string; peso?: number };
+}
+
+export interface CapaMapa {
+  id: string; titulo: string; tipo: string; fuente: string; url: string; responsable: string; fecha: string;
+  certeza: Certeza; visible: boolean; nota: string; total: number;
+  geojson: { type: "FeatureCollection"; features: FeatureMapa[] };
+}
+
+export interface NoSabemos { dato: string; solicitud: string }
+
+export interface Proyectos {
+  lente: LenteId; precarga: string; lat: number; lon: number; radio_m: number; fecha: string;
+  resumen: Record<string, number>; proyectos: Proyecto[]; total: number; capas: CapaMapa[]; no_sabemos: NoSabemos[];
+}
+
+export interface Solicitud { destinatario: string; canal: string; url: string; borrador: string }
+
+export interface Celda {
+  dimension: string; nombre: string; icono: string; indicador: string; valor: string; certeza: Certeza;
+  estandar: string; fuente: string; url: string; fecha: string; responsable: string; nota: string;
+  solicitud: Solicitud | null;
+}
+
+export interface Escenario {
+  indicador: string; unidad: string; hoy: number | null; con_aprobados: number | null; con_en_tramite: number | null;
+  estandar: string; fuente: string; url: string; fecha: string; certeza: Certeza; nota: string;
+}
+
+export interface Tablero { lente: LenteId; zona: string; precarga: string; tablero: Celda[]; escenarios: Escenario[] }
+
+export interface Promesa {
+  proyecto: string; unidad: string; id: string; categoria: string; lat: number; lon: number; url: string;
+  compromiso_rca: { descripcion: string; url: string }[]; fiscalizaciones: number;
+  sanciones: { expediente: string; estado: string; inicio: string; multa_uta: number | null; url: string; sancion: boolean }[];
+  multa_total_uta: number; fuente: string; fecha: string;
+}
+
+export interface AccionLente { titulo: string; canal: string; destinatario: string; url: string; borrador: string }
+
+export interface Aclaracion {
+  campo: "lugar" | "perfil"; bloquea: boolean; pregunta: string; opciones: { valor: string; etiqueta: string }[];
+}
+
+export interface Marca { id: string; nombre: string; lat: number; lon: number }
+
+export interface Fuente { id: string; nombre: string; estado: "en_curso" | "ok" | "sin_dato" | "error"; ms?: number; detalle?: string }
+
+export interface Cita {
+  fuente_id: string; articulo: string; titulo: string; texto_citado: string; url: string; oficial: boolean;
+  fecha: string; advertencias: string[];
+}
+
+export interface Respuesta {
+  disponible: boolean; motivo?: string; respuesta?: string; puntos?: { texto: string; citas: Cita[] }[];
+  no_sabemos?: string[]; siguiente_paso?: { accion: string; destinatario: string; borrador: string };
+  advertencias?: string[]; citas_descartadas?: number; reintento?: boolean; modelo?: string;
+}
+
+export interface Uso { entrada: number; salida: number; busquedas: number; llamadas: string[] }
+
+export type Evento =
+  | { evento: "etapa"; etapa: 1 | 2 | 3 | 4; titulo: string }
+  | ({ evento: "clasificacion" } & Clasificacion)
+  | ({ evento: "lugar" } & Lugar)
+  | ({ evento: "fuente" } & Fuente)
+  | ({ evento: "ficha" } & Ficha)
+  | ({ evento: "respuesta" } & Respuesta)
+  | ({ evento: "lente" } & LenteInfo)
+  | ({ evento: "proyectos" } & Proyectos)
+  | ({ evento: "tablero" } & Tablero)
+  | { evento: "promesa"; lente: LenteId; items: Promesa[] }
+  | { evento: "acciones"; lente: LenteId; items: AccionLente[] }
+  | ({ evento: "aclaracion" } & Aclaracion)
+  | { evento: "fuera_de_alcance"; mensaje: string }
+  | { evento: "error"; mensaje: string }
+  | { evento: "fin"; segundos: number; uso: Uso };
+
+export interface Salud {
+  ok: boolean; ia: boolean; modelo: string; modelo_rapido: string;
+  perfiles: Record<string, string>; ejemplos: Consulta[];
+  lentes: Record<LenteId, { nombre: string; icono: string; pregunta: string }>;
+  precargas: Record<string, { slug: string; comuna: string; lente: LenteId; generado: string }>;
+  estados: Record<EstadoProyecto, string>;
+}
+
+export interface Consulta { lugar: string; pregunta: string; perfil: string; lente?: string }
