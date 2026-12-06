@@ -299,6 +299,12 @@ body.con-mapa .lienzo-mapa { min-height: 55dvh; }
 .mapa-cercanos { padding: 10px 16px 0; font-size: 14px; }
 .mapa-cercanos .mapa-popup-lista { margin-top: 4px; }
 .mapa-grupo span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(11, 22, 38, .35); color: #fff; font: 400 12px/1 var(--fuente-datos); }
+/* Nombres de localidades del mapa base sin red (#72). Leaflet mueve el contenedor con transform: el centrado va en el span. */
+.mapa-base-etiqueta span {
+  display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  font: 600 12px/1.2 var(--fuente); color: var(--tinta-2); text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff;
+}
+.mapa-base-etiqueta.grande span { font-size: 14px; color: var(--tinta); }
 
 .ficha details { border-top: 1px solid var(--linea); }
 .ficha details:first-of-type { border-top: 0; }
