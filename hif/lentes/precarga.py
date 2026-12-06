@@ -10,7 +10,7 @@ import statistics
 from datetime import date
 from pathlib import Path
 
-from hif.lentes import seia, sma
+from hif.lentes import censo, relaves, seia, sinca, sma
 
 
 
@@ -129,3 +129,52 @@ def escribir(destino: Path, slug: str, comuna: str, crudos_seia: list[dict], rut
     for nombre, datos in archivos.items():
         (destino / nombre).write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     return res
+
+
+def agregar(destino: Path, fuente_id: str, fuente: str, archivo: str, datos, clave_resumen: str, resumen,
+            registros=None) -> None:
+    """Guarda `archivo`, suma `resumen` a resumen.json[clave_resumen] y la fuente a fuentes.json (reemplaza si existía)."""
+    (destino / archivo).write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    ruta_res, ruta_fuentes = destino / "resumen.json", destino / "fuentes.json"
+    res = json.loads(ruta_res.read_text(encoding="utf-8"))
+    res[clave_resumen] = resumen
+    ruta_res.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    fuentes = [f for f in json.loads(ruta_fuentes.read_text(encoding="utf-8")) if f["id"] != fuente_id]
+    fuentes.append({"id": fuente_id, "nombre": fuente, "leido": date.today().isoformat(), "archivo": archivo,
+                    "registros": registros})
+    ruta_fuentes.write_text(json.dumps(fuentes, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def escribir_aire(destino: Path, aire: dict) -> dict:
+    """aire.json (SINCA) + resumen["aire"] + fuente."""
+    r = sinca.resumen_aire(aire)
+    agregar(destino, "sinca", sinca.FUENTE, "aire.json", aire, "aire", r,
+            {e["nombre"]: e["url"] for e in aire["estaciones"]})
+    return r
+
+
+def escribir_censo(destino: Path, tablas: dict) -> dict:
+    """censo.json (INE, tabulados del Censo 2024) + resumen["censo"] + fuente."""
+    r = censo.resumen(tablas)
+    agregar(destino, "censo2024", censo.FUENTE, "censo.json", tablas, "censo", r, list(tablas))
+    return r
+
+
+def escribir_relaves(destino: Path, datos: dict) -> dict:
+    """relaves.json (SERNAGEOMIN) + resumen["relaves"] + fuente, y los depósitos como puntos en proyectos.geojson."""
+    r = {"en_comuna": datos["en_comuna"], "cercanos": len(datos["depositos"]) - datos["en_comuna"],
+         "radio_km": datos["radio_km"], "por_estado": datos["por_estado"],
+         "depositos": [{k: d[k] for k in ("instalacion", "empresa", "tipo", "estado", "comuna", "en_comuna",
+                                          "tonelaje_autorizado_t")} for d in datos["depositos"]]}
+    agregar(destino, "relaves", relaves.FUENTE, "relaves.json", datos, "relaves", r, len(datos["depositos"]))
+    ruta_geo = destino / "proyectos.geojson"
+    geo = json.loads(ruta_geo.read_text(encoding="utf-8"))
+    geo["features"] = [f for f in geo["features"] if f["properties"]["tipo"] != "deposito_relaves"]
+    for d in datos["depositos"]:
+        if d["lat"] and d["lon"]:
+            geo["features"].append(_punto(d["lon"], d["lat"], {
+                "tipo": "deposito_relaves", "nombre": d["instalacion"], **{k: v for k, v in d.items()
+                                                                        if k not in ("lat", "lon", "certeza")},
+                "certeza_ubicacion": "✔", "origen_ubicacion": "Catastro de relaves 2026 (WGS84)"}))
+    ruta_geo.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
+    return r
