@@ -55,7 +55,7 @@ Una persona habla y otra maneja el computador. **El bloque de Calbuco va complet
 | 0:20–0:45 | Se escribe: **«Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer?»** | **45 concesiones de salmón** (de 223 de acuicultura) y **4 solicitudes nuevas**; 3 de ellas son de Cermaq en Isla Puluqui. El mapa va a Calbuco. Fuente: SUBPESCA. |
 | 0:45–1:05 | Se escribe: **«¿Alguna ha sido sancionada?»** «Juntamos lo que prometió con lo que el Estado le fiscalizó.» | **Una multa de 8.914 UTA, unos $7.787 millones** (expediente D-103-2018, centro Punta Redonda, Isla Guar). La causa fue un escape masivo de peces, que incumplió las RCA 2040/2001 y 539/2011. Fuente: SMA, SNIFA. |
 | 1:05–1:30 | Se escribe: **«¿Cómo está el fondo marino donde están?»** «No hay dato, y el chat lo dice.» | «No hay dato público por centro». El humedal Caicaén tiene **8 concesiones de salmón a menos de 2 km**. Abajo aparece **la solicitud a Sernapesca, lista para enviar**: la persona la revisa y la envía ella misma. |
-| 1:30–2:05 | «El mismo motor en dos ciudades, con la misma pregunta.» Se escribe: **«¿Cómo está el aire en Estación Central?»** y después **«¿Cómo está el aire en Mejillones?»** | Estación Central: la comuna no tiene estación. En Parque O'Higgins, a 3,5 km, el **MP10 es 64,8 µg/m³N y el límite anual es 50**. Mejillones: **MP10 y SO₂ sin medición pública** (MP10 desde 2009, SO₂ desde 2008). |
+| 1:30–2:05 | «El mismo motor en dos ciudades, con la misma pregunta.» Se escribe: **«¿Cómo está el aire en Estación Central?»** y después **«¿Cómo está el aire en Mejillones?»** | Estación Central: la comuna no tiene estación. En Parque O'Higgins, a 3,5 km, el **MP10 es 64,8 µg/m³N y el límite anual es 50**. Mejillones: **solo se miden óxidos de nitrógeno; CO, MP10, O₃ y SO₂ se dejaron de medir**, así que no hay datos públicos actuales para compararlos con la norma. |
 | 2:05–2:35 | «Debajo hay un sistema: 8 bases de datos de 7 organismos. Sumar una comuna es un comando.» | La ficha de la respuesta: cada dato con su fuente, su organismo, su fecha y su certeza ✔ ≈ ?. |
 | 2:35–3:00 | «Chile tiene 346 comunas. Esto es información para participar a tiempo, no para frenar proyectos.» | El mapa de Calbuco. Si el jurado quiere probar, pasa el **QR**. |
 
@@ -109,6 +109,16 @@ Estas son las preguntas exactas de `demo.json` (y de `demo_mar.json` en Calbuco)
 | ¿Esas empresas cumplen lo que prometieron? | La SMA fiscaliza 96 instalaciones: 490 fiscalizaciones y 12 procedimientos sancionatorios |
 | ¿Cómo está el aire y qué cambia con lo que viene? | Hoy solo se miden óxidos de nitrógeno, bajo la norma; CO, MP10, O₃ y SO₂ se dejaron de medir |
 | ¿Y el agua? ¿Quién la usa? | 3 derechos de agua de la DGA (9,6 l/s); en el SEIA hay 9 proyectos de desalación |
+
+**Colina** · `data/lentes/colina/demo.json`
+
+| Pregunta | Dato principal |
+|---|---|
+| Vivo en Colina. ¿Qué proyectos hay cerca de mi casa y cuáles vienen? | 173.293 habitantes; 491 proyectos en el SEIA desde 1993, 239 aprobados y 6 en calificación |
+| ¿Esas empresas cumplen lo que prometieron? | La SMA fiscaliza 142 instalaciones: 275 fiscalizaciones y 15 procedimientos sancionatorios |
+| ¿Cómo está el aire y qué cambia con lo que viene? | No hay estación SINCA en la comuna; la más cercana, Quilicura, está a 8,3 km (MP10 58,96 µg/m³N, norma anual 50) |
+| ¿Y el agua? ¿Quién la usa? | 1.202 derechos de agua de la DGA, por 21.724,2 l/s |
+| ¿Se va a instalar un data center cerca de mi casa y qué pasa con el agua y el ruido? | 4 data centers en el SEIA (el primero, EdgeConneX, aprobado) |
 
 **Preguntas sugeridas para el jurado en su Claude**, por MCP. No están probadas contra el MCP publicado: ensáyalas antes en un Claude propio.
 - «¿Qué proyectos hay cerca del centro de Mejillones y alguno tiene sanciones de la SMA?» (herramientas `buscar_proyectos` y `fiscalizacion`)
