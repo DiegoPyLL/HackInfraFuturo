@@ -207,3 +207,41 @@ def escribir_agua(destino: Path, derechos: list[dict]) -> dict:
     r = dga.resumen(derechos, proyectos)
     agregar(destino, "dga", dga.FUENTE, "agua.json", derechos, "agua", r, len(derechos))
     return r
+
+
+def escribir_data_centers(destino: Path, comuna: str, dir_dga: Path, hoy: date | None = None,
+                          leer_rca=None) -> dict | None:
+    """data_centers.json (#79) + resumen["data_centers"] + fuentes (decretos de escasez DGA y DS 38/2011).
+
+    None si el SEIA no registra data centers en la comuna (no escribe nada). `leer_rca(expediente)` trae la RCA
+    desde la ficha del SEIA (por defecto, en línea); los decretos de escasez se bajan una vez a `dir_dga`.
+    """
+    from hif.lentes import datacenters
+    geo = json.loads((destino / "proyectos.geojson").read_text(encoding="utf-8"))
+    unidades = json.loads((destino / "sma_unidades.json").read_text(encoding="utf-8"))
+    lista = datacenters.proyectos(geo, unidades)
+    if not lista:
+        return None
+    leer_rca = leer_rca or datacenters.rca_de_ficha
+    for p in lista:
+        p["rca_seia"] = leer_rca(p["id"]) if p["estado"] == "Aprobado" else None
+    try:
+        esc = datacenters.escasez(datacenters.filas_escasez(datacenters.descargar_escasez(dir_dga)), comuna,
+                                  hoy or date.today())
+    except Exception:  # noqa: BLE001 — sin la planilla, el decreto queda en no_sabemos
+        esc = None
+    res = json.loads((destino / "resumen.json").read_text(encoding="utf-8"))
+    dc = datacenters.resumen(comuna, lista, res.get("agua"), esc)
+    r = {k: dc[k] for k in ("aprobados", "con_unidad_sma")} | {
+        "proyectos": len(lista), "en_calificacion": len(dc["en_calificacion"]),
+        "escasez_vigente": esc["vigente"] if esc else None, "decretos_escasez": len(esc["decretos"]) if esc else None,
+        "periodo_escasez": esc["periodo"] if esc else ""}
+    agregar(destino, "data_centers", "SEIA · data centers de la comuna, con RCA de cada ficha "
+            "(https://seia.sea.gob.cl/busqueda/buscarProyecto.php)", "data_centers.json", dc, "data_centers", r,
+            len(lista))
+    if esc:
+        agregar(destino, "dga_escasez", datacenters.FUENTE_ESCASEZ, "data_centers.json", dc, "data_centers", r,
+                len(esc["decretos"]))
+    agregar(destino, "ds38", f"Ley Chile · {datacenters.RUIDO['norma']} ({datacenters.RUIDO['url']})",
+            "data_centers.json", dc, "data_centers", r, 1)
+    return r

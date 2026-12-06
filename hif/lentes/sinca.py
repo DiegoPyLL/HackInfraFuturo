@@ -23,7 +23,7 @@ FUENTE = "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (ht
 BASE = "https://sinca.mma.gob.cl"
 URL_CSV = (BASE + "/cgi-bin/APUB-MMA/apub.tsindico2.cgi?outtype=xcl&macro={macropath}//{macro}.ic"
            "&from={desde}&to={hasta}&path=/usr/airviro/data/CONAMA/&lang=esp&rsrc=&macropath=")
-REGIONES = {"mejillones": "II", "calbuco": "X", "estacion central": "M"}
+REGIONES = {"mejillones": "II", "calbuco": "X", "estacion central": "M", "colina": "M"}
 
 # Unidades con que SINCA publica cada parámetro
 PARAMETROS = {

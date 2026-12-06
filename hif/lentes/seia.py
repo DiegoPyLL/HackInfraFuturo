@@ -20,7 +20,8 @@ URL_FICHA = "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expe
 CAMPOS_VACIOS = ("nombre", "titular", "folio", "selectRegion", "tipoPresentacion", "projectStatus",
                  "PresentacionMin", "PresentacionMax", "CalificaMin", "CalificaMax", "sectores_economicos",
                  "razoningreso", "id_tipoexpediente")
-COMUNAS = {"mejillones": 1158, "estacion central": 1361, "calbuco": 1146, "quellon": 1014, "castro": 1324}
+COMUNAS = {"mejillones": 1158, "estacion central": 1361, "calbuco": 1146, "quellon": 1014, "castro": 1324,
+           "colina": 1079}
 
 
 def _json(resp: httpx.Response) -> dict:
