@@ -1,19 +1,22 @@
 """Rutas del mapa: configuración para el navegador, geocoding y Street View (issue #43).
 
     GET /api/mapa/config                → {proveedor: "google" | "osm", clave, map_id, lentes}
-    GET /api/mapa/buscar?q=dirección    → {lugares: [{lat, lon, direccion, comuna, region, precision}]}
+    GET /api/mapa/buscar?q=dirección    → {lugares: [{lat, lon, direccion, comuna, region, precision}], fuente}
     GET /api/mapa/streetview?lat=&lon=  → JPEG (404 si no hay foto)
     GET /api/mapa/lente/<slug>         → data/lentes/<slug>/proyectos.geojson tal cual (404 si aún no existe)
 
 Las llamadas a Google con la llave de servidor pasan por aquí, así esa llave nunca llega al navegador.
 El navegador solo recibe GOOGLE_MAPS_BROWSER_KEY, que debe estar restringida por dominio.
-Sin llaves (o en --demo) todo sigue funcionando: el mapa usa OpenStreetMap y la búsqueda, ejemplos.
+Sin llaves (o en --demo) todo sigue funcionando: el mapa usa OpenStreetMap y el buscador, Nominatim
+(gratis, sin llave). En --demo, las direcciones de las lentes responden con ejemplos fijos, sin red.
 """
 
 from __future__ import annotations
 
 import logging
 import re
+
+import httpx
 from functools import lru_cache
 
 from starlette.concurrency import run_in_threadpool
@@ -23,7 +26,7 @@ from starlette.routing import Route
 
 from hif import config
 from hif.http import ServiceError
-from hif.services import google_maps
+from hif.services import google_maps, nominatim
 
 log = logging.getLogger("chatbot.mapa")
 MAX_CONSULTA = 200
@@ -68,9 +71,15 @@ def configuracion(modo_demo: bool) -> dict:
     }
 
 
-@lru_cache(maxsize=256)  # la misma dirección no se cobra dos veces en una demo
-def _buscar_google(q: str) -> tuple[dict, ...]:
-    return tuple(l.a_dict() for l in google_maps.geocodificar(q))
+# La misma dirección no se consulta dos veces: Google la cobra y Nominatim pide guardar los resultados.
+@lru_cache(maxsize=256)
+def _buscar(q: str, fuente: str) -> tuple[dict, ...]:
+    servicio = google_maps if fuente == "google" else nominatim
+    return tuple(l.a_dict() for l in servicio.geocodificar(q))
+
+
+def _clave(q: str) -> str:
+    return " ".join(q.lower().split())
 
 
 @lru_cache(maxsize=64)  # cada foto se cobra: una sola vez por punto
@@ -101,13 +110,17 @@ def rutas(modo_demo: bool) -> list[Route]:
             return JSONResponse({"error": "Escribe una dirección."}, status_code=400)
         if len(q) > MAX_CONSULTA:
             return JSONResponse({"error": "La dirección es muy larga."}, status_code=400)
-        if modo_demo or not _hay_llave_servidor():
-            return JSONResponse({"lugares": _buscar_demo(q), "ejemplo": True})
+        if modo_demo and (ejemplos := _buscar_demo(q)):
+            return JSONResponse({"lugares": ejemplos, "fuente": "ejemplo", "ejemplo": True})
+        # Google solo con llave de servidor y fuera del demo (cobra); si no, Nominatim (gratis).
+        fuente = "google" if _hay_llave_servidor() and not modo_demo else "osm"
         try:
-            return JSONResponse({"lugares": list(await run_in_threadpool(_buscar_google, q))})
-        except ServiceError:
+            lugares = list(await run_in_threadpool(_buscar, _clave(q), fuente))
+        except (ServiceError, httpx.HTTPError):
             log.exception("falló el geocoding")
             return JSONResponse({"error": "No pudimos buscar la dirección ahora."}, status_code=502)
+        return JSONResponse({"lugares": lugares, "fuente": fuente,
+                             "atribucion": nominatim.ATRIBUCION if fuente == "osm" else "Google"})
 
     async def streetview(request: Request):
         coords = _coordenadas(request)
@@ -117,7 +130,7 @@ def rutas(modo_demo: bool) -> list[Route]:
             return Response(status_code=404)
         try:
             img = await run_in_threadpool(_foto, round(coords[0], 5), round(coords[1], 5))
-        except ServiceError:
+        except (ServiceError, httpx.HTTPError):
             log.exception("falló Street View")
             return Response(status_code=502)
         if img is None:
