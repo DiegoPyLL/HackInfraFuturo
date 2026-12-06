@@ -52,7 +52,9 @@ function unir(xs: string[]): string {
 
 function fuenteCifras(s: Estado): string {
   const fuentes: string[] = [];
-  if (s.proyectos) fuentes.push("SEIA", "SMA");
+  // el SEIA y la SMA solo están en las comunas precargadas; en el resto, las cifras son los permisos del INE
+  if (s.proyectos?.precarga) fuentes.push("SEIA", "SMA");
+  if (s.proyectos?.capas.some((c) => c.id === "permisos_ine")) fuentes.push("permisos de edificación del INE");
   if (s.afectacion?.aire?.estaciones.some((e) => e.activa)) fuentes.push("SINCA");
   const alcance = !s.proyectos ? "" : s.proyectos.radio_m
     ? `a menos de ${n(Math.round(s.proyectos.radio_m / 100) / 10)} km` : "en toda la comuna";

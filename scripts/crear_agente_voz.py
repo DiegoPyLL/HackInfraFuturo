@@ -55,6 +55,21 @@ def main() -> int:
               f"El agente queda con tu ELEVENLABS_VOICE_ID; «▶ Escuchar» sigue con {voz.VOZ}.\n"
               "Para que el agente hable con ella: agrégala desde la Voice Library y vuelve a correr este script.\n")
         agente = guardar(voz.config_agente(respaldo))
+    # skip_turn: ElevenLabs la ignora si llega junto con la lista de herramientas, así que va en un PATCH aparte.
+    elevenlabs.actualizar_agente(agente, {"conversation_config": {"agent": {"prompt": {
+        "built_in_tools": voz.HERRAMIENTAS_INTEGRADAS}}}})
+    # Los eventos que recibe el navegador: se suman a los que ya tiene el agente (no se pisa la lista por defecto,
+    # que el SDK necesita) los de voz.EVENTOS_CLIENTE (interrupción, voz de la persona y texto corregido).
+    conversacion = elevenlabs.obtener_agente(agente).get("conversation_config", {}).get("conversation", {})
+    actuales = conversacion.get("client_events")
+    if not actuales:  # sin la lista de siempre, mandar solo las nuevas dejaría al navegador sin audio
+        print(f"Aviso: el agente no informa sus eventos de cliente. Agrega a mano {', '.join(voz.EVENTOS_CLIENTE)} "
+              "en ElevenLabs (Advanced → Client events).\n")
+    else:
+        eventos = voz.eventos_cliente(actuales)
+        if eventos != actuales:
+            elevenlabs.actualizar_agente(agente, {"conversation_config": {"conversation": {"client_events": eventos}}})
+        print(f"Eventos para el navegador: {', '.join(eventos)}")
     if actual:
         print(f"Agente actualizado: {agente}")
     else:

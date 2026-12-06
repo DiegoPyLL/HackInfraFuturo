@@ -74,3 +74,12 @@ export async function anotarHallazgo(h: { tipo: string; descripcion: string; lug
   if (!r.ok) throw await error(r);
   return r.json();
 }
+
+/** El resumen comparativo del reporte conjunto: sus cifras se revisan con código en la API (hif/zona/comparar.py). */
+export async function comparar(cuerpo: unknown, senal?: AbortSignal): Promise<{ resumen: string; con_ia: boolean; motivo?: string }> {
+  const r = await fetch(`${API}/comparar`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: senal,
+  });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}

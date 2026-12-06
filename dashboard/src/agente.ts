@@ -1,57 +1,93 @@
 import { useConversation } from "@elevenlabs/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { anotarHallazgo, vozSesion } from "./api";
-import type { Estado } from "./estado";
-import { condensar, textoAgente } from "./reporte";
+import { etiquetaLugar, MAX_EN_CURSO, type Investigacion } from "./investigaciones";
 import type { Consulta, Hallazgo } from "./tipos";
+import { detener as detenerNarracion, estadoVoces, useVoces } from "./voces";
 
 /** Lo que se ve en el hilo: mensajes y lo que hizo el agente con sus herramientas. */
 export type Item =
   | { id: string; tipo: "persona"; texto: string }
   | { id: string; tipo: "agente"; texto: string }
   | { id: string; tipo: "hallazgo"; hallazgo: Hallazgo }
-  | { id: string; tipo: "investigando"; lugar: string; pregunta: string }
+  | { id: string; tipo: "investigando"; inv: string; lugar: string; pregunta: string }
+  | { id: string; tipo: "listo"; inv?: string; texto: string; ok: boolean }
   | { id: string; tipo: "aviso"; texto: string };
 
 export type EstadoAgente = "apagado" | "conectando" | "conectado" | "error";
 
-// ElevenLabs espera a una herramienta de cliente 120 s como máximo; respondemos antes y, si la investigación
-// sigue, el resultado le llega al agente después como actualización de contexto.
-const ESPERA_MAXIMA = 110_000;
+/**
+ * Lo que terminó mientras conversaban (una investigación, el resumen comparativo). El turnero se lo cuenta a AnIA
+ * apenas nadie está hablando, uno a la vez; así la respuesta suena sola sin pisar a nadie.
+ */
+export interface Aviso {
+  clave: string;
+  /** La primera línea: «Terminó la investigación #2: Copiapó.» */
+  titulo: string;
+  texto: string;
+  /** Lo que se ve en el hilo: «✓ Copiapó listo». */
+  etiqueta: string;
+  ok: boolean;
+  inv?: string;
+  conjunto?: boolean;
+}
+
+/** Prefijo de los mensajes de la pantalla (no los dijo la persona): igual que AVISO en hif/zona/voz.py. */
+export const AVISO = "[Aviso de la app";
+const SILENCIO = 1500; // ms sin voz ni teclas antes de entregar un aviso
+const ESPERA_RESPUESTA = 10_000; // ms: si AnIA no responde (p. ej. usó skip_turn), el turnero no se queda esperando
+const VOZ = 0.5; // puntaje de voz (VAD de ElevenLabs) desde el que la persona está hablando
+const VOZ_SEGURA = 0.7; // …y desde el que, sostenido, corta la narración
 
 let contador = 0;
 const id = () => `i${Date.now()}-${contador++}`;
 const normal = (t: string) => t.replace(/\s+/g, " ").trim();
 export const SALUDO_POR_DEFECTO = "¡Hola! Soy AnIA, ¿en qué te puedo ayudar?";
+// Respaldo para salas con mucho eco: ?microfono=turnos pausa el micrófono mientras suena una voz (no se puede
+// interrumpir hablando, pero queda el botón Callar).
+const POR_TURNOS = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("microfono") === "turnos";
 
 interface Opciones {
-  /** Corre la investigación de siempre (el globo, los 4 pasos) y entrega el estado final. */
-  onInvestigar: (c: Consulta) => Promise<Estado>;
+  /** Empieza (o encuentra) la investigación de un lugar y vuelve al tiro. `listo`: el resultado, si ya terminó. */
+  onInvestigar: (c: Consulta) => { inv: Investigacion; nueva: boolean; listo?: string };
+  /** Abre el reporte conjunto y pide el resumen comparativo; devuelve lo que se le dice al agente. */
+  onConjunto: (lugares: string[]) => string;
+  /** Lleva el globo y el panel a un lugar; devuelve lo que se le dice al agente. */
+  onMostrar: (lugar: string) => string;
+  /** Las investigaciones de la conversación, en una línea por lugar. */
+  resumenLugares: () => string;
+  /** Se entregó un aviso: el globo va a ese lugar mientras AnIA lo cuenta. */
+  onAvisoEntregado?: (a: Aviso) => void;
   /** Perfil elegido en los chips «¿Quién pregunta?». */
   perfil: string;
-  /** Comuna ya ubicada, para que un hallazgo sin lugar quede en la zona que se está mirando. */
+  /** Comuna que se está mirando, para que un hallazgo sin lugar quede en esa zona. */
   comuna?: string;
   /** Con esto abre AnIA la conversación (viene de /api/salud). */
   saludo?: string;
 }
 
-export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DEFECTO }: Opciones) {
+export function useAgente(opciones: Opciones) {
+  const { saludo = SALUDO_POR_DEFECTO } = opciones;
   const [items, setItems] = useState<Item[]>([]);
   const [hallazgos, setHallazgos] = useState<Hallazgo[]>([]);
   const [estado, setEstado] = useState<EstadoAgente>("apagado");
   const [voz, setVoz] = useState(false); // ¿la sesión es de voz? (AnIA responde hablando)
   const [microfono, setMicrofono] = useState(false); // ¿la persona quiere el micrófono abierto?
-  const [narrando, setNarrando] = useState(false); // ¿suena la narración del reporte («Escuchar»)?
-  const [pausaEco, setPausaEco] = useState(false);
-  const [esperaSaludo, setEsperaSaludo] = useState(false); // la sesión de voz recién abre: AnIA va a saludar
   const [pensando, setPensando] = useState(false);
+  const [callada, setCallada] = useState(false); // la persona tocó «Callar»: el resto de esa respuesta no suena
+  const [hayAvisos, setHayAvisos] = useState(0);
   const [error, setError] = useState("");
+  const { sonando, cargando } = useVoces();
 
-  const ref = useRef({ onInvestigar, perfil, comuna, hallazgos, items, voz, saludo });
-  ref.current = { onInvestigar, perfil, comuna, hallazgos, items, voz, saludo };
+  const ref = useRef({ ...opciones, saludo, hallazgos, items, voz, estado });
+  ref.current = { ...opciones, saludo, hallazgos, items, voz, estado };
   const pendientes = useRef<string[]>([]);
   const ultimoEscrito = useRef("");
-  const agregar = useCallback((it: Item) => setItems((xs) => [...xs, it]), []);
+  const agregar = useCallback((it: Item) => setItems((xs) => {
+    const nuevos = [...xs, it];
+    ref.current.items = nuevos;
+    return nuevos;
+  }), []);
   // AnIA saluda una sola vez por conversación: la primera sesión abre con el saludo (que ya está en el hilo, así que
   // su eco no se repite); las siguientes (al cambiar entre texto y voz) abren sin saludo y con lo conversado.
   const yaSaludo = useRef(false);
@@ -64,6 +100,14 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
       setItems([it]);
     }
   }, []);
+
+  // ---------- el turnero: quién tiene la palabra ----------
+  const avisos = useRef<Aviso[]>([]);
+  const esperandoDesde = useRef(0); // >0: AnIA va a responder (se le mandó algo o la persona terminó de hablar)
+  const ultimaVoz = useRef(0); // la última vez que la persona habló (VAD)
+  const vozDesde = useRef(0); // desde cuándo la persona habla sin parar (para cortar la narración)
+  const ultimaTecla = useRef(0);
+  const ultimoAgente = useRef(0);
 
   const conversacion = useConversation({
     onConnect: () => {
@@ -80,50 +124,117 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
         if (previos.length) {
           c?.sendContextualUpdate(`Conversación hasta ahora:\n${previos.map((x) => `${x.tipo === "persona" ? "Persona" : "Tú"}: ${x.texto}`).join("\n")}`);
         }
+        const lugares = ref.current.resumenLugares();
+        if (lugares) c?.sendContextualUpdate(`Lugares de esta conversación: ${lugares}`);
       }
-      for (const t of pendientes.current.splice(0)) c?.sendUserMessage(t);
+      for (const t of pendientes.current.splice(0)) {
+        esperandoDesde.current = Date.now();
+        c?.sendUserMessage(t);
+      }
     },
-    onDisconnect: () => { setEstado("apagado"); setPensando(false); },
+    onDisconnect: () => { setEstado("apagado"); setPensando(false); esperandoDesde.current = 0; },
     onError: (m) => { setEstado("error"); setError(String(m)); setPensando(false); },
     onMessage: ({ message, role }) => {
       if (!message?.trim()) return;
       if (role === "agent") {
+        esperandoDesde.current = 0;
+        ultimoAgente.current = Date.now();
         if (ecoSaludo.current) {
           ecoSaludo.current = false;
           if (normal(message) === normal(ref.current.saludo)) return; // el saludo ya está en el hilo
         }
         setPensando(false);
         agregar({ id: id(), tipo: "agente", texto: message });
-      } else if (ref.current.voz) {
-        // en voz, lo que dijo la persona llega transcrito; lo que escribió ya está en el hilo
-        if (ultimoEscrito.current && normal(message) === ultimoEscrito.current) { ultimoEscrito.current = ""; return; }
-        agregar({ id: id(), tipo: "persona", texto: message });
+        return;
       }
+      if (message.trimStart().startsWith(AVISO)) return; // el eco de un aviso: en el hilo ya está «✓ Copiapó listo»
+      if (!ref.current.voz) return; // por texto, lo que escribió la persona ya está en el hilo
+      // en voz, lo que dijo la persona llega transcrito: AnIA va a responder
+      esperandoDesde.current = Date.now();
+      if (ultimoEscrito.current && normal(message) === ultimoEscrito.current) { ultimoEscrito.current = ""; return; }
+      agregar({ id: id(), tipo: "persona", texto: message });
+    },
+    onVadScore: ({ vadScore }) => {
+      const ahora = Date.now();
+      if (vadScore >= VOZ) ultimaVoz.current = ahora;
+      if (vadScore >= VOZ_SEGURA) {
+        if (!vozDesde.current) vozDesde.current = ahora;
+        // la persona habla encima de la narración: gana ella
+        if (ahora - vozDesde.current > 250 && (estadoVoces().sonando || estadoVoces().cargando)) detenerNarracion();
+      } else if (vadScore < 0.3) {
+        vozDesde.current = 0;
+      }
+    },
+    // la persona interrumpió a AnIA: la narración tampoco sigue
+    onInterruption: () => detenerNarracion(),
+    // lo que AnIA alcanzó a decir antes de que la interrumpieran: el hilo muestra eso, no la respuesta entera
+    onAgentResponseCorrection: ({ original_agent_response: original, corrected_agent_response: dicho }) => {
+      setItems((xs) => {
+        const i = xs.map((x) => x.tipo === "agente" && normal(x.texto) === normal(original)).lastIndexOf(true);
+        if (i < 0) return xs;
+        const nuevos = xs.map((x, j) => (j === i ? { ...x, texto: `${dicho.trim()}…` } : x));
+        ref.current.items = nuevos;
+        return nuevos;
+      });
     },
   });
   const conversacionRef = useRef(conversacion);
   conversacionRef.current = conversacion;
 
-  // Mientras AnIA habla (o suena la narración del reporte) el micrófono no escucha: así no capta esa voz.
-  // Después de hablar espera un momento más, para no tomar la cola del audio como si fuera la persona.
   const hablando = conversacion.isSpeaking;
-  useEffect(() => {
-    if (hablando) { setPausaEco(true); setEsperaSaludo(false); return; }
-    const t = setTimeout(() => setPausaEco(false), 600);
-    return () => clearTimeout(t);
-  }, [hablando]);
-  // si el saludo no llega a sonar (por ejemplo, sin audio), el micrófono no se queda esperando para siempre
-  useEffect(() => {
-    if (!esperaSaludo) return;
-    const t = setTimeout(() => setEsperaSaludo(false), 10_000);
-    return () => clearTimeout(t);
-  }, [esperaSaludo]);
-  const silenciado = !microfono || hablando || pausaEco || narrando || esperaSaludo;
   const conectado = conversacion.status === "connected";
+  const narrando = !!(sonando || cargando);
+
+  // El micrófono queda abierto mientras AnIA habla: así la persona la puede interrumpir (el navegador cancela el eco).
+  // Por turnos (?microfono=turnos), se pausa mientras suena una voz.
+  const silenciado = !microfono || (POR_TURNOS && (hablando || narrando));
   useEffect(() => {
     if (voz && conectado) conversacionRef.current.setMuted(silenciado);
   }, [voz, conectado, silenciado]);
 
+  // ---------- Callar: el resto de la respuesta de AnIA no suena ----------
+  const callar = useCallback((motivo = "La persona te hizo callar") => {
+    const c = conversacionRef.current;
+    if (!ref.current.voz || c.status !== "connected" || !c.isSpeaking) return;
+    c.setVolume({ volume: 0 });
+    setCallada(true);
+    c.sendContextualUpdate(`${motivo}: no escuchó el final de tu última respuesta. `
+      + "No la repitas salvo que te lo pida; espera a que hable.");
+  }, []);
+  // vuelve el volumen cuando AnIA lleva medio segundo escuchando (ya terminó esa respuesta)
+  useEffect(() => {
+    if (hablando || !callada) return;
+    const t = setTimeout(() => {
+      setCallada(false);
+      if (conversacionRef.current.status === "connected" && ref.current.voz) conversacionRef.current.setVolume({ volume: 1 });
+    }, 500);
+    return () => clearTimeout(t);
+  }, [hablando, callada]);
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      callar("La persona te hizo callar con la tecla Esc");
+      detenerNarracion();
+    };
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  }, [callar]);
+
+  // ---------- una voz a la vez: gana la que empezó última ----------
+  const antes = useRef({ hablando: false, narrando: false });
+  useEffect(() => {
+    if (hablando && !antes.current.hablando && narrando) detenerNarracion(); // AnIA empezó a hablar
+    if (narrando && !antes.current.narrando && hablando) callar("La persona puso a sonar la narración del reporte");
+    antes.current = { hablando, narrando };
+  }, [hablando, narrando, callar]);
+  // mientras suena la narración la persona está escuchando: que no corra la espera de turno de AnIA
+  useEffect(() => {
+    if (!narrando || !voz || !conectado) return;
+    const t = setInterval(() => conversacionRef.current.sendUserActivity(), 2000);
+    return () => clearInterval(t);
+  }, [narrando, voz, conectado]);
+
+  // ---------- las herramientas: responden al tiro; lo largo llega después como aviso ----------
   const herramientas = useRef({
     anotar_hallazgo: async (p: Record<string, unknown>) => {
       try {
@@ -131,25 +242,28 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
                                          lugar: String(p.lugar ?? "") || ref.current.comuna || "" });
         setHallazgos((xs) => [...xs, h]);
         agregar({ id: id(), tipo: "hallazgo", hallazgo: h });
-        return `Anotado: ${h.etiqueta}. A quién acudir: ${h.accion.destinatario} (${h.accion.canal}). Es una declaración de la persona, no un dato verificado.`;
+        return `Anotado: ${h.etiqueta}${h.lugar ? ` (${h.lugar})` : ""}. A quién acudir: ${h.accion.destinatario} (${h.accion.canal}). Es una declaración de la persona, no un dato verificado.`;
       } catch (e) {
         return `No se pudo anotar: ${(e as Error).message}`;
       }
     },
     investigar: async (p: Record<string, unknown>) => {
-      const consulta: Consulta = { lugar: String(p.lugar ?? ""), pregunta: String(p.pregunta ?? ""),
+      const consulta: Consulta = { lugar: String(p.lugar ?? "").trim(), pregunta: String(p.pregunta ?? "").trim(),
                                    perfil: String(p.perfil ?? "") || ref.current.perfil, lente: "" };
-      if (!consulta.pregunta.trim()) return "Falta la pregunta: pregúntale a la persona qué quiere saber.";
-      agregar({ id: id(), tipo: "investigando", lugar: consulta.lugar, pregunta: consulta.pregunta });
-      const trabajo = ref.current.onInvestigar(consulta);
-      const final = await Promise.race([trabajo, new Promise<null>((r) => setTimeout(() => r(null), ESPERA_MAXIMA))]);
-      if (!final) {
-        void trabajo.then((s) => conversacionRef.current.sendContextualUpdate(
-          `La investigación terminó. Resultado:\n${textoAgente(condensar(s, ref.current.hallazgos, consulta.pregunta), s)}`));
-        return "La investigación sigue en curso: los resultados van apareciendo en el mapa. Dile que le cuentas apenas termine.";
-      }
-      return textoAgente(condensar(final, ref.current.hallazgos, consulta.pregunta), final);
+      if (!consulta.pregunta) return "Falta la pregunta: pregúntale a la persona qué quiere saber.";
+      const { inv, nueva, listo } = ref.current.onInvestigar(consulta);
+      const lugar = etiquetaLugar(inv);
+      if (nueva) agregar({ id: id(), tipo: "investigando", inv: inv.id, lugar, pregunta: consulta.pregunta });
+      const que = listo ? `La investigación #${inv.n} (${lugar}) ya había terminado. Cuéntale el resultado ahora:\n${listo}`
+        : !nueva ? `Ya estaba revisando ${lugar} (#${inv.n}); sigue en curso.`
+        : inv.enEspera ? `${lugar} (#${inv.n}) quedó en fila: ya hay ${MAX_EN_CURSO} lugares revisándose a la vez y empieza apenas termine uno.`
+        : `Empecé a revisar ${lugar} (investigación #${inv.n}).`;
+      return listo ? que : `${que} El resultado te llegará como «[Aviso de la app]»: no lo adelantes. `
+        + `Confirma en una frase y sigue conversando.\nLugares de esta conversación: ${ref.current.resumenLugares()}`;
     },
+    reporte_conjunto: async (p: Record<string, unknown>) =>
+      ref.current.onConjunto(Array.isArray(p.lugares) ? p.lugares.map(String).filter((x) => x.trim()) : []),
+    mostrar_lugar: async (p: Record<string, unknown>) => ref.current.onMostrar(String(p.lugar ?? "")),
   });
 
   const abrir = useCallback(async (conVoz: boolean) => {
@@ -159,7 +273,6 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
       continuar.current = yaSaludo.current;
       ecoSaludo.current = !yaSaludo.current;
       yaSaludo.current = true;
-      if (conVoz && !continuar.current) setEsperaSaludo(true); // el micrófono espera a que AnIA termine de saludar
       conversacionRef.current.startSession({
         signedUrl,
         textOnly: !conVoz,
@@ -175,6 +288,44 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
     }
   }, []);
 
+  /** Algo terminó: se le cuenta a AnIA apenas nadie esté hablando. */
+  const avisar = useCallback((a: Aviso) => {
+    if (avisos.current.some((x) => x.clave === a.clave)) return;
+    avisos.current.push(a);
+    setHayAvisos(avisos.current.length);
+  }, []);
+
+  useEffect(() => {
+    if (!hayAvisos) return;
+    const t = setInterval(() => {
+      if (!avisos.current.length) { setHayAvisos(0); return; }
+      const c = conversacionRef.current;
+      if (c.status !== "connected") {
+        // la sesión se cerró (por ejemplo, por tiempo): se reabre en el mismo modo para contarlo
+        if (ref.current.estado === "apagado" && yaSaludo.current) void abrir(ref.current.voz);
+        return;
+      }
+      const ahora = Date.now();
+      // por voz la narración también tiene la palabra; por texto AnIA escribe y no se cruzan
+      const narra = ref.current.voz && (!!estadoVoces().sonando || !!estadoVoces().cargando);
+      const ocupado = c.isSpeaking || narra
+        || (esperandoDesde.current > 0 && ahora - esperandoDesde.current < ESPERA_RESPUESTA)
+        || ahora - ultimaVoz.current < SILENCIO || ahora - ultimaTecla.current < SILENCIO
+        || ahora - ultimoAgente.current < 800;
+      if (ocupado) return;
+      const a = avisos.current.shift()!;
+      const quedan = avisos.current.length;
+      setHayAvisos(quedan);
+      esperandoDesde.current = ahora;
+      setPensando(true);
+      const breve = quedan ? ` (Hay ${quedan} ${quedan === 1 ? "resultado más esperando" : "resultados más esperando"}: sé breve.)` : "";
+      c.sendUserMessage(`${AVISO} · no lo dijo la persona] ${a.titulo}${breve}\n${a.texto}`);
+      agregar({ id: id(), tipo: "listo", inv: a.inv, texto: a.etiqueta, ok: a.ok });
+      ref.current.onAvisoEntregado?.(a);
+    }, 400);
+    return () => clearInterval(t);
+  }, [hayAvisos, abrir, agregar]);
+
   const enviar = useCallback((texto: string) => {
     const t = texto.trim();
     if (!t) return;
@@ -182,12 +333,22 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
     agregar({ id: id(), tipo: "persona", texto: t });
     ultimoEscrito.current = normal(t);
     setPensando(true);
-    if (conversacionRef.current.status === "connected") conversacionRef.current.sendUserMessage(t);
-    else {
+    detenerNarracion(); // la persona tomó la palabra
+    if (conversacionRef.current.status === "connected") {
+      esperandoDesde.current = Date.now();
+      conversacionRef.current.sendUserMessage(t);
+    } else {
       pendientes.current.push(t);
       if (estado === "apagado" || estado === "error") void abrir(ref.current.voz);
     }
   }, [abrir, agregar, estado, saludoEnHilo]);
+
+  /** La persona escribe: la narración se corta y AnIA no toma el turno mientras tanto. */
+  const escribiendo = useCallback(() => {
+    ultimaTecla.current = Date.now();
+    detenerNarracion();
+    if (conversacionRef.current.status === "connected") conversacionRef.current.sendUserActivity();
+  }, []);
 
   /** El botón del micrófono. La primera vez abre la sesión de voz; después solo enciende o apaga el micrófono:
    *  AnIA sigue respondiendo con voz aunque la persona prefiera escribir. */
@@ -200,6 +361,7 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
     setVoz(true);
     ref.current.voz = true;
     setMicrofono(true);
+    detenerNarracion(); // desde ahora las respuestas las dice AnIA
     saludoEnHilo(); // si empieza hablando, AnIA saluda en voz y el saludo queda escrito en el hilo
     if (status === "connected") conversacionRef.current.endSession(); // de la sesión de texto a una de voz
     void abrir(true);
@@ -208,6 +370,9 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
   const reiniciar = useCallback(() => {
     if (conversacionRef.current.status === "connected") conversacionRef.current.endSession();
     pendientes.current = [];
+    avisos.current = [];
+    esperandoDesde.current = 0;
+    setHayAvisos(0);
     yaSaludo.current = false;
     ecoSaludo.current = false;
     ref.current.items = [];
@@ -216,20 +381,24 @@ export function useAgente({ onInvestigar, perfil, comuna, saludo = SALUDO_POR_DE
     setPensando(false);
     setVoz(false);
     setMicrofono(false);
-    setNarrando(false);
-    setEsperaSaludo(false);
+    setCallada(false);
+    detenerNarracion();
   }, []);
 
   // la persona cierra la pestaña: se corta la sesión (no queda el micrófono abierto)
   useEffect(() => () => { if (conversacionRef.current.status === "connected") conversacionRef.current.endSession(); }, []);
 
   return {
-    saludo, items, hallazgos, estado, voz, microfono, silenciado, narrando, error, pensando, hablando,
+    saludo, items, hallazgos, estado, voz, microfono, silenciado, narrando, error, pensando, hablando, callada,
+    /** ¿Ya hay conversación? (sin ella, lo que termina no se le avisa a AnIA) */
+    conversando: items.length > 0,
+    /** ¿AnIA dice las respuestas con su voz? (si no, suena la narración del reporte) */
+    enVoz: voz && conectado,
     /** El estado real del micrófono según el SDK (para depurar y para las pruebas). */
     mudo: conversacion.isMuted,
-    enviar, alternarMicrofono, reiniciar, setNarrando,
-    marcarGuardado: (h: Hallazgo, guardado: Hallazgo) =>
-      setHallazgos((xs) => xs.map((x) => (x === h ? guardado : x))),
+    enviar, escribiendo, alternarMicrofono, reiniciar, callar, avisar,
+    /** Contexto para AnIA sin que responda (p. ej. la persona agregó un lugar desde la pantalla). */
+    contar: (texto: string) => { if (conversacionRef.current.status === "connected") conversacionRef.current.sendContextualUpdate(texto); },
   };
 }
 

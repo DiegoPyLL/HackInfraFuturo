@@ -43,7 +43,14 @@ interface Props {
   onFallo: (motivo: string) => void;
   /** En la portada: la cámara vuelve a Chile y se mece despacio hasta que la persona toca el globo. */
   inactivo?: boolean;
+  /** Los otros lugares que se están investigando a la vez: un pin cada uno; tocarlo lo lleva al panel. */
+  lugares?: PinLugar[];
+  onLugar?: (id: string) => void;
+  /** Reporte conjunto: la cámara encuadra todos estos puntos. */
+  encuadre?: { lat: number; lon: number }[];
 }
+
+export interface PinLugar { id: string; nombre: string; lat: number; lon: number; listo: boolean }
 
 function rampa(oscuro: boolean): Color[] {
   const pasos = (oscuro ? RAMPA_OSCURA : RAMPA_CLARA).map((h) => Color.fromCssColorString(h));
@@ -81,7 +88,8 @@ function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
 }
 
 export default function Globo(props: Props) {
-  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo } = props;
+  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
+          lugares, onLugar, encuadre } = props;
   const div = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
@@ -91,6 +99,8 @@ export default function Globo(props: Props) {
   const pluma = useRef<{ sim: Pluma; puntos: PointPrimitive[]; marcos: Matrix4[]; fuentes: FuenteAire[] } | null>(null);
   const alElegir = useRef(onPrecarga);
   alElegir.current = onPrecarga;
+  const alLugar = useRef(onLugar);
+  alLugar.current = onLugar;
 
   // ---------- el visor, una sola vez ----------
   useEffect(() => {
@@ -133,6 +143,7 @@ export default function Globo(props: Props) {
         const p = v!.scene.pick(e.position);
         const info = defined(p) && p.id instanceof Entity ? p.id.properties?.getValue(JulianDate.now())?.info : null;
         if (info?.tipo === "precarga") alElegir.current(info.slug);
+        else if (info?.tipo === "investigacion") alLugar.current?.(info.id);
         else setSeleccion(info ?? null);
       }, ScreenSpaceEventType.LEFT_CLICK);
       setModo(m);
@@ -176,9 +187,9 @@ export default function Globo(props: Props) {
   const oscuro = modo !== "osm";
   const lut = useMemo(() => rampa(oscuro), [oscuro]);
 
-  // ---------- pines de inicio: las zonas precargadas ----------
+  // ---------- pines de inicio: las zonas precargadas (solo en la portada) ----------
   useEffect(() => {
-    if (!viewer || lugar) return;
+    if (!viewer || !inactivo) return;
     const ds = new CustomDataSource("inicio");
     for (const p of precargas) {
       if (!p.centroide) continue;
@@ -193,7 +204,36 @@ export default function Globo(props: Props) {
     }
     viewer.dataSources.add(ds);
     return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
-  }, [viewer, lugar, precargas, modo]);
+  }, [viewer, inactivo, precargas, modo]);
+
+  // ---------- los otros lugares que se investigan a la vez: un pin cada uno ----------
+  const clavePines = (lugares ?? []).map((x) => `${x.id}:${x.lat}:${x.lon}:${x.listo}:${x.nombre}`).join("|");
+  useEffect(() => {
+    if (!viewer || !lugares?.length) return;
+    const ds = new CustomDataSource("lugares");
+    for (const x of lugares) {
+      ds.entities.add({
+        position: Cartesian3.fromDegrees(x.lon, x.lat),
+        point: { pixelSize: 13, color: Color.fromCssColorString(x.listo ? "#116492" : "#8a8f98"), outlineColor: Color.WHITE,
+                 outlineWidth: 3, heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
+                 disableDepthTestDistance: Number.POSITIVE_INFINITY },
+        label: { ...etiqueta(`${x.nombre}${x.listo ? " ✓" : " …"} ›`, 9e7), pixelOffset: new Cartesian2(0, -16) },
+        properties: { info: { tipo: "investigacion", id: x.id } },
+      });
+    }
+    viewer.dataSources.add(ds);
+    return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
+  }, [viewer, clavePines, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- reporte conjunto: todos los lugares en cuadro ----------
+  const claveEncuadre = (encuadre ?? []).map((x) => `${x.lat.toFixed(3)},${x.lon.toFixed(3)}`).join("|");
+  useEffect(() => {
+    if (!viewer || !encuadre?.length) return;
+    const esfera = BoundingSphere.fromPoints(encuadre.map((x) => Cartesian3.fromDegrees(x.lon, x.lat)));
+    viewer.camera.flyToBoundingSphere(esfera, {
+      offset: new HeadingPitchRange(0, CMath.toRadians(-70), Math.max(esfera.radius * 3.2, 60_000)), duration: 2,
+    });
+  }, [viewer, claveEncuadre]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- el lugar y los proyectos ----------
   useEffect(() => {
