@@ -64,7 +64,15 @@ export interface CapaMapa {
   certeza: Certeza; visible: boolean; nota: string; total: number;
   /** pinta la capa entera cuando sus features no traen estado ni color propio (temas de hif/zona/temas, #104) */
   color?: string;
+  /** una imagen sobre el terreno en vez de features (luz nocturna, #105). Solo el globo la dibuja. */
+  imagen?: ImagenCapa;
   geojson: { type: "FeatureCollection"; features: FeatureMapa[] };
+}
+
+/** PNG (data URL) y su rectángulo en grados; `leyenda`: los pasos de su rampa de color, en `unidad`. */
+export interface ImagenCapa {
+  url: string; oeste: number; sur: number; este: number; norte: number;
+  unidad: string; tope: number; leyenda: { valor: number; color: string }[];
 }
 
 export interface NoSabemos { dato: string; solicitud: string }

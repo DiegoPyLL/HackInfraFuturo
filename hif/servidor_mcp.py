@@ -318,7 +318,10 @@ def ask_chile_law(question: str) -> dict[str, Any]:
 # ---------- Lo que viene (#33): herramientas del agente de zonas ----------
 
 def _sin_geometria(capas: list[dict]) -> list[dict]:
-    return [{k: v for k, v in c.items() if k != "geojson"} for c in capas]
+    """Sin el GeoJSON ni el PNG de las capas de imagen (luz nocturna, #105): al agente le basta saber que están."""
+    return [{k: v for k, v in c.items() if k != "geojson"}
+            | ({"imagen": {k: v for k, v in c["imagen"].items() if k != "url"}} if c.get("imagen") else {})
+            for c in capas]
 
 
 @servidor.tool()
