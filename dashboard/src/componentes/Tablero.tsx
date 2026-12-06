@@ -1,7 +1,7 @@
 import type { Celda, Escenario, Tablero } from "../tipos";
 import { Borrador, FuenteFecha, Sello, miles } from "./comun";
 
-function CeldaVista({ c }: { c: Celda }) {
+function CeldaVista({ c, onAire }: { c: Celda; onAire?: () => void }) {
   return (
     <li className={`celda celda-${c.certeza}`}>
       <div className="celda-cabeza">
@@ -12,6 +12,9 @@ function CeldaVista({ c }: { c: Celda }) {
       <small className="celda-indicador">{c.indicador}</small>
       <p className="celda-valor">{c.valor}</p>
       {c.certeza !== "sin_dato" && <FuenteFecha fuente={c.fuente} url={c.url} fecha={c.fecha} />}
+      {c.dimension === "aire" && onAire && c.certeza !== "sin_dato" && (
+        <button type="button" className="enlace enlace-bloque" onClick={onAire}>Ver las estaciones en el globo</button>
+      )}
       {c.estandar && <small className="dato-fuente">Estándar: {c.estandar}</small>}
       {c.nota && <small className="dato-advertencia">{c.nota}</small>}
       {c.solicitud && (
@@ -71,7 +74,7 @@ function Escenarios({ es }: { es: Escenario[] }) {
   );
 }
 
-export function TableroVista({ t }: { t: Tablero }) {
+export function TableroVista({ t, onAire }: { t: Tablero; onAire?: () => void }) {
   const conDato = t.tablero.filter((c) => c.certeza !== "sin_dato").length;
   return (
     <section className="tarjeta tablero" aria-labelledby="titulo-tablero">
@@ -81,7 +84,7 @@ export function TableroVista({ t }: { t: Tablero }) {
         {conDato} de {t.tablero.length} indicadores con dato y fuente. «Sin dato» no quiere decir «no hay»: te dejamos la
         solicitud para pedirlo.
       </p>
-      <ul className="celdas">{t.tablero.map((c) => <CeldaVista key={c.dimension} c={c} />)}</ul>
+      <ul className="celdas">{t.tablero.map((c) => <CeldaVista key={c.dimension} c={c} onAire={onAire} />)}</ul>
       {t.escenarios.length > 0 && <Escenarios es={t.escenarios} />}
     </section>
   );
