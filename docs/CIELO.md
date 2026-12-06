@@ -1,75 +1,62 @@
 # Capa Cielo (#39): Sentinel-2 antes y después
 
-Capa **extra** de [Lo que viene](../ideas/04-lo-que-viene.md), tomada de la idea de Jorge. Se hace **solo si el núcleo de los tres casos funciona** y no puede quitarle tiempo. Depende de #34 (Ciudad), #35 (Industria) y #36 (Mar).
+Capa **extra** de [Lo que viene](../ideas/04-lo-que-viene.md), tomada de la idea de Jorge, con un sitio por lente. Todo lo que entrega es **inferencia satelital, indicativa** (certeza ≈). Nunca se presenta como dato oficial ni como prueba de avance o de incumplimiento.
 
-Todo lo que entrega es **inferencia satelital, indicativa** (certeza ≈). Nunca se presenta como dato oficial ni como prueba de incumplimiento.
+## Decisiones (Jorge, 2026-12-05)
 
-## Qué hay hecho
+- **Tres sitios**, uno por lente. Reemplaza la decisión anterior de «Copernicus Browser a mano y un solo sitio».
+- **Vía: Earth Search de Element 84**, un catálogo STAC sobre AWS Open Data, colección `sentinel-2-c1-l2a`, en formato COG. Se eligió por tres razones:
+  - **No pide cuenta ni credenciales**, así que el jurado puede usar la herramienta por MCP.
+  - **Se consulta por código** para cualquier proyecto de Chile.
+  - **Lee solo la ventana del polígono** de cada COG, no la escena entera.
+- Copernicus Browser es manual y no escala. Copernicus Data Space y Sentinel Hub piden cuenta y OAuth.
+- **Caché en el repo:** la demo no depende de la red. `imagen_satelital` lee la caché y solo consulta en vivo si falta.
 
-| Pieza | Dónde | Estado |
-|---|---|---|
-| Índice de cambio dentro de un polígono (brillo o NDVI, % de píxeles que cambian) | `hif/lentes/cielo.py` | ✔ Python puro, probado con rejillas sintéticas |
-| Herramienta `imagen_satelital(proyecto)` y su definición para Claude/MCP (`cielo.HERRAMIENTA`) | `hif/lentes/cielo.py` | ✔ Lista; **falta conectarla** al agente de las lentes cuando exista |
-| Script que lee los GeoTIFF y escribe `resultado.json` | `scripts/preparar_cielo.py` | ✔ Probado con GeoTIFF sintéticos |
-| Un `sitio.json` por lugar | `data/lentes/{estacion-central,mejillones,calbuco}/cielo/` | ⏳ Los tres **pendientes**: sin proyecto ni polígono |
-| Tests | `tests/test_cielo.py` | ✔ 11 tests |
+## Cómo funciona
 
-`imagen_satelital` busca por id SEIA, nombre del proyecto, lugar o lente, y responde con tres estados: `listo` (imágenes, índice, frase para el chat y advertencias), `pendiente` o `sin_sitio`. Los tres llevan `tipo_dato = "inferencia satelital, indicativa"`. En los dos últimos el chat debe decir que **no hay imagen**, no que no hubo cambios.
+```
+sitio.json (persona)  ──►  cielo_stac.preparar  ──►  resultado.json + antes.png + despues.png  ──►  imagen_satelital
+ polígono, ventanas        busca en STAC, elige        caché en data/lentes/<lugar>/cielo/          lee la caché;
+ de fecha, índice          por nube en el polígono                                                   en vivo si falta
+```
 
-## Los tres sitios: qué está definido y qué no
+1. Para cada momento (antes y después), busca escenas de la ventana de fechas con menos de N% de nube en la escena entera.
+2. Para las 8 escenas con menos nube, lee la banda **SCL** solo en la ventana del polígono. Calcula qué % del polígono tiene nube, sombra, cirro o falta de dato (clases 0, 1, 3, 8, 9 y 10) y se queda con la escena más despejada. Exige el mismo UTM en las dos fechas para que los píxeles calcen.
+3. Pasa los valores a reflectancia con la escala y el offset que publica el STAC (×0,0001 − 0,1). Los píxeles con nube no se cuentan.
+4. Calcula el índice: **brillo** (promedio de bandas) o **NDVI**. Entrega el % del polígono que sube o baja más allá del umbral y cuántas hectáreas son.
+5. Escribe las miniaturas (asset `visual`), las escenas con su fecha, su % de nube y su URL STAC, la malla y los límites en WGS84 para superponerlas en el mapa.
 
-No se inventó ninguna coordenada. Revisé las ramas de las lentes (`feat/lente-mejillones`, `feat/lente-calbuco-datos`, `feat/areas-protegidas`):
+| Pieza | Dónde |
+|---|---|
+| Índice y `imagen_satelital` (Python puro, sin dependencias) | `hif/lentes/cielo.py` |
+| Cliente STAC y lectura por ventana (extra opcional `cielo`) | `hif/lentes/cielo_stac.py` |
+| Script para preparar o refrescar la caché | `scripts/preparar_cielo.py` |
+| Tests (15; el de `preparar` corre sin red con COG locales y se salta sin el extra) | `tests/test_cielo.py` |
 
-| Lente | Lugar | Polígono disponible | Problema |
-|---|---|---|---|
-| Ciudad (#34) | Estación Central | Ninguno: no hay datos de la lente Ciudad en ninguna rama | Falta elegir el paño y sacar su polígono (predio o manzana) de una fuente citable |
-| Industria (#35) | Mejillones | Ninguno: `proyectos.geojson` solo trae **puntos** (SEIA/SMA) | `relaves.json` tiene un solo depósito en la comuna (Michilla, **inactivo**, un punto): no sirve para ver una ampliación |
-| Mar (#36) | Calbuco | ✔ Polígonos de **solicitudes** de concesión (`solicitudes_acuicultura.geojson`); las concesiones otorgadas están en la capa `SRMPUB_ACUICULTURA/MapServer/1` de SUBPESCA | Falta elegir el sector |
+```bash
+uv sync --extra cielo
+uv run python scripts/preparar_cielo.py --todos            # solo los sitios sin caché
+uv run python scripts/preparar_cielo.py calbuco --forzar   # recalcular uno
+```
 
-## Lo que no es viable tal como lo pide el issue
+Las dependencias (`pystac-client` y `rasterio`) van en `[project.optional-dependencies] cielo`, no en las obligatorias: el CI y el chat funcionan sin ellas leyendo la caché.
 
-- **Proyectos en calificación no se ven desde el satélite.** Los proyectos que muestra la demo de Mejillones como «lo que viene» (El Abra, NorQuim, Mantos Blancos) todavía no existen en el terreno, así que no hay un «después» que mirar. Cielo sirve para proyectos **aprobados y construidos en los últimos 1 a 3 años**. Hay que elegir otro proyecto, no el protagonista de la demo.
-- **Mar es el sitio más débil.** Una balsa jaula mide de 30 a 50 m, es decir de 3 a 5 píxeles. Se ve un módulo completo, pero no el detalle. El NDVI no sirve en el agua. El brillo del infrarrojo (B08) distingue las balsas del agua oscura, pero cambia con el oleaje, el reflejo del sol y las floraciones algales. Además, Los Lagos tiene mucha nube y encontrar dos fechas despejadas puede costar.
-- **Polígonos.** Mejillones y Estación Central no tienen área de proyecto. Dibujar el polígono a ojo en el Browser es rápido, pero entonces la certeza baja y hay que decirlo (`origen_poligono`: «dibujado sobre la imagen»).
-- **Tiempo.** Con el polígono listo, cada sitio toma unos 30 a 45 minutos a mano. **Decidido (Jorge, 2026-12-05): un solo sitio**, el que muestre el cambio más claro (probablemente un paño en Estación Central o una planta o puerto construido en Mejillones), y dejar los otros dos como `pendiente`.
+## Los tres sitios
 
-## Cómo conseguir las imágenes (para que Jorge decida)
+| Lente | Sitio | Fuente | Polígono | Antes → después (nube en el polígono) | Índice | Lectura |
+|---|---|---|---|---|---|---|
+| Industria (#35) | **Terminal de Graneles en Complejo Portuario Mejillones**, SEIA 2131976603, RCA 0369/2017 | `proyectos.geojson` (SEIA + SMA); unidad SMA 534 con 14 fiscalizaciones entre 2016 y 2026 | **≈** recuadro de 500 × 500 m sobre el punto de la unidad SMA 534, que es todo el complejo y no el terminal | 2018-09-29 (0%) → 2025-12-21 (0%) | brillo RGB | baja en el 35% del recuadro, unas 8,7 ha |
+| Mar (#36) | **8 concesiones de salmón cerca del humedal urbano Caicaén** (las de la acción de la demo, `acciones.json`) | `concesiones_acuicultura.geojson` (SUBPESCA) | **✔** polígonos oficiales de las concesiones | 2019-03-30 (0%) → 2026-01-02 (0%) | brillo del infrarrojo (nir) | sube en el 6%, unas 2,3 ha (cambio localizado): en 2026 se ven módulos de balsas que en 2019 no estaban |
+| Ciudad (#34) | **Pendiente** | — | — | — | — | No hay datos de la lente Ciudad en el repo: sin un proyecto aprobado y construido con fuente, no hay candidato honesto |
 
-No creé cuentas ni descargué imágenes.
+**Por qué estos sitios y qué tan firmes son:**
+- **Mejillones.** Se eligió un proyecto aprobado con evidencia de operación (fiscalizaciones). Los parques solares aprobados (Lince, Angamos) se verían mucho mejor, pero no tienen fiscalizaciones, así que en el repo no hay prueba de que estén construidos. El recuadro es aproximado e incluye otras instalaciones del complejo y agua de la bahía: la lectura vale como **indicio de que el sitio cambió**, no como medida del terminal.
+- **Calbuco.** Todas las concesiones son anteriores a Sentinel-2. El antes y el después no muestra una obra nueva: muestra si hay balsas en el agua en cada fecha (ciclos de cultivo y descansos sanitarios). Se diría: «en enero de 2026 había balsas donde en marzo de 2019 no se veían».
+- **Las dos fechas.** La colección armonizada (`c1`) parte a mediados de 2018 en ambos sitios, y en 2022 tiene un hueco. Se usó `c1` en las dos fechas para que la radiometría sea comparable, aunque el «antes» de Mejillones puede mostrar la obra ya iniciada.
 
-| Vía | Cuenta | Costo | Tiempo para 1 sitio | A favor | En contra |
-|---|---|---|---|---|---|
-| **1. Copernicus Browser, a mano** (recomendada) | Sí: cuenta gratis de Copernicus Data Space, con correo; toma minutos | Gratis | 20 a 30 min | Se ven las nubes antes de elegir la fecha; exporta el PNG en color natural y el GeoTIFF de bandas desde la misma pantalla; no hay que escribir código | Es manual; hay que exportar las dos fechas con el mismo recuadro |
-| 2. API de Sentinel Hub en Copernicus Data Space (Process API) | Sí: la misma cuenta más un cliente OAuth | Gratis hasta 10.000 unidades de proceso y 10.000 solicitudes al mes; un sitio pequeño gasta muy poco | 1 a 2 h la primera vez (evalscript, autenticación) | Repetible | No vale la pena para tres sitios fijos |
-| 3. Earth Search de Element 84 (STAC, archivos COG en AWS) | **No** | Gratis | 1 a 2 h la primera vez (pystac-client y rasterio) | Sin cuenta: sirve de respaldo si falla el registro | Las nubes se eligen solo por metadatos; hay más código |
+## Qué falta
 
-**Decidido (Jorge, 2026-12-05):** vía 1, Copernicus Browser a mano. Si el registro falla el día del evento, se usa la vía 3.
-
-## Checklist del día del evento (por sitio)
-
-Empezar solo cuando el núcleo de los casos funcione.
-
-**Antes (una vez)**
-- [ ] Jorge crea la cuenta gratis de Copernicus Data Space (vía 1, ya aprobada).
-- [ ] Elegir **el único sitio** de la demo con quien lleva esa lente; los otros dos quedan como `pendiente`.
-
-**Por sitio**
-1. [ ] **Elegir el proyecto** junto con quien lleva la lente (#34, #35 o #36). Debe estar aprobado y construido en los últimos 1 a 3 años. Anotar su id SEIA y su nombre en `sitio.json` → `proyecto`.
-2. [ ] **Polígono.** Usar una fuente citable (concesión SUBPESCA, predio, área del expediente SEIA). Guardarlo como GeoJSON en lon/lat (WGS84) en `sitio.json` → `poligono`, y escribir de dónde salió en `origen_poligono`. Si se dibujó a mano, decirlo ahí.
-3. [ ] **Copernicus Browser** (https://browser.dataspace.copernicus.eu): colección Sentinel-2 **L2A**, filtro de nubes al 10% o menos, rango de fechas.
-4. [ ] **Fecha «antes»**: anterior al inicio de la obra. **Fecha «después»**: la más reciente que esté despejada. Comprobar con la vista en color natural que no haya nubes **dentro del polígono**. En Mejillones, ojo con la camanchaca. En Calbuco, buscar marea y viento parecidos en las dos fechas.
-5. [ ] Dibujar un **recuadro un poco mayor que el polígono** y usar **el mismo recuadro** para las dos fechas.
-6. [ ] Descargar el **PNG en color natural** de cada fecha → `antes.png` y `despues.png`.
-7. [ ] Descargar el **GeoTIFF analítico** de cada fecha: bandas **B02, B03, B04 y B08**, en este orden, CRS **WGS84 (EPSG:4326)**, resolución de 10 m → `antes.tif` y `despues.tif`. Si viene en 16 bits, `factor_escala` = 10000. Si viene en float de 32 bits con valores de 0 a 1, `factor_escala` = 1.
-8. [ ] Completar en `sitio.json`: `fecha`, `escena` (id del producto) y `nubes_pct` de cada fecha, y el índice:
-   - Ciudad y desierto: `brillo` con `["B02","B03","B04"]`.
-   - Mar: `brillo` con `["B08"]`.
-   - Con vegetación (raro en estos tres sitios): `ndvi` con `["B08","B04"]`.
-9. [ ] Calcular: `uv run --with rasterio python scripts/preparar_cielo.py <lugar>`. Revisar que `pixeles_validos` sea 25 o más y que la frase tenga sentido al mirar los dos PNG.
-10. [ ] Poner `"estado": "listo"` y probar `imagen_satelital("<lugar>")`.
-11. [ ] Commit de `sitio.json`, `resultado.json` y los PNG. **No** subir los `.tif`: son pesados y se regeneran.
-
-## Por conectar (otros issues)
-
-- Registrar `cielo.HERRAMIENTA` y `cielo.imagen_satelital` en el agente de las lentes y en el servidor MCP, junto a `buscar_proyectos` e `indicadores`.
-- En el chatbot: mostrar `antes.imagen` y `despues.imagen` lado a lado con la etiqueta «Inferencia satelital, indicativa», separada de los datos oficiales (✔) y de los reportes de vecinos.
+- **Estación Central:** cuando #34 precargue `data/lentes/estacion-central/`, hay que elegir un edificio aprobado y terminado entre 2019 y 2025, completar `sitio.json` (polígono o recuadro ≈, ventanas) y correr el script.
+- **Conectar** `cielo.HERRAMIENTA` y `cielo.imagen_satelital` al agente de las lentes y al servidor MCP.
+- **Chatbot:** mostrar `antes.imagen` y `despues.imagen` lado a lado, o sobre el mapa con `limites_imagen`, con la etiqueta «Inferencia satelital, indicativa», separada de los datos oficiales (✔) y de los reportes de vecinos.
+- **Proyecto arbitrario (opcional):** `cielo_stac.preparar` ya acepta cualquier polígono. Para «cualquier proyecto de Chile» falta un sitio generado al vuelo con un recuadro ≈ alrededor del punto SEIA/SMA, con la misma advertencia que Mejillones. Cada consulta en vivo tarda de 15 a 25 s.
