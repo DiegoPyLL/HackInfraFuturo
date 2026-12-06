@@ -441,3 +441,19 @@ body.chateando .pie { display: none; }
 .lentes label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--linea); border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--papel); }
 .lentes label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
 .nota-mapa { margin: 4px 16px 10px; font-size: 13px; color: var(--tinta-3); }
+
+/* Capa Cielo (#39): Sentinel-2 antes y después. Inferencia satelital, indicativa: plegada y aparte. */
+.cielo { margin: 10px 16px 0; border: 1px solid var(--linea); border-radius: 10px; background: var(--papel); }
+.cielo > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; cursor: pointer; font-size: 14px; }
+.cielo-titulo { font-weight: 600; color: var(--tinta); }
+.cielo-etiqueta { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--aviso); color: #7a4e0e; }
+.cielo-par { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); gap: 8px; padding: 0 12px; }  /* chicas: el mapa sigue al centro (#72) */
+.cielo-par figure { margin: 0; }
+.cielo-par img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; image-rendering: pixelated; background: #e8eef4; }
+.cielo-par figcaption { font-size: 12px; color: var(--tinta-3); padding-top: 4px; }
+.cielo-lectura { margin: 8px 12px 0; font-size: 14px; color: var(--tinta-2); }
+.cielo-nota, .cielo-atribucion { margin: 4px 12px 0; font-size: 12px; color: var(--tinta-3); }
+.cielo-atribucion { padding-bottom: 10px; }
+.cielo-botones { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
+.cielo-botones button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; cursor: pointer; }
+.cielo-botones button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }

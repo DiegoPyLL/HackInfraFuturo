@@ -1,0 +1,311 @@
+{
+ "lugar": "calbuco",
+ "lente": "mar",
+ "issue_lente": 36,
+ "proyecto": {
+  "id": "caicaen",
+  "nombre": "Centros de cultivo de salmón cerca del humedal urbano Caicaén",
+  "concesiones": [
+   {
+    "codigo": 100167,
+    "titular": "MOWI CHILE S.A.",
+    "toponimio": "PUNTA CAICAÉN, ISLA CALBUCO",
+    "superficie_ha": 0.8,
+    "fiscalizaciones_sma": 0
+   },
+   {
+    "codigo": 100185,
+    "titular": "AUSTRALIS AGUA DULCE S.A.",
+    "toponimio": "CANAL CAICAÉN, ISLA CALBUCO",
+    "superficie_ha": 1.0,
+    "fiscalizaciones_sma": 0
+   },
+   {
+    "codigo": 100227,
+    "titular": "SALMONES CAMANCHACA S.A.",
+    "toponimio": "CANAL CAICAÉN, SAN JOSÉ, ISLA QUIHUA",
+    "superficie_ha": 3.75,
+    "fiscalizaciones_sma": 0
+   },
+   {
+    "codigo": 100396,
+    "titular": "SALMONES AYSÉN S.A.",
+    "toponimio": "CANAL CALBUCO, ISLA CALBUCO",
+    "superficie_ha": 5.76,
+    "fiscalizaciones_sma": 11
+   },
+   {
+    "codigo": 100397,
+    "titular": "SALMONES AYSÉN S.A.",
+    "toponimio": "NORTE PUNTA MEIMEN, ISLA CALBUCO",
+    "superficie_ha": 5.18,
+    "fiscalizaciones_sma": 11
+   },
+   {
+    "codigo": 101292,
+    "titular": "AQUACHILE SPA",
+    "toponimio": "PUNTA MEIMEN, ISLA CALBUCO",
+    "superficie_ha": 12.65,
+    "fiscalizaciones_sma": 0
+   },
+   {
+    "codigo": 102124,
+    "titular": "TRUSAL S.A.",
+    "toponimio": "SUR DE PUNTA CAICAÉN, ISLA CALBUCO",
+    "superficie_ha": 6.0,
+    "fiscalizaciones_sma": 9
+   },
+   {
+    "codigo": 102798,
+    "titular": "ABARCA CASTELLI, OCTAVIO AGUSTINO",
+    "toponimio": "ESTERO HUITO",
+    "superficie_ha": 1.0,
+    "fiscalizaciones_sma": 0
+   }
+  ]
+ },
+ "por_que": "Es el sector de la acción de la demo (solicitud a Sernapesca, acciones.json): 8 concesiones de salmón otorgadas a menos de 2 km del humedal Caicaén. Todas son anteriores a Sentinel-2, así que el antes/después no muestra una obra nueva: muestra si hay balsas en el agua en cada fecha (ciclos de cultivo y descansos sanitarios).",
+ "fuentes": [
+  "data/lentes/calbuco/concesiones_acuicultura.geojson (SUBPESCA, geoportal IDE)",
+  "data/lentes/calbuco/acciones.json"
+ ],
+ "certeza_poligono": "✔",
+ "origen_poligono": "Polígonos oficiales de las 8 concesiones (SUBPESCA, capa SRMPUB_ACUICULTURA, consulta 2026-12-05).",
+ "poligono": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      -73.17320284594015,
+      -41.81084917604058
+     ],
+     [
+      -73.1659830634946,
+      -41.81073409754687
+     ],
+     [
+      -73.16603723483743,
+      -41.80883550325385
+     ],
+     [
+      -73.17325680432202,
+      -41.8089505741245
+     ],
+     [
+      -73.17320284594015,
+      -41.81084917604058
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.1842355927356,
+      -41.79272124997655
+     ],
+     [
+      -73.18231084405092,
+      -41.79269080231157
+     ],
+     [
+      -73.18232356506519,
+      -41.79224067967137
+     ],
+     [
+      -73.18424830029767,
+      -41.79227112685813
+     ],
+     [
+      -73.1842355927356,
+      -41.79272124997655
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.19087246511717,
+      -41.80336530975731
+     ],
+     [
+      -73.18686422787003,
+      -41.804801008043576
+     ],
+     [
+      -73.18760936297507,
+      -41.80248925035413
+     ],
+     [
+      -73.19012498440941,
+      -41.80168987483636
+     ],
+     [
+      -73.19087246511717,
+      -41.80336530975731
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.14991653174594,
+      -41.75383163796633
+     ],
+     [
+      -73.14949855504335,
+      -41.75383758770949
+     ],
+     [
+      -73.14823663084535,
+      -41.75371705702918
+     ],
+     [
+      -73.14797894608796,
+      -41.75370723456829
+     ],
+     [
+      -73.14797057938932,
+      -41.75337869421001
+     ],
+     [
+      -73.15063567952885,
+      -41.75337281609141
+     ],
+     [
+      -73.15064216490038,
+      -41.75378628088522
+     ],
+     [
+      -73.1501031948365,
+      -41.75379501398011
+     ],
+     [
+      -73.14991653174594,
+      -41.75383163796633
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.15080790899106,
+      -41.80329852711116
+     ],
+     [
+      -73.14965521330654,
+      -41.80394942344851
+     ],
+     [
+      -73.14652366738129,
+      -41.80084445396862
+     ],
+     [
+      -73.14767633562244,
+      -41.800193588232816
+     ],
+     [
+      -73.15080790899106,
+      -41.80329852711116
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.14697408238497,
+      -41.799160663736885
+     ],
+     [
+      -73.14372119102154,
+      -41.7967559153789
+     ],
+     [
+      -73.14500324801271,
+      -41.795784843391196
+     ],
+     [
+      -73.14825614084981,
+      -41.79818955488839
+     ],
+     [
+      -73.14697408238497,
+      -41.799160663736885
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.17070519446834,
+      -41.79695526485562
+     ],
+     [
+      -73.17075533626426,
+      -41.79740391999141
+     ],
+     [
+      -73.16835706377042,
+      -41.79755398075884
+     ],
+     [
+      -73.16830693866855,
+      -41.797105324919336
+     ],
+     [
+      -73.17070519446834,
+      -41.79695526485562
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      -73.18711320139698,
+      -41.78969337417191
+     ],
+     [
+      -73.18410525092284,
+      -41.78969615068922
+     ],
+     [
+      -73.1841030555907,
+      -41.78834547999673
+     ],
+     [
+      -73.18711094288744,
+      -41.78834270228432
+     ],
+     [
+      -73.18711320139698,
+      -41.78969337417191
+     ]
+    ]
+   ]
+  ]
+ },
+ "indice": "brillo",
+ "bandas": [
+  "nir"
+ ],
+ "antes": {
+  "ventana": [
+   "2018-12-01",
+   "2019-03-31"
+  ]
+ },
+ "despues": {
+  "ventana": [
+   "2025-12-01",
+   "2026-03-31"
+  ]
+ },
+ "max_nubes_escena": 60,
+ "margen_m": 200,
+ "advertencias": [
+  "En el mar se usa el brillo del infrarrojo (nir): el agua es oscura y las balsas reflejan. Cambia también con el oleaje, el reflejo del sol y las floraciones algales.",
+  "Una balsa jaula mide de 3 a 5 píxeles: se ve el módulo, no el detalle."
+ ],
+ "umbral": 0.02,
+ "umbral_por_que": "El agua despejada en el infrarrojo está casi en 0 (mediana −0,003 a 0,001 en estas escenas). A 10 m, un píxel de balsa mezcla pasillos con agua y sube a 0,03–0,05: con el umbral general de 0,05 casi no se cuenta. 0,02 es unas 4 veces el ruido del agua. Medido el 2026-12-05 sobre las dos escenas elegidas (con 0,05: sube el 1,4%; con 0,02: el 19%)."
+}

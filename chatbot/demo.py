@@ -7,8 +7,11 @@ no se usan en la demo ante el jurado.
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
+
+from hif.zona.lentes import es_data_center
 
 AVISO = "Modo demo: respuesta de ejemplo para probar la interfaz. Los datos de la ficha son ilustrativos."
 
@@ -175,6 +178,9 @@ LENTES_DEMO = {
     "mejillones": {"comuna": "Mejillones", "claves": ("mejillones", "angamos", "hornitos", "norquim"),
                    "sea": "Servicio de Evaluación Ambiental, Región de Antofagasta",
                    "seremi": "Ministerio del Medio Ambiente, Seremi de Antofagasta"},
+    "colina": {"comuna": "Colina", "claves": ("colina", "chicureo"),  # data centers (#79)
+               "sea": "Servicio de Evaluación Ambiental, Región Metropolitana",
+               "seremi": "Ministerio del Medio Ambiente, Seremi Metropolitana"},
     "estacion-central": {"comuna": "Estación Central",
                          "claves": ("estación central", "estacion central", "san alberto hurtado"),
                          "sea": "Servicio de Evaluación Ambiental, Región Metropolitana",
@@ -188,7 +194,8 @@ CLAVES_MEJILLONES = LENTES_DEMO["mejillones"]["claves"]
 SUGERENCIAS_MEJILLONES = _sugerencias("Mejillones")
 SUGERENCIAS_ESTACION_CENTRAL = _sugerencias("Estación Central")
 NOMBRES_FUENTES = {"seia": "SEIA", "sma": "SMA", "sinca": "SINCA", "censo2024": "INE", "relaves": "SERNAGEOMIN",
-                   "dga": "DGA", "snifa_fichas": "fichas SNIFA"}
+                   "dga": "DGA", "snifa_fichas": "fichas SNIFA", "dga_escasez": "decretos de escasez DGA",
+                   "ds38": "DS 38/2011"}
 
 
 def _miles(n) -> str:
@@ -236,6 +243,18 @@ def _ficha_lente(comuna: str, res: dict, leido: dict[str, str]) -> dict:
         ambiente.append(item("Derechos de agua", f"{agua.get('derechos', 0)} · {agua.get('caudal_total_l_s', 0)} l/s",
                              "Derechos concedidos", "Dirección General de Aguas", "dga"))
     capas = [("Territorio", territorio), ("Sociedad", sociedad), ("Ambiente", ambiente)]
+    if dc := res.get("data_centers"):  # #79: solo campos agregados
+        esc = ("sin decreto en la planilla" if not dc.get("decretos_escasez") else
+               f"{dc['decretos_escasez']} decretos ({dc['periodo_escasez']}), "
+               + ("hay uno vigente" if dc.get("escasez_vigente") else "ninguno vigente hoy"))
+        capas.append(("Data centers", [
+            item("Data centers en el SEIA", f"{dc['proyectos']} expedientes · {dc['aprobados']} aprobados · "
+                 f"{dc['en_calificacion']} en calificación · {dc['con_unidad_sma']} con unidad SMA",
+                 "SEIA y SMA", "Servicio de Evaluación Ambiental", "data_centers"),
+            item("Escasez hídrica decretada", esc, "Planilla de decretos 2008–2026", "Dirección General de Aguas",
+                 "dga_escasez"),
+            item("Norma de ruido", "DS 38/2011 MMA: se mide en la casa del receptor, según su zona",
+                 "Ley Chile", "Ministerio del Medio Ambiente", "ds38")]))
     return {"titulo": f"Ficha · {comuna}", "capas": [{"titulo": t, "items": i} for t, i in capas if i]}
 
 
@@ -246,6 +265,22 @@ def _ficha_mejillones(res: dict, leido: dict[str, str]) -> dict:  # nombre anter
 def _accion_lente(cfg: dict, tema: int, entradas: list[dict], res: dict) -> dict | None:
     """«¿A quién le pregunto?» según el tema, con nombres y expedientes de los datos. No se envía sola."""
     comuna, firma = cfg["comuna"], "\n\nSaluda atentamente,\n[TU NOMBRE]\n[TU RUT] · [TU CORREO]"
+    dc = entradas[tema].get("data_centers") if 0 <= tema < len(entradas) else None
+    if dc:  # #79: en calificación → observación ciudadana; si no, transparencia por el agua comprometida
+        if dc.get("en_calificacion"):
+            p = dc["en_calificacion"][0]
+            return {"titulo": "Opinar sobre un data center en evaluación", "destinatario": cfg["sea"],
+                    "borrador": (f"Señor(a) Director(a) Regional del SEA:\n\nVivo en {comuna}. Respecto del proyecto "
+                                 f"«{p['nombre']}» ({p['titular']}, expediente {p['id']}), observo que [describe lo que "
+                                 "te preocupa: agua, ruido de enfriamiento y generadores, líneas eléctricas] y solicito "
+                                 "que el titular informe cómo lo evaluó y qué medidas propone." + firma)}
+        nombres = "; ".join(f"«{p['nombre']}» ({p.get('rca_seia') or 'expediente ' + str(p['id'])})"
+                            for p in dc["proyectos"] if p["estado"] == "Aprobado")
+        return {"titulo": "Pedir el agua y el ruido comprometidos por los data centers", "destinatario": cfg["sea"],
+                "borrador": (f"Señor(a) Director(a) Regional del SEA:\n\nEn virtud de la Ley 20.285, solicito, para los "
+                             f"data centers aprobados en {comuna} ({nombres}), el consumo de agua comprometido "
+                             "(m³/día) y su fuente de abastecimiento, y los niveles de ruido proyectados según el "
+                             "DS 38/2011 en las viviendas más cercanas, tal como quedaron en cada RCA." + firma)}
     if tema == 0 and entradas and entradas[0].get("en_calificacion"):
         p = entradas[0]["en_calificacion"][0]
         return {"titulo": "Opinar sobre un proyecto en evaluación", "destinatario": cfg["sea"],
@@ -292,7 +327,9 @@ def _lente(slug: str, q: str) -> dict:
         return {"advertencias": [AVISO], "costo_usd": 0.0, "citas": [], "fuentes": [],
                 "respuesta": f"En el mapa están los proyectos del SEIA y las instalaciones que fiscaliza la SMA en {comuna}.",
                 "mapa": {"lente": slug, "etiqueta": comuna}}
-    tema = next((i for claves, i in TEMAS if i < len(entradas) and any(c in q for c in claves)), 0)
+    tema_dc = next((i for i, e in enumerate(entradas) if e.get("data_centers")), None)
+    tema = tema_dc if tema_dc is not None and es_data_center(q) else \
+        next((i for claves, i in TEMAS if i < len(entradas) and any(c in q for c in claves)), 0)
     elegida = entradas[tema]
     sugerencias = _sugerencias(comuna)
     otras = [sugerencias[i] for i in range(min(len(entradas), len(sugerencias))) if i != tema]
@@ -311,6 +348,11 @@ def _lente(slug: str, q: str) -> dict:
          "mapa": {"lente": slug, "etiqueta": comuna}, "ficha": _ficha_lente(comuna, res, leido)}
     if accion := _accion_lente(cfg, tema, entradas, res):
         r["accion"] = accion
+    if dc := elegida.get("data_centers"):  # #79: «no sabemos» en el contrato y, para verlo en el chat, en la ficha
+        r["no_sabemos"] = dc["no_sabemos"]
+        r["ficha"]["capas"].append({"titulo": "No sabemos (y a quién pedirlo)", "items": [
+            {"dato": n["dato"], "valor": n["solicitud"], "fuente": "", "responsable": "", "fecha": ""}
+            for n in dc["no_sabemos"]]})
     return r
 
 
@@ -318,7 +360,40 @@ def _mejillones(q: str) -> dict:  # nombre anterior
     return _lente("mejillones", q)
 
 
+CIELO_RADIO_M = 2000  # como en el agente de zonas: el sitio satelital se muestra si queda cerca del punto
+
+
+def _cielo(mapa: dict) -> dict | None:
+    """La capa Cielo (#39) del sitio de la lente, desde la caché de data/lentes/<lugar>/cielo/: sin red ni llaves.
+    Es inferencia satelital, indicativa. None si la lente no tiene sitio o si queda lejos del punto del mapa."""
+    from hif.lentes import cielo  # Python puro: no necesita el extra `cielo`
+    if not mapa.get("lente"):
+        return None
+    r = cielo.imagen_satelital(mapa["lente"], base=LENTES, en_vivo=False)
+    if r.get("estado") != "listo":
+        return None
+    c = r.get("centro")
+    if c and isinstance(mapa.get("lat"), (int, float)) and isinstance(mapa.get("lon"), (int, float)):
+        dy = (c["lat"] - mapa["lat"]) * 110_574
+        dx = (c["lon"] - mapa["lon"]) * 111_320 * math.cos(math.radians(mapa["lat"]))
+        if math.hypot(dx, dy) > CIELO_RADIO_M:
+            return None
+    return {"titulo": "Satélite antes y después", "tipo_dato": r["tipo_dato"], "lectura": r["lectura"],
+            "proyecto": (r.get("proyecto") or {}).get("nombre"), "certeza_poligono": r.get("certeza_poligono"),
+            "origen_poligono": r.get("origen_poligono"), "limites": r.get("limites_imagen"),
+            "antes": {k: r["antes"].get(k) for k in ("fecha", "url")},
+            "despues": {k: r["despues"].get(k) for k in ("fecha", "url")},
+            "atribucion": r.get("atribucion"), "advertencias": r.get("advertencias") or []}
+
+
 def responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
+    r = _responder(pregunta, perfil, lente)
+    if isinstance(r.get("mapa"), dict) and (c := _cielo(r["mapa"])):
+        r["mapa"] = {**r["mapa"], "cielo": c}
+    return r
+
+
+def _responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
     """`lente` es la de la respuesta anterior (la manda la interfaz): una pregunta de seguimiento que no nombra
     la comuna («¿Alguna ha sido sancionada?») se responde con esa lente."""
     q = pregunta.lower()
@@ -328,6 +403,8 @@ def responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
         return _calbuco(q)
     if any(p in q for p in CLAVES_MEJILLONES):
         return _lente("mejillones", q)
+    if any(p in q for p in LENTES_DEMO["colina"]["claves"]) or es_data_center(q):  # data centers (#79)
+        return _lente("colina", q)
     legal = any(p in q for p in ("construir", "edificio", "pisos", "terreno"))
     if not legal and any(p in q for p in LENTES_DEMO["estacion-central"]["claves"]):
         return _lente("estacion-central", q)

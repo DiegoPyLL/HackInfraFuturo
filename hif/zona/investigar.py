@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 from collections.abc import Iterator
@@ -32,10 +33,13 @@ from hif.zona import clasificar as clasificador
 from hif.zona import afectacion, herramientas, lentes, llm, paginas, plan, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
+log = logging.getLogger(__name__)
+
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts" / "zona"
 PROMPT_EXPLICAR = PROMPTS / "explicar.md"
 # Radio mínimo de proyectos por lente: una planta o un centro de cultivo afecta más allá de la cuadra.
 RADIO_MIN = {"ciudad": 0, "industria": 5000, "mar": 10000}
+CIELO_RADIO_MIN = 2000  # la imagen satelital del sitio de la lente se muestra si queda a menos de esto (o del radio)
 # Lo que se respira viene de más lejos que los proyectos «cerca»: la pluma toma las chimeneas a 15 km.
 RADIO_AIRE = 15000
 MAX_REPORTES = 20  # reportes de vecinos que viajan con la respuesta; el resumen cuenta todos
@@ -133,8 +137,9 @@ def verificar_datos(datos: list[Dato], hoy: date) -> tuple[list[Dato], list[dict
 
 
 def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dict[str, Any]:
-    """Las herramientas del #33 sobre el lugar ya ubicado: proyectos, tablero, promesa vs. historial y reportes de
-    vecinos (capa Calle, #38: anonimizados y no verificados; no se le pasan al modelo)."""
+    """Las herramientas del #33 sobre el lugar ya ubicado: proyectos, tablero, promesa vs. historial, reportes de
+    vecinos (capa Calle, #38: anonimizados y no verificados; no se le pasan al modelo) y, si la lente tiene sitio
+    satelital, la capa Cielo (#39). Cielo lee solo la caché: no suma una consulta en vivo a la respuesta."""
     radio = 0 if lugar.alcance == "comuna" else max(lugar.radio_m, RADIO_MIN.get(c.lente, 0))
     permisos = [p for d in datos if d.grupo == "permisos_radio" for p in d.puntos]
     proyectos = herramientas.buscar_proyectos(c.lente, lugar.lat, lugar.lon, radio, comuna=lugar.comuna,
@@ -151,7 +156,27 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
     reportes = {**todos, "radio_m": radio_reportes, "reportes": todos["reportes"][:MAX_REPORTES]}
     return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa, "afectacion": aire,
             "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
-            "reportes_vecinos": reportes}
+            "reportes_vecinos": reportes,
+            "cielo": _cielo(proyectos["precarga"], lugar, radio)}
+
+
+def _cielo(slug: str, lugar: Lugar, radio: int) -> dict[str, Any] | None:
+    """El sitio satelital de la lente, si tiene caché y queda cerca de lo que se preguntó (una comuna entera, o dentro
+    del radio). Un error aquí no bota las otras herramientas de la lente."""
+    if not slug:
+        return None
+    try:
+        r = herramientas.imagen_satelital(zona=slug, en_vivo=False)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Cielo: %s", exc)
+        return None
+    if r.get("estado") != "listo":
+        return None
+    c = r.get("centro")
+    if radio and c and lugar.lat is not None:
+        if recolectar.distancia_m(lugar.lat, lugar.lon, c["lat"], c["lon"]) > max(radio, CIELO_RADIO_MIN):
+            return None
+    return r
 
 
 def _perfil_prompt(perfil: str) -> str:
@@ -316,6 +341,8 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         yield _evento("promesa", lente=c.lente, items=extra["promesa"])
         yield _evento("acciones", lente=c.lente, items=extra["acciones"])
         yield _evento("reportes_vecinos", **extra["reportes_vecinos"])
+        if extra.get("cielo"):
+            yield _evento("cielo", **extra["cielo"])
 
     yield _evento("etapa", etapa=4, titulo="En simple")
     try:

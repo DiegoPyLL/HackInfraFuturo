@@ -1,48 +1,64 @@
-# Pitch · La normativa de la ciudad, ordenada y entendible
+# Pitch · Lo que viene
 
-Track **Sociedad, Ciudades y Territorio**: *«La información con que se planifican las ciudades está dispersa y es ilegible. Construye software que la ordene y la haga entendible.»*
+Track 01 · Sociedad, Ciudades y Territorio. El jurado evalúa en la mesa con el software corriendo: **la demo es el pitch**.
+
+Rúbrica: Impacto 35% · Creatividad 25% · Funcionalidad 25% · Complejidad técnica 15% ([imagen](track/rubrica-evaluacion.png)).
 
 ## La frase
 
-**Las reglas con que se construye una ciudad están escritas, pero nadie las puede leer juntas. Nosotros las ordenamos por artículo, con su versión vigente y sus fuentes, y las explicamos en simple, para vecinos, municipios y para cualquier agente de IA. Sin una cita inventada.**
+**«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta en un chat con mapa, con la fuente de cada número.»**
 
-## La historia (90 segundos)
+## Guion (3 minutos)
 
-1. **El problema.** Para saber qué debe aportar un edificio nuevo al barrio hay que juntar:
-   - la Ley General de Urbanismo y Construcciones, de 1975 y con decenas de modificaciones;
-   - la Ley 20.958, que cambió esas reglas por etapas en sus artículos transitorios;
-   - los dictámenes de Contraloría que la interpretan;
-   - el avalúo fiscal del terreno, en el SII.
+Una persona habla y otra maneja el computador. Calbuco no se corta.
 
-   Son cuatro fuentes, en cuatro formatos, y ninguna conectada con las demás. Un vecino no puede, un municipio chico tampoco, y un modelo de IA las inventa.
-2. **Lo que hicimos.** **chile-law** ordena esa información:
-   - el texto oficial de Ley Chile, artículo por artículo;
-   - cada artículo junto a las leyes posteriores que lo gradúan (aparecen solas, sin buscarlas);
-   - los fallos y dictámenes que lo aplican;
-   - su historial de cambios y una vigilancia diaria de nuevas versiones.
+| Tiempo | Qué se dice | Qué se muestra |
+|---|---|---|
+| 0:00 | Un pescador de Calbuco quiere saber qué le pasa a su mar. Para saber si las salmoneras cumplen, tendría que revisar cuatro portales. Nadie lo hace. | La portada del chat |
+| 0:20 | «¿Cuántas salmoneras hay cerca y cuáles quieren crecer?» | 45 concesiones de salmón y 4 solicitudes nuevas |
+| 0:45 | «¿Alguna ha sido sancionada?» Juntamos lo que prometió con lo que el Estado le fiscalizó. | Una multa de 8.914 UTA, unos $7.787 millones |
+| 1:05 | «¿Cómo está el fondo marino?» No hay dato, y el chat lo dice. | La solicitud a Sernapesca, lista para enviar |
+| 1:30 | El mismo motor en dos ciudades, con la misma pregunta. «¿Cómo está el aire en Estación Central?»: el promedio del último año supera el límite anual. «¿Cómo está el aire en Mejillones?»: el material particulado no se mide desde 2009. | Estación Central: MP10 64,8 con un límite de 50 (estación a 3,5 km). Mejillones: MP10 y SO₂ sin medición pública |
+| 2:05 | Debajo hay un sistema: 8 bases de datos de 7 organismos. Sumar una comuna es un comando. | La ficha, con fuente y fecha |
+| 2:35 | Chile tiene 346 comunas. Esto es información para participar a tiempo, no para frenar proyectos. | El mapa de Calbuco |
 
-   **La Ley Clara** lo hace entendible: cada frase de la respuesta lleva su cita, y una cita que no está literal en la ley no se muestra.
-3. **Para personas y para agentes.** chile-law es un servidor MCP público: cualquier agente lo conecta con una URL y consulta la normativa urbana con las mismas garantías. En la mesa, el jurado lo agrega a su propio Claude.
+Dónde suma cada criterio: Impacto en la apertura y el cierre; Creatividad en la multa, en el «sin dato» y en el contraste entre dos ciudades; Funcionalidad porque todo va en vivo; Complejidad en el bloque de 2:05.
 
-## Láminas (si piden presentación)
+Cada pregunta del bloque de 1:30 nombra la comuna: así el chat cambia de lente.
 
-1. **Título.** «La normativa de la ciudad, ordenada y entendible.» Equipo y track.
-2. **Dispersa e ilegible.** Las cuatro fuentes para una sola pregunta (LGUC, Ley 20.958 y sus transitorios, Contraloría, SII), con flechas que no se tocan.
-3. **Cómo la ordenamos.** Artículo + leyes que lo gradúan + dictámenes y fallos + historial, todo con enlace oficial.
-4. **Cómo la hacemos entendible.** Captura de La Ley Clara: la respuesta a la vecina, con sus citas resaltadas.
-5. **Sin citas inventadas.** El número de la evaluación (ver abajo) y el ejemplo de la cita falsa del art. 175 rechazada con el texto real.
-6. **Para cualquier agente.** El QR del conector y la lista de las 8 herramientas.
-7. **Qué sigue.** La Ordenanza General (OGUC), los planes reguladores comunales y los dictámenes de las Direcciones de Obras.
+## Números
 
-## Números que podemos decir (comprobados el 5-dic-2026)
+Del 5 de diciembre de 2026. Cada uno tiene su fuente en `data/lentes/`.
 
-- La LGUC tiene **239 artículos** y **10 transitorios** propios. **7 artículos** están graduados por leyes posteriores (20.958 aportes, 21.718 permisos, 21.442 copropiedad), y chile-law los muestra juntos.
-- Contraloría tiene **45 dictámenes** que citan la Ley 20.958.
-- Responder con caché toma milisegundos; leer una ley nueva cuesta 1 crédito de Croma.
-- **Número de la evaluación: pendiente.** Hay que correr `python scripts/evaluar_citas.py --si` (15 preguntas urbanas, Claude solo vs. Claude + chile-law). La frase sale en `docs/EVALUACION.md`.
+- **Calbuco:** 45 concesiones de salmón y 4 solicitudes nuevas. Una multa de 8.914 UTA, que son $7.787 millones con la UTA de diciembre ($873.624, SII). El humedal Caicaén tiene 8 concesiones a menos de 2 km.
+- **Estación Central:** 181.049 habitantes. 2 proyectos en calificación en el SEIA: las autopistas Ruta 78 (US$ 915 millones) y Ruta 68 (US$ 570 millones). No hay estación SINCA en la comuna; en Parque O'Higgins, a 3,5 km, el MP10 promedia 64,8 µg/m³N (límite anual: 50) y el MP2,5, 20,7 (límite: 20).
+- **Mejillones:** 7 proyectos en calificación; el mayor es El Abra, de US$ 7.500 millones. Quedan 2 estaciones SINCA activas y solo miden óxidos de nitrógeno, bajo la norma. MP10 no se mide desde 2009 ni SO₂ desde 2008 (en la red pública).
+- **El motor:** 8 bases de datos de 7 organismos. En Mejillones, 179 proyectos tienen ubicación exacta y 471 aproximada.
 
-## Lo que NO decimos
+## Si pregunta el jurado
 
-- Que damos asesoría legal: explicamos el texto oficial y citamos; no recomendamos.
-- Que cubrimos toda la normativa urbana: tenemos la LGUC completa y las leyes que la modifican; la OGUC y los planes reguladores comunales son el paso siguiente.
-- Un número de la evaluación antes de correrla.
+- **¿Por qué no usar el SEIA directamente?** Cada servicio publica lo suyo, y ninguno se busca por dirección. Nosotros los juntamos.
+- **¿Y los edificios de Estación Central?** No pasan por el SEIA: los permisos los da la Dirección de Obras. El chat lo dice y ofrece pedir el Certificado de Informaciones Previas.
+- **¿Sirve para frenar proyectos?** No. También muestra quién cumplió: en Mejillones, 6 casos se cerraron sin multa.
+- **¿Por qué no un chat de IA cualquiera?** Inventa números. Aquí los calcula el código desde la fuente.
+- **¿Funciona en otra comuna?** Sí, con un comando. Hoy están Calbuco, Estación Central y Mejillones.
+
+## Lo que no decimos
+
+- Que algo «va a empeorar».
+- Que algo está bien donde no hay dato.
+- Que Estación Central incumple la norma del aire: el promedio de un año es orientativo, y la norma se evalúa con tres años. Se dice «supera el límite anual».
+- Que una empresa es culpable: la sanción es de la SMA.
+- Que funciona algo que todavía no está en `main`: satélite y voz.
+
+## Pendiente
+
+- [x] Mejillones en el chat (PR #59)
+- [x] Estación Central con datos reales en el chat (PR #70)
+- [ ] Calbuco responde cada pregunta del pescador (PR #75, falta fusionarlo)
+- [x] Dato de SINCA confirmado: MP10 hasta 2009 y SO₂ hasta 2008
+- [x] Multa en pesos: 8.914 UTA × $873.624 = $7.787 millones
+- [ ] Ensayar 3 veces con cronómetro
+- [ ] Grabar el video de respaldo antes de las 10:30
+
+Láminas: [pitch-laminas.pdf](pitch-laminas.pdf) para verlas en GitHub, y [pitch-laminas.html](pitch-laminas.html) para presentar: se abre en el navegador; flechas o clic para avanzar, N muestra las notas del orador y F pone pantalla completa. El pitch anterior, de chile-law, está en [pitch-chile-law.md](pitch-chile-law.md).

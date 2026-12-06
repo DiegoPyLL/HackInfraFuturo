@@ -165,8 +165,17 @@ def crear_app(modo_demo: bool = False) -> Starlette:
             return JSONResponse({"error": "No pudimos responder ahora. Intenta de nuevo en un momento."},
                                 status_code=502)
 
+    async def cielo_imagen(request: Request):
+        """Miniaturas de la capa Cielo (#39), desde la caché del repo: funcionan sin red."""
+        from hif.lentes import cielo
+        ruta = cielo.ruta_imagen(request.path_params["lugar"], request.path_params["archivo"])
+        if not ruta:
+            return JSONResponse({"error": "No hay esa imagen."}, status_code=404)
+        return FileResponse(ruta, media_type="image/png")
+
     return Starlette(routes=[
         Route("/", inicio),
+        Route("/api/cielo/{lugar}/{archivo}", cielo_imagen),
         Route("/api/estado", estado),
         Route("/api/preguntar", preguntar, methods=["POST"]),
         *mapa.rutas(modo_demo),
