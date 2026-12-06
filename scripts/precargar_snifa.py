@@ -35,7 +35,8 @@ def main() -> int:
     for slug in args.slugs:
         destino = RAIZ / "data" / "lentes" / slug
         ids = snifa.ids_lente(destino)
-        print(f"{slug}: {len(ids)} procedimientos sancionatorios en «promesa vs. historial»", flush=True)
+        print(f"{slug}: {len(ids)} procedimientos sancionatorios citados en la lente "
+              "(«promesa vs. historial» y concesiones de acuicultura)", flush=True)
         if not args.sin_red:
             snifa.descargar(ids, args.cache, refrescar=args.refrescar)
         fichas = snifa.leer_cache(ids, args.cache)
