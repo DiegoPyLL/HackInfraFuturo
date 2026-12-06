@@ -1,5 +1,7 @@
 # Idea 1 · «Letrero Claro»: lo que el letrero de obra no te dice
 
+> **Integrada en [PropIA · plan maestro](03-propia.md).** Aquí queda la propuesta original.
+
 **Autor:** Rodrigo · **Track:** Sociedad, Ciudades y Territorio
 
 ## La historia
