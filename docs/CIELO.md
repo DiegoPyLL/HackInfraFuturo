@@ -31,7 +31,7 @@ No se inventó ninguna coordenada. Revisé las ramas de las lentes (`feat/lente-
 - **Proyectos en calificación no se ven desde el satélite.** Los proyectos que muestra la demo de Mejillones como «lo que viene» (El Abra, NorQuim, Mantos Blancos) todavía no existen en el terreno, así que no hay un «después» que mirar. Cielo sirve para proyectos **aprobados y construidos en los últimos 1 a 3 años**. Hay que elegir otro proyecto, no el protagonista de la demo.
 - **Mar es el sitio más débil.** Una balsa jaula mide de 30 a 50 m, es decir de 3 a 5 píxeles. Se ve un módulo completo, pero no el detalle. El NDVI no sirve en el agua. El brillo del infrarrojo (B08) distingue las balsas del agua oscura, pero cambia con el oleaje, el reflejo del sol y las floraciones algales. Además, Los Lagos tiene mucha nube y encontrar dos fechas despejadas puede costar.
 - **Polígonos.** Mejillones y Estación Central no tienen área de proyecto. Dibujar el polígono a ojo en el Browser es rápido, pero entonces la certeza baja y hay que decirlo (`origen_poligono`: «dibujado sobre la imagen»).
-- **Tiempo.** Con el polígono listo, cada sitio toma unos 30 a 45 minutos a mano. **Propuesta: preparar un solo sitio**, el que muestre el cambio más claro (probablemente un paño en Estación Central o una planta o puerto construido en Mejillones), y dejar los otros dos como `pendiente`. Los tres sitios solo si sobra tiempo.
+- **Tiempo.** Con el polígono listo, cada sitio toma unos 30 a 45 minutos a mano. **Decidido (Jorge, 2026-12-05): un solo sitio**, el que muestre el cambio más claro (probablemente un paño en Estación Central o una planta o puerto construido en Mejillones), y dejar los otros dos como `pendiente`.
 
 ## Cómo conseguir las imágenes (para que Jorge decida)
 
@@ -43,14 +43,15 @@ No creé cuentas ni descargué imágenes.
 | 2. API de Sentinel Hub en Copernicus Data Space (Process API) | Sí: la misma cuenta más un cliente OAuth | Gratis hasta 10.000 unidades de proceso y 10.000 solicitudes al mes; un sitio pequeño gasta muy poco | 1 a 2 h la primera vez (evalscript, autenticación) | Repetible | No vale la pena para tres sitios fijos |
 | 3. Earth Search de Element 84 (STAC, archivos COG en AWS) | **No** | Gratis | 1 a 2 h la primera vez (pystac-client y rasterio) | Sin cuenta: sirve de respaldo si falla el registro | Las nubes se eligen solo por metadatos; hay más código |
 
-**Recomendación:** vía 1. Si el registro falla el día del evento, usar la vía 3.
+**Decidido (Jorge, 2026-12-05):** vía 1, Copernicus Browser a mano. Si el registro falla el día del evento, se usa la vía 3.
 
 ## Checklist del día del evento (por sitio)
 
 Empezar solo cuando el núcleo de los casos funcione.
 
 **Antes (una vez)**
-- [ ] Jorge aprueba la vía de acceso y crea la cuenta de Copernicus Data Space (vía 1).
+- [ ] Jorge crea la cuenta gratis de Copernicus Data Space (vía 1, ya aprobada).
+- [ ] Elegir **el único sitio** de la demo con quien lleva esa lente; los otros dos quedan como `pendiente`.
 
 **Por sitio**
 1. [ ] **Elegir el proyecto** junto con quien lleva la lente (#34, #35 o #36). Debe estar aprobado y construido en los últimos 1 a 3 años. Anotar su id SEIA y su nombre en `sitio.json` → `proyecto`.
