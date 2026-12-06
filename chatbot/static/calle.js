@@ -1,4 +1,4 @@
-// Chile Claro · capa Calle de «Lo que viene»: grabar o subir un audio, ubicarlo y verlo en el mapa junto al proyecto más cercano.
+// Lo que viene · capa Calle: grabar o subir un audio, ubicarlo y verlo en el mapa junto al proyecto más cercano.
 // El audio y la dirección van al servidor solo para transcribir y ubicar: no se guardan.
 // Sin frameworks ni build. Todo texto del servidor se inserta con textContent.
 
