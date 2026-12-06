@@ -217,10 +217,15 @@ def infringe_rca(hecho: dict) -> list[str]:
 # ---------------------------------------------------------------- lente: leer la caché, guardar y enriquecer
 
 def ids_lente(destino: Path) -> list[str]:
-    """Ids de las fichas citadas en resumen.json («promesa vs. historial») de la lente."""
+    """Ids de las fichas citadas en la lente: resumen.json («promesa vs. historial») y, en la lente Mar, los
+    sancionatorios de cada concesión de acuicultura (concesiones_acuicultura.geojson, que los enlaza en `url`)."""
     res = json.loads((destino / "resumen.json").read_text(encoding="utf-8"))
-    ids = (id_ficha(s["link"]) for u in res.get("promesa_vs_historial", []) for s in u["sancionatorios"])
-    return list(dict.fromkeys(i for i in ids if i))
+    links = [s["link"] for u in res.get("promesa_vs_historial", []) for s in u["sancionatorios"]]
+    conc = destino / "concesiones_acuicultura.geojson"
+    if conc.exists():
+        links += [s.get("url") or s.get("link") or "" for f in json.loads(conc.read_text(encoding="utf-8"))["features"]
+                  for s in f["properties"].get("sma_sancionatorios") or []]
+    return list(dict.fromkeys(i for i in map(id_ficha, links) if i))
 
 
 def leer_cache(ids: list[str], cache: Path) -> dict[str, dict]:

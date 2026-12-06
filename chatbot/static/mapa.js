@@ -1,4 +1,4 @@
-// Chile Claro · mapa de la respuesta (issue #43). Sin frameworks ni build.
+// Lo que viene · mapa de la respuesta (issue #43). Sin frameworks ni build.
 // Usa Google Maps si el servidor entrega una llave de navegador; si no, Leaflet + OpenStreetMap.
 // Dibuja: el punto consultado con un radio de 500 m, los proyectos cercanos coloreados por certeza
 // (✔ ≈ ?), un buscador de direcciones, cuántos proyectos ✔ hay a 500 m del punto buscado y la foto de
@@ -118,11 +118,13 @@
   }
 
   // ---------- adaptadores: misma interfaz para Google y Leaflet ----------
-  function mapaGoogle(caja, centro, mapId) {
+  // `central`: el mapa grande del panel (#72). Ahí la rueda del mouse hace zoom; en una tarjeta del chat, no,
+  // para que la rueda siga bajando por la conversación.
+  function mapaGoogle(caja, centro, mapId, central) {
     const g = window.google.maps;
     const m = new g.Map(caja, {
       center: { lat: centro.lat, lng: centro.lon }, zoom: centro.zoom || 16, mapId: mapId || "DEMO_MAP_ID",
-      gestureHandling: "cooperative", streetViewControl: true, mapTypeControl: true, fullscreenControl: true,
+      gestureHandling: central ? "greedy" : "cooperative", streetViewControl: true, mapTypeControl: true, fullscreenControl: true,
     });
     const info = new g.InfoWindow();
     const pin = (color, escala, glifo) => new g.marker.PinElement({
@@ -158,12 +160,13 @@
         puntos.forEach((p) => b.extend({ lat: p.lat, lng: p.lon }));
         m.fitBounds(b, 40);
       },
+      destruir() { /* Google libera el mapa cuando su contenedor sale del DOM */ },
     };
   }
 
-  function mapaLeaflet(caja, centro) {
+  function mapaLeaflet(caja, centro, central) {
     const L = window.L;
-    const m = L.map(caja, { scrollWheelZoom: false }).setView([centro.lat, centro.lon], centro.zoom || 16);
+    const m = L.map(caja, { scrollWheelZoom: Boolean(central) }).setView([centro.lat, centro.lon], centro.zoom || 16);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
     let capa;
     return {
@@ -189,7 +192,34 @@
       encuadrar(puntos) {
         if (puntos.length >= 2) m.fitBounds(puntos.map((p) => [p.lat, p.lon]), { padding: [30, 30] });
       },
+      destruir() { m.remove(); }, // suelta los listeners de Leaflet (resize, teclado) al redibujar el panel
     };
+  }
+
+  // ---------- hechos de un sancionatorio (fichas SNIFA, hif/lentes/snifa.py; opcionales) ----------
+  const GRAVEDAD = { "gravísima": 3, grave: 2, leve: 1 };
+  const GRAVEDAD_TEXTO = { "gravísima": ["Gravísimo", "gravisima"], grave: ["Grave", "grave"], leve: ["Leve", "leve"] };
+  const rcas = (h) => (h.instrumentos || []).filter((i) => i.sigla === "RCA" && i.numero).map((i) => i.numero);
+  const pesoGravedad = (c) => GRAVEDAD[c] || 0;
+
+  function corto(texto, largo = 120) {
+    const t = String(texto || "").split("\n")[0].split(/\s*Lo anterior se expresa en/)[0].replace(/[\s:;,.]+$/, "");
+    return t.length <= largo ? t : `${t.slice(0, largo).replace(/\s+\S*$/, "")}…`;
+  }
+
+  // El hecho más grave (y, a igual gravedad, el que incumple una RCA): qué prometió y no cumplió.
+  function resumenHechos(s) {
+    const hechos = Array.isArray(s.hechos) ? s.hechos : [];
+    if (!hechos.length) return null;
+    const h = [...hechos].sort((a, b) => pesoGravedad(b.clasificacion) - pesoGravedad(a.clasificacion)
+      || rcas(b).length - rcas(a).length)[0];
+    const [adjetivo, clase] = GRAVEDAD_TEXTO[h.clasificacion] || ["", ""];
+    const r = rcas(h);
+    const cabeza = [adjetivo, hechos.length > 1 ? `${hechos.length} hechos` : "",
+      r.length ? `incumple RCA ${r.join(" y ")}` : ""].filter(Boolean).join(" · ");
+    return nodo("div", { class: "mapa-popup-hecho" },
+      cabeza ? nodo("span", { class: `mapa-popup-gravedad${clase ? ` gravedad-${clase}` : ""}`, text: cabeza }) : null,
+      nodo("span", { text: `«${corto(h.hecho)}»` }));
   }
 
   // ---------- ficha de un proyecto (campos de la lente SEIA + SMA, todos opcionales) ----------
@@ -216,12 +246,20 @@
       partes.push(nodo("div", { class: "mapa-popup-sma", text: `SMA: ${sma}` }));
       if (sanc.length) {
         const ul = nodo("ul", { class: "mapa-popup-lista" });
-        for (const s of sanc.slice(0, 3)) {
+        // primero los más graves: solo se muestran 3 (sort estable: a igual gravedad, el orden de la SMA)
+        const orden = [...sanc].sort((a, b) => pesoGravedad(b.gravedad_max) - pesoGravedad(a.gravedad_max));
+        for (const s of orden.slice(0, 3)) {
+          const multa = s.multa_uta ? `${s.multa_uta} UTA${s.estado_pago === "Pagada" ? " (pagada)" : ""}` : "";
           ul.append(nodo("li", {}, enlace(s.link, s.expediente || "Expediente"),
-            ` · ${[s.estado, s.multa_uta ? `${s.multa_uta} UTA` : ""].filter(Boolean).join(" · ")}`));
+            ` · ${[s.estado, multa].filter(Boolean).join(" · ")}`, resumenHechos(s)));
         }
         if (sanc.length > 3) ul.append(nodo("li", { text: `y ${sanc.length - 3} más` }));
         partes.push(ul);
+        const leido = sanc.map((s) => s.snifa_leido).filter(Boolean).sort().pop();
+        if (sanc.some((s) => s.hechos?.length)) {
+          partes.push(nodo("div", { class: "mapa-popup-certeza",
+            text: `Hechos: fichas de SNIFA${leido ? `, leídas el ${leido}` : ""}.` }));
+        }
       }
     }
     const ficha = p.link || p.url; // SEIA y SMA usan `link`; las áreas protegidas del MMA, `url`
@@ -372,7 +410,10 @@
   // Recibe la tarjeta (ya creada por app.js) y el campo `mapa` de la respuesta:
   //   {lat?, lon?, etiqueta?, lente?: "mejillones", puntos?: [Feature GeoJSON | {lat, lon, titulo|nombre, certeza, …}]}
   // Con `lente`, suma los proyectos de data/lentes/<lente>/proyectos.geojson. Sin lat/lon, centra en la lente.
-  async function dibujar(tarjeta, mapa) {
+  // opciones.central: es el mapa grande del panel (#72). La rueda hace zoom y, si no hay qué mostrar, el panel
+  // queda con un aviso en vez de desaparecer. `tarjeta.destruirMapa()` lo suelta antes de redibujar.
+  async function dibujar(tarjeta, mapa, opciones = {}) {
+    const central = Boolean(opciones.central);
     const caja = nodo("div", { class: "mapa", role: "region", "aria-label": `Mapa: ${mapa.etiqueta || "ubicación consultada"}` });
     const zonaLeyenda = nodo("div");
     const zonaFoto = nodo("div");
@@ -394,7 +435,11 @@
     cfgActual = cfg;
     const lente = cfg.lentes?.[mapa.lente];
     const centro = hayPunto ? { lat: mapa.lat, lon: mapa.lon, zoom: 16 } : lente;
-    if (!centro) { tarjeta.remove(); return; } // ni punto ni lente conocida: no hay qué mostrar
+    if (!centro) { // ni punto ni lente conocida: no hay qué mostrar
+      if (central) caja.append(nodo("div", { class: "mapa-falla", text: "Ese lugar todavía no tiene mapa." }));
+      else tarjeta.remove();
+      return;
+    }
     puntos = [...aPuntos(mapa.puntos), ...aPuntos(geoLente)];
     const grupos = agrupar(puntos);
     zonaLeyenda.replaceChildren(leyenda(puntos) || "");
@@ -404,13 +449,14 @@
     try {
       if (cfg.proveedor === "google" && cfg.clave) {
         await cargarGoogle(cfg.clave);
-        adaptador = mapaGoogle(caja, centro, cfg.map_id);
+        adaptador = mapaGoogle(caja, centro, cfg.map_id, central);
         tarjeta.dataset.proveedor = "google";
       } else {
         if (!window.L) throw new Error("sin Leaflet");
-        adaptador = mapaLeaflet(caja, centro);
+        adaptador = mapaLeaflet(caja, centro, central);
         tarjeta.dataset.proveedor = "osm";
       }
+      tarjeta.destruirMapa = () => adaptador?.destruir?.();
     } catch {
       caja.append(nodo("div", { class: "mapa-falla", text: "No se pudo cargar el mapa (sin conexión)." }));
       if (hayPunto) zonaFoto.replaceChildren(fotoCalle(mapa, cfg));
@@ -423,5 +469,5 @@
     adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos.filter((g) => metros(centro, g) <= RADIO_ENCUADRE_M)]);
   }
 
-  window.ChileMapa = { dibujar, normalizar, agrupar, cercanos };
+  window.ChileMapa = { dibujar, normalizar, agrupar, cercanos, config };
 })();

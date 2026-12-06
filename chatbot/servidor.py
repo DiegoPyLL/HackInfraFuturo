@@ -9,6 +9,13 @@ Contrato de POST /api/preguntar  {"pregunta": str, "perfil": "vecino" | "municip
 Responde un JSON con: respuesta, citas[], advertencias[], fuentes[], costo_usd, y opcionalmente
 ficha {capas[]}, mapa {lat, lon, etiqueta, puntos[]} y accion {titulo, destinatario, borrador}. La interfaz dibuja
 ficha, mapa y acción solo si vienen: así el agente puede sumarlos de a poco sin tocar el front.
+
+Capa Calle de «Lo que viene» (issue #38), página /calle:
+  GET  /api/proyectos[?lente&lat&lon&radio_m&limite]   proyectos cercanos (buscar_proyectos, motor del #33)
+  GET  /api/reportes[?lat&lon&radio_m&lente&proyecto]   herramienta reportes_vecinos: reportes y resumen
+  POST /api/reportes                multipart: audio o texto; lat+lon, direccion o proyecto; lente opcional
+El audio y la dirección no se guardan. En --demo no se llama a ElevenLabs: un audio sin texto recibe una
+transcripción de ejemplo.
 """
 
 from __future__ import annotations
@@ -25,10 +32,16 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from chatbot import demo, mapa
+from hif import calle
+from hif.proyectos import LENTES, buscar_proyectos
 
 log = logging.getLogger("chatbot")
 STATIC = Path(__file__).parent / "static"
 MAX_PREGUNTA = 2000
+LIMITE_PROYECTOS = 300  # por respuesta: Calbuco y Mejillones tienen cientos
+MAX_AUDIO = 15 * 1024 * 1024  # ~10 minutos de webm/opus; un reporte dura menos de uno
+TEXTO_DEMO = ("Ejemplo de transcripción: la obra de al lado lleva tres semanas sin trabajadores y "
+              "cerraron la vereda, así que no se puede pasar.")
 PERFILES = {
     "vecino": "Responde para un vecino o vecina sin formación legal: simple, concreto y con qué puede hacer.",
     "municipio": "Responde para un funcionario municipal (DOM, SECPLAN): preciso, con la norma y el procedimiento.",
@@ -58,9 +71,73 @@ def _respuesta_agente(pregunta: str, perfil: str) -> dict:
     }
 
 
+def _numero(v) -> float | None:
+    try:
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
 def crear_app(modo_demo: bool = False) -> Starlette:
     async def inicio(request: Request):
         return FileResponse(STATIC / "index.html")
+
+    async def pagina_calle(request: Request):
+        return FileResponse(STATIC / "calle.html")
+
+    async def proyectos(request: Request):
+        lente = request.query_params.get("lente") or None
+        if lente is not None and lente not in LENTES:
+            return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
+        q = request.query_params
+        limite = int(_numero(q.get("limite")) or LIMITE_PROYECTOS)
+        return JSONResponse({"proyectos": await run_in_threadpool(lambda: buscar_proyectos(
+            lat=_numero(q.get("lat")), lon=_numero(q.get("lon")), radio_m=_numero(q.get("radio_m")),
+            lente=lente, limite=max(1, min(limite, LIMITE_PROYECTOS))))})
+
+    async def listar_reportes(request: Request):
+        q = request.query_params
+        lente = q.get("lente") or None
+        if lente is not None and lente not in LENTES:
+            return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
+        radio = _numero(q.get("radio_m"))
+        return JSONResponse(await run_in_threadpool(lambda: calle.reportes_vecinos(
+            lat=_numero(q.get("lat")), lon=_numero(q.get("lon")), radio_m=radio or calle.RADIO_M,
+            lente=lente, id_proyecto=q.get("proyecto") or None)))
+
+    async def crear_reporte(request: Request):
+        try:
+            form = await request.form(max_files=1, max_fields=10)
+        except Exception:
+            return JSONResponse({"error": "El reporte debe enviarse como formulario."}, status_code=400)
+        audio, nombre = None, "audio.webm"
+        archivo = form.get("audio")
+        if archivo is not None and hasattr(archivo, "read"):
+            try:
+                audio = await archivo.read(MAX_AUDIO + 1)
+            finally:
+                await archivo.close()  # Starlette lo deja en un archivo temporal: se borra ya, no al final
+            nombre = archivo.filename or nombre
+            if len(audio) > MAX_AUDIO:
+                return JSONResponse({"error": "El audio es muy largo. Graba un mensaje de menos de un minuto."},
+                                    status_code=413)
+        texto = str(form.get("texto") or "").strip()
+        if modo_demo and audio and not texto:
+            texto = TEXTO_DEMO
+        try:
+            reporte = await run_in_threadpool(lambda: calle.procesar_reporte(
+                audio=audio or None, nombre_archivo=nombre, texto=texto or None,
+                lat=_numero(form.get("lat")), lon=_numero(form.get("lon")),
+                direccion=str(form.get("direccion") or ""), id_proyecto=str(form.get("proyecto") or "") or None,
+                lente=str(form.get("lente") or "") or None,
+                ejemplo=modo_demo))
+        except calle.ReporteInvalido as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+        except Exception:
+            log.exception("falló el reporte")
+            return JSONResponse({"error": "No pudimos guardar tu reporte ahora. Intenta de nuevo en un momento."},
+                                status_code=502)
+        return JSONResponse(reporte, status_code=201)
 
     async def estado(request: Request):
         return JSONResponse({"ok": True, "demo": modo_demo})
@@ -91,6 +168,10 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         Route("/api/estado", estado),
         Route("/api/preguntar", preguntar, methods=["POST"]),
         *mapa.rutas(modo_demo),
+        Route("/calle", pagina_calle),
+        Route("/api/proyectos", proyectos),
+        Route("/api/reportes", listar_reportes, methods=["GET"]),
+        Route("/api/reportes", crear_reporte, methods=["POST"]),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
     ])
 
