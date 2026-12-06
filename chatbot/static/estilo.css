@@ -213,6 +213,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .mapa-popup-grupo details { border-top: 1px solid var(--linea); padding: 4px 0; font-size: 13px; }
 .mapa-popup-grupo summary { cursor: pointer; font-weight: 600; }
 .mapa-popup-mas { font-size: 13px; color: var(--tinta-3); }
+.mapa-popup-calle { font: 600 13px/1.2 var(--fuente); color: var(--acento-oscuro); background: var(--acento-suave);
+  border: 1px solid var(--acento-borde); border-radius: var(--radio-chico); padding: 6px 10px; cursor: pointer; }
+.mapa-popup-calle:hover { border-color: var(--acento); }
+.mapa-cercanos { padding: 10px 16px 0; font-size: 14px; }
+.mapa-cercanos .mapa-popup-lista { margin-top: 4px; }
 .mapa-grupo span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(11, 22, 38, .35); color: #fff; font: 400 12px/1 var(--fuente-datos); }
 
 .ficha details { border-top: 1px solid var(--linea); }

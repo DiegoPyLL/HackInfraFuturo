@@ -1,7 +1,8 @@
 // Chile Claro · mapa de la respuesta (issue #43). Sin frameworks ni build.
 // Usa Google Maps si el servidor entrega una llave de navegador; si no, Leaflet + OpenStreetMap.
 // Dibuja: el punto consultado con un radio de 500 m, los proyectos cercanos coloreados por certeza
-// (✔ ≈ ?), un buscador de direcciones y la foto de Street View del punto.
+// (✔ ≈ ?), un buscador de direcciones, cuántos proyectos ✔ hay a 500 m del punto buscado y la foto de
+// Street View del punto o de cada proyecto ✔ (botón en su ficha).
 // Lee los proyectos tal como los dejan las lentes (data/lentes/<slug>/proyectos.geojson):
 // Features GeoJSON u objetos planos, con `nombre` o `titulo`. Los que caen en la misma coordenada
 // (p. ej., los ≈ ubicados en el centro de la comuna) se agrupan en un solo pin con el número.
@@ -191,7 +192,7 @@
   }
 
   // ---------- ficha de un proyecto (campos de la lente SEIA + SMA, todos opcionales) ----------
-  function detalleProyecto(p) {
+  function detalleProyecto(p, verCalle) {
     const partes = [];
     partes.push(nodo("div", { class: "mapa-popup-certeza",
       text: `${p.certeza} ${p.origen_ubicacion || certeza(p.certeza).texto}` }));
@@ -227,15 +228,25 @@
       const texto = p.tipo === "unidad_sma" ? "Ficha en SNIFA ↗" : p.link ? "Expediente oficial ↗" : "Ficha oficial ↗";
       partes.push(nodo("div", {}, enlace(ficha, texto)));
     }
+    if (verCalle) {
+      if (p.certeza === "✔") {
+        const boton = nodo("button", { type: "button", class: "mapa-popup-calle", text: "📷 Ver la calle de este proyecto" });
+        boton.addEventListener("click", () => verCalle(p));
+        partes.push(boton);
+      } else {
+        // un ≈ está en el centro de la comuna: su foto de la calle mostraría otro lugar
+        partes.push(nodo("div", { class: "mapa-popup-certeza", text: "Sin foto de la calle: la ubicación es aproximada." }));
+      }
+    }
     return partes;
   }
 
-  function popupGrupo(grupo) {
+  function popupGrupo(grupo, verCalle) {
     return () => {
       const caja = nodo("div", { class: "mapa-popup" });
       const items = grupo.items;
       if (items.length === 1) {
-        caja.append(nodo("strong", { text: items[0].titulo || "Proyecto" }), ...detalleProyecto(items[0]));
+        caja.append(nodo("strong", { text: items[0].titulo || "Proyecto" }), ...detalleProyecto(items[0], verCalle));
         return caja;
       }
       caja.append(nodo("strong", { text: `${items.length} proyectos en este punto` }));
@@ -247,7 +258,7 @@
       const lista = nodo("div", { class: "mapa-popup-grupo" });
       for (const p of items.slice(0, MAX_LISTA)) {
         lista.append(nodo("details", {}, nodo("summary", { text: `${p.certeza} ${p.titulo || "Proyecto"}` }),
-          ...detalleProyecto(p)));
+          ...detalleProyecto(p, verCalle)));
       }
       caja.append(lista);
       if (items.length > MAX_LISTA) {
@@ -297,6 +308,39 @@
     return fig;
   }
 
+  function metros(a, b) {
+    const r = Math.PI / 180;
+    const h = Math.sin((b.lat - a.lat) * r / 2) ** 2
+      + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.sqrt(h));
+  }
+
+  // Cuántos proyectos hay a menos de RADIO_M del punto. Solo cuentan los ✔: un ≈ está en el centro de la
+  // comuna y su distancia a la dirección no significa nada.
+  function cercanos(p, puntos) {
+    if (!puntos.length) return null;
+    const oficiales = puntos.filter((x) => x.certeza === "✔")
+      .map((x) => ({ x, d: metros(p, x) })).filter((o) => o.d <= RADIO_M).sort((a, b) => a.d - b.d);
+    const aproximados = puntos.filter((x) => x.certeza !== "✔").length;
+    const caja = nodo("div", { class: "mapa-cercanos", role: "status" });
+    caja.append(nodo("strong", { text: oficiales.length
+      ? `A menos de ${RADIO_M} m: ${oficiales.length} ${oficiales.length === 1 ? "proyecto" : "proyectos"} con ubicación oficial (✔)`
+      : `No hay proyectos con ubicación oficial (✔) a menos de ${RADIO_M} m` }));
+    if (oficiales.length) {
+      const ul = nodo("ul", { class: "mapa-popup-lista" });
+      for (const { x, d } of oficiales.slice(0, 5)) ul.append(nodo("li", { text: `${x.titulo || "Proyecto"} · ${Math.round(d)} m` }));
+      if (oficiales.length > 5) ul.append(nodo("li", { text: `y ${oficiales.length - 5} más en el mapa` }));
+      caja.append(ul);
+    }
+    if (aproximados) {
+      caja.append(nodo("div", { class: "mapa-popup-certeza",
+        text: aproximados === 1
+          ? "Otro proyecto tiene ubicación aproximada (≈) y no se cuenta por distancia."
+          : `Otros ${aproximados} tienen ubicación aproximada (≈) y no se cuentan por distancia.` }));
+    }
+    return caja;
+  }
+
   function buscador(alElegir) {
     const entrada = nodo("input", { type: "search", class: "mapa-buscar-texto", placeholder: "Busca otra dirección en Chile",
       "aria-label": "Buscar una dirección", maxlength: "200", autocomplete: "street-address" });
@@ -334,9 +378,14 @@
     const hayPunto = Number.isFinite(mapa.lat) && Number.isFinite(mapa.lon);
     let adaptador;
     let cfgActual = { proveedor: "osm" };
+    let puntos = [];
     const elegir = (p) => {
       adaptador?.marcarPrincipal(p);
-      zonaFoto.replaceChildren(fotoCalle(p, cfgActual));
+      zonaFoto.replaceChildren(cercanos(p, puntos) || "", fotoCalle(p, cfgActual));
+    };
+    const verCalle = (p) => {
+      zonaFoto.replaceChildren(fotoCalle({ ...p, etiqueta: p.titulo }, cfgActual));
+      zonaFoto.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
     };
     tarjeta.append(caja, zonaLeyenda, buscador(elegir), zonaFoto);
 
@@ -345,7 +394,7 @@
     const lente = cfg.lentes?.[mapa.lente];
     const centro = hayPunto ? { lat: mapa.lat, lon: mapa.lon, zoom: 16 } : lente;
     if (!centro) { tarjeta.remove(); return; } // ni punto ni lente conocida: no hay qué mostrar
-    const puntos = [...aPuntos(mapa.puntos), ...aPuntos(geoLente)];
+    puntos = [...aPuntos(mapa.puntos), ...aPuntos(geoLente)];
     const grupos = agrupar(puntos);
     zonaLeyenda.replaceChildren(leyenda(puntos) || "");
 
@@ -367,9 +416,9 @@
       return;
     }
     if (hayPunto) elegir(mapa);
-    grupos.forEach((g) => adaptador.agregarGrupo(g, tituloGrupo(g), popupGrupo(g)));
+    grupos.forEach((g) => adaptador.agregarGrupo(g, tituloGrupo(g), popupGrupo(g, verCalle)));
     adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos]);
   }
 
-  window.ChileMapa = { dibujar, normalizar, agrupar };
+  window.ChileMapa = { dibujar, normalizar, agrupar, cercanos };
 })();
