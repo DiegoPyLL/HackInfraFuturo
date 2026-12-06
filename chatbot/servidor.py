@@ -11,7 +11,7 @@ ficha {capas[]}, mapa {lat, lon, etiqueta, puntos[]} y accion {titulo, destinata
 ficha, mapa y acción solo si vienen: así el agente puede sumarlos de a poco sin tocar el front.
 
 Capa Calle de «Lo que viene» (issue #38), página /calle:
-  GET  /api/proyectos[?lente=]      proyectos a los que se puede asociar un reporte (buscar_proyectos, #33)
+  GET  /api/proyectos[?lente&lat&lon&radio_m&limite]   proyectos cercanos (buscar_proyectos, motor del #33)
   GET  /api/reportes[?lat&lon&radio_m&lente&proyecto]   herramienta reportes_vecinos: reportes y resumen
   POST /api/reportes                multipart: audio o texto; lat+lon, direccion o proyecto; lente opcional
 El audio y la dirección no se guardan. En --demo no se llama a ElevenLabs: un audio sin texto recibe una
@@ -38,6 +38,7 @@ from hif.proyectos import LENTES, buscar_proyectos
 log = logging.getLogger("chatbot")
 STATIC = Path(__file__).parent / "static"
 MAX_PREGUNTA = 2000
+LIMITE_PROYECTOS = 300  # por respuesta: Calbuco y Mejillones tienen cientos
 MAX_AUDIO = 15 * 1024 * 1024  # ~10 minutos de webm/opus; un reporte dura menos de uno
 TEXTO_DEMO = ("Ejemplo de transcripción: la obra de al lado lleva tres semanas sin trabajadores y "
               "cerraron la vereda, así que no se puede pasar.")
@@ -88,7 +89,11 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         lente = request.query_params.get("lente") or None
         if lente is not None and lente not in LENTES:
             return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
-        return JSONResponse({"proyectos": buscar_proyectos(lente=lente)})
+        q = request.query_params
+        limite = int(_numero(q.get("limite")) or LIMITE_PROYECTOS)
+        return JSONResponse({"proyectos": await run_in_threadpool(lambda: buscar_proyectos(
+            lat=_numero(q.get("lat")), lon=_numero(q.get("lon")), radio_m=_numero(q.get("radio_m")),
+            lente=lente, limite=max(1, min(limite, LIMITE_PROYECTOS))))})
 
     async def listar_reportes(request: Request):
         q = request.query_params

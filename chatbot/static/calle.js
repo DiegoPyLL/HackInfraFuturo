@@ -6,7 +6,10 @@ const $ = (sel) => document.querySelector(sel);
 const COLOR = { alta: "#c0392b", media: "#e08a00", baja: "#2e8b57", proyecto: "#0b1626" };
 const ETIQUETA_UBICACION = { gps: "tu ubicación", direccion: "la dirección", proyecto: "el proyecto elegido" };
 const NOMBRE_LENTE = { ciudad: "🏙️ Ciudad", industria: "⛏️ Industria", mar: "🐟 Mar" };
-const CENTRO_LENTE = { ciudad: [-33.455, -70.695, 14], industria: [-23.09, -70.42, 13], mar: [-41.78, -73.13, 12] };
+// Centro de cada territorio de la demo (las precargas de data/lentes/): ahí se buscan proyectos si no hay GPS.
+const CENTRO_LENTE = { ciudad: [-33.455, -70.695, 14], industria: [-23.091, -70.411, 13], mar: [-41.780, -73.158, 12] };
+const RADIO_PROYECTOS_M = 15000;
+const MAX_EN_LISTA = 60; // el desplegable muestra los más cercanos; el mapa, hasta 300
 
 let proyectos = [];
 let grabacion = null;   // Blob grabado
@@ -88,6 +91,7 @@ $("#ubicarme").addEventListener("click", () => {
       coords = { lat: p.coords.latitude, lon: p.coords.longitude };
       estado.textContent = `Ubicación lista (±${Math.round(p.coords.accuracy)} m).`;
       mapa?.setView([coords.lat, coords.lon], 16);
+      cargarProyectos();
     },
     () => { estado.textContent = "No pudimos obtener tu ubicación. Escribe la dirección o elige el proyecto."; },
     { enableHighAccuracy: true, timeout: 10000 },
@@ -102,12 +106,34 @@ function iniciarMapa() {
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(mapa);
   capaProyectos = L.layerGroup().addTo(mapa);
   capaReportes = L.layerGroup().addTo(mapa);
+  centrarEnLente(lenteElegida());
+}
+
+function etiquetaProyecto(p) {
+  return [p.nombre, p.estado, p.ejemplo ? "ejemplo" : p.fuente].filter(Boolean).join(" · ");
+}
+
+function pintarProyectos() {
+  if (!capaProyectos) return;
+  capaProyectos.clearLayers();
   for (const p of proyectos) {
-    L.circleMarker([p.lat, p.lon], { radius: 10, color: COLOR.proyecto, weight: 3, fillColor: "#fff", fillOpacity: 1 })
-      .bindTooltip(p.nombre + (p.ejemplo ? " (ejemplo)" : ""), { direction: "top", offset: [0, -8] })
+    L.circleMarker([p.lat, p.lon], { radius: 6, color: COLOR.proyecto, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+      .bindTooltip(etiquetaProyecto(p), { direction: "top", offset: [0, -6] })
       .addTo(capaProyectos);
   }
-  centrarEnLente(lenteElegida());
+}
+
+// Proyectos cerca de tu ubicación o, sin GPS, del territorio de la lente elegida (motor del #33).
+async function cargarProyectos() {
+  const lente = lenteElegida();
+  const [lat, lon] = coords ? [coords.lat, coords.lon] : (CENTRO_LENTE[lente] || CENTRO_LENTE.ciudad);
+  const q = new URLSearchParams({ lat, lon, radio_m: RADIO_PROYECTOS_M, limite: 300 });
+  if (lente) q.set("lente", lente);
+  try {
+    proyectos = (await (await fetch(`/api/proyectos?${q}`)).json()).proyectos || [];
+  } catch { proyectos = []; }
+  llenarProyectos();
+  pintarProyectos();
 }
 
 function lenteElegida() { return document.querySelector('input[name="lente"]:checked')?.value || ""; }
@@ -117,19 +143,16 @@ function centrarEnLente(lente) {
   mapa?.setView([lat, lon], z);
 }
 
-// La lente filtra los proyectos que se pueden elegir y mueve el mapa a su territorio de demo.
 function llenarProyectos() {
-  const lente = lenteElegida();
   const sel = $("#proyecto");
   sel.replaceChildren(el("option", { value: "", text: "— No sé cuál es —" }));
-  for (const p of proyectos.filter((p) => !lente || p.lente === lente)) {
-    sel.append(el("option", { value: p.id, text: `${p.nombre}${p.comuna ? ` · ${p.comuna}` : ""}` }));
-  }
+  for (const p of proyectos.slice(0, MAX_EN_LISTA)) sel.append(el("option", { value: p.id, text: etiquetaProyecto(p) }));
 }
 
+// La lente mueve el mapa a su territorio de demo y trae sus proyectos.
 document.querySelectorAll('input[name="lente"]').forEach((r) => r.addEventListener("change", () => {
-  llenarProyectos();
-  centrarEnLente(lenteElegida());
+  if (!coords) centrarEnLente(lenteElegida());
+  cargarProyectos();
 }));
 
 function pintarReportes(reportes) {
@@ -209,8 +232,8 @@ $("#form-reporte").addEventListener("submit", async (e) => {
     estado.textContent = "";
     pintarResultado(datos);
     $("#form-reporte").reset();
-    llenarProyectos();
     grabacion = null; coords = null;
+    cargarProyectos();
     escuchar.hidden = true;
     $("#grabar-texto").textContent = "Grabar audio";
     estadoGrabar.textContent = "";
@@ -225,10 +248,7 @@ $("#form-reporte").addEventListener("submit", async (e) => {
 
 // ---------- inicio ----------
 (async () => {
-  try {
-    proyectos = (await (await fetch("/api/proyectos")).json()).proyectos || [];
-  } catch { proyectos = []; }
-  llenarProyectos();
   iniciarMapa();
+  cargarProyectos();
   cargarReportes();
 })();

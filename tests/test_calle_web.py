@@ -20,9 +20,12 @@ def test_pagina(c):
 
 
 def test_proyectos(c):
-    ps = c.get("/api/proyectos").json()["proyectos"]
-    assert {p["lente"] for p in ps} == {"ciudad", "industria", "mar"}
-    assert all(p["lente"] == "mar" for p in c.get("/api/proyectos?lente=mar").json()["proyectos"])
+    for lente in ("ciudad", "industria", "mar"):
+        ps = c.get(f"/api/proyectos?lente={lente}").json()["proyectos"]
+        assert ps and all(p["lente"] == lente for p in ps)
+    cerca = c.get("/api/proyectos?lat=-41.78&lon=-73.158&radio_m=3000&limite=10").json()["proyectos"]
+    assert len(cerca) == 10 and all(p["lente"] == "mar" and not p["ejemplo"] for p in cerca)
+    assert len(c.get("/api/proyectos?limite=999999").json()["proyectos"]) <= 300  # tope por respuesta
     assert c.get("/api/proyectos?lente=luna").status_code == 400
 
 
