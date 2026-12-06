@@ -10,6 +10,7 @@ dependencies = [
     "python-dotenv>=1.0",
     "mcp>=1.28,<2",  # cliente MCP de los sponsors (hif/mcp.py)
     "xlrd>=2.0.2",  # planillas .xls de la DGA (hif/lentes/dga.py)
+    "tzdata>=2026.6 ; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
