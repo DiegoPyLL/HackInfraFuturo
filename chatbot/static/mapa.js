@@ -1,4 +1,4 @@
-// Chile Claro · mapa de la respuesta (issue #43). Sin frameworks ni build.
+// Lo que viene · mapa de la respuesta (issue #43). Sin frameworks ni build.
 // Usa Google Maps si el servidor entrega una llave de navegador; si no, Leaflet + OpenStreetMap.
 // Dibuja: el punto consultado con un radio de 500 m, los proyectos cercanos coloreados por certeza
 // (✔ ≈ ?), un buscador de direcciones, cuántos proyectos ✔ hay a 500 m del punto buscado y la foto de
@@ -100,6 +100,21 @@
     return lentesCargadas.get(slug);
   }
 
+  // Mapa base sin red (#72): data/lentes/<slug>/base.geojson, de scripts/precargar_base_offline.py. 404 = no hay.
+  const basesCargadas = new Map();
+  function cargarBase(slug) {
+    if (!basesCargadas.has(slug)) {
+      basesCargadas.set(slug, fetch(`/api/mapa/base/${encodeURIComponent(slug)}`)
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    }
+    return basesCargadas.get(slug);
+  }
+  const BASE = {
+    tierra: "#eef0ea", mar: "#cfe2ee", ruta: "#c4bfb3",
+    ancho: { motorway: 3, trunk: 3, primary: 2.5, secondary: 1.8, tertiary: 1.1 },
+    tamano: { city: "grande", town: "grande" }, // el resto (village, suburb, neighbourhood) va chico
+  };
+
   let googleListo;
   function cargarGoogle(clave) {
     googleListo ??= new Promise((ok, falla) => {
@@ -161,6 +176,20 @@
         m.fitBounds(b, 40);
       },
       destruir() { /* Google libera el mapa cuando su contenedor sale del DOM */ },
+      // Capa Calle (#81): los reportes van aparte de los proyectos para poder ocultarlos.
+      agregarReportes(grupos, marca, titulo, contenido) {
+        this.marcasReportes ??= [];
+        for (const gr of grupos) {
+          const { clase, texto } = marca(gr);
+          const mk = new g.marker.AdvancedMarkerElement({
+            map: m, position: { lat: gr.lat, lng: gr.lon }, title: titulo(gr), zIndex: 500, gmpClickable: true,
+            content: nodo("div", { class: `mapa-reporte ${clase}` }, nodo("span", { text: texto })),
+          });
+          mk.addListener("click", () => { info.setContent(contenido(gr)()); info.open({ map: m, anchor: mk }); });
+          this.marcasReportes.push(mk);
+        }
+      },
+      mostrarReportes(visible) { (this.marcasReportes || []).forEach((mk) => { mk.map = visible ? m : null; }); },
     };
   }
 
@@ -170,6 +199,33 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
     let capa;
     return {
+      // Mapa base sin red (#72), en un pane bajo las teselas (tilePane va en z-index 200). Con internet las teselas
+      // lo tapan; sin internet no cargan (Leaflet deja ocultas las que fallan) y este queda de fondo.
+      dibujarBase(geo) {
+        if (!m.getPane("base")) m.createPane("base").style.zIndex = 150;
+        const renderer = L.canvas({ pane: "base" });
+        const [o, s, e, n] = Array.isArray(geo.bbox) ? geo.bbox : [];
+        if (geo.costa && [o, s, e, n].every(Number.isFinite)) {
+          L.rectangle([[s, o], [n, e]], { renderer, stroke: false, fillColor: BASE.mar, fillOpacity: 1, interactive: false }).addTo(m);
+        }
+        L.geoJSON(geo, {
+          renderer, interactive: false,
+          filter: (f) => f.properties?.tipo === "tierra" || f.properties?.tipo === "ruta",
+          style: (f) => (f.properties.tipo === "tierra"
+            ? { stroke: false, fillColor: BASE.tierra, fillOpacity: 1 }
+            : { color: BASE.ruta, weight: BASE.ancho[f.properties.clase] || 1, opacity: 1 }),
+        }).addTo(m);
+        for (const f of geo.features || []) {
+          if (f.properties?.tipo !== "lugar" || f.geometry?.type !== "Point") continue;
+          const [lon, lat] = f.geometry.coordinates;
+          if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+          // el nombre entra con textContent; la clase sale de la tabla BASE, nunca de los datos
+          const nombre = nodo("span", { text: f.properties.nombre || "" });
+          L.marker([lat, lon], { pane: "base", interactive: false, keyboard: false, icon: L.divIcon({
+            className: `mapa-base-etiqueta ${BASE.tamano[f.properties.clase] || "chica"}`, html: nombre, iconSize: null,
+          }) }).addTo(m);
+        }
+      },
       marcarPrincipal(p) {
         capa?.remove();
         capa = L.layerGroup().addTo(m);
@@ -193,6 +249,21 @@
         if (puntos.length >= 2) m.fitBounds(puntos.map((p) => [p.lat, p.lon]), { padding: [30, 30] });
       },
       destruir() { m.remove(); }, // suelta los listeners de Leaflet (resize, teclado) al redibujar el panel
+      // Capa Calle (#81): los reportes van en su propia capa para poder ocultarlos.
+      agregarReportes(grupos, marca, titulo, contenido) {
+        this.capaReportes ??= L.layerGroup().addTo(m);
+        for (const gr of grupos) {
+          const { clase, texto } = marca(gr); // clase de una lista fija; texto: un número o el ícono
+          L.marker([gr.lat, gr.lon], { title: titulo(gr), zIndexOffset: 500, icon: L.divIcon({
+            className: "mapa-reporte-icono", iconSize: [26, 26],
+            html: `<div class="mapa-reporte ${clase}"><span>${texto}</span></div>` }) })
+            .bindPopup(() => contenido(gr)(), { maxWidth: 300 }).addTo(this.capaReportes);
+        }
+      },
+      mostrarReportes(visible) {
+        if (!this.capaReportes) return;
+        if (visible) this.capaReportes.addTo(m); else this.capaReportes.remove();
+      },
     };
   }
 
@@ -223,7 +294,7 @@
   }
 
   // ---------- ficha de un proyecto (campos de la lente SEIA + SMA, todos opcionales) ----------
-  function detalleProyecto(p, verCalle) {
+  function detalleProyecto(p, verCalle, vecinos) {
     const partes = [];
     partes.push(nodo("div", { class: "mapa-popup-certeza",
       text: `${p.certeza} ${p.origen_ubicacion || certeza(p.certeza).texto}` }));
@@ -267,6 +338,8 @@
       const texto = p.tipo === "unidad_sma" ? "Ficha en SNIFA ↗" : p.link ? "Expediente oficial ↗" : "Ficha oficial ↗";
       partes.push(nodo("div", {}, enlace(ficha, texto)));
     }
+    const contador = contadorVecinos(p, vecinos);
+    if (contador) partes.push(contador);
     if (verCalle) {
       if (p.certeza === "✔") {
         const boton = nodo("button", { type: "button", class: "mapa-popup-calle", text: "📷 Ver la calle de este proyecto" });
@@ -280,12 +353,12 @@
     return partes;
   }
 
-  function popupGrupo(grupo, verCalle) {
+  function popupGrupo(grupo, verCalle, vecinos) {
     return () => {
       const caja = nodo("div", { class: "mapa-popup" });
       const items = grupo.items;
       if (items.length === 1) {
-        caja.append(nodo("strong", { text: items[0].titulo || "Proyecto" }), ...detalleProyecto(items[0], verCalle));
+        caja.append(nodo("strong", { text: items[0].titulo || "Proyecto" }), ...detalleProyecto(items[0], verCalle, vecinos));
         return caja;
       }
       caja.append(nodo("strong", { text: `${items.length} proyectos en este punto` }));
@@ -294,10 +367,18 @@
         caja.append(nodo("div", { class: "mapa-popup-certeza",
           text: `${grupo.certeza} ${origen.length === 1 ? origen[0] : "Ubicación aproximada: no es la posición exacta de cada uno"}` }));
       }
+      // Los reportes de vecinos se ven sin abrir cada proyecto: total arriba y «🗣 N» en cada línea.
+      const nVecinos = (p) => vecinos?.porProyecto.get(llaveProyecto(p))?.length || 0;
+      const totalVecinos = items.reduce((t, p) => t + nVecinos(p), 0);
+      if (totalVecinos) {
+        caja.append(nodo("div", { class: "mapa-popup-vecinos",
+          text: `🗣 ${totalVecinos} ${totalVecinos === 1 ? "reporte" : "reportes"} de vecinos sobre estos proyectos · no verificados` }));
+      }
       const lista = nodo("div", { class: "mapa-popup-grupo" });
       for (const p of items.slice(0, MAX_LISTA)) {
-        lista.append(nodo("details", {}, nodo("summary", { text: `${p.certeza} ${p.titulo || "Proyecto"}` }),
-          ...detalleProyecto(p, verCalle)));
+        const n = nVecinos(p);
+        lista.append(nodo("details", {}, nodo("summary", { text: `${p.certeza} ${p.titulo || "Proyecto"}${n ? ` · 🗣 ${n}` : ""}` }),
+          ...detalleProyecto(p, verCalle, vecinos)));
       }
       caja.append(lista);
       if (items.length > MAX_LISTA) {
@@ -380,6 +461,107 @@
     return caja;
   }
 
+  // ---------- Capa Calle (#81): reportes de vecinos, por voz, anonimizados y NO verificados ----------
+  const GRAVEDAD_REPORTE = { alta: 2, media: 1, baja: 0 };
+  const gravedadReporte = (g) => (g in GRAVEDAD_REPORTE ? g : "baja");
+  const AVISO_REPORTES = "Reporte ciudadano, no verificado";
+
+  // La Capa Calle guarda el proyecto como «seia:891» o «sma:15996»; el mapa trae id + tipo.
+  function llaveProyecto(p) {
+    const id = String(p.id ?? "");
+    if (!id) return "";
+    return id.includes(":") ? id : `${p.tipo === "unidad_sma" ? "sma" : "seia"}:${id}`;
+  }
+
+  async function cargarReportes(consulta) {
+    try {
+      const r = await fetch(`/api/reportes?${new URLSearchParams(consulta)}`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return (d.reportes || []).filter((x) => Number.isFinite(x.lat) && Number.isFinite(x.lon));
+    } catch { return []; } // sin reportes no hay capa: el mapa sigue igual
+  }
+
+  // Los reportes se guardan redondeados a ~100 m: varios caen en el mismo punto y se agrupan en un globo.
+  function agruparReportes(reportes) {
+    const grupos = new Map();
+    for (const r of reportes) {
+      const k = `${r.lat.toFixed(4)},${r.lon.toFixed(4)}`;
+      if (!grupos.has(k)) grupos.set(k, { lat: r.lat, lon: r.lon, items: [] });
+      grupos.get(k).items.push(r);
+    }
+    for (const g of grupos.values()) {
+      g.items.sort((a, b) => GRAVEDAD_REPORTE[gravedadReporte(b.gravedad)] - GRAVEDAD_REPORTE[gravedadReporte(a.gravedad)]
+        || String(b.fecha || "").localeCompare(String(a.fecha || "")));
+      g.gravedad = gravedadReporte(g.items[0].gravedad); // la más alta del grupo
+    }
+    return [...grupos.values()];
+  }
+
+  // Clase de una lista fija y texto que es un número o un ícono: nada del reporte llega al HTML del marcador.
+  const marcaReporte = (g) => ({ clase: `gravedad-${g.gravedad}`, texto: g.items.length > 1 ? String(Number(g.items.length)) : "🗣" });
+  const tituloReporte = (g) => (g.items.length > 1
+    ? `${g.items.length} reportes de vecinos (no verificados)`
+    : `Reporte de vecinos: ${g.items[0].tema_etiqueta || "sin tema"} (no verificado)`);
+
+  function fechaCorta(iso) {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function detalleReporte(r) {
+    const partes = [nodo("div", { class: "mapa-popup-certeza",
+      text: [`Gravedad ${gravedadReporte(r.gravedad)}`, fechaCorta(r.fecha)].filter(Boolean).join(" · ") })];
+    if (r.proyecto?.nombre) {
+      const d = Number.isFinite(r.proyecto.distancia_m) ? ` (a unos ${r.proyecto.distancia_m} m)` : "";
+      partes.push(nodo("div", { text: `Cerca de ${r.proyecto.nombre}${d}` }));
+    }
+    if (r.texto) partes.push(nodo("div", { class: "mapa-reporte-texto", text: `«${corto(r.texto, 180)}»` }));
+    return partes;
+  }
+
+  function popupReportes(g) {
+    return () => {
+      const caja = nodo("div", { class: "mapa-popup" });
+      const items = g.items;
+      if (items.length === 1) {
+        caja.append(nodo("strong", { text: items[0].tema_etiqueta || "Reporte de vecinos" }), ...detalleReporte(items[0]));
+      } else {
+        caja.append(nodo("strong", { text: `${items.length} reportes de vecinos aquí` }));
+        const lista = nodo("div", { class: "mapa-popup-grupo" });
+        for (const r of items.slice(0, MAX_LISTA)) {
+          lista.append(nodo("details", {}, nodo("summary", { text: `${r.tema_etiqueta || "Reporte"} · ${gravedadReporte(r.gravedad)}` }),
+            ...detalleReporte(r)));
+        }
+        caja.append(lista);
+        if (items.length > MAX_LISTA) caja.append(nodo("div", { class: "mapa-popup-mas", text: `y ${items.length - MAX_LISTA} más` }));
+      }
+      const demo = items.some((r) => r.ejemplo) ? " · de demostración" : "";
+      caja.append(nodo("div", { class: "mapa-reporte-aviso", text: `${AVISO_REPORTES}${demo}. Ubicación aproximada (unos 100 m).` }));
+      return caja;
+    };
+  }
+
+  // «14 vecinos reportan: olor (6), polvo (4)…» en la ficha de un proyecto.
+  function contadorVecinos(p, vecinos) {
+    const rs = vecinos?.porProyecto.get(llaveProyecto(p));
+    if (!rs?.length) return null;
+    const temas = new Map();
+    for (const r of rs) temas.set(r.tema_etiqueta || "Otro", (temas.get(r.tema_etiqueta || "Otro") || 0) + 1);
+    const top = [...temas].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, n]) => `${t.toLowerCase()} (${n})`).join(", ");
+    return nodo("div", { class: "mapa-popup-vecinos" },
+      nodo("strong", { text: `🗣 ${rs.length} ${rs.length === 1 ? "vecino reporta" : "vecinos reportan"}` }), `: ${top}`,
+      nodo("div", { class: "mapa-reporte-aviso", text: `${AVISO_REPORTES}.` }));
+  }
+
+  function interruptorReportes(n, demo, alCambiar) {
+    const casilla = nodo("input", { type: "checkbox", checked: "" });
+    casilla.addEventListener("change", () => alCambiar(casilla.checked));
+    const icono = nodo("span", { class: "mapa-reporte gravedad-media mapa-reporte-mini", "aria-hidden": "true" }, nodo("span", { text: "🗣" }));
+    return nodo("label", { class: "mapa-capa-reportes" }, casilla, icono,
+      `Reportes de vecinos (${n}) · no verificados${demo ? " · de demostración" : ""}`);
+  }
+
   function buscador(alElegir) {
     const entrada = nodo("input", { type: "search", class: "mapa-buscar-texto", placeholder: "Busca otra dirección en Chile",
       "aria-label": "Buscar una dirección", maxlength: "200", autocomplete: "street-address" });
@@ -421,6 +603,7 @@
     let adaptador;
     let cfgActual = { proveedor: "osm" };
     let puntos = [];
+    const vecinos = { porProyecto: new Map() }; // reportes por proyecto, para el contador de cada ficha
     const elegir = (p) => {
       adaptador?.marcarPrincipal(p);
       zonaFoto.replaceChildren(cercanos(p, puntos) || "", fotoCalle(p, cfgActual));
@@ -448,13 +631,22 @@
     await new Promise(requestAnimationFrame);
     try {
       if (cfg.proveedor === "google" && cfg.clave) {
-        await cargarGoogle(cfg.clave);
-        adaptador = mapaGoogle(caja, centro, cfg.map_id, central);
-        tarjeta.dataset.proveedor = "google";
-      } else {
+        // Sin internet (o con la llave rechazada) Google no carga: entonces se usa Leaflet, que viene en el repo (#72).
+        try {
+          await cargarGoogle(cfg.clave);
+          adaptador = mapaGoogle(caja, centro, cfg.map_id, central);
+          tarjeta.dataset.proveedor = "google";
+        } catch { adaptador = null; }
+      }
+      if (!adaptador) {
         if (!window.L) throw new Error("sin Leaflet");
         adaptador = mapaLeaflet(caja, centro, central);
         tarjeta.dataset.proveedor = "osm";
+        // Se puede destruir desde ya: mientras espera el mapa base, otra respuesta puede reemplazar el panel.
+        tarjeta.destruirMapa = () => adaptador?.destruir?.();
+        const geoBase = mapa.lente ? await cargarBase(mapa.lente) : null;
+        if (!tarjeta.isConnected) { adaptador.destruir?.(); return; } // el panel ya muestra otro mapa
+        if (geoBase) adaptador.dibujarBase(geoBase);
       }
       tarjeta.destruirMapa = () => adaptador?.destruir?.();
     } catch {
@@ -463,10 +655,26 @@
       return;
     }
     if (hayPunto) elegir(mapa);
-    grupos.forEach((g) => adaptador.agregarGrupo(g, tituloGrupo(g), popupGrupo(g, verCalle)));
+    grupos.forEach((g) => adaptador.agregarGrupo(g, tituloGrupo(g), popupGrupo(g, verCalle, vecinos)));
     // La vista inicial encuadra solo lo cercano a la dirección o al centro de la lente: un punto lejano (otra
     // comuna, una coordenada mal cargada) no aleja el mapa hasta el continente. Igual queda dibujado.
     adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos.filter((g) => metros(centro, g) <= RADIO_ENCUADRE_M)]);
+
+    // Capa Calle (#81): reportes de vecinos de la lente (o cerca del punto), con su interruptor.
+    const consulta = lente?.caso ? { lente: lente.caso }
+      : hayPunto ? { lat: mapa.lat, lon: mapa.lon, radio_m: RADIO_ENCUADRE_M } : null;
+    if (consulta && adaptador.agregarReportes) {
+      const reportes = await cargarReportes(consulta);
+      for (const r of reportes) {
+        const k = r.proyecto?.id ? String(r.proyecto.id) : "";
+        if (k) vecinos.porProyecto.set(k, [...(vecinos.porProyecto.get(k) || []), r]);
+      }
+      if (reportes.length) {
+        adaptador.agregarReportes(agruparReportes(reportes), marcaReporte, tituloReporte, popupReportes);
+        zonaLeyenda.append(interruptorReportes(reportes.length, reportes.some((r) => r.ejemplo),
+          (visible) => adaptador.mostrarReportes(visible)));
+      }
+    }
   }
 
   window.ChileMapa = { dibujar, normalizar, agrupar, cercanos, config };
