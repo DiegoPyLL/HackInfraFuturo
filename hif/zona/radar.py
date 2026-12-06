@@ -1,4 +1,5 @@
-"""Radar de problemas recientes del territorio: incendios, inundaciones, relaves, vertederos y quemas, agua.
+"""Radar de problemas recientes del territorio: inundaciones, aluviones, tsunami, volcanes, incendios, relaves,
+vertederos y quemas, agua.
 
 Cada tema junta el dato oficial (áreas de riesgo de GeoIDE, catastro de relaves de Sernageomin) con la prensa de
 los últimos 12 meses (búsqueda web). Un tema está «activo» si hay un hallazgo oficial cerca o al menos una noticia
@@ -14,7 +15,10 @@ from datetime import date, timedelta
 from hif.zona.tipos import Dato, Hecho, Referencia, Tema
 
 TEMAS = (
-    ("inundacion", "Inundaciones, aluviones y quebradas", "inundacion"),
+    ("inundacion", "Inundaciones y desbordes", "inundacion"),
+    ("remocion", "Aluviones, quebradas y remoción en masa", "remocion"),
+    ("tsunami", "Tsunami y marejadas", "tsunami"),
+    ("volcanico", "Volcanes", "volcan"),
     ("incendios", "Incendios forestales y de interfaz", "incendio"),
     ("industrial", "Incendios industriales y sustancias peligrosas", "industria"),
     ("relaves", "Relaves y derrames mineros", "relave"),
@@ -27,8 +31,11 @@ _PALABRAS = (
     ("relaves", r"relave|relaveducto|tranque de relave|derrame miner|minera"),
     ("residuos", r"vertedero|microbasural|basural|quema|residuo|relleno sanitario"),
     ("industrial", r"planta|frigor|industri|amon[ií]aco|qu[ií]mic|bodega|f[aá]brica|sustancia|gas t[oó]xico|explosi"),
+    ("volcanico", r"volc[aá]n|erupci[oó]n|lahar|ceniza volc|sernageomin.*alerta"),
+    ("tsunami", r"tsunami|maremoto|marejada|oleaje anormal"),
     ("incendios", r"incendio|forestal|pastizal|interfaz|conaf|brigad"),
-    ("inundacion", r"inund|desborde|aluvi|crecida|anegamient|temporal|lluvia|marejada|socav[oó]n|remoci[oó]n"),
+    ("remocion", r"aluvi|remoci[oó]n|desliz|derrumbe|quebrada|socav[oó]n|rodado"),
+    ("inundacion", r"inund|desborde|crecida|anegamient|temporal|lluvia"),
     ("agua", r"\bagua|sequ[ií]a|escasez h[ií]drica|contamin|malos olores|\bsmog\b|calidad del aire|napas|\bapr\b"),
 )
 
@@ -47,7 +54,8 @@ def consulta(lugar_txt: str, comuna: str, region: str, hoy: date) -> str:
     donde = f"la comuna de {comuna}" if lugar_txt.endswith(comuna) else f"{lugar_txt} y el resto de la comuna de {comuna}"
     return (f"Busca noticias publicadas desde el {desde} sobre {donde} ({region}, Chile) "
             "relacionadas con: incendios forestales o de interfaz; incendios industriales, fugas o sustancias "
-            "peligrosas; inundaciones, desbordes o aluviones; relaves o derrames mineros; vertederos ilegales, "
+            "peligrosas; inundaciones o desbordes; aluviones, derrumbes o remociones en masa; marejadas o alertas "
+            "de tsunami; actividad volcánica; relaves o derrames mineros; vertederos ilegales, "
             "microbasurales o quemas; contaminación o escasez de agua. Lista hasta 6 hechos, los más recientes primero.")
 
 
