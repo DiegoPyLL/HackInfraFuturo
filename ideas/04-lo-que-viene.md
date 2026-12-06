@@ -9,7 +9,7 @@
 
 | | 🏙️ **Ciudad** | ⛏️ **Industria y minería** | 🐟 **Mar y acuicultura** |
 |---|---|---|---|
-| **Persona** | Vecina de Estación Central | Vecino de Mejillones | Pescador artesanal en Chiloé |
+| **Persona** | Vecina de Estación Central | Vecino de Mejillones | Pescador artesanal en Calbuco (Los Lagos) |
 | **Su pregunta** | «¿Cuánta gente nueva llega a mi barrio y alcanzan las plazas, el agua, los colegios y el consultorio?» | «Con todos estos proyectos alrededor, ¿mi calidad de vida mejora o empeora?» | «¿Qué le hacen las salmoneras al mar del que vivo y qué dice la regulación?» |
 | **Qué viene** | Edificios (permisos de edificación, SEIA) y obras públicas (BIP, Mercado Público) | Proyectos industriales, portuarios, energéticos y mineros con RCA (SEIA) | Concesiones de acuicultura (SUBPESCA) y sus ampliaciones (SEIA) |
 | **Lo que más le importa** | Densidad, áreas verdes, agua, servicios, transporte | Aire, agua, empleo, compromisos de cada proyecto | Estado del fondo marino, antibióticos, mortalidades, floraciones algales, su caleta |
@@ -61,7 +61,7 @@ Cada celda muestra **valor, estándar o norma de referencia, fuente, fecha, orga
 - ≈ aproximado: zona general, capa más vieja que el último plan conocido o valor leído de un PDF;
 - ? no hay dato público; se ofrece la solicitud de transparencia.
 
-Hay una fila más, **Riesgos del lugar**: áreas de riesgo del plan regulador (GeoIDE, 16 regiones), tsunami en la costa (SHOA) y remoción en masa (SERNAGEOMIN). Pesa en las tres lentes: quebradas en Antofagasta y tsunami en Mejillones y Chiloé.
+Hay una fila más, **Riesgos del lugar**: áreas de riesgo del plan regulador (GeoIDE, 16 regiones), tsunami en la costa (SHOA) y remoción en masa (SERNAGEOMIN). Pesa en las tres lentes: quebradas en Antofagasta y tsunami en Mejillones y Calbuco.
 
 **Lo que sigue después de la respuesta** (de PropIA): «A mí me pasa» (el vecino marca cómo lo afecta, con QR) y «Vigilar esta cuadra» (aviso si aparece un proyecto nuevo, una sanción o un cambio del plan; reutiliza la vigilancia diaria de leyes).
 
@@ -73,8 +73,8 @@ La proyección se muestra como **Hoy → Con lo aprobado → Con todo lo en trá
 
 | Lente | Fuente | Qué da | Estado |
 |---|---|---|---|
-| Todas | **SEIA** (e-seia) | Proyectos con ubicación, estado, RCA y compromisos | Por verificar (Croma no lo tiene: Firecrawl o descarga) |
-| Todas | **SMA · SNIFA** | Fiscalizaciones, procedimientos sancionatorios, sanciones por proyecto | Por verificar (tiene datos abiertos) |
+| Todas | **SEIA** (e-seia) | Proyectos por comuna: estado, tipo, titular, inversión | ✔ Endpoint JSON `buscarProyectoResumenAction.php` sin clave (receta en #42). Sin coordenadas: se unen con la SMA por `IdSea` |
+| Todas | **SMA · SNIFA** | Unidades fiscalizables con lat/lon e `IdSea`, sancionatorios con multa en UTA, fiscalizaciones | ✔ CSV en carpetas públicas de Drive, al 05-12-26 (receta en #42) |
 | Todas | **chile-law** (Ley Chile, Contraloría, Corte Suprema vía Croma) | Ley 19.300, LGUC, LGPA, RAMA; dictámenes y fallos por comuna | ✔ Integrado |
 | Todas | **Censo 2024** (INE) | Población y hogares por manzana o comuna | Por verificar |
 | Todas | **BIP + Mercado Público** (idea de Jorge) | Obras públicas de la zona y sus licitaciones | Ticket de Mercado Público por pedir (Clave Única) |
@@ -89,7 +89,7 @@ La proyección se muestra como **Hoy → Con lo aprobado → Con todo lo en trá
 | Mar | **SUBPESCA** | Concesiones de acuicultura (capa geográfica), ECMPO | Por verificar |
 | Mar | **SERNAPESCA** | INFA, mortalidades, uso de antimicrobianos, caletas | Por verificar |
 
-**Regla:** se precarga **un lugar por lente** (Estación Central, Mejillones, una comuna de Chiloé) a archivos de datos. En la demo solo se consulta; en vivo van el chat y Croma. Ningún número sin fuente y fecha.
+**Regla:** se precarga **un lugar por lente** (Estación Central, Mejillones, Calbuco) a archivos de datos. En la demo solo se consulta; en vivo van el chat y Croma. Ningún número sin fuente y fecha.
 
 ## Stack
 
