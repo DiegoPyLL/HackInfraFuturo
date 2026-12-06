@@ -168,7 +168,10 @@ def test_demo_responde_las_tres_preguntas(tmp_path):
     r = demo.respuestas(destino, 2026)
     assert len(r) == 3 and (destino / "demo.json").exists()
     assert "Hidrógeno Verde Z" in r[0]["texto"] and r[0]["en_calificacion"][0]["id"] == "999"
-    assert "D-127-2020" in r[1]["texto"]
+    assert "D-127-2020, con un programa de cumplimiento en ejecución" in r[1]["texto"]
+    abiertos = r[1]["texto"].split("Abiertos hoy:")[1].split(".")[0]
+    assert "F-001-2015" not in abiertos  # terminado: no va entre los abiertos aunque sea de la misma unidad
+    assert "Terminados: 1 " in r[1]["texto"] and "Multas registradas en SNIFA: 12,5 UTA." in r[1]["texto"]
     assert "NO₂ 4.2 ppbv" in r[2]["texto"] and "SO₂" in r[2]["texto"]
     fuentes = {f["id"] for f in json.loads((destino / "fuentes.json").read_text(encoding="utf-8"))}
     assert fuentes == {"seia", "sma", "sinca"}

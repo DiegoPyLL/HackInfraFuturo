@@ -21,6 +21,24 @@ DRIVE_IDS = {
     "Fiscalizaciones": "1KDhdZccB7Gg_wnieWrHlK6OJR28Pb4az",
 }
 URL_DRIVE = "https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t"
+# Estados de los procedimientos sancionatorios en castellano llano (mismo criterio que scripts/demo_mar.py)
+ESTADOS = {
+    "Terminado - Sanción": "terminado con sanción",
+    "Terminado - Absolución": "terminado con absolución",
+    "Terminado - PDC Satisfactorio": "terminado: la empresa cumplió un programa de cumplimiento, sin multa",
+    "Programa de Cumplimiento en ejecución": "con un programa de cumplimiento en ejecución",
+    "En curso": "en curso",
+    "Suspendido": "suspendido",
+}
+
+
+def estado_llano(estado: str) -> str:
+    return ESTADOS.get(estado, (estado or "").lower())
+
+
+def abierto(estado: str) -> bool:
+    """Un sancionatorio sigue abierto mientras no esté «Terminado - …»."""
+    return not (estado or "").startswith("Terminado")
 
 
 def normalizar(texto: str) -> str:
