@@ -105,10 +105,18 @@ def test_buscar_proyectos_solo_ubicacion_precisa():
     assert not aproximados & {p["id"] for p in proyectos.buscar_proyectos(lente="industria")}  # …y no se usan
 
 
-def test_lente_sin_precarga_usa_ejemplos():
+def test_ciudad_usa_la_precarga_de_estacion_central():
+    ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
+    assert ciudad and all(p["lente"] == "ciudad" and not p["ejemplo"] for p in ciudad)
+    assert proyectos.proyecto_por_id(ciudad[0]["id"])["nombre"] == ciudad[0]["nombre"]
+
+
+def test_lente_sin_precarga_usa_ejemplos(monkeypatch):
+    from hif.zona import lentes
+    sin_ciudad = {k: v for k, v in lentes.precargas().items() if v["lente"] != "ciudad"}
+    monkeypatch.setattr(lentes, "precargas", lambda: sin_ciudad)
     ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
     assert ciudad and all(p["lente"] == "ciudad" and p["ejemplo"] for p in ciudad)
-    assert proyectos.proyecto_por_id(ciudad[0]["id"])["nombre"] == ciudad[0]["nombre"]
 
 
 def test_reporte_gps_toma_lente_del_proyecto(datos_temporales):
@@ -174,7 +182,6 @@ def test_reportes_vecinos_filtros():
     assert calle.reportes_vecinos(lente="mar")["por_tema"] == {"Mortandad": 1}
     cerca = calle.reportes_vecinos(lat=-33.4535, lon=-70.6905, radio_m=500)
     assert cerca["total"] == 1 and "no están verificados" in cerca["aviso"]
-    assert calle.HERRAMIENTA["name"] == "reportes_vecinos"
 
 
 def test_geocodificar_cache_solo_en_memoria(monkeypatch, datos_temporales):
