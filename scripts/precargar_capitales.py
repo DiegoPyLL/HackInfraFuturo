@@ -15,10 +15,14 @@ Corre, por cada capital, los mismos scripts que las lentes de la demo, en tres c
 Un paso que falla no detiene a los demás: queda anotado y el resumen final lo lista. Un paso que ya salió bien no se
 repite (marca `<slug>.<paso>.ok` en la bitácora; --rehacer lo ignora). La bitácora de cada paso va a --bitacora
 (por defecto data/cache/capitales/, fuera del repo).
+
+Para dejarla corriendo sola (sin terminal ni sesión que la sostenga), con --log: escribe ahí el avance, ignora Ctrl+C
+y cada paso corre en su propia consola sin ventana, así que un Ctrl+C de otra consola no la corta.
 """
 from __future__ import annotations
 
 import argparse
+import signal
 import subprocess
 import sys
 import threading
@@ -37,6 +41,8 @@ RADIO_AIRE_KM = 10   # en la ciudad las estaciones de SINCA están cerca; 25 km 
 MAX_KM = 15          # una unidad SMA más lejos que esto del centro no ubica al proyecto (en ciudad, ~10)
 # overpass-api.de no respondía el 6-dic; maps.mail.ru sí (overpass.kumi.systems tenía la base caída)
 OVERPASS = "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+# En Windows, cada paso en su consola (sin ventana) y su grupo: un Ctrl+C de otra consola no lo corta.
+AISLADO = (subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if sys.platform == "win32" else 0
 
 
 def lente_base(slug: str) -> list[list[str]]:
@@ -71,7 +77,7 @@ def correr(slug: str, pasos: list[list[str]], bitacora: Path, fallas: list[str],
             continue
         t0 = time.time()
         with log.open("w", encoding="utf-8") as f:
-            r = subprocess.run(cmd, cwd=RAIZ, stdout=f, stderr=subprocess.STDOUT)
+            r = subprocess.run(cmd, cwd=RAIZ, stdout=f, stderr=subprocess.STDOUT, creationflags=AISLADO)
         estado = "ok" if r.returncode == 0 else f"FALLÓ ({r.returncode})"
         print(f"[{time.strftime('%H:%M')}] {slug} · {nombre}: {estado} en {time.time() - t0:.0f} s", flush=True)
         if not r.returncode:
@@ -89,7 +95,12 @@ def main() -> int:
     p.add_argument("--sin-capas", action="store_true", help="solo la lente base (sin Firecrawl ni capas)")
     p.add_argument("--overpass", default=OVERPASS, help="servidor Overpass para el mapa base sin red")
     p.add_argument("--bitacora", type=Path, default=RAIZ / "data" / "cache" / "capitales")
+    p.add_argument("--log", type=Path, help="escribir el avance en este archivo e ignorar Ctrl+C (para dejarla sola)")
     args = p.parse_args()
+    if args.log:
+        sys.stdout = sys.stderr = args.log.open("a", encoding="utf-8", buffering=1)
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        print(f"--- {time.strftime('%H:%M')}: corrida sola (--log), pid {__import__('os').getpid()}", flush=True)
     if desconocidas := [s for s in args.slugs if s not in CAPITALES]:
         p.error(f"no son capitales: {', '.join(desconocidas)}")
     slugs = args.slugs or list(CAPITALES)
@@ -112,7 +123,7 @@ def main() -> int:
     def carril_snifa() -> None:  # el lento: en cada ciudad espera su turno
         for s in slugs:
             listas[s].wait()
-            if base_entera(s):
+            if base_entera(s) and (args.rehacer or not (args.bitacora / f"{s}.snifa.ok").exists()):
                 with candados[s]:
                     correr(s, snifa(s), args.bitacora, fallas, args.rehacer)
 
