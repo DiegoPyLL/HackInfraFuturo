@@ -110,7 +110,7 @@ function iniciarMapa() {
 }
 
 function etiquetaProyecto(p) {
-  return [p.nombre, p.estado, p.ejemplo ? "ejemplo" : p.fuente].filter(Boolean).join(" · ");
+  return [p.nombre, p.estado_texto || p.estado, p.fuente].filter(Boolean).join(" · ");
 }
 
 function pintarProyectos() {

@@ -11,7 +11,7 @@ ficha {capas[]}, mapa {lat, lon, etiqueta, puntos[]} y accion {titulo, destinata
 ficha, mapa y acción solo si vienen: así el agente puede sumarlos de a poco sin tocar el front.
 
 Capa Calle de «Lo que viene» (issue #38), página /calle:
-  GET  /api/proyectos[?lente&lat&lon&radio_m&limite]   proyectos cercanos (buscar_proyectos, motor del #33)
+  GET  /api/proyectos?lat&lon[&lente&radio_m&limite]   proyectos ✔ cercanos (motor del #33, vía calle.proyectos_cercanos)
   GET  /api/reportes[?lat&lon&radio_m&lente&proyecto]   herramienta reportes_vecinos: reportes y resumen
   POST /api/reportes                multipart: audio o texto; lat+lon, direccion o proyecto; lente opcional
 El audio y la dirección no se guardan. En --demo no se llama a ElevenLabs: un audio sin texto recibe una
@@ -33,7 +33,7 @@ from starlette.staticfiles import StaticFiles
 
 from chatbot import demo, mapa
 from hif import calle
-from hif.proyectos import LENTES, buscar_proyectos
+from hif.calle import LENTES
 
 log = logging.getLogger("chatbot")
 STATIC = Path(__file__).parent / "static"
@@ -90,10 +90,12 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         if lente is not None and lente not in LENTES:
             return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
         q = request.query_params
-        limite = int(_numero(q.get("limite")) or LIMITE_PROYECTOS)
-        return JSONResponse({"proyectos": await run_in_threadpool(lambda: buscar_proyectos(
-            lat=_numero(q.get("lat")), lon=_numero(q.get("lon")), radio_m=_numero(q.get("radio_m")),
-            lente=lente, limite=max(1, min(limite, LIMITE_PROYECTOS))))})
+        lat, lon = _numero(q.get("lat")), _numero(q.get("lon"))
+        if lat is None or lon is None:
+            return JSONResponse({"error": "Falta lat y lon."}, status_code=400)
+        limite = max(1, min(int(_numero(q.get("limite")) or LIMITE_PROYECTOS), LIMITE_PROYECTOS))
+        cerca = await run_in_threadpool(calle.proyectos_cercanos, lat, lon, _numero(q.get("radio_m")), lente)
+        return JSONResponse({"proyectos": cerca[:limite]})
 
     async def listar_reportes(request: Request):
         q = request.query_params
