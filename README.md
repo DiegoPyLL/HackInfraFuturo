@@ -1,6 +1,8 @@
 # Lo que viene
 
 > *No voy a dejar que no ganar un premio apague mis ideas. Lo que busco es ganar en conocimiento y disfrutar esta experiencia.*
+>
+> — Rodrigo papi becker
 
 **¿Qué proyectos vienen cerca de mi casa y cómo cambia mi calidad de vida?**
 
