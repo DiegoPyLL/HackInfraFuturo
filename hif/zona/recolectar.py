@@ -21,6 +21,7 @@ from typing import Any
 import httpx
 
 from hif.http import ServiceError, json_or_raise
+from hif.zona import referencia as ref
 from hif.zona import territorio
 from hif.zona.tipos import Dato, Lugar
 
@@ -141,10 +142,15 @@ def _unicos(datos: list[Dato]) -> list[Dato]:
 
 # ---------- 1. ubicar ----------
 
-def geocodificar(texto: str) -> Lugar:
-    """Texto libre (dirección, sector o comuna) ▶ `Lugar` con comuna y región. La comuna sale de una búsqueda
-    inversa a nivel comunal: «Alto Jahuel» es un sector de Buin, no una comuna."""
-    resultados = _osm("/search", {"q": texto, "limit": 1, "countrycodes": "cl"})
+def _comuna_en(lat: float, lon: float, direccion: dict[str, Any]) -> str:
+    """Búsqueda inversa a nivel comunal: «Alto Jahuel» es un sector de Buin, no una comuna."""
+    inversa = _osm("/reverse", {"lat": lat, "lon": lon, "zoom": 10})
+    return (inversa or {}).get("name") or direccion.get("city") or direccion.get("town") or ""
+
+
+def _buscar(texto: str, **extra: Any) -> tuple[Lugar, dict[str, Any]]:
+    """Texto ▶ (`Lugar`, el resultado crudo de Nominatim, con su caja y, si se pidió, su polígono)."""
+    resultados = _osm("/search", {"q": texto, "limit": 1, "countrycodes": "cl", **extra})
     if not resultados:
         raise SinLugar(f"No encontramos «{texto}» en Chile. Prueba con calle y número, o con el nombre de la comuna.")
     r = resultados[0]
@@ -156,15 +162,77 @@ def geocodificar(texto: str) -> Lugar:
         alcance = "comuna"
     else:
         alcance = "sector"
-    comuna = r.get("name") if alcance == "comuna" else ""
-    if not comuna:
-        inversa = _osm("/reverse", {"lat": lat, "lon": lon, "zoom": 10})
-        comuna = (inversa or {}).get("name") or direccion.get("city") or direccion.get("town") or ""
+    comuna = (r.get("name") if alcance == "comuna" else "") or _comuna_en(lat, lon, direccion)
     nombre = r.get("name") or texto
     if alcance == "punto":
         nombre = " ".join(x for x in (direccion.get("road"), direccion.get("house_number")) if x) or nombre
     return Lugar(texto=texto, lat=lat, lon=lon, comuna=comuna, region=direccion.get("ISO3166-2-lvl4", ""),
-                 region_nombre=direccion.get("state", ""), nombre=nombre, alcance=alcance)
+                 region_nombre=direccion.get("state", ""), nombre=nombre, alcance=alcance), r
+
+
+def _referencia_cerca(referencia: str, base: dict[str, Any], nombre_base: str) -> dict[str, Any] | None:
+    """La referencia en la caja de la base y en su dirección («plaza, Buin»: Nominatim ignora una palabra tan común
+    si no va con una dirección); si no está, en lo que se ve desde la base. Nunca en todo Chile: «el aeropuerto» de
+    quien vive en Quilicura es el de Santiago, no el de Punta Arenas."""
+    q = ref.consulta(referencia)
+    candidatos = (_osm("/search", {"q": q, "limit": 5, "countrycodes": "cl",
+                                   "viewbox": ref.caja(base, ref.MARGEN_CERCANO_M), "bounded": 1}) or []) + \
+                 (_osm("/search", {"q": f"{q}, {nombre_base}", "limit": 5, "countrycodes": "cl"}) or [])
+    if elegido := ref.elegir(candidatos, referencia, base):
+        return elegido
+    amplia = _osm("/search", {"q": q, "limit": 5, "countrycodes": "cl",
+                              "viewbox": ref.caja(base, ref.MARGEN_AMPLIO_M), "bounded": 1})
+    return ref.elegir(amplia or [], referencia, base)
+
+
+def geocodificar(texto: str) -> Lugar:
+    """Texto libre (dirección, sector o comuna) ▶ `Lugar` con comuna y región.
+
+    Un lugar relativo («Quilicura cerca del aeropuerto») se resuelve en tres pasos (`hif.zona.referencia`): se ubica
+    la base con su polígono, se busca la referencia alrededor de la base y se elige el punto de búsqueda con un radio
+    que la alcanza."""
+    base_txt, relacion, referencia = ref.separar(texto)
+    if not referencia:
+        lugar = _buscar(base_txt)[0]
+        lugar.texto = texto
+        return lugar
+    if not base_txt:
+        if not ref.es_nombre_propio(referencia):
+            raise SinLugar(f"«{texto}» puede estar en cualquier parte de Chile. Dinos la comuna o el sector: por "
+                           f"ejemplo, «Quilicura, {relacion} {referencia}».")
+        lugar, crudo = _buscar(referencia)  # «cerca del Estadio Nacional»: la referencia es el lugar
+        nombre_ref = crudo.get("name") or referencia  # el estadio, no la avenida de su dirección
+        lugar.texto, lugar.nombre, lugar.alcance = texto, f"{relacion.capitalize()} {nombre_ref}", "sector"
+        lugar.radio, lugar.referencia = ref.RADIO_CERCA_M, nombre_ref
+        lugar.nota = f"Buscamos a menos de {_distancia_txt(ref.RADIO_CERCA_M)} de {nombre_ref}."
+        return lugar
+
+    base, crudo = _buscar(base_txt, polygon_geojson=1, polygon_threshold=0.001)
+    base.texto = texto
+    if base.alcance == "punto":  # una dirección ya es el punto: la referencia no lo mueve
+        return base
+    elegido = _referencia_cerca(referencia, crudo, base.nombre)
+    if elegido is None:
+        base.nota = (f"No encontramos «{referencia}» en {base.nombre} ni en sus alrededores: buscamos en todo "
+                     f"{base.nombre}.")
+        return base
+
+    centro_base, punto_ref = (base.lat, base.lon), (float(elegido["lat"]), float(elegido["lon"]))
+    nombre_ref = elegido.get("name") or referencia
+    centro, como = ref.punto_de_busqueda(centro_base, punto_ref, ref.poligonos(crudo.get("geojson")))
+    radio = ref.radio(centro, punto_ref)
+    lejos = _distancia_txt(ref.distancia_m(centro, punto_ref))
+    nota = {
+        "referencia": f"Buscamos a menos de {_distancia_txt(radio)} de {nombre_ref}, en {base.nombre}.",
+        "borde": f"{nombre_ref} queda fuera de {base.nombre}: buscamos en el lado de {base.nombre} más cercano, a "
+                 f"{lejos}, en un radio de {_distancia_txt(radio)}.",
+        "medio": f"Buscamos entre {base.nombre} y {nombre_ref} (a {lejos} de cada uno), en un radio de "
+                 f"{_distancia_txt(radio)}.",
+    }[como]
+    comuna = base.comuna if base.alcance == "comuna" and como != "medio" else _comuna_en(*centro, {})
+    return Lugar(texto=texto, lat=round(centro[0], 6), lon=round(centro[1], 6), comuna=comuna or base.comuna,
+                 region=base.region, region_nombre=base.region_nombre, nombre=f"{base.nombre}, {relacion} {nombre_ref}",
+                 alcance="sector", radio=radio, referencia=nombre_ref, nota=nota)
 
 
 # ---------- 2. norma ----------
