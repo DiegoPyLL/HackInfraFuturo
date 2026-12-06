@@ -54,7 +54,8 @@ def _herramientas() -> list[dict[str, Any]]:
         {
             "type": "client", "name": "anotar_hallazgo", "expects_response": True, "response_timeout_secs": 20,
             "description": ("Anota algo concreto que la persona declaró haber encontrado o vivido: una servidumbre en "
-                            "la escritura, una empresa que contamina, el aire, el agua, una obra, un riesgo. "
+                            "la escritura, una empresa que contamina, el aire, el agua, el alcantarillado, ruido, luz de noche, "
+                            "una obra, un riesgo (quebrada, tsunami, volcán), la seguridad. "
                             "Devuelve a quién acudir. Un hallazgo por llamada."),
             "parameters": {
                 "type": "object", "required": ["tipo", "descripcion"],

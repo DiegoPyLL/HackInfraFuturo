@@ -341,12 +341,39 @@ def buscar_proyectos(lente: str, lat: float, lon: float, radio: int = 0) -> dict
 def indicadores(lente: str, zona: str) -> dict[str, Any]:
     """Quality-of-life dashboard and scenarios for a commune. / Tablero de calidad de vida y escenarios de una comuna.
 
-    Rows: Aire, Agua, Verde y ecosistema, Servicios, Trabajo, Fiscalización, Riesgos. Every value has source and date;
-    missing data says «Sin dato» with a suggested transparency request (never «no hay»). Escenarios: hoy, con aprobados,
-    con en trámite, estándar y fuente.
+    Dimensions (one or more rows each): Aire, Agua, Verde y ecosistema, Servicios, Seguridad, Conectividad, Ruido y luz,
+    Calidad de vida urbana, Trabajo, Fiscalización, Riesgos. Every value has source and date; missing data says
+    «Sin dato» with a suggested transparency request (never «no hay»). Escenarios: hoy, con aprobados, con en trámite,
+    estándar y fuente.
     """
     from hif.zona import herramientas
     return _con_presupuesto(herramientas.indicadores, lente, zona)
+
+
+@servidor.tool()
+def comparar_comunas(comunas: list[str]) -> dict[str, Any]:
+    """Compare communes with an index built from official data, validated against the ICVU 2025. / Compara comunas.
+
+    For each commune: score 0–100 and rank among the 346 communes, percentile per dimension (servicios básicos,
+    seguridad, medio ambiente, salud y educación cercanas, conectividad digital), the raw value of each indicator
+    (Censo 2024, CEAD 2025, RETC 2025, SINIM, MINSAL, MINEDUC) and what is missing («faltan»). «validacion» says how
+    well the index orders the 99 ICVU communes (Spearman rho, mean score per ICVU level) and where they disagree.
+    The index does not measure jobs, income, business or housing, which the ICVU does.
+    """
+    from hif.zona import indice
+
+    def comparar():
+        filas = []
+        for nombre in comunas[:10]:
+            r = indice.de_comuna(nombre)
+            filas.append({"comuna": nombre, "sin_dato": True} if r is None else
+                         {k: v for k, v in r.items() if k != "valores"} | {
+                             "valores": {k: (round(v, 2) if isinstance(v, float) else v)
+                                         for k, v in r["valores"].items()}})
+        return {"comunas": filas, "indicadores": [{"id": i, "nombre": n, "dimension": d, "icvu": e}
+                                                  for i, n, d, _, e in indice.INDICADORES],
+                "validacion": indice.validar_icvu()}
+    return _con_presupuesto(comparar)
 
 
 @servidor.tool()
