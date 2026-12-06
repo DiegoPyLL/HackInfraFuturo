@@ -182,13 +182,15 @@ async function cargarReportes() {
   } catch { /* el mapa sigue sirviendo sin la lista */ }
 }
 
-function pintarResultado(r) {
-  const cerca = r.proyecto
-    ? `Lo asociamos a «${r.proyecto.nombre}», a unos ${r.proyecto.distancia_m} m.`
+function pintarResultado(r, conAudio) {
+  const cerca = r.proyecto && r.ubicacion === "proyecto"
+    ? `Lo asociamos a «${r.proyecto.nombre}», el proyecto que elegiste.`
+    : r.proyecto
+    ? `Lo asociamos a «${r.proyecto.nombre}», ${r.proyecto.distancia_m < 100 ? "a menos de 100 m" : `a unos ${r.proyecto.distancia_m} m`}.`
     : "No hay un proyecto registrado a menos de 1 km: queda en el mapa como reporte suelto.";
   const caja = el("div", { class: "tarjeta resultado" },
     el("p", { class: "tarjeta-titulo", text: "Reporte recibido. ¡Gracias!" }),
-    r.ejemplo ? el("div", { class: "advertencia", text: "Modo demo: si enviaste un audio, la transcripción es de ejemplo." }) : null,
+    r.ejemplo && conAudio ? el("div", { class: "advertencia", text: "Modo demo: la transcripción de tu audio es de ejemplo." }) : null,
     el("blockquote", { text: `«${r.texto}»` }),
     el("div", { class: "dato" },
       el("div", { class: "dato-fila" }, el("span", { class: "dato-nombre", text: "Territorio" }), el("span", { class: "dato-valor", text: NOMBRE_LENTE[r.lente] || r.lente }))),
@@ -198,7 +200,9 @@ function pintarResultado(r) {
       el("div", { class: "dato-fila" }, el("span", { class: "dato-nombre", text: "Gravedad" }),
         el("span", { class: `dato-valor gravedad-${r.gravedad}`, text: r.gravedad }))),
     r.motivo?.length ? el("p", { class: "dato-meta", text: `Por qué: dijiste «${r.motivo.join("», «")}».` }) : null,
-    el("p", { text: `${cerca} Ubicado según ${ETIQUETA_UBICACION[r.ubicacion] || "lo que indicaste"}; guardamos un punto aproximado (~100 m), no tu dirección.` }),
+    el("p", { text: r.ubicacion === "proyecto"
+      ? `${cerca} Guardamos un punto aproximado (~100 m).`
+      : `${cerca} Ubicado según ${ETIQUETA_UBICACION[r.ubicacion] || "lo que indicaste"}; guardamos un punto aproximado (~100 m), no tu dirección.` }),
     el("p", { class: "dato-meta", text: "El texto se guardó sin RUT, correos ni teléfonos. Tu audio no se guardó." }));
   $("#resultado").replaceChildren(caja);
   mapa?.setView([r.lat, r.lon], 16);
@@ -224,14 +228,17 @@ $("#form-reporte").addEventListener("submit", async (e) => {
   if (!coords && !direccion && !$("#proyecto").value) { estado.textContent = "Indica dónde es: tu ubicación, una dirección o el proyecto."; return; }
 
   boton.disabled = true;
-  estado.textContent = fd.has("audio") && !texto ? "Transcribiendo tu audio…" : "Enviando…";
+  const conAudio = fd.has("audio") && !texto; // con texto escrito, el audio no se transcribe
+  estado.textContent = conAudio ? "Transcribiendo tu audio…" : "Enviando…";
   try {
     const res = await fetch("/api/reportes", { method: "POST", body: fd });
     const datos = await res.json().catch(() => ({}));
     if (!res.ok) { estado.textContent = datos.error || "No pudimos guardar tu reporte."; return; }
     estado.textContent = "";
-    pintarResultado(datos);
+    pintarResultado(datos, conAudio);
+    const lente = lenteElegida(); // la persona sigue en el mismo territorio: no se resetea la lente
     $("#form-reporte").reset();
+    document.querySelector(`input[name="lente"][value="${lente}"]`).checked = true;
     grabacion = null; coords = null;
     cargarProyectos();
     escuchar.hidden = true;
