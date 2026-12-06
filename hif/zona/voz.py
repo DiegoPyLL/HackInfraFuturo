@@ -136,6 +136,26 @@ def _herramientas() -> list[dict[str, Any]]:
                 "type": "object", "required": ["lugar"],
                 "properties": {"lugar": {"type": "string", "description": "El lugar, como lo nombró la persona."}},
             }),
+        _herramienta(
+            "tomar_accion",
+            ("Ayuda a la persona a actuar sobre lo que encontró: reclamar, denunciar, pedir información, participar en "
+             "el SEIA o pedir una reunión. Sin `paso`, abre «Toma acción» en el panel y devuelve los pasos posibles "
+             "(a quién, por qué canal, en qué plazo). Con `paso`, abre ese paso con su carta lista y devuelve cómo "
+             "enviarla y qué falta completar. Con `detalles`, suma a la carta lo que contó la persona (qué, dónde, "
+             "desde cuándo). Nunca envía nada: la persona revisa y envía ella."),
+            {
+                "type": "object", "required": [],
+                "properties": {
+                    "lugar": {"type": "string", "description": "El lugar ya investigado. Vacío: el que se está mirando."},
+                    "paso": {"type": "string",
+                             "description": ("El paso que eligió la persona: su número en la lista que devolviste, o "
+                                             "en palabras («denunciar a la empresa», «pedir los datos del aire»).")},
+                    "detalles": {"type": "string",
+                                 "description": ("Lo que la persona contó para la carta, en sus palabras: qué pasa, dónde "
+                                                 "y desde cuándo. Sin nombre, RUT, correo ni teléfono: esos los escribe "
+                                                 "ella en la pantalla.")},
+                },
+            }),
     ]
 
 

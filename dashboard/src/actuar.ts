@@ -152,7 +152,7 @@ export function guardarDatos(d: DatosPersonales | null) {
 const o = (valor: string, marcador: string) => valor.trim() || `[${marcador}]`;
 
 /** La carta completa: encabezado, quién escribe, el borrador, los antecedentes con su fuente y la firma. */
-export function carta(p: Paso, d: DatosPersonales, comuna: string, fecha = hoyIso()): string {
+export function carta(p: Paso, d: DatosPersonales, comuna: string, fecha = hoyIso(), detalles = ""): string {
   const lineas = [
     `${comuna || "[ciudad]"}, ${fechaLarga(fecha)}`, "",
     "Señor(a)", p.destinatario, "Presente", "",
@@ -161,6 +161,7 @@ export function carta(p: Paso, d: DatosPersonales, comuna: string, fecha = hoyIs
       + `${comuna ? `, comuna de ${comuna}` : ""}, a usted respetuosamente digo:`, "",
     p.borrador,
   ];
+  if (detalles.trim()) lineas.push("", `Detalle de lo ocurrido: ${detalles.trim()}`);
   if (p.por_que.length) {
     lineas.push("", "Antecedentes:");
     p.por_que.forEach((x) => {
@@ -179,6 +180,77 @@ export function carta(p: Paso, d: DatosPersonales, comuna: string, fecha = hoyIs
 
 /** Corchetes que la persona todavía tiene que llenar. */
 export const pendientes = (texto: string) => [...new Set(texto.match(/\[[^\]]{2,60}\]/g) ?? [])];
+
+// ---------- AnIA: elegir un paso y contárselo ----------
+
+const TIPO_PALABRAS: Record<TipoPaso, string> = {
+  denuncia: "denunciar denuncia", reclamo: "reclamar reclamo queja", solicitud: "pedir solicitar preguntar informacion",
+  participacion: "opinar observar participar observacion", reunion: "reunion audiencia alcalde concejal",
+  prevencion: "evacuacion prepararse emergencia",
+};
+const palabras = (t: string) => new Set(
+  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9ñ]+/).filter((w) => w.length > 3));
+
+/** El paso que nombró la persona: su número en la lista, su id, o el que más palabras comparte. */
+export function elegirPaso(pasos: Paso[], dicho: string): Paso | undefined {
+  const t = dicho.trim();
+  const n = /^\D*(\d{1,2})\D*$/.exec(t);
+  if (n) return pasos[Number(n[1]) - 1];
+  const exacto = pasos.find((p) => p.id === t);
+  if (exacto) return exacto;
+  const buscadas = palabras(t);
+  let mejor: Paso | undefined;
+  let puntos = 0;
+  for (const p of pasos) {
+    const suyas = palabras(`${p.titulo} ${p.destinatario} ${p.canal.organismo} ${p.canal.modo} ${TIPO_PALABRAS[p.tipo]}`);
+    const comunes = [...buscadas].filter((w) => suyas.has(w)).length;
+    if (comunes > puntos) [mejor, puntos] = [p, comunes];
+  }
+  return mejor;
+}
+
+const plazoCorto = (p: Paso) => (p.canal.plazo?.dias ? `responden en ${p.canal.plazo.dias} días hábiles` : "sin plazo legal fijo");
+
+/** La lista de pasos, como la recibe AnIA para ofrecerlos. */
+export function textoPasosAgente(plan: PlanAccion, lugar: string): string {
+  const lineas = [`Abrí «Toma acción» de ${lugar} en el panel. Pasos posibles, en orden:`];
+  plan.pasos.forEach((p, i) => lineas.push(`${i + 1}. ${p.titulo} → ${p.destinatario} (${p.canal.modo}; ${plazoCorto(p)})`
+    + `${p.por_que[0] ? `. Por qué: ${p.por_que[0].texto}${p.por_que[0].verificado ? "" : " (lo declaró la persona, no verificado)"}` : ""}`));
+  lineas.push("Cuéntale las dos o tres primeras en una frase cada una y pregúntale cuál quiere. Cuando elija, llama a "
+    + "tomar_accion con ese paso.");
+  return lineas.join("\n");
+}
+
+/** Un paso elegido: ante quién, cómo, en qué plazo y qué falta completar (sin pedir datos personales). */
+export function textoPasoAgente(p: Paso, carta: string, conDetalles: boolean): string {
+  const faltan = pendientes(carta);
+  const personales = faltan.filter((x) => x.startsWith("[tu "));
+  const otros = faltan.filter((x) => !x.startsWith("[tu "));
+  const c = p.canal;
+  const lineas = [`Abrí en el panel el paso «${p.titulo}», ante ${p.destinatario}.`,
+                  `Canal: ${c.modo}${c.web ? ` (${c.web.etiqueta})` : ""}${c.telefono ? `; teléfono ${c.telefono.texto}` : ""}`
+                    + `${c.presencial ? `; en persona: ${c.presencial.replace(/\.$/, "")}` : ""}.`];
+  if (c.plazo) lineas.push(`Plazo: ${c.plazo.texto}`);
+  if (c.si_no_responden) lineas.push(`Si no responden: ${c.si_no_responden.texto}`);
+  if (p.nota) lineas.push(`Ojo: ${p.nota}`);
+  if (!p.borrador) {
+    lineas.push(`No lleva carta. Pasos: ${(c.como ?? []).join(" ")}`);
+  } else {
+    lineas.push(conDetalles ? "Sumé lo que contó la persona a la carta." : "La carta está lista en el panel.");
+    if (otros.length && !conDetalles) {
+      lineas.push(`Para que la carta tenga fuerza falta: ${otros.join(", ")}. Pregúntale una cosa a la vez y vuelve a llamar `
+        + "a tomar_accion con el mismo paso y lo que te cuente en detalles.");
+    } else if (otros.length) {
+      lineas.push(`En la carta quedan corchetes (${otros.join(", ")}). No le preguntes lo que ya contó: ella los completa o `
+        + "los borra en la pantalla. Pregunta solo lo que falte de verdad, por ejemplo si tiene fotos o videos para adjuntar.");
+    }
+    if (personales.length) lineas.push("Sus datos personales (nombre, RUT, dirección, correo) los escribe ella en «Tus datos», "
+      + "en la pantalla: no se los pidas.");
+    lineas.push("Ella revisa la carta y la envía con el botón del panel; tú no envías nada. Al enviarla, que toque «Ya lo "
+      + "envié» para que le avisemos cuando venza el plazo.");
+  }
+  return lineas.join("\n");
+}
 
 export function mailto(para: string, asunto: string, cuerpo: string): string {
   return `mailto:${encodeURIComponent(para)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;

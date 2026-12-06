@@ -2,7 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type
 import { useAgente, type Agente } from "./agente";
 import { comparar, mapaConfig, salud as pedirSalud } from "./api";
 import { AclaracionVista } from "./componentes/Acciones";
-import { Actuar } from "./componentes/Actuar";
+import { Actuar, type PedidoAccion } from "./componentes/Actuar";
+import { carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, textoPasoAgente, textoPasosAgente } from "./actuar";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas } from "./componentes/ControlCapas";
@@ -85,6 +86,8 @@ export function App() {
   const [idsConjunto, setIdsConjunto] = useState<string[]>();
   const [resumen, setResumen] = useState<ResumenConjunto>();
   const pedido = useRef<AbortController | null>(null);
+  // lo que AnIA abrió en «Toma acción» con tomar_accion (un paso y lo que contó la persona para la carta)
+  const [pedidoAccion, setPedidoAccion] = useState<PedidoAccion>();
 
   useEffect(() => {
     pedirSalud().then(setSalud).catch(() => setSinApi(true));
@@ -103,7 +106,9 @@ export function App() {
     const ok = conReporte(final);
     if (ag?.conversando) {
       ag.avisar({
-        clave: x.id, titulo: `Terminó la investigación #${x.n}: ${lugar}.`, texto: textoAgente(c, final), ok, inv: x.id,
+        clave: x.id, titulo: `Terminó la investigación #${x.n}: ${lugar}.`, ok, inv: x.id,
+        texto: textoAgente(c, final) + (ok ? "\nPara actuar: hay pasos listos en «Toma acción» (reclamar, denunciar, pedir "
+          + "información o participar, con la carta escrita). Ofrécelos y, si quiere, usa tomar_accion." : ""),
         etiqueta: ok ? `${lugar} listo` : `${lugar}: ${final.aclaracion?.bloquea ? "falta un dato" : final.fuera ? "fuera de alcance" : "no se pudo terminar"}`,
       });
     }
@@ -188,6 +193,23 @@ export function App() {
       if (!x) return `No encuentro «${texto}» entre los lugares de esta conversación (${resumenLugares() || "todavía ninguno"}). Para revisarlo, usa investigar.`;
       enfocarLugar(x.id);
       return `Listo: el mapa y el panel muestran ${etiquetaLugar(x)} (#${x.n}, ${estadoLugar(x)}).`;
+    },
+    onAccion: async ({ lugar, paso, detalles }) => {
+      const lista = inv.actual();
+      const x = (lugar ? lista.find((y) => mismoLugar(lugar, y)) : undefined)
+        ?? lista.find((y) => y.id === inv.foco && conReporte(y.s)) ?? [...lista].reverse().find((y) => conReporte(y.s));
+      if (!x) {
+        return lugar ? `No encuentro «${lugar}» entre los lugares de esta conversación (${resumenLugares() || "ninguno"}). `
+          + "Para actuar primero hay que investigarlo." : "Todavía no hay un reporte listo: primero hay que investigar un lugar.";
+      }
+      if (!conReporte(x.s)) return `${etiquetaLugar(x)} todavía se está revisando; los pasos aparecen cuando termine.`;
+      enfocarLugar(x.id);
+      const plan = await pedirPlan(cuerpoPlan(x.s, hallazgosDe(x, vivo.current.agente?.hallazgos ?? [], lista)));
+      const elegido = paso ? elegirPaso(plan.pasos, paso) : undefined;
+      setPedidoAccion({ inv: x.id, paso: elegido?.id ?? "", detalles: elegido ? detalles : "", n: Date.now() });
+      if (paso && !elegido) return `No encontré «${paso}» entre los pasos.\n${textoPasosAgente(plan, etiquetaLugar(x))}`;
+      if (!elegido) return textoPasosAgente(plan, etiquetaLugar(x));
+      return textoPasoAgente(elegido, carta(elegido, leerDatos(), x.s.lugar?.comuna ?? "", hoyIso(), detalles), !!detalles);
     },
     resumenLugares,
     // AnIA empieza a contar un lugar: el globo va ahí (salvo que la persona esté mirando el reporte conjunto)
@@ -416,7 +438,8 @@ export function App() {
                   )}
                   {/* después de todo el informe: qué hacer, ante quién y en qué plazo (las acciones de la lente van aquí) */}
                   {listoReporte && actual && (
-                    <Actuar key={actual.id} s={s} hallazgos={hallazgosActual} pregunta={condensado.pregunta} />
+                    <Actuar key={actual.id} s={s} hallazgos={hallazgosActual} pregunta={condensado.pregunta}
+                            pedido={pedidoAccion?.inv === actual.id ? pedidoAccion : undefined} />
                   )}
                 </>
               )}
