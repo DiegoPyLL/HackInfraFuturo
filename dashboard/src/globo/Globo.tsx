@@ -18,6 +18,7 @@ import type {
 } from "../tipos";
 import { configurarControles, duracion } from "./camara";
 import { colorNorma, principal } from "./colores";
+import { ordenarEtiquetas } from "./etiquetas";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
 
@@ -682,6 +683,21 @@ export default function Globo(props: Props) {
   }, [viewer, featuresComunas]);
   const comunaPorCut = useMemo(() => new Map((featuresComunas ?? []).map((f) => [f.properties.cut, f.properties])),
                                [featuresComunas]);
+
+  // ---------- etiquetas que no se pisan: si dos chocan en pantalla, se ve la de más prioridad ----------
+  useEffect(() => {
+    if (!viewer) return;
+    let antes = 0;
+    let pendiente = 0;
+    const ordenar = () => { if (!viewer.isDestroyed() && ordenarEtiquetas(viewer)) viewer.scene.requestRender(); };
+    const quitar = viewer.scene.postRender.addEventListener(() => {
+      const ahora = performance.now();
+      if (ahora - antes >= 150) { antes = ahora; ordenar(); return; }
+      // la cámara se detuvo dentro de la ventana: un último ajuste para que no queden pisadas al final
+      if (!pendiente) pendiente = window.setTimeout(() => { pendiente = 0; antes = performance.now(); ordenar(); }, 160);
+    });
+    return () => { quitar(); window.clearTimeout(pendiente); };
+  }, [viewer]);
 
   // ---------- marcar desde el panel ----------
   useEffect(() => {
