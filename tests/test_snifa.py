@@ -118,7 +118,7 @@ def test_enriquecer_suma_los_hechos_y_la_demo_los_cuenta(tmp_path):
     texto = demo.que_incumplieron(res["promesa_vs_historial"])
     assert "la SMA consideró 2 hechos (1 gravísimo y 1 leve); 2 incumplen una RCA" in texto
     assert "Ces Punta Redonda (Rna 102833) (D-103-2018, gravísimo, incumple las RCA 2040/2001 y 539/2011, " \
-           "multa de 8.909 UTA, pagada)" in texto
+           "multa de 8.909 UTA por este hecho (8.914 UTA en total), pagada)" in texto
     assert "escape masivo ejemplares desde el Centro»" in texto and "correntometría" not in texto
     assert "snifa_fichas" in demo.cumplen(res)["fuentes"]
 
