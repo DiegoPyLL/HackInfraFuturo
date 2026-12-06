@@ -10,7 +10,7 @@ import statistics
 from datetime import date
 from pathlib import Path
 
-from hif.lentes import censo, relaves, seia, sinca, sma
+from hif.lentes import censo, dga, relaves, seia, sinca, sma
 
 
 
@@ -177,4 +177,12 @@ def escribir_relaves(destino: Path, datos: dict) -> dict:
                                                                         if k not in ("lat", "lon", "certeza")},
                 "certeza_ubicacion": "✔", "origen_ubicacion": "Catastro de relaves 2026 (WGS84)"}))
     ruta_geo.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
+    return r
+
+
+def escribir_agua(destino: Path, derechos: list[dict]) -> dict:
+    """agua.json (DGA) + resumen["agua"] (con las desaladoras del SEIA) + fuente."""
+    proyectos = json.loads((destino / "seia_proyectos.json").read_text(encoding="utf-8"))
+    r = dga.resumen(derechos, proyectos)
+    agregar(destino, "dga", dga.FUENTE, "agua.json", derechos, "agua", r, len(derechos))
     return r

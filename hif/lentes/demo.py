@@ -1,4 +1,4 @@
-"""Respuestas precalculadas a las 3 preguntas de la demo de una lente (#35, #36, #34), solo con los datos precargados.
+"""Respuestas precalculadas a las 3 preguntas de la demo (y la del agua, si hay datos de la DGA) de una lente (#35, #36, #34), solo con los datos precargados.
 
 No usan modelo: el chat las muestra tal cual o se las pasa al agente como contexto. Regla de «Lo que viene»:
 nunca «va a empeorar»; siempre valores, norma y fuente.
@@ -15,6 +15,7 @@ PREGUNTAS = (
     "¿Esas empresas cumplen lo que prometieron?",
     "¿Cómo está el aire y qué cambia con lo que viene?",
 )
+PREGUNTA_AGUA = "¿Y el agua? ¿Quién la usa?"
 
 
 def _anio(fecha: str | None) -> str:
@@ -108,6 +109,30 @@ def aire(res: dict, en_calificacion: list[dict], anio_actual: int) -> dict:
     return {"texto": texto, "estaciones": a["estaciones"], "advertencia": a["advertencia"], "fuentes": ["sinca"]}
 
 
+NATURALEZA = {"subterranea": "subterránea", "superficial": "superficial"}
+
+
+def agua(res: dict) -> dict:
+    a = res["agua"]
+    l_s = lambda v: f"{v:,.1f} l/s".replace(",", "X").replace(".", ",").replace("X", ".")  # noqa: E731
+    texto = f"La DGA registra {a['derechos']} derechos de agua concedidos en {res['comuna']}"
+    if a["derechos"]:
+        texto += (f", por {l_s(a['caudal_total_l_s'])} en total ("
+                  + ", ".join(f"{NATURALEZA.get(k.lower(), k.lower())}: {l_s(v)}"
+                              for k, v in a["por_naturaleza_l_s"].items()) + "). "
+                  + "Quienes más tienen: " + "; ".join(f"{t['titular'].title()} ({l_s(t['caudal_l_s'])})"
+                                                      for t in a["titulares_l_s"][:3]) + ".")
+    else:
+        texto += "."
+    aprobadas = sorted((d for d in a["desaladoras_seia"] if d["estado"] == "Aprobado"),
+                       key=lambda d: _anio(d["fecha_presentacion"]), reverse=True)  # las más recientes primero
+    if a["desaladoras_seia"]:
+        texto += (f" El agua de mar no requiere derechos de la DGA: en el SEIA hay {len(a['desaladoras_seia'])} "
+                  f"proyectos de desalación ({len(aprobadas)} aprobados); los más recientes: "
+                  + "; ".join(d["nombre"] for d in aprobadas[:3]) + ".")
+    return {"texto": texto, "agua": a, "fuentes": ["dga", "seia"]}
+
+
 def respuestas(destino: Path, anio_actual: int) -> list[dict]:
     res = json.loads((destino / "resumen.json").read_text(encoding="utf-8"))
     proyectos = json.loads((destino / "seia_proyectos.json").read_text(encoding="utf-8"))
@@ -115,6 +140,8 @@ def respuestas(destino: Path, anio_actual: int) -> list[dict]:
     salida = [{"pregunta": PREGUNTAS[0].format(comuna=res["comuna"])} | viene,
               {"pregunta": PREGUNTAS[1]} | cumplen(res),
               {"pregunta": PREGUNTAS[2]} | aire(res, viene["en_calificacion"], anio_actual)]
+    if res.get("agua"):
+        salida.append({"pregunta": PREGUNTA_AGUA} | agua(res))
     if res.get("censo", {}).get("poblacion"):
         c = res["censo"]
         salida[0]["texto"] = (f"{res['comuna']} tiene {c['poblacion']:,} habitantes (Censo 2024). ".replace(",", ".")
