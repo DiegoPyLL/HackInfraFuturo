@@ -164,17 +164,19 @@ def escribir_relaves(destino: Path, datos: dict) -> dict:
     """relaves.json (SERNAGEOMIN) + resumen["relaves"] + fuente, y los depósitos como puntos en proyectos.geojson."""
     r = {"en_comuna": datos["en_comuna"], "cercanos": len(datos["depositos"]) - datos["en_comuna"],
          "radio_km": datos["radio_km"], "por_estado": datos["por_estado"],
-         "depositos": [{k: d[k] for k in ("instalacion", "empresa", "tipo", "estado", "comuna", "en_comuna",
+         "depositos": [{k: d[k] for k in ("instalacion", "empresa", "tipo_deposito", "estado", "comuna", "en_comuna",
                                           "tonelaje_autorizado_t")} for d in datos["depositos"]]}
     agregar(destino, "relaves", relaves.FUENTE, "relaves.json", datos, "relaves", r, len(datos["depositos"]))
     ruta_geo = destino / "proyectos.geojson"
     geo = json.loads(ruta_geo.read_text(encoding="utf-8"))
-    geo["features"] = [f for f in geo["features"] if f["properties"]["tipo"] != "deposito_relaves"]
+    # Fuera los depósitos de una lectura anterior (también los de antes del arreglo, cuyo «tipo» era el del catastro)
+    geo["features"] = [f for f in geo["features"] if f["properties"]["tipo"] != "deposito_relaves"
+                       and not str(f["properties"].get("origen_ubicacion", "")).startswith("Catastro de relaves")]
     for d in datos["depositos"]:
         if d["lat"] and d["lon"]:
             geo["features"].append(_punto(d["lon"], d["lat"], {
-                "tipo": "deposito_relaves", "nombre": d["instalacion"], **{k: v for k, v in d.items()
-                                                                        if k not in ("lat", "lon", "certeza")},
+                "nombre": d["instalacion"], **{k: v for k, v in d.items() if k not in ("lat", "lon", "certeza")},
+                "tipo": "deposito_relaves",  # después del resto: no lo pisa el tipo de depósito del catastro
                 "certeza_ubicacion": "✔", "origen_ubicacion": "Catastro de relaves 2026 (WGS84)"}))
     ruta_geo.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
     return r
