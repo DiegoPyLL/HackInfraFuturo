@@ -77,15 +77,15 @@ export function PromesaVista({ items, onMarcar }: { items: Promesa[]; onMarcar: 
                 <div>
                   <h5>Prometió</h5>
                   {u.compromiso_rca.length ? (
-                    <ul>{u.compromiso_rca.map((r) => <li key={r.descripcion}><a href={r.url} target="_blank" rel="noreferrer">{r.descripcion}</a></li>)}</ul>
+                    <ul>{u.compromiso_rca.map((r, i) => <li key={`${r.descripcion}-${i}`}><a href={r.url} target="_blank" rel="noreferrer">{r.descripcion}</a></li>)}</ul>
                   ) : <p className="sin-dato">Sin RCA asociada en la SMA</p>}
                 </div>
                 <div>
                   <h5>Historial</h5>
                   <p>{miles(u.fiscalizaciones)} fiscalizaciones{u.multa_total_uta ? ` · multas por ${miles(u.multa_total_uta, 1)} UTA` : ""}</p>
                   <ul>
-                    {u.sanciones.map((s) => (
-                      <li key={s.expediente}>
+                    {u.sanciones.map((s, i) => (
+                      <li key={`${s.expediente}-${i}`}>
                         <a href={s.url} target="_blank" rel="noreferrer">{s.expediente}</a> · {s.estado}
                         {s.multa_uta ? ` · ${miles(s.multa_uta, 1)} UTA` : ""}{s.inicio ? ` · desde ${fechaCorta(s.inicio)}` : ""}
                       </li>
