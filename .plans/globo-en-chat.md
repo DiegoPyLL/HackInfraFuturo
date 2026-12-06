@@ -11,11 +11,22 @@ Que la página de la demo (el chat, `python -m chatbot.servidor`) muestre el glo
 
 ## Pasos
 
-- [ ] Dashboard con base configurable: `api.ts` y `main.tsx` usan `import.meta.env.BASE_URL` (en desarrollo sigue siendo `/`). Script `build:globo` = `vite build --base /globo/ --outDir dist-globo`.
-- [ ] `chatbot/servidor.py`: `Mount("/globo", …)` con las rutas de `hif.zona.api.app` + `StaticFiles(dashboard/dist-globo, html=True)`. Sin compilar, `/globo/` explica cómo compilar.
-- [ ] Botón: el servidor agrega `enlaces[]` a la respuesta de Mejillones, y `app.js` los dibuja (función `piezaEnlaces`).
-- [ ] Compilar (`cd dashboard && npx pnpm install && npx pnpm build:globo`) y probar `/globo` y la API de afectación.
-- [ ] Prueba `tests/test_globo.py`.
+- [x] Dashboard con base configurable: `api.ts` y `main.tsx` usan `import.meta.env.BASE_URL` (en desarrollo sigue siendo `/`). Script `build:globo` = `vite build --base /globo/ --outDir dist-globo`.
+- [x] `chatbot/servidor.py`: `Mount("/globo", …)` con las rutas de `hif.zona.api.app` + `StaticFiles(dashboard/dist-globo, html=True)`. Sin compilar, `/globo/` explica cómo compilar.
+- [x] Botón: el servidor agrega `enlaces[]` a la respuesta de Mejillones, y `app.js` los dibuja (función `piezaEnlaces`).
+- [x] Compilar (`cd dashboard && npx pnpm install && npx pnpm build:globo`) y probar `/globo` y la API de afectación.
+- [x] Prueba `tests/test_globo.py`.
+
+## Resultado (6-dic, ~01:00)
+
+- Funciona de punta a punta en : el chat de Mejillones muestra «Ver más → Ver la afectación del aire en 3D»;  carga el globo con la consulta ya escrita;  devuelve 60 fuentes emisoras (31 hoy) y el viento de Open-Meteo.
+- : 260 pruebas pasan (4 nuevas en ).
+- **Arreglos de paso:**
+  -  (solo Windows) en  y : sin ella,  () botaba el servidor al arrancar en Windows. Instalar con  o .
+  - La base  va en  (), porque Git Bash convierte  en una ruta de disco.
+-  cambia al compilar y está versionado: **no commitearlo** ().
+- La pluma aparece cuando termina la investigación; el recolector de Firecrawl (plan regulador en la web municipal) es el más lento. Con  se apaga.
+- **Sin subir:** los commits están solo en local, en la rama . Para subir:  y abrir un PR a .
 
 ## Cuidado: otros frentes en los mismos archivos
 
