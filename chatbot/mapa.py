@@ -36,6 +36,7 @@ LENTES = {
     "estacion-central": {"caso": "ciudad", "titulo": "Estación Central", "lat": -33.4535, "lon": -70.6905, "zoom": 15},
     "mejillones": {"caso": "industria", "titulo": "Mejillones", "lat": -23.0910, "lon": -70.4114, "zoom": 12},
     "calbuco": {"caso": "mar", "titulo": "Calbuco", "lat": -41.7730, "lon": -73.1300, "zoom": 12},
+    "colina": {"caso": "industria", "titulo": "Colina", "lat": -33.2900, "lon": -70.7000, "zoom": 12},  # data centers (#79)
 }
 DATOS_LENTES = config.ROOT / "data" / "lentes"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -52,6 +53,9 @@ _DEMO = [
     {"claves": ("calbuco",),
      "lugar": {"lat": -41.7730, "lon": -73.1300, "direccion": "Calbuco, Los Lagos (ejemplo)",
                "comuna": "Calbuco", "region": "Los Lagos", "precision": "APPROXIMATE", "place_id": ""}},
+    {"claves": ("colina", "chicureo"),
+     "lugar": {"lat": -33.2900, "lon": -70.7000, "direccion": "Colina, Región Metropolitana (ejemplo)",
+               "comuna": "Colina", "region": "Región Metropolitana", "precision": "APPROXIMATE", "place_id": ""}},
 ]
 
 
