@@ -158,12 +158,26 @@ def metadatos(slug: str, caja: tuple[float, float, float, float], dga: list[dict
             "normas": NORMAS}
 
 
-def caja_de(base: dict[str, Any] | None, centro: tuple[float, float] | None, margen: float) -> tuple[float, ...]:
-    """La caja de `base.geojson` (o ±0,2° del centro) agrandada en `margen` grados."""
+def caja_de(base: dict[str, Any] | None, centro: tuple[float, float] | None, margen: float,
+            puntos: list[tuple[float, float]] | None = None) -> tuple[float, ...]:
+    """La caja de `base.geojson`; si no hay, la de las unidades SMA de la comuna (percentiles 5 a 95, para dejar fuera
+    las mal ubicadas); si tampoco, ±0,2° del centro. Agrandada en `margen` grados."""
     if base and base.get("bbox"):
         x0, y0, x1, y1 = base["bbox"]
+    elif puntos and len(puntos) >= 10:
+        la, lo = sorted(p[0] for p in puntos), sorted(p[1] for p in puntos)
+        i, j = len(la) // 20, len(la) - 1 - len(la) // 20
+        x0, y0, x1, y1 = lo[i], la[i], lo[j], la[j]
     elif centro:
         x0, y0, x1, y1 = centro[1] - 0.2, centro[0] - 0.2, centro[1] + 0.2, centro[0] + 0.2
     else:
         raise ValueError("Sin caja: la lente no tiene base.geojson ni centroide")
     return (round(x0 - margen, 4), round(y0 - margen, 4), round(x1 + margen, 4), round(y1 + margen, 4))
+
+
+def puntos_sma(destino: Path) -> list[tuple[float, float]]:
+    """(lat, lon) de las unidades SMA precargadas de la lente, para la caja cuando no hay base.geojson."""
+    ruta = destino / "sma_unidades.json"
+    if not ruta.is_file():
+        return []
+    return [(u["lat"], u["lon"]) for u in json.loads(ruta.read_text(encoding="utf-8")) if u.get("lat") and u.get("lon")]

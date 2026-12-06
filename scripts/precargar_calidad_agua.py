@@ -50,7 +50,7 @@ def main() -> int:
         resumen = json.loads((destino / "resumen.json").read_text(encoding="utf-8"))
         base = destino / "base.geojson"
         caja = ca.caja_de(json.loads(base.read_text(encoding="utf-8")) if base.is_file() else None,
-                          resumen.get("centroide"), args.margen)
+                          resumen.get("centroide"), args.margen, puntos=ca.puntos_sma(destino))
         dga = ca.estaciones_dga(ca.consultar_dga(caja))
         poal = _poal(slug, args.cache)
         geo = {"type": "FeatureCollection", "metadatos": ca.metadatos(slug, caja, dga, poal, hoy),

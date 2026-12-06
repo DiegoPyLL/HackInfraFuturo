@@ -48,7 +48,7 @@ def test_historial_dice_rca_fiscalizaciones_y_sanciones():
 
 
 def test_capa_alcantarillado_de_colina_trae_sus_plantas_con_historial():
-    capa, = alcantarillado.capas(zona("colina"))
+    capa = alcantarillado.capas(zona("colina"))[0]
     assert capa["id"] == "alcantarillado" and capa["visible"] is False and capa["fuente"].startswith("SMA")
     props = _por_id(capa)
     assert len(props) == 6 and {p["tipo"] for p in props.values()} == {"planta_aguas_servidas"}
@@ -71,7 +71,7 @@ def test_capa_alcantarillado_mar_e_industria():
 
 
 def test_sin_plantas_la_capa_lo_dice_y_sin_precarga_no_hay_capa():
-    capa, = alcantarillado.capas(zona("estacion-central"))
+    capa = alcantarillado.capas(zona("estacion-central"))[0]
     assert capa["total"] == 0 and "no registra plantas" in capa["nota"]
     assert alcantarillado.capas(Zona(slug="", comuna="Ñuñoa", lente="ciudad")) == []
 
@@ -82,6 +82,23 @@ def test_radio_filtra_las_plantas():
     ids = set(_por_id(alcantarillado.capas(cerca)[0]))
     assert "alcantarillado:9173" in ids  # Pan de Azúcar, en el punto
     assert "alcantarillado:18238" not in ids  # Reina Norte, a 11 km
+
+
+def test_territorio_operacional_con_cobertura_de_la_localidad():
+    plantas, territorio = alcantarillado.capas(zona("calbuco"))
+    assert territorio["id"] == "alcantarillado_territorio" and territorio["certeza"] == "aproximado"
+    assert territorio["visible"] is False and territorio["fuente"].startswith("SISS")
+    calbuco = _por_id(territorio)["siss:31"]
+    assert calbuco["nombre"] == "Calbuco (Suralis)" and calbuco["certeza"] == "≈" and calbuco["fecha"] == "2024-12-31"
+    assert "alcantarillado 82,1 % (635 inmuebles sin conectar)" in calbuco["detalle"]
+    assert "Servicios Sanitarios Rurales (Ley 20.998)" in territorio["nota"] and "red concesionada" in territorio["nota"]
+    sin = _por_id(alcantarillado.capas(zona("estacion-central"))[1])["siss:80"]  # COSSBO no informó 2024
+    assert "sin cobertura 2024" in sin["detalle"]
+
+
+def test_porcentaje_no_promete_el_cien():
+    assert alcantarillado._pct(0.9995) == "99,9 %" and alcantarillado._pct(1.0) == "100 %"
+    assert alcantarillado._pct(None) == "?"
 
 
 # ---------- #106 calidad del agua ----------
@@ -161,6 +178,6 @@ def test_precarga_trae_sus_metadatos_de_fuente():
 def test_las_capas_y_la_celda_llegan_a_las_herramientas():
     m = herramientas.buscar_proyectos("industria", -33.2784, -70.6970, comuna="Colina", permisos=[])
     ids = {c["id"] for c in m["capas"]}
-    assert {"alcantarillado", "calidad_agua"} <= ids
+    assert {"alcantarillado", "alcantarillado_territorio", "calidad_agua"} <= ids
     t = herramientas.indicadores("industria", "Colina")
     assert any(c["indicador"] == "Calidad del agua (DGA)" and c["dimension"] == "agua" for c in t["tablero"])

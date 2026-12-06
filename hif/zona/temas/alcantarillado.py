@@ -1,14 +1,18 @@
 """Alcantarillado (#107): dónde se tratan y se descargan las aguas servidas de la zona.
 
-Capa del globo con las plantas de tratamiento de aguas servidas y los emisarios submarinos que la SMA registra como
-unidades fiscalizables (`data/lentes/<slug>/sma_unidades.json`, ya precargado: funciona sin red), cada una con su
-historial: RCA, fiscalizaciones y procedimientos sancionatorios.
+Dos capas del globo, sin red:
+- `alcantarillado`: las plantas de tratamiento de aguas servidas y los emisarios submarinos que la SMA registra como
+  unidades fiscalizables (`data/lentes/<slug>/sma_unidades.json`), cada una con su historial: RCA, fiscalizaciones y
+  procedimientos sancionatorios.
+- `alcantarillado_territorio`: el territorio operacional de cada sanitaria (SISS), con la cobertura 2024 de su
+  localidad (`territorio_sanitario.geojson`, de `scripts/precargar_territorio_sanitario.py`). Certeza ≈.
 
 No suma celdas: la cobertura de alcantarillado (Censo 2024) y el territorio operacional de la sanitaria (SISS) ya
 están en el tablero desde `hif/zona/peritaje.py` (#119).
 """
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -20,7 +24,8 @@ from hif.zona.temas import Zona
 AGUAS_SERVIDAS = re.compile(r"aguas servidas|\bptas\b", re.I)
 EMISARIO = re.compile(r"emisario", re.I)
 MAX_KM = 60  # como hif/lentes/precarga.MAX_KM_UNIDAD: una unidad más lejos del centro de la comuna está mal ubicada
-COLOR = {"planta_aguas_servidas": "#1f6fb2", "emisario": "#7b4fa6"}
+COLOR = {"planta_aguas_servidas": "#1f6fb2", "emisario": "#7b4fa6", "territorio": "#9cc3e6"}
+ARCHIVO_TERRITORIO = "territorio_sanitario.geojson"  # scripts/precargar_territorio_sanitario.py
 
 
 def tipo(u: dict[str, Any]) -> str | None:
@@ -118,4 +123,47 @@ def capas(z: Zona) -> list[dict[str, Any]]:
         nota = (f"La SMA no registra plantas de tratamiento de aguas servidas ni emisarios en {z.comuna}: las aguas "
                 f"servidas de la comuna pueden tratarse en otra.")
     return [h._capa("alcantarillado", "Aguas servidas: plantas de tratamiento y emisarios", "planta_aguas_servidas",
-                    h.SMA, fecha, feats, visible=False, nota=nota, color=COLOR["planta_aguas_servidas"])]
+                    h.SMA, fecha, feats, visible=False, nota=nota, color=COLOR["planta_aguas_servidas"]),
+            *_territorio(z)]
+
+
+def _pct(v: float | None) -> str:
+    """0,9995 ▶ «99,9 %» (redondea hacia abajo: no promete el 100 % que no hay); 1 ▶ «100 %»."""
+    if v is None:
+        return "?"
+    return f"{math.floor(v * 1000) / 10:.1f} %".replace(".", ",").replace(",0 %", " %")
+
+
+def _territorio(z: Zona) -> list[dict[str, Any]]:
+    """El territorio operacional de cada sanitaria (SISS) con la cobertura 2024 de su localidad. Es ≈: la SISS lo
+    publica como referencial (los límites oficiales están en los decretos de concesión) y estar dentro no garantiza
+    que cada casa esté conectada."""
+    datos = h._leer(z.slug, ARCHIVO_TERRITORIO)
+    if datos is None:
+        return []
+    fuentes = {f["id"]: f for f in (datos.get("metadatos") or {}).get("fuentes") or []}
+    to, cob = fuentes.get("siss_territorio", {}), fuentes.get("siss_coberturas", {})
+    feats = []
+    for f in datos.get("features") or []:
+        p = f["properties"]
+        if p.get("cobertura_alc") is not None:
+            detalle = (f"Territorio operacional de {p['empresa']} · cobertura dentro del territorio a dic. 2024: agua "
+                       f"potable {_pct(p.get('cobertura_ap'))}, alcantarillado {_pct(p['cobertura_alc'])} "
+                       f"({_n(p.get('no_conectados_alc') or 0, 'inmueble', 'inmuebles')} sin conectar), tratamiento "
+                       f"{_pct(p.get('cobertura_tas'))} (SISS)")
+            fecha = cob.get("fecha_corte", "")
+        else:
+            detalle = f"Territorio operacional de {p['empresa']} · sin cobertura 2024 en el informe de la SISS"
+            fecha = to.get("fecha_consulta", "")
+        feats.append(h._feature(f["geometry"], id=p["id"], nombre=f"{p['localidad']} ({p['empresa']})",
+                                tipo="territorio_sanitario", estado=None, detalle=detalle, fuente=to.get("nombre", ""),
+                                fecha=fecha, url=cob.get("url") or to.get("url", ""), certeza="≈",
+                                color=COLOR["territorio"]))
+    base = {"fuente": to.get("nombre", ""), "url": to.get("url", ""), "responsable": to.get("responsable", "")}
+    nota = ("Dentro del polígono la sanitaria debe dar agua potable y alcantarillado a quien lo pida; eso no garantiza "
+            "que cada casa esté conectada. Fuera no hay red concesionada (no quiere decir «sin alcantarillado»): ahí "
+            "operan Servicios Sanitarios Rurales (Ley 20.998) o soluciones particulares. Límites referenciales de la "
+            "SISS, recortados al área de la lente.")
+    return [h._capa("alcantarillado_territorio", "Territorio operacional de las sanitarias (SISS)",
+                    "territorio_sanitario", base, to.get("fecha_consulta", ""), feats, visible=False,
+                    certeza="aproximado", nota=nota, color=COLOR["territorio"])]
