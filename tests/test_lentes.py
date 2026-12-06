@@ -241,3 +241,41 @@ def test_relaves_en_el_geojson_sin_pisar_el_tipo_ni_duplicar(tmp_path):
         precarga.escribir_relaves(destino, datos)
     tipos = [f["properties"]["tipo"] for f in json.loads(geo_ruta.read_text(encoding="utf-8"))["features"]]
     assert tipos.count("deposito_relaves") == 1 and "TRANQUE DE RELAVE" not in tipos
+
+
+def test_seia_reintenta_y_baja_a_paginas_chicas(monkeypatch):
+    import httpx
+    llamadas = []
+
+    def post(self, url, data):
+        llamadas.append(int(data["limit"]))
+        if int(data["limit"]) > 100:
+            raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+        filas = [{"EXPEDIENTE_ID": str(i)} for i in range(int(data["offset"]) * 10 - 10, int(data["offset"]) * 10 + 90)]
+        cuerpo = json.dumps({"data": [f for f in filas if int(f["EXPEDIENTE_ID"]) < 150], "recordsTotal": "150"})
+        return httpx.Response(200, content=cuerpo.encode("iso-8859-1"))
+
+    monkeypatch.setattr(httpx.Client, "post", post)
+    monkeypatch.setattr(httpx.Client, "get", lambda self, url: httpx.Response(200))
+    monkeypatch.setattr(seia.time, "sleep", lambda s: None)
+    registros = seia.descargar(1361)
+    assert llamadas[:3] == [1000, 1000, 1000] and set(llamadas[3:]) == {100}
+    assert len(registros) == 150 and len({r["EXPEDIENTE_ID"] for r in registros}) == 150
+
+
+def test_sinca_series_desde_los_noventa():
+    filas = sinca.leer_csv_diario("cab\n970719;0000;5;;;\n260101;0000;6;;;\n")
+    assert [f[0] for f in filas] == ["1997-07-19", "2026-01-01"]
+
+
+def test_unidad_sma_lejana_no_ubica_al_proyecto(tmp_path):
+    rutas = _csvs(tmp_path)
+    uf = rutas["UF_Instrumentos"].read_text(encoding="iso-8859-1")
+    # la unidad del proyecto 555 queda en Santiago (~1.100 km de Mejillones)
+    rutas["UF_Instrumentos"].write_bytes(uf.replace("10;PUERTO X;Antofagasta;Mejillones;-23.1;-70.4",
+                                                    "10;PUERTO X;Antofagasta;Mejillones;-33.45;-70.66").encode("iso-8859-1"))
+    precarga.escribir(tmp_path / "out", "mejillones", "Mejillones", SEIA, rutas, centro=(-23.09, -70.41))
+    geo = json.loads((tmp_path / "out" / "proyectos.geojson").read_text(encoding="utf-8"))
+    p = next(f["properties"] for f in geo["features"] if f["properties"].get("id") == "555")
+    assert p["certeza"] == "≈" and (p["lat"], p["lon"]) == (-23.09, -70.41) and "fuera de la comuna" in p["origen_ubicacion"]
+    assert all(abs(f["properties"]["lat"] + 23.1) < 1 for f in geo["features"])  # nada lejos en el mapa
