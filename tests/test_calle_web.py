@@ -20,22 +20,21 @@ def test_pagina(c):
 
 
 def test_proyectos(c):
-    for lente in ("ciudad", "industria", "mar"):
-        ps = c.get(f"/api/proyectos?lente={lente}").json()["proyectos"]
-        assert ps and all(p["lente"] == lente for p in ps)
     cerca = c.get("/api/proyectos?lat=-41.78&lon=-73.158&radio_m=3000&limite=10").json()["proyectos"]
-    assert len(cerca) == 10 and all(p["lente"] == "mar" and not p["ejemplo"] for p in cerca)
-    assert len(c.get("/api/proyectos?limite=999999").json()["proyectos"]) <= 300  # tope por respuesta
-    assert c.get("/api/proyectos?lente=luna").status_code == 400
+    assert len(cerca) == 10 and all(p["lente"] == "mar" and p["estado_texto"] for p in cerca)
+    assert c.get("/api/proyectos?lat=-41.78&lon=-73.158&lente=industria").json()["proyectos"] == []
+    assert len(c.get("/api/proyectos?lat=-41.78&lon=-73.158&limite=999999").json()["proyectos"]) <= 300
+    assert c.get("/api/proyectos?lente=mar").status_code == 400  # sin punto
+    assert c.get("/api/proyectos?lat=-41.78&lon=-73.158&lente=luna").status_code == 400
 
 
 def test_reporte_con_audio_en_demo(c, tmp_path):
-    p = c.get("/api/proyectos?lente=ciudad").json()["proyectos"][0]
+    p = c.get("/api/proyectos?lat=-41.78&lon=-73.158&lente=mar").json()["proyectos"][0]
     r = c.post("/api/reportes", files={"audio": ("r.webm", b"\x1aE\xdf\xa3", "audio/webm")},
                data={"proyecto": p["id"]})
     assert r.status_code == 201, r.text
     d = r.json()
-    assert d["ejemplo"] and d["proyecto"]["id"] == p["id"] and d["lente"] == "ciudad"
+    assert d["ejemplo"] and d["proyecto"]["id"] == p["id"] and d["lente"] == "mar"
     assert d["texto"].startswith("Ejemplo")  # transcripción de ejemplo: no se llamó a ElevenLabs
     assert list(tmp_path.iterdir()) == [tmp_path / "reportes.jsonl"]  # el audio no quedó en disco
 

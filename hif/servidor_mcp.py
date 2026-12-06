@@ -373,9 +373,8 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio: 
     the official data. Lo que cuentan los vecinos no está comprobado: preséntalo como reporte, nunca como hecho.
     """
     from hif import calle
-    from hif.proyectos import LENTES
 
-    if lente and lente not in LENTES:
+    if lente and lente not in calle.LENTES:
         return {"error": {"code": "invalid_lens", "message": "lente must be ciudad, industria or mar.",
                           "mensaje": "La lente debe ser ciudad, industria o mar."}}
     if (lat is None) != (lon is None):
