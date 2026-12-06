@@ -1,0 +1,76 @@
+{
+ "lugar": "estacion-central",
+ "lente": "ciudad",
+ "issue_lente": 34,
+ "proyecto": {
+  "id": "2140899836",
+  "nombre": "Edificio Conde del Maule 4181",
+  "titular": "Eurocorp Dos S.A.",
+  "estado": "Aprobado",
+  "rca": "RCA 347/2019",
+  "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2140899836&modo=ficha"
+ },
+ "por_que": "Aprobado (RCA 347/2019) y con unidad fiscalizable SMA propia (19716, con sus coordenadas), fiscalizada en 2022 por la norma de ruido (NE 38/2011), típica de la fase de construcción. Los otros edificios aprobados con ✔ comparten una misma coordenada genérica de la SMA (-33.4590774, -70.6990045, 12 unidades distintas): no sirven para ubicar ninguno.",
+ "fuentes": [
+  "data/lentes/estacion-central/proyectos.geojson (SEIA + SMA)",
+  "https://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19716"
+ ],
+ "certeza_poligono": "≈",
+ "origen_poligono": "Recuadro de 200 × 200 m centrado en las coordenadas de la unidad fiscalizable SMA 19716 («Edificio Conde del Maule 4181»). No es el predio: el SEIA no publica su polígono en datos abiertos, y el recuadro incluye edificios y calles vecinas.",
+ "punto": {
+  "lon": -70.69373915767957,
+  "lat": -33.45295817082687,
+  "radio_m": 100
+ },
+ "poligono": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -70.69481583214586,
+     -33.45205379909391
+    ],
+    [
+     -70.69266248321328,
+     -33.45205379909391
+    ],
+    [
+     -70.69266248321328,
+     -33.453862542559825
+    ],
+    [
+     -70.69481583214586,
+     -33.453862542559825
+    ],
+    [
+     -70.69481583214586,
+     -33.45205379909391
+    ]
+   ]
+  ]
+ },
+ "indice": "brillo",
+ "bandas": [
+  "blue",
+  "green",
+  "red"
+ ],
+ "antes": {
+  "ventana": [
+   "2018-09-01",
+   "2018-12-31"
+  ]
+ },
+ "despues": {
+  "ventana": [
+   "2025-09-01",
+   "2025-12-31"
+  ]
+ },
+ "max_nubes_escena": 40,
+ "margen_m": 300,
+ "advertencias": [
+  "En ciudad el NDVI casi no sirve: se usa brillo. Un edificio alto nuevo suele oscurecer su entorno con su sombra; una losa o un techo nuevo suele aclararlo.",
+  "A 10 m, un edificio ocupa pocos píxeles y el recuadro incluye la cuadra vecina."
+ ]
+}

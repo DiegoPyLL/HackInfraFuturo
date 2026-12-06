@@ -1,0 +1,66 @@
+{
+ "tipo_dato": "inferencia satelital, indicativa",
+ "sitio_clave": "2260d5f7bfb6",
+ "indice": {
+  "indice": "brillo",
+  "bandas": [
+   "nir"
+  ],
+  "umbral": 0.02,
+  "pixeles_poligono": 3599,
+  "pixeles_validos": 3597,
+  "area_ha": 35.97,
+  "media_antes": 0.0003,
+  "media_despues": 0.0071,
+  "diferencia": 0.0068,
+  "pct_cambio": 24.4,
+  "pct_sube": 19.2,
+  "pct_baja": 5.2
+ },
+ "escenas": {
+  "antes": {
+   "id": "S2A_T18GXU_20190330T144458_L2A",
+   "fecha": "2019-03-30",
+   "nubes_escena_pct": 10.0,
+   "nubes_poligono_pct": 0.0,
+   "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T18GXU_20190330T144458_L2A"
+  },
+  "despues": {
+   "id": "S2B_T18GXU_20260308T144910_L2A",
+   "fecha": "2026-03-08",
+   "nubes_escena_pct": 27.6,
+   "nubes_poligono_pct": 0.0,
+   "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T18GXU_20260308T144910_L2A"
+  }
+ },
+ "malla": {
+  "crs": "EPSG:32718",
+  "oeste": 650090,
+  "norte": 5376160,
+  "paso_x": 10,
+  "paso_y": 10,
+  "unidades": "m",
+  "ancho": 434,
+  "alto": 675
+ },
+ "limites_imagen": [
+  [
+   -41.812979,
+   -73.194726
+  ],
+  [
+   -41.75138,
+   -73.140795
+  ]
+ ],
+ "fuente": {
+  "organismo": "Programa Copernicus (Unión Europea / ESA), vía Earth Search de Element 84 en AWS Open Data",
+  "producto": "Sentinel-2 L2A, colección 1 (sentinel-2-c1-l2a)",
+  "resolucion_m": 10,
+  "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+  "licencia": "Datos Sentinel de Copernicus: uso libre con atribución",
+  "stac": "https://earth-search.aws.element84.com/v1",
+  "coleccion": "sentinel-2-c1-l2a"
+ },
+ "calculado": "2026-12-06T02:28:33+00:00"
+}
