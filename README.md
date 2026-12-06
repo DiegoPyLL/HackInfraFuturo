@@ -2,7 +2,7 @@
 
 **¿Qué proyectos vienen cerca de mi casa y cómo cambia mi calidad de vida?**
 
-Un chat con mapa que responde esa pregunta con fuentes oficiales chilenas. Junta lo que hoy está repartido en el SEIA, la Superintendencia del Medio Ambiente, el Censo, la DGA, SUBPESCA y Ley Chile. Contrasta lo que prometió cada proyecto con lo que el Estado le ha fiscalizado, y termina en un borrador para participar o reclamar a tiempo.
+Una búsqueda sobre un globo 3D que responde esa pregunta, para cualquier lugar de Chile, con fuentes oficiales chilenas. Junta lo que hoy está repartido en el SEIA, la Superintendencia del Medio Ambiente, el Censo, la DGA, SUBPESCA y Ley Chile. Contrasta lo que prometió cada proyecto con lo que el Estado le ha fiscalizado, y termina en un borrador para participar o reclamar a tiempo.
 
 Proyecto del track **Sociedad, Ciudades y Territorio** de [Hack Infra Futuro 2026](https://hackinfrafuturo.cl): *«La información con que se planifican las ciudades está dispersa y es ilegible. Construye software que la ordene y la haga entendible.»*
 
@@ -27,12 +27,12 @@ Datos precargados el 5-dic-2026 en [data/lentes/](data/lentes/). Cada cifra llev
 
 ## Qué hace
 
-1. **Pregunta** en texto o eligiendo un lugar en el mapa.
+1. **Pregunta** en texto, conversando con AnIA (por texto o voz) o tocando un lugar en el globo.
 2. **Contexto:** detecta la lente y el lugar. Si falta algo, lo pregunta.
 3. **Proyectos:** lo que viene en la zona, con su estado: aprobado, en trámite, sancionado o fiscalizado.
 4. **Promesa vs. historial:** lo que comprometió cada proyecto en su resolución ambiental (RCA, en el SEIA) frente a lo que la SMA le fiscalizó y sancionó.
-5. **Calle:** reportes de vecinos por voz o texto, ubicados en el mapa y siempre marcados como no verificados. La capa **Cielo** (imágenes satelitales de antes y después) está en desarrollo.
-6. **Respuesta en simple:** texto, mapa con capas, ficha, citas verificadas y **lo que no sabemos**.
+5. **Calle:** reportes y mensajes anónimos de vecinos, siempre marcados como no verificados. La capa **Cielo** (imágenes satelitales de antes y después) está en desarrollo.
+6. **Respuesta en simple:** texto, globo con capas, ficha, citas verificadas y **lo que no sabemos**.
 7. **Acción:** «¿A quién le pregunto?» redacta una observación en el SEIA, una denuncia a la SMA o una solicitud de transparencia. Es solo un borrador: la persona lo revisa y lo envía ella.
 
 ## Fuentes y nivel de certeza
@@ -49,22 +49,22 @@ Fuentes que usa hoy: SEIA y SMA (SNIFA), Censo 2024 (INE), DGA (derechos de agua
 
 ## Probar la demo
 
-Requiere Python 3.11 o superior.
+Requiere Python 3.11 o superior, y Node con pnpm.
 
 ```bash
-uv sync                                  # o: python -m venv .venv && pip install -e ".[dev]"
-uv run python -m chatbot.servidor --demo # http://localhost:8080
+uv sync                                           # o: python -m venv .venv && pip install -e ".[dev]"
+cd dashboard && npx pnpm install && npx pnpm dev  # API en 127.0.0.1:8765 + web en http://localhost:5173
 ```
 
-`--demo` responde con los datos precargados de las tres lentes, sin llaves ni créditos. Preguntas para empezar:
+Escribe un lugar de Chile y una pregunta, o toca en el globo una de las zonas precargadas. Preguntas para empezar:
 
 - «Vivo en Mejillones, ¿qué proyectos vienen y cómo cambia mi calidad de vida?»
 - «¿Qué le hacen las salmoneras al mar de Calbuco?»
 - «¿Cuánta gente nueva llega a Estación Central y alcanzan los servicios?»
 
-Sin `--demo` responde el agente real (Claude con herramientas). Necesita las llaves en `.env`: `python scripts/set_keys.py` las pide sin mostrarlas y `python scripts/check.py` las valida.
+Sin llaves, la ficha sale igual: clasificación por reglas, sin búsqueda web ni explicación en simple. Con `MISTRAL_API_KEY` en `.env` se suman la búsqueda web y la explicación. Con `ELEVENLABS_API_KEY` y `ELEVENLABS_AGENT_ID`, la portada pasa a ser una conversación con AnIA, por texto o voz. `python scripts/set_keys.py` pide las llaves sin mostrarlas y `python scripts/check.py` las valida.
 
-Un link abre el chat con una pregunta ya hecha, útil para un QR: `http://localhost:8080/?q=¿Qué le hacen las salmoneras al mar de Calbuco?`
+Un link abre la app con la consulta ya hecha, útil para un QR: `http://localhost:5173/?lugar=Calbuco&pregunta=¿Qué le hacen las salmoneras al mar?`
 
 ## Privacidad
 
@@ -106,16 +106,15 @@ Guía para publicarlo: [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
 |---|---|
 | [docs/TECNICO.md](docs/TECNICO.md) | Instalación completa, agente de zonas, agente de normativa, chile-law, La Ley Clara y servicios |
 | [ideas/04-lo-que-viene.md](ideas/04-lo-que-viene.md) | El diseño del producto y qué tomó de cada idea del equipo |
-| [chatbot/README.md](chatbot/README.md) | El chat: contrato de la API y capa Calle |
+| [docs/FLUJOS.md](docs/FLUJOS.md) | Cómo funciona la app: la investigación por etapas, AnIA, «Toma acción» y el globo |
 | [docs/BASES.md](docs/BASES.md) | Bases del evento |
 
 ```
-chatbot/        el chat «Lo que viene» (servidor + interfaz, sin build)
-hif/zona/       motor: lentes, herramientas, contrato del chat, API
+hif/zona/       motor: lentes, herramientas, contrato de respuesta, API
 hif/lentes/     precarga de datos por lente (SEIA, SMA, Censo, DGA, SINCA…)
 hif/            agente, verificación de citas, servidor MCP, clientes de servicios
 data/lentes/    datos precargados de Estación Central, Mejillones y Calbuco
-dashboard/      dashboard del agente de zonas (Vite + React)
+dashboard/      la app: búsqueda sobre el globo 3D (Vite + React + Cesium), pnpm dev
 laleyclara/     La Ley Clara: la app de la idea anterior, base de las citas verificadas
 tests/          pruebas (pytest)
 ```

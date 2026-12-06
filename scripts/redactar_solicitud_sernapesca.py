@@ -6,7 +6,7 @@
 Sernapesca no publica las INFA (informes ambientales del fondo marino) por centro, solo boletines regionales. Este
 script arma la pregunta que falta: toma de data/lentes/<slug>/ los centros de salmónidos cercanos (al área protegida
 `--area` o al punto `--centro`), con su código, titular y ubicación, y escribe una acción en acciones.json con el
-formato `accion` del chatbot ({titulo, destinatario, borrador}) más pasos, plazos, base legal y advertencias.
+formato `accion` del contrato de respuesta ({titulo, destinatario, borrador}) más pasos, plazos, base legal y advertencias.
 
 Nunca envía nada: deja [TU NOMBRE] y [TU DIRECCIÓN] para que la persona los complete en el Portal de Transparencia.
 La plantilla, los pasos y los plazos son los ya verificados en laleyclara/config/transparencia.yaml (un test

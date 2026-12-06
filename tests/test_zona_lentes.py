@@ -9,7 +9,7 @@ import pytest
 
 import httpx
 
-from hif.zona import afectacion, clasificar, contrato, herramientas, investigar, lentes, llm, plan, recolectar
+from hif.zona import afectacion, clasificar, contrato, herramientas, investigar, lentes, llm, plan, recolectar, temas
 from hif.zona.tipos import Dato, Lugar
 
 HOY = date(2026, 12, 5)
@@ -143,6 +143,8 @@ def test_buscar_proyectos_calbuco_concesiones_y_solicitudes():
 
 def test_buscar_proyectos_ciudad_usa_los_permisos_que_ya_trajo_la_ficha(monkeypatch):
     monkeypatch.setattr(herramientas, "_permisos_en_vivo", lambda *a: pytest.fail("no debía consultar el INE"))
+    # los temas nacionales (aeródromos y aerovías de la DGAC) también responden en Buin: se prueban aparte
+    monkeypatch.setattr(temas, "modulos", lambda: [])
     puntos = [{"lat": -33.73, "lon": -70.74, "tipo": "permiso", "peso": 40, "etiqueta": "2023 · vivienda · 40 unidades"}]
     r = herramientas.buscar_proyectos("ciudad", -33.73, -70.74, 1500, permisos=puntos)
     assert [c["id"] for c in r["capas"]] == ["permisos_ine"]

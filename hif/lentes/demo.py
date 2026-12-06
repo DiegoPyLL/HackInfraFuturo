@@ -114,7 +114,7 @@ def que_incumplieron(pvh: list[dict], maximo: int = 2) -> str:
     n = Counter(h["clasificacion"] for _, _, h in casos)
     partes = [f"{n[c]} {ADJETIVO[c][n[c] != 1]}" for c in ("gravísima", "grave", "leve") if n[c]]
     con_rca = sum(1 for _, _, h in casos if snifa.infringe_rca(h))
-    # Párrafo propio, **negrita** y una línea por caso: es el markdown mínimo que dibuja el chat (chatbot/static/app.js)
+    # Párrafo propio, **negrita** y una línea por caso: es el markdown mínimo que dibujaba el chat «Lo que viene» (ya quitado)
     texto = f"\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró {len(casos)} hechos ({_lista(partes)})"
     texto += (f"; {con_rca} incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó."
               if con_rca else ".")
@@ -140,7 +140,7 @@ def que_incumplieron(pvh: list[dict], maximo: int = 2) -> str:
             extra.append(f"multa de {_uta(h['multa_uta'])} UTA" + (", pagada" if s.get("estado_pago") == "Pagada" else ""))
         frases.append(f"{u['unidad'].title()} ({s['expediente']}, {', '.join(extra)}): «{_corto(h['hecho'])}»")
     texto += " Los casos más graves:" + "".join(f"\n• {f}." for f in frases)
-    if len(destacados) > maximo:  # el chat es angosto: el resto, en el popup de cada pin (chatbot/static/mapa.js)
+    if len(destacados) > maximo:  # el chat era angosto: el resto iba en el popup de cada pin
         texto += (f"\nLos otros {len(destacados) - maximo} procedimientos están en el mapa: toca un pin para ver qué "
                   "incumplió cada uno.")
 

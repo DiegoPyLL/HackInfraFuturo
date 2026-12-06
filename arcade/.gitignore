@@ -1,0 +1,12 @@
+# secrets never go in the repo — the token is read from env vars only
+*.env
+arcade_vars.txt
+*token*.txt
+
+# generated replays / artifacts
+replays/
+node_modules/
+
+# os
+Thumbs.db
+.DS_Store

@@ -119,7 +119,7 @@ def pregunta_sanciones(conc: list, fichas: dict | None = None) -> dict:
     if not casos:
         texto = "La SMA no registra procedimientos sancionatorios contra los centros de acuicultura de esta lente."
     else:
-        # Párrafos, **negrita** y una línea por caso: el markdown mínimo que dibuja el chat (chatbot/static/app.js)
+        # Párrafos, **negrita** y una línea por caso: el markdown mínimo que dibujaba el chat «Lo que viene» (ya quitado)
         mayor, parrafos = casos[0], []
         p = (f"Sí. La SMA tiene {len(casos)} procedimientos sancionatorios contra centros de acuicultura de la comuna, "
              f"identificados por su código de centro.")

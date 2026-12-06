@@ -1,37 +1,11 @@
-"""Mapa base sin red (#72): ruta /api/mapa/base/<slug>, Leaflet local y reglas del script, sin red ni shapely."""
+"""Mapa base sin red (#72): reglas de scripts/precargar_base_offline.py, sin red ni shapely."""
 import importlib.util
 from pathlib import Path
-
-from starlette.testclient import TestClient
-
-from chatbot import mapa
-from chatbot.servidor import crear_app
 
 RAIZ = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("precargar_base_offline", RAIZ / "scripts" / "precargar_base_offline.py")
 pb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pb)
-
-
-def test_base_se_sirve_tal_cual_y_404_si_no_hay(tmp_path, monkeypatch):
-    (tmp_path / "calbuco").mkdir()
-    geo = '{"type": "FeatureCollection", "bbox": [-73.6, -41.9, -72.8, -41.5], "costa": true, "features": []}'
-    (tmp_path / "calbuco" / "base.geojson").write_text(geo, encoding="utf-8")
-    monkeypatch.setattr(mapa, "DATOS_LENTES", tmp_path)
-    c = TestClient(crear_app(modo_demo=True))
-    r = c.get("/api/mapa/base/calbuco")
-    assert r.status_code == 200 and r.headers["content-type"].startswith("application/geo+json")
-    assert r.json()["costa"] is True
-    assert c.get("/api/mapa/base/mejillones").status_code == 404           # sin archivo
-    assert c.get("/api/mapa/base/..%2F..%2Fpyproject.toml").status_code == 404  # slug inválido
-
-
-def test_paginas_usan_leaflet_local_no_unpkg():
-    for pagina in ("index.html", "calle.html"):
-        html = (RAIZ / "chatbot" / "static" / pagina).read_text(encoding="utf-8")
-        assert "unpkg.com" not in html
-        assert "/static/vendor/leaflet/leaflet.js" in html and "/static/vendor/leaflet/leaflet.css" in html
-    assert (RAIZ / "chatbot" / "static" / "vendor" / "leaflet" / "leaflet.js").stat().st_size > 100_000
 
 
 def test_tierra_a_la_izquierda_de_la_costa():

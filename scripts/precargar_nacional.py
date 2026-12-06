@@ -20,6 +20,14 @@ Escribe en data/nacional/:
   presencia en la región (participación regional por empresa: SUBTEL no publica empresas por comuna).
 - luminica_comunas.csv: comunas declaradas Áreas Astronómicas (D.S. 2/2023 MINCIENCIA), con la exigencia más
   estricta de la norma lumínica (D.S. 1/2022 MMA).
+- aerodromos.csv: aeródromos y helipuertos vigentes del AIP Chile (DGAC), con su uso y sin observaciones (ni
+  administrador ni teléfonos). Ver hif/lentes/aip.py.
+- aerovias.csv: los puntos, en orden, de cada ruta aérea ATS (aerovía) del AIP Chile (DGAC).
+- pistas.csv: las pistas de esos aeródromos en OpenStreetMap (sus dos extremos), para dibujar la zona donde la DAN 151
+  prohíbe volar drones. Va después de aerodromos (ver hif/lentes/pistas.py).
+- mineria_instalaciones.csv, mineria_pasivos.csv y sigex_proyectos.csv: instalaciones mineras, pasivos ambientales
+  mineros y proyectos de exploración (SIGEX) de Sernageomin, sin RUT y con el titular solo si es una persona
+  jurídica (ver hif/lentes/sernageomin.py).
 - fuentes.json: de dónde salió cada archivo (url, fecha de descarga, responsable, filas y notas).
 
 Sin dependencias nuevas: los XLSX se leen con zipfile + xml y el RAR del MINEDUC se abre con `bsdtar` (viene con
@@ -653,8 +661,105 @@ def internet_fija(desde: Path | None) -> None:
                 "Registro Nacional de Conectividad (rnc.subtel.gob.cl, con captcha: solo se enlaza)."})
 
 
+# ---------- aeródromos, helipuertos y aerovías (DGAC, AIP Chile) ----------
+
+def _json_aip(url: str, desde: Path | None) -> list[dict]:
+    return json.loads(desde.read_text(encoding="utf-8") if desde else bajar(url))
+
+
+def aerodromos(desde: Path | None) -> None:
+    from hif.lentes import aip
+    filas = aip.filas_aerodromos(_json_aip(aip.AERODROMOS, desde))
+    helipuertos = sum(1 for f in filas if f["tipo"] == "helipuerto")
+    escribir("aerodromos", filas, {
+        "fuente": "DGAC · AIP Chile, aeródromos y helipuertos", "url": aip.PAGINA, "archivo_origen": aip.AERODROMOS,
+        "responsable": aip.RESPONSABLE, "fecha": HOY,
+        "actualizado_dgac": max((f["actualizado"] for f in filas), default=""),
+        "nota": f"{len(filas) - helipuertos} aeródromos y {helipuertos} helipuertos vigentes del AIP Chile, leídos de "
+                "la API del mapa interactivo del AIP (no es un portal de datos abiertos). Se omiten los cerrados y los "
+                "que no tienen coordenadas (heliplataformas). No se guardan las observaciones (administrador y "
+                "teléfonos): solo el uso. La ubicación es el punto de referencia del aeródromo, no el contorno de sus "
+                "pistas."})
+
+
+def aerovias(desde: Path | None) -> None:
+    from hif.lentes import aip
+    filas = aip.filas_aerovias(_json_aip(aip.AEROVIAS, desde))
+    escribir("aerovias", filas, {
+        "fuente": "DGAC · AIP Chile, rutas aéreas (aerovías)", "url": aip.PAGINA, "archivo_origen": aip.AEROVIAS,
+        "responsable": aip.RESPONSABLE, "fecha": HOY,
+        "nota": f"{len({f['aerovia'] for f in filas})} rutas ATS del mapa interactivo del AIP, como puntos en orden. "
+                "Una aerovía es un corredor de vuelo en altura: no dice a qué altura pasa cada vuelo ni cuánto ruido "
+                "hace. El prefijo U marca las rutas del espacio aéreo superior. Las rutas de llegada y salida (SID y "
+                "STAR) y los corredores visuales de helicópteros están solo en las cartas del AIP (PDF)."})
+
+
+def pistas(desde: Path | None) -> None:
+    from hif.lentes import pistas as osm
+    ruta = DESTINO / "aerodromos.csv"
+    if not ruta.is_file():
+        raise SystemExit("Primero los aeródromos: python scripts/precargar_nacional.py aerodromos pistas")
+    with ruta.open(encoding="utf-8") as f:
+        aerodromos = list(csv.DictReader(f))
+    datos = json.loads(desde.read_text(encoding="utf-8") if desde else
+                       bajar(osm.OVERPASS, params={"data": osm.CONSULTA}, timeout=300))
+    filas = osm.filas_pistas(datos.get("elements") or [], aerodromos)
+    escribir("pistas", filas, {
+        "fuente": "OpenStreetMap · pistas de aeródromos (aeroway=runway)", "url": osm.PAGINA,
+        "responsable": "Colaboradores de OpenStreetMap (licencia ODbL)",
+        "fecha": str((datos.get("osm3s") or {}).get("timestamp_osm_base") or HOY)[:10],
+        "nota": f"{len(filas)} pistas de {len({f['oaci'] for f in filas})} aeródromos de la DGAC, cada una asignada al "
+                "aeródromo más cercano (a menos de 3 km); los tramos con la misma designación se juntan. Sirven para "
+                "dibujar la zona donde la DAN 151 de la DGAC prohíbe volar drones (151.103 g 5). Mapa colaborativo: "
+                "la pista puede faltar o estar corrida."})
+
+
+# ---------- minería: instalaciones, pasivos ambientales y exploración (Sernageomin) ----------
+
+def _arcgis(url: str, desde: Path | None) -> tuple[dict, list[dict]]:
+    """La info de la capa y sus features; con --desde, un JSON guardado con {"info": {…}, "features": […]}."""
+    from hif.lentes import sernageomin
+    if desde:
+        d = json.loads(desde.read_text(encoding="utf-8"))
+        return d.get("info") or {}, d.get("features") or []
+    return sernageomin.descargar(url)
+
+
+def mineria(desde: Path | None) -> None:
+    from hif.lentes import sernageomin as s
+    _, features = _arcgis(s.INSTALACIONES, desde)
+    escribir("mineria_instalaciones", s.filas_instalaciones(features), {
+        "fuente": "Sernageomin · Instalaciones mineras catastradas", "url": s.VISORES,
+        "archivo_origen": s.INSTALACIONES,
+        "responsable": s.RESPONSABLE, "fecha": s.CORTE_INSTALACIONES,
+        "nota": "Minas, plantas, depósitos, campamentos y otras instalaciones catastradas por Sernageomin hasta el 26 "
+                "de noviembre de 2025, con su faena, categoría (A a D), recurso y estado. Sin RUT; la empresa solo si "
+                "es una persona jurídica: en la pequeña minería muchos titulares son personas naturales."})
+
+
+def pasivos(desde: Path | None) -> None:
+    from hif.lentes import sernageomin as s
+    info, features = _arcgis(s.PASIVOS, desde)
+    escribir("mineria_pasivos", s.filas_pasivos(features), {
+        "fuente": "Sernageomin · Catastro nacional de pasivos ambientales mineros", "url": s.VISORES,
+        "archivo_origen": s.PASIVOS, "responsable": s.RESPONSABLE, "fecha": s.ultima_edicion(info) or HOY,
+        "nota": "Catastro nacional de pasivos ambientales mineros, con el nivel de riesgo de su evaluación "
+                "multicriterio (AHP). Sin RUT; la empresa solo si es una persona jurídica."})
+
+
+def sigex(desde: Path | None) -> None:
+    from hif.lentes import sernageomin as s
+    info, features = _arcgis(s.SIGEX, desde)
+    escribir("sigex_proyectos", s.filas_sigex(features, s.dominios(info)), {
+        "fuente": "Sernageomin · SIGEX, proyectos de exploración minera", "url": s.SIGEX_PAGINA,
+        "archivo_origen": s.SIGEX, "responsable": s.RESPONSABLE, "fecha": s.ultima_edicion(info) or HOY,
+        "nota": "Proyectos de exploración minera informados a Sernageomin en el Sistema de Información Geológica de "
+                "Exploración (SIGEX), con su estado, recursos y ficha pública. Sin RUT ni registros confidenciales; "
+                "el titular solo si es una persona jurídica."})
+
+
 TAREAS = ("salud", "escuelas", "carabineros", "censo", "areas_verdes", "luminica", "icvu", "retc", "delitos",
-          "internet_fija")
+          "internet_fija", "aerodromos", "aerovias", "pistas", "mineria", "pasivos", "sigex")
 
 
 def main() -> None:
