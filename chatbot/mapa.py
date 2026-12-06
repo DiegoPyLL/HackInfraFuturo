@@ -4,6 +4,7 @@
     GET /api/mapa/buscar?q=dirección    → {lugares: [{lat, lon, direccion, comuna, region, precision}], fuente}
     GET /api/mapa/streetview?lat=&lon=  → JPEG (404 si no hay foto)
     GET /api/mapa/lente/<slug>         → data/lentes/<slug>/proyectos.geojson tal cual (404 si aún no existe)
+    GET /api/mapa/base/<slug>          → data/lentes/<slug>/base.geojson: mapa base para cuando no hay internet (#72)
 
 Las llamadas a Google con la llave de servidor pasan por aquí, así esa llave nunca llega al navegador.
 El navegador solo recibe GOOGLE_MAPS_BROWSER_KEY, que debe estar restringida por dominio.
@@ -144,9 +145,19 @@ def rutas(modo_demo: bool) -> list[Route]:
             return JSONResponse({"error": "Esa lente todavía no tiene datos."}, status_code=404)
         return FileResponse(ruta, media_type="application/geo+json")
 
+    async def base(request: Request):
+        # Mapa base sin red (#72): tierra, mar, rutas y localidades de OpenStreetMap, precargados con
+        # scripts/precargar_base_offline.py. mapa.js lo dibuja bajo las teselas: sin internet, queda de fondo.
+        slug = request.path_params["slug"]
+        ruta = DATOS_LENTES / slug / "base.geojson"
+        if not SLUG.fullmatch(slug) or len(slug) > 40 or not ruta.is_file():
+            return JSONResponse({"error": "Esa lente todavía no tiene mapa base sin red."}, status_code=404)
+        return FileResponse(ruta, media_type="application/geo+json")
+
     return [
         Route("/api/mapa/config", config_mapa),
         Route("/api/mapa/lente/{slug}", lente),
+        Route("/api/mapa/base/{slug}", base),
         Route("/api/mapa/buscar", buscar),
         Route("/api/mapa/streetview", streetview),
     ]
