@@ -149,26 +149,32 @@ function mostrarEnMapa(mapa, { enfocar = false } = {}) {
   if (!botonesLente || !window.ChileMapa) return;
   const cfg = await window.ChileMapa.config();
   const lentes = cfg.lentes || {};
-  // Las capitales regionales (grupo "capital", scripts/precargar_capitales.py) van en una lista: son muchas para botones.
-  const capitales = Object.entries(lentes).filter(([, l]) => l.grupo === "capital");
-  for (const [slug, l] of Object.entries(lentes).filter(([, l]) => l.grupo !== "capital")) {
+  // Capitales regionales y comunas del Gran Santiago (con `grupo`, scripts/precargar_capitales.py) van en una lista:
+  // son muchas para botones.
+  const GRUPOS = { "gran-santiago": "Comunas de Santiago", capital: "Capitales regionales" };
+  const enLista = Object.entries(lentes).filter(([, l]) => l.grupo);
+  for (const [slug, l] of Object.entries(lentes).filter(([, l]) => !l.grupo)) {
     botonesLente.append(el("button", {
       type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
       // Elegir un lugar en el mapa también decide la lente de la próxima pregunta que no nombre la comuna.
       onclick: () => { ultimaLente = slug; mostrarEnMapa({ lente: slug, etiqueta: l.titulo }); },
     }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
   }
-  if (capitales.length) {
+  if (enLista.length) {
+    const grupos = Object.entries(GRUPOS)
+      .map(([g, nombre]) => [nombre, enLista.filter(([, l]) => l.grupo === g)])
+      .filter(([, items]) => items.length);
     botonesLente.append(el("select", {
-      class: "lente-capitales", "aria-label": "Capitales regionales",
+      class: "lente-capitales", "aria-label": "Más lugares precargados",
       onchange: (e) => {
         const slug = e.target.value;
         if (!slug) return;
         ultimaLente = slug;
         mostrarEnMapa({ lente: slug, etiqueta: lentes[slug].titulo });
       },
-    }, el("option", { value: "", text: "Capitales regionales…" }),
-    ...capitales.map(([slug, l]) => el("option", { value: slug, text: l.titulo }))));
+    }, el("option", { value: "", text: grupos.length > 1 ? "Más lugares…" : `${grupos[0][0]}…` }),
+    ...grupos.map(([nombre, items]) => el("optgroup", { label: nombre },
+      ...items.map(([slug, l]) => el("option", { value: slug, text: l.titulo }))))));
   }
   // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
   const pedida = new URLSearchParams(location.search).get("lente");

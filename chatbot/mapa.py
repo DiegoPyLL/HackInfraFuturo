@@ -27,7 +27,7 @@ from starlette.routing import Route
 
 from hif import config
 from hif.http import ServiceError
-from hif.lentes.capitales import CAPITALES
+from hif.lentes.capitales import PRECARGAS, grupo
 from hif.services import google_maps, nominatim
 
 log = logging.getLogger("chatbot.mapa")
@@ -41,9 +41,9 @@ LENTES = {
     "colina": {"caso": "industria", "titulo": "Colina", "lat": -33.2900, "lon": -70.7000, "zoom": 12},  # data centers (#79)
 }
 DATOS_LENTES = config.ROOT / "data" / "lentes"
-# Capitales regionales (scripts/precargar_capitales.py): entran solo las que ya tienen datos en disco.
-LENTES |= {s: {"caso": "ciudad", "titulo": c["comuna"], "lat": c["lat"], "lon": c["lon"], "zoom": 13, "grupo": "capital"}
-           for s, c in CAPITALES.items() if (DATOS_LENTES / s / "resumen.json").is_file()}
+# Capitales regionales y Gran Santiago (scripts/precargar_capitales.py): solo las que ya tienen datos en disco.
+LENTES |= {s: {"caso": "ciudad", "titulo": c["comuna"], "lat": c["lat"], "lon": c["lon"], "zoom": 13, "grupo": grupo(s)}
+           for s, c in PRECARGAS.items() if (DATOS_LENTES / s / "resumen.json").is_file()}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 # Búsquedas de ejemplo para --demo: sin llave ni red.

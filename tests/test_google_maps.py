@@ -104,7 +104,8 @@ def test_config_no_expone_la_llave_de_servidor(monkeypatch):
     assert d["proveedor"] == "google" and d["clave"] == "llave-navegador" and d["map_id"] == "DEMO_MAP_ID"
     demo = {"estacion-central", "mejillones", "calbuco", "colina"}  # slugs de data/lentes/
     assert demo <= set(d["lentes"])
-    assert all(d["lentes"][s].get("grupo") == "capital" for s in set(d["lentes"]) - demo)  # capitales regionales
+    assert all(d["lentes"][s].get("grupo") in ("capital", "gran-santiago")  # capitales y Gran Santiago
+               for s in set(d["lentes"]) - demo)
 
 
 def test_demo_usa_osm_y_busquedas_de_ejemplo(monkeypatch):
