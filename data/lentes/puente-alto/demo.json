@@ -1,0 +1,1237 @@
+[
+ {
+  "pregunta": "Vivo en Puente Alto. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Puente Alto tiene 568.086 habitantes (Censo 2024). En Puente Alto el SEIA registra 325 proyectos desde 1993: 193 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 14. Lo que viene (en calificación): Planta Paneles de Yeso y Ampliación Cantera Rubí (Knauf de Chile Limitada, EIA, US$ 102 millones); Cierre del Pozo Lastrero y Continuidad Operacional de la Planta de Procesamiento de Áridos de Minera Rosario, Puente Alto (Sociedad Minera Rosario Limitada, DIA, inversión no informada).",
+  "en_calificacion": [
+   {
+    "id": "2161701083",
+    "nombre": "Planta Paneles de Yeso y Ampliación Cantera Rubí",
+    "titular": "Knauf de Chile Limitada",
+    "presentacion": "EIA",
+    "inversion_mmusd": 102.0,
+    "fecha_presentacion": "04/04/2024",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161701083&modo=ficha"
+   },
+   {
+    "id": "2169257940",
+    "nombre": "Cierre del Pozo Lastrero y Continuidad Operacional de la Planta de Procesamiento de Áridos de Minera Rosario, Puente Alto",
+    "titular": "Sociedad Minera Rosario Limitada",
+    "presentacion": "DIA",
+    "inversion_mmusd": 0.5,
+    "fecha_presentacion": "21/08/2026",
+    "tipologia_descripcion": "Tratándose de extracciones en pozos o canteras, la extracción de áridos y/o greda sea igual o superior a diez mil metros cúbicos mensuales (10.000 m³/mes), o a cien mil metros cúbicos (100.000 m³) totales de material removido durante la vida útil del proyecto o actividad, o abarca una superficie total igual o mayor a cinco hectáreas (5 ha)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169257940&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 14,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 199 instalaciones en Puente Alto: 287 fiscalizaciones y 10 procedimientos sancionatorios en 10 instalaciones. Abiertos hoy: Distribuidora Gas Ñamkugas Carlos Aguirre Luco Puente Alto (D-101-2026, en curso); Iglesia Ministerio Videa Familiar En Cristo - Puente Alto (D-034-2025, en curso); Loteo Hacienda El Peñon - Puente Alto (D-069-2021, con un programa de cumplimiento en ejecución); Planta De Extraccion De Aridos Baltierra (D-244-2021, con un programa de cumplimiento en ejecución); Pub Discoteque Donde Flavio (D-119-2019, con un programa de cumplimiento en ejecución); Taller Estructuras Ricardo Sepúlveda (D-032-2022, con un programa de cumplimiento en ejecución). Terminados: 3 con un programa de cumplimiento cumplido, sin multa; 1 con sanción. Multas registradas en SNIFA: 9,5 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 15 hechos (6 graves y 9 leves); 4 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Loteo Hacienda El Peñon - Puente Alto (D-069-2021, grave, incumple la RCA 508/2005): «No presentar Plan de Compensación de Emisiones, en los momentos y términos señalados en la RCA RCA N°508/2005».\n• Planta De Extraccion De Aridos Baltierra (D-244-2021, grave): «Desarrollar un proyecto de extracción de áridos de dimensión industrial cuya modificación extrae por si sola y en adición al proyecto original, una cantidad igual o superior a 100.000 m3 durante toda la vida útil del proyecto o actividad, sin contar con Resolución de Calificación Ambiental».\nLos otros 8 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PAPELES CORDILLERA SPA - PUENTE ALTO",
+    "id_sma": "155",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta de papeles y cartones",
+    "lat": -33.6114,
+    "lon": -70.5669,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/155",
+    "multa_total_uta": 9.5,
+    "fiscalizaciones": 91,
+    "rca": [
+     {
+      "descripcion": "RCA 429-1999-XIII",
+      "id_seia": "1992",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1992"
+     },
+     {
+      "descripcion": "RCA 58-2001-XIII",
+      "id_seia": "3431",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3431"
+     },
+     {
+      "descripcion": "RCA 231-2002-XIII",
+      "id_seia": "5174",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5174"
+     },
+     {
+      "descripcion": "RCA 25-2005-XIII",
+      "id_seia": "442767",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=442767"
+     },
+     {
+      "descripcion": "RCA 26-2005-XIII",
+      "id_seia": "465265",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=465265"
+     },
+     {
+      "descripcion": "RCA 365-2011-XIII",
+      "id_seia": "5283102",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5283102"
+     },
+     {
+      "descripcion": "RCA 206-2013-XIII",
+      "id_seia": "7710325",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7710325"
+     },
+     {
+      "descripcion": "RCA 89-2014-XIII",
+      "id_seia": "8150597",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8150597"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Ampliación Fábrica de Papeles Cordillera con Proceso de Fabricación de Papeles para Corrugar MP - 20",
+      "id_seia": "1992",
+      "estado": "Aprobado",
+      "titular": "Envases Impresos Cordillera SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1992&modo=ficha"
+     },
+     {
+      "nombre": "Caldera a Gas Natural",
+      "id_seia": "3431",
+      "estado": "Aprobado",
+      "titular": "Envases Impresos Cordillera SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3431&modo=ficha"
+     },
+     {
+      "nombre": "Máquina Pañalera",
+      "id_seia": "5174",
+      "estado": "Aprobado",
+      "titular": "Softys Chile SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5174&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación de la capacidad de producción de la máquina papelera MP-20",
+      "id_seia": "442767",
+      "estado": "Aprobado",
+      "titular": "Envases Impresos Cordillera SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=442767&modo=ficha"
+     },
+     {
+      "nombre": "Sistema de tratamiento secundario de RILes, Planta Puente Alto de Papeles Cordillera S.A.",
+      "id_seia": "465265",
+      "estado": "Aprobado",
+      "titular": "Envases Impresos Cordillera SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=465265&modo=ficha"
+     },
+     {
+      "nombre": "\"Caldera de Biomasa para Reducir uso de Combustibles Fósiles\"",
+      "id_seia": "5283102",
+      "estado": "Aprobado",
+      "titular": "Envases Impresos Cordillera SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5283102&modo=ficha"
+     },
+     {
+      "nombre": "Planta de Cogeneración",
+      "id_seia": "7710325",
+      "estado": "Aprobado",
+      "titular": "Envases Impresos Cordillera SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7710325&modo=ficha"
+     },
+     {
+      "nombre": "Regularización y Ampliación Área Productos Sanitarios",
+      "id_seia": "8150597",
+      "estado": "Aprobado",
+      "titular": "Softys Chile SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8150597&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-036-2015",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "11-11-2015",
+      "pdc": "No",
+      "multa_uta": 9.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1311",
+      "titular": "PAPELES CORDILLERA SPA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial, no informó en los autocontroles correspondientes a los meses de Abril, Junio, Agosto, Septiembre, Octubre, Noviembre, Diciembre del año 2013 y los meses de Enero y Febrero del año 2014, con la frecuencia requerida en su programa de monitoreo, los parámetros que se indican en la Tabla N° 1 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 8.5
+       },
+       {
+        "hecho": "El establecimiento industrial presentó respecto a una de las muestras informadas, la superación de más de un 100% del límite máximo en uno o más contaminantes, durante el período controlado de julio del año 2013, tal como se indica en la Tabla N° 2 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "El establecimiento industrial no informó los remuestreos del período de control del mes de Julio del año 2013, tal como se indica en la Tabla N° 3 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-11-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010854"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-08-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800013688"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Acredita Pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2016-08-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700043051"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CARNICERIA MONTECRISTO",
+    "id_sma": "13229",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Matadero / frigorífico",
+    "lat": -33.5969658577393,
+    "lon": -70.5680807959124,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13229",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-046-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "08-08-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1414",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 29 de octubre de 2015, de un nivel de presión sonora corregido de 55 dBA, en horario nocturno, medido desde un receptor ubicado en zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-08-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100013755"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 1580 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-11-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700032408"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 1580",
+       "tipo": "Otros",
+       "fecha": "2019-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200032409"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CARNICERÍA CÁCERES",
+    "id_sma": "13593",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.580047106769676,
+    "lon": -70.56375998650816,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13593",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-011-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "31-01-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1842",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 9 de febrero de 2016, de Nivel de Presión Sonora Corregido (NPC) de 57 dB(A) medido en 1 Receptor sensible ubicado en Zona III, en horario nocturno, en condición interna con ventana cerrada.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-01-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100027559"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecución satisfactoria PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700095387"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación fallida interesada Res. Ex. N° 1797/2026",
+       "tipo": "Otros",
+       "fecha": "2026-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097000"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "DISTRIBUIDORA GAS ÑAMKUGAS CARLOS AGUIRRE LUCO PUENTE ALTO",
+    "id_sma": "22630",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -33.61859,
+    "lon": -70.56848,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22630",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-101-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "12-06-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4525",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de septiembre de 2023, de Nivel de Presión Sonora Corregido (NPC) de 66 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-06-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100095060"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Acta de reunión de asistencia Denunciante",
+       "tipo": "Otros",
+       "fecha": "2026-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099987"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "IGLESIA MINISTERIO VIDEA FAMILIAR EN CRISTO - PUENTE ALTO",
+    "id_sma": "22142",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -33.6226,
+    "lon": -70.57381,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22142",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-034-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "12-02-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4020",
+      "titular": "IGLESIA MINISTERIO VIDA FAMILIAR EN CRISTO",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 18 de enero de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 56 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-02-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100080186"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Acta notificación personal fallida",
+       "tipo": "Notificación Fallida de Formulación de Cargos",
+       "fecha": "2025-05-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065600083576"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LOTEO HACIENDA EL PEÑON - PUENTE ALTO",
+    "id_sma": "7702",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Conjunto habitacional",
+    "lat": -33.598439,
+    "lon": -70.519674,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7702",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 508-2005-XIII",
+      "id_seia": "513618",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=513618"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "PROYECTO MACROLOTEO HACIENDA EL PEÑÓN",
+      "id_seia": "513618",
+      "estado": "Aprobado",
+      "titular": "El Peñón SpA.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=513618&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-069-2021",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "24-02-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2510",
+      "titular": "COMPAÑIA DE SEGUROS DE VIDA CONSORCIO NACIONAL DE SEGUROS S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No presentar Plan de Compensación de Emisiones, en los momentos y términos señalados en la RCA RCA N°508/2005.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "508/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=513618"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Ejecución de obras de la fase de construcción sin contar con Plan de Manejo de Quebradas aprobado por el SAG y sin respetar las franjas de protección de quebradas que establece la RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "508/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=513618"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "La reforestación no cumple con las exigencias de la RCA, debido a que: (i) Área de reforestación es menor en 1,79 ha a la comprometida; (ii) La densidad de la reforestación es de 1.000 plantas por hectárea en vez de 3.000 plantas por hectárea; (iii) La composición de tipos de especies utilizadas en la reforestación no contempla Espino y Litre.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "508/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=513618"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "La empresa no realizó el rescate y relocalización de anfibios y reptiles, bajo la cota 900, previo a la construcción del proyecto, así como tampoco diseñó e implementó un Plan de manejo de fauna para el área sobre la\ncota 900, constatándose además afectación de hábitat (tranque) con presencia de especies en categoría de conservación.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "508/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=513618"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041982"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Comprobante Notificación Res. Ex. N°6 / Ilustre Municipalidad de Puente Alto",
+       "tipo": "Otros",
+       "fecha": "2025-12-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200089512"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA DE EXTRACCION DE ARIDOS BALTIERRA",
+    "id_sma": "13157",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -33.5698729868232,
+    "lon": -70.6030909729344,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13157",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-244-2021",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "19-11-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2748",
+      "titular": "INMOBILIARIA AGRICOLA Y COMERCIAL BALTIERRA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Desarrollar un proyecto de extracción de áridos de dimensión industrial cuya modificación extrae por si sola y en adición al proyecto original, una cantidad igual o superior a 100.000 m3 durante toda la vida útil del proyecto o actividad, sin contar con Resolución de Calificación Ambiental",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-11-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100048082"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación aprobación PDC interesados",
+       "tipo": "Otros",
+       "fecha": "2026-03-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092488"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PUB DISCOTEQUE DONDE FLAVIO",
+    "id_sma": "13941",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.6088142,
+    "lon": -70.5728631,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13941",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-119-2019",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "29-08-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1992",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 03 de diciembre de 2016, de un Nivel de Presión Sonora Corregido (NPC) de 51 dB(A) medición efectuada en horario Nocturno (21:00 a 07:00), en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-08-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100031274"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Seguimiento Correos de Chile Notif. Interesada Aprobación PdC",
+       "tipo": "Otros",
+       "fecha": "2020-01-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200033731"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RESTORÁNPAPA JOHNS EL PEÑON",
+    "id_sma": "14522",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -33.580361065539826,
+    "lon": -70.56892024047545,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14522",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-141-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "14-10-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2023",
+      "titular": "PJ CHILE SPA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 26 de mayo de 2017 y 16 de julio de 2017, de Niveles de Presión Sonora Corregidos (NPC) de 68 dB(A) y 62 dB(A) respectivamente, todas las mediciones efectuadas en horario nocturno, en condición externa y en receptores sensibles, ambos ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-10-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100031966"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecución PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-07-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700063260"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res 1331 titular",
+       "tipo": "Otros",
+       "fecha": "2023-08-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200066978"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TALLER ESTRUCTURAS RICARDO SEPÚLVEDA",
+    "id_sma": "16272",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Otras",
+    "lat": -33.6128962,
+    "lon": -70.58043759999998,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16272",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-032-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "14-02-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2824",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 14 de febrero de 2019, de un Nivel de Presión Sonora Corregido (NPC) de 71 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-02-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100050161"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notifica Res. Ex. N°4_Titular",
+       "tipo": "Otros",
+       "fecha": "2024-10-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200078215"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Puente Alto; hoy se mide CO, MP10, MP2,5, NO, NOx, NO₂, O₃. Promedio del último año con norma de referencia: NO₂ 18.88 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Puente Alto; MP10 61.02 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puente Alto; MP2,5 18.95 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puente Alto; SO₂ 3.0 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en La Florida (Acreditada); NO₂ 19.99 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en La Florida (Acreditada); MP10 48.91 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en La Florida (Acreditada); MP2,5 21.84 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en La Florida (Acreditada). Se dejaron de medir: SO₂: no hay datos públicos actuales para compararlos con la norma. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Puente Alto",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 2.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/233",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2022-03-28",
+      "ultimo_anio": "2022",
+      "promedio_ultimo_anio": 2.15,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.2,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.88,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.66,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.62,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.09,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 61.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 9
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.95,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 13
+     }
+    ]
+   },
+   {
+    "nombre": "La Florida (Acreditada)",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 9.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D12",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-05-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.0,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.75,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.99,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.54,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.0,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.65,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-05-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 48.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.84,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 21
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 143 derechos de agua concedidos en Puente Alto, por 70.485,1 l/s en total (superficial y corriente: 52.860,2 l/s, superficial: 16.765,3 l/s, superficial corrientes/detenidas: 611,6 l/s, subterránea: 248,0 l/s). Quienes más tienen: Carbomet Energía S.A. (23.000,0 l/s); Carbomet Energia S.A (16.000,0 l/s); Aes Andes S.A. (14.000,0 l/s). Por uso: bebida/uso domestico/saneamiento 3.674,2 l/s; riego 1.614,2 l/s; uso industrial 54,0 l/s.",
+  "agua": {
+   "derechos": 143,
+   "caudal_total_l_s": 70485.12,
+   "por_tipo_l_s": {
+    "No Consuntivo": 54905.8,
+    "Consuntivo": 15579.32
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 52860.17,
+    "Superficial": 16765.34,
+    "Superficial Corrientes/Detenidas": 611.6,
+    "Subterranea": 248.01
+   },
+   "por_uso_l_s": {
+    "sin informar": 65133.7,
+    "Bebida/Uso Domestico/Saneamiento": 3674.2,
+    "Riego": 1614.21,
+    "Uso Industrial": 54.0,
+    "Otros Usos": 9.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CARBOMET ENERGÍA S.A.",
+     "caudal_l_s": 23000.0
+    },
+    {
+     "titular": "CARBOMET ENERGIA S.A",
+     "caudal_l_s": 16000.0
+    },
+    {
+     "titular": "AES ANDES S.A.",
+     "caudal_l_s": 14000.0
+    },
+    {
+     "titular": "E.M.O.S.",
+     "caudal_l_s": 9000.0
+    },
+    {
+     "titular": "EMPRESA METROPOLITANA DE OBRAS SANITARIAS",
+     "caudal_l_s": 1554.7
+    },
+    {
+     "titular": "PONTIFICIA UNIVERSIDAD CATOLICA DE CHILE",
+     "caudal_l_s": 1519.6
+    },
+    {
+     "titular": "EMPRESA METROPOLITANA DE OBRAS SANITARIAS S.A.",
+     "caudal_l_s": 1254.7
+    },
+    {
+     "titular": "AUGUSTO PEDRO GUILLON CUEVAS",
+     "caudal_l_s": 1042.5
+    }
+   ],
+   "sin_caudal_convertible": 11,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Se va a instalar un data center cerca de mi casa y qué pasa con el agua y el ruido?",
+  "texto": "**Proyectos (SEIA, dato oficial):** en Puente Alto el SEIA registra 1 data centers: Centro de Almacenamiento de Datos Puente Alto (Servicios Amazon Data Service Chile SpA, desistido, RCA no encontrada en la fuente; ≈ sin unidad en la SMA: aprobado, sin respaldo de que opere). Hoy no hay ninguno en calificación: no hay participación ciudadana abierta. Aprobado no quiere decir construido.\n\n**Agua (DGA, dato oficial):** Puente Alto tuvo escasez hídrica decretada: 7 decretos MOP la nombran, dictados entre 2019 y 2022 (N° 105/2019, N° 34/2020, N° 102/2020, N° 48/2021, N° 192/2021, N° 63/2022 y N° 160/2022); el último caducó el 22-09-2023. Al 06-12-2026 no hay decreto vigente en la comuna. La DGA registra 143 derechos de agua concedidos en la comuna, por 70.485,1 l/s (superficial y corriente: 52.860,2 l/s, superficial: 16.765,3 l/s, superficial corrientes/detenidas: 611,6 l/s y subterránea: 248,0 l/s). Cuánta agua usa cada data center no está en datos abiertos: está en su expediente (ver «No sabemos»).\n\n**Ruido (norma, dato oficial):** aplica el DS 38/2011 del Ministerio del Medio Ambiente. Los niveles de ruido de una fuente se miden donde está el receptor (la casa del vecino) y no pueden superar los de la Tabla N° 1 según la zona del receptor (art. 7). La zona la certifica la Dirección de Obras con el Certificado de Informaciones Previas (art. 8). En zona rural, el máximo es el menor entre el ruido de fondo + 10 dB(A) y el límite de la Zona III (art. 9). La norma nombra como fuentes los generadores eléctricos y los equipos de climatización y ventilación (art. 6, «Dispositivo»). Las mediciones por ruido no están en los datos abiertos de la SMA.\n\n**Promesa (RCA) vs. historial (SMA):** 0 de 1 expedientes tienen unidad fiscalizable en la SMA; registran 0 fiscalizaciones y 0 procedimientos sancionatorios. Sin fiscalizaciones registradas no se puede decir si cumplen o no: solo que la SMA no los ha revisado según sus datos abiertos.\n\n**Caso de referencia:** «Cerrillos Data Center» (Cerrillos y San Bernardo) obtuvo la RCA 127/2020 del 25-02-2020 (SEA Región Metropolitana) y el titular renunció a ella: Res. Ex. 202413001362 del 12-09-2024 (SEA Región Metropolitana). Fuente: ficha del SEIA.",
+  "data_centers": {
+   "comuna": "Puente Alto",
+   "proyectos": [
+    {
+     "id": "2156418711",
+     "nombre": "Centro de Almacenamiento de Datos Puente Alto",
+     "titular": "Servicios Amazon Data Service Chile SpA",
+     "estado": "Desistido",
+     "presentacion": "DIA",
+     "fecha_presentacion": "27/07/2022",
+     "inversion_mmusd": 205.0,
+     "lat": -33.601583340000005,
+     "lon": -70.576784,
+     "certeza": "≈",
+     "origen_ubicacion": "Centroide de la comuna (sin unidad SMA con coordenadas)",
+     "unidad_sma": [],
+     "rca_sma": [],
+     "rca_seia": null,
+     "fiscalizaciones_sma": 0,
+     "sancionatorios_sma": [],
+     "link": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2156418711"
+    }
+   ],
+   "aprobados": 0,
+   "en_calificacion": [],
+   "con_unidad_sma": 0,
+   "agua": {
+    "derechos": 143,
+    "caudal_total_l_s": 70485.12,
+    "por_naturaleza_l_s": {
+     "Superficial y Corriente": 52860.17,
+     "Superficial": 16765.34,
+     "Superficial Corrientes/Detenidas": 611.6,
+     "Subterranea": 248.01
+    }
+   },
+   "escasez": {
+    "comuna": "Puente Alto",
+    "decretos": [
+     {
+      "anio": "2019",
+      "region": "Metropolitana",
+      "decreto": "N°105 de 10 de septiembre de 2019",
+      "caducidad": "2020-03-06",
+      "territorio": "Comunas de San José de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin"
+     },
+     {
+      "anio": "2020",
+      "region": "Metropolitana",
+      "decreto": "N° 34 de 11 de marzo de 2020",
+      "caducidad": "2020-09-11",
+      "territorio": "Comunas de San Jose de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin, Región Metropolitana."
+     },
+     {
+      "anio": "2020",
+      "region": "Metropolitana",
+      "decreto": "N° 102 de 14 de septiembre de 2020",
+      "caducidad": "2021-03-14",
+      "territorio": "Comunas de San Jose de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin, Región Metropolitana."
+     },
+     {
+      "anio": "2021",
+      "region": "Metropolitana",
+      "decreto": "Nº 48 de 15 de marzo de 2021",
+      "caducidad": "2021-09-15",
+      "territorio": "Comunas de San José de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin, Región Metropolitana"
+     },
+     {
+      "anio": "2021",
+      "region": "Metropolitana",
+      "decreto": "Nº 192 de 15 de septiembre de 2021",
+      "caducidad": "2022-03-16",
+      "territorio": "Comunas de San José de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin, Región Metropolitana"
+     },
+     {
+      "anio": "2022",
+      "region": "Metropolitana",
+      "decreto": "N°63 de 17 de marzo de 2022",
+      "caducidad": "2022-09-17",
+      "territorio": "Comunas de San José de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin"
+     },
+     {
+      "anio": "2022",
+      "region": "Metropolitana",
+      "decreto": "N° 160 de 22 de septiembre de 2022",
+      "caducidad": "2023-09-22",
+      "territorio": "Comunas de San Jose de Maipo, Pirque, Puente Alto, San Bernardo, Isla de Maipo y Buin."
+     }
+    ],
+    "vigente": false,
+    "vigentes": [],
+    "periodo": "2019–2022",
+    "consultado": "2026-12-06",
+    "fuente": "DGA · Planilla decretos zonas de escasez hídrica 2008–2026, versión 04-09-2026 (https://dga.mop.gob.cl/uploads/sites/13/2024/07/Decretos_zonas_escasez_historico_04-09-2026.xls)"
+   },
+   "ruido": {
+    "norma": "DS 38/2011 del Ministerio del Medio Ambiente, norma de emisión de ruidos generados por fuentes que indica",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1040928",
+    "que_dice": "Los niveles de ruido de una fuente se miden donde está el receptor (la casa del vecino) y no pueden superar los de la Tabla N° 1 según la zona del receptor (art. 7). La zona la certifica la Dirección de Obras con el Certificado de Informaciones Previas (art. 8). En zona rural, el máximo es el menor entre el ruido de fondo + 10 dB(A) y el límite de la Zona III (art. 9). La norma nombra como fuentes los generadores eléctricos y los equipos de climatización y ventilación (art. 6, «Dispositivo»).",
+    "nota": "La Tabla N° 1 está publicada como imagen en Ley Chile: no transcribimos sus decibeles.",
+    "leido": "2026-12-06"
+   },
+   "referencia": {
+    "nombre": "Cerrillos Data Center",
+    "id": "2143763121",
+    "comunas": "Cerrillos y San Bernardo",
+    "titular": "Inversiones y Servicios Dataluna Ltda.",
+    "rca": "RCA 127/2020 del 25-02-2020 (SEA Región Metropolitana)",
+    "renuncia": "Res. Ex. 202413001362 del 12-09-2024 (SEA Región Metropolitana)",
+    "url": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143763121"
+   },
+   "no_sabemos": [
+    {
+     "dato": "Cuánta agua usa cada data center y de dónde la saca",
+     "solicitud": "Solicitud de transparencia al SEA Región Metropolitana: «Solicito, conforme a la Ley 20.285, el consumo de agua comprometido (m³/día) y la fuente de abastecimiento declarada en la evaluación de los proyectos de data centers aprobados en la comuna de Puente Alto, con su número de RCA.»"
+    },
+    {
+     "dato": "Mediciones de ruido de los data centers (fiscalizaciones por ruido)",
+     "solicitud": "La SMA no publica en datos abiertos la materia de cada fiscalización. Solicitud de transparencia a la SMA: «Solicito, conforme a la Ley 20.285, las fiscalizaciones, mediciones de ruido según el DS 38/2011 y denuncias asociadas a las unidades fiscalizables de data centers de Puente Alto.»"
+    },
+    {
+     "dato": "Zonas residenciales cercanas a cada data center",
+     "solicitud": "La zonificación la certifica la Dirección de Obras Municipales de Puente Alto con el Certificado de Informaciones Previas del predio (DS 38/2011, art. 8)."
+    },
+    {
+     "dato": "Cuáles de los data centers aprobados ya operan",
+     "solicitud": "El SEIA no informa si un proyecto aprobado se construyó. Que la SMA lo tenga como unidad fiscalizable no prueba que opere; solicitud de transparencia a la SMA por el inicio de ejecución informado por cada titular."
+    }
+   ],
+   "encuadre": "Información para decidir dónde conviene instalar un data center, no una postura en contra. Dato oficial: SEIA, SMA, DGA y Ley Chile. Sin reportes de vecinos en esta precarga."
+  },
+  "advertencia": "Información para decidir dónde conviene instalar un data center, no una postura en contra. Dato oficial: SEIA, SMA, DGA y Ley Chile. Sin reportes de vecinos en esta precarga.",
+  "fuentes": [
+   "seia",
+   "sma",
+   "dga",
+   "dga_escasez",
+   "ds38"
+  ]
+ }
+]

@@ -134,6 +134,7 @@ def test_seia_web_no_corre_donde_hay_precarga(fc):
     assert fc.llamadas == []
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_tareas_con_y_sin_firecrawl(monkeypatch):
     from hif.zona import llm
     from hif.zona.tipos import Clasificacion
@@ -156,6 +157,7 @@ def test_disponible_se_apaga_con_la_variable(monkeypatch):
     assert paginas.disponible()
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_investigar_con_firecrawl_de_punta_a_punta(fc, monkeypatch):
     from hif.zona import llm, recolectar
     monkeypatch.setattr(llm, "disponible", lambda: False)
