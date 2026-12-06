@@ -40,7 +40,7 @@ ALIAS_SEIA = {"trehuaco": "treguaco", "paihuano": "paiguano"}
 
 
 def clave(nombre: str) -> str:
-    s = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFKD", nombre.replace("'", "")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 

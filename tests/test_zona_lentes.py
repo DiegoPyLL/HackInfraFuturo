@@ -54,6 +54,7 @@ def test_lente_por_reglas(pregunta, lente):
     assert lentes.por_reglas(pregunta) == lente
 
 
+@pytest.mark.usefixtures("solo_precargas_base")  # Buin ya tiene precarga: aquí hace de comuna sin ella
 def test_elegir_lente_por_pregunta_precarga_o_defecto():
     assert lentes.elegir("mar", "Mejillones")[0] == "mar"  # lo que dice la pregunta manda
     assert lentes.elegir("", "Mejillones") == ("industria", "los datos precargados de Mejillones")
@@ -411,6 +412,7 @@ def test_estaciones_sinca_de_mejillones():
     assert afectacion.estaciones_aire("") is None
 
 
+@pytest.mark.usefixtures("solo_precargas_base")  # Buin ya tiene precarga: aquí hace de comuna sin ella
 def test_tablero_aire_usa_las_estaciones_sinca():
     mejillones = herramientas.indicadores("industria", "Mejillones")["tablero"][0]
     assert mejillones["certeza"] == "oficial" and mejillones["fuente"].startswith("SINCA")

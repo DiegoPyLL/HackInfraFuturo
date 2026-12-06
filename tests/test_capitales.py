@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from hif.lentes.capitales import CAPITALES, GRAN_SANTIAGO, PRECARGAS
+from hif.lentes.capitales import CAPITALES, GRAN_SANTIAGO, PRECARGAS, RESTO
 from hif.zona import lentes
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -24,7 +24,7 @@ def test_tabla_de_capitales():
 def test_tabla_del_gran_santiago():
     assert len(GRAN_SANTIAGO) == 32 and not {"santiago", "estacion-central"} & set(GRAN_SANTIAGO)
     assert all(c["cut"].startswith("13") and c["sinca"] == "M" and c["dga"] == "XIII" for c in GRAN_SANTIAGO.values())
-    assert len({c["seia"] for c in PRECARGAS.values()}) == len(PRECARGAS) == 48
+    assert len({c["seia"] for c in PRECARGAS.values()}) == len(PRECARGAS) == 48 + len(RESTO) == 341
     poblacion = [c["poblacion"] for c in GRAN_SANTIAGO.values()]
     assert poblacion == sorted(poblacion, reverse=True)
 

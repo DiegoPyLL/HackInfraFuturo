@@ -98,6 +98,7 @@ def test_plan_web_sin_resultados_es_sin_dato(fc):
     assert datos[0].certeza == "sin_dato" and "Puente Alto" in datos[0].valor
 
 
+@pytest.mark.usefixtures("solo_precargas_base")  # Buin ya tiene precarga: aquí hace de comuna sin ella
 def test_seia_web_extrae_la_ficha_y_descarta_otras_comunas(fc):
     fc.busqueda = [
         {"url": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2160001", "title": "Parques de Buin"},
@@ -122,6 +123,7 @@ def test_seia_web_extrae_la_ficha_y_descarta_otras_comunas(fc):
     assert (d.certeza, d.fecha, d.extra["estado"]) == ("aproximado", "2026-03-15", "En Calificación")
 
 
+@pytest.mark.usefixtures("solo_precargas_base")  # Buin ya tiene precarga: aquí hace de comuna sin ella
 def test_seia_web_si_la_ficha_falla_usa_el_titulo_y_no_inventa_estado(fc):
     fc.busqueda = [{"url": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7", "title": "Loteo X"}]
     fc.paginas[paginas.URL_FICHA_SEIA.format(id="7")] = ServiceError("firecrawl", "timeout")
