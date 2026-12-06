@@ -1,5 +1,5 @@
 import type {
-  AccionLente, Aclaracion, Clasificacion, Evento, Ficha, Fuente, LenteInfo, Lugar, Promesa, Proyectos, Respuesta, Tablero,
+  AccionLente, Aclaracion, Afectacion, Clasificacion, Evento, Ficha, Fuente, LenteInfo, Lugar, Promesa, Proyectos, Respuesta, Tablero,
   Uso,
 } from "./tipos";
 
@@ -13,6 +13,7 @@ export interface Estado {
   respuesta?: Respuesta;
   lente?: LenteInfo;
   proyectos?: Proyectos;
+  afectacion?: Afectacion;
   tablero?: Tablero;
   promesa?: Promesa[];
   acciones?: AccionLente[];
@@ -60,6 +61,10 @@ export function reducir(s: Estado, a: Accion): Estado {
     case "proyectos": {
       const { evento: _, ...p } = e;
       return { ...s, proyectos: p };
+    }
+    case "afectacion": {
+      const { evento: _, ...a } = e;
+      return { ...s, afectacion: a };
     }
     case "tablero": {
       const { evento: _, ...t } = e;

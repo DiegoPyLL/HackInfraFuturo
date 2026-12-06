@@ -52,7 +52,8 @@ export function Buscador({ salud, corriendo, onBuscar, inicial, forzar }: Props)
           {corriendo ? "Investigando…" : "Investigar"}
         </button>
       </div>
-      <div className="buscador-pie">
+      <details className="buscador-pie">
+        <summary>Perfil, lente y ejemplos</summary>
         <div className="buscador-opciones">
           <div className="segmentos" role="radiogroup" aria-label="¿Quién pregunta? (opcional)">
             {PERFILES.map(([id, nombre]) => (
@@ -84,7 +85,7 @@ export function Buscador({ salud, corriendo, onBuscar, inicial, forzar }: Props)
             ))}
           </div>
         )}
-      </div>
+      </details>
     </form>
   );
 }
