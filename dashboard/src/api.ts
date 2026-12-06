@@ -1,4 +1,4 @@
-import type { Consulta, Evento, MapaConfig, Salud } from "./tipos";
+import type { Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
 
 // Prefijo de la API: "/api" en desarrollo; "/globo/api" cuando el chat sirve el dashboard compilado (pnpm build:globo).
 const API = `${import.meta.env.BASE_URL}api`;
@@ -43,4 +43,34 @@ export async function investigar(
     for (const linea of lineas) if (linea.trim()) alEvento(JSON.parse(linea));
   }
   if (resto.trim()) alEvento(JSON.parse(resto));
+}
+
+async function error(r: Response): Promise<Error> {
+  const detalle = await r.json().catch(() => ({}));
+  return new Error(detalle.error ?? `La API respondió ${r.status}`);
+}
+
+/** URL firmada para conversar con el agente de ElevenLabs (la llave queda en el servidor). */
+export async function vozSesion(): Promise<string> {
+  const r = await fetch(`${API}/voz/sesion`, { cache: "no-store" });
+  if (!r.ok) throw await error(r);
+  return (await r.json()).signed_url;
+}
+
+/** El reporte corto en voz alta (voz a7NxsR5B1mpwgpVa10g3, eleven_v4). */
+export async function leer(frases: Frase[]): Promise<Blob> {
+  const r = await fetch(`${API}/voz/leer`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ frases }),
+  });
+  if (!r.ok) throw await error(r);
+  return r.blob();
+}
+
+export async function anotarHallazgo(h: { tipo: string; descripcion: string; lugar?: string; guardar?: boolean;
+                                          lat?: number; lon?: number }): Promise<Hallazgo> {
+  const r = await fetch(`${API}/hallazgo`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(h),
+  });
+  if (!r.ok) throw await error(r);
+  return r.json();
 }

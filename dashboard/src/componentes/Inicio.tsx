@@ -11,16 +11,25 @@ interface Props {
   onBuscar: (c: Consulta) => void;
 }
 
-/** Primera pantalla: qué te preocupa (el problema) y quién pregunta (la persona). */
-export function Inicio({ salud, sinApi, inicial, onBuscar }: Props) {
-  const [pregunta, setPregunta] = useState(inicial.pregunta);
-  const [lugar, setLugar] = useState(inicial.lugar);
-  const [perfil, setPerfil] = useState(inicial.perfil || PERFIL_INICIAL);
-  const [lente, setLente] = useState(inicial.lente ?? "");
-
+/** «¿Quién pregunta?»: la persona se identifica con un toque. */
+export function Perfiles({ salud, perfil, onPerfil }: { salud?: Salud; perfil: string; onPerfil: (id: string) => void }) {
   const perfiles = Object.entries(salud?.perfiles ?? {}).filter(([id]) => id !== "no_dice");
+  if (!perfiles.length) return null;
+  return (
+    <div className="perfiles" role="radiogroup" aria-labelledby="t-perfil">
+      <span id="t-perfil" className="perfiles-etiqueta">¿Quién pregunta?</span>
+      {perfiles.map(([id, nombre]) => (
+        <button key={id} type="button" role="radio" aria-checked={perfil === id}
+                className={perfil === id ? "chip activo" : "chip"} onClick={() => onPerfil(id)}>
+          {nombre}
+        </button>
+      ))}
+    </div>
+  );
+}
 
-  // Sugerencias: un ejemplo por cada zona precargada (ciudad, industria, mar), que son las que tienen datos completos.
+/** Un ejemplo por cada zona precargada (ciudad, industria, mar): las que tienen datos completos. */
+export function Sugerencias({ salud, onElegir }: { salud?: Salud; onElegir: (x: Consulta) => void }) {
   const sugerencias = useMemo(() => {
     if (!salud) return [];
     const comunas = Object.values(salud.precargas).map((p) => p.comuna.toLowerCase());
@@ -32,6 +41,33 @@ export function Inicio({ salud, sinApi, inicial, onBuscar }: Props) {
       return true;
     }).slice(0, 3);
   }, [salud]);
+  if (!sugerencias.length) return null;
+  return (
+    <ul className="sugerencias" aria-label="Preguntas de ejemplo">
+      {sugerencias.map((x) => {
+        const icono = x.lente ? salud?.lentes[x.lente as keyof Salud["lentes"]]?.icono : "🏙️";
+        return (
+          <li key={x.lugar + x.pregunta}>
+            <button type="button" className="sugerencia" onClick={() => onElegir(x)}>
+              <span className="sugerencia-icono" aria-hidden>{icono ?? "📍"}</span>
+              <span className="sugerencia-texto">
+                <strong>{x.lugar.split(",").pop()?.trim()}</strong>
+                <span>{x.pregunta}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Primera pantalla sin agente: qué te preocupa (el problema) y quién pregunta (la persona). */
+export function Inicio({ salud, sinApi, inicial, onBuscar }: Props) {
+  const [pregunta, setPregunta] = useState(inicial.pregunta);
+  const [lugar, setLugar] = useState(inicial.lugar);
+  const [perfil, setPerfil] = useState(inicial.perfil || PERFIL_INICIAL);
+  const [lente, setLente] = useState(inicial.lente ?? "");
 
   const listo = !!pregunta.trim() && !sinApi;
   const enviar = (e?: React.FormEvent) => {
@@ -76,37 +112,8 @@ export function Inicio({ salud, sinApi, inicial, onBuscar }: Props) {
         </p>
       )}
 
-      {perfiles.length > 0 && (
-        <div className="perfiles" role="radiogroup" aria-labelledby="t-perfil">
-          <span id="t-perfil" className="perfiles-etiqueta">¿Quién pregunta?</span>
-          {perfiles.map(([id, nombre]) => (
-            <button key={id} type="button" role="radio" aria-checked={perfil === id}
-                    className={perfil === id ? "chip activo" : "chip"} onClick={() => setPerfil(id)}>
-              {nombre}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {sugerencias.length > 0 && (
-        <ul className="sugerencias" aria-label="Preguntas de ejemplo">
-          {sugerencias.map((x) => {
-            const icono = x.lente ? salud?.lentes[x.lente as keyof Salud["lentes"]]?.icono : "🏙️";
-            return (
-              <li key={x.lugar + x.pregunta}>
-                <button type="button" className="sugerencia"
-                        onClick={() => { setPregunta(x.pregunta); setLugar(x.lugar); setPerfil(x.perfil || PERFIL_INICIAL); setLente(x.lente ?? ""); }}>
-                  <span className="sugerencia-icono" aria-hidden>{icono ?? "📍"}</span>
-                  <span className="sugerencia-texto">
-                    <strong>{x.lugar.split(",").pop()?.trim()}</strong>
-                    <span>{x.pregunta}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <Perfiles salud={salud} perfil={perfil} onPerfil={setPerfil} />
+      <Sugerencias salud={salud} onElegir={(x) => { setPregunta(x.pregunta); setLugar(x.lugar); setPerfil(x.perfil || PERFIL_INICIAL); setLente(x.lente ?? ""); }} />
     </section>
   );
 }
