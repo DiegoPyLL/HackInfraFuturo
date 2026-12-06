@@ -7,6 +7,7 @@ import { carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, textoPasoA
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas } from "./componentes/ControlCapas";
+import { ControlComunas } from "./componentes/ControlComunas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
 import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
@@ -26,7 +27,7 @@ import {
   type Investigacion, type Investigaciones,
 } from "./investigaciones";
 import { condensar, frasesNarracion, textoAgente } from "./reporte";
-import type { Consulta, EscenarioId, MapaConfig, Marca, Proyectos, Salud } from "./tipos";
+import type { CapaComunas, Consulta, EscenarioId, MapaConfig, Marca, Proyectos, Salud } from "./tipos";
 import { encolar } from "./voces";
 
 // CesiumJS pesa ~3 MB: el globo se carga aparte, después de la primera pantalla.
@@ -71,6 +72,9 @@ export function App() {
   const [hora, setHora] = useState(0);
   // Capas del globo: cada capa parte como dice `visible`; lo que la persona cambia vale solo para esos proyectos.
   const [ajustesCapas, setAjustesCapas] = useState<{ de?: Proyectos; cambios: Record<string, boolean> }>({ cambios: {} });
+  // Paneles del globo: «Capas» o «Comunas» (#128), uno abierto a la vez; y las comunas pintadas, si están activas.
+  const [panelGlobo, setPanelGlobo] = useState<"capas" | "comunas" | null>(null);
+  const [capaComunas, setCapaComunas] = useState<CapaComunas | null>(null);
 
   // ?lugar=Buin&pregunta=…&perfil=vivo_aqui&lente=mar abre la consulta ya escrita y la corre (enlaces para la demo).
   const [inicial] = useState<Consulta>(() => {
@@ -325,7 +329,7 @@ export function App() {
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
                    onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio}
                    lugares={pines} onLugar={enfocarLugar} encuadre={encuadre}
-                   apagadas={apagadas} />
+                   apagadas={apagadas} comunas={capaComunas} />
           </Suspense>
         )}
         {sinGlobo && (
@@ -449,7 +453,12 @@ export function App() {
       )}
 
       {!enInicio && !enConjunto && config && !sinGlobo && (
-        <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa} />
+        <div className="controles-globo">
+          <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa}
+                        abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
+          <ControlComunas comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
+                          onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={setCapaComunas} onIr={marcar} />
+        </div>
       )}
 
       {!enInicio && !enConjunto && hayPluma && s.afectacion && (

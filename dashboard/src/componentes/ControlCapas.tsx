@@ -70,10 +70,14 @@ function Fila({ i, encendida, onCambiar }: { i: Interruptor; encendida: boolean;
  * Prende y apaga las capas del globo: las del aire (fuentes, pluma y SINCA) y las que trae el lugar
  * (`proyectos.capas`). Apagar una capa solo la esconde: el globo no se rehace ni mueve la cámara.
  */
-export function ControlCapas({ capas, afectacion, apagadas, onCambiar }: {
+export function ControlCapas({ capas, afectacion, apagadas, onCambiar, abierto: abiertoFuera, onAbrir }: {
   capas: CapaMapa[]; afectacion?: Afectacion; apagadas: Record<string, boolean>; onCambiar: (id: string) => void;
+  /** Para abrirlo desde afuera (junto a «Comunas», solo uno abierto a la vez); sin esto, se maneja solo. */
+  abierto?: boolean; onAbrir?: (abierto: boolean) => void;
 }) {
-  const [abierto, setAbierto] = useState(false);
+  const [abiertoPropio, setAbiertoPropio] = useState(false);
+  const abierto = abiertoFuera ?? abiertoPropio;
+  const setAbierto = onAbrir ?? setAbiertoPropio;
   const aire = interruptoresAire(afectacion);
   const lugar = interruptoresLugar(capas);
   const todas = [...aire, ...lugar];
