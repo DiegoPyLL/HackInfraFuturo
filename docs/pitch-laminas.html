@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lo que viene · pitch</title>
-<!-- Generado desde las láminas de Claude Slides. Flechas o clic para avanzar, N para las notas, F para pantalla completa. -->
+<!-- Láminas de la Fase 1 en tres bloques: 01 el problema, 02 el flujo en vivo (con su respaldo), 03 por qué es complejo.
+     Flechas o clic para avanzar, 1 2 3 para saltar a cada bloque, N para las notas, F para pantalla completa. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root {
@@ -55,21 +56,24 @@ p { font-size: 32px; line-height: 1.35; margin: 0; }
 .rise { animation: rise 640ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
+/* Los tres bloques de la Fase 1: marcador arriba a la derecha (lo agrega el script según data-bloque) */
+.bloques { position: absolute; top: 48px; right: 128px; display: flex; gap: 12px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 20px; font-weight: 600; }
+.bloques span { padding: 8px 18px; border-radius: 24px; border: 2px solid var(--line-l); color: var(--body-l); }
+.bloques span.actual { background: var(--violet); border-color: var(--violet); color: var(--paper); }
+.dark .bloques span { border-color: var(--line-d); color: var(--body-d); }
+.dark .bloques span.actual { background: var(--violet-l); border-color: var(--violet-l); color: var(--ink); }
+.accent .bloques span { border-color: rgba(242, 239, 231, .45); color: var(--paper); }
+.accent .bloques span.actual { background: var(--paper); border-color: var(--paper); color: var(--violet); }
+
 /* Cover and closing */
 .cover { justify-content: space-between; }
 .deco { position: absolute; right: 0; top: 0; width: 900px; height: 1080px; }
 .cover-title { width: 1150px; }
 .close-title { width: 1400px; }
 .close-lede { width: 1150px; }
-
-/* Problem: seven agencies */
-.orgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.org { border: 2px dashed var(--line-l); border-radius: 16px; padding: 28px; background: var(--card-l); }
-.org-name { margin: 0 0 8px; color: var(--ink); }
-.org-what { font-size: 24px; line-height: 1.4; color: var(--body-l); }
-.org.punch { border: 2px solid var(--violet); background: var(--violet); }
-.org.punch .org-name { color: var(--paper); }
-.org.punch .org-what { color: var(--paper); }
+.agenda { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 40px; margin-top: 40px; }
+.agenda p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 600; color: var(--paper); }
+.agenda b { color: var(--violet-l); margin-right: 10px; }
 
 /* Big-number rows */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-bottom: 56px; }
@@ -78,12 +82,20 @@ p { font-size: 32px; line-height: 1.35; margin: 0; }
 
 /* Demo statement */
 .demo { justify-content: space-between; }
-.qs { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 500; line-height: 1.2; color: var(--paper); margin: 0; padding-left: 64px; }
-.qs li { margin: 0 0 24px; }
+.h1-m { font-size: 96px; letter-spacing: -1.5px; }
+.pasos { display: flex; align-items: stretch; gap: 0; }
+.paso { flex: 1; border: 2px solid rgba(242, 239, 231, .55); border-radius: 16px; padding: 18px 20px; }
+.paso p { font-size: 24px; line-height: 1.25; font-weight: 600; color: var(--paper); }
+.paso b { display: block; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 20px; color: var(--paper); opacity: .75; margin-bottom: 6px; }
+.paso.fin { background: var(--paper); border-color: var(--paper); }
+.paso.fin p, .paso.fin b { color: var(--violet); opacity: 1; }
+.paso-flecha { flex: none; align-self: center; width: 36px; text-align: center; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: var(--paper); }
+.qs { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 36px; font-weight: 500; line-height: 1.2; color: var(--paper); margin: 0; padding-left: 56px; }
+.qs li { margin: 0 0 14px; }
+.qs .seguir { opacity: .75; font-size: 26px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 600; }
 
 /* Two panels */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.two-wide { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; }
 .panel { border-radius: 20px; padding: 40px; background: var(--card-l); border: 2px solid var(--line-l); }
 .panel.hot { border: 4px solid var(--violet); }
 .panel-d { display: flex; flex-direction: column; border-radius: 20px; padding: 40px; background: var(--card-d); border: 2px solid var(--line-d); }
@@ -98,24 +110,18 @@ p { font-size: 32px; line-height: 1.35; margin: 0; }
 .glyph.warn { background: var(--amber); border: 2px solid var(--amber); }
 .glyph-t { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: var(--paper); }
 .glyph.warn .glyph-t { color: var(--ink); }
-.ico { width: 44px; height: 44px; color: var(--paper); }
 .lg-title { font-size: 32px; font-weight: 600; line-height: 1.25; }
-.amber-big { color: var(--amber); }
 .pill { align-self: flex-start; background: var(--amber); color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 40px; margin-top: 28px; }
 
-/* Air table */
-.air { width: 100%; font-family: 'Public Sans', Arial, sans-serif; font-size: 24px; color: var(--ink); }
-.air td, .air th { padding: 14px 16px; }
-.nodata { color: var(--amber-d); }
-.under { color: var(--body-l); }
-
-/* Engine flow */
-.flow { display: flex; align-items: stretch; gap: 24px; margin-bottom: 48px; }
-.node { flex: 1; border: 2px solid var(--line-l); background: var(--card-l); border-radius: 20px; padding: 28px; }
-.node.result { border: 4px solid var(--violet); }
-.arrow { width: 72px; height: 0; flex: none; align-self: center; color: var(--violet); border-width: 4px; }
-.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.stat3 { border-top: 4px solid var(--violet); padding-top: 24px; }
+/* Why it is complex */
+.complejo h2 { margin-bottom: 40px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 40px; }
+.chips .label { margin: 0 8px 0 0; }
+.chip { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 22px; font-weight: 600; padding: 10px 18px; border: 2px dashed var(--line-l); border-radius: 12px; background: var(--card-l); color: var(--ink); }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.card { border-radius: 20px; padding: 36px; background: var(--card-l); border: 2px solid var(--line-l); }
+.card.hot { border: 4px solid var(--violet); }
+.card .mid { margin-bottom: 16px; }
 
 
 /* Envoltura para el navegador: una lámina de 1920×1080 a la vez, escalada a la ventana. */
@@ -125,7 +131,6 @@ html, body { margin: 0; height: 100%; background: #0B0E12; overflow: hidden; }
 #deck > section.activa { display: flex; }
 section aside { display: none; }
 ol.qs { list-style-position: outside; }
-.flecha { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; color: var(--violet); flex: none; align-self: center; }
 #notas { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 40%; overflow: auto; padding: 16px 24px;
   background: #11161BF0; color: #F2EFE7; font: 18px/1.45 'Public Sans', Arial, sans-serif; border-top: 2px solid #5B3FD9; }
 body.con-notas #notas { display: block; }
@@ -164,28 +169,30 @@ body.con-notas #ayuda { display: none; }
 </div>
 <div class="cover-title">
 <p class="lede rise" style="--i:3">Un chat con mapa que junta lo que siete organismos del Estado ya publican, con la fuente de cada número.</p>
-<p class="meta rise" style="--i:4">Rodrigo · Diego · Jorge · Vincent</p>
+<div class="agenda rise" style="--i:4">
+<p><b>01</b>El problema</p>
+<p><b>02</b>El flujo, en vivo</p>
+<p><b>03</b>Por qué es complejo</p>
 </div>
-<aside>Se muestra mientras el jurado se acomoda; no se lee. Si piden la frase: «¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta existe, pero está repartida en siete organismos del Estado que no se hablan. Lo que viene la junta en un chat con mapa: cada número con su fuente, y lo que no se sabe, dicho.»</aside>
-</section>
-<section id="problema" class="light" data-transition="fade">
-<p class="eyebrow">El problema</p>
-<h2>La respuesta existe, pero está repartida en siete organismos que no se hablan</h2>
-<div class="orgs">
-<div class="org rise" style="--i:0"><h3 class="org-name">SEA · SEIA</h3><p class="org-what">Qué proyectos vienen y en qué estado</p></div>
-<div class="org rise" style="--i:1"><h3 class="org-name">SMA</h3><p class="org-what">Qué se fiscalizó y qué se sancionó</p></div>
-<div class="org rise" style="--i:2"><h3 class="org-name">MMA</h3><p class="org-what">El aire (SINCA) y las áreas protegidas</p></div>
-<div class="org rise" style="--i:3"><h3 class="org-name">INE</h3><p class="org-what">Cuánta gente vive ahí (Censo 2024)</p></div>
-<div class="org rise" style="--i:4"><h3 class="org-name">DGA</h3><p class="org-what">Quién tiene derechos de agua</p></div>
-<div class="org rise" style="--i:5"><h3 class="org-name">SERNAGEOMIN</h3><p class="org-what">Dónde hay depósitos de relaves</p></div>
-<div class="org rise" style="--i:6"><h3 class="org-name">SUBPESCA</h3><p class="org-what">Concesiones de acuicultura y solicitudes</p></div>
-<div class="org punch rise" style="--i:8"><h3 class="org-name">Lo que viene</h3><p class="org-what">Los junta por lugar, con la fuente de cada número</p></div>
+<p class="meta rise" style="--i:5">Rodrigo · Diego · Jorge · Vincent</p>
 </div>
-<aside>«Para saber qué viene a un territorio hay que cruzar siete organismos: el SEIA dice qué proyectos vienen, la SMA qué se fiscalizó, el Ministerio del Medio Ambiente el aire, el INE cuánta gente vive ahí, la DGA el agua, SERNAGEOMIN los relaves y SUBPESCA las concesiones. Cada uno con su portal y su formato. Ninguno se busca por dirección.» Los bordes punteados son a propósito: no se tocan.</aside>
+<aside>Se muestra mientras el jurado se acomoda; no se lee. Los 3 minutos van en tres bloques: 01 el problema (0:00 a 0:30), 02 el flujo en vivo en el chat (0:30 a 1:45), 03 por qué es complejo (1:45 a 2:15) y el cierre (hasta 2:50). Las teclas 1, 2 y 3 saltan al comienzo de cada bloque.</aside>
 </section>
-<section id="pescador" class="light with-source" data-transition="fade">
-<p class="eyebrow">Calbuco, Los Lagos</p>
-<h2>Un pescador artesanal quiere saber qué le pasa al mar del que vive</h2>
+<section id="marco" class="light with-source" data-bloque="1" data-transition="fade">
+<p class="eyebrow">01 · El problema · Índice de Calidad de Vida Urbana</p>
+<h2>La calidad de vida se mide, pero no en todas partes</h2>
+<div class="stats">
+<div class="stat rise" style="--i:0"><p class="big">39</p><p class="small">comunas en el nivel más bajo de calidad de vida urbana: casi 4 millones de personas (ICVU 2025)</p></div>
+<div class="stat rise" style="--i:1"><p class="big">64%</p><p class="small">de las comunas, en nivel medio bajo o bajo en salud y medioambiente, la dimensión peor evaluada (ICVU 2024)</p></div>
+<div class="stat rise" style="--i:2"><p class="big">50 mil</p><p class="small">habitantes como mínimo para entrar al índice. Calbuco (36 mil) y Mejillones (14 mil) quedan fuera</p></div>
+</div>
+<p class="lede rise" style="--i:4">Son invisibles dos veces: no están en el índice y nadie cruza sus datos.</p>
+<p class="source">Fuentes: ICVU 2025 y 2024, CChC e Instituto de Estudios Urbanos y Territoriales UC · Censo 2024, INE</p>
+<aside>«Según el Índice de Calidad de Vida Urbana de la propia Cámara Chilena de la Construcción, 39 comunas de Chile, casi 4 millones de personas, viven en el nivel más bajo. Y la dimensión peor evaluada del país es salud y medioambiente. Pero hay comunas que ni siquiera aparecen en ese índice, porque son demasiado chicas para medirlas. Como Calbuco.» (25 segundos.) Cifras: ICVU 2025, 39 de 99 comunas en nivel bajo, 3.998.196 habitantes; ICVU 2024, salud y medioambiente con 64% de las comunas en nivel medio bajo o bajo. El ICVU 2025 analiza las 99 comunas de más de 50.000 habitantes. Llevar el informe a mano por si el jurado pregunta.</aside>
+</section>
+<section id="pescador" class="light with-source" data-bloque="1" data-transition="fade">
+<p class="eyebrow">01 · El problema · Calbuco, Los Lagos</p>
+<h2>Don Luis es pescador en Calbuco y quiere saber qué le pasa a su mar</h2>
 <div class="stats">
 <div class="stat rise" style="--i:0"><p class="big">45</p><p class="small">concesiones de salmón otorgadas en su comuna</p></div>
 <div class="stat rise" style="--i:1"><p class="big">4</p><p class="small">solicitudes de salmón en trámite para instalar nuevas</p></div>
@@ -193,25 +200,36 @@ body.con-notas #ayuda { display: none; }
 </div>
 <p class="lede rise" style="--i:4">Nadie hace ese cruce. Y para participar en el SEIA hay plazo: quien se entera tarde se queda fuera.</p>
 <p class="source">Fuente: SUBPESCA, geoportal IDE · SEIA · SMA · leídos el 5-dic-2026</p>
-<aside>«Un pescador artesanal de Calbuco quiere saber qué le pasa al mar del que vive. En su comuna hay 45 concesiones de salmón y 4 solicitudes para nuevas. ¿Esas empresas cumplen? Tendría que cruzar el SEIA, la SMA, SUBPESCA y Sernapesca: cuatro portales y cuatro formatos, y ninguno lo busca por dirección. Nadie lo hace. Y para participar en el SEIA hay plazo: quien se entera tarde se queda fuera.» (20 segundos. Si se quiere decir el número de días del plazo, verificarlo antes con chile-law.)</aside>
+<aside>«Don Luis es pescador en Calbuco. Quiere saber qué le pasa a su mar. Para eso tendría que revisar cuatro portales del Estado, y nadie lo hace.» Se pasa a la lámina siguiente y de ahí al chat. (Si se quiere decir el número de días del plazo del SEIA, verificarlo antes con chile-law.)</aside>
 </section>
-<section id="demo" class="accent demo" data-transition="fade">
+<section id="demo" class="accent demo" data-bloque="2" data-transition="fade">
 <div>
-<p class="eyebrow">Demo en vivo · el chat</p>
-<h1 class="rise" style="--i:0">Le pregunta como le preguntaría a un vecino</h1>
+<p class="eyebrow">02 · El flujo de punta a punta, en vivo</p>
+<h1 class="h1-m rise" style="--i:0">Don Luis le pregunta al chat como le preguntaría a un vecino</h1>
 </div>
-<div>
-<ol class="qs rise" style="--i:2">
-<li>«Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer?»</li>
-<li>«¿Alguna ha sido sancionada?»</li>
-<li>«¿Cómo está el fondo marino donde están?»</li>
+<div class="pasos rise" style="--i:2">
+<div class="paso"><b>1</b><p>Pregunta</p></div>
+<p class="paso-flecha" aria-hidden="true">→</p>
+<div class="paso"><b>2</b><p>Lugar y lente</p></div>
+<p class="paso-flecha" aria-hidden="true">→</p>
+<div class="paso"><b>3</b><p>Proyectos cercanos</p></div>
+<p class="paso-flecha" aria-hidden="true">→</p>
+<div class="paso"><b>4</b><p>Promesa vs. historial</p></div>
+<p class="paso-flecha" aria-hidden="true">→</p>
+<div class="paso"><b>5</b><p>Respuesta con fuente y certeza</p></div>
+<p class="paso-flecha" aria-hidden="true">→</p>
+<div class="paso fin"><b>6</b><p>Borrador para actuar</p></div>
+</div>
+<ol class="qs rise" style="--i:4">
+<li>«¿Cuántas salmoneras hay cerca de Calbuco y cuáles quieren crecer?»</li>
+<li>«¿Alguna ha sido sancionada?» <span class="seguir">sigue en Calbuco</span></li>
+<li>«¿Cómo está el fondo marino?» <span class="seguir">sigue en Calbuco</span></li>
+<li>«¿Cómo está el aire en Estación Central?» · «¿Cómo está el aire en Mejillones?»</li>
 </ol>
-<p class="lede rise" style="--i:4">Después, Mejillones: «¿Qué proyectos vienen?» y «¿Cómo está el aire?»</p>
-</div>
-<aside>Aquí se cambia al chat (python -m chatbot.servidor --demo). Se hacen las tres preguntas de Calbuco y después las dos de Mejillones. Si la red o el chat fallan, se sigue con las cuatro láminas que vienen: tienen las mismas respuestas, con los mismos datos.</aside>
+<aside>Aquí se cambia al chat (uv run python -m chatbot.servidor --demo). Corre sin red ni llaves, y el servidor responde cada pregunta en menos de 0,1 s (medido el 6-dic con las cinco preguntas), así que el flujo completo va en vivo dentro del minuto. Las preguntas 2 y 3 no nombran la comuna: el chat sigue en la lente de Calbuco. Las del aire sí nombran la comuna, para que el chat cambie de lente. En Estación Central, señalar con el cursor el MP10: la respuesta nombra primero el NO₂. Si el chat funciona, la tecla 3 salta a «Por qué es complejo». Si falla, las tres láminas que siguen son el respaldo: son las respuestas reales del chat, con los mismos datos.</aside>
 </section>
-<section id="promesa" class="light with-source" data-transition="fade">
-<p class="eyebrow">Promesa vs. historial · centro Punta Redonda, Isla Guar</p>
+<section id="promesa" class="light with-source" data-bloque="2" data-transition="fade">
+<p class="eyebrow">02 · Respaldo · «¿Alguna ha sido sancionada?»</p>
 <h2>Lo que prometió, junto a lo que el Estado le fiscalizó</h2>
 <div class="two">
 <div class="panel rise" style="--i:0">
@@ -222,17 +240,16 @@ body.con-notas #ayuda { display: none; }
 </div>
 <div class="panel hot rise" style="--i:2">
 <p class="label">Lo que fiscalizó · SMA</p>
-<h3>Una multa</h3>
 <p class="big">8.914 UTA</p>
-<p class="lede">≈ $7.787 millones de pesos</p>
-<p class="small">Expediente D-103-2018 · terminado con sanción</p>
+<p class="lede">≈ $7.787 millones de pesos · multa ya pagada</p>
+<div class="item"><p class="item-title">«Escape masivo» de ejemplares</p><p class="small">Gravísimo: incumple las dos RCA, según la ficha de SNIFA · expediente D-103-2018</p></div>
 </div>
 </div>
-<p class="source">Fuentes: SEIA (exp. 3956 y 5846743) · SMA, SNIFA · UTA dic-2026: $873.624 (SII)</p>
-<aside>Respaldo de la pregunta «¿Alguna ha sido sancionada?». «Aquí cruzamos lo que el proyecto prometió en su resolución ambiental con lo que el Estado le fiscalizó. Nadie más hace ese cruce para un vecino.» Decirlo en pesos: «una multa de casi 7.800 millones de pesos». Cálculo: 8.914 UTA × $873.624 (UTA de diciembre de 2026, SII) = $7.787.484.336. No se nombra a la empresa como culpable: la sanción es de la SMA y se cita con su expediente.</aside>
+<p class="source">Centro Punta Redonda, Isla Guar · Fuentes: SEIA (exp. 3956 y 5846743) · SMA, SNIFA · UTA dic-2026: $873.624 (SII)</p>
+<aside>«¿Alguna ha sido sancionada?» «Juntamos lo que cada empresa prometió con lo que la Superintendencia le fiscalizó.» Decirlo así: «casi 9 mil UTA, unos 7.800 millones de pesos». Cálculo: 8.914 UTA × $873.624 (UTA de diciembre de 2026, SII) = $7.787.484.336. La ficha SNIFA registra 8.909 UTA: por eso se dice «casi 9 mil». No se nombra a la empresa como culpable: la sanción es de la SMA y se cita con su expediente.</aside>
 </section>
-<section id="sindato" class="dark with-source" data-transition="fade">
-<p class="eyebrow">Sin dato no es sin riesgo</p>
+<section id="sindato" class="dark with-source" data-bloque="2" data-transition="fade">
+<p class="eyebrow">02 · Respaldo · «¿Cómo está el fondo marino?»</p>
 <h2>Donde no hay dato, el chat lo dice y prepara la pregunta al Estado</h2>
 <div class="two">
 <div class="legend">
@@ -241,17 +258,17 @@ body.con-notas #ayuda { display: none; }
 <div class="lg rise" style="--i:2"><div class="glyph warn"><p class="glyph-t">?</p></div><div><p class="lg-title">Sin dato público</p><p class="small">Se dice, y se ofrece la solicitud para pedirlo</p></div></div>
 </div>
 <div class="panel-d rise" style="--i:4">
-<p class="label">Calbuco · ¿cómo está el fondo marino?</p>
+<p class="label">Calbuco · el fondo marino</p>
 <h3>Sernapesca no publica el informe ambiental de cada centro</h3>
 <p class="lede">Lo que sí sabemos: el humedal urbano Caicaén tiene 8 concesiones de salmón a menos de 2 km (aproximado).</p>
 <p class="pill">Borrador listo: solicitud a Sernapesca</p>
 </div>
 </div>
 <p class="source">Fuentes: Sernapesca · SUBPESCA · Ministerio del Medio Ambiente · leídos el 5-dic-2026</p>
-<aside>Respaldo de la pregunta «¿Cómo está el fondo marino donde están?». «Aquí no hay dato público por centro. El chat no dice "todo bien": dice que no sabe, por qué no sabe y a quién preguntarle. Sin dato no es sin riesgo.» En el chat se abre «¿A quién le pregunto?» y se muestra el borrador listo para copiar. La persona lo revisa y lo envía ella.</aside>
+<aside>«¿Cómo está el fondo marino?» «No hay dato público por centro. El chat no inventa: lo dice y prepara la solicitud a Sernapesca.» En el chat se abre «¿A quién le pregunto?» y se muestra el borrador listo para copiar. La persona lo revisa y lo envía ella. Sin dato no es sin riesgo.</aside>
 </section>
-<section id="mejillones" class="light with-source" data-transition="fade">
-<p class="eyebrow">Mismo motor, dos ciudades · «¿Cómo está el aire?»</p>
+<section id="aire" class="light with-source" data-bloque="2" data-transition="fade">
+<p class="eyebrow">02 · Respaldo · «¿Cómo está el aire en Estación Central?» · «¿Y en Mejillones?»</p>
 <h2>En una ciudad el aire supera el límite; en la otra, ni siquiera se mide</h2>
 <div class="two">
 <div class="panel rise" style="--i:0">
@@ -264,28 +281,40 @@ body.con-notas #ayuda { display: none; }
 <p class="label">Mejillones · Antofagasta</p>
 <p class="big">2009</p>
 <p class="lede">Último dato público de MP10. El de SO₂ es de 2008.</p>
-<div class="item"><p class="item-title">Hoy no se mide</p><p class="small">Quedan 2 estaciones activas y solo miden óxidos de nitrógeno, que están bajo la norma.</p></div>
+<div class="item"><p class="item-title">Hoy no se mide</p><p class="small">De sus 4 estaciones, 2 siguen activas y solo miden óxidos de nitrógeno, que están bajo la norma.</p></div>
 </div>
 </div>
 <p class="source">Fuente: SINCA, Ministerio del Medio Ambiente · límites DS 12/2021 y DS 12/2011 MMA · leído el 5-dic-2026</p>
-<aside>«El mismo motor en dos ciudades, con la misma pregunta.» En el chat: «¿Cómo está el aire en Estación Central?» y después «¿Cómo está el aire en Mejillones?» (cada pregunta nombra la comuna, para que el chat cambie de lente). «En Estación Central el promedio del último año supera el límite anual. En Mejillones, el material particulado ni siquiera se mide desde 2009. El chat no inventa la parte que falta.» Decir «supera el límite anual», no «incumple la norma»: el promedio de un año es orientativo y la norma se evalúa con tres años. En Mejillones, decir «en la red pública»: las empresas pueden tener monitoreo propio que no está en SINCA. Datos confirmados en sinca.mma.gob.cl el 5-dic-2026.</aside>
+<aside>«El mismo motor, la misma pregunta, en dos ciudades.» «En Estación Central el promedio del último año supera el límite anual de material particulado. En Mejillones, una comuna rodeada de termoeléctricas, ya no se mide. En un caso el dato preocupa. En el otro, preocupa que no exista. Un vacío de información también es una respuesta.» Decir «supera el límite anual», no «incumple la norma»: el promedio de un año es orientativo y la norma se evalúa con tres años. En Mejillones, decir «en la red pública»: las empresas pueden tener monitoreo propio que no está en SINCA. Datos confirmados en sinca.mma.gob.cl el 5-dic-2026.</aside>
 </section>
-<section id="motor" class="light" data-transition="fade">
-<p class="eyebrow">Lo que hay debajo</p>
-<h2>Un sistema, no un chat sobre un buscador</h2>
-<div class="flow">
-<div class="node rise" style="--i:0"><p class="label">SEIA</p><h3>650 proyectos en Mejillones</h3><p class="small">Estado, titular e inversión, pero sin coordenadas</p></div>
-<p class="flecha" aria-hidden="true">→</p>
-<div class="node rise" style="--i:2"><p class="label">SMA</p><h3>Cruce por el ID del SEIA</h3><p class="small">Cada instalación fiscalizada tiene latitud y longitud</p></div>
-<p class="flecha" aria-hidden="true">→</p>
-<div class="node result rise" style="--i:4"><p class="label">En el mapa</p><h3>179 exactos y 471 aproximados</h3><p class="small">Cada proyecto con su nivel de certeza</p></div>
+<section id="complejo" class="light complejo" data-bloque="3" data-transition="fade">
+<p class="eyebrow">03 · Por qué es complejo</p>
+<h2>Siete organismos que no se hablan, cruzados por ubicación y verificados por código</h2>
+<div class="chips rise" style="--i:0">
+<p class="label">8 conjuntos de datos · 7 organismos</p>
+<span class="chip">SEA · SEIA</span><span class="chip">SMA</span><span class="chip">MMA</span><span class="chip">INE</span><span class="chip">DGA</span><span class="chip">SERNAGEOMIN</span><span class="chip">SUBPESCA</span>
 </div>
-<div class="stats3">
-<div class="stat3 rise" style="--i:6"><p class="mid">8</p><p class="small">conjuntos de datos oficiales, de 7 organismos</p></div>
-<div class="stat3 rise" style="--i:7"><p class="mid">Código</p><p class="small">calcula cada número desde la fuente, no el modelo</p></div>
-<div class="stat3 rise" style="--i:8"><p class="mid">1</p><p class="small">comando para sumar una comuna nueva</p></div>
+<div class="cards3">
+<div class="card rise" style="--i:2">
+<p class="label">Cruzar</p>
+<p class="mid">179 / 471</p>
+<h3>proyectos de Mejillones con ubicación exacta y aproximada</h3>
+<p class="small">El SEIA no publica coordenadas: cruzamos cada proyecto con la SMA por su ID y marcamos la certeza de cada uno.</p>
 </div>
-<aside>«Debajo hay un sistema, no un chat sobre un buscador. El SEIA no publica coordenadas: ubicamos cada proyecto cruzándolo con la SMA por su ID, y marcamos si la ubicación es exacta o aproximada. Son ocho conjuntos de datos de siete organismos. Los números los calcula el código, no el modelo. Sumar una comuna es un comando.» Si hay tiempo, mostrar en la terminal: uv run python scripts/precargar_lente.py estacion-central --comuna "Estación Central" --seia-comuna 1361. Si el guion se pasa de 3 minutos, esta lámina es la primera que se acorta: queda para las preguntas.</aside>
+<div class="card hot rise" style="--i:3">
+<p class="label">Verificar</p>
+<p class="mid">Código</p>
+<h3>calcula cada número desde la fuente, no el modelo</h3>
+<p class="small">Cada cita se compara, literal, con la fuente oficial antes de mostrarla: «807&nbsp;viviendas» pasa; «870», no.</p>
+</div>
+<div class="card rise" style="--i:4">
+<p class="label">Escalar</p>
+<p class="mid">1 comando</p>
+<h3>para sumar una comuna nueva</h3>
+<p class="small">Funciona sin red, y las mismas herramientas se publican por MCP para que cualquier agente las use con las mismas garantías.</p>
+</div>
+</div>
+<aside>«Debajo hay un sistema real: 8 bases de datos de 7 organismos del Estado, cruzadas por ubicación, con la fuente y la fecha de cada número. El SEIA ni siquiera publica coordenadas: ubicamos cada proyecto cruzándolo con la SMA. Los números los calcula el código desde la fuente, no un modelo de IA. Y cualquier agente lo puede consultar por MCP.» (30 segundos.) El QR del conector va impreso o en el celular (docs/demo/qr-conector-chile-law.png), y solo se ofrece si el túnel está arriba: probarlo antes de la mesa. Si hay tiempo, mostrar en la terminal: uv run python scripts/precargar_lente.py estacion-central --comuna "Estación Central" --seia-comuna 1361. No decir que el sistema «bloquea cualquier alucinación»: verifica citas y números contra la fuente, que es otra cosa.</aside>
 </section>
 <section id="cierre" class="dark cover" data-transition="fade">
 <svg class="deco" aria-label="Curvas de nivel de un territorio, con un punto que marca una casa" width="900" height="1080" viewBox="0 0 900 1080" fill="none">
@@ -306,18 +335,33 @@ body.con-notas #ayuda { display: none; }
 <h1 class="close-title rise" style="--i:1">Información para decidir y participar a tiempo, no para frenar proyectos.</h1>
 </div>
 <div class="close-lede">
-<p class="lede rise" style="--i:3">Lo que viene: cualquier comuna de Chile, cada número con su fuente.</p>
+<p class="lede rise" style="--i:3">Hoy en Calbuco, Mejillones y Estación Central. Sumar otra comuna es un&nbsp;comando.</p>
 <p class="meta rise" style="--i:4">Rodrigo · Diego · Jorge · Vincent</p>
 </div>
-<aside>«Chile tiene 346 comunas, y en cada una vienen proyectos. Hoy se entera quien tiene tiempo y abogado. Con Lo que viene se entera la vecina, el pescador, el municipio y también la empresa, que ve lo mismo que el vecino antes de presentar. Información para decidir y participar a tiempo, no para frenar proyectos. Un motor, cualquier comuna.» Mientras se dice, el chat vuelve al mapa de Calbuco con todas las capas prendidas; esta lámina queda para el final o para el escenario.</aside>
+<aside>«Los datos del Estado existen. Lo que falta es que lleguen a quien vive con las consecuencias. La brecha no es solo de infraestructura: es de poder entender y participar a tiempo. Hoy funciona en Calbuco, Mejillones y Estación Central, y sumar una comuna es un comando. Chile tiene 346. Esto no es para frenar proyectos. Es para que don Luis se entere antes. Esto es Lo que viene.» Mientras se dice, el chat vuelve al mapa de Calbuco.</aside>
 </section>
 </main>
 <div id="notas" aria-live="polite"></div>
-<div id="ayuda">← → avanzar · N notas · F pantalla completa</div>
+<div id="ayuda">← → avanzar · 1 2 3 bloques · N notas · F pantalla completa</div>
 <script>
 const laminas = [...document.querySelectorAll('#deck > section')];
 const notas = document.getElementById('notas');
+const BLOQUES = ['El problema', 'El flujo, en vivo', 'Por qué es complejo'];
 let actual = 0;
+laminas.forEach((l) => {
+  const b = Number(l.dataset.bloque);
+  if (!b) return;
+  const nav = document.createElement('nav');
+  nav.className = 'bloques';
+  nav.setAttribute('aria-label', 'Bloques del pitch');
+  BLOQUES.forEach((t, i) => {
+    const s = document.createElement('span');
+    s.textContent = `0${i + 1} ${t}`;
+    if (i + 1 === b) s.className = 'actual';
+    nav.appendChild(s);
+  });
+  l.appendChild(nav);
+});
 function escalar() {
   const s = Math.min(innerWidth / 1920, innerHeight / 1080);
   document.getElementById('deck').style.transform = `translate(-50%, -50%) scale(${s})`;
@@ -334,6 +378,7 @@ addEventListener('keydown', (e) => {
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); mostrar(actual - 1); }
   else if (e.key === 'Home') mostrar(0);
   else if (e.key === 'End') mostrar(laminas.length - 1);
+  else if (['1', '2', '3'].includes(e.key)) mostrar(laminas.findIndex((l) => l.dataset.bloque === e.key));
   else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('con-notas');
   else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 });
