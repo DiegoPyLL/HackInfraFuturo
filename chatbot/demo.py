@@ -76,31 +76,24 @@ def _fuentes_lente(slug: str, ids: set[str] | None = None) -> list[dict]:
     return salida
 
 
-# Preguntas del pescador → entrada de demo_mar.json (0 salmoneras, 1 fondo marino, 2 sanciones). Se revisan en este
-# orden: «¿Alguna salmonera ha sido sancionada?» es la de sanciones. Lo demás de Calbuco (proyectos, cumplimiento,
-# aire, agua) sale de demo.json, como en las otras lentes.
+# Lente Mar: pregunta → entrada de demo_mar.json (scripts/demo_mar.py: 0 salmoneras, 1 fondo marino, 2 sanciones).
+# «¿Cumplen lo que prometieron?» sigue con demo.json (toda la SMA de la comuna, no solo las salmoneras).
+CUMPLEN = ("cumpl", "promet")
 TEMAS_MAR = (
-    (("sanci", "multa"), 2),
-    (("fondo", "marin", "infa", "humedal", "caica"), 1),
-    (("salmon", "salmón", "concesi", "acuicult", "crecer"), 0),
+    (("sanci", "multa", "infrac", "multad"), 2),
+    (("fondo", "infa", "antibi", "antimicrob", "mortalidad", "floraci", "marea roja"), 1),
+    (("cuánt", "cuant", "crecer", "concesi", "solicitud"), 0),
 )
-SUGERENCIAS_MAR = ("Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer?",
+SUGERENCIAS_MAR = ("¿Cuántas salmoneras hay en Calbuco y cuáles quieren crecer?",
                    "¿Cómo está el fondo marino donde están las salmoneras de Calbuco?",
                    "¿Alguna salmonera de Calbuco ha sido sancionada?")
-
-
-def _accion_calbuco(id_accion: str | None = None) -> dict | None:
-    """Una acción de acciones.json (la del id, o la primera completa) con los campos que dibuja la interfaz."""
-    campos = ("titulo", "destinatario", "borrador")
-    return next(({k: a[k] for k in campos} for a in _leer_lente("calbuco", "acciones.json") or []
-                 if all(a.get(k) for k in campos) and (id_accion is None or a.get("id") == id_accion)), None)
 
 
 def _fuentes_mar(entrada: dict) -> list[dict]:
     """Fuentes de una respuesta de demo_mar.json. SUBPESCA, Sernapesca y el MMA no están en fuentes.json:
     salen de fuentes_acuicultura.json, fuentes_areas_protegidas.json y del «por qué» de la entrada."""
     ids = set(entrada.get("fuentes", []))
-    salida = _fuentes_lente("calbuco", ids & {"seia", "sma"})
+    salida = _fuentes_lente("calbuco", ids & {f.get("id") for f in _leer_lente("calbuco", "fuentes.json") or []})
     if "subpesca" in ids:  # solo las capas de concesiones y solicitudes: las que usan estas respuestas
         for f in _leer_lente("calbuco", "fuentes_acuicultura.json") or []:
             if (f.get("capa") in ("concesiones_acuicultura", "solicitudes_acuicultura")
@@ -126,22 +119,25 @@ def _fuentes_mar(entrada: dict) -> list[dict]:
 
 def _calbuco(q: str = "") -> dict:
     """Lente Mar (#36) con los datos reales precargados. Las preguntas del pescador (salmoneras, fondo marino,
-    sanciones) responden con su entrada de demo_mar.json; las demás, con demo.json como las otras lentes. Si la
-    respuesta no trae otra acción, va la solicitud a Sernapesca de acciones.json."""
+    sanciones) responden con su entrada de demo_mar.json (#92); «¿cumplen?», los proyectos y lo demás (aire, agua)
+    pasan por _lente(), como en las otras lentes (#75). Si la respuesta no trae otra acción, va la solicitud a
+    Sernapesca de acciones.json."""
     mar = _leer_lente("calbuco", "demo_mar.json") or []
     # «¿Qué van a construir cerca de las salmoneras?» pregunta por proyectos: va a demo.json aunque nombre salmoneras.
-    proyectos = any(p in q for p in ("construir", "proyecto"))
-    tema = None if proyectos else next((i for claves, i in TEMAS_MAR
+    otra_cosa = any(c in q for c in CUMPLEN) or any(p in q for p in ("construir", "proyecto"))
+    tema = None if otra_cosa else next((i for claves, i in TEMAS_MAR
                                         if i < len(mar) and any(c in q for c in claves)), None)
+    campos = ("titulo", "destinatario", "borrador")
+    acciones = [a for a in _leer_lente("calbuco", "acciones.json") or [] if all(a.get(k) for k in campos)]
     if tema is None:
         r = _lente("calbuco", q)
-        if "accion" not in r and (accion := _accion_calbuco()):
-            r["accion"] = accion
+        if "accion" not in r and acciones:
+            r["accion"] = {k: acciones[0][k] for k in campos}
         return r
     elegida = mar[tema]
-    _, res, leido = _datos_lente("calbuco")
+    respuesta = elegida.get("texto", "") + ("\n\nEn el mapa, **✔** es la ubicación oficial de la SMA y **≈** una "
+                                            "ubicación aproximada. Toca un pin para ver sus fiscalizaciones y sanciones.")
     otras = [s for i, s in enumerate(SUGERENCIAS_MAR[:len(mar)]) if i != tema]
-    respuesta = elegida.get("texto", "")
     if otras:
         respuesta += "\n\nTambién puedes preguntar: " + " · ".join(f"«{o}»" for o in otras)
     advertencias = ["Modo demo: respuesta armada con los datos precargados de la lente Calbuco (SUBPESCA, SMA, "
@@ -150,10 +146,12 @@ def _calbuco(q: str = "") -> dict:
         advertencias.append(elegida["por_que"])
     r = {"advertencias": advertencias, "costo_usd": 0.0, "respuesta": respuesta, "citas": [],
          "fuentes": _fuentes_mar(elegida), "mapa": {"lente": "calbuco", "etiqueta": "Calbuco"}}
+    _, res, leido = _datos_lente("calbuco")
     if res:
         r["ficha"] = _ficha_lente("Calbuco", res, leido)
-    if elegida.get("accion") and (accion := _accion_calbuco(elegida["accion"])):
-        r["accion"] = accion
+    accion = next((a for a in acciones if a.get("id") == elegida.get("accion")), None) if elegida.get("accion") else None
+    if accion or (acciones and not elegida.get("accion")):
+        r["accion"] = {k: (accion or acciones[0])[k] for k in campos}
     return r
 
 

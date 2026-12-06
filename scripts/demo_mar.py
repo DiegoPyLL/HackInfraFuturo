@@ -119,39 +119,43 @@ def pregunta_sanciones(conc: list, fichas: dict | None = None) -> dict:
     if not casos:
         texto = "La SMA no registra procedimientos sancionatorios contra los centros de acuicultura de esta lente."
     else:
-        mayor = casos[0]
-        texto = (f"Sí. La SMA tiene {len(casos)} procedimientos sancionatorios contra centros de acuicultura de la "
-                 f"comuna, identificados por su código de centro. ")
+        # Párrafos, **negrita** y una línea por caso: el markdown mínimo que dibuja el chat (chatbot/static/app.js)
+        mayor, parrafos = casos[0], []
+        p = (f"Sí. La SMA tiene {len(casos)} procedimientos sancionatorios contra centros de acuicultura de la comuna, "
+             f"identificados por su código de centro.")
         if mayor["multa_uta"]:
             pagada = ", ya pagada" if mayor.get("estado_pago") == "Pagada" else ""
-            texto += (f"El mayor: {mayor['titular']}, centro {mayor['codigo']} ({mayor['ubicacion']}), expediente "
-                      f"{mayor['expediente']}, {estado(mayor['estado'])}, con una multa de {_miles(mayor['multa_uta'])} "
-                      f"UTA (unidades tributarias anuales){pagada}. ")
-            if mayor.get("hechos"):
-                h = _principal(mayor["hechos"])
-                texto += f"Qué incumplió, según la ficha de SNIFA: «{_corto(h['hecho'])}» ({_gravedad_y_rca(h)}). "
-                sma_ = mayor.get("titular_sma")
-                if sma_ and sma_ != snifa.PERSONA and mayor["titular"] != PERSONA and sma_ != mayor["titular"]:
-                    texto += (f"La SMA lo sancionó a nombre de {sma_}; la concesión figura a nombre de "
-                              f"{mayor['titular']}. ")
+            p += (f" El mayor: {mayor['titular']}, centro {mayor['codigo']} ({mayor['ubicacion']}), expediente "
+                  f"{mayor['expediente']}, {estado(mayor['estado'])}, con una multa de {_miles(mayor['multa_uta'])} "
+                  f"UTA (unidades tributarias anuales){pagada}.")
+        parrafos.append(p)
+        if mayor["multa_uta"] and mayor.get("hechos"):
+            h = _principal(mayor["hechos"])
+            p = f"**Qué incumplió, según la ficha de SNIFA:** «{_corto(h['hecho'])}» ({_gravedad_y_rca(h)})."
+            sma_ = mayor.get("titular_sma")
+            if sma_ and sma_ != snifa.PERSONA and mayor["titular"] != PERSONA and sma_ != mayor["titular"]:
+                p += f" La SMA lo sancionó a nombre de {sma_}; la concesión figura a nombre de {mayor['titular']}."
+            parrafos.append(p)
 
         def _otro(c: dict) -> str:
             extra = _gravedad_y_rca(_principal(c["hechos"])) if c.get("hechos") else ""
             # la gravedad antes del estado, que en castellano llano ya trae comas («terminado: …, sin multa»)
             return f"{c['titular']} ({c['expediente']}{', ' + extra if extra else ''} · {estado(c['estado'])})"
 
-        otros = "; ".join(_otro(c) for c in casos[1:4])
-        if otros:
-            texto += f"Otros: {otros}. "
+        if casos[1:4]:
+            parrafos.append("Otros:" + "".join(f"\n• {_otro(c)}" for c in casos[1:4]))
+        p = ""
         if con_hechos:
             hechos = [h for c in con_hechos for h in c["hechos"]]
             n = Counter(h["clasificacion"] for h in hechos)
             partes = [f"{n[g]} {ADJETIVO[g][n[g] != 1]}" for g in ("gravísima", "grave", "leve") if n[g]]
             rca = sum(1 for h in hechos if snifa.infringe_rca(h))
-            texto += (f"En esos procedimientos, la SMA consideró {len(hechos)} hechos ({_lista(partes)})"
-                      + (f"; {rca} incumplen una RCA, es decir, lo que el centro se comprometió a hacer cuando se "
-                         "aprobó. " if rca else ". "))
-        texto += "Fuente: SMA, SNIFA datos abiertos" + (" y fichas de cada procedimiento." if con_hechos else ".")
+            p = (f"En esos procedimientos, la SMA consideró {len(hechos)} hechos ({_lista(partes)})"
+                 + (f"; {rca} incumplen una RCA, es decir, lo que el centro se comprometió a hacer cuando se aprobó. "
+                    if rca else ". "))
+        parrafos.append(p + "Fuente: SMA, SNIFA datos abiertos"
+                        + (" y fichas de cada procedimiento." if con_hechos else "."))
+        texto = "\n\n".join(parrafos)
     return {"pregunta": "¿Alguna ha sido sancionada?", "texto": texto.strip(), "casos": casos,
             "mapa": "concesiones_acuicultura.geojson (las que tienen sma_sancionatorios)",
             "fuentes": ["sma", "subpesca"] + (["snifa_fichas"] if con_hechos else [])}
