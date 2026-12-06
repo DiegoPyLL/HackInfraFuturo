@@ -220,8 +220,10 @@
         partes.push(ul);
       }
     }
-    if (urlSegura(p.link)) {
-      partes.push(nodo("div", {}, enlace(p.link, p.tipo === "unidad_sma" ? "Ficha en SNIFA ↗" : "Expediente oficial ↗")));
+    const ficha = p.link || p.url; // SEIA y SMA usan `link`; las áreas protegidas del MMA, `url`
+    if (urlSegura(ficha)) {
+      const texto = p.tipo === "unidad_sma" ? "Ficha en SNIFA ↗" : p.link ? "Expediente oficial ↗" : "Ficha oficial ↗";
+      partes.push(nodo("div", {}, enlace(ficha, texto)));
     }
     return partes;
   }
@@ -309,7 +311,8 @@
         if (!r.ok) throw new Error(d.error || "error");
         const l = d.lugares?.[0];
         if (!l) { estado.textContent = "No encontramos esa dirección en Chile."; return; }
-        estado.textContent = `${l.direccion}${d.ejemplo ? " · búsqueda de ejemplo" : ""}`;
+        const nota = d.ejemplo ? " · búsqueda de ejemplo" : d.fuente === "osm" ? ` · datos ${d.atribucion || "© OpenStreetMap"}` : "";
+        estado.textContent = `${l.direccion}${nota}`;
         alElegir({ lat: l.lat, lon: l.lon, etiqueta: l.direccion });
       } catch (err) {
         estado.textContent = err.message && err.message !== "error" ? err.message : "No pudimos buscar ahora.";

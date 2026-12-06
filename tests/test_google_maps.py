@@ -7,7 +7,7 @@ from starlette.testclient import TestClient
 from chatbot import mapa
 from chatbot.servidor import crear_app
 from hif.http import ServiceError
-from hif.services import google_maps
+from hif.services import google_maps, nominatim
 
 MONEDA = {
     "formatted_address": "Moneda S/N, Santiago, Región Metropolitana, Chile",
@@ -19,6 +19,23 @@ MONEDA = {
     ],
 }
 LEJOS = {**MONEDA, "geometry": {"location": {"lat": 40.4, "lng": -3.7}, "location_type": "ROOFTOP"}}
+
+
+@pytest.fixture(autouse=True)
+def osm(monkeypatch):
+    """Simula nominatim.openstreetmap.org en todos los tests: ninguno sale a la red."""
+    llamadas, respuestas = [], {"/search": []}
+
+    def manejar(req: httpx.Request) -> httpx.Response:
+        llamadas.append(req)
+        r = respuestas[req.url.path]
+        return r if isinstance(r, httpx.Response) else httpx.Response(200, json=r)
+
+    monkeypatch.setattr(nominatim, "_http", lambda: httpx.Client(
+        base_url=nominatim.BASE_URL, transport=httpx.MockTransport(manejar)))
+    monkeypatch.setattr(nominatim, "INTERVALO_S", 0.0)
+    mapa._buscar.cache_clear()
+    return llamadas, respuestas
 
 
 @pytest.fixture
@@ -36,7 +53,7 @@ def google(monkeypatch):
 
     monkeypatch.setattr(google_maps, "_http", lambda: httpx.Client(
         base_url=google_maps.BASE_URL, transport=httpx.MockTransport(manejar)))
-    mapa._buscar_google.cache_clear()
+    mapa._buscar.cache_clear()
     mapa._foto.cache_clear()
     return llamadas, respuestas
 
@@ -144,3 +161,59 @@ def test_lente_sirve_el_geojson_tal_cual(tmp_path, monkeypatch):
 def test_demo_mejillones_pide_la_lente():
     r = TestClient(crear_app(modo_demo=True)).post("/api/preguntar", json={"pregunta": "¿Qué hay en Mejillones?"})
     assert r.json()["mapa"]["lente"] in mapa.LENTES
+
+
+# ---------- Nominatim: buscador gratuito cuando no hay llave de Google ----------
+ALAMEDA = {"lat": "-33.4533", "lon": "-70.6889", "display_name": "Avenida Libertador Bernardo O'Higgins, Estación Central",
+           "osm_type": "way", "osm_id": 123, "addresstype": "road",
+           "address": {"suburb": "Estación Central", "city": "Santiago", "state": "Región Metropolitana de Santiago",
+                       "country_code": "cl"}}  # así responde Nominatim en Gran Santiago
+MADRID = {**ALAMEDA, "lat": "40.4", "lon": "-3.7"}
+
+
+def test_nominatim_acota_a_chile(osm):
+    llamadas, respuestas = osm
+    respuestas["/search"] = [MADRID, ALAMEDA]
+    lugares = nominatim.geocodificar("Alameda 3000")
+    assert [(l.comuna, l.precision) for l in lugares] == [("Estación Central", "road")]
+    p = llamadas[0].url.params
+    assert p["countrycodes"] == "cl" and p["format"] == "jsonv2"
+    assert llamadas[0].headers["user-agent"]  # la política de uso exige identificar la aplicación
+
+
+def test_nominatim_respeta_una_consulta_por_segundo(monkeypatch):
+    monkeypatch.setattr(nominatim, "INTERVALO_S", 1.0)
+    esperas = []
+    monkeypatch.setattr(nominatim.time, "sleep", esperas.append)
+    nominatim._esperar_turno()
+    nominatim._esperar_turno()
+    assert esperas and 0 < esperas[-1] <= 1.0
+
+
+def test_sin_llave_de_google_busca_con_nominatim(osm, monkeypatch):
+    llamadas, respuestas = osm
+    monkeypatch.delenv("GOOGLE_MAPS_API_KEY", raising=False)
+    respuestas["/search"] = [ALAMEDA]
+    c = TestClient(crear_app(modo_demo=False))
+    d = c.get("/api/mapa/buscar", params={"q": "Alameda 3000"}).json()
+    assert d["fuente"] == "osm" and d["atribucion"] == "© OpenStreetMap"
+    assert d["lugares"][0]["comuna"] == "Estación Central"
+    c.get("/api/mapa/buscar", params={"q": "  alameda   3000 "})
+    assert len(llamadas) == 1  # la misma dirección sale de la caché
+
+
+def test_demo_busca_con_nominatim_lo_que_no_es_ejemplo(osm):
+    llamadas, respuestas = osm
+    respuestas["/search"] = [ALAMEDA]
+    c = TestClient(crear_app(modo_demo=True))
+    assert c.get("/api/mapa/buscar", params={"q": "Mejillones"}).json()["fuente"] == "ejemplo"
+    assert c.get("/api/mapa/buscar", params={"q": "Alameda 3000"}).json()["fuente"] == "osm"
+    assert len(llamadas) == 1
+
+
+def test_nominatim_caido_responde_502(osm, monkeypatch):
+    _, respuestas = osm
+    monkeypatch.delenv("GOOGLE_MAPS_API_KEY", raising=False)
+    respuestas["/search"] = httpx.Response(503, text="Service Unavailable")
+    r = TestClient(crear_app(modo_demo=False)).get("/api/mapa/buscar", params={"q": "Alameda 3000"})
+    assert r.status_code == 502 and "error" in r.json()
