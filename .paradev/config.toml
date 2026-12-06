@@ -4,8 +4,8 @@
 # Copia .env (raíz del proyecto, o .env.example) y corre `uv sync`.
 run = ["./.paradev/setup.sh"]
 
-[terminals.chatbot]
-# Chatbot en modo demo, sin llaves, en el primer puerto libre desde 8080.
-run = "./.paradev/chatbot.sh"
+[terminals.dashboard]
+# Dashboard «¿Qué pasa en tu zona?» con pnpm dev: API desde el puerto 8765 y web desde el 5173.
+run = "./.paradev/dashboard.sh"
 default = true
 
