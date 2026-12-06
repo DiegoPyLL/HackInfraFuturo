@@ -66,3 +66,27 @@ def test_dimensiones_nuevas_existen():
 def test_cada_modulo_de_temas_define_capas_o_celdas():
     for m in temas.modulos():
         assert hasattr(m, "capas") or hasattr(m, "celdas"), m.__name__
+
+
+# ---------- capas de toda la ciudad (Gran Santiago) ----------
+
+def test_en_el_gran_santiago_las_capas_juntan_sus_34_comunas():
+    from hif.zona import temas
+    ec = temas.Zona(slug="estacion-central", comuna="Estación Central", lente="ciudad")
+    assert temas.grupo(ec) == "gran-santiago" and len(temas.slugs(ec)) == 34 and temas.slugs(ec)[0] == ec.slug
+    assert temas.slugs(temas.Zona(slug="calbuco", comuna="Calbuco", lente="mar")) == ["calbuco"]
+    assert temas.slugs(temas.Zona(slug="", comuna="Ñuñoa", lente="ciudad")) == []
+
+
+def test_cobertura_y_territorio_unidos_para_toda_la_ciudad():
+    from hif.zona import temas
+    from hif.zona.temas import alcantarillado, cobertura_movil
+    ec = temas.Zona(slug="estacion-central", comuna="Estación Central", lente="ciudad")
+    cob = {c["id"]: c for c in cobertura_movil.capas(ec)}
+    feats = cob["cobertura_4g"]["geojson"]["features"]
+    assert len(feats) == 4  # un polígono por operador para toda la ciudad, sin costuras entre comunas
+    assert all("de Gran Santiago" in f["properties"]["detalle"] for f in feats)
+    territorio = alcantarillado.capas(ec)[1]
+    ids = [f["properties"]["id"] for f in territorio["geojson"]["features"]]
+    assert len(ids) == len(set(ids)) > 1  # un polígono por territorio: las cajas de cada comuna ya no se superponen
+    assert "del Gran Santiago" in territorio["nota"]

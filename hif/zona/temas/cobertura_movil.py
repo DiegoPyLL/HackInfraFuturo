@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from hif.zona import herramientas
+from hif.zona import temas
 from hif.zona.temas import Zona
 
 ARCHIVO = "cobertura_movil.geojson"
@@ -72,7 +73,9 @@ def _dentro(lon: float, lat: float, geometria: dict[str, Any] | None) -> bool:
 # ---------- capas del globo ----------
 
 def capas(z: Zona) -> list[dict[str, Any]]:
-    d = _datos(z.slug)
+    # en el Gran Santiago, la cobertura ya unida de toda la ciudad (scripts/precargar_grupos.py); la celda sigue
+    # siendo de la comuna
+    d = temas.leer_grupo(z, ARCHIVO) or _datos(z.slug)
     if not d:
         return []
     fecha = d.get("fecha_corte") or ""
