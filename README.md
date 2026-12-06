@@ -66,6 +66,10 @@ Sin `--demo` responde el agente real (Claude con herramientas). Necesita las lla
 
 Un link abre el chat con una pregunta ya hecha, útil para un QR: `http://localhost:8080/?q=¿Qué le hacen las salmoneras al mar de Calbuco?`
 
+## Privacidad
+
+No guardamos audio ni direcciones. Los reportes de vecinos se guardan sin RUT, correos, teléfonos ni nombres, con una ubicación aproximada, por 90 días. El aviso [docs/PRIVACIDAD.md](docs/PRIVACIDAD.md) explica qué datos van a cada servicio externo y a qué país, según la Ley 21.719. No reemplaza una revisión legal.
+
 ## Para otros agentes
 
 Las herramientas del motor también se publican por MCP en el servidor `chile-law`, para que cualquier agente (por ejemplo, el Claude del jurado) las use con las mismas garantías:
@@ -88,7 +92,7 @@ Guía para publicarlo: [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
 
 - **Explica, no asesora:** no da asesoría legal ni reemplaza el Certificado de Informaciones Previas.
 - **No es un sitio del Gobierno de Chile:** no usa sus colores ni sus marcas.
-- **Datos personales (Ley 21.719):** los reportes de vecinos no piden nombre ni contacto. El audio se descarta después de transcribirlo, y del lugar se guarda solo la ubicación redondeada a unos 100 m.
+- **Datos personales (Ley 21.719):** los reportes de vecinos no piden nombre ni contacto. El audio se descarta después de transcribirlo, y del lugar se guarda solo la ubicación redondeada (unos 100 m en ciudad y 500 m en industria y mar). Ver [docs/PRIVACIDAD.md](docs/PRIVACIDAD.md).
 - **Distingue el dato oficial del reporte de vecinos,** que siempre va marcado como no verificado.
 - **No es una herramienta para frenar proyectos:** es información para decidir y participar a tiempo, para vecinos, municipios e inmobiliarias.
 

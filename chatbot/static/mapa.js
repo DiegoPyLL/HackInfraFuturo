@@ -496,7 +496,7 @@
     } catch { return []; } // sin reportes no hay capa: el mapa sigue igual
   }
 
-  // Los reportes se guardan redondeados a ~100 m: varios caen en el mismo punto y se agrupan en un globo.
+  // Los reportes se guardan redondeados (~100 m en ciudad, ~500 m en industria y mar): varios caen en el mismo punto y se agrupan en un globo.
   function agruparReportes(reportes) {
     const grupos = new Map();
     for (const r of reportes) {
@@ -551,7 +551,8 @@
         if (items.length > MAX_LISTA) caja.append(nodo("div", { class: "mapa-popup-mas", text: `y ${items.length - MAX_LISTA} más` }));
       }
       const demo = items.some((r) => r.ejemplo) ? " · de demostración" : "";
-      caja.append(nodo("div", { class: "mapa-reporte-aviso", text: `${AVISO_REPORTES}${demo}. Ubicación aproximada (unos 100 m).` }));
+      const metros = Math.max(...items.map((r) => r.precision_m || 100));
+      caja.append(nodo("div", { class: "mapa-reporte-aviso", text: `${AVISO_REPORTES}${demo}. Ubicación aproximada (unos ${metros} m).` }));
       return caja;
     };
   }

@@ -1,4 +1,4 @@
-"""Oculta datos personales (RUT, correos y teléfonos) antes de guardar un texto.
+"""Oculta datos personales (RUT, correos, teléfonos y nombres de personas) antes de guardar un texto.
 
 Lo usan los reportes de vecinos de la capa Calle (`hif/calle.py`) y los votos de La Ley Clara
 (`laleyclara/core/votos.py`).
@@ -19,3 +19,42 @@ def ocultar_datos(texto: str) -> str:
     for patron, reemplazo in _DATOS_PERSONALES:
         texto = patron.sub(reemplazo, texto)
     return texto
+
+
+# Nombres de personas (issue #100, Ley 21.719): heurística conservadora. Solo oculta un nombre propio cuando viene
+# después de un tratamiento («don», «sra.», «dr.») o de un rol («el capataz», «la vecina»). Así no confunde lugares ni
+# empresas («Estación Central», «Calbuco»), a costa de dejar pasar un nombre suelto o escrito en minúsculas: por eso
+# el aviso de privacidad pide no nombrar personas.
+_MAYUS, _MINUS = "A-ZÁÉÍÓÚÑÜ", "a-záéíóúñü"
+_PALABRA = rf"[{_MAYUS}](?:'[{_MAYUS}])?[{_MINUS}]+(?:-[{_MAYUS}][{_MINUS}]+)?"  # Pérez, O'Ryan, Soto-Aguilar
+_UNION = r"(?:\s+(?:del|de(?:\s+(?:la|los|las))?|y))?\s+"  # Pedro de la Fuente, María de los Ángeles
+_NOMBRE = rf"{_PALABRA}(?:{_UNION}{_PALABRA}){{0,3}}"
+_ROLES = ("capataz", "jefe", "jefa", "supervisor", "supervisora", "vecino", "vecina", "gerente", "inspector",
+          "inspectora", "dueño", "dueña", "ingeniero", "ingeniera", "trabajador", "trabajadora", "guardia", "chofer",
+          "conductor", "conductora", "encargado", "encargada", "alcalde", "alcaldesa", "concejal", "concejala",
+          "funcionario", "funcionaria", "administrador", "administradora", "presidente", "presidenta", "profesor",
+          "profesora", "doctor", "doctora", "maestro", "obrero", "obrera", "operario", "operaria", "contratista",
+          "arquitecto", "arquitecta", "abogado", "abogada", "director", "directora", "dirigente", "carabinero",
+          "carabinera", "señor", "señora")
+_PREVIO = (r"(?:don|doña|sr\.?|sra\.?|srta\.?|dr\.|dra\.|señor|señora|señorita|"
+           r"(?:el|la|al|del|un|una|mi|su|tu|nuestro|nuestra|ese|esa|este|esta)\s+(?:" + "|".join(_ROLES) + "))")
+_NOMBRE_PERSONA = re.compile(rf"(?<![\w.])((?i:{_PREVIO}))(\s+)({_NOMBRE})")  # el rol sin importar mayúsculas
+# «calle Don Bosco», «Escuela Doña Isabel», «Villa Presidente Ríos»: el tratamiento es parte del nombre de un lugar.
+_LUGAR_ANTES = re.compile(r"(?i:\b(?:calle|avenida|av\.|pasaje|psje\.|plaza|villa|población|poblacion|parque|"
+                          r"escuela|colegio|liceo|hospital|consultorio|cesfam|estación|estacion|metro|puente|cerro|"
+                          r"sector|club|fundo|hacienda|sindicato|junta|calles|esquina))\s+$")
+# Palabras con mayúscula que no son nombres: «llamé al guardia. Nadie vino» sin el punto.
+_NO_NOMBRES = {"nadie", "nunca", "hoy", "ayer", "mañana", "después", "despues", "ahora", "ahí", "ahi", "aquí",
+               "aqui", "también", "tambien", "pero", "porque", "cuando", "entonces", "luego", "siempre", "todos",
+               "todas", "nada", "no", "sí", "si", "ya", "y", "que", "dijo", "dice"}
+
+
+def _reemplazar(m: re.Match[str]) -> str:
+    if m.group(3).split()[0].lower() in _NO_NOMBRES or _LUGAR_ANTES.search(m.string[:m.start()]):
+        return m.group(0)
+    return m.group(1) + m.group(2) + "[NOMBRE]"
+
+
+def ocultar_nombres(texto: str) -> str:
+    """«el capataz Juan Pérez» → «el capataz [NOMBRE]». El rol se mantiene: sirve para entender el reporte."""
+    return _NOMBRE_PERSONA.sub(_reemplazar, texto)

@@ -369,8 +369,8 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio: 
     """Neighbor reports near a point or a project: anonymized and NOT verified. / Reportes de vecinos, no verificados.
 
     What people told by voice (Calle layer): topic, severity (alta | media | baja), date and an approximate point
-    (~100 m), with a summary by topic and severity. lente: ciudad | industria | mar. proyecto: id from buscar_proyectos
-    ("seia:891", "subpesca:…"). All filters are optional. Present them as reports, never as facts: contrast them with
+    (~100 m in cities, ~500 m in industry and sea), with a summary by topic and severity. No names, RUT, emails or
+    phones; kept 90 days. lente: ciudad | industria | mar. proyecto: id from buscar_proyectos ("seia:891", "subpesca:…"). All filters are optional. Present them as reports, never as facts: contrast them with
     the official data. Lo que cuentan los vecinos no está comprobado: preséntalo como reporte, nunca como hecho.
     """
     from hif import calle
