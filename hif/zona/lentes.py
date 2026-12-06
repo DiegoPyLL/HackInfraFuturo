@@ -98,8 +98,55 @@ def elegir(dicha: str, comuna: str = "", lat: float | None = None, lon: float | 
     return "ciudad", "por defecto"
 
 
-def acciones(lente: str, comuna: str, proyectos: list[dict] | None = None) -> list[dict[str, str]]:
-    """«¿A quién le pregunto?»: borradores por lente. Solo borradores: la persona los revisa y los envía ella."""
+PERFILES_PREDIO = ("busco_vivir", "construyo", "no_dice")
+
+
+def documentos_predio(comuna: str, datos: list | None = None) -> list[dict[str, str]]:
+    """Lo que revisa un estudio de títulos y un perito antes de comprar o construir, con quién lo emite."""
+    datos = datos or []
+    por = {d.clave: d for d in datos}
+    sanitaria = por.get("agua.sanitaria")
+    agua_donde = "la empresa sanitaria del sector" if sanitaria else "el comité o cooperativa de agua potable rural (APR)"
+    if sanitaria and "territorio operacional de " in sanitaria.valor:
+        agua_donde = sanitaria.valor.split("territorio operacional de ")[1].split(" (")[0]
+    docs = [
+        {"nombre": "Certificado de Informaciones Previas (CIP)", "donde": f"Dirección de Obras Municipales de {comuna}",
+         "para_que": "Qué se puede construir (usos, altura, densidad), si el predio está afecto a utilidad pública y "
+                     "si está en un área de riesgo (OGUC art. 1.4.4).", "url": ""},
+        {"nombre": "Copia de inscripción de dominio con vigencia", "donde": "Conservador de Bienes Raíces",
+         "para_que": "Quién es el dueño hoy. Pídela con menos de 30 días.", "url": ""},
+        {"nombre": "Certificado de hipotecas, gravámenes, prohibiciones e interdicciones (10 a 30 años)",
+         "donde": "Conservador de Bienes Raíces",
+         "para_que": "Deudas, servidumbres, embargos, litigios o prohibiciones que impidan vender.", "url": ""},
+        {"nombre": "Certificado de no expropiación municipal", "donde": f"Municipalidad de {comuna} (Dirección de Obras)",
+         "para_que": "Si una calle, plaza o ensanche proyectado afecta el predio.", "url": ""},
+        {"nombre": "Certificado de no expropiación del SERVIU", "donde": "SERVIU regional",
+         "para_que": "Si una obra vial o de vivienda del Estado afecta el predio.", "url": ""},
+        {"nombre": "Permiso de edificación y certificado de recepción final", "donde": f"Dirección de Obras de {comuna}",
+         "para_que": "Que lo construido está aprobado: una ampliación sin permiso no está regularizada.", "url": ""},
+        {"nombre": "Certificado de avalúo fiscal y de deuda de contribuciones", "donde": "SII y Tesorería (TGR)",
+         "para_que": "Avalúo del predio y contribuciones al día.", "url": "https://www.sii.cl"},
+        {"nombre": "Certificado de factibilidad de agua potable y alcantarillado", "donde": agua_donde,
+         "para_que": "Que el predio tiene o puede tener agua potable y alcantarillado.", "url": ""},
+        {"nombre": "Si es departamento o condominio: certificado de deuda de gastos comunes",
+         "donde": "Administración del condominio",
+         "para_que": "Que no hay deudas de gastos comunes (Ley 21.442 de copropiedad).", "url": ""},
+    ]
+    riesgos = [d for d in datos if d.extra.get("hallazgo") and d.grupo in ("riesgo", "tsunami", "volcan")]
+    if riesgos or "quebradas.cercanas" in por and por["quebradas.cercanas"].certeza != "sin_dato" \
+            and "no dibuja" not in por["quebradas.cercanas"].valor:
+        docs.insert(1, {"nombre": "Revisar las áreas de riesgo en el CIP", "donde": f"Dirección de Obras de {comuna}",
+                        "para_que": "La búsqueda encontró riesgos cerca (" + ", ".join(
+                            sorted({d.etiqueta.split(" · ")[0].lower() for d in riesgos}) or ["quebradas o cauces"])
+                                    + "). Un área de riesgo puede exigir estudios o limitar lo que se construye "
+                                      "(OGUC art. 2.1.17).", "url": ""})
+    return docs
+
+
+def acciones(lente: str, comuna: str, proyectos: list[dict] | None = None, *, perfil: str = "",
+             datos: list | None = None) -> list[dict]:
+    """«¿A quién le pregunto?»: borradores por lente. Solo borradores: la persona los revisa y los envía ella.
+    Si la persona compra, construye o no dijo su perfil, al final va el checklist de documentos del predio."""
     proyectos = proyectos or []
     en_tramite = [p for p in proyectos if p.get("estado") == "en_tramite" and p.get("tipo") == "proyecto_seia"]
     sancionados = [p for p in proyectos if p.get("estado") == "sancionado"]
@@ -112,11 +159,12 @@ def acciones(lente: str, comuna: str, proyectos: list[dict] | None = None) -> li
             "borrador": (f"Solicito, conforme a la Ley 20.285, el listado de permisos de edificación y anteproyectos "
                          f"aprobados en la comuna de {comuna} desde el 1 de enero de 2024, con dirección, destino, "
                          f"número de unidades, altura en pisos y fecha de aprobación.")})
-        lista.append({
-            "titulo": "Saber qué se puede construir en un predio", "canal": "Certificado de Informaciones Previas",
-            "destinatario": f"Dirección de Obras Municipales de {comuna}", "url": "",
-            "borrador": (f"Solicito el Certificado de Informaciones Previas del predio ubicado en [dirección], rol "
-                         f"[rol], comuna de {comuna}.")})
+    cip = {"titulo": "Saber qué se puede construir en un predio", "canal": "Certificado de Informaciones Previas",
+           "destinatario": f"Dirección de Obras Municipales de {comuna}", "url": "",
+           "borrador": (f"Solicito el Certificado de Informaciones Previas del predio ubicado en [dirección], rol "
+                        f"[rol], comuna de {comuna}.")}
+    if lente == "ciudad":
+        lista.append(cip)
     if lente in ("industria", "mar") or en_tramite:
         nombre = en_tramite[0]["nombre"] if en_tramite else "[nombre del proyecto]"
         lista.append({
@@ -149,4 +197,13 @@ def acciones(lente: str, comuna: str, proyectos: list[dict] | None = None) -> li
             "borrador": (f"Solicito, conforme a la Ley 20.285, las mediciones de MP10, MP2,5 y SO2 de las estaciones "
                          f"de monitoreo más cercanas a la comuna de {comuna} de los últimos tres años, y la norma "
                          f"aplicable a cada contaminante.")})
+    if lente != "ciudad":  # el CIP sirve en todas las lentes, pero sin desplazar la acción propia de la lente
+        lista.append(cip)
+    if perfil in PERFILES_PREDIO:
+        docs = documentos_predio(comuna, datos)
+        lista.append({
+            "titulo": "Documentos para revisar antes de comprar o construir", "canal": "Checklist del predio",
+            "destinatario": "Conservador de Bienes Raíces, Dirección de Obras, SERVIU y SII", "url": "",
+            "borrador": "\n".join(f"☐ {d['nombre']} — {d['donde']}: {d['para_que']}" for d in docs),
+            "documentos": docs})
     return lista

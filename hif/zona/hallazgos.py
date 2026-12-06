@@ -65,13 +65,48 @@ TIPOS: dict[str, dict[str, str]] = {
                      "Motivo: {descripcion}"),
     },
     "riesgo": {
-        "etiqueta": "Riesgo (inundación, relave, incendio, remoción)", "icono": "⚠️",
+        "etiqueta": "Riesgo (inundación, quebrada, tsunami, volcán, relave, incendio)", "icono": "⚠️",
         "titulo": "Preguntar si el sector está en un área de riesgo",
         "destinatario": "Municipalidad de {comuna} (plan regulador y emergencias)", "canal": "Solicitud de transparencia",
         "url": TRANSPARENCIA,
         "borrador": ("Solicito, conforme a la Ley 20.285, saber si el sector de [dirección o sector], comuna de "
                      "{comuna}, está en un área de riesgo del plan regulador y qué medidas de mitigación existen. "
                      "Motivo: {descripcion}"),
+    },
+    "alcantarillado": {
+        "etiqueta": "Alcantarillado o agua servida", "icono": "🚽",
+        "titulo": "Preguntar por el alcantarillado del sector",
+        "destinatario": "Superintendencia de Servicios Sanitarios (SISS)", "canal": "Reclamo o solicitud de transparencia",
+        "url": "https://www.siss.gob.cl",
+        "borrador": ("Solicito, conforme a la Ley 20.285, saber si el sector de [dirección o sector], comuna de "
+                     "{comuna}, está dentro del territorio operacional de una empresa sanitaria y si tiene factibilidad "
+                     "de alcantarillado, o qué sistema rural lo atiende. Motivo: {descripcion}"),
+    },
+    "ruido": {
+        "etiqueta": "Ruido", "icono": "🔊",
+        "titulo": "Denunciar ruido de una fuente fija",
+        "destinatario": "Superintendencia del Medio Ambiente (SMA) o Municipalidad de {comuna}",
+        "canal": "Denuncia ciudadana", "url": "https://denuncia.sma.gob.cl",
+        "borrador": ("Denuncio ruido proveniente de [nombre o tipo de fuente: faena, local, industria], ubicada en "
+                     "[dirección o sector] de {comuna}, que se escucha en [horario]. Solicito una medición conforme "
+                     "al D.S. 38/2011. Motivo: {descripcion}"),
+    },
+    "luz": {
+        "etiqueta": "Luz artificial de noche", "icono": "💡",
+        "titulo": "Denunciar luz que incumple la norma lumínica",
+        "destinatario": "Superintendencia del Medio Ambiente (SMA)", "canal": "Denuncia ciudadana",
+        "url": "https://denuncia.sma.gob.cl",
+        "borrador": ("Denuncio luminarias o avisos de [nombre o tipo: faena, empresa, letrero] en [dirección o sector] "
+                     "de {comuna}, que emiten luz hacia el cielo o hacia las viviendas. Solicito que se fiscalice el "
+                     "cumplimiento del D.S. 1/2022 del MMA (norma lumínica). Motivo: {descripcion}"),
+    },
+    "seguridad": {
+        "etiqueta": "Seguridad", "icono": "🛡️",
+        "titulo": "Pedir información de seguridad del sector",
+        "destinatario": "Municipalidad de {comuna} (Dirección de Seguridad Pública) o Carabineros",
+        "canal": "Solicitud de transparencia", "url": TRANSPARENCIA,
+        "borrador": ("Solicito, conforme a la Ley 20.285, el plan comunal de seguridad pública de {comuna} y las "
+                     "medidas previstas para el sector de [dirección o sector]. Motivo: {descripcion}"),
     },
     "otro": {
         "etiqueta": "Otro hallazgo", "icono": "📌",

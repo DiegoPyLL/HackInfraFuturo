@@ -3,7 +3,10 @@
 export type Certeza = "oficial" | "aproximado" | "sin_dato";
 export type Capa = "norma" | "construccion" | "entorno" | "alertas";
 
-export interface Punto { lat: number; lon: number; tipo: "permiso" | "relave" | "proyecto"; etiqueta: string; peso: number }
+export interface Punto {
+  lat: number; lon: number; etiqueta: string; peso: number;
+  tipo: "permiso" | "relave" | "proyecto" | "escuela" | "salud" | "comisaria" | "emision";
+}
 
 export interface Dato {
   clave: string; capa: Capa; etiqueta: string; valor: string; fuente: string; url: string; fecha: string;
@@ -51,13 +54,25 @@ export interface FeatureMapa {
   type: "Feature";
   geometry: { type: string; coordinates: unknown };
   properties: { id: string; nombre: string; tipo: string; estado: EstadoProyecto | null; fuente: string; fecha: string;
-                url?: string; certeza?: string; titular?: string; detalle?: string; peso?: number };
+                url?: string; certeza?: string; titular?: string; detalle?: string; peso?: number;
+                /** pinta solo este feature (temas de hif/zona/temas, #104) */
+                color?: string };
 }
 
 export interface CapaMapa {
   id: string; titulo: string; tipo: string; fuente: string; url: string; responsable: string; fecha: string;
   certeza: Certeza; visible: boolean; nota: string; total: number;
+  /** pinta la capa entera cuando sus features no traen estado ni color propio (temas de hif/zona/temas, #104) */
+  color?: string;
+  /** una imagen sobre el terreno en vez de features (luz nocturna, #105). Solo el globo la dibuja. */
+  imagen?: ImagenCapa;
   geojson: { type: "FeatureCollection"; features: FeatureMapa[] };
+}
+
+/** PNG (data URL) y su rectángulo en grados; `leyenda`: los pasos de su rampa de color, en `unidad`. */
+export interface ImagenCapa {
+  url: string; oeste: number; sur: number; este: number; norte: number;
+  unidad: string; tope: number; leyenda: { valor: number; color: string }[];
 }
 
 export interface NoSabemos { dato: string; solicitud: string }
@@ -89,7 +104,12 @@ export interface Promesa {
   multa_total_uta: number; fuente: string; fecha: string;
 }
 
-export interface AccionLente { titulo: string; canal: string; destinatario: string; url: string; borrador: string }
+/** Un documento del checklist del predio (hif/zona/lentes.py, documentos_predio). */
+export interface DocumentoPredio { nombre: string; donde: string; para_que: string; url: string }
+
+export interface AccionLente {
+  titulo: string; canal: string; destinatario: string; url: string; borrador: string; documentos?: DocumentoPredio[];
+}
 
 export interface Aclaracion {
   campo: "lugar" | "perfil"; bloquea: boolean; pregunta: string; opciones: { valor: string; etiqueta: string }[];
@@ -194,3 +214,40 @@ export interface Hallazgo {
 }
 
 export interface Frase { tono: "calma" | "serio" | "cercano" | "enfasis"; texto: string }
+
+/** Comunas comparadas (#128): GET /api/comunas, con el índice comparativo de hif/zona/indice.py. */
+export interface IndicadorComunas {
+  id: string; tipo: "total" | "dimension" | "indicador"; nombre: string; unidad: string; fuente: string; url: string;
+  fecha: string; dimension?: string; sentido?: number; advertencia?: string;
+}
+
+export interface PropsComuna {
+  cut: string; comuna: string; cut_reg: string; region: string; poblacion: number | null;
+  valores: Record<string, number | null>; percentiles: Record<string, number | null>;
+  dimensiones: Record<string, number>; puntaje: number | null; lugar: number | null; de: number | null;
+  /** percentil nacional del puntaje total y de cada dimensión (los puntajes se amontonan cerca de 50) */
+  rangos: Record<string, number>; areas_verdes_dudoso: boolean;
+}
+
+export interface FeatureComuna {
+  type: "Feature"; properties: PropsComuna;
+  geometry: { type: "Polygon"; coordinates: number[][][] } | { type: "MultiPolygon"; coordinates: number[][][][] };
+}
+
+export interface ComunasMapa {
+  disponible: boolean; motivo?: string; region: string; region_nombre: string;
+  regiones: { cut_reg: string; region: string }[]; indicadores: IndicadorComunas[]; generado: string; nota: string;
+  limites: { fuente?: string; url?: string }; geojson: { type: "FeatureCollection"; features: FeatureComuna[] };
+}
+
+/** Cómo pintar una comuna: color de su clase (null = sin dato), si queda dentro del filtro y su lugar en el ámbito. */
+export interface EstiloComuna {
+  color: string | null; dentro: boolean; etiqueta: boolean; percentil: number | null; valor: string;
+  puesto: number | null; de: number;
+}
+
+/** Lo que el globo recibe para pintar las comunas. `propia`: CUT de la comuna consultada (borde grueso). */
+export interface CapaComunas {
+  features: FeatureComuna[]; estilo: Record<string, EstiloComuna>; indicador: IndicadorComunas; propia: string;
+  ambito: string; palabras: { mejor: string; peor: string }; dimensiones: { clave: string; nombre: string }[];
+}

@@ -4,18 +4,21 @@ import {
   ConstantProperty,
   createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined, DistanceDisplayCondition,
   Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate, LabelStyle,
-  Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection,
-  PolylineDashMaterialProperty, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType, Terrain,
-  Transforms, VerticalOrigin, Viewer,
+  Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection, PolygonHierarchy,
+  PolylineDashMaterialProperty, Rectangle, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType,
+  SingleTileImageryProvider, Terrain, Transforms, VerticalOrigin, Viewer,
 } from "cesium";
 import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { COLOR_PROTEGIDA, ESTADO, miles } from "../componentes/comun";
 import { CAPAS_AIRE } from "../componentes/ControlCapas";
 import type {
-  Afectacion, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, Proyectos,
+  Afectacion, CapaComunas, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, PropsComuna,
+  Proyectos,
 } from "../tipos";
+import { configurarControles, duracion } from "./camara";
 import { colorNorma, principal } from "./colores";
+import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
 
 const PARTICULAS = 24000;
@@ -30,7 +33,8 @@ export type Modo = MapaConfig["proveedor"];
 export type Seleccion =
   | { tipo: "fuente"; f: FuenteAire }
   | { tipo: "estacion"; e: EstacionAire }
-  | { tipo: "proyecto"; p: FeatureMapa["properties"] };
+  | { tipo: "proyecto"; p: FeatureMapa["properties"] }
+  | { tipo: "comuna"; cut: string };
 
 interface Props {
   config: MapaConfig;
@@ -46,9 +50,18 @@ interface Props {
   onFallo: (motivo: string) => void;
   /** En la portada: la cámara vuelve a Chile y se mece despacio hasta que la persona toca el globo. */
   inactivo?: boolean;
+  /** Los otros lugares que se están investigando a la vez: un pin cada uno; tocarlo lo lleva al panel. */
+  lugares?: PinLugar[];
+  onLugar?: (id: string) => void;
+  /** Reporte conjunto: la cámara encuadra todos estos puntos. */
+  encuadre?: { lat: number; lon: number }[];
   /** Capas apagadas desde el control de capas: id de `proyectos.capas` o de `CAPAS_AIRE` ▶ true. */
   apagadas?: Record<string, boolean>;
+  /** Comunas comparadas (#128): polígonos pintados por percentil, con el filtro ya aplicado en `estilo`. */
+  comunas?: CapaComunas | null;
 }
+
+export interface PinLugar { id: string; nombre: string; lat: number; lon: number; listo: boolean }
 
 function rampa(oscuro: boolean): Color[] {
   const pasos = (oscuro ? RAMPA_OSCURA : RAMPA_CLARA).map((h) => Color.fromCssColorString(h));
@@ -80,6 +93,13 @@ function etiqueta(texto: string, lejos = 14000) {
   };
 }
 
+/** Color de un feature: el suyo propio, el de su estado, el de la capa o gris. */
+function colorDe(p: FeatureMapa["properties"], capa?: string): string {
+  if (p.color) return p.color;
+  if (p.tipo === "area_protegida") return COLOR_PROTEGIDA;
+  return p.estado ? ESTADO[p.estado].color : capa ?? "#8a8f98";
+}
+
 function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
   const h = a?.viento?.horas[Math.min(hora, (a.viento.horas.length || 1) - 1)];
   return h ? { vel: h.vel_ms, dir: h.dir_grados } : VIENTO_QUIETO;
@@ -87,7 +107,7 @@ function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
 
 export default function Globo(props: Props) {
   const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
-          apagadas = NINGUNA } = props;
+          lugares, onLugar, encuadre, apagadas = NINGUNA, comunas } = props;
   const div = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
@@ -105,8 +125,12 @@ export default function Globo(props: Props) {
     ds.show = !apagadasRef.current[id];
     grupos.current.set(id, [...(grupos.current.get(id) ?? []), ds]);
   };
+  // Las capas con `imagen` (luz nocturna, #105) son ImageryLayer del globo: se prenden igual, con `show`.
+  const imagenes = useRef(new Map<string, ImageryLayer>());
   const alElegir = useRef(onPrecarga);
   alElegir.current = onPrecarga;
+  const alLugar = useRef(onLugar);
+  alLugar.current = onLugar;
 
   // ---------- el visor, una sola vez ----------
   useEffect(() => {
@@ -131,7 +155,7 @@ export default function Globo(props: Props) {
           fullscreenButton: false,
           globe: m === "google3d" ? false : undefined,
           baseLayer: m === "google3d" ? false : m === "ion" ? ImageryLayer.fromWorldImagery({})
-            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" })),
+            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 })),
           terrain: m === "ion" ? Terrain.fromWorldTerrain() : undefined,
         });
       } catch (err) {
@@ -144,11 +168,13 @@ export default function Globo(props: Props) {
         createOsmBuildingsAsync().then((t) => { if (!v!.isDestroyed()) v!.scene.primitives.add(t); }).catch(() => {});
       }
       v.camera.setView({ destination: CHILE });
+      configurarControles(v);
       const clic = new ScreenSpaceEventHandler(v.scene.canvas);
       clic.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => {
         const p = v!.scene.pick(e.position);
         const info = defined(p) && p.id instanceof Entity ? p.id.properties?.getValue(JulianDate.now())?.info : null;
         if (info?.tipo === "precarga") alElegir.current(info.slug);
+        else if (info?.tipo === "investigacion") alLugar.current?.(info.id);
         else setSeleccion(info ?? null);
       }, ScreenSpaceEventType.LEFT_CLICK);
       setModo(m);
@@ -161,6 +187,31 @@ export default function Globo(props: Props) {
       if (v && !v.isDestroyed()) v.destroy();
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- quién manda la cámara (#132) ----------
+  // Si la persona ya movió el mapa, los encuadres automáticos (la pluma, las comunas) no vuelan: quedan como un botón
+  // «Encuadrar …». Tocar el mapa también corta un vuelo automático que esté en curso.
+  const movio = useRef(false);
+  const [pendiente, setPendiente] = useState<{ texto: string; ir: () => void } | null>(null);
+  const encuadrar = (texto: string, volar: () => void) => {
+    if (!movio.current) { volar(); return; }
+    setPendiente({ texto, ir: () => { volar(); movio.current = false; setPendiente(null); } });
+  };
+  useEffect(() => {
+    if (!viewer) return;
+    const h = new ScreenSpaceEventHandler(viewer.scene.canvas);
+    let abajo: Cartesian2 | null = null;
+    const tomar = () => { movio.current = true; viewer.camera.cancelFlight(); };
+    h.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => { abajo = e.position.clone(); viewer.camera.cancelFlight(); },
+                     ScreenSpaceEventType.LEFT_DOWN);
+    h.setInputAction((m: ScreenSpaceEventHandler.MotionEvent) => {
+      if (abajo && Cartesian2.distance(abajo, m.endPosition) > 4) movio.current = true; // arrastrar, no un clic
+    }, ScreenSpaceEventType.MOUSE_MOVE);
+    h.setInputAction(() => { abajo = null; }, ScreenSpaceEventType.LEFT_UP);
+    for (const t of [ScreenSpaceEventType.RIGHT_DOWN, ScreenSpaceEventType.MIDDLE_DOWN, ScreenSpaceEventType.WHEEL,
+                     ScreenSpaceEventType.PINCH_START]) h.setInputAction(tomar, t);
+    return () => { if (!h.isDestroyed()) h.destroy(); };
+  }, [viewer]);
 
   // ---------- portada: de vuelta a Chile y un vaivén lento (±9°, ciclo de ~2 min) ----------
   const primeraVista = useRef(true);
@@ -192,9 +243,9 @@ export default function Globo(props: Props) {
   const oscuro = modo !== "osm";
   const lut = useMemo(() => rampa(oscuro), [oscuro]);
 
-  // ---------- pines de inicio: las zonas precargadas ----------
+  // ---------- pines de inicio: las zonas precargadas (solo en la portada) ----------
   useEffect(() => {
-    if (!viewer || lugar) return;
+    if (!viewer || !inactivo) return;
     const ds = new CustomDataSource("inicio");
     for (const p of precargas) {
       if (!p.centroide) continue;
@@ -209,9 +260,44 @@ export default function Globo(props: Props) {
     }
     viewer.dataSources.add(ds);
     return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
-  }, [viewer, lugar, precargas, modo]);
+  }, [viewer, inactivo, precargas, modo]);
+
+  // ---------- los otros lugares que se investigan a la vez: un pin cada uno ----------
+  const clavePines = (lugares ?? []).map((x) => `${x.id}:${x.lat}:${x.lon}:${x.listo}:${x.nombre}`).join("|");
+  useEffect(() => {
+    if (!viewer || !lugares?.length) return;
+    const ds = new CustomDataSource("lugares");
+    for (const x of lugares) {
+      ds.entities.add({
+        position: Cartesian3.fromDegrees(x.lon, x.lat),
+        point: { pixelSize: 13, color: Color.fromCssColorString(x.listo ? "#116492" : "#8a8f98"), outlineColor: Color.WHITE,
+                 outlineWidth: 3, heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
+                 disableDepthTestDistance: Number.POSITIVE_INFINITY },
+        label: { ...etiqueta(`${x.nombre}${x.listo ? " ✓" : " …"} ›`, 9e7), pixelOffset: new Cartesian2(0, -16) },
+        properties: { info: { tipo: "investigacion", id: x.id } },
+      });
+    }
+    viewer.dataSources.add(ds);
+    return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
+  }, [viewer, clavePines, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- reporte conjunto: todos los lugares en cuadro ----------
+  const claveEncuadre = (encuadre ?? []).map((x) => `${x.lat.toFixed(3)},${x.lon.toFixed(3)}`).join("|");
+  useEffect(() => {
+    if (!viewer || !encuadre?.length) return;
+    const esfera = BoundingSphere.fromPoints(encuadre.map((x) => Cartesian3.fromDegrees(x.lon, x.lat)));
+    viewer.camera.flyToBoundingSphere(esfera, {
+      offset: new HeadingPitchRange(0, CMath.toRadians(-70), Math.max(esfera.radius * 3.2, 60_000)), duration: 2,
+    });
+  }, [viewer, claveEncuadre]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- el lugar y los proyectos ----------
+  const lugarVolado = useRef<{ clave: string; radio: number } | null>(null);
+  const volarAlLugar = (l: Lugar, radio: number) => {
+    viewer?.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(l.lon, l.lat), radio), {
+      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: duracion(2),
+    });
+  };
   useEffect(() => {
     if (!viewer || !lugar) return;
     let vivo = true;
@@ -235,7 +321,7 @@ export default function Globo(props: Props) {
         if (f.geometry.type !== "Point") { poligonos.push(f); continue; }
         const [lon, lat] = f.geometry.coordinates as [number, number];
         const p = f.properties;
-        const color = p.tipo === "area_protegida" ? COLOR_PROTEGIDA : p.estado ? ESTADO[p.estado].color : "#8a8f98";
+        const color = colorDe(p, capa.color);
         puntos.entities.add({
           position: Cartesian3.fromDegrees(lon, lat),
           point: { pixelSize: p.tipo === "permiso" ? Math.min(12, 5 + Math.sqrt(p.peso || 1)) : 6,
@@ -253,8 +339,7 @@ export default function Globo(props: Props) {
           if (!vivo || viewer.isDestroyed()) return;
           for (const ent of g.entities.values) {
             const p = ent.properties?.getValue(JulianDate.now()) as FeatureMapa["properties"];
-            const color = Color.fromCssColorString(p.tipo === "area_protegida" ? COLOR_PROTEGIDA
-              : p.estado ? ESTADO[p.estado].color : "#8a8f98");
+            const color = Color.fromCssColorString(colorDe(p, capa.color));
             if (ent.polygon) {
               ent.polygon.material = new ColorMaterialProperty(color.withAlpha(p.tipo === "area_protegida" ? 0.2 : 0.5));
               ent.polygon.outline = new ConstantProperty(false);
@@ -266,11 +351,16 @@ export default function Globo(props: Props) {
           viewer.dataSources.add(g);
         }).catch(() => {});
     }
-    // primer vuelo: al lugar (la pluma ajusta el encuadre cuando llega)
+    // primer vuelo: al lugar, una vez por consulta. Si después llegan proyectos más lejos, se amplía solo si la
+    // persona no ha movido el mapa (la pluma ajusta el encuadre cuando llega).
     const radio = Math.max(lugar.radio_m, proyectos?.radio_m ?? 0, 3000);
-    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(lugar.lon, lugar.lat), radio), {
-      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: 2,
-    });
+    const clave = `${lugar.lat.toFixed(5)},${lugar.lon.toFixed(5)}`;
+    const nuevo = lugarVolado.current?.clave !== clave;
+    if (nuevo) { movio.current = false; setPendiente(null); }
+    if (nuevo || (!movio.current && radio > (lugarVolado.current?.radio ?? 0))) {
+      lugarVolado.current = { clave, radio };
+      volarAlLugar(lugar, radio);
+    }
     return () => {
       vivo = false;
       ids.forEach((id) => grupos.current.delete(id));
@@ -279,6 +369,35 @@ export default function Globo(props: Props) {
       propias.forEach((d) => viewer.dataSources.remove(d, true));
     };
   }, [viewer, lugar, proyectos, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- capas de imagen sobre el terreno (luz nocturna, #105) ----------
+  useEffect(() => {
+    // En google3d no hay globo (globe: false) ni dónde pegar la imagen: el control de capas lo avisa.
+    if (!viewer || !lugar || !viewer.scene.globe) return;
+    let vivo = true;
+    const propias = new Map<string, ImageryLayer>();
+    for (const capa of proyectos?.capas ?? []) {
+      const im = capa.imagen;
+      if (!im) continue;
+      SingleTileImageryProvider.fromUrl(im.url, { rectangle: Rectangle.fromDegrees(im.oeste, im.sur, im.este, im.norte) })
+        .then((proveedor) => {
+          if (!vivo || viewer.isDestroyed()) return;
+          const capaImagen = viewer.imageryLayers.addImageryProvider(proveedor);
+          capaImagen.alpha = 0.85; // semitransparente: se lee el terreno debajo
+          capaImagen.show = !apagadasRef.current[capa.id];
+          propias.set(capa.id, capaImagen);
+          imagenes.current.set(capa.id, capaImagen);
+          viewer.scene.requestRender();
+        }).catch(() => {});
+    }
+    return () => {
+      vivo = false;
+      for (const [id, capaImagen] of propias) {
+        if (imagenes.current.get(id) === capaImagen) imagenes.current.delete(id);
+        if (!viewer.isDestroyed()) viewer.imageryLayers.remove(capaImagen, true);
+      }
+    };
+  }, [viewer, lugar, proyectos]);
 
   // ---------- suelo de fuentes y estaciones, y la pluma ----------
   const fuentes = afectacion?.fuentes ?? [];
@@ -302,12 +421,15 @@ export default function Globo(props: Props) {
       if (!pos.length) return;
       const esfera = BoundingSphere.fromPoints(pos);
       const hacia = (vientoDe(afectacion, afectacion.viento?.ahora ?? 0).dir + 180) % 360;
-      viewer.camera.flyToBoundingSphere(esfera, {
-        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-24),
-                                      Math.max(esfera.radius * 1.9, 7000)), duration: 2.5,
-      });
+      encuadrar("Encuadrar la pluma", () => viewer.camera.flyToBoundingSphere(esfera, {
+        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-35),
+                                      Math.max(esfera.radius * 2.2, 8000)), duration: duracion(2.5),
+      }));
     })();
-    return () => { vivo = false; };
+    return () => {
+      vivo = false;
+      setPendiente((x) => (x?.texto === "Encuadrar la pluma" ? null : x));
+    };
   }, [viewer, afectacion, modo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // la colección de puntos de la pluma (una vez por afectación)
@@ -432,6 +554,7 @@ export default function Globo(props: Props) {
   useEffect(() => {
     if (!viewer || viewer.isDestroyed()) return;
     for (const [id, lista] of grupos.current) lista.forEach((d) => { d.show = !apagadas[id]; });
+    for (const [id, capaImagen] of imagenes.current) capaImagen.show = !apagadas[id];
     if (pluma.current) pluma.current.coleccion.show = !apagadas[CAPAS_AIRE.pluma];
     setSeleccion((sel) => {
       if (sel?.tipo === "fuente" && apagadas[CAPAS_AIRE.fuentes]) return null;
@@ -440,6 +563,118 @@ export default function Globo(props: Props) {
     });
     viewer.scene.requestRender();
   }, [viewer, apagadas]);
+
+  // ---------- comunas comparadas (#128) ----------
+  // Los polígonos se arman una vez por ámbito; el filtro y el indicador solo cambian colores, bordes y nombres.
+  const featuresComunas = comunas?.features;
+  const comunasRef = useRef(comunas);
+  comunasRef.current = comunas;
+  const comunasGeo = useRef<{ partes: Map<string, Entity[]>; bordes: Map<string, Entity[]>; nombres: Map<string, Entity> } | null>(null);
+  const pintarComunas = () => {
+    const geo = comunasGeo.current, c = comunasRef.current;
+    if (!geo || !c || !viewer || viewer.isDestroyed()) return;
+    const tinta = oscuro ? Color.WHITE : Color.fromCssColorString("#191919");
+    for (const [cut, partes] of geo.partes) {
+      const e = c.estilo[cut];
+      const propia = cut === c.propia;
+      const relleno = e?.color && e.dentro ? Color.fromCssColorString(e.color).withAlpha(0.62) : null;
+      for (const parte of partes) {
+        parte.show = !!relleno;
+        if (relleno) parte.polygon!.material = new ColorMaterialProperty(relleno);
+      }
+      for (const borde of geo.bordes.get(cut) ?? []) {
+        borde.polyline!.width = new ConstantProperty(propia ? 3.5 : e?.dentro ? 1.5 : 1);
+        borde.polyline!.material = propia ? new ColorMaterialProperty(tinta)
+          : e?.color ? new ColorMaterialProperty(Color.WHITE.withAlpha(e.dentro ? 0.85 : 0.3))
+          : new PolylineDashMaterialProperty({ color: Color.WHITE.withAlpha(0.75), dashLength: 10 }); // sin dato
+      }
+      const nombre = geo.nombres.get(cut);
+      if (nombre) nombre.show = !!e?.etiqueta && !propia; // la comuna consultada ya lleva el nombre del lugar
+    }
+    viewer.scene.requestRender();
+  };
+
+  useEffect(() => {
+    if (!viewer || !featuresComunas?.length) return;
+    const ds = new CustomDataSource("comunas");
+    const geo = { partes: new Map<string, Entity[]>(), bordes: new Map<string, Entity[]>(), nombres: new Map<string, Entity>() };
+    let [oeste, sur, este, norte] = [180, 90, -180, -90];
+    for (const f of featuresComunas) {
+      const cut = f.properties.cut;
+      const info = { info: { tipo: "comuna", cut } };
+      const poligonos = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const partes: Entity[] = [], bordes: Entity[] = [];
+      let mayor = { area: -1, lon: 0, lat: 0 };
+      for (const [exterior, ...huecos] of poligonos) {
+        const pos = (anillo: number[][]) => Cartesian3.fromDegreesArray(anillo.flatMap(([x, y]) => [x, y]));
+        partes.push(ds.entities.add({
+          polygon: { hierarchy: new PolygonHierarchy(pos(exterior), huecos.map((h) => new PolygonHierarchy(pos(h)))),
+                     material: Color.TRANSPARENT },
+          properties: info,
+        }));
+        bordes.push(ds.entities.add({
+          polyline: { positions: pos(exterior), width: 1.5, clampToGround: true, material: Color.WHITE.withAlpha(0.6) },
+          properties: info,
+        }));
+        const xs = exterior.map((c) => c[0]), ys = exterior.map((c) => c[1]);
+        const [w, s2, e, n] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+        // Isla de Pascua y Juan Fernández se pintan, pero no estiran el encuadre hasta el medio del Pacífico
+        if ((w + e) / 2 > -77) [oeste, sur, este, norte] = [Math.min(oeste, w), Math.min(sur, s2), Math.max(este, e), Math.max(norte, n)];
+        if ((e - w) * (n - s2) > mayor.area) mayor = { area: (e - w) * (n - s2), lon: (w + e) / 2, lat: (s2 + n) / 2 };
+      }
+      geo.partes.set(cut, partes);
+      geo.bordes.set(cut, bordes);
+      geo.nombres.set(cut, ds.entities.add({
+        position: Cartesian3.fromDegrees(mayor.lon, mayor.lat), show: false,
+        label: { ...etiqueta(f.properties.comuna, 4e6),
+                 heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND },
+        properties: info,
+      }));
+    }
+    viewer.dataSources.add(ds);
+    comunasGeo.current = geo;
+    pintarComunas();
+    if (oeste > este) [oeste, sur, este, norte] = [-76, -56, -66, -17]; // solo islas: todo Chile continental
+    const margen = Math.max(0.05, (norte - sur) * 0.08);
+    const caja = Rectangle.fromDegrees(oeste - margen, sur - margen, este + margen, norte + margen);
+    encuadrar("Encuadrar las comunas", () => viewer.camera.flyTo({ destination: caja, duration: duracion(1.8) }));
+    return () => {
+      comunasGeo.current = null;
+      setPendiente((x) => (x?.texto === "Encuadrar las comunas" ? null : x));
+      if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true);
+    };
+  }, [viewer, featuresComunas, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => { pintarComunas(); }, [comunas?.estilo, comunas?.propia, oscuro]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // al pasar el mouse por una comuna: su nombre, el valor y su lugar (el tooltip sigue al puntero sin re-renderizar)
+  const [comunaBajo, setComunaBajo] = useState("");
+  const tooltip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!viewer || !featuresComunas?.length) return;
+    const h = new ScreenSpaceEventHandler(viewer.scene.canvas);
+    let cuadro = 0;
+    let ultimo: Cartesian2 | null = null;
+    h.setInputAction((m: ScreenSpaceEventHandler.MotionEvent) => {
+      ultimo = m.endPosition;
+      if (tooltip.current) tooltip.current.style.transform = `translate(${ultimo.x + 14}px, ${ultimo.y + 14}px)`;
+      if (cuadro) return;
+      cuadro = requestAnimationFrame(() => {
+        cuadro = 0;
+        if (!ultimo || viewer.isDestroyed()) return;
+        const p = viewer.scene.pick(ultimo);
+        const info = defined(p) && p.id instanceof Entity ? p.id.properties?.getValue(JulianDate.now())?.info : null;
+        setComunaBajo(info?.tipo === "comuna" ? info.cut : "");
+      });
+    }, ScreenSpaceEventType.MOUSE_MOVE);
+    return () => {
+      cancelAnimationFrame(cuadro);
+      if (!h.isDestroyed()) h.destroy();
+      setComunaBajo("");
+    };
+  }, [viewer, featuresComunas]);
+  const comunaPorCut = useMemo(() => new Map((featuresComunas ?? []).map((f) => [f.properties.cut, f.properties])),
+                               [featuresComunas]);
 
   // ---------- marcar desde el panel ----------
   useEffect(() => {
@@ -453,12 +688,43 @@ export default function Globo(props: Props) {
   return (
     <>
       <div ref={div} className="globo-lienzo" />
-      {seleccion && <Ficha s={seleccion} escenario={escenario} onCerrar={() => setSeleccion(null)} />}
+      {viewer && !inactivo && (
+        <Navegacion viewer={viewer} onMover={() => { movio.current = true; }} pendiente={pendiente}
+                    volver={lugar ? { texto: `Volver a ${lugar.nombre}`,
+                                      ir: () => { movio.current = false; setPendiente(null);
+                                                  volarAlLugar(lugar, lugarVolado.current?.radio ?? Math.max(lugar.radio_m, 3000)); } }
+                          : undefined} />
+      )}
+      {comunas && (
+        <div ref={tooltip} className="globo-tooltip" hidden={!comunaBajo || !comunaPorCut.get(comunaBajo)} aria-hidden>
+          {comunaBajo && comunaPorCut.get(comunaBajo) && (
+            <TooltipComuna p={comunaPorCut.get(comunaBajo)!} c={comunas} />
+          )}
+        </div>
+      )}
+      {seleccion && <Ficha s={seleccion} escenario={escenario} comunas={comunas} comunaPorCut={comunaPorCut}
+                           onCerrar={() => setSeleccion(null)} />}
     </>
   );
 }
 
-function Ficha({ s, escenario, onCerrar }: { s: Seleccion; escenario: EscenarioId; onCerrar: () => void }) {
+function TooltipComuna({ p, c }: { p: PropsComuna; c: CapaComunas }) {
+  const e = c.estilo[p.cut];
+  return (
+    <>
+      <strong>{p.comuna}</strong>
+      <small>{e?.valor ?? "Sin dato"}{e?.percentil !== null && e?.percentil !== undefined ? ` · percentil ${miles(e.percentil)}` : ""}</small>
+      {e?.puesto && <small>{e.puesto}° de {e.de} en {c.ambito}</small>}
+    </>
+  );
+}
+
+function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
+  s: Seleccion; escenario: EscenarioId; comunas?: CapaComunas | null; comunaPorCut: Map<string, PropsComuna>;
+  onCerrar: () => void;
+}) {
+  const comuna = s.tipo === "comuna" ? comunaPorCut.get(s.cut) : undefined;
+  if (s.tipo === "comuna" && (!comuna || !comunas)) return null;
   return (
     <aside className="globo-ficha tarjeta" aria-live="polite">
       <button type="button" className="globo-cerrar" onClick={onCerrar} aria-label="Cerrar">×</button>
@@ -501,6 +767,36 @@ function Ficha({ s, escenario, onCerrar }: { s: Seleccion; escenario: EscenarioI
           <small className="dato-fuente"><a href={s.e.url} target="_blank" rel="noreferrer">SINCA · MMA</a> · promedios anuales orientativos</small>
         </>
       )}
+      {s.tipo === "comuna" && comuna && comunas && (() => {
+        const e = comunas.estilo[comuna.cut];
+        const ind = comunas.indicador;
+        const porHabitante = ind.unidad.includes("hab") || ind.id === "dim:seguridad";
+        return (
+          <>
+            <p className="antetitulo">✔ {comuna.region} · {ind.nombre}</p>
+            <h3>{comuna.comuna}{comuna.cut === comunas.propia ? " · tu comuna" : ""}</h3>
+            <p className="nota">
+              <strong>{e?.valor ?? "Sin dato"}</strong>
+              {e?.percentil !== null && e?.percentil !== undefined && <> · percentil {miles(e.percentil)} del país</>}
+              {e?.puesto && <> · {e.puesto}° de {e.de} en {comunas.ambito} (1° = {comunas.palabras.mejor.replace(/s$/, "")})</>}
+            </p>
+            {porHabitante && comuna.poblacion !== null && comuna.poblacion < 10000 && (
+              <p className="nota">Tiene {miles(comuna.poblacion)} habitantes: con poca población, pocos casos mueven mucho la
+                tasa (y en comunas mineras o turísticas la población flotante no está en el censo).</p>
+            )}
+            <ul className="globo-lista">
+              {comunas.dimensiones.map((d) => (
+                <li key={d.clave}>{d.nombre}: {comuna.rangos[d.clave] !== undefined ? <>percentil {miles(comuna.rangos[d.clave])}</>
+                  : <span className="sin-dato">sin dato</span>}</li>
+              ))}
+              {comuna.lugar && comuna.de && <li>Índice comparativo: lugar {comuna.lugar} de {comuna.de} en el país</li>}
+            </ul>
+            <small className="dato-fuente">{ind.fuente}{ind.fecha ? ` · ${ind.fecha}` : ""} · percentil frente a las comunas con
+              dato (más es mejor)</small>
+            {ind.advertencia && <small className="dato-advertencia">{ind.advertencia}</small>}
+          </>
+        );
+      })()}
       {s.tipo === "proyecto" && (
         <>
           <p className="antetitulo">{s.p.estado ? ESTADO[s.p.estado].texto : s.p.detalle || s.p.tipo}</p>

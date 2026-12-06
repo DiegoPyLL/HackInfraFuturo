@@ -23,7 +23,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.stdout.reconfigure(encoding="utf-8")
 
-from hif.lentes import censo, demo, dga, precarga, relaves, seia, sinca, sma, snifa  # noqa: E402
+from hif.lentes import censo, conectividad, demo, dga, precarga, relaves, seia, sinca, sma, snifa  # noqa: E402
 
 
 def main() -> int:
@@ -114,6 +114,8 @@ def main() -> int:
     if r:
         print(f"SNIFA: {r['hechos']} hechos en {r['fichas']} procedimientos · {r['por_clasificacion']} "
               f"· {r['hechos_que_infringen_rca']} infringen una RCA (leído {r['leido']})")
+    if r := conectividad.reaplicar(destino):  # internet fija de SUBTEL (scripts/precargar_conectividad.py), sin red
+        print(f"SUBTEL: {r['residenciales']} conexiones fijas residenciales ({r['mes']})")
     print("Demo (demo.json):")
     for r in demo.respuestas(destino, date.today().year):
         print(f"  {r['pregunta']}")

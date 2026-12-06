@@ -16,7 +16,9 @@ from hif.zona import herramientas, investigar, lentes, plan
 PERFIL_CHATBOT = {"vecino": "vivo_aqui", "municipio": "municipio", "profesional": "construyo"}
 CERTEZA = {"oficial": "✔", "aproximado": "≈", "sin_dato": "?"}
 TITULO_CAPA = {"norma": "Qué dice la norma", "construccion": "Qué se construye", "entorno": "Entorno",
-               "alertas": "Alertas y riesgos"}
+               "alertas": "Alertas y riesgos", "conectividad": "Conectividad"}
+# Capas que van al final de la ficha cuando traen datos, cualquiera sea el foco de la pregunta.
+CAPAS_EXTRA = ("conectividad",)
 ZOOM = {"punto": 16, "sector": 14, "comuna": 12}
 MAX_MARCAR = 15
 
@@ -47,7 +49,8 @@ def _texto(r: dict[str, Any]) -> str:
 
 def _ficha(ficha: dict[str, Any], foco: list[str]) -> dict[str, Any]:
     capas = []
-    for capa in foco or plan.FOCO_GENERAL:
+    orden = list(foco or plan.FOCO_GENERAL)
+    for capa in orden + [c for c in CAPAS_EXTRA if c not in orden]:
         items = [{"dato": d["etiqueta"], "valor": d["valor"], "fuente": d["fuente"], "url": d.get("url") or "",
                   "responsable": d.get("responsable") or "", "fecha": d.get("fecha") or "",
                   "certeza": CERTEZA.get(d.get("certeza"), "?"), "advertencia": d.get("advertencia") or ""}

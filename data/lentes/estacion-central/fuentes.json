@@ -53,5 +53,125 @@
    "Cerro Navia": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D18",
    "Pudahuel (Acreditada)": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D15"
   }
+ },
+ {
+  "id": "subtel_cobertura_movil",
+  "nombre": "SUBTEL · Coberturas Operadoras Móviles, 4G y 5G declaradas por Claro, Entel, Movistar y WOM (https://licancabur.subtel.gob.cl/portal/apps/webappviewer/index.html?id=a37e8753e4c149b39e6d1cab8379e9d5&locale=es)",
+  "leido": "2026-12-06",
+  "archivo": "cobertura_movil.geojson",
+  "registros": 8,
+  "fecha_corte": "2026-08-25",
+  "nota_fecha": "SUBTEL no publica la fecha de corte de cada declaración: es la fecha de modificación de los servicios en su portal (ítems ArcGIS).",
+  "certeza": "≈"
+ },
+ {
+  "id": "cead_casos_policiales",
+  "nombre": "CEAD · Estadísticas delictuales, casos policiales, tasa por 100 mil habitantes de la comuna, la región y el país (https://cead.minsegpublica.gob.cl/estadisticas-delictuales/)",
+  "leido": "2026-12-06",
+  "corte": "2025-12-31",
+  "certeza": "✔",
+  "archivo": "seguridad.json",
+  "registros": 5
+ },
+ {
+  "id": "dpa_limite_comunal",
+  "nombre": "División Político-Administrativa 2018 · comunas (SUBDERE, IGM e INE, vía IDE Chile) (https://rest-sit.mop.gob.cl/arcgis/rest/services/INTEROP/SERVICIO_DPA/MapServer/1)",
+  "leido": "2026-12-06",
+  "certeza": "✔",
+  "archivo": "seguridad.json",
+  "registros": 1
+ },
+ {
+  "id": "carabineros_cuarteles",
+  "nombre": "Carabineros de Chile · Cuarteles de Carabineros, copia de terceros de la capa oficial (https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A)",
+  "leido": "2026-12-06",
+  "corte": "2024-10-08",
+  "certeza": "≈",
+  "archivo": "comisarias.geojson",
+  "registros": 70
+ },
+ {
+  "id": "cead_unidades_pdi",
+  "nombre": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI) (https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/)",
+  "leido": "2026-12-06",
+  "corte": "sin fecha publicada",
+  "certeza": "✔",
+  "archivo": "comisarias.geojson",
+  "registros": 16
+ },
+ {
+  "id": "luz",
+  "nombre": "NASA Black Marble (VNP46A2, VIIRS Suomi NPP) vía NASA GIBS (https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi, capa VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance)",
+  "leido": "2026-12-06",
+  "archivo": "luz.json",
+  "registros": {
+   "anio": 2025,
+   "noches": 12,
+   "fecha_corte": "2025-12-15",
+   "certeza": "≈",
+   "licencia": "Datos abiertos de NASA Earth Science: uso libre, se pide citar a NASA (https://www.earthdata.nasa.gov/engage/open-data-services-software-policies)",
+   "limites": "Límites de comuna y región: © OpenStreetMap contribuidores (ODbL), vía Nominatim"
+  }
+ },
+ {
+  "id": "dga_calidad",
+  "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas (https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0)",
+  "leido": "2026-12-06",
+  "archivo": "calidad_agua.geojson",
+  "registros": 11,
+  "fecha_corte": "2022-07-01",
+  "certeza": "✔",
+  "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+ },
+ {
+  "id": "siss_territorio",
+  "nombre": "SISS · Territorios operacionales 2026 (https://services5.arcgis.com/XizgAQ0wnOHjuKcQ/arcgis/rest/services/Territorios_Operacionales_2026/FeatureServer/6)",
+  "leido": "2026-12-06",
+  "archivo": "territorio_sanitario.geojson",
+  "registros": 5,
+  "fecha_corte": "2026",
+  "certeza": "≈",
+  "nota": "Referencial según la SISS: los límites oficiales están en cada decreto de concesión. Simplificado (~30 m) y recortado a la caja de la lente."
+ },
+ {
+  "id": "siss_coberturas",
+  "nombre": "SISS · Informe de Coberturas Sanitarias 2024 (planilla por localidad) (https://www.siss.gob.cl/589/w3-article-23520.html)",
+  "leido": "2026-12-06",
+  "archivo": "territorio_sanitario.geojson",
+  "registros": 3,
+  "fecha_corte": "2024-12-31",
+  "certeza": "✔",
+  "nota": "Cobertura dentro del territorio operacional (población estimada), no de toda la comuna."
+ },
+ {
+  "id": "areas_verdes",
+  "nombre": "OpenStreetMap · plazas y parques (extracto de Chile de Geofabrik) (https://download.geofabrik.de/south-america/chile/)",
+  "leido": "2026-12-06",
+  "archivo": "areas_verdes.geojson",
+  "registros": 111,
+  "fecha_corte": "2026-11-30",
+  "certeza": "≈"
+ },
+ {
+  "id": "minsal_establecimientos",
+  "nombre": "MINSAL · Establecimientos de salud de Chile (febrero 2026) (https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026)",
+  "leido": "2026-12-06",
+  "corte": "2026-02-12",
+  "certeza": "✔",
+  "archivo": "salud.geojson",
+  "registros": 329
+ },
+ {
+  "id": "subtel_internet_fija",
+  "nombre": "SUBTEL · Series de conexiones de internet fija (https://www.subtel.gob.cl/estudios-y-estadisticas/internet/)",
+  "leido": "2026-12-06",
+  "archivo": "conectividad.json",
+  "registros": {
+   "comuna": "Estación Central",
+   "proveedores_region": 6
+  },
+  "url": "https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx",
+  "fecha_corte": "2026-09-01",
+  "certeza": "✔ conexiones de la comuna; ≈ proveedores (dato regional)"
  }
 ]
