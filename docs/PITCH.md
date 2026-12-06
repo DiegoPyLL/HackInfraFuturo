@@ -61,4 +61,4 @@ Del 5 de diciembre de 2026. Cada uno tiene su fuente en `data/lentes/`.
 - [ ] Ensayar 3 veces con cronómetro
 - [ ] Grabar el video de respaldo antes de las 10:30
 
-Láminas: hay una presentación de 9 láminas en claude.ai; Rodrigo comparte el link. El pitch anterior, de chile-law, está en [pitch-chile-law.md](pitch-chile-law.md).
+Láminas: [pitch-laminas.pdf](pitch-laminas.pdf) para verlas en GitHub, y [pitch-laminas.html](pitch-laminas.html) para presentar: se abre en el navegador; flechas o clic para avanzar, N muestra las notas del orador y F pone pantalla completa. El pitch anterior, de chile-law, está en [pitch-chile-law.md](pitch-chile-law.md).

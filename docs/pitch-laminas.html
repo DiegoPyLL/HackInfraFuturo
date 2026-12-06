@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo que viene · pitch</title>
+<!-- Generado desde las láminas de Claude Slides. Flechas o clic para avanzar, N para las notas, F para pantalla completa. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #11161B;
+  --paper: #F2EFE7;
+  --violet: #5B3FD9;
+  --violet-l: #A99BFF;
+  --amber: #E3B04B;
+  --amber-d: #8A5A00;
+  --body-d: #B9C2CC;
+  --body-l: #4A525C;
+  --line-l: #CFC9BB;
+  --line-d: #34404B;
+  --card-l: #FBF9F4;
+  --card-d: #1A2128;
+}
+
+body { font-family: 'Public Sans', Arial, sans-serif; color: var(--ink); }
+
+section { box-sizing: border-box; padding: 128px; display: flex; flex-direction: column; }
+section.light { background: var(--paper); color: var(--ink); }
+section.dark { background: var(--ink); color: var(--paper); }
+section.accent { background: var(--violet); color: var(--paper); }
+section.with-source { padding: 128px 128px 160px; }
+
+/* Type scale: 120 / 72 / 44 / 32 / 24 */
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 600; letter-spacing: 1px; color: var(--violet); margin: 0 0 28px; }
+.dark .eyebrow { color: var(--violet-l); }
+.accent .eyebrow { color: var(--paper); }
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1.02; letter-spacing: -2px; margin: 0; }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.08; letter-spacing: -1px; margin: 0 0 56px; }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.2; margin: 0 0 12px; }
+p { font-size: 32px; line-height: 1.35; margin: 0; }
+.lede { color: var(--body-l); }
+.dark .lede { color: var(--body-d); }
+.accent .lede { color: var(--paper); }
+.small { font-size: 24px; line-height: 1.4; color: var(--body-l); }
+.dark .small { color: var(--body-d); }
+.label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 600; color: var(--violet); margin: 0 0 20px; }
+.dark .label { color: var(--violet-l); }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 120px; font-weight: 700; line-height: 1; letter-spacing: -2px; margin: 0 0 16px; }
+.mid { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; margin: 0 0 12px; color: var(--violet); }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.2; color: var(--body-l); }
+.dark .source { color: var(--body-d); }
+.meta { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--body-d); margin-top: 20px; }
+
+/* Arrival */
+.rise { animation: rise 640ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* Cover and closing */
+.cover { justify-content: space-between; }
+.deco { position: absolute; right: 0; top: 0; width: 900px; height: 1080px; }
+.cover-title { width: 1150px; }
+.close-title { width: 1400px; }
+.close-lede { width: 1150px; }
+
+/* Problem: seven agencies */
+.orgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.org { border: 2px dashed var(--line-l); border-radius: 16px; padding: 28px; background: var(--card-l); }
+.org-name { margin: 0 0 8px; color: var(--ink); }
+.org-what { font-size: 24px; line-height: 1.4; color: var(--body-l); }
+.org.punch { border: 2px solid var(--violet); background: var(--violet); }
+.org.punch .org-name { color: var(--paper); }
+.org.punch .org-what { color: var(--paper); }
+
+/* Big-number rows */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-bottom: 56px; }
+.stat { border-top: 4px solid var(--violet); padding-top: 24px; }
+.stat .big { color: var(--violet); }
+
+/* Demo statement */
+.demo { justify-content: space-between; }
+.qs { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 500; line-height: 1.2; color: var(--paper); margin: 0; padding-left: 64px; }
+.qs li { margin: 0 0 24px; }
+
+/* Two panels */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two-wide { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; }
+.panel { border-radius: 20px; padding: 40px; background: var(--card-l); border: 2px solid var(--line-l); }
+.panel.hot { border: 4px solid var(--violet); }
+.panel-d { display: flex; flex-direction: column; border-radius: 20px; padding: 40px; background: var(--card-d); border: 2px solid var(--line-d); }
+.item { border-top: 2px solid var(--line-l); padding: 20px 0 0; margin-top: 20px; }
+.item-title { font-size: 32px; font-weight: 600; line-height: 1.3; }
+.panel.hot .big { color: var(--violet); }
+
+/* Certainty legend */
+.legend { display: flex; flex-direction: column; gap: 32px; }
+.lg { display: flex; align-items: center; gap: 28px; }
+.glyph { width: 88px; height: 88px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: var(--card-d); border: 2px solid var(--line-d); flex: none; }
+.glyph.warn { background: var(--amber); border: 2px solid var(--amber); }
+.glyph-t { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: var(--paper); }
+.glyph.warn .glyph-t { color: var(--ink); }
+.ico { width: 44px; height: 44px; color: var(--paper); }
+.lg-title { font-size: 32px; font-weight: 600; line-height: 1.25; }
+.amber-big { color: var(--amber); }
+.pill { align-self: flex-start; background: var(--amber); color: var(--ink); font-size: 24px; font-weight: 600; line-height: 1.2; padding: 16px 28px; border-radius: 40px; margin-top: 28px; }
+
+/* Air table */
+.air { width: 100%; font-family: 'Public Sans', Arial, sans-serif; font-size: 24px; color: var(--ink); }
+.air td, .air th { padding: 14px 16px; }
+.nodata { color: var(--amber-d); }
+.under { color: var(--body-l); }
+
+/* Engine flow */
+.flow { display: flex; align-items: stretch; gap: 24px; margin-bottom: 48px; }
+.node { flex: 1; border: 2px solid var(--line-l); background: var(--card-l); border-radius: 20px; padding: 28px; }
+.node.result { border: 4px solid var(--violet); }
+.arrow { width: 72px; height: 0; flex: none; align-self: center; color: var(--violet); border-width: 4px; }
+.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.stat3 { border-top: 4px solid var(--violet); padding-top: 24px; }
+
+
+/* Envoltura para el navegador: una lámina de 1920×1080 a la vez, escalada a la ventana. */
+html, body { margin: 0; height: 100%; background: #0B0E12; overflow: hidden; }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+#deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; }
+#deck > section.activa { display: flex; }
+section aside { display: none; }
+ol.qs { list-style-position: outside; }
+.flecha { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1; color: var(--violet); flex: none; align-self: center; }
+#notas { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 40%; overflow: auto; padding: 16px 24px;
+  background: #11161BF0; color: #F2EFE7; font: 18px/1.45 'Public Sans', Arial, sans-serif; border-top: 2px solid #5B3FD9; }
+body.con-notas #notas { display: block; }
+#ayuda { position: fixed; right: 12px; bottom: 8px; color: #B9C2CC; font: 13px 'JetBrains Mono', monospace; opacity: .7; }
+body.con-notas #ayuda { display: none; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  #deck { position: static; transform: none !important; width: 1920px; height: auto; }
+  #deck > section { display: flex !important; position: relative; break-after: page; }
+  #notas, #ayuda { display: none !important; }
+  .rise { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+<main id="deck">
+<section id="cover" class="dark cover" data-transition="fade">
+<svg class="deco" aria-label="Curvas de nivel de un territorio, con un punto que marca una casa" width="900" height="1080" viewBox="0 0 900 1080" fill="none">
+<g stroke="#A99BFF">
+<path transform="translate(560 540) rotate(0) scale(0.3)" stroke-width="6.7" stroke-opacity="0.55" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(552 548) rotate(9) scale(0.55)" stroke-width="3.6" stroke-opacity="0.45" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(570 530) rotate(-7) scale(0.8)" stroke-width="2.5" stroke-opacity="0.38" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(548 556) rotate(13) scale(1.05)" stroke-width="1.9" stroke-opacity="0.3" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(578 524) rotate(-11) scale(1.3)" stroke-width="1.5" stroke-opacity="0.24" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(544 560) rotate(16) scale(1.55)" stroke-width="1.3" stroke-opacity="0.18" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(566 536) rotate(-4) scale(1.8)" stroke-width="1.1" stroke-opacity="0.13" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+</g>
+<circle cx="560" cy="540" r="34" stroke="#A99BFF" stroke-width="3" stroke-opacity="0.7"/>
+<circle cx="560" cy="540" r="13" fill="#A99BFF"/>
+</svg>
+<div>
+<p class="eyebrow rise" style="--i:0">Lo que viene · Track 01 · Sociedad, Ciudades y Territorio</p>
+<h1 class="cover-title rise" style="--i:1">¿Qué viene a mi territorio y cómo me cambia la vida?</h1>
+</div>
+<div class="cover-title">
+<p class="lede rise" style="--i:3">Un chat con mapa que junta lo que siete organismos del Estado ya publican, con la fuente de cada número.</p>
+<p class="meta rise" style="--i:4">Rodrigo · Diego · Jorge · Vincent</p>
+</div>
+<aside>Se muestra mientras el jurado se acomoda; no se lee. Si piden la frase: «¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta existe, pero está repartida en siete organismos del Estado que no se hablan. Lo que viene la junta en un chat con mapa: cada número con su fuente, y lo que no se sabe, dicho.»</aside>
+</section>
+<section id="problema" class="light" data-transition="fade">
+<p class="eyebrow">El problema</p>
+<h2>La respuesta existe, pero está repartida en siete organismos que no se hablan</h2>
+<div class="orgs">
+<div class="org rise" style="--i:0"><h3 class="org-name">SEA · SEIA</h3><p class="org-what">Qué proyectos vienen y en qué estado</p></div>
+<div class="org rise" style="--i:1"><h3 class="org-name">SMA</h3><p class="org-what">Qué se fiscalizó y qué se sancionó</p></div>
+<div class="org rise" style="--i:2"><h3 class="org-name">MMA</h3><p class="org-what">El aire (SINCA) y las áreas protegidas</p></div>
+<div class="org rise" style="--i:3"><h3 class="org-name">INE</h3><p class="org-what">Cuánta gente vive ahí (Censo 2024)</p></div>
+<div class="org rise" style="--i:4"><h3 class="org-name">DGA</h3><p class="org-what">Quién tiene derechos de agua</p></div>
+<div class="org rise" style="--i:5"><h3 class="org-name">SERNAGEOMIN</h3><p class="org-what">Dónde hay depósitos de relaves</p></div>
+<div class="org rise" style="--i:6"><h3 class="org-name">SUBPESCA</h3><p class="org-what">Concesiones de acuicultura y solicitudes</p></div>
+<div class="org punch rise" style="--i:8"><h3 class="org-name">Lo que viene</h3><p class="org-what">Los junta por lugar, con la fuente de cada número</p></div>
+</div>
+<aside>«Para saber qué viene a un territorio hay que cruzar siete organismos: el SEIA dice qué proyectos vienen, la SMA qué se fiscalizó, el Ministerio del Medio Ambiente el aire, el INE cuánta gente vive ahí, la DGA el agua, SERNAGEOMIN los relaves y SUBPESCA las concesiones. Cada uno con su portal y su formato. Ninguno se busca por dirección.» Los bordes punteados son a propósito: no se tocan.</aside>
+</section>
+<section id="pescador" class="light with-source" data-transition="fade">
+<p class="eyebrow">Calbuco, Los Lagos</p>
+<h2>Un pescador artesanal quiere saber qué le pasa al mar del que vive</h2>
+<div class="stats">
+<div class="stat rise" style="--i:0"><p class="big">45</p><p class="small">concesiones de salmón otorgadas en su comuna</p></div>
+<div class="stat rise" style="--i:1"><p class="big">4</p><p class="small">solicitudes de salmón en trámite para instalar nuevas</p></div>
+<div class="stat rise" style="--i:2"><p class="big">4</p><p class="small">portales para saber si cumplen: SEIA, SMA, SUBPESCA y Sernapesca</p></div>
+</div>
+<p class="lede rise" style="--i:4">Nadie hace ese cruce. Y para participar en el SEIA hay plazo: quien se entera tarde se queda fuera.</p>
+<p class="source">Fuente: SUBPESCA, geoportal IDE · SEIA · SMA · leídos el 5-dic-2026</p>
+<aside>«Un pescador artesanal de Calbuco quiere saber qué le pasa al mar del que vive. En su comuna hay 45 concesiones de salmón y 4 solicitudes para nuevas. ¿Esas empresas cumplen? Tendría que cruzar el SEIA, la SMA, SUBPESCA y Sernapesca: cuatro portales y cuatro formatos, y ninguno lo busca por dirección. Nadie lo hace. Y para participar en el SEIA hay plazo: quien se entera tarde se queda fuera.» (20 segundos. Si se quiere decir el número de días del plazo, verificarlo antes con chile-law.)</aside>
+</section>
+<section id="demo" class="accent demo" data-transition="fade">
+<div>
+<p class="eyebrow">Demo en vivo · el chat</p>
+<h1 class="rise" style="--i:0">Le pregunta como le preguntaría a un vecino</h1>
+</div>
+<div>
+<ol class="qs rise" style="--i:2">
+<li>«Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer?»</li>
+<li>«¿Alguna ha sido sancionada?»</li>
+<li>«¿Cómo está el fondo marino donde están?»</li>
+</ol>
+<p class="lede rise" style="--i:4">Después, Mejillones: «¿Qué proyectos vienen?» y «¿Cómo está el aire?»</p>
+</div>
+<aside>Aquí se cambia al chat (python -m chatbot.servidor --demo). Se hacen las tres preguntas de Calbuco y después las dos de Mejillones. Si la red o el chat fallan, se sigue con las cuatro láminas que vienen: tienen las mismas respuestas, con los mismos datos.</aside>
+</section>
+<section id="promesa" class="light with-source" data-transition="fade">
+<p class="eyebrow">Promesa vs. historial · centro Punta Redonda, Isla Guar</p>
+<h2>Lo que prometió, junto a lo que el Estado le fiscalizó</h2>
+<div class="two">
+<div class="panel rise" style="--i:0">
+<p class="label">Lo que prometió · SEIA</p>
+<h3>Dos resoluciones ambientales aprobadas</h3>
+<div class="item"><p class="item-title">RCA 2040-2001-X</p><p class="small">Centro de engorda de salmones · aprobado</p></div>
+<div class="item"><p class="item-title">RCA 539-2011-X</p><p class="small">Ampliación de la biomasa del centro · aprobado</p></div>
+</div>
+<div class="panel hot rise" style="--i:2">
+<p class="label">Lo que fiscalizó · SMA</p>
+<h3>Una multa</h3>
+<p class="big">8.914 UTA</p>
+<p class="lede">≈ $7.787 millones de pesos</p>
+<p class="small">Expediente D-103-2018 · terminado con sanción</p>
+</div>
+</div>
+<p class="source">Fuentes: SEIA (exp. 3956 y 5846743) · SMA, SNIFA · UTA dic-2026: $873.624 (SII)</p>
+<aside>Respaldo de la pregunta «¿Alguna ha sido sancionada?». «Aquí cruzamos lo que el proyecto prometió en su resolución ambiental con lo que el Estado le fiscalizó. Nadie más hace ese cruce para un vecino.» Decirlo en pesos: «una multa de casi 7.800 millones de pesos». Cálculo: 8.914 UTA × $873.624 (UTA de diciembre de 2026, SII) = $7.787.484.336. No se nombra a la empresa como culpable: la sanción es de la SMA y se cita con su expediente.</aside>
+</section>
+<section id="sindato" class="dark with-source" data-transition="fade">
+<p class="eyebrow">Sin dato no es sin riesgo</p>
+<h2>Donde no hay dato, el chat lo dice y prepara la pregunta al Estado</h2>
+<div class="two">
+<div class="legend">
+<div class="lg rise" style="--i:0"><div class="glyph"><p class="glyph-t">✔</p></div><div><p class="lg-title">Dato oficial</p><p class="small">Del punto exacto y vigente</p></div></div>
+<div class="lg rise" style="--i:1"><div class="glyph"><p class="glyph-t">≈</p></div><div><p class="lg-title">Aproximado</p><p class="small">Zona general, capa antigua o valor leído de un PDF</p></div></div>
+<div class="lg rise" style="--i:2"><div class="glyph warn"><p class="glyph-t">?</p></div><div><p class="lg-title">Sin dato público</p><p class="small">Se dice, y se ofrece la solicitud para pedirlo</p></div></div>
+</div>
+<div class="panel-d rise" style="--i:4">
+<p class="label">Calbuco · ¿cómo está el fondo marino?</p>
+<h3>Sernapesca no publica el informe ambiental de cada centro</h3>
+<p class="lede">Lo que sí sabemos: el humedal urbano Caicaén tiene 8 concesiones de salmón a menos de 2 km (aproximado).</p>
+<p class="pill">Borrador listo: solicitud a Sernapesca</p>
+</div>
+</div>
+<p class="source">Fuentes: Sernapesca · SUBPESCA · Ministerio del Medio Ambiente · leídos el 5-dic-2026</p>
+<aside>Respaldo de la pregunta «¿Cómo está el fondo marino donde están?». «Aquí no hay dato público por centro. El chat no dice "todo bien": dice que no sabe, por qué no sabe y a quién preguntarle. Sin dato no es sin riesgo.» En el chat se abre «¿A quién le pregunto?» y se muestra el borrador listo para copiar. La persona lo revisa y lo envía ella.</aside>
+</section>
+<section id="mejillones" class="light with-source" data-transition="fade">
+<p class="eyebrow">Mismo motor, dos ciudades · «¿Cómo está el aire?»</p>
+<h2>En una ciudad el aire supera el límite; en la otra, ni siquiera se mide</h2>
+<div class="two">
+<div class="panel rise" style="--i:0">
+<p class="label">Estación Central · Región Metropolitana</p>
+<p class="big">64,8</p>
+<p class="lede">MP10, promedio del último año (µg/m³N). Límite anual: 50.</p>
+<div class="item"><p class="item-title">Supera el límite anual</p><p class="small">No hay estación en la comuna: la más cercana es Parque O’Higgins, a 3,5 km. El MP2,5 también: 20,7 con límite 20.</p></div>
+</div>
+<div class="panel hot rise" style="--i:2">
+<p class="label">Mejillones · Antofagasta</p>
+<p class="big">2009</p>
+<p class="lede">Último dato público de MP10. El de SO₂ es de 2008.</p>
+<div class="item"><p class="item-title">Hoy no se mide</p><p class="small">Quedan 2 estaciones activas y solo miden óxidos de nitrógeno, que están bajo la norma.</p></div>
+</div>
+</div>
+<p class="source">Fuente: SINCA, Ministerio del Medio Ambiente · límites DS 12/2021 y DS 12/2011 MMA · leído el 5-dic-2026</p>
+<aside>«El mismo motor en dos ciudades, con la misma pregunta.» En el chat: «¿Cómo está el aire en Estación Central?» y después «¿Cómo está el aire en Mejillones?» (cada pregunta nombra la comuna, para que el chat cambie de lente). «En Estación Central el promedio del último año supera el límite anual. En Mejillones, el material particulado ni siquiera se mide desde 2009. El chat no inventa la parte que falta.» Decir «supera el límite anual», no «incumple la norma»: el promedio de un año es orientativo y la norma se evalúa con tres años. En Mejillones, decir «en la red pública»: las empresas pueden tener monitoreo propio que no está en SINCA. Datos confirmados en sinca.mma.gob.cl el 5-dic-2026.</aside>
+</section>
+<section id="motor" class="light" data-transition="fade">
+<p class="eyebrow">Lo que hay debajo</p>
+<h2>Un sistema, no un chat sobre un buscador</h2>
+<div class="flow">
+<div class="node rise" style="--i:0"><p class="label">SEIA</p><h3>650 proyectos en Mejillones</h3><p class="small">Estado, titular e inversión, pero sin coordenadas</p></div>
+<p class="flecha" aria-hidden="true">→</p>
+<div class="node rise" style="--i:2"><p class="label">SMA</p><h3>Cruce por el ID del SEIA</h3><p class="small">Cada instalación fiscalizada tiene latitud y longitud</p></div>
+<p class="flecha" aria-hidden="true">→</p>
+<div class="node result rise" style="--i:4"><p class="label">En el mapa</p><h3>181 exactos y 469 aproximados</h3><p class="small">Cada proyecto con su nivel de certeza</p></div>
+</div>
+<div class="stats3">
+<div class="stat3 rise" style="--i:6"><p class="mid">8</p><p class="small">conjuntos de datos oficiales, de 7 organismos</p></div>
+<div class="stat3 rise" style="--i:7"><p class="mid">Código</p><p class="small">calcula cada número desde la fuente, no el modelo</p></div>
+<div class="stat3 rise" style="--i:8"><p class="mid">1</p><p class="small">comando para sumar una comuna nueva</p></div>
+</div>
+<aside>«Debajo hay un sistema, no un chat sobre un buscador. El SEIA no publica coordenadas: ubicamos cada proyecto cruzándolo con la SMA por su ID, y marcamos si la ubicación es exacta o aproximada. Son ocho conjuntos de datos de siete organismos. Los números los calcula el código, no el modelo. Sumar una comuna es un comando.» Si hay tiempo, mostrar en la terminal: uv run python scripts/precargar_lente.py estacion-central --comuna "Estación Central" --seia-comuna 1361. Si el guion se pasa de 3 minutos, esta lámina es la primera que se acorta: queda para las preguntas.</aside>
+</section>
+<section id="cierre" class="dark cover" data-transition="fade">
+<svg class="deco" aria-label="Curvas de nivel de un territorio, con un punto que marca una casa" width="900" height="1080" viewBox="0 0 900 1080" fill="none">
+<g stroke="#A99BFF">
+<path transform="translate(560 540) rotate(0) scale(0.3)" stroke-width="6.7" stroke-opacity="0.55" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(552 548) rotate(9) scale(0.55)" stroke-width="3.6" stroke-opacity="0.45" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(570 530) rotate(-7) scale(0.8)" stroke-width="2.5" stroke-opacity="0.38" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(548 556) rotate(13) scale(1.05)" stroke-width="1.9" stroke-opacity="0.3" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(578 524) rotate(-11) scale(1.3)" stroke-width="1.5" stroke-opacity="0.24" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(544 560) rotate(16) scale(1.55)" stroke-width="1.3" stroke-opacity="0.18" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+<path transform="translate(566 536) rotate(-4) scale(1.8)" stroke-width="1.1" stroke-opacity="0.13" d="M0 -300C170 -300 320 -170 300 0C285 160 180 290 10 295C-170 300 -310 180 -300 10C-290 -170 -160 -300 0 -300Z"/>
+</g>
+<circle cx="560" cy="540" r="34" stroke="#A99BFF" stroke-width="3" stroke-opacity="0.7"/>
+<circle cx="560" cy="540" r="13" fill="#A99BFF"/>
+</svg>
+<div>
+<p class="eyebrow rise" style="--i:0">346 comunas · un motor</p>
+<h1 class="close-title rise" style="--i:1">Información para decidir y participar a tiempo, no para frenar proyectos.</h1>
+</div>
+<div class="close-lede">
+<p class="lede rise" style="--i:3">Lo que viene: cualquier comuna de Chile, cada número con su fuente.</p>
+<p class="meta rise" style="--i:4">Rodrigo · Diego · Jorge · Vincent</p>
+</div>
+<aside>«Chile tiene 346 comunas, y en cada una vienen proyectos. Hoy se entera quien tiene tiempo y abogado. Con Lo que viene se entera la vecina, el pescador, el municipio y también la empresa, que ve lo mismo que el vecino antes de presentar. Información para decidir y participar a tiempo, no para frenar proyectos. Un motor, cualquier comuna.» Mientras se dice, el chat vuelve al mapa de Calbuco con todas las capas prendidas; esta lámina queda para el final o para el escenario.</aside>
+</section>
+</main>
+<div id="notas" aria-live="polite"></div>
+<div id="ayuda">← → avanzar · N notas · F pantalla completa</div>
+<script>
+const laminas = [...document.querySelectorAll('#deck > section')];
+const notas = document.getElementById('notas');
+let actual = 0;
+function escalar() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('deck').style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+function mostrar(n) {
+  actual = Math.max(0, Math.min(laminas.length - 1, n));
+  laminas.forEach((l, i) => l.classList.toggle('activa', i === actual));
+  const aside = laminas[actual].querySelector('aside');
+  notas.textContent = `Lámina ${actual + 1} de ${laminas.length} · ` + (aside ? aside.textContent : 'Sin notas.');
+  history.replaceState(null, '', '#' + (actual + 1));
+}
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); mostrar(actual + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); mostrar(actual - 1); }
+  else if (e.key === 'Home') mostrar(0);
+  else if (e.key === 'End') mostrar(laminas.length - 1);
+  else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('con-notas');
+  else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+addEventListener('click', (e) => { if (!e.target.closest('#notas')) mostrar(actual + (e.clientX < innerWidth / 3 ? -1 : 1)); });
+addEventListener('resize', escalar);
+escalar();
+mostrar((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
