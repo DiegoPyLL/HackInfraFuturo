@@ -50,7 +50,7 @@ python scripts/cargar_audios.py audios/reportes.csv             # transcribe con
 
 ## Contrato de `POST /api/preguntar`
 
-Entrada: `{"pregunta": str, "perfil": "vecino" | "municipio" | "profesional"}`
+Entrada: `{"pregunta": str, "perfil": "vecino" | "municipio" | "profesional", "lente"?: str}`. `lente` es la de la respuesta anterior (`mapa.lente`): en `--demo`, una pregunta que no nombra la comuna («¿Alguna ha sido sancionada?») sigue en esa lente.
 
 Salida (la interfaz dibuja cada pieza solo si viene):
 
@@ -68,7 +68,7 @@ Hoy el agente real devuelve `respuesta`, `citas`, `advertencias` y `fuentes`. `m
 
 ## Pendientes
 
-- Cada pregunta va sola: el agente todavía no recibe el historial de la conversación.
+- El agente real todavía no recibe el historial de la conversación; en `--demo` solo se recuerda la lente.
 - El mapa y las teselas vienen de internet (unpkg y OpenStreetMap). Sin red, la tarjeta del mapa avisa y el resto funciona.
 - Antes se llamó «Chile Claro». El nombre está en `index.html`, `calle.html` y `app.js` (#72).
 - No usa colores, escudos ni marcas del Gobierno de Chile, y la barra superior avisa que no es un sitio oficial.
