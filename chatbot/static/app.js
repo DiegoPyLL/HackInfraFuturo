@@ -1,4 +1,4 @@
-// Chile Claro · lógica del chat. Sin frameworks ni build: se edita y se recarga.
+// Lo que viene · lógica del chat. Sin frameworks ni build: se edita y se recarga.
 // Todo texto que viene del servidor se inserta con textContent (o escapado) para evitar inyección de HTML.
 
 const $ = (sel) => document.querySelector(sel);
@@ -230,7 +230,7 @@ function agregarPensando() {
   const estado = el("span", { text: PASOS_PENSANDO[0] });
   const puntos = el("span", { class: "puntos", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
   const msg = el("div", { class: "msg msg-agente" },
-    el("div", { class: "encabezado" }, iconoMarca(), "Chile Claro"),
+    el("div", { class: "encabezado" }, iconoMarca(), "Lo que viene"),
     el("div", { class: "pensando", role: "status" }, puntos, estado));
   conversacion.append(msg);
   let i = 0;
