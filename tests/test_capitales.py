@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 from chatbot import demo
-from hif.lentes.capitales import CAPITALES
+from hif.lentes.capitales import CAPITALES, GRAN_SANTIAGO, PRECARGAS
 
 
 def test_tabla_de_capitales():
@@ -28,3 +28,12 @@ def test_demo_responde_con_la_capital_nombrada():
 def test_talca_no_toma_talcahuano():
     assert not demo.CAPITALES_DEMO["talca"].search("proyectos en talcahuano")
     assert demo.CAPITALES_DEMO["talca"].search("proyectos en talca")
+
+
+def test_tabla_del_gran_santiago():
+    assert len(GRAN_SANTIAGO) == 32 and not {"santiago", "estacion-central"} & set(GRAN_SANTIAGO)
+    assert all(c["cut"].startswith("13") and c["sinca"] == "M" and c["dga"] == "XIII" for c in GRAN_SANTIAGO.values())
+    assert len({c["seia"] for c in PRECARGAS.values()}) == len(PRECARGAS) == 48
+    poblacion = [c["poblacion"] for c in GRAN_SANTIAGO.values()]
+    assert poblacion == sorted(poblacion, reverse=True)
+    assert list(PRECARGAS)[0] in GRAN_SANTIAGO  # el Gran Santiago se revisa antes que «Santiago»

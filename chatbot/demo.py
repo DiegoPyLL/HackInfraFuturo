@@ -11,7 +11,7 @@ import math
 import re
 from pathlib import Path
 
-from hif.lentes.capitales import CAPITALES
+from hif.lentes.capitales import PRECARGAS
 from hif.zona.lentes import es_data_center
 
 AVISO = "Modo demo: respuesta de ejemplo para probar la interfaz. Los datos de la ficha son ilustrativos."
@@ -191,10 +191,11 @@ LENTES_DEMO = {
                 "sea": "Servicio de Evaluación Ambiental, Región de Los Lagos",
                 "seremi": "Ministerio del Medio Ambiente, Seremi de Los Lagos"},
 }
-# Capitales regionales precargadas (scripts/precargar_capitales.py): responden igual que las lentes de la demo.
-# Se nombran con palabra completa: «Talca» no debe tomar «Talcahuano».
+# Capitales regionales y Gran Santiago precargados (scripts/precargar_capitales.py): responden igual que las lentes
+# de la demo. Se nombran con palabra completa («Talca» no toma «Talcahuano») y el Gran Santiago se revisa primero
+# («Puente Alto, Santiago» es Puente Alto).
 CAPITALES_DEMO: dict[str, re.Pattern] = {}
-for _slug, _c in CAPITALES.items():
+for _slug, _c in PRECARGAS.items():
     if not (LENTES / _slug / "resumen.json").is_file():
         continue
     _region = "Región Metropolitana" if _c["region"] == "Metropolitana" else f"Región de {_c['region']}"

@@ -1,8 +1,12 @@
-"""Precarga las capitales regionales como lentes, de la más poblada a la menos (hif/lentes/capitales.py).
+"""Precarga las capitales regionales y el Gran Santiago como lentes, de la más poblada a la menos.
 
-    uv run python scripts/precargar_capitales.py                       # las que faltan, en orden de población
-    uv run python scripts/precargar_capitales.py temuco valparaiso     # solo esas
+    uv run python scripts/precargar_capitales.py                       # las capitales que faltan, por población
+    uv run python scripts/precargar_capitales.py --grupo gran-santiago # las comunas del Gran Santiago
+    uv run python scripts/precargar_capitales.py temuco maipu          # solo esas (de cualquier grupo)
     uv run python scripts/precargar_capitales.py --rehacer santiago    # vuelve a armar la lente base
+
+Las tablas están en hif/lentes/capitales.py. En el Gran Santiago el mapa base sin red es una copia del de Santiago
+(cubre 40 km a la redonda; git guarda una sola vez el archivo repetido) y no se pide a Overpass.
 
 Corre, por cada capital, los mismos scripts que las lentes de la demo, en tres carriles para no esperar:
 
@@ -33,7 +37,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.stdout.reconfigure(encoding="utf-8")
 
-from hif.lentes.capitales import CAPITALES  # noqa: E402
+from hif.lentes.capitales import GRAN_SANTIAGO, GRUPOS, PRECARGAS  # noqa: E402
 
 PY = ["uv", "run", "python"]
 PY_SHAPELY = ["uv", "run", "--with", "shapely", "python"]
@@ -45,33 +49,48 @@ OVERPASS = "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
 AISLADO = (subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if sys.platform == "win32" else 0
 
 
-def lente_base(slug: str) -> list[list[str]]:
-    c = CAPITALES[slug]
-    return [PY + ["scripts/precargar_lente.py", slug, "--comuna", c["comuna"], "--seia-comuna", str(c["seia"]),
-                  "--max-km", str(MAX_KM), "--sinca-region", c["sinca"], "--dga-region", c["dga"],
-                  "--radio-aire", str(RADIO_AIRE_KM)]]
+Paso = tuple[str, list[str]]  # (nombre en la bitácora, comando)
 
 
-def snifa(slug: str) -> list[list[str]]:
-    return [PY + ["scripts/precargar_snifa.py", slug]]
+def paso(cmd: list[str]) -> Paso:
+    return Path(cmd[cmd.index("python") + 1]).stem.removeprefix("precargar_"), cmd
 
 
-def capas(slug: str, overpass: str = OVERPASS) -> list[list[str]]:
-    return [PY_SHAPELY + ["scripts/precargar_base_offline.py", slug, "--overpass", overpass],
-            PY + ["scripts/precargar_salud.py", slug],
-            PY + ["scripts/precargar_comisarias.py", slug],
-            PY + ["scripts/precargar_seguridad.py", slug],
-            PY_SHAPELY + ["scripts/precargar_cobertura.py", slug],
-            PY + ["scripts/precargar_areas_verdes.py", slug, "--fuentes"],
-            PY + ["scripts/precargar_calidad_agua.py", slug],
-            PY + ["scripts/precargar_territorio_sanitario.py", slug],
-            PY + ["scripts/precargar_conectividad.py", slug],
-            PY + ["scripts/precargar_luz.py", slug]]
+def lente_base(slug: str) -> list[Paso]:
+    c = PRECARGAS[slug]
+    max_km = 10 if slug in GRAN_SANTIAGO else MAX_KM  # comunas contiguas: una unidad SMA a 15 km es de otra comuna
+    return [paso(PY + ["scripts/precargar_lente.py", slug, "--comuna", c["comuna"], "--seia-comuna", str(c["seia"]),
+                       "--max-km", str(max_km), "--sinca-region", c["sinca"], "--dga-region", c["dga"],
+                       "--radio-aire", str(RADIO_AIRE_KM)])]
 
 
-def correr(slug: str, pasos: list[list[str]], bitacora: Path, fallas: list[str], rehacer: bool = False) -> None:
-    for cmd in pasos:
-        nombre = Path(cmd[cmd.index("python") + 1]).stem.removeprefix("precargar_")
+def snifa(slug: str) -> list[Paso]:
+    return [paso(PY + ["scripts/precargar_snifa.py", slug])]
+
+
+def mapa_base(slug: str, overpass: str) -> Paso:
+    if slug in GRAN_SANTIAGO:
+        origen, destino = RAIZ / "data/lentes/santiago/base.geojson", RAIZ / "data/lentes" / slug / "base.geojson"
+        return "base_offline", PY + ["-c", "import shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2])",
+                                     str(origen), str(destino)]
+    return paso(PY_SHAPELY + ["scripts/precargar_base_offline.py", slug, "--overpass", overpass])
+
+
+def capas(slug: str, overpass: str = OVERPASS) -> list[Paso]:
+    return [mapa_base(slug, overpass)] + [paso(c) for c in (
+        PY + ["scripts/precargar_salud.py", slug],
+        PY + ["scripts/precargar_comisarias.py", slug],
+        PY + ["scripts/precargar_seguridad.py", slug],
+        PY_SHAPELY + ["scripts/precargar_cobertura.py", slug],
+        PY + ["scripts/precargar_areas_verdes.py", slug, "--fuentes"],
+        PY + ["scripts/precargar_calidad_agua.py", slug],
+        PY + ["scripts/precargar_territorio_sanitario.py", slug],
+        PY + ["scripts/precargar_conectividad.py", slug],
+        PY + ["scripts/precargar_luz.py", slug])]
+
+
+def correr(slug: str, pasos: list[Paso], bitacora: Path, fallas: list[str], rehacer: bool = False) -> None:
+    for nombre, cmd in pasos:
         log, hecho = bitacora / f"{slug}.{nombre}.log", bitacora / f"{slug}.{nombre}.ok"
         if hecho.exists() and not rehacer:
             continue
@@ -90,7 +109,8 @@ def correr(slug: str, pasos: list[list[str]], bitacora: Path, fallas: list[str],
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("slugs", nargs="*", help=", ".join(CAPITALES))
+    p.add_argument("slugs", nargs="*", help="slugs de hif/lentes/capitales.py (por defecto, todo el --grupo)")
+    p.add_argument("--grupo", choices=list(GRUPOS), default="capitales", help="qué tabla correr si no se dan slugs")
     p.add_argument("--rehacer", action="store_true", help="volver a armar la lente base aunque ya exista")
     p.add_argument("--sin-capas", action="store_true", help="solo la lente base (sin Firecrawl ni capas)")
     p.add_argument("--overpass", default=OVERPASS, help="servidor Overpass para el mapa base sin red")
@@ -101,9 +121,9 @@ def main() -> int:
         sys.stdout = sys.stderr = args.log.open("a", encoding="utf-8", buffering=1)
         signal.signal(signal.SIGINT, signal.SIG_IGN)
         print(f"--- {time.strftime('%H:%M')}: corrida sola (--log), pid {__import__('os').getpid()}", flush=True)
-    if desconocidas := [s for s in args.slugs if s not in CAPITALES]:
-        p.error(f"no son capitales: {', '.join(desconocidas)}")
-    slugs = args.slugs or list(CAPITALES)
+    if desconocidas := [s for s in args.slugs if s not in PRECARGAS]:
+        p.error(f"no están en hif/lentes/capitales.py: {', '.join(desconocidas)}")
+    slugs = args.slugs or list(GRUPOS[args.grupo])
     args.bitacora.mkdir(parents=True, exist_ok=True)
 
     listas = {s: threading.Event() for s in slugs}
