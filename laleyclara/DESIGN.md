@@ -102,7 +102,7 @@ Todos los pares de texto superan AA (tabla de §3). Objetivos táctiles de 44 px
 
 ## 11. Bases de la competencia
 
-Fuente: *Bases Oficiales · Hackathon de Inteligencia Artificial Aplicada · Congreso Social UC 2026 · v1* (Pontificia Universidad Católica de Chile y Duoc UC). El PDF original está en [`docs/Bases_Hackathon_IA_Congreso_Social_UC_2026.pdf`](docs/Bases_Hackathon_IA_Congreso_Social_UC_2026.pdf). Aquí va el texto de lo que afecta al diseño y a la evaluación. Los desafíos 1 y 2, la postulación, la premiación y la logística están solo en el PDF. Ante cualquier duda, manda el PDF.
+Fuente: *Bases Oficiales · Hackathon de Inteligencia Artificial Aplicada · Congreso Social UC 2026 · v1* (Pontificia Universidad Católica de Chile y Duoc UC). El PDF original no está en este repositorio. Aquí va el texto de lo que afecta al diseño y a la evaluación. Los desafíos 1 y 2, la postulación, la premiación y la logística están solo en el PDF. Ante cualquier duda, manda el PDF.
 
 ### 11.1 Tema general: IA al servicio de la dignidad humana
 
