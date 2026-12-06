@@ -49,7 +49,7 @@ Fuentes que usa hoy: SEIA y SMA (SNIFA), Censo 2024 (INE), DGA (derechos de agua
 
 ## Probar la demo
 
-Requiere Python 3.11 o superior, y Node con pnpm.
+Requiere Python 3.11 o superior, y Node con pnpm. Requisitos completos y qué hace cada módulo: [docs/MODULOS.md](docs/MODULOS.md).
 
 ```bash
 uv sync                                           # o: python -m venv .venv && pip install -e ".[dev]"
@@ -104,6 +104,7 @@ Guía para publicarlo: [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
 
 | | |
 |---|---|
+| [docs/MODULOS.md](docs/MODULOS.md) | **Requisitos, la lógica de punta a punta y qué hace cada módulo** |
 | [docs/TECNICO.md](docs/TECNICO.md) | Instalación completa, agente de zonas, agente de normativa, chile-law y servicios |
 | [docs/DISENO.md](docs/DISENO.md) | El diseño del producto y qué tomó de cada idea del equipo |
 | [docs/FLUJOS.md](docs/FLUJOS.md) | Cómo funciona la app: la investigación por etapas, AnIA, «Toma acción» y el globo |
