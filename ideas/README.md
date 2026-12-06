@@ -23,22 +23,20 @@ Ojo: la CChC (Cámara Chilena de la Construcción) auspicia el evento. Mejor ide
 
 | # | Idea | Autor | En una frase |
 |---|---|---|---|
-| 1 | [Letrero Claro](01-letrero-claro.md) | Rodrigo | _Integrada en PropIA:_ foto del letrero, jurisprudencia y cartas |
-| 2 | [Carga de Barrio](02-carga-de-barrio.md) | Rodrigo | _Integrada en PropIA:_ suma de proyectos y si alcanzan los servicios |
-| 3 | [PropIA · plan maestro](03-propia.md) | Diego | Un agente investiga las dudas de vivienda de cualquier zona de Chile (qué se puede construir, qué viene, si alcanza el barrio, si es seguro, qué hacer), con la foto del letrero como complemento |
-| 4 | _pendiente_ | | |
-| 5 | _pendiente_ | | |
+| 1 | [Letrero Claro](01-letrero-claro.md) | Rodrigo | _Integrada en PropIA y en Lo que viene:_ foto del letrero, jurisprudencia y cartas |
+| 2 | [Carga de Barrio](02-carga-de-barrio.md) | Rodrigo | _Integrada en PropIA y en Lo que viene:_ suma de proyectos y si alcanzan los servicios |
+| 3 | [PropIA · plan maestro](03-propia.md) | Diego | Un agente investiga las dudas de vivienda de cualquier zona de Chile (qué se puede construir, qué viene, si alcanza el barrio, si es seguro, qué hacer), con niveles de certeza ✔ ≈ ? |
+| 4 | [¿Y mi obra?](Idea-Jorge.md) | Jorge | Cruza papeles del Estado, reportes de vecinos y satélite para saber cuánto atraso lleva de verdad una obra pública |
+| 5 | [Ficha Territorial](ficha-territorial.md) | Rodrigo | Chatbot tipo America.gov: preguntas por una dirección y responde con mapa, ficha y citas verificadas |
+| ★ | [**Lo que viene** (mashup)](04-lo-que-viene.md) | Equipo | El agente de PropIA para todo Chile, con tres lentes (ciudad, industria y minería, mar y acuicultura): qué proyectos vienen y cómo cambia tu calidad de vida |
 
 Para agregar una idea: copia la estructura de las anteriores (la historia, qué hace la app, datos, por qué nos gusta, lo que nos preocupa, stack) en `0N-nombre.md` y súmala a la tabla.
 
 ## Mashup
 
-Propuesta: ideas 1, 2 y 3 unidas en **[PropIA · plan maestro](03-propia.md)**, un agente que investiga las dudas de vivienda de cualquier lugar de Chile.
+Hay dos documentos que se complementan:
 
-| Idea | Qué se lleva al mashup | Qué se descarta |
-|---|---|---|
-| Letrero Claro | La foto del letrero como otra forma de entrar, la jurisprudencia de Contraloría y la Corte, las cartas y la firma colectiva (ahora «a mí me pasa») | Ser el centro de la app; las cuatro cartas a la vez (el agente propone una) |
-| Carga de Barrio | La suma de proyectos contra colegios, salud, plazas y transporte, los estándares SIEDU, el gráfico de rebalse y las señales de vecinos | El límite al Gran Santiago; ser una app aparte |
-| PropIA | La pregunta, el agente, los perfiles, el siguiente paso, la vigilancia y los niveles de certeza | El límite a Estación Central; el mapa de la comuna por perfil; la contaminación visual |
+- **[PropIA · plan maestro](03-propia.md)** (Diego): el **motor**. Un agente para todo Chile que elige las fuentes según el lugar, con un registro de fuentes, niveles de certeza ✔ ≈ ?, perfiles, «A mí me pasa» y «Vigilar esta cuadra». Integra las ideas 1, 2 y 3.
+- **[Lo que viene](04-lo-que-viene.md)** (equipo): las **tres lentes de la demo** sobre ese motor (Estación Central, Mejillones y Chiloé), con la promesa de cada proyecto (RCA) contra su historial (SMA), y las capas Papel, Calle y Cielo de la idea de Jorge. Su tabla «Qué toma de cada idea del equipo» dice qué entra de cada propuesta.
 
 Contexto previo: [../.plans/findings-2026-12-05.md](../.plans/findings-2026-12-05.md)
