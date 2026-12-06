@@ -321,6 +321,7 @@ def procesar_reporte(
         **clasificar(texto, lente_final),  # se clasifica con el texto original…
         "texto": ocultar_nombres(ocultar_datos(texto)),  # …y se guarda sin RUT, correos, teléfonos ni nombres
         **dict(zip(("lat", "lon"), redondear(lat, lon, rural))),
+        "precision_m": 500 if rural else 100,
         "ubicacion": fuente,
         "proyecto": proyecto,
         "verificado": False,
@@ -415,7 +416,9 @@ def listar_reportes() -> list[dict[str, Any]]:
         try:
             r = json.loads(linea)
             # Se vuelve a redondear al leer: los reportes guardados antes del #100 tienen ~100 m también en el campo.
-            r["lat"], r["lon"] = redondear(r["lat"], r["lon"], es_rural(r["lat"], r["lon"], r.get("lente"), zonas))
+            rural = es_rural(r["lat"], r["lon"], r.get("lente"), zonas)
+            r["lat"], r["lon"] = redondear(r["lat"], r["lon"], rural)
+            r["precision_m"] = 500 if rural else 100
         except (ValueError, TypeError, KeyError):
             continue
         salida.append(r)
