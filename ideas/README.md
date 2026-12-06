@@ -23,17 +23,20 @@ Ojo: la CChC (Cámara Chilena de la Construcción) auspicia el evento. Mejor ide
 
 | # | Idea | Autor | En una frase |
 |---|---|---|---|
-| 1 | [Letrero Claro](01-letrero-claro.md) | Rodrigo | Foto al letrero de obra ▶ qué es, qué dice la ley y qué puede hacer la vecina, con firma colectiva |
-| 2 | [Carga de Barrio](02-carga-de-barrio.md) | Rodrigo | Suma todos los edificios que vienen y muestra si alcanzan colegios, consultorio, plazas y transporte |
-| 3 | [PropIA](03-propia.md) | Diego | Agente que investiga una propiedad antes de comprar: qué te pueden construir al frente y qué riesgos tiene (demo en Estación Central) |
+| 1 | [Letrero Claro](01-letrero-claro.md) | Rodrigo | _Integrada en PropIA y en Lo que viene:_ foto del letrero, jurisprudencia y cartas |
+| 2 | [Carga de Barrio](02-carga-de-barrio.md) | Rodrigo | _Integrada en PropIA y en Lo que viene:_ suma de proyectos y si alcanzan los servicios |
+| 3 | [PropIA · plan maestro](03-propia.md) | Diego | Un agente investiga las dudas de vivienda de cualquier zona de Chile (qué se puede construir, qué viene, si alcanza el barrio, si es seguro, qué hacer), con niveles de certeza ✔ ≈ ? |
 | 4 | [¿Y mi obra?](Idea-Jorge.md) | Jorge | Cruza papeles del Estado, reportes de vecinos y satélite para saber cuánto atraso lleva de verdad una obra pública |
 | 5 | [Ficha Territorial](ficha-territorial.md) | Rodrigo | Chatbot tipo America.gov: preguntas por una dirección y responde con mapa, ficha y citas verificadas |
-| ★ | [**Lo que viene** (mashup)](04-lo-que-viene.md) | Equipo | Un chat con mapa y tres lentes (ciudad, industria y minería, mar y acuicultura): qué proyectos vienen y cómo cambia tu calidad de vida |
+| ★ | [**Lo que viene** (mashup)](04-lo-que-viene.md) | Equipo | El agente de PropIA para todo Chile, con tres lentes (ciudad, industria y minería, mar y acuicultura): qué proyectos vienen y cómo cambia tu calidad de vida |
 
 Para agregar una idea: copia la estructura de las anteriores (la historia, qué hace la app, datos, por qué nos gusta, lo que nos preocupa, stack) en `0N-nombre.md` y súmala a la tabla.
 
 ## Mashup
 
-Ver [04-lo-que-viene.md](04-lo-que-viene.md). Su tabla «Qué toma de cada idea del equipo» dice qué parte de cada propuesta entra y qué se deja.
+Hay dos documentos que se complementan:
+
+- **[PropIA · plan maestro](03-propia.md)** (Diego): el **motor**. Un agente para todo Chile que elige las fuentes según el lugar, con un registro de fuentes, niveles de certeza ✔ ≈ ?, perfiles, «A mí me pasa» y «Vigilar esta cuadra». Integra las ideas 1, 2 y 3.
+- **[Lo que viene](04-lo-que-viene.md)** (equipo): las **tres lentes de la demo** sobre ese motor (Estación Central, Mejillones y Chiloé), con la promesa de cada proyecto (RCA) contra su historial (SMA), y las capas Papel, Calle y Cielo de la idea de Jorge. Su tabla «Qué toma de cada idea del equipo» dice qué entra de cada propuesta.
 
 Contexto previo: [../.plans/findings-2026-12-05.md](../.plans/findings-2026-12-05.md)
