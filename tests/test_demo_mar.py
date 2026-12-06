@@ -67,11 +67,11 @@ def test_sanciones_con_los_hechos_de_las_fichas_snifa():
     q = dm.pregunta_sanciones(conc, fichas)
     t = q["texto"]
     assert "8.914 UTA (unidades tributarias anuales), ya pagada." in t
-    assert ("Qué incumplió, según la ficha de SNIFA: «No se mantuvo en el Centro de cultivo Punta Redonda las "
+    assert ("\n\n**Qué incumplió, según la ficha de SNIFA:** «No se mantuvo en el Centro de cultivo Punta Redonda las "
             "condiciones de seguridad, cuya consecuencia fue el escape masivo ejemplares desde el Centro» "
             "(gravísimo, incumple las RCA 2040/2001 y 539/2011).") in t
     assert "La SMA lo sancionó a nombre de MOWI CHILE S.A.; la concesión figura a nombre de DELIFISH FARMING SPA." in t
-    assert "MOWI CHILE S.A. (F-022-2015, grave, incumple la RCA 495/2012 · terminado:" in t
+    assert "\n\nOtros:\n• MOWI CHILE S.A. (F-022-2015, grave, incumple la RCA 495/2012 · terminado:" in t
     assert "la SMA consideró 3 hechos (1 gravísimo, 1 grave y 1 leve); 3 incumplen una RCA" in t
     assert t.endswith("Fuente: SMA, SNIFA datos abiertos y fichas de cada procedimiento.")
     assert q["fuentes"] == ["sma", "subpesca", "snifa_fichas"]
