@@ -442,3 +442,20 @@ def test_despues_se_elige_cerca_en_el_anio(monkeypatch):
     assert elegido[0].id == "2025-10-01"   # 3% de nube es tolerable y está a 2 días en el año; la de 40% no
     assert cielo_stac.elegir(candidatos, None, None, "EPSG:32718")[0].id == "2025-12-20"  # sin referencia: la más limpia
     assert cielo_stac._dias_del_anio(datetime(2025, 12, 20), datetime(2026, 1, 5)) == 16
+
+
+def test_capa_cielo_en_el_mapa_del_contrato(zona_sin_red):
+    from hif.zona import contrato
+    r = contrato.preguntar("¿Qué le pasa al mar?", "vecino", "Calbuco")
+    capa = next(c for c in r["mapa"]["capas"] if c["id"] == "cielo")
+    assert capa["tipo"] == "imagen_satelital" and capa["certeza"] == "indicativo" and capa["visible"] is False
+    assert "cielo" not in r["mapa"]["encender"]                      # apagada: no tapa los proyectos
+    assert capa["geojson"]["type"] == "FeatureCollection"             # misma forma que las otras capas
+    assert capa["geojson"]["features"][0]["geometry"]["type"] == "MultiPolygon"
+    assert capa["imagenes"]["antes"]["url"] == "/api/cielo/calbuco/antes.png" and capa["limites"]
+    assert capa["tipo_dato"] == cielo.TIPO_DATO and capa["atribucion"].startswith("Contiene datos modificados")
+    assert "inferencia satelital, indicativa" in capa["titulo"]
+    # sin sitio cerca, el mapa queda igual que antes
+    from hif.zona import herramientas
+    assert herramientas.capa_cielo(None) is None
+    assert herramientas.capa_cielo({"estado": "pendiente"}) is None

@@ -542,6 +542,35 @@ def imagen_satelital(proyecto: str = "", zona: str = "", *, en_vivo: bool = True
     return cielo.imagen_satelital(consulta, en_vivo=en_vivo)
 
 
+def capa_cielo(r: dict[str, Any] | None) -> dict[str, Any] | None:
+    """La imagen satelital como capa del mapa, con la misma forma que las otras (geojson con el área del sitio) más
+    `imagenes` (antes y después, con su URL) y `limites` ([[sur, oeste], [norte, este]]) para superponerlas.
+
+    Va apagada (`visible: False`): es inferencia satelital, indicativa, y una imagen encima tapa los proyectos.
+    """
+    if not r or r.get("estado") != "listo" or not r.get("poligono"):
+        return None
+    from hif.lentes import cielo
+    p = r.get("proyecto") or {}
+    feature = _feature(r["poligono"], id=f"cielo:{r['lugar']}", nombre=p.get("nombre"), tipo="sitio_satelital",
+                       estado="indicativo", certeza=r.get("certeza_poligono") or "≈", fuente=cielo.FUENTE["producto"],
+                       url=cielo.FUENTE["url"], fecha=(r.get("despues") or {}).get("fecha"),
+                       origen=r.get("origen_poligono"), lectura=r.get("lectura"))
+    base = {"fuente": cielo.FUENTE["producto"], "url": cielo.FUENTE["url"], "responsable": cielo.FUENTE["organismo"]}
+    capa = _capa("cielo", "Imagen satelital antes y después (inferencia satelital, indicativa)", "imagen_satelital",
+                 base, (r.get("despues") or {}).get("fecha") or "", [feature], visible=False, certeza="indicativo",
+                 nota=r.get("lectura") or "")
+    capa.update({
+        "tipo_dato": r.get("tipo_dato"),
+        "imagenes": {m: {k: (r.get(m) or {}).get(k) for k in ("fecha", "url", "imagen", "escena", "stac")}
+                     for m in ("antes", "despues")},
+        "limites": r.get("limites_imagen"),
+        "atribucion": r.get("atribucion"),
+        "advertencias": r.get("advertencias") or [],
+    })
+    return capa
+
+
 def promesa_vs_historial(slug: str, lat: float | None = None, lon: float | None = None, radio_m: int = 0,
                          maximo: int = 5) -> list[dict[str, Any]]:
     """Las instalaciones con historial de la precarga (más cercanas y con más sanciones primero), resumidas."""
