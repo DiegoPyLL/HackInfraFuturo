@@ -63,6 +63,7 @@ def capas(z: Zona) -> list[dict[str, Any]]:
     return [herramientas._capa(
         "seguridad", "Casos policiales por comuna (CEAD)", "seguridad_comuna", base, cead["corte"], feats,
         visible=False, certeza="oficial", color=color,
+        leyenda=[(c, f"Tasa {t}") for _, c, t in CLASES],
         nota=f"Color: tasa {ultimo['ano']} de cada comuna frente a su región (rojo: más de 10 % sobre; amarillo: ±10 %; "
              f"azul: más de 10 % bajo). Son denuncias y detenciones: lo que no se denuncia no aparece. "
              f"Límite comunal: {limite.get('fuente', 'DPA')}.")]

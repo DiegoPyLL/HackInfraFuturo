@@ -46,6 +46,11 @@ def _lista(nombres: list[str]) -> str:
     return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + " y " + nombres[-1]
 
 
+def _leyenda(feats: list[dict[str, Any]]) -> list[tuple[str, str]]:
+    """Un color por operador, los mismos del visor de SUBTEL."""
+    return [(f["properties"]["color"], f["properties"]["operador"]) for f in feats]
+
+
 def _colores(feats: list[dict[str, Any]]) -> str:
     ops = [f["properties"]["operador"] for f in feats]
     return _lista([f"{op} en {OPERADORES[op][1]}" if op in OPERADORES else op for op in ops])
@@ -96,7 +101,8 @@ def capas(z: Zona) -> list[dict[str, Any]]:
         if feats:
             salida.append(herramientas._capa(
                 f"cobertura_{tec.lower()}", f"Cobertura móvil {tec} declarada (SUBTEL)", "cobertura_movil", SUBTEL,
-                fecha, feats, visible=False, certeza="aproximado",
+                fecha, feats, visible=False, certeza="aproximado", leyenda=_leyenda(feats),
+                leyenda_nota="Los colores se superponen: donde se mezclan, declaran cobertura varias operadoras.",
                 nota=f"Un color por operador: {_colores(feats)}. {DECLARADA}"))
     return salida
 

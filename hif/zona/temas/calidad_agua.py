@@ -84,7 +84,9 @@ def capas(z: Zona) -> list[dict[str, Any]]:
     elif temas.grupo(z):
         nota += " Se muestran las estaciones de todo el Gran Santiago."
     return [h._capa("calidad_agua", "Calidad del agua: estaciones de medición (DGA · POAL)", "calidad_agua", DGA,
-                    dga.get("fecha_consulta", ""), feats, visible=False, nota=nota, color=SIN_RESULTADO)]
+                    dga.get("fecha_consulta", ""), feats, visible=False, nota=nota, color=SIN_RESULTADO,
+                    leyenda=[(STATUS["bueno"], "Bajo la mitad de la norma"), (STATUS["aviso"], "Desde la mitad de la norma"),
+                             (STATUS["serio"], "Sobre la norma"), (SIN_RESULTADO, "Sin resultados abiertos")])]
 
 
 def _referencia(z: Zona) -> tuple[float, float] | None:
