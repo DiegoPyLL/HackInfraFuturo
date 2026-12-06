@@ -23,7 +23,7 @@ def _tema_de_prueba():
                                    "2026-12-06", [f], color="#123456")]
 
     def celdas(z):
-        return [herramientas._celda("luz", "Indicador de prueba", f"Valor en {z.comuna}", fuente="Fuente de prueba",
+        return [herramientas._celda("ruido_luz", "Indicador de prueba", f"Valor en {z.comuna}", fuente="Fuente de prueba",
                                     fecha="2026-12-06")]
     return SimpleNamespace(__name__="hif.zona.temas.prueba", capas=capas, celdas=celdas)
 
@@ -43,8 +43,8 @@ def test_los_temas_suman_capas_al_mapa_y_celdas_al_tablero(monkeypatch):
     assert not any(p.get("tipo") == "prueba" for p in m["proyectos"])  # una capa de tema no es un proyecto
 
     t = herramientas.indicadores("industria", "Mejillones")
-    ultima = t["tablero"][-1]
-    assert ultima["dimension"] == "luz" and ultima["nombre"] == "Luz nocturna" and "Mejillones" in ultima["valor"]
+    celda = next(c for c in t["tablero"] if c["indicador"] == "Indicador de prueba")
+    assert celda["dimension"] == "ruido_luz" and celda["nombre"] == "Ruido y luz" and "Mejillones" in celda["valor"]
 
 
 def test_un_tema_roto_no_bota_la_investigacion(monkeypatch, caplog):
@@ -60,7 +60,7 @@ def test_capa_sin_color_no_trae_la_llave():
 
 def test_dimensiones_nuevas_existen():
     ids = [d for d, _, _ in herramientas.DIMENSIONES]
-    assert {"luz", "seguridad", "conectividad"} <= set(ids) and len(ids) == len(set(ids))
+    assert {"ruido_luz", "seguridad", "conectividad"} <= set(ids) and len(ids) == len(set(ids))
 
 
 def test_cada_modulo_de_temas_define_capas_o_celdas():

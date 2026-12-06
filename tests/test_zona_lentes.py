@@ -15,7 +15,13 @@ from hif.zona.tipos import Dato, Lugar
 HOY = date(2026, 12, 5)
 MEJILLONES = (-23.0910, -70.4114)
 CALBUCO = (-41.7730, -73.1300)
-DIMENSIONES = ["aire", "agua", "verde", "servicios", "trabajo", "fiscalizacion", "riesgos"]
+DIMENSIONES = ["aire", "agua", "verde", "servicios", "seguridad", "conectividad", "ruido_luz", "calidad_vida", "trabajo",
+               "fiscalizacion", "riesgos"]
+
+
+def dimensiones(tablero: list[dict]) -> list[str]:
+    """Una dimensión puede tener varias filas: el orden de las dimensiones, sin repetir."""
+    return list(dict.fromkeys(c["dimension"] for c in tablero))
 
 
 @pytest.fixture(autouse=True)
@@ -145,9 +151,9 @@ def test_buscar_proyectos_ciudad_usa_los_permisos_que_ya_trajo_la_ficha(monkeypa
 
 # ---------- indicadores y escenarios ----------
 
-def test_tablero_tiene_las_siete_filas_y_sin_dato_trae_solicitud():
+def test_tablero_tiene_las_once_dimensiones_y_sin_dato_trae_solicitud():
     t = herramientas.indicadores("mar", "Calbuco")
-    assert [c["dimension"] for c in t["tablero"]][:len(DIMENSIONES)] == DIMENSIONES  # los temas (#104) van después
+    assert dimensiones(t["tablero"]) == DIMENSIONES
     for c in t["tablero"]:
         if c["certeza"] == "sin_dato":
             assert c["valor"] == "Sin dato" and c["solicitud"]["borrador"].startswith("Solicito")
@@ -296,7 +302,7 @@ def test_contrato_del_chatbot(calbuco_sin_red):
     assert {"acuicultura_aprobado", "acuicultura_en_tramite"} <= set(m["encender"])
     assert m["marcar"] and all(c["geojson"]["type"] == "FeatureCollection" for c in m["capas"])
     assert any(p.get("type") == "Feature" for p in m["puntos"])  # lo que se marca va como Feature del chatbot
-    assert [c["dimension"] for c in r["tablero"]][:len(DIMENSIONES)] == DIMENSIONES
+    assert dimensiones(r["tablero"]) == DIMENSIONES
     assert r["promesa_vs_historial"][0]["compromiso_rca"]
     assert all({"dato", "solicitud"} <= set(x) for x in r["no_sabemos"])
     assert r["accion"]["borrador"]  # sin IA, el primer borrador de la lente
@@ -322,7 +328,7 @@ def test_api_preguntar_y_herramientas(calbuco_sin_red):
     p = cliente.get("/api/herramientas/proyectos", params={"lente": "industria", "zona": "Mejillones"}).json()
     assert p["resumen"]["aprobado"] == 388
     i = cliente.get("/api/herramientas/indicadores", params={"lente": "mar", "zona": "Calbuco"}).json()
-    assert len(i["tablero"]) == 7
+    assert dimensiones(i["tablero"]) == DIMENSIONES
     f = cliente.get("/api/herramientas/fiscalizacion", params={"proyecto": "seia:891"}).json()
     assert f["encontrado"]
     assert cliente.get("/api/herramientas/fiscalizacion").status_code == 400
