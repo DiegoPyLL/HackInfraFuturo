@@ -1,0 +1,11 @@
+# Configuración de Paradev para HackInfraFuturo.
+
+[setup]
+# Copia .env (raíz del proyecto, o .env.example) y corre `uv sync`.
+run = ["./.paradev/setup.sh"]
+
+[terminals.chatbot]
+# Chatbot en modo demo, sin llaves, en el primer puerto libre desde 8080.
+run = "./.paradev/chatbot.sh"
+default = true
+
