@@ -7,7 +7,9 @@ from datetime import date
 
 import pytest
 
-from hif.zona import clasificar, contrato, herramientas, investigar, lentes, llm, plan, recolectar
+import httpx
+
+from hif.zona import afectacion, clasificar, contrato, herramientas, investigar, lentes, llm, plan, recolectar
 from hif.zona.tipos import Dato, Lugar
 
 HOY = date(2026, 12, 5)
@@ -21,6 +23,15 @@ def sin_firecrawl(monkeypatch):
     """Con FIRECRAWL_API_KEY en .env, estas pruebas igual no salen a la red (Firecrawl se prueba en test_zona_paginas)."""
     from hif.zona import paginas
     monkeypatch.setattr(paginas, "disponible", lambda: False)
+
+
+@pytest.fixture(autouse=True)
+def sin_open_meteo(monkeypatch):
+    """El viento de la pluma no sale a la red: Open-Meteo «no responde» y se usa el respaldo."""
+    def caido(*_):
+        raise httpx.ConnectError("sin red en las pruebas")
+    monkeypatch.setattr(afectacion, "_open_meteo", caido)
+    afectacion._viento_de_la_hora.cache_clear()
 
 
 # ---------- lentes ----------
@@ -261,8 +272,8 @@ def test_sin_lugar_pregunta_donde(monkeypatch):
 def test_calbuco_de_punta_a_punta(calbuco_sin_red):
     eventos = list(investigar.investigar("¿Cuántas salmoneras nuevas vienen?", "Calbuco", hoy=HOY))
     tipos = [e["evento"] for e in eventos]
-    for esperado in ("clasificacion", "aclaracion", "lugar", "lente", "ficha", "proyectos", "tablero", "promesa",
-                     "acciones", "respuesta", "fin"):
+    for esperado in ("clasificacion", "aclaracion", "lugar", "lente", "ficha", "proyectos", "afectacion", "tablero",
+                     "promesa", "acciones", "respuesta", "fin"):
         assert esperado in tipos, esperado
     assert next(e for e in eventos if e["evento"] == "aclaracion")["bloquea"] is False  # el perfil no detiene
     lente = next(e for e in eventos if e["evento"] == "lente")
@@ -317,6 +328,9 @@ def test_api_preguntar_y_herramientas(calbuco_sin_red):
     assert cliente.get("/api/herramientas/fiscalizacion").status_code == 400
     s = cliente.get("/api/salud").json()
     assert set(s["lentes"]) == {"ciudad", "industria", "mar"} and "trabajo_aqui" in s["perfiles"]
+    a = cliente.get("/api/herramientas/afectacion", params={"lente": "industria", "zona": "Mejillones"}).json()
+    assert a["conteo"]["hoy"] > 0 and a["viento"]["certeza"] == "sin_dato" and a["aire"]["estaciones"]
+    assert cliente.get("/api/herramientas/afectacion").status_code == 400
 
 
 def test_texto_del_contrato_no_repite_el_titular():
@@ -324,3 +338,90 @@ def test_texto_del_contrato_no_repite_el_titular():
     r = {"disponible": True, "respuesta": "SUBPESCA registra 223 concesiones.",
          "puntos": [punto, {"texto": "Hay 27 solicitudes en trámite.", "citas": []}]}
     assert contrato._texto(r) == "**SUBPESCA registra 223 concesiones.**\n\n• Hay 27 solicitudes en trámite."
+
+
+# ---------- afectación: fuentes de la pluma, viento y estaciones (#45) ----------
+
+@pytest.mark.parametrize("props, clave", [
+    ({"tipo": "proyecto_seia", "tipologia": "c", "nombre": "Central Kelar"}, "central"),
+    ({"tipo": "proyecto_seia", "tipologia": "c", "nombre": "Parque Fotovoltaico Sol del Norte"}, None),  # sin chimenea
+    ({"tipo": "proyecto_seia", "tipologia": "ñ5", "nombre": "Almacenamiento de nitrato"}, "peligrosas"),
+    ({"tipo": "proyecto_seia", "tipologia": "n2", "nombre": "Centro de cultivo"}, None),  # «ñ» no es «n»
+    ({"tipo": "proyecto_seia", "tipologia": "b1", "nombre": "Línea de transmisión"}, None),
+    ({"tipo": "unidad_sma", "categoria": "Energía", "subcategoria": "Central termoeléctrica",
+      "nombre": "CENTRAL TERMOELÉCTRICA HORNITOS"}, "central"),
+    ({"tipo": "unidad_sma", "categoria": "Pesca y Acuicultura",
+      "subcategoria": "Elaboración y procesado de recursos hidrobiológicos", "nombre": "CORPESCA MEJILLONES"}, "fabrica"),
+    ({"tipo": "unidad_sma", "categoria": "Minería", "subcategoria": "Prospecciones y exploraciones",
+      "nombre": "PROSPECCION MINERA NAGUAYAN"}, None),
+    ({"tipo": "unidad_sma", "categoria": "Monitoreo de Calidad Ambiental", "subcategoria": "Estación de monitoreo",
+      "nombre": "ESTACIONES DE CALIDAD DEL AIRE"}, None),
+])
+def test_preset_de_emision_por_tipologia(props, clave):
+    preset = afectacion.preset_de(props)
+    assert (preset["clave"] if preset else None) == clave
+
+
+def test_fuentes_de_mejillones_por_escenario():
+    f = afectacion.fuentes("mejillones", *MEJILLONES)
+    assert f["conteo"] == {"hoy": 31, "aprobado": 62, "en_tramite": 62}
+    assert f["sin_ubicacion"]["en_tramite"] == 7  # en trámite no tiene coordenadas: se cuenta, no se simula
+    nombres = " ".join(s["nombre"].lower() for s in f["fuentes"])
+    assert "kelar" in nombres and "cochrane" in nombres
+    for s in f["fuentes"]:
+        i = s["intensidad"]
+        assert 0 <= i["hoy"] <= i["aprobado"] <= i["en_tramite"]  # acumulado
+        assert s["certeza"] == "aproximado" and s["escenario"] in afectacion.ESCENARIOS
+        assert s["altura_m"] > 0 and s["fundamento"]
+    assert len({(s["lat"], s["lon"]) for s in f["fuentes"]}) == len(f["fuentes"])  # una por chimenea
+
+
+def test_leer_viento_de_open_meteo():
+    from datetime import datetime
+    datos = {"hourly": {"time": ["2026-12-05T21:00", "2026-12-05T22:00", "2026-12-05T23:00"],
+                        "wind_speed_10m": [4.1, 4.7, None], "wind_direction_10m": [200, 196, 190]}}
+    v = afectacion.leer_viento(datos, datetime(2026, 12, 5, 22, 30))
+    assert [h["vel_ms"] for h in v["horas"]] == [4.1, 4.7]  # la hora sin dato no entra
+    assert v["ahora"] == 1 and v["certeza"] == "aproximado" and v["fuente"].startswith("Open-Meteo")
+
+
+def test_viento_sin_red_usa_respaldo_rotulado():
+    v = afectacion.viento(*MEJILLONES)
+    assert v["certeza"] == "sin_dato" and len(v["horas"]) == 1 and "solo para ilustrar" in v["nota"]
+
+
+def test_estaciones_sinca_de_mejillones():
+    a = afectacion.estaciones_aire("mejillones")
+    assert len(a["estaciones"]) == 4 and a["certeza"] == "oficial" and a["fecha"]
+    assert {"parametro": "SO₂", "hasta": "2008-12-31"} in a["dejaron_de_medirse"]
+    no2 = [p for e in a["estaciones"] for p in e["parametros"] if p["parametro"] == "NO₂" and p["vigente"]]
+    assert no2 and all(0 < p["razon_norma"] < 1 for p in no2)
+    assert afectacion.estaciones_aire("") is None
+
+
+def test_tablero_aire_usa_las_estaciones_sinca():
+    mejillones = herramientas.indicadores("industria", "Mejillones")["tablero"][0]
+    assert mejillones["certeza"] == "oficial" and mejillones["fuente"].startswith("SINCA")
+    assert "4 estaciones SINCA" in mejillones["valor"] and "SO₂ (último dato en 2008)" in mejillones["valor"]
+    calbuco = herramientas.indicadores("mar", "Calbuco")["tablero"][0]
+    assert "Ninguna estación SINCA en Calbuco" in calbuco["valor"]
+    assert herramientas.indicadores("ciudad", "Buin")["tablero"][0]["certeza"] == "sin_dato"
+
+
+def test_afectacion_sin_precarga_no_pide_viento(monkeypatch):
+    monkeypatch.setattr(afectacion, "viento", lambda *_: pytest.fail("no debía pedir el viento"))
+    a = afectacion.afectacion("ciudad", -33.45, -70.69)
+    assert a["fuentes"] == [] and a["viento"] is None and a["aire"] is None
+
+
+def test_config_del_mapa_solo_entrega_llaves_de_navegador(monkeypatch):
+    from hif.zona import api
+    monkeypatch.delenv("GOOGLE_MAPS_BROWSER_KEY", raising=False)
+    monkeypatch.delenv("CESIUM_ION_TOKEN", raising=False)
+    monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "llave-de-servidor")
+    assert api.configuracion_mapa() == {"proveedor": "osm", "google_key": None, "cesium_token": None}
+    monkeypatch.setenv("CESIUM_ION_TOKEN", "token-ion")
+    c = api.configuracion_mapa()
+    assert c["proveedor"] == "ion" and "llave-de-servidor" not in str(c)
+    monkeypatch.setenv("GOOGLE_MAPS_BROWSER_KEY", "llave-navegador")
+    assert api.configuracion_mapa()["proveedor"] == "google3d"

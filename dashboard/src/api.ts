@@ -1,7 +1,14 @@
-import type { Consulta, Evento, Salud } from "./tipos";
+import type { Consulta, Evento, MapaConfig, Salud } from "./tipos";
 
 export async function salud(): Promise<Salud> {
   const r = await fetch("/api/salud");
+  if (!r.ok) throw new Error(`La API respondió ${r.status}`);
+  return r.json();
+}
+
+/** Qué globo usar: Google 3D, Cesium ion u OSM (solo llaves de navegador). */
+export async function mapaConfig(): Promise<MapaConfig> {
+  const r = await fetch("/api/mapa/config");
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
   return r.json();
 }
