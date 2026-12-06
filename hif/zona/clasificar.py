@@ -18,13 +18,16 @@ PROMPT = Path(__file__).resolve().parents[2] / "prompts" / "zona" / "clasificar.
 
 _REGLAS = (
     ("fuera_de_alcance", r"precio|plusvalia|cuanto vale|cuanto cuesta mi casa|tasacion|por quien votar|ignora (las|tus)"),
-    ("riesgos_y_alertas", r"inund|incendio|relave|vertedero|quema|basural|contamin|aluvi|riesgo|seguro|derrame|humo"),
+    ("riesgos_y_alertas", r"inund|incendio|relave|vertedero|quema|basural|contamin|aluvi|riesgo|seguro|derrame|humo|"
+                          r"tsunami|maremoto|volcan|remocion|quebrada|delincu|delito|robo|asalto|seguridad"),
     ("participacion", r"opinar|consulta publica|participa|audiencia|observacion|imagen objetivo"),
     ("legalidad_y_reclamo", r"legal|reclam|denunci|ilegal|demand|paraliz"),
     ("patrimonio", r"patrimon|monumento|zona tipica|conservacion historica"),
     ("tramite", r"certificado|\bcip\b|tramite|recepcion|como pido|solicitar permiso"),
     ("que_se_puede_construir", r"cuantos pisos|se puede construir|puedo construir|altura|densidad|uso de suelo"),
-    ("impacto_entorno", r"trafico|sombra|ruido|colegio|consultorio|area verde|plaza|congestion|transporte"),
+    ("impacto_entorno", r"trafico|sombra|ruido|colegio|consultorio|area verde|plaza|congestion|transporte|escuela|"
+                        r"jardin infantil|hospital|cesfam|posta|comisaria|carabineros|internet|wifi|starlink|satelital|"
+                        r"alcantarillado|agua potable|luz|luminica|calidad de vida|parque|zonas? verdes?"),
     ("que_viene", r"van a construir|construccion|proyecto|edificio|futuro|nuevo|viene|inmobiliari"),
 )
 

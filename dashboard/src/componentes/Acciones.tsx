@@ -1,4 +1,4 @@
-import type { AccionLente, Aclaracion } from "../tipos";
+import type { AccionLente, Aclaracion, DocumentoPredio } from "../tipos";
 import { Borrador } from "./comun";
 
 /** «¿A quién le pregunto?»: borradores por lente. Nunca se envían solos: la persona los revisa y los manda. */
@@ -14,12 +14,29 @@ export function AccionesVista({ items }: { items: AccionLente[] }) {
           <li key={a.titulo}>
             <details>
               <summary><strong>{a.titulo}</strong><small>{a.canal} · {a.destinatario}</small></summary>
-              <Borrador texto={a.borrador} url={a.url} />
+              {a.documentos?.length ? <Checklist docs={a.documentos} /> : <Borrador texto={a.borrador} url={a.url} />}
             </details>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+/** Lo que revisa un estudio de títulos antes de comprar o construir: cada documento con quién lo emite y para qué. */
+function Checklist({ docs }: { docs: DocumentoPredio[] }) {
+  return (
+    <ul className="checklist">
+      {docs.map((d) => (
+        <li key={d.nombre}>
+          <label>
+            <input type="checkbox" />{" "}
+            <strong>{d.url ? <a href={d.url} target="_blank" rel="noreferrer">{d.nombre}</a> : d.nombre}</strong>
+          </label>
+          <small>{d.donde}: {d.para_que}</small>
+        </li>
+      ))}
+    </ul>
   );
 }
 
