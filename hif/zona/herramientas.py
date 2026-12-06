@@ -5,6 +5,8 @@
 - `indicadores(lente, zona)`: el tablero de calidad de vida (Aire · Agua · Verde y ecosistema · Servicios · Trabajo ·
   Fiscalización · Riesgos) y los escenarios: hoy, con lo aprobado y con lo que está en trámite.
 - `fiscalizacion(proyecto)`: lo que prometió (su RCA) frente a lo que muestra la SMA (fiscalizaciones y sanciones).
+- `imagen_satelital(proyecto, zona)`: Sentinel-2 antes y después del sitio de la lente (capa Cielo, #39), con un índice
+  de cambio. Es inferencia satelital, indicativa: va aparte de los datos oficiales y no entra en las citas.
 
 Leen `data/lentes/<lugar>/` (SEIA, SMA, SUBPESCA y MMA, precargados) y, en la ciudad, los permisos del INE en vivo.
 Cada número trae fuente y fecha. Lo que falta dice «sin dato» y cómo pedirlo; nunca «no hay» ni «sin riesgo».
@@ -349,6 +351,34 @@ def _aire(slug: str, comuna: str) -> dict[str, Any]:
                   nota=a["advertencia"])
 
 
+def _data_centers(slug: str, comuna: str, fecha: str) -> list[dict[str, Any]]:
+    """#79: escasez hídrica decretada (DGA) y ruido (DS 38/2011) si la precarga tiene data centers; si no, nada."""
+    dc = _leer(slug, "data_centers.json") if slug else None
+    if not dc:
+        return []
+    from hif.lentes import datacenters
+    e = dc.get("escasez")
+    if e:
+        ultimo = max(e["decretos"], key=lambda d: d["caducidad"]) if e["decretos"] else None
+        valor = (f"{len(e['decretos'])} decretos de escasez hídrica nombran a {comuna} ({e['periodo']}); "
+                 + ("hay uno vigente." if e["vigente"] else
+                    f"ninguno vigente al {e['consultado']}" + (f" (el último caducó el {ultimo['caducidad']})." if ultimo
+                                                                else ".")))
+        agua = _celda("agua", "Escasez hídrica decretada (data centers)", valor, fuente=e["fuente"],
+                      url=datacenters.URL_ESCASEZ, fecha=e["consultado"], responsable="Dirección General de Aguas",
+                      nota="El consumo de agua de cada data center está en su expediente, no en datos abiertos.")
+    else:
+        agua = _celda("agua", "Escasez hídrica decretada (data centers)", nota="No se pudo leer la planilla de la DGA.",
+                      solicitud=_solicitud("Dirección General de Aguas (DGA)",
+                                           f"los decretos de escasez hídrica vigentes que incluyan a {comuna}."))
+    ruido = _celda("fiscalizacion", "Ruido de data centers (DS 38/2011)", estandar=datacenters.RUIDO["que_dice"],
+                   nota="La SMA no publica en datos abiertos la materia de cada fiscalización.",
+                   solicitud=_solicitud("Superintendencia del Medio Ambiente (SMA)",
+                                        f"las fiscalizaciones, mediciones de ruido según el DS 38/2011 y denuncias de "
+                                        f"las unidades fiscalizables de data centers de {comuna}."))
+    return [agua, ruido]
+
+
 def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: float | None = None,
                 datos: list[Dato] | None = None, proyectos: dict[str, Any] | None = None) -> dict[str, Any]:
     """Tablero común de calidad de vida y escenarios. `zona`: comuna o slug de `data/lentes/`."""
@@ -423,6 +453,7 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
                                                                               f"procedimientos sancionatorios de "
                                                                               f"unidades ubicadas en {comuna}.")))
     tablero.append(_riesgos(datos))
+    tablero += _data_centers(slug, comuna, fecha)
     return {"lente": lente, "zona": comuna, "precarga": slug, "tablero": tablero,
             "escenarios": escenarios(lente, slug, datos, proyectos)}
 
@@ -557,6 +588,50 @@ def fiscalizacion(proyecto: str, zona: str = "") -> dict[str, Any]:
             "no_sabemos": [{"dato": f"El proyecto «{proyecto}»",
                             "solicitud": "No está en las comunas precargadas. Búscalo en el SEIA "
                                          "(seia.sea.gob.cl) y en SNIFA (snifa.sma.gob.cl)."}]}
+
+
+# ---------- imagen_satelital: capa Cielo (#39) ----------
+
+def imagen_satelital(proyecto: str = "", zona: str = "", *, en_vivo: bool = True) -> dict[str, Any]:
+    """Sentinel-2 antes y después del sitio de la lente, con el índice de cambio. Inferencia satelital, indicativa.
+
+    `proyecto`: id SEIA («seia:2131976603» o solo el número), nombre, lugar o lente; si falta, se usa `zona` (la
+    comuna precargada). Lee la caché de data/lentes/<lugar>/cielo/; con `en_vivo` consulta Earth Search si falta.
+    """
+    from hif.lentes import cielo
+    consulta = re.sub(r"^(seia|sma):", "", str(proyecto or "").strip())
+    if not consulta and zona:
+        consulta = (_zona(zona) or {}).get("slug") or zona
+    return cielo.imagen_satelital(consulta, en_vivo=en_vivo)
+
+
+def capa_cielo(r: dict[str, Any] | None) -> dict[str, Any] | None:
+    """La imagen satelital como capa del mapa, con la misma forma que las otras (geojson con el área del sitio) más
+    `imagenes` (antes y después, con su URL) y `limites` ([[sur, oeste], [norte, este]]) para superponerlas.
+
+    Va apagada (`visible: False`): es inferencia satelital, indicativa, y una imagen encima tapa los proyectos.
+    """
+    if not r or r.get("estado") != "listo" or not r.get("poligono"):
+        return None
+    from hif.lentes import cielo
+    p = r.get("proyecto") or {}
+    feature = _feature(r["poligono"], id=f"cielo:{r['lugar']}", nombre=p.get("nombre"), tipo="sitio_satelital",
+                       estado="indicativo", certeza=r.get("certeza_poligono") or "≈", fuente=cielo.FUENTE["producto"],
+                       url=cielo.FUENTE["url"], fecha=(r.get("despues") or {}).get("fecha"),
+                       origen=r.get("origen_poligono"), lectura=r.get("lectura"))
+    base = {"fuente": cielo.FUENTE["producto"], "url": cielo.FUENTE["url"], "responsable": cielo.FUENTE["organismo"]}
+    capa = _capa("cielo", "Imagen satelital antes y después (inferencia satelital, indicativa)", "imagen_satelital",
+                 base, (r.get("despues") or {}).get("fecha") or "", [feature], visible=False, certeza="indicativo",
+                 nota=r.get("lectura") or "")
+    capa.update({
+        "tipo_dato": r.get("tipo_dato"),
+        "imagenes": {m: {k: (r.get(m) or {}).get(k) for k in ("fecha", "url", "imagen", "escena", "stac")}
+                     for m in ("antes", "despues")},
+        "limites": r.get("limites_imagen"),
+        "atribucion": r.get("atribucion"),
+        "advertencias": r.get("advertencias") or [],
+    })
+    return capa
 
 
 def promesa_vs_historial(slug: str, lat: float | None = None, lon: float | None = None, radio_m: int = 0,

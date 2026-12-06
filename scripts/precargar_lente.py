@@ -7,7 +7,7 @@
 Baja los CSV de la SMA a data/cache/sma/ (una vez, ~38 MB; `--sma-dir` usa otros ya bajados) y consulta el
 buscador del SEIA (`--seia-json` reutiliza un volcado). Escribe en data/lentes/<slug>/:
 seia_proyectos.json, sma_unidades.json, proyectos.geojson (certeza ✔/≈), aire.json (SINCA), censo.json
-(INE), relaves.json (SERNAGEOMIN), agua.json (DGA),
+(INE), relaves.json (SERNAGEOMIN), agua.json (DGA), data_centers.json (#79, si el SEIA registra data centers),
 resumen.json, fuentes.json
 y demo.json (las 3 preguntas de la demo, precalculadas).
 """
@@ -47,6 +47,7 @@ def main() -> int:
     p.add_argument("--dga-region", help="región de la planilla DGA (II, X, XIII…; por defecto según la comuna)")
     p.add_argument("--dga-dir", type=Path, default=RAIZ / "data" / "cache" / "dga",
                    help="carpeta para las planillas de la DGA (se bajan una vez por región)")
+    p.add_argument("--sin-data-centers", action="store_true", help="no buscar data centers ni decretos de escasez (#79)")
     p.add_argument("--censo-dir", type=Path, default=RAIZ / "data" / "cache" / "censo",
                    help="carpeta para los tabulados D1 y V1 del Censo 2024 (se bajan una vez)")
     args = p.parse_args()
@@ -104,6 +105,11 @@ def main() -> int:
                   f"{len(r['desaladoras_seia'])} desaladoras en el SEIA")
         else:
             print("DGA: falta --dga-region para esta comuna")
+    if not args.sin_data_centers:
+        r = precarga.escribir_data_centers(destino, args.comuna, args.dga_dir)
+        if r:
+            print(f"Data centers: {r['proyectos']} en el SEIA ({r['aprobados']} aprobados, {r['con_unidad_sma']} con "
+                  f"unidad SMA) · escasez hídrica {r['periodo_escasez'] or 'sin decretos'}, vigente: {r['escasez_vigente']}")
     r = snifa.enriquecer(destino)  # detalle de las fichas SNIFA ya leídas (scripts/precargar_snifa.py), sin red
     if r:
         print(f"SNIFA: {r['hechos']} hechos en {r['fichas']} procedimientos · {r['por_clasificacion']} "

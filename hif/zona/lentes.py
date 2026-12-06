@@ -27,9 +27,14 @@ LENTES = {
 }
 
 # Lente de cada precarga de la demo (#34, #35, #36).
-LENTE_DE_PRECARGA = {"estacion-central": "ciudad", "mejillones": "industria", "calbuco": "mar"}
+LENTE_DE_PRECARGA = {"estacion-central": "ciudad", "mejillones": "industria", "calbuco": "mar", "colina": "industria"}
+
+# Data centers (#79): van a la lente industria y, si la pregunta no dice dónde, al territorio precargado con data centers.
+# «servidores públicos» no cuenta: es otra cosa.
+DATA_CENTER = r"data ?cent(er|re)s?|datacenters?|centros? de (almacenamiento de )?datos|\bservidores\b(?! public)"
 
 _REGLAS = (
+    ("industria", DATA_CENTER),
     ("mar", r"salmon|acuicult|caleta|\bpesca|pescador|marea roja|\bmar\b|\bbahia|borde costero|concesion(es)? marina|"
             r"centros? de cultivo|chorito|mitilicult|\bmoluscos?\b"),
     ("industria", r"\bminer|\bmina\b|relave|termoelectric|\bpuerto|portuari|industri|\bplantas? (de|industrial)|hidrogeno|"
@@ -53,6 +58,15 @@ def precargas() -> dict[str, dict[str, Any]]:
         salida[s] = {"slug": s, "comuna": r.get("comuna") or s, "centroide": r.get("centroide"),
                      "lente": LENTE_DE_PRECARGA.get(s, "ciudad"), "generado": r.get("generado", "")}
     return salida
+
+
+def es_data_center(pregunta: str) -> bool:
+    return bool(re.search(DATA_CENTER, _sin_tildes(pregunta)))
+
+
+def precarga_data_centers() -> dict[str, Any] | None:
+    """La precarga con data centers (data_centers.json), para las preguntas que no dicen dónde."""
+    return next((p for s, p in precargas().items() if (DATOS / s / "data_centers.json").is_file()), None)
 
 
 def precarga_para(comuna: str = "", lat: float | None = None, lon: float | None = None) -> dict[str, Any] | None:

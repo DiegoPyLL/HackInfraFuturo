@@ -80,4 +80,8 @@ def clasificar(pregunta: str, lugar: str = "", perfil: str = "", uso: llm.Uso | 
         c.lente = lente
     if lugar.strip():
         c.lugar = lugar.strip()  # lo que escribió la persona manda: el modelo solo lo completa si faltaba
+    if lentes.es_data_center(pregunta):  # #79: lente industria y, sin lugar, el territorio con data centers
+        c.lente = lente if lente in LENTES else "industria"
+        if not c.lugar and (p := lentes.precarga_data_centers()):
+            c.lugar = p["comuna"]
     return c

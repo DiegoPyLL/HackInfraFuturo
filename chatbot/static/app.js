@@ -22,6 +22,8 @@ const conversacion = $("#conversacion");
 const dock = $("#form-dock");
 const botonNuevo = $("#nueva");
 let enviando = false;
+// Lente de la última respuesta con mapa: en --demo, una pregunta que no nombra la comuna sigue en esa lente.
+let ultimaLente = null;
 
 // ---------- placeholder que rota en la portada ----------
 (() => {
@@ -145,7 +147,8 @@ function mostrarEnMapa(mapa, { enfocar = false } = {}) {
   for (const [slug, l] of Object.entries(lentes)) {
     botonesLente.append(el("button", {
       type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
-      onclick: () => mostrarEnMapa({ lente: slug, etiqueta: l.titulo }),
+      // Elegir un lugar en el mapa también decide la lente de la próxima pregunta que no nombre la comuna.
+      onclick: () => { ultimaLente = slug; mostrarEnMapa({ lente: slug, etiqueta: l.titulo }); },
     }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
   }
   // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
@@ -294,12 +297,16 @@ async function enviar(pregunta, perfil) {
   bajar();
   try {
     const res = await fetch("/api/preguntar", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, perfil }),
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pregunta, perfil, lente: ultimaLente }),
     });
     const datos = await res.json().catch(() => ({}));
     parar();
     if (!res.ok) pintarError(msg, datos.error || "No pudimos responder ahora.");
-    else pintarRespuesta(msg, datos);
+    else {
+      if (datos.mapa?.lente) ultimaLente = datos.mapa.lente;
+      pintarRespuesta(msg, datos);
+    }
   } catch {
     parar();
     pintarError(msg, "No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.");

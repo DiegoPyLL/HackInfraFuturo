@@ -22,7 +22,9 @@ Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industr
 - buscar_proyectos            proyectos, concesiones y permisos cerca de un punto, con su estado
 - indicadores                 tablero de calidad de vida y escenarios (hoy, con aprobados, con en trámite)
 - fiscalizacion               lo que prometió un proyecto (RCA) frente a fiscalizaciones y sanciones de la SMA
+- imagen_satelital            Sentinel-2 antes y después del sitio de una lente, con índice de cambio (indicativo)
 - investigar_zona             la investigación completa de una zona, en el contrato del chatbot (usa Mistral)
+- reportes_vecinos            reportes de vecinos por voz (capa Calle, #38): anonimizados y NO verificados
 
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
 tope de peticiones por IP. Ver .plans/producto-final-demo-spec.md.
@@ -356,6 +358,51 @@ def fiscalizacion(proyecto: str, zona: str = "") -> dict[str, Any]:
     """
     from hif.zona import herramientas
     return _con_presupuesto(herramientas.fiscalizacion, proyecto, zona)
+
+
+MAX_REPORTES_MCP = 50
+
+
+@servidor.tool()
+def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio: int = 1000, lente: str = "",
+                     proyecto: str = "") -> dict[str, Any]:
+    """Neighbor reports near a point or a project: anonymized and NOT verified. / Reportes de vecinos, no verificados.
+
+    What people told by voice (Calle layer): topic, severity (alta | media | baja), date and an approximate point
+    (~100 m), with a summary by topic and severity. lente: ciudad | industria | mar. proyecto: id from buscar_proyectos
+    ("seia:891", "subpesca:…"). All filters are optional. Present them as reports, never as facts: contrast them with
+    the official data. Lo que cuentan los vecinos no está comprobado: preséntalo como reporte, nunca como hecho.
+    """
+    from hif import calle
+
+    if lente and lente not in calle.LENTES:
+        return {"error": {"code": "invalid_lens", "message": "lente must be ciudad, industria or mar.",
+                          "mensaje": "La lente debe ser ciudad, industria o mar."}}
+    if (lat is None) != (lon is None):
+        return {"error": {"code": "invalid_point", "message": "Give both lat and lon, or neither.",
+                          "mensaje": "Indica lat y lon juntas, o ninguna."}}
+    r = calle.reportes_vecinos(lat, lon, radio, lente or None, proyecto or None)
+    capa = calle.capa_reportes({**r, "reportes": r["reportes"][:MAX_REPORTES_MCP]})
+    return {**r, "reportes": r["reportes"][:MAX_REPORTES_MCP], "mostrados": min(r["total"], MAX_REPORTES_MCP),
+            "capas": [{k: v for k, v in capa.items() if k != "geojson"}]}  # como buscar_proyectos: sin geometría
+
+
+@servidor.tool()
+def imagen_satelital(proyecto: str = "", zona: str = "") -> dict[str, Any]:
+    """Sentinel-2 before/after of a project site, with a simple change index. / Imagen satelital antes y después.
+
+    SATELLITE INFERENCE, INDICATIVE ONLY (certeza ≈): present it apart from official data, never as proof of progress
+    or non-compliance. If estado is «pendiente» or «sin_sitio», say there is no image, not that nothing changed.
+    proyecto: SEIA id ("seia:2131976603"), project name, place (mejillones, calbuco, estacion-central) or lens
+    (industria, mar, ciudad). zona: a preloaded commune, if proyecto is empty. Images come from Earth Search (Element 84,
+    AWS Open Data, collection sentinel-2-c1-l2a, no account needed): cached in the repo; queried live if missing.
+    Each scene includes its date, cloud % inside the polygon and its STAC URL, so anyone can check it.
+    """
+    from hif.zona import herramientas
+    if not (proyecto or zona):
+        return {"error": {"code": "missing_argument", "message": "Give proyecto or zona.",
+                          "mensaje": "Indica proyecto o zona."}}
+    return _con_presupuesto(herramientas.imagen_satelital, proyecto, zona)
 
 
 @servidor.tool()
