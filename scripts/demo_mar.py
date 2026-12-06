@@ -14,6 +14,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from hif.lentes import snifa
+from hif.lentes.demo import ADJETIVO, _corto, _lista  # mismos textos que «¿cumplen lo que prometieron?» de demo.json
 from hif.lentes.sma import estado_llano as estado  # estados de la SMA en castellano llano, compartidos con demo.json
 from redactar_solicitud_sernapesca import ID_ACCION, PERSONA, POR_QUE, _titulo, titular  # mismo directorio scripts/
 
@@ -78,15 +80,42 @@ def pregunta_fondo(areas: list, acciones: list) -> dict:
             "fuentes": ["sernapesca", "mma_ide", "subpesca"]}
 
 
-def pregunta_sanciones(conc: list) -> dict:
+def _detalle_snifa(url: str, fichas: dict) -> dict:
+    """Hechos de la ficha SNIFA del procedimiento (sancionatorios_snifa.json, scripts/precargar_snifa.py), si está."""
+    f = fichas.get(snifa.id_ficha(url or "") or "")
+    if not f:
+        return {}
+    return {"hechos": f["hechos"], "gravedad_max": snifa.gravedad_max(f["hechos"]), "titular_sma": f["titular"],
+            "estado_pago": f["estado_pago"], "snifa_leido": f["leido"]}
+
+
+def _principal(hechos: list[dict]) -> dict:
+    """El hecho más grave y, a igual gravedad, el que incumple una RCA."""
+    return max(hechos, key=lambda h: (snifa.GRAVEDAD.get(h["clasificacion"], 0), bool(snifa.infringe_rca(h))))
+
+
+def _gravedad_y_rca(h: dict) -> str:
+    rcas = snifa.infringe_rca(h)
+    numeros = [r.removeprefix("RCA ") for r in rcas]
+    partes = [ADJETIVO[h["clasificacion"]][0]] if h["clasificacion"] in ADJETIVO else []
+    if rcas:
+        partes.append(f"incumple la {rcas[0]}" if len(rcas) == 1 else f"incumple las RCA {_lista(numeros)}")
+    return ", ".join(partes)
+
+
+def pregunta_sanciones(conc: list, fichas: dict | None = None) -> dict:
+    fichas = fichas or {}
     casos = []
     for f in conc:
         p = f["properties"]
         for s in p.get("sma_sancionatorios", []):
             casos.append({"codigo": p.get("N_CODIGOCENTRO"), "titular": titular(p.get("TITULAR")),
                           "ubicacion": _titulo(p.get("TOPONIMIO") or ""), "expediente": s["expediente"],
-                          "estado": s["estado"], "multa_uta": s["multa_uta"], "url": s["url"]})
-    casos.sort(key=lambda c: -(c["multa_uta"] or 0))
+                          "estado": s["estado"], "multa_uta": s["multa_uta"], "url": s["url"],
+                          **_detalle_snifa(s["url"], fichas)})
+    # a igual multa (casi siempre ninguna), primero el más grave según la ficha SNIFA
+    casos.sort(key=lambda c: (-(c["multa_uta"] or 0), -snifa.GRAVEDAD.get(c.get("gravedad_max", ""), 0)))
+    con_hechos = [c for c in casos if c.get("hechos")]
     if not casos:
         texto = "La SMA no registra procedimientos sancionatorios contra los centros de acuicultura de esta lente."
     else:
@@ -94,15 +123,38 @@ def pregunta_sanciones(conc: list) -> dict:
         texto = (f"Sí. La SMA tiene {len(casos)} procedimientos sancionatorios contra centros de acuicultura de la "
                  f"comuna, identificados por su código de centro. ")
         if mayor["multa_uta"]:
+            pagada = ", ya pagada" if mayor.get("estado_pago") == "Pagada" else ""
             texto += (f"El mayor: {mayor['titular']}, centro {mayor['codigo']} ({mayor['ubicacion']}), expediente "
                       f"{mayor['expediente']}, {estado(mayor['estado'])}, con una multa de {_miles(mayor['multa_uta'])} "
-                      f"UTA (unidades tributarias anuales). ")
-        otros = "; ".join(f"{c['titular']} ({c['expediente']}, {estado(c['estado'])})" for c in casos[1:4])
+                      f"UTA (unidades tributarias anuales){pagada}. ")
+            if mayor.get("hechos"):
+                h = _principal(mayor["hechos"])
+                texto += f"Qué incumplió, según la ficha de SNIFA: «{_corto(h['hecho'])}» ({_gravedad_y_rca(h)}). "
+                sma_ = mayor.get("titular_sma")
+                if sma_ and sma_ != snifa.PERSONA and mayor["titular"] != PERSONA and sma_ != mayor["titular"]:
+                    texto += (f"La SMA lo sancionó a nombre de {sma_}; la concesión figura a nombre de "
+                              f"{mayor['titular']}. ")
+
+        def _otro(c: dict) -> str:
+            extra = _gravedad_y_rca(_principal(c["hechos"])) if c.get("hechos") else ""
+            # la gravedad antes del estado, que en castellano llano ya trae comas («terminado: …, sin multa»)
+            return f"{c['titular']} ({c['expediente']}{', ' + extra if extra else ''} · {estado(c['estado'])})"
+
+        otros = "; ".join(_otro(c) for c in casos[1:4])
         if otros:
             texto += f"Otros: {otros}. "
-        texto += "Fuente: SMA, SNIFA datos abiertos."
+        if con_hechos:
+            hechos = [h for c in con_hechos for h in c["hechos"]]
+            n = Counter(h["clasificacion"] for h in hechos)
+            partes = [f"{n[g]} {ADJETIVO[g][n[g] != 1]}" for g in ("gravísima", "grave", "leve") if n[g]]
+            rca = sum(1 for h in hechos if snifa.infringe_rca(h))
+            texto += (f"En esos procedimientos, la SMA consideró {len(hechos)} hechos ({_lista(partes)})"
+                      + (f"; {rca} incumplen una RCA, es decir, lo que el centro se comprometió a hacer cuando se "
+                         "aprobó. " if rca else ". "))
+        texto += "Fuente: SMA, SNIFA datos abiertos" + (" y fichas de cada procedimiento." if con_hechos else ".")
     return {"pregunta": "¿Alguna ha sido sancionada?", "texto": texto.strip(), "casos": casos,
-            "mapa": "concesiones_acuicultura.geojson (las que tienen sma_sancionatorios)", "fuentes": ["sma", "subpesca"]}
+            "mapa": "concesiones_acuicultura.geojson (las que tienen sma_sancionatorios)",
+            "fuentes": ["sma", "subpesca"] + (["snifa_fichas"] if con_hechos else [])}
 
 
 def main() -> None:
@@ -116,9 +168,10 @@ def main() -> None:
     sol = _leer(carpeta, "solicitudes_acuicultura.geojson") or []
     areas = _leer(carpeta, "areas_protegidas.geojson") or []
     acciones = _leer(carpeta, "acciones.json") or []
+    fichas = _leer(carpeta, snifa.ARCHIVO) or {}  # hechos de las fichas SNIFA (scripts/precargar_snifa.py), si están
     comuna = _titulo(conc[0]["properties"].get("COMUNA") or args.slug)
 
-    demo = [pregunta_cuantas(comuna, conc, sol), pregunta_fondo(areas, acciones), pregunta_sanciones(conc)]
+    demo = [pregunta_cuantas(comuna, conc, sol), pregunta_fondo(areas, acciones), pregunta_sanciones(conc, fichas)]
     (carpeta / "demo_mar.json").write_text(json.dumps(demo, ensure_ascii=False, indent=1), encoding="utf-8")
     for q in demo:
         print(f"  {q['pregunta']}\n    {q['texto']}\n")
