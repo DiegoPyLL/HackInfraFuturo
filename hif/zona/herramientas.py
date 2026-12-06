@@ -349,6 +349,34 @@ def _aire(slug: str, comuna: str) -> dict[str, Any]:
                   nota=a["advertencia"])
 
 
+def _data_centers(slug: str, comuna: str, fecha: str) -> list[dict[str, Any]]:
+    """#79: escasez hídrica decretada (DGA) y ruido (DS 38/2011) si la precarga tiene data centers; si no, nada."""
+    dc = _leer(slug, "data_centers.json") if slug else None
+    if not dc:
+        return []
+    from hif.lentes import datacenters
+    e = dc.get("escasez")
+    if e:
+        ultimo = max(e["decretos"], key=lambda d: d["caducidad"]) if e["decretos"] else None
+        valor = (f"{len(e['decretos'])} decretos de escasez hídrica nombran a {comuna} ({e['periodo']}); "
+                 + ("hay uno vigente." if e["vigente"] else
+                    f"ninguno vigente al {e['consultado']}" + (f" (el último caducó el {ultimo['caducidad']})." if ultimo
+                                                                else ".")))
+        agua = _celda("agua", "Escasez hídrica decretada (data centers)", valor, fuente=e["fuente"],
+                      url=datacenters.URL_ESCASEZ, fecha=e["consultado"], responsable="Dirección General de Aguas",
+                      nota="El consumo de agua de cada data center está en su expediente, no en datos abiertos.")
+    else:
+        agua = _celda("agua", "Escasez hídrica decretada (data centers)", nota="No se pudo leer la planilla de la DGA.",
+                      solicitud=_solicitud("Dirección General de Aguas (DGA)",
+                                           f"los decretos de escasez hídrica vigentes que incluyan a {comuna}."))
+    ruido = _celda("fiscalizacion", "Ruido de data centers (DS 38/2011)", estandar=datacenters.RUIDO["que_dice"],
+                   nota="La SMA no publica en datos abiertos la materia de cada fiscalización.",
+                   solicitud=_solicitud("Superintendencia del Medio Ambiente (SMA)",
+                                        f"las fiscalizaciones, mediciones de ruido según el DS 38/2011 y denuncias de "
+                                        f"las unidades fiscalizables de data centers de {comuna}."))
+    return [agua, ruido]
+
+
 def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: float | None = None,
                 datos: list[Dato] | None = None, proyectos: dict[str, Any] | None = None) -> dict[str, Any]:
     """Tablero común de calidad de vida y escenarios. `zona`: comuna o slug de `data/lentes/`."""
@@ -423,6 +451,7 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
                                                                               f"procedimientos sancionatorios de "
                                                                               f"unidades ubicadas en {comuna}.")))
     tablero.append(_riesgos(datos))
+    tablero += _data_centers(slug, comuna, fecha)
     return {"lente": lente, "zona": comuna, "precarga": slug, "tablero": tablero,
             "escenarios": escenarios(lente, slug, datos, proyectos)}
 
