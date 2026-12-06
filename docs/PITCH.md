@@ -4,6 +4,21 @@ Track 01 · Sociedad, Ciudades y Territorio. El jurado evalúa en la mesa con el
 
 Rúbrica: Impacto 35% · Creatividad 25% · Funcionalidad 25% · Complejidad técnica 15% ([imagen](track/rubrica-evaluacion.png)).
 
+## Fase 1: 3 minutos en la mesa
+
+Un juez pasa por la mesa y en 3 minutos pide tres cosas (#127): un pitch con una presentación de apoyo que tenga link público, el flujo principal de punta a punta (en vivo si cabe en menos de 1 minuto) y por qué el proyecto es técnicamente complejo. Los 3 mejores de cada track repiten lo mismo en el escenario.
+
+Las láminas [pitch-laminas.html](pitch-laminas.html) ([PDF](pitch-laminas.pdf)) siguen esos tres bloques, y cada una marca arriba en qué bloque va:
+
+| Bloque | Láminas | Tiempo del guion |
+|---|---|---|
+| 01 · El problema | 2 y 3: el ICVU y don Luis | 0:00 – 0:30 |
+| 02 · El flujo, en vivo | 4: el flujo y las preguntas. De respaldo, 5 a 7: las respuestas reales del chat | 0:30 – 1:45 |
+| 03 · Por qué es complejo | 8: cruzar, verificar y escalar | 1:45 – 2:15 |
+| Cierre | 9 | 2:15 – 2:50 |
+
+El flujo va en vivo: con `--demo`, el servidor responde cada una de las cinco preguntas del guion en menos de 0,1 s (medido el 6-dic). En el navegador, las teclas 1, 2 y 3 saltan al comienzo de cada bloque y N muestra las notas del orador. Si el chat funciona, después de la lámina 4 se salta con la tecla 3.
+
 ## La frase
 
 **«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta en un chat con mapa, con la fuente de cada número.»**
@@ -75,19 +90,20 @@ Las dos capas ya están en `main`: reportes de vecinos por voz (#38) e imagen sa
 - [x] Multa en pesos: 8.914 UTA × $873.624 = $7.787 millones
 - [x] Fuentes oficiales del ICVU y de las cifras de cada lente: sección «Fuentes oficiales»
 - [ ] Decidir si el chat muestra el año del último dato de MP10 en Mejillones, o se dice solo «ya no se mide»
-- [ ] Grabar el **video demostrativo** siguiendo el guion (reemplaza las láminas; ver «Video demostrativo»)
-- [ ] Ensayar 3 veces con cronómetro, con el video
+- [x] Láminas en los tres bloques de la Fase 1 (#127)
+- [ ] Grabar el **video demostrativo** de respaldo (ver «Video demostrativo»)
+- [ ] Ensayar 3 veces con cronómetro, con las láminas y el chat en vivo
 
 ## Video demostrativo
 
-Las láminas se desestiman: en el pitch se muestra un **video demostrativo** grabado del chat con `--demo` (sin red), siguiendo la columna «Qué se muestra» del guion.
+La Fase 1 pide una presentación con link público, así que las láminas vuelven (ver «Fase 1»). El **video demostrativo** queda de respaldo por si falla el chat en vivo. Se graba del chat con `--demo` (sin red), siguiendo la columna «Qué se muestra» del guion.
 
 - Una toma por bloque del guion: Calbuco (3 preguntas), aire en dos ciudades, la ficha con fuente y fecha, el QR del MCP.
 - Con el cursor sobre el dato que se nombra (en Estación Central, el MP10, que no es lo primero de la respuesta).
 - Sin datos personales en pantalla: ni direcciones reales ni reportes de terceros.
-- El chat en vivo queda de respaldo por si el jurado quiere preguntar algo distinto.
+- Si fallan el chat y el video, las láminas 5 a 7 tienen las mismas respuestas, con los mismos datos.
 
-`pitch-laminas.pdf` y `pitch-laminas.html` quedan como referencia del guion anterior. El pitch de chile-law está en [pitch-chile-law.md](pitch-chile-law.md).
+El pitch de chile-law está en [pitch-chile-law.md](pitch-chile-law.md).
 
 ## Fuentes oficiales
 
