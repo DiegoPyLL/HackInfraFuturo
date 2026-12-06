@@ -128,7 +128,8 @@ def verificar_datos(datos: list[Dato], hoy: date) -> tuple[list[Dato], list[dict
 
 
 def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dict[str, Any]:
-    """Las tres herramientas del #33 sobre el lugar ya ubicado: proyectos, tablero y promesa vs. historial."""
+    """Las herramientas del #33 sobre el lugar ya ubicado: proyectos, tablero, promesa vs. historial y, si la lente
+    tiene sitio satelital, la capa Cielo (#39). Cielo lee solo la caché: no suma una consulta en vivo a la respuesta."""
     radio = 0 if lugar.alcance == "comuna" else max(lugar.radio_m, RADIO_MIN.get(c.lente, 0))
     permisos = [p for d in datos if d.grupo == "permisos_radio" for p in d.puntos]
     proyectos = herramientas.buscar_proyectos(c.lente, lugar.lat, lugar.lon, radio, comuna=lugar.comuna,
@@ -136,8 +137,10 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
     tablero = herramientas.indicadores(c.lente, lugar.comuna, lat=lugar.lat, lon=lugar.lon, datos=datos,
                                        proyectos=proyectos)
     promesa = herramientas.promesa_vs_historial(proyectos["precarga"], lugar.lat, lugar.lon, radio)
+    cielo = herramientas.imagen_satelital(zona=proyectos["precarga"], en_vivo=False) if proyectos["precarga"] else None
     return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa,
-            "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"])}
+            "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
+            "cielo": cielo if cielo and cielo.get("estado") == "listo" else None}
 
 
 def _perfil_prompt(perfil: str) -> str:
@@ -300,6 +303,8 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         yield _evento("tablero", **extra["tablero"])
         yield _evento("promesa", lente=c.lente, items=extra["promesa"])
         yield _evento("acciones", lente=c.lente, items=extra["acciones"])
+        if extra.get("cielo"):
+            yield _evento("cielo", **extra["cielo"])
 
     yield _evento("etapa", etapa=4, titulo="En simple")
     try:

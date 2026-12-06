@@ -54,9 +54,19 @@ Las dependencias (`pystac-client` y `rasterio`) van en `[project.optional-depend
 - **Calbuco.** Todas las concesiones son anteriores a Sentinel-2. El antes y el después no muestra una obra nueva: muestra si hay balsas en el agua en cada fecha (ciclos de cultivo y descansos sanitarios). Se diría: «en enero de 2026 había balsas donde en marzo de 2019 no se veían».
 - **Las dos fechas.** La colección armonizada (`c1`) parte a mediados de 2018 en ambos sitios, y en 2022 tiene un hueco. Se usó `c1` en las dos fechas para que la radiometría sea comparable, aunque el «antes» de Mejillones puede mostrar la obra ya iniciada.
 
+## Dónde está conectada
+
+| Dónde | Cómo | En vivo |
+|---|---|---|
+| Agente de zonas (`hif/zona/investigar.py`) | Si la lente tiene sitio con caché, emite el evento `cielo` después de `acciones` | No: solo caché, para no sumarle 20 s a la respuesta |
+| Contrato del chatbot (`hif/zona/contrato.py`) | Campo `cielo` (o `null`), **aparte** de la ficha, las fuentes y las citas | No |
+| API de zonas (`hif/zona/api.py`) | `GET /api/herramientas/imagen_satelital?zona=Calbuco` (o `?proyecto=seia:2131976603`) y `GET /api/cielo/<lugar>/{antes,despues}.png` | Sí, si falta la caché |
+| Servidor MCP (`hif/servidor_mcp.py`) | Herramienta `imagen_satelital(proyecto, zona)`; la descripción obliga a presentarla como indicativa | Sí, si falta la caché |
+
+Cada imagen trae `imagen` (ruta en el repo) y `url` (la ruta que sirve la API). La explicación con Mistral **no** recibe la capa Cielo: no se cita como dato.
+
 ## Qué falta
 
-- **Estación Central:** cuando #34 precargue `data/lentes/estacion-central/`, hay que elegir un edificio aprobado y terminado entre 2019 y 2025, completar `sitio.json` (polígono o recuadro ≈, ventanas) y correr el script.
-- **Conectar** `cielo.HERRAMIENTA` y `cielo.imagen_satelital` al agente de las lentes y al servidor MCP.
-- **Chatbot:** mostrar `antes.imagen` y `despues.imagen` lado a lado, o sobre el mapa con `limites_imagen`, con la etiqueta «Inferencia satelital, indicativa», separada de los datos oficiales (✔) y de los reportes de vecinos.
+- **Estación Central:** #34 ya precargó `data/lentes/estacion-central/`. Falta elegir un edificio aprobado y terminado entre 2019 y 2025, completar `sitio.json` (polígono o recuadro ≈, ventanas) y correr el script.
+- **Chatbot:** dibujar `cielo.antes.url` y `cielo.despues.url` lado a lado, o sobre el mapa con `limites_imagen`, con la etiqueta «Inferencia satelital, indicativa», separada de los datos oficiales (✔) y de los reportes de vecinos.
 - **Proyecto arbitrario (opcional):** `cielo_stac.preparar` ya acepta cualquier polígono. Para «cualquier proyecto de Chile» falta un sitio generado al vuelo con un recuadro ≈ alrededor del punto SEIA/SMA, con la misma advertencia que Mejillones. Cada consulta en vivo tarda de 15 a 25 s.

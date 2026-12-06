@@ -22,6 +22,7 @@ Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industr
 - buscar_proyectos            proyectos, concesiones y permisos cerca de un punto, con su estado
 - indicadores                 tablero de calidad de vida y escenarios (hoy, con aprobados, con en trámite)
 - fiscalizacion               lo que prometió un proyecto (RCA) frente a fiscalizaciones y sanciones de la SMA
+- imagen_satelital            Sentinel-2 antes y después del sitio de una lente, con índice de cambio (indicativo)
 - investigar_zona             la investigación completa de una zona, en el contrato del chatbot (usa Mistral)
 
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
@@ -356,6 +357,24 @@ def fiscalizacion(proyecto: str, zona: str = "") -> dict[str, Any]:
     """
     from hif.zona import herramientas
     return _con_presupuesto(herramientas.fiscalizacion, proyecto, zona)
+
+
+@servidor.tool()
+def imagen_satelital(proyecto: str = "", zona: str = "") -> dict[str, Any]:
+    """Sentinel-2 before/after of a project site, with a simple change index. / Imagen satelital antes y después.
+
+    SATELLITE INFERENCE, INDICATIVE ONLY (certeza ≈): present it apart from official data, never as proof of progress
+    or non-compliance. If estado is «pendiente» or «sin_sitio», say there is no image, not that nothing changed.
+    proyecto: SEIA id ("seia:2131976603"), project name, place (mejillones, calbuco, estacion-central) or lens
+    (industria, mar, ciudad). zona: a preloaded commune, if proyecto is empty. Images come from Earth Search (Element 84,
+    AWS Open Data, collection sentinel-2-c1-l2a, no account needed): cached in the repo; queried live if missing.
+    Each scene includes its date, cloud % inside the polygon and its STAC URL, so anyone can check it.
+    """
+    from hif.zona import herramientas
+    if not (proyecto or zona):
+        return {"error": {"code": "missing_argument", "message": "Give proyecto or zona.",
+                          "mensaje": "Indica proyecto o zona."}}
+    return _con_presupuesto(herramientas.imagen_satelital, proyecto, zona)
 
 
 @servidor.tool()

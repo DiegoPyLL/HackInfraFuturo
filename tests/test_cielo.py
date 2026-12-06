@@ -150,6 +150,7 @@ def test_imagen_satelital_lee_la_cache_sin_red(tmp_path, monkeypatch):
         assert out["estado"] == "listo", consulta
     assert out["tipo_dato"] == "inferencia satelital, indicativa" and out["certeza"] == "≈"
     assert out["antes"] == {"fecha": "2019-03-30", "imagen": "data/lentes/calbuco/cielo/antes.png",
+                            "url": "/api/cielo/calbuco/antes.png",
                             "escena": "S2A_X_20190330", "nubes_escena_pct": 3.1, "nubes_poligono_pct": 0.0,
                             "stac": RESULTADO["escenas"]["antes"]["stac"]}
     assert out["despues"]["imagen"] == "data/lentes/calbuco/cielo/despues.png"
@@ -301,3 +302,60 @@ def test_preparar_elige_la_escena_despejada_y_enmascara_nubes(tmp_path):
     assert (tmp_path / "antes.png").exists() and (tmp_path / "despues.png").exists()
     assert json.loads((tmp_path / "resultado.json").read_text(encoding="utf-8"))["tipo_dato"] == cielo.TIPO_DATO
     assert r["escenas"]["antes"]["stac"] == "https://stac.falso/items/A_despejada"
+
+
+# ---------- integración: agente de zonas, contrato, API y MCP ----------
+
+@pytest.fixture
+def zona_sin_red(monkeypatch):
+    from hif.zona import llm, recolectar
+    from hif.zona.tipos import Lugar
+    lugar = Lugar("Calbuco", -41.77, -73.13, comuna="Calbuco", region="CL-LL", region_nombre="Región de Los Lagos",
+                  nombre="Calbuco", alcance="comuna")
+    monkeypatch.setattr(llm, "disponible", lambda: False)
+    monkeypatch.setattr(recolectar, "geocodificar", lambda texto: lugar)
+    monkeypatch.setattr(recolectar, "RECOLECTORES", ())
+    monkeypatch.setattr(cielo, "_calcular_en_vivo", lambda *a: pytest.fail("el flujo del chat no consulta en vivo"))
+
+
+def test_herramienta_de_zona_por_id_seia_o_comuna():
+    from hif.zona import herramientas
+    m = herramientas.imagen_satelital("seia:2131976603", en_vivo=False)
+    assert m["estado"] == "listo" and m["lugar"] == "mejillones"
+    assert herramientas.imagen_satelital(zona="Calbuco", en_vivo=False)["lugar"] == "calbuco"
+    assert herramientas.imagen_satelital(zona="Estación Central", en_vivo=False)["estado"] == "pendiente"
+    assert herramientas.imagen_satelital("seia:1", en_vivo=False)["estado"] == "sin_sitio"
+
+
+def test_flujo_de_zona_emite_cielo_y_el_contrato_lo_trae_aparte(zona_sin_red):
+    from hif.zona import contrato, investigar
+    eventos = list(investigar.investigar("¿Qué le pasa al mar?", "Calbuco", "vivo_aqui"))
+    ev = next(e for e in eventos if e["evento"] == "cielo")
+    assert ev["estado"] == "listo" and ev["tipo_dato"] == cielo.TIPO_DATO
+    r = contrato.preguntar("¿Qué le pasa al mar?", "vecino", "Calbuco")
+    assert r["cielo"]["lugar"] == "calbuco" and r["cielo"]["antes"]["url"] == "/api/cielo/calbuco/antes.png"
+    assert "evento" not in r["cielo"]
+    assert not any("satelital" in (f.get("titulo") or "").lower() for f in r["fuentes"])  # no se cita como dato
+    assert contrato.preguntar("¿Qué van a construir cerca de mi casa?", "vecino")["cielo"] is None
+
+
+def test_api_de_zonas_sirve_la_herramienta_y_las_miniaturas():
+    from starlette.testclient import TestClient
+    from hif.zona import api
+    cliente = TestClient(api.app)
+    r = cliente.get("/api/herramientas/imagen_satelital", params={"zona": "Mejillones"}).json()
+    assert r["estado"] == "listo" and r["certeza_poligono"] == "≈"
+    assert cliente.get("/api/herramientas/imagen_satelital").status_code == 400
+    png = cliente.get(r["antes"]["url"])
+    assert png.status_code == 200 and png.headers["content-type"] == "image/png" and png.content[:4] == b"\x89PNG"
+    assert cliente.get("/api/cielo/mejillones/sitio.json").status_code == 404
+    assert cliente.get("/api/cielo/..%2F..%2Fpyproject.toml/antes.png").status_code == 404
+
+
+def test_mcp_imagen_satelital():
+    from hif import servidor_mcp
+    r = servidor_mcp.imagen_satelital(zona="Calbuco")
+    assert r["estado"] == "listo" and r["tipo_dato"] == cielo.TIPO_DATO
+    assert r["antes"]["stac"].startswith("https://earth-search.aws.element84.com/")
+    assert servidor_mcp.imagen_satelital()["error"]["code"] == "missing_argument"
+    assert "INDICATIVE" in servidor_mcp.imagen_satelital.__doc__
