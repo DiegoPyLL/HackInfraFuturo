@@ -27,6 +27,7 @@ MAX_TEXTO = 600
 MAX_DATOS = 80
 MAX_PROYECTOS = 40
 MAX_HALLAZGOS = 12
+MAX_CITAS = 3
 AVISO = ("Son borradores: revísalos, complétalos y envíalos tú. No enviamos nada por ti y tus datos personales no "
          "salen de este navegador.")
 TRANSPARENCIA_URL = "https://www.portaltransparencia.cl"
@@ -263,12 +264,52 @@ def _paso(id_: str, *, tipo: str, titulo: str, canal_id: str, comuna: str, borra
           destinatario: str = "", url: str = "", nota: str = "",
           documentos: list[dict[str, str]] | None = None) -> dict[str, Any]:
     c = canal(canal_id, comuna)
+    por_que = juntar_citas(por_que or [])[:MAX_CITAS]
     if url:  # la ficha del proyecto o el canal propio de la acción, antes que el genérico
         c["web"] = {"etiqueta": (c.get("web") or {}).get("etiqueta") or "Abrir el canal", "url": url}
     return {"id": id_, "tipo": tipo, "titulo": titulo, "destinatario": destinatario or c["organismo"],
             "asunto": asunto or titulo, "borrador": borrador, "por_que": por_que or [], "urgencia": urgencia,
             "origen": origen, "colectivo": bool(CANALES[canal_id].get("colectivo")), "nota": nota, "canal": c,
             "documentos": documentos or []}
+
+
+_NOMBRE = re.compile(r"«([^»]{1,80})»")
+
+
+def _y(nombres: list[str]) -> str:
+    """«A», «B» y «C» (o «e» antes de un sonido i: «IPI» e «IPX»)."""
+    citados = [f"«{n}»" for n in nombres]
+    if len(citados) == 1:
+        return citados[0]
+    ultimo = nombres[-1]
+    conj = "e" if re.match(r"(?i)h?i(?![aeouáéó])", _sin_tildes(ultimo)) else "y"
+    return f"{', '.join(citados[:-1])} {conj} {citados[-1]}"
+
+
+def juntar_citas(citas: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Une los antecedentes verificados que solo cambian en el nombre entre «» y vienen de la misma fuente (y enlace): dos
+    áreas de riesgo con la misma norma quedan en una línea («IPI» e «IPX») en vez de dos casi iguales."""
+    salida: list[dict[str, Any]] = []
+    grupos: dict[tuple[str, str, str], tuple[dict[str, Any], list[str]]] = {}
+    for c in citas:
+        texto = c.get("texto", "")
+        nombres = _NOMBRE.findall(texto)
+        if not c.get("verificado") or len(nombres) != 1:
+            if c not in salida:
+                salida.append(c)
+            continue
+        clave = (_NOMBRE.sub("«»", texto), c.get("fuente", ""), c.get("url", ""))
+        if clave in grupos:
+            if nombres[0] not in grupos[clave][1]:
+                grupos[clave][1].append(nombres[0])
+            continue
+        copia = dict(c)
+        grupos[clave] = (copia, nombres)
+        salida.append(copia)
+    for copia, nombres in grupos.values():
+        if len(nombres) > 1:
+            copia["texto"] = _NOMBRE.sub(lambda _m: _y(nombres), copia["texto"], count=1)
+    return salida
 
 
 def _cita(d: dict[str, Any]) -> dict[str, Any]:
@@ -406,7 +447,7 @@ def _por_ficha(datos: list[dict[str, Any]], comuna: str) -> list[dict[str, Any]]
         pasos.append(_paso("riesgo", tipo="solicitud",
                            titulo="Pedir las medidas de mitigación del área de riesgo", canal_id="transparencia",
                            destinatario=f"Municipalidad de {lugar}", comuna=comuna, origen="ficha",
-                           urgencia="alta" if dentro else "media", por_que=[_cita(d) for d in (dentro or riesgos)[:2]],
+                           urgencia="alta" if dentro else "media", por_que=[_cita(d) for d in (dentro or riesgos)[:8]],
                            asunto=f"Área de riesgo en {lugar}",
                            borrador=(f"Solicito, conforme a la Ley 20.285: (1) el estudio de riesgo que respalda el área "
                                      f"de riesgo del plan regulador que afecta al sector de [dirección o sector], comuna "

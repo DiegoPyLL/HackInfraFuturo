@@ -3,7 +3,7 @@
 // navegador (localStorage): nunca van al servidor.
 
 import type { Estado } from "./estado";
-import type { Hallazgo } from "./tipos";
+import type { Hallazgo, Lugar } from "./tipos";
 
 const API = `${import.meta.env.BASE_URL}api`;
 
@@ -151,15 +151,36 @@ export function guardarDatos(d: DatosPersonales | null) {
 
 const o = (valor: string, marcador: string) => valor.trim() || `[${marcador}]`;
 
+/** Los datos que faltan en una carta y que solo la persona puede poner (los pide la pantalla, no AnIA). */
+export const PERSONALES: { clave: keyof DatosPersonales; marcador: string; etiqueta: string; tipo: string; auto: string }[] = [
+  { clave: "nombre", marcador: "tu nombre", etiqueta: "Nombre completo", tipo: "text", auto: "name" },
+  { clave: "rut", marcador: "tu RUT", etiqueta: "RUT", tipo: "text", auto: "" },
+  { clave: "correo", marcador: "tu correo", etiqueta: "Correo (para la respuesta)", tipo: "email", auto: "email" },
+  { clave: "direccion", marcador: "tu dirección", etiqueta: "Tu dirección", tipo: "text", auto: "street-address" },
+];
+
+/** Los datos personales que la carta todavía no tiene. */
+export function faltanPersonales(d: DatosPersonales) {
+  return PERSONALES.filter((x) => !d[x.clave].trim());
+}
+
+/** El sector del reporte: la calle o el sector buscado; si se buscó la comuna entera, la dirección de la persona. */
+export function sectorDe(l: Lugar | undefined, d: DatosPersonales): string {
+  if (l && l.alcance !== "comuna" && l.nombre && l.nombre !== l.comuna) return l.nombre;
+  return d.direccion.trim();
+}
+
 /** La carta completa: encabezado, quién escribe, el borrador, los antecedentes con su fuente y la firma. */
-export function carta(p: Paso, d: DatosPersonales, comuna: string, fecha = hoyIso(), detalles = ""): string {
+export function carta(p: Paso, d: DatosPersonales, comuna: string, fecha = hoyIso(), detalles = "", sector = ""): string {
+  // lo que ya sabemos del reporte entra solo: la persona no tiene que reescribir dónde queda
+  const borrador = sector.trim() ? p.borrador.replaceAll("[dirección o sector]", sector.trim()) : p.borrador;
   const lineas = [
     `${comuna || "[ciudad]"}, ${fechaLarga(fecha)}`, "",
     "Señor(a)", p.destinatario, "Presente", "",
     `Asunto: ${p.asunto}`, "",
     `${o(d.nombre, "tu nombre completo")}, RUT ${o(d.rut, "tu RUT")}, con domicilio en ${o(d.direccion, "tu dirección")}`
       + `${comuna ? `, comuna de ${comuna}` : ""}, a usted respetuosamente digo:`, "",
-    p.borrador,
+    borrador,
   ];
   if (detalles.trim()) lineas.push("", `Detalle de lo ocurrido: ${detalles.trim()}`);
   if (p.por_que.length) {
@@ -244,10 +265,10 @@ export function textoPasoAgente(p: Paso, carta: string, conDetalles: boolean): s
       lineas.push(`En la carta quedan corchetes (${otros.join(", ")}). No le preguntes lo que ya contó: ella los completa o `
         + "los borra en la pantalla. Pregunta solo lo que falte de verdad, por ejemplo si tiene fotos o videos para adjuntar.");
     }
-    if (personales.length) lineas.push("Sus datos personales (nombre, RUT, dirección, correo) los escribe ella en «Tus datos», "
-      + "en la pantalla: no se los pidas.");
-    lineas.push("Ella revisa la carta y la envía con el botón del panel; tú no envías nada. Al enviarla, que toque «Ya lo "
-      + "envié» para que le avisemos cuando venza el plazo.");
+    if (personales.length) lineas.push("Sus datos personales (nombre, RUT, dirección, correo) los escribe ella en los campos "
+      + "que aparecen sobre la carta, en la pantalla: no se los pidas.");
+    lineas.push("Ella revisa la carta y la envía con el botón del panel; tú no envías nada. Cuando vuelva, el panel le "
+      + "pregunta si la envió y le anota el plazo solo.");
   }
   return lineas.join("\n");
 }
@@ -285,6 +306,10 @@ export interface Tramite {
   dias?: number; vence?: string; plazoTexto?: string;
   escalar?: { texto: string; url?: string; dias?: number };
   respondido?: boolean;
+  /** La persona pidió una notificación del navegador cuando el plazo esté por vencer. */
+  avisar?: boolean;
+  /** El último aviso que ya se mostró («vence-pronto» o «vencido»), para no repetirlo. */
+  avisado?: string;
 }
 
 const CLAVE_TRAMITES = "hif.actuar.tramites";
@@ -333,4 +358,53 @@ export function descargar(nombre: string, contenido: string, tipo: string) {
   const a = Object.assign(document.createElement("a"), { href: url, download: nombre });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ---------- avisos del navegador ----------
+
+export const puedeAvisar = () => typeof window !== "undefined" && "Notification" in window;
+
+/** Pide permiso para avisar; true si quedó concedido. */
+export async function pedirPermisoAviso(): Promise<boolean> {
+  if (!puedeAvisar()) return false;
+  if (Notification.permission === "granted") return true;
+  if (Notification.permission === "denied") return false;
+  return (await Notification.requestPermission()) === "granted";
+}
+
+/** Muestra los avisos que tocan (un día hábil antes de vencer y al vencer), una sola vez cada uno. El navegador no
+ *  puede avisar con la página cerrada: por eso el recordatorio de calendario es el principal y esto es el refuerzo. */
+export function revisarAvisos(hoy = hoyIso()) {
+  if (!puedeAvisar() || Notification.permission !== "granted") return;
+  const lista = leerTramites();
+  let cambio = false;
+  for (const t of lista) {
+    if (!t.avisar || !t.vence || t.respondido) continue;
+    const faltan = habilesHasta(t.vence, hoy);
+    const toca = faltan < 0 ? "vencido" : faltan <= 1 ? "vence-pronto" : "";
+    if (!toca || t.avisado === toca) continue;
+    const cuerpo = toca === "vencido"
+      ? `Venció el plazo de ${t.organismo}. ${t.escalar?.texto ?? "Pregunta por tu solicitud."}`
+      : `${faltan === 0 ? "Hoy" : `El ${fechaLarga(t.vence)}`} vence el plazo de ${t.organismo}${t.folio ? ` (N° ${t.folio})` : ""}.`;
+    try {
+      new Notification(t.titulo, { body: cuerpo, tag: `hif-${t.id}-${toca}` });
+    } catch {
+      continue; // algunos navegadores móviles solo avisan desde un service worker
+    }
+    t.avisado = toca;
+    cambio = true;
+  }
+  if (cambio) guardarTramites(lista);
+}
+
+/** Revisa los avisos al abrir la app, al volver a la pestaña y cada hora. Devuelve la limpieza (para useEffect). */
+export function vigilarAvisos(): () => void {
+  const revisar = () => { if (document.visibilityState === "visible") revisarAvisos(); };
+  revisar();
+  const reloj = window.setInterval(revisar, 60 * 60 * 1000);
+  document.addEventListener("visibilitychange", revisar);
+  return () => {
+    window.clearInterval(reloj);
+    document.removeEventListener("visibilitychange", revisar);
+  };
 }

@@ -3,7 +3,9 @@ import { useAgente, type Agente } from "./agente";
 import { comparar, mapaConfig, salud as pedirSalud } from "./api";
 import { AclaracionVista } from "./componentes/Acciones";
 import { Actuar, type PedidoAccion } from "./componentes/Actuar";
-import { carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, textoPasoAgente, textoPasosAgente } from "./actuar";
+import {
+  carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, sectorDe, textoPasoAgente, textoPasosAgente, vigilarAvisos,
+} from "./actuar";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas, LeyendaCapas } from "./componentes/ControlCapas";
@@ -75,6 +77,8 @@ export function App() {
   // Paneles del globo: «Capas» o «Comunas» (#128), uno abierto a la vez; y las comunas pintadas, si están activas.
   const [panelGlobo, setPanelGlobo] = useState<"capas" | "comunas" | null>(null);
   const [capaComunas, setCapaComunas] = useState<CapaComunas | null>(null);
+  // En la portada: «Ver el mapa» oculta el chat para explorar el globo y tocar las ciudades; «Volver al chat» lo trae.
+  const [verMapa, setVerMapa] = useState(false);
 
   // ?lugar=Buin&pregunta=…&perfil=vivo_aqui&lente=mar abre la consulta ya escrita y la corre (enlaces para la demo).
   const [inicial] = useState<Consulta>(() => {
@@ -92,6 +96,8 @@ export function App() {
   const pedido = useRef<AbortController | null>(null);
   // lo que AnIA abrió en «Toma acción» con tomar_accion (un paso y lo que contó la persona para la carta)
   const [pedidoAccion, setPedidoAccion] = useState<PedidoAccion>();
+  // los plazos de «Mis trámites» que la persona pidió que le avisemos (con la app abierta)
+  useEffect(() => vigilarAvisos(), []);
 
   useEffect(() => {
     pedirSalud().then(setSalud).catch(() => setSinApi(true));
@@ -213,7 +219,9 @@ export function App() {
       setPedidoAccion({ inv: x.id, paso: elegido?.id ?? "", detalles: elegido ? detalles : "", n: Date.now() });
       if (paso && !elegido) return `No encontré «${paso}» entre los pasos.\n${textoPasosAgente(plan, etiquetaLugar(x))}`;
       if (!elegido) return textoPasosAgente(plan, etiquetaLugar(x));
-      return textoPasoAgente(elegido, carta(elegido, leerDatos(), x.s.lugar?.comuna ?? "", hoyIso(), detalles), !!detalles);
+      const datos = leerDatos();
+      return textoPasoAgente(elegido, carta(elegido, datos, x.s.lugar?.comuna ?? "", hoyIso(), detalles,
+                                              sectorDe(x.s.lugar, datos)), !!detalles);
     },
     resumenLugares,
     // AnIA empieza a contar un lugar: el globo va ahí (salvo que la persona esté mirando el reporte conjunto)
@@ -263,6 +271,7 @@ export function App() {
     setResumen(undefined);
     setIdsConjunto(undefined);
     setSemilla({ lugar: "", pregunta: "", perfil: consulta?.perfil ?? "", lente: "" });
+    setVerMapa(false);
     agente.reiniciar();
     if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
   };
@@ -321,13 +330,13 @@ export function App() {
   const fuentesListas = Object.values(s.fuentes).length;
 
   return (
-    <div className={enInicio ? "app-globo en-inicio" : "app-globo"}>
+    <div className={enInicio ? (verMapa ? "app-globo en-inicio viendo-mapa" : "app-globo en-inicio") : "app-globo"}>
       <div className="globo">
         {config && !sinGlobo && (
           <Suspense fallback={<div className="globo-cargando">Cargando el globo…</div>}>
             <Globo config={config} lugar={s.lugar} proyectos={s.proyectos} afectacion={s.afectacion}
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
-                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio}
+                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} explorando={enInicio && verMapa}
                    lugares={pines} onLugar={enfocarLugar} encuadre={encuadre}
                    apagadas={apagadas} comunas={capaComunas} />
           </Suspense>
@@ -341,8 +350,31 @@ export function App() {
         <div className="globo-velo" aria-hidden />
       </div>
 
+      {enInicio && config && !sinGlobo && (
+        <div className="alternar-mapa">
+          {verMapa && <p className="alternar-mapa-ayuda">Toca una ciudad para ver qué pasa ahí</p>}
+          <button type="button" className="alternar-mapa-boton" aria-pressed={verMapa}
+                  onClick={() => {
+                    setVerMapa(!verMapa);
+                    // de vuelta al chat, el cursor queda en la caja para seguir escribiendo
+                    if (verMapa) requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(".capa-inicio textarea")?.focus());
+                  }}>
+            {verMapa ? (
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Zm0 0v14m6-12v14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+              </svg>
+            )}
+            <span>{verMapa ? "Volver al chat" : "Ver el mapa"}</span>
+          </button>
+        </div>
+      )}
+
       {enInicio ? (
-        <main className="capa-inicio">
+        <main className="capa-inicio" inert={verMapa} aria-hidden={verMapa}>
           {conAgente ? (
             <section className={agente.items.length ? "inicio inicio-conversando" : "inicio"} aria-labelledby="titulo-inicio">
               {!agente.items.length && (

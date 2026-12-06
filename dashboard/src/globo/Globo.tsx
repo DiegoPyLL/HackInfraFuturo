@@ -51,6 +51,8 @@ interface Props {
   onFallo: (motivo: string) => void;
   /** En la portada: la cámara vuelve a Chile y se mece despacio hasta que la persona toca el globo. */
   inactivo?: boolean;
+  /** En la portada, con el chat oculto: el globo se explora (sin vaivén y con los controles de navegación). */
+  explorando?: boolean;
   /** Los otros lugares que se están investigando a la vez: un pin cada uno; tocarlo lo lleva al panel. */
   lugares?: PinLugar[];
   onLugar?: (id: string) => void;
@@ -121,7 +123,7 @@ function estacionesCercanas(centro: Cartesian3 | null, fuentes: Cartesian3[], es
 
 export default function Globo(props: Props) {
   const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
-          lugares, onLugar, encuadre, apagadas = NINGUNA, comunas } = props;
+          explorando, lugares, onLugar, encuadre, apagadas = NINGUNA, comunas } = props;
   const div = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
@@ -233,6 +235,9 @@ export default function Globo(props: Props) {
     if (!viewer || !inactivo) return;
     if (!primeraVista.current) viewer.camera.flyTo({ destination: CHILE, duration: 1.6 });
     primeraVista.current = false;
+  }, [viewer, inactivo]);
+  useEffect(() => {
+    if (!viewer || !inactivo || explorando) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t0 = performance.now();
     let antes = t0;
@@ -252,7 +257,7 @@ export default function Globo(props: Props) {
       quitar();
       if (!tocar.isDestroyed()) tocar.destroy();
     };
-  }, [viewer, inactivo]);
+  }, [viewer, inactivo, explorando]);
 
   const oscuro = modo !== "osm";
   const lut = useMemo(() => rampa(oscuro), [oscuro]);
@@ -724,7 +729,7 @@ export default function Globo(props: Props) {
   return (
     <>
       <div ref={div} className="globo-lienzo" />
-      {viewer && !inactivo && (
+      {viewer && (!inactivo || explorando) && (
         <Navegacion viewer={viewer} onMover={() => { movio.current = true; }} pendiente={pendiente}
                     volver={lugar ? { texto: `Volver a ${lugar.nombre}`,
                                       ir: () => { movio.current = false; setPendiente(null);
