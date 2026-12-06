@@ -37,7 +37,7 @@ Capturas de cada funcionalidad del globo, tal como está en `main` el 6 de dicie
 **08 · Comparar comunas.** «Comunas» pinta las comunas según un indicador (aquí, seguridad), en percentil frente a las 346 comunas del país. Lista las 4 mejores y las 4 peores de la región.
 
 ![En simple](09-en-simple-requiere-llave.png)
-**09 · En simple (requiere llave).** Con «Ver todo el detalle» aparece «En simple». Sin `MISTRAL_API_KEY` dice que falta la llave y deja la ficha sin la explicación.
+**09 · En simple (requiere llave).** Con «Ver todo el detalle» aparece «En simple». Sin `MISTRAL_API_KEY` dice que la explicación no está disponible ahora y remite a la ficha. Captura con el PR #139.
 
 ![Calidad de vida](10-calidad-de-vida.png)
 **10 · Calidad de vida.** El pliegue «Calidad de vida»: aire, agua, verde, servicios, trabajo, fiscalización y riesgos, cada uno con su fuente y su certeza. «Sin dato» no quiere decir «no hay».
@@ -67,7 +67,7 @@ Capturas de cada funcionalidad del globo, tal como está en `main` el 6 de dicie
 **18 · Compartir y mensaje a los vecinos.** Compartir el reporte (enlace, WhatsApp o correo) y dejar un mensaje anónimo en el mapa, marcado como no verificado. En la captura no se publicó nada.
 
 ![Varios lugares](19-varios-lugares.png)
-**19 · Varios lugares a la vez.** «+ Otro lugar» corre la misma pregunta en otro lugar (aquí, Calbuco). Cada lugar tiene su pestaña con su avance. El color rojo de fondo es el de «Comparar comunas» (captura 08), que quedó encendido: la app no lo apaga al cambiar de lugar.
+**19 · Varios lugares a la vez.** «+ Otro lugar» corre la misma pregunta en otro lugar (aquí, Calbuco). Cada lugar tiene su pestaña con su avance. Al cambiar de lugar, «Comparar comunas» se apaga. Captura con `fix/globo-comparar-camara`.
 
 ![Reporte conjunto](20-reporte-conjunto.png)
 **20 · Reporte conjunto.** Con 2 lugares listos aparece «Reporte de los 2»: los lugares lado a lado, con las mismas cifras. Sin IA, el resumen se arma solo con las cifras.
@@ -81,7 +81,7 @@ Capturas de cada funcionalidad del globo, tal como está en `main` el 6 de dicie
 **22 · Lente Ciudad: Estación Central.** «¿Cuánta gente nueva llega y alcanzan los servicios?». Enlace: `?lugar=Estación Central&lente=ciudad&pregunta=…`.
 
 ![Colina](23-data-centers-colina.png)
-**23 · Data centers en Colina.** «¿Se va a instalar un data center cerca de mi casa y qué pasa con el agua y el ruido?». La cámara queda centrada en Santiago y el punto de Colina cae bajo el panel: así lo muestra hoy la app.
+**23 · Data centers en Colina.** «¿Se va a instalar un data center cerca de mi casa y qué pasa con el agua y el ruido?». La cámara encuadra Colina, sus fuentes y la estación más cercana, a la izquierda del panel. Captura con `fix/globo-comparar-camara`.
 
 ## Celular
 
@@ -107,7 +107,7 @@ Capturas de cada funcionalidad del globo, tal como está en `main` el 6 de dicie
 - **Chat «Lo que viene» y `/calle`:** el PR #140 los quitó de `main`.
 - **Capa Cielo (satélite antes y después) y reportes de vecinos en el mapa:** el globo todavía no dibuja esos eventos (los ignora, ver `dashboard/src/estado.ts`). Por eso no hay captura.
 - **AnIA (texto y voz) y la narración del reporte:** requieren llave de ElevenLabs.
-- **«En simple» y la búsqueda web:** requieren `MISTRAL_API_KEY`. La captura 10 muestra el aviso.
+- **«En simple» y la búsqueda web:** requieren `MISTRAL_API_KEY`. La captura 09 muestra el aviso.
 - **Globo fotorrealista o satelital:** requiere `GOOGLE_MAPS_BROWSER_KEY` o `CESIUM_ION_TOKEN`. Las capturas usan OpenStreetMap.
 - **Pistas de OpenStreetMap para las zonas sin drones:** Overpass respondió 502 al precargarlas. Sin pistas, cada zona sin drones es un círculo de 2 km (≈).
 
