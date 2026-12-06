@@ -1,0 +1,297 @@
+// Chile Claro · lógica del chat. Sin frameworks ni build: se edita y se recarga.
+// Todo texto que viene del servidor se inserta con textContent (o escapado) para evitar inyección de HTML.
+
+const $ = (sel) => document.querySelector(sel);
+
+const EJEMPLOS = [
+  "¿Qué pueden construir al lado de mi casa?",
+  "¿Necesito permiso para ampliar mi casa?",
+  "¿Qué tiene que aportar un edificio nuevo al barrio?",
+  "¿Cuándo puedo opinar sobre el plan regulador de mi comuna?",
+  "¿Quién responde por los permisos de edificación?",
+];
+const PASOS_PENSANDO = [
+  "Buscando en las fuentes oficiales…",
+  "Leyendo la ley vigente…",
+  "Cruzando los datos…",
+  "Verificando cada cita con el texto oficial…",
+];
+
+const portada = $("#portada");
+const conversacion = $("#conversacion");
+const dock = $("#form-dock");
+const botonNuevo = $("#nueva");
+let enviando = false;
+
+// ---------- placeholder que rota en la portada ----------
+(() => {
+  const area = $("#pregunta-portada");
+  let i = 0;
+  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducir) return;
+  setInterval(() => {
+    if (document.activeElement === area || area.value) return;
+    i = (i + 1) % EJEMPLOS.length;
+    area.placeholder = `Pregunta de ejemplo: ${EJEMPLOS[i]}`;
+  }, 3500);
+})();
+
+// ---------- utilidades ----------
+function el(tag, attrs = {}, ...hijos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const h of hijos) if (h) n.append(h);
+  return n;
+}
+
+function escapar(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// Markdown mínimo: párrafos, saltos de línea y **negrita**. Se escapa antes de formatear.
+function textoFormateado(md) {
+  const cont = el("div", { class: "texto" });
+  for (const bloque of md.split(/\n{2,}/)) {
+    const p = document.createElement("p");
+    p.innerHTML = escapar(bloque).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+    cont.append(p);
+  }
+  return cont;
+}
+
+function urlSegura(u) {
+  try {
+    const url = new URL(u);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch { return null; }
+}
+
+function bajar() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
+
+function iconoMarca() {
+  const s = el("span", { class: "marca-icono", "aria-hidden": "true" });
+  s.innerHTML = '<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 17.5l4.5 4.5L23 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return s;
+}
+
+// ---------- piezas de la respuesta ----------
+function piezaCitas(citas) {
+  if (!citas?.length) return null;
+  const fila = el("div", { class: "citas" });
+  const detalles = el("div");
+  citas.forEach((c, i) => {
+    const nombre = [c.norma, c.articulo].filter(Boolean).join(" · ") || `Cita ${i + 1}`;
+    const det = el("div", { class: "cita-detalle", id: `cita-${Date.now()}-${i}`, hidden: "" },
+      el("blockquote", { text: `«${c.texto}»` }));
+    const meta = el("div", { class: "meta" }, `${nombre} · ✔ verificada contra el texto oficial`);
+    const url = urlSegura(c.url || "");
+    if (url) meta.append(" · ", el("a", { href: url, target: "_blank", rel: "noopener", text: "Ver texto oficial" }));
+    if (c.oficial === false) meta.append(" · fuente no oficial");
+    det.append(meta);
+    const chip = el("button", {
+      class: "cita", type: "button", "aria-expanded": "false", "aria-controls": det.id, text: `${nombre} ✔`,
+      onclick: () => {
+        const abierto = chip.getAttribute("aria-expanded") === "true";
+        chip.setAttribute("aria-expanded", String(!abierto));
+        det.hidden = abierto;
+      },
+    });
+    fila.append(chip);
+    detalles.append(det);
+  });
+  return el("div", {}, fila, detalles);
+}
+
+function piezaMapa(mapa) {
+  if (!mapa || typeof mapa.lat !== "number" || typeof mapa.lon !== "number") return null;
+  const caja = el("div", { class: "mapa", role: "img", "aria-label": `Mapa: ${mapa.etiqueta || "ubicación consultada"}` });
+  const tarjeta = el("div", { class: "tarjeta" }, caja);
+  // Leaflet necesita el contenedor ya en el DOM: se inicia en el siguiente cuadro.
+  requestAnimationFrame(() => {
+    if (!window.L) { caja.append(el("div", { class: "mapa-falla", text: "No se pudo cargar el mapa (sin conexión)." })); return; }
+    const m = L.map(caja, { scrollWheelZoom: false }).setView([mapa.lat, mapa.lon], 16);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: "© OpenStreetMap",
+    }).addTo(m);
+    const marca = L.circleMarker([mapa.lat, mapa.lon], { radius: 9, color: "#0a5c52", fillColor: "#0e7a6d", fillOpacity: .9 }).addTo(m);
+    if (mapa.etiqueta) marca.bindTooltip(mapa.etiqueta, { permanent: true, direction: "top", offset: [0, -8] });
+    L.circle([mapa.lat, mapa.lon], { radius: 500, color: "#0e7a6d", weight: 1, fillOpacity: .06 }).addTo(m);
+  });
+  return tarjeta;
+}
+
+function piezaFicha(ficha) {
+  if (!ficha?.capas?.length) return null;
+  const t = el("div", { class: "tarjeta ficha" }, el("p", { class: "tarjeta-titulo", text: ficha.titulo || "Ficha" }));
+  ficha.capas.forEach((capa, i) => {
+    const d = el("details", i === 0 ? { open: "" } : {}, el("summary", { text: capa.titulo }));
+    for (const it of capa.items || []) {
+      const meta = [it.fuente, it.responsable && `responde: ${it.responsable}`, it.fecha].filter(Boolean).join(" · ");
+      d.append(el("div", { class: "dato" },
+        el("div", { class: "dato-fila" }, el("span", { class: "dato-nombre", text: it.dato }), el("span", { class: "dato-valor", text: it.valor })),
+        meta ? el("div", { class: "dato-meta", text: meta }) : null));
+    }
+    t.append(d);
+  });
+  return t;
+}
+
+function piezaAccion(accion) {
+  if (!accion?.borrador) return null;
+  const area = el("textarea", { "aria-label": "Borrador de la solicitud" });
+  area.value = accion.borrador;
+  const nota = el("span", { class: "boton-nota" });
+  const copiar = el("button", {
+    class: "boton", type: "button", text: "Copiar borrador",
+    onclick: async () => {
+      try { await navigator.clipboard.writeText(area.value); nota.textContent = "Copiado. Revísalo antes de enviarlo."; }
+      catch { area.select(); nota.textContent = "Selecciónalo y cópialo con Ctrl+C."; }
+    },
+  });
+  return el("div", { class: "tarjeta" },
+    el("p", { class: "tarjeta-titulo", text: "¿A quién le pregunto?" }),
+    el("div", { class: "accion" },
+      el("h4", { text: accion.titulo || "Solicitud" }),
+      accion.destinatario ? el("p", { class: "para", text: `Para: ${accion.destinatario}` }) : null,
+      area,
+      el("div", { class: "botones" }, copiar, nota)));
+}
+
+function piezaFuentes(fuentes) {
+  if (!fuentes?.length) return null;
+  const lista = el("ul");
+  for (const f of fuentes) {
+    const url = urlSegura(f.url || "");
+    const li = el("li");
+    li.append(url ? el("a", { href: url, target: "_blank", rel: "noopener", text: f.titulo || url }) : (f.titulo || "Fuente"));
+    if (f.vigencia) li.append(` · vigente desde ${f.vigencia}`);
+    if (f.oficial === false) li.append(el("span", { class: "no-oficial", text: "fuente no oficial" }));
+    lista.append(li);
+  }
+  return el("details", { class: "fuentes" }, el("summary", { text: `Fuentes consultadas (${fuentes.length})` }), lista);
+}
+
+// ---------- mensajes ----------
+function agregarUsuario(texto) {
+  conversacion.append(el("div", { class: "msg msg-usuario" }, el("div", { class: "burbuja", text: texto })));
+}
+
+function agregarPensando() {
+  const estado = el("span", { text: PASOS_PENSANDO[0] });
+  const puntos = el("span", { class: "puntos", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
+  const msg = el("div", { class: "msg msg-agente" },
+    el("div", { class: "encabezado" }, iconoMarca(), "Chile Claro"),
+    el("div", { class: "pensando", role: "status" }, puntos, estado));
+  conversacion.append(msg);
+  let i = 0;
+  const t = setInterval(() => { i = (i + 1) % PASOS_PENSANDO.length; estado.textContent = PASOS_PENSANDO[i]; }, 2600);
+  return { msg, parar: () => clearInterval(t) };
+}
+
+function pintarRespuesta(msg, r) {
+  msg.querySelector(".pensando")?.remove();
+  for (const a of r.advertencias || []) msg.append(el("div", { class: "advertencia", text: a }));
+  msg.append(
+    textoFormateado(r.respuesta || ""),
+    piezaCitas(r.citas) || "",
+    piezaMapa(r.mapa) || "",
+    piezaFicha(r.ficha) || "",
+    piezaAccion(r.accion) || "",
+    piezaFuentes(r.fuentes) || "",
+  );
+}
+
+function pintarError(msg, texto) {
+  msg.querySelector(".pensando")?.remove();
+  msg.append(el("div", { class: "advertencia error", text: texto }));
+}
+
+// ---------- envío ----------
+function modoChat() {
+  if (!portada.hidden) {
+    portada.hidden = true;
+    conversacion.hidden = false;
+    dock.hidden = false;
+    botonNuevo.hidden = false;
+    document.body.classList.add("chateando");
+  }
+}
+
+async function enviar(pregunta, perfil) {
+  pregunta = pregunta.trim();
+  if (!pregunta || enviando) return;
+  enviando = true;
+  modoChat();
+  $("#perfil-dock").value = perfil;
+  document.querySelectorAll(".enviar").forEach((b) => (b.disabled = true));
+  agregarUsuario(pregunta);
+  const { msg, parar } = agregarPensando();
+  bajar();
+  try {
+    const res = await fetch("/api/preguntar", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, perfil }),
+    });
+    const datos = await res.json().catch(() => ({}));
+    parar();
+    if (!res.ok) pintarError(msg, datos.error || "No pudimos responder ahora.");
+    else pintarRespuesta(msg, datos);
+  } catch {
+    parar();
+    pintarError(msg, "No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.");
+  } finally {
+    enviando = false;
+    document.querySelectorAll(".enviar").forEach((b) => (b.disabled = false));
+    $("#pregunta-dock").focus();
+    bajar();
+  }
+}
+
+// Enter envía; Shift+Enter hace salto de línea.
+function enterEnvia(area, form) {
+  area.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+}
+
+const formPortada = $("#form-portada");
+enterEnvia($("#pregunta-portada"), formPortada);
+formPortada.addEventListener("submit", (e) => {
+  e.preventDefault();
+  enviar($("#pregunta-portada").value, $("#perfil-portada").value);
+  $("#pregunta-portada").value = "";
+});
+
+const areaDock = $("#pregunta-dock");
+enterEnvia(areaDock, dock);
+areaDock.addEventListener("input", () => { areaDock.style.height = "auto"; areaDock.style.height = `${areaDock.scrollHeight}px`; });
+dock.addEventListener("submit", (e) => {
+  e.preventDefault();
+  enviar(areaDock.value, $("#perfil-dock").value);
+  areaDock.value = "";
+  areaDock.style.height = "auto";
+});
+
+document.querySelectorAll(".ejemplo").forEach((b) =>
+  b.addEventListener("click", () => enviar(b.dataset.pregunta, $("#perfil-portada").value)));
+
+// ?q=<pregunta>&perfil=<perfil> abre la conversación con esa pregunta (útil para un QR o un link de demo).
+(() => {
+  const p = new URLSearchParams(location.search);
+  const q = p.get("q");
+  if (q) enviar(q.slice(0, 2000), ["vecino", "municipio", "profesional"].includes(p.get("perfil")) ? p.get("perfil") : "vecino");
+})();
+
+botonNuevo.addEventListener("click", () => {
+  conversacion.replaceChildren();
+  conversacion.hidden = true;
+  dock.hidden = true;
+  botonNuevo.hidden = true;
+  portada.hidden = false;
+  document.body.classList.remove("chateando");
+  $("#pregunta-portada").focus();
+});
