@@ -13,7 +13,11 @@
 //   submit    also submit each improvement once (REAL attempt). Needs ARCADE_URL
 //             and ARCADE_BOT_TOKEN; stops submitting on HTTP 401 or a new seed.
 //   first     index of the preset to start with (default 0)
-//   beam/tstep/per/brk/slack/rate/workers override the rotating presets.
+//   local     every Nth search is a local search around the best line (default 2:
+//             alternate; 0 = never). It keeps the serve and early contacts of the best
+//             replay and re-decides the later ones with a fine angle grid.
+//   beam/tstep/per/brk/slack/rate/workers override the rotating presets (fresh searches).
+//   lbeam/ltstep/lper tune the local searches (default 100 / 0.02 / 1500).
 //
 // Output (replays/ is git-ignored):
 //   replays/tas-results.csv            one row per search
@@ -50,12 +54,23 @@ const PRESETS = [
   { beam: 1000, tstep: 0.25, per: 400, brk: 3, slack: 20, rate: 0.2 },
 ]
 const OVERRIDES = Object.fromEntries(['beam', 'tstep', 'per', 'brk', 'slack', 'rate'].filter((k) => k in args).map((k) => [k, Number(args[k])]))
+// Local search around the best line: what took seed 3462220754 from 340 to 314 ticks.
+const LOCAL_EVERY = Number(args.local ?? 2)
+const LOCAL = { tstep: Number(args.ltstep ?? 0.02), beam: Number(args.lbeam ?? 100), per: Number(args.lper ?? 1500), brk: 2, slack: 16, rate: 0.25 }
+let freshSinceLocal = Math.max(0, LOCAL_EVERY - 1) // the first search is local when a best already exists
+let freshNo = 0
 
 mkdirSync(at('replays/loop/'), { recursive: true })
 const CSV = at('replays/tas-results.csv')
 const BEST = at(`replays/tas-best-${seed}.json`)
 const SUBMITTED = at(`replays/tas-submitted-${seed}.json`)
-if (!existsSync(CSV)) appendFileSync(CSV, 'finished_at,seed,run,beam,tstep,per,brk,slack,rate,target,runtime_s,ticks,ms,improved,submitted\n')
+const CSV_HEADER = 'finished_at,seed,run,beam,tstep,per,brk,slack,rate,target,runtime_s,ticks,ms,improved,submitted,mode'
+if (!existsSync(CSV)) appendFileSync(CSV, CSV_HEADER + '\n')
+else {
+  // older tables had no mode column: add it (their searches were all fresh)
+  const lines = readFileSync(CSV, 'utf8').trimEnd().split(/\r?\n/)
+  if (!lines[0].endsWith(',mode')) writeFileSync(CSV, [CSV_HEADER, ...lines.slice(1).map((l) => l + ',fresh')].join('\n') + '\n')
+}
 
 const stamp = () => new Date().toLocaleTimeString('es-CL', { hour12: false })
 const log = (...m) => console.log(`[${stamp()}]`, ...m)
@@ -128,13 +143,17 @@ let runNo = 0
 const children = new Set()
 function runOnce() {
   const n = ++runNo
-  const preset = { ...PRESETS[(FIRST + n - 1) % PRESETS.length], ...OVERRIDES }
+  const local = Boolean(best) && LOCAL_EVERY > 0 && freshSinceLocal >= LOCAL_EVERY - 1
+  if (local) freshSinceLocal = 0
+  else freshSinceLocal++
+  const preset = local ? { ...LOCAL } : { ...PRESETS[(FIRST + freshNo++) % PRESETS.length], ...OVERRIDES }
+  const from = local ? best.file : null
   const target = best ? best.ticks - 1 : 0
   const tag = `${seed}-${new Date().toISOString().replace(/[:.]/g, '-')}-r${n}`
   const out = `replays/loop/${tag}.json`
   const argv = ['tas-breakout.mjs', `seed=${seed}`, `window=1`, `time=${RUNTIME}`, `workers=${WORKERS}`, `out=${out}`,
-    ...Object.entries(preset).map(([k, v]) => `${k}=${v}`), ...(target ? [`target=${target}`] : [])]
-  log(`run ${n} start: ${Object.entries(preset).map(([k, v]) => `${k}=${v}`).join(' ')}${target ? ` target<=${target}` : ''}`)
+    ...Object.entries(preset).map(([k, v]) => `${k}=${v}`), ...(target ? [`target=${target}`] : []), ...(from ? [`from=${from}`] : [])]
+  log(`run ${n} start (${local ? `local around ${from}` : 'fresh'}): ${Object.entries(preset).map(([k, v]) => `${k}=${v}`).join(' ')}${target ? ` target<=${target}` : ''}`)
   const logFile = createWriteStream(at(`replays/loop/${tag}.log`))
   const child = spawn(process.execPath, argv, { cwd: fileURLToPath(here), stdio: ['ignore', 'pipe', 'pipe'] })
   children.add(child)
@@ -154,7 +173,7 @@ function runOnce() {
     }
     const submitted = improved ? await submitBest() : 'no'
     appendFileSync(CSV, [new Date().toISOString(), seed, n, preset.beam, preset.tstep, preset.per, preset.brk, preset.slack,
-      preset.rate, target || '', RUNTIME, r ? r.ticks : '', r ? r.ms : '', improved ? 'yes' : 'no', submitted].join(',') + '\n')
+      preset.rate, target || '', RUNTIME, r ? r.ticks : '', r ? r.ms : '', improved ? 'yes' : 'no', submitted, local ? 'local' : 'fresh'].join(',') + '\n')
     log(`run ${n} end: ${r ? `${r.ticks} ticks = ${(r.ms / 1000).toFixed(3)} s` : 'no faster win'}` +
       `${improved ? '  ** NEW BEST **' : ''} | best ${best ? `${best.ticks} ticks = ${(best.ms / 1000).toFixed(3)} s` : '-'}`)
     resolve()
