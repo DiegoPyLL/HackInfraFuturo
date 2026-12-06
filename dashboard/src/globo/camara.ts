@@ -17,7 +17,8 @@ export const duracion = (segundos: number) => (sinMovimiento() ? 0 : segundos);
  * - clic izquierdo y arrastrar mueve el mapa (con un dedo en pantalla táctil);
  * - clic derecho y arrastrar, la rueda apretada o Ctrl + arrastrar inclinan y giran (dos dedos en táctil);
  * - la rueda y el pellizco acercan. Sin zoom con clic derecho ni la vista libre de Shift + arrastrar.
- * Con poca inercia el mapa se detiene al soltar, y el zoom queda entre ZOOM_MINIMO y ZOOM_MAXIMO.
+ * Con poca inercia el mapa se detiene al soltar, el zoom queda entre ZOOM_MINIMO y ZOOM_MAXIMO y la inclinación
+ * no pasa de 70° desde la vertical.
  */
 export function configurarControles(v: Viewer) {
   const c = v.scene.screenSpaceCameraController;
@@ -31,6 +32,8 @@ export function configurarControles(v: Viewer) {
   c.inertiaZoom = 0.4;
   c.minimumZoomDistance = ZOOM_MINIMO;
   c.maximumZoomDistance = ZOOM_MAXIMO;
+  // inclinar no llega al horizonte (ahí arrastrar se descontrola): como mucho 70° desde la vertical, o sea −20°
+  c.maximumTiltAngle = CMath.toRadians(70);
   v.scene.canvas.addEventListener("contextmenu", (e) => e.preventDefault()); // inclinar con clic derecho sin menú
 }
 
