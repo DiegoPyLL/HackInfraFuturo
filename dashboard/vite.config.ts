@@ -10,5 +10,6 @@ const API = `http://127.0.0.1:${process.env.ZONA_API_PORT ?? "8765"}`;
 export default defineConfig(({ mode }) => ({
   base: mode === "globo" ? "/globo/" : "/",
   plugins: [react()],
-  server: { port: 5173, proxy: { "/api": { target: API, changeOrigin: true } } },
+  // fs.allow: las fuentes Geist se toman de chatbot/static/marca/ (un solo lugar para la marca de las dos pantallas).
+  server: { port: 5173, fs: { allow: [".."] }, proxy: { "/api": { target: API, changeOrigin: true } } },
 }));

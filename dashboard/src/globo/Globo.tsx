@@ -21,6 +21,7 @@ const ACELERACION = 30; // 1 s en pantalla = 30 s de viento
 const ALTO_NORMA = 500; // m: la columna de la norma en cada estación
 const RADIO_AREA: Record<string, number> = { mineria: 250, puerto: 150, sanitaria: 120 };
 const VIENTO_QUIETO: VientoPluma = { vel: 3, dir: 225 };
+const CHILE = Cartesian3.fromDegrees(-71.5, -33, 5_200_000);
 
 export type Modo = MapaConfig["proveedor"];
 export type Seleccion =
@@ -40,6 +41,8 @@ interface Props {
   onPrecarga: (slug: string) => void;
   onModo: (m: Modo) => void;
   onFallo: (motivo: string) => void;
+  /** En la portada: la cámara vuelve a Chile y se mece despacio hasta que la persona toca el globo. */
+  inactivo?: boolean;
 }
 
 function rampa(oscuro: boolean): Color[] {
@@ -78,7 +81,7 @@ function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
 }
 
 export default function Globo(props: Props) {
-  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo } = props;
+  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo } = props;
   const div = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
@@ -124,7 +127,7 @@ export default function Globo(props: Props) {
         v.scene.globe.depthTestAgainstTerrain = true;
         createOsmBuildingsAsync().then((t) => { if (!v!.isDestroyed()) v!.scene.primitives.add(t); }).catch(() => {});
       }
-      v.camera.setView({ destination: Cartesian3.fromDegrees(-71.5, -33, 5_200_000) });
+      v.camera.setView({ destination: CHILE });
       const clic = new ScreenSpaceEventHandler(v.scene.canvas);
       clic.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => {
         const p = v!.scene.pick(e.position);
@@ -142,6 +145,33 @@ export default function Globo(props: Props) {
       if (v && !v.isDestroyed()) v.destroy();
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- portada: de vuelta a Chile y un vaivén lento (±9°, ciclo de ~2 min) ----------
+  const primeraVista = useRef(true);
+  useEffect(() => {
+    if (!viewer || !inactivo) return;
+    if (!primeraVista.current) viewer.camera.flyTo({ destination: CHILE, duration: 1.6 });
+    primeraVista.current = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now();
+    let antes = t0;
+    let quieto = false;
+    const tocar = new ScreenSpaceEventHandler(viewer.scene.canvas);
+    for (const tipo of [ScreenSpaceEventType.LEFT_DOWN, ScreenSpaceEventType.RIGHT_DOWN, ScreenSpaceEventType.WHEEL,
+                        ScreenSpaceEventType.PINCH_START]) {
+      tocar.setInputAction(() => { quieto = true; }, tipo);
+    }
+    const quitar = viewer.scene.preRender.addEventListener(() => {
+      const ahora = performance.now();
+      const dt = Math.min(0.1, (ahora - antes) / 1000);
+      antes = ahora;
+      if (!quieto) viewer.camera.rotate(Cartesian3.UNIT_Z, -0.004 * Math.sin((ahora - t0) / 20000) * dt);
+    });
+    return () => {
+      quitar();
+      if (!tocar.isDestroyed()) tocar.destroy();
+    };
+  }, [viewer, inactivo]);
 
   const oscuro = modo !== "osm";
   const lut = useMemo(() => rampa(oscuro), [oscuro]);

@@ -108,8 +108,33 @@ flowchart TD
     E4 --> ACC2["Acciones: observación SEIA, denuncia SMA,<br/>transparencia · lo que no sabemos"]
 ```
 
+**Cómo se ve (una sola pantalla sobre el globo):**
+
+1. **Portada.** El globo queda de fondo, tras un velo claro. Arriba va la pregunta «¿Qué pasa en tu zona?» y una caja de texto con lugar opcional. Abajo, «¿Quién pregunta?» con los perfiles y un ejemplo por zona precargada.
+2. **Investigando.** La consulta pasa a una píldora arriba, con el botón «Nueva consulta». A la derecha aparecen los 4 pasos, y en el paso 2 se ven las fuentes en vivo. Si falta el lugar, el paso 1 lo pregunta ahí mismo.
+3. **Listo.** Los pasos se pliegan en una línea («Revisamos 9 fuentes en 38 s»). Debajo va **En simple**, luego las acciones, y el detalle en pliegues cerrados: calidad de vida, proyectos, promesa vs. historial y ficha completa.
+
+Con `?lugar=…&pregunta=…`, como en el botón del chat, la pantalla se salta la portada.
+
+**Con el agente de ElevenLabs, AnIA** (si hay `ELEVENLABS_API_KEY` y `ELEVENLABS_AGENT_ID` en `.env` o `.env.local`), la portada es una conversación, por texto o con el botón **Hablar**. AnIA abre con «¡Hola! Soy AnIA, ¿en qué te puedo ayudar?»:
+
+- La persona se presenta, cuenta qué está haciendo y qué le preocupa.
+- Cada cosa que **declara** (una servidumbre, una empresa que contamina, el aire) queda anotada con a quién acudir y un borrador. Lleva la marca «declaración tuya, no verificada» y se guarda como reporte de vecino anónimo solo si la persona lo pide.
+- Cuando el agente sabe el lugar y la pregunta, investiga: el globo vuela, aparecen los pasos y el agente explica el **reporte corto** en 3 o 4 frases.
+
+**La voz de AnIA:**
+- El botón **Hablar** abre la voz. Después solo enciende o apaga el micrófono; aunque esté apagado, AnIA sigue respondiendo con voz.
+- Mientras AnIA habla, o mientras suena la respuesta, el micrófono queda en pausa.
+- La respuesta final suena sola: en voz la dice AnIA y, por texto, se reproduce la narración del reporte.
+
+El reporte corto (una frase, 3 cifras, 2 puntos con fuente, lo que declaraste y 1 acción) se puede **escuchar** con la voz `a7NxsR5B1mpwgpVa10g3` (`eleven_v4`). El resto queda tras **Ver todo el detalle**.
+
+Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../hif/zona/voz.py), [hif/zona/hallazgos.py](../hif/zona/hallazgos.py), [prompts/zona/agente_voz.md](../prompts/zona/agente_voz.md) y [dashboard/src/agente.ts](../dashboard/src/agente.ts).
+
 | Pieza del flujo 2 | Estado | Nota |
 |---|---|---|
+| Una sola pantalla: portada → pasos → respuesta | ✅ | Rama `feat/una-pantalla` |
+| Agente de ElevenLabs (texto y voz), hallazgos y reporte corto | ✅ | Rama `feat/una-pantalla`. Agente creado con `scripts/crear_agente_voz.py`; probado en vivo por texto y por voz |
 | Las 4 etapas en streaming, para cualquier lugar de Chile | ✅ | PR #61 |
 | Fuentes en vivo (GeoIDE, INE, Sernageomin, Firecrawl) | ✅ | Firecrawl es la más lenta; `ZONA_FIRECRAWL=0` la apaga |
 | Servido por el chat en `/globo/` | ✅ | PR #94 · compilar una vez: `cd dashboard && npx pnpm install && npx pnpm build:globo` |
@@ -157,7 +182,7 @@ python -m chatbot.servidor --demo                                    # http://lo
 ```
 
 - **Flujo 1:** `http://localhost:8080/` y las preguntas de la tabla de la lente.
-- **Flujo 2:** `http://localhost:8080/globo/`. Escribe un lugar de Chile y una pregunta.
+- **Flujo 2:** `http://localhost:8080/globo/`. Escribe un lugar de Chile y una pregunta. Con el agente: pon `ELEVENLABS_API_KEY` en `.env.local`, corre `python scripts/crear_agente_voz.py`, pega el `ELEVENLABS_AGENT_ID` que te muestra y reinicia el servidor.
 - **Flujo 3:** en el chat pregunta «Vivo en Mejillones, ¿qué proyectos vienen?» y toca **Ver la afectación del aire en 3D**.
 
 ## Pendientes, por persona
