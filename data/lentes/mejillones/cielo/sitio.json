@@ -1,0 +1,47 @@
+{
+ "lugar": "mejillones",
+ "lente": "industria",
+ "issue_lente": 35,
+ "indice": "brillo",
+ "bandas": [
+  "B02",
+  "B03",
+  "B04"
+ ],
+ "proyecto": {
+  "id": null,
+  "nombre": null
+ },
+ "pendiente": [
+  "Elegir una ampliación aprobada y construida (relave, planta o puerto). Los proyectos en calificación aún no existen en el terreno: no hay «después» que mirar.",
+  "relaves.json (#35) solo trae 1 depósito en la comuna (Michilla, INACTIVO, un punto): no sirve para ver ampliación.",
+  "Polígono: la lente solo tiene puntos (SEIA/SMA); falta el área del proyecto desde el expediente."
+ ],
+ "advertencias": [
+  "En el desierto el NDVI no aplica: se usa brillo."
+ ],
+ "estado": "pendiente",
+ "poligono": null,
+ "origen_poligono": null,
+ "antes": {
+  "fecha": null,
+  "escena": null,
+  "nubes_pct": null,
+  "imagen": "antes.png",
+  "tif": "antes.tif"
+ },
+ "despues": {
+  "fecha": null,
+  "escena": null,
+  "nubes_pct": null,
+  "imagen": "despues.png",
+  "tif": "despues.tif"
+ },
+ "bandas_archivo": [
+  "B02",
+  "B03",
+  "B04",
+  "B08"
+ ],
+ "factor_escala": 10000
+}
