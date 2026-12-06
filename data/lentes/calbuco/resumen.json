@@ -807,5 +807,66 @@
  "centroide": [
   -41.78019,
   -73.158439
- ]
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Mirasol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 37.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A07",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2015-05-07",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 38.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.26,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 29
+     }
+    ]
+   }
+  ],
+  "advertencia": "Promedios anuales orientativos con datos diarios (validados, preliminares o no validados, ver aire.json); la norma se evalúa por trienios y los valores de norma deben verificarse."
+ },
+ "censo": {
+  "poblacion": 36474,
+  "hombres": 18374,
+  "mujeres": 18100,
+  "viviendas": 15942,
+  "viviendas_desocupadas": 2121,
+  "hogares": 13410,
+  "personas_por_hogar": 2.7,
+  "mayores_de_65": 5400,
+  "pct_mayores_de_65": 14.8
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 25,
+  "por_estado": {},
+  "depositos": []
+ }
 }
