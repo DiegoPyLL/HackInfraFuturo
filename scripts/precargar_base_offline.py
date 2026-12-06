@@ -132,7 +132,7 @@ def pedir(q: str, servidor: str = OVERPASS) -> dict:
 
 
 def armar(slug: str, centro: tuple[float, float], servidor: str = OVERPASS) -> Path:
-    from shapely.geometry import LineString, mapping
+    from shapely.geometry import LineString, box, mapping
 
     area = area_de_la_lente(slug, centro)
     urbana = es_urbana(area)
@@ -153,8 +153,12 @@ def armar(slug: str, centro: tuple[float, float], servidor: str = OVERPASS) -> P
     for pol in tierra(area, costas):
         features.append({"type": "Feature", "properties": {"tipo": "tierra"},
                          "geometry": mapping(pol.simplify(SIMPLIFICAR, preserve_topology=True))})
+    marco = box(area[1], area[0], area[3], area[2])
     for clase, nombre, linea in rutas:
-        g = LineString(linea).simplify(SIMPLIFICAR)
+        # recortada al área: fuera de ella no hay tierra ni mar dibujados y la ruta quedaría suelta sobre el gris
+        g = LineString(linea).intersection(marco).simplify(SIMPLIFICAR)
+        if g.is_empty:
+            continue
         features.append({"type": "Feature", "properties": {"tipo": "ruta", "clase": clase, "nombre": nombre},
                          "geometry": mapping(g)})
     for clase, nombre, lon, lat in lugares:
