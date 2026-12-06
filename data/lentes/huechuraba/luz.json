@@ -1,0 +1,92 @@
+{
+ "fuente": "NASA Black Marble (VNP46A2, VIIRS Suomi NPP) vía NASA GIBS",
+ "producto": "VNP46A2 v2: VIIRS/NPP Gap-Filled Lunar BRDF-Adjusted Nighttime Lights Daily L3 Global 15 arc-second",
+ "capa_gibs": "VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance",
+ "servicio": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+ "paleta": "https://gibs.earthdata.nasa.gov/colormaps/v1.3/VIIRS_DayNightBand_At_Sensor_Radiance.xml",
+ "responsable": "NASA (equipo Black Marble; GIBS, ESDIS)",
+ "licencia": "Datos abiertos de NASA Earth Science: uso libre, se pide citar a NASA (https://www.earthdata.nasa.gov/engage/open-data-services-software-policies)",
+ "url": "https://worldview.earthdata.nasa.gov/?v=-70.839844,-33.569824,-70.435547,-33.165527&l=VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance&t=2025-07-15-T00:00:00Z",
+ "anio": 2025,
+ "fechas": [
+  "2025-01-15",
+  "2025-02-15",
+  "2025-03-15",
+  "2025-04-15",
+  "2025-05-15",
+  "2025-06-15",
+  "2025-07-15",
+  "2025-08-15",
+  "2025-09-15",
+  "2025-10-15",
+  "2025-11-15",
+  "2025-12-15"
+ ],
+ "fecha_corte": "2025-12-15",
+ "fecha_consulta": "2026-12-06",
+ "certeza": "≈",
+ "unidad": "nW/cm²/sr",
+ "tope": 38.2,
+ "imagen": "luz.png",
+ "rectangulo": {
+  "oeste": -70.839844,
+  "sur": -33.569824,
+  "este": -70.435547,
+  "norte": -33.165527
+ },
+ "paso_grados": 0.00439453125,
+ "pixeles": {
+  "ancho": 92,
+  "alto": 92
+ },
+ "rampa": [
+  {
+   "valor": 1.0,
+   "color": "#3b0f70"
+  },
+  {
+   "valor": 3.0,
+   "color": "#8c2981"
+  },
+  {
+   "valor": 10.0,
+   "color": "#de4968"
+  },
+  {
+   "valor": 25.0,
+   "color": "#fe9f6d"
+  },
+  {
+   "valor": 38.2,
+   "color": "#fcfdbf"
+  }
+ ],
+ "comuna": {
+  "nombre": "Huechuraba",
+  "pixeles": 231,
+  "media": 21.07,
+  "minima": 2.28,
+  "maxima": 38.2,
+  "sobre_tope_pct": 48.9,
+  "limite": "OpenStreetMap, relation 164091"
+ },
+ "region": {
+  "nombre": "Región Metropolitana de Santiago",
+  "pixeles": 77440,
+  "media": 3.57,
+  "minima": 0.05,
+  "maxima": 38.2,
+  "sobre_tope_pct": 6.8,
+  "paso_grados": 0.004395,
+  "limite": "OpenStreetMap, relation 198848"
+ },
+ "rectangulo_resumen": {
+  "pixeles": 8464,
+  "media": 18.88,
+  "minima": 0.12,
+  "maxima": 38.2,
+  "sobre_tope_pct": 44.6
+ },
+ "limites": "Límites de comuna y región: © OpenStreetMap contribuidores (ODbL), vía Nominatim",
+ "advertencia": "Aproximado: el satélite mide la luz que sale hacia arriba, promediada en 12 noches del año (una por mes); no es el brillo del cielo que ve una persona desde el suelo. Los valores se leen de la paleta de la imagen de GIBS (tramos de 0,1 a 0,6) y la paleta satura en 38,2 nW/cm²/sr."
+}
