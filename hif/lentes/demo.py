@@ -8,6 +8,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from hif.lentes import sma
+
 PREGUNTAS = (
     "Vivo en {comuna}. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
     "¿Esas empresas cumplen lo que prometieron?",
@@ -42,20 +44,36 @@ def que_viene(res: dict, proyectos: list[dict], anio_actual: int) -> dict:
             "fuentes": ["seia"]}
 
 
+TERMINADOS = {  # en plural, para «Terminados: 6 …»
+    "Terminado - PDC Satisfactorio": "con un programa de cumplimiento cumplido, sin multa",
+    "Terminado - Absolución": "con absolución",
+    "Terminado - Sanción": "con sanción",
+}
+
+
 def cumplen(res: dict) -> dict:
-    pvh, sma = res["promesa_vs_historial"], res["sma"]
-    en_ejecucion = [u for u in pvh if any("ejecución" in (s["estado"] or "") or "En curso" in (s["estado"] or "")
-                                          for s in u["sancionatorios"])]
-    texto = (f"La SMA fiscaliza {sma['unidades']} instalaciones en {res['comuna']}: {sma['fiscalizaciones']} fiscalizaciones "
-             f"y {sma['sancionatorios']} procedimientos sancionatorios en {len(pvh)} instalaciones.")
-    if en_ejecucion:
+    pvh, sma_ = res["promesa_vs_historial"], res["sma"]
+    texto = (f"La SMA fiscaliza {sma_['unidades']} instalaciones en {res['comuna']}: {sma_['fiscalizaciones']} "
+             f"fiscalizaciones y {sma_['sancionatorios']} procedimientos sancionatorios en {len(pvh)} instalaciones.")
+    abiertos = [(u, [s for s in u["sancionatorios"] if sma.abierto(s["estado"])]) for u in pvh]
+    abiertos = [(u, ss) for u, ss in abiertos if ss]
+    if abiertos:
         texto += " Abiertos hoy: " + "; ".join(
-            f"{u['unidad'].title()} ({', '.join(s['expediente'] + ' · ' + s['estado'] for s in u['sancionatorios'])})"
-            for u in en_ejecucion) + "."
-    cerrados_pdc = sum(1 for u in pvh for s in u["sancionatorios"] if "PDC Satisfactorio" in (s["estado"] or ""))
-    if cerrados_pdc:
-        texto += (f" Otros {cerrados_pdc} terminaron con un programa de cumplimiento aprobado y ejecutado "
-                  "(la empresa corrigió sin multa).")
+            f"{u['unidad'].title()} ({', '.join(s['expediente'] + ', ' + sma.estado_llano(s['estado']) for s in ss)})"
+            for u, ss in abiertos) + "."
+    terminados: dict[str, int] = {}
+    for u in pvh:
+        for s in u["sancionatorios"]:
+            if not sma.abierto(s["estado"]):
+                terminados[s["estado"]] = terminados.get(s["estado"], 0) + 1
+    if terminados:
+        texto += " Terminados: " + "; ".join(f"{n} {TERMINADOS.get(e, sma.estado_llano(e))}" for e, n in
+                                             sorted(terminados.items(), key=lambda x: -x[1])) + "."
+    multas = [(s["multa_uta"], sma.abierto(s["estado"])) for u in pvh for s in u["sancionatorios"] if s["multa_uta"]]
+    if multas:
+        total = f"{sum(m for m, _ in multas):,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        nota = " (incluye procedimientos aún abiertos)" if any(a for _, a in multas) else ""
+        texto += f" Multas registradas en SNIFA: {total} UTA{nota}."
     return {"texto": texto, "promesa_vs_historial": pvh, "fuentes": ["sma", "seia"]}
 
 
