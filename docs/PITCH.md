@@ -73,11 +73,35 @@ Las dos capas ya están en `main`: reportes de vecinos por voz (#38) e imagen sa
 - [x] Calbuco responde cada pregunta del pescador (PR #75). Verificado el 6-dic en `--demo`: 45 concesiones, 4 solicitudes, 8.914 UTA, «escape masivo» y la solicitud a Sernapesca
 - [x] Dato de SINCA confirmado: MP10 hasta 2009 y SO₂ hasta 2008
 - [x] Multa en pesos: 8.914 UTA × $873.624 = $7.787 millones
-- [ ] **Confirmar la hora de cierre de la entrega con la organización** (`docs/BASES.md` dice 10:30, en un horario tentativo)
-- [ ] Tener a mano la fuente del ICVU 2025 y 2024 (CChC-UC) para las cifras del marco
+- [x] Fuentes oficiales del ICVU y de las cifras de cada lente: sección «Fuentes oficiales»
 - [ ] Decidir si el chat muestra el año del último dato de MP10 en Mejillones, o se dice solo «ya no se mide»
-- [ ] Actualizar las láminas al guion nuevo (marco ICVU y don Luis)
-- [ ] Ensayar 3 veces con cronómetro
-- [ ] Grabar el video de respaldo antes del cierre
+- [ ] Grabar el **video demostrativo** siguiendo el guion (reemplaza las láminas; ver «Video demostrativo»)
+- [ ] Ensayar 3 veces con cronómetro, con el video
 
-Láminas: [pitch-laminas.pdf](pitch-laminas.pdf) para verlas en GitHub, y [pitch-laminas.html](pitch-laminas.html) para presentar: se abre en el navegador; flechas o clic para avanzar, N muestra las notas del orador y F pone pantalla completa. **Todavía tienen el guion anterior.** El pitch anterior, de chile-law, está en [pitch-chile-law.md](pitch-chile-law.md).
+## Video demostrativo
+
+Las láminas se desestiman: en el pitch se muestra un **video demostrativo** grabado del chat con `--demo` (sin red), siguiendo la columna «Qué se muestra» del guion.
+
+- Una toma por bloque del guion: Calbuco (3 preguntas), aire en dos ciudades, la ficha con fuente y fecha, el QR del MCP.
+- Con el cursor sobre el dato que se nombra (en Estación Central, el MP10, que no es lo primero de la respuesta).
+- Sin datos personales en pantalla: ni direcciones reales ni reportes de terceros.
+- El chat en vivo queda de respaldo por si el jurado quiere preguntar algo distinto.
+
+`pitch-laminas.pdf` y `pitch-laminas.html` quedan como referencia del guion anterior. El pitch de chile-law está en [pitch-chile-law.md](pitch-chile-law.md).
+
+## Fuentes oficiales
+
+**Marco de impacto (ICVU, CChC e Instituto de Estudios Urbanos y Territoriales UC)**
+- ICVU 2025: 39 comunas en nivel bajo (39,4%), 3.998.196 habitantes. [Documento ICVU 2025](https://estudiosurbanos.uc.cl/wp-content/uploads/2026/07/DOCUMENTO-ICVU-2025-1.pdf) · [Serie ICVU 2015-2025](https://estudiosurbanos.uc.cl/wp-content/uploads/2026/04/20260423-ICVU-2015_2025-1.pdf)
+- ICVU 2024: salud y medioambiente es la dimensión peor evaluada, con 64% de las comunas en nivel medio bajo o bajo. [Informe ICVU 2024](https://estudiosurbanos.uc.cl/wp-content/uploads/2025/06/Informe-ICVU-2024-1.pdf)
+- Cobertura: el índice mide las comunas de 50.000 habitantes o más. Confirmarlo en el documento 2025 antes de decirlo; la cifra se ha reportado en versiones anteriores del índice.
+
+**Cifras de las lentes** (también en `data/lentes/*/fuentes.json`)
+- Proyectos: [SEIA, buscador de proyectos](https://seia.sea.gob.cl/busqueda/buscarProyecto.php)
+- Fiscalizaciones y sanciones: [SNIFA, datos abiertos](https://snifa.sma.gob.cl/DatosAbiertos) · [SNIFA, procedimientos sancionatorios](https://snifa.sma.gob.cl/Sancionatorio) (Punta Redonda: expediente D-103-2018)
+- Aire: [SINCA](https://sinca.mma.gob.cl) · [Estación Parque O'Higgins](https://sinca.mma.gob.cl/index.php/estacion/index/key/D14) · Mejillones: estaciones en `data/lentes/mejillones/fuentes.json`
+- Población: [Censo 2024, INE](https://censo2024.ine.gob.cl/estadisticas/)
+- Agua: [DGA, derechos de agua](https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/) · [DGA, decretos de escasez hídrica](https://dga.mop.gob.cl/uploads/sites/13/2024/07/Decretos_zonas_escasez_historico_04-09-2026.xls)
+- Relaves: [SERNAGEOMIN, catastro de relaves](https://www.sernageomin.cl/catastro-relaves.html)
+- Ruido: [DS 38/2011 MMA, Ley Chile](https://www.bcn.cl/leychile/navegar?idNorma=1040928)
+- Valor de la UTA para pasar la multa a pesos: SII, tabla de UTM y UTA 2026
