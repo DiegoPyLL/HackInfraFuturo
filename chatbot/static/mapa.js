@@ -1,4 +1,4 @@
-// Chile Claro · mapa de la respuesta (issue #43). Sin frameworks ni build.
+// Lo que viene · mapa de la respuesta (issue #43). Sin frameworks ni build.
 // Usa Google Maps si el servidor entrega una llave de navegador; si no, Leaflet + OpenStreetMap.
 // Dibuja: el punto consultado con un radio de 500 m, los proyectos cercanos coloreados por certeza
 // (✔ ≈ ?), un buscador de direcciones, cuántos proyectos ✔ hay a 500 m del punto buscado y la foto de
