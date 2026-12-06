@@ -341,8 +341,15 @@ export default function Globo(props: Props) {
             const p = ent.properties?.getValue(JulianDate.now()) as FeatureMapa["properties"];
             const color = Color.fromCssColorString(colorDe(p, capa.color));
             if (ent.polygon) {
-              ent.polygon.material = new ColorMaterialProperty(color.withAlpha(p.tipo === "area_protegida" ? 0.2 : 0.5));
+              const tenue = p.tipo === "area_protegida" || p.tipo === "zona_drones"; // zonas grandes: se ve el terreno
+              ent.polygon.material = new ColorMaterialProperty(color.withAlpha(tenue ? 0.2 : 0.5));
               ent.polygon.outline = new ConstantProperty(false);
+            }
+            if (ent.polyline) { // líneas (aerovías de la DGAC): punteadas, porque son corredores en altura, no caminos
+              ent.polyline.material = p.tipo === "aerovia"
+                ? new PolylineDashMaterialProperty({ color, dashLength: 16 })
+                : new ColorMaterialProperty(color);
+              ent.polyline.width = new ConstantProperty(2.5);
             }
             ent.properties?.addProperty("info", { tipo: "proyecto", p });
           }
