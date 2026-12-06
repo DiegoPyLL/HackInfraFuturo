@@ -14,7 +14,8 @@ interface Lente {
   seia_proyectos: number; seia_aprobados: number; seia_por_estado: Record<string, number>; en_calificacion: number;
   sma_unidades: number; sancionatorios: number; sancionatorios_en_curso: number; fiscalizaciones: number;
   multa_uta: number; acciones_abiertas: number; fuentes: number; registros: number;
-  region: string; ciudad: string; certeza: Certeza;
+  region: string; ciudad: string; certeza: Certeza; lente: string;
+  viviendas: number; viviendas_desocupadas: number; agua_derechos: number; agua_caudal_l_s: number;
 }
 interface Certeza { verificado: number; aproximado: number; sin_confirmar: number }
 interface Fuente { id: string; nombre: string; lentes: number; registros: number; leido: string }
@@ -62,6 +63,27 @@ function agrupar(filas: Lente[], clave: "region" | "ciudad"): Grupo[] {
   return [...salida.values()];
 }
 
+// ---------- los casos de la demo y el link al globo ----------
+
+const PREGUNTA_LENTE: Record<string, string> = {
+  ciudad: "¿Qué se construye cerca y alcanzan los servicios?",
+  industria: "¿Qué proyectos industriales vienen y qué han cumplido?",
+  mar: "¿Qué pasa con las salmoneras y el mar del que vivo?",
+};
+/** Los cuatro casos del pitch: su tema y la pregunta con que se abren en el globo. */
+const CASOS: Record<string, { tema: string; pregunta?: string; medidas: string[] }> = {
+  calbuco: { tema: "Salmoneras y pesca artesanal", medidas: ["multas_hab", "seia_hab"] },
+  mejillones: { tema: "Industria, puerto y termoeléctricas", medidas: ["seia_hab", "en_calificacion"] },
+  "estacion-central": { tema: "Edificios en altura y servicios del barrio", medidas: ["desocupadas", "acciones"] },
+  colina: { tema: "Data centers e industria", pregunta: "¿Qué data centers e industrias vienen y qué han cumplido?",
+            medidas: ["agua_derechos", "en_calificacion"] },
+};
+/** El globo con la consulta de esa comuna ya hecha (la misma pregunta de su caso o de su lente). */
+function enlaceGlobo(l: Lente): string {
+  const pregunta = CASOS[l.slug]?.pregunta ?? PREGUNTA_LENTE[l.lente] ?? PREGUNTA_LENTE.ciudad;
+  return `${import.meta.env.BASE_URL}?${new URLSearchParams({ lugar: l.comuna, pregunta })}`;
+}
+
 /** Tasa por cada `base` habitantes, con un decimal si es chica. */
 const tasa = (x: number, poblacion: number, base: number) => (poblacion ? Math.round((x / poblacion) * base * 10) / 10 : 0);
 const decimal = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 1 });
@@ -91,6 +113,7 @@ export function Metricas() {
   const ciudades = useMemo(() => agrupar(filas, "ciudad"), [filas]);
   const nombresRegion = useMemo(() => [...new Set((datos?.lentes ?? []).map((l) => l.region))].sort((a, b) => a.localeCompare(b, "es")), [datos]);
   const inicio = import.meta.env.BASE_URL;
+  if (datos && new URLSearchParams(window.location.search).has("presentar")) return <Presentacion datos={datos} />;
 
   return (
     <div className="met">
@@ -103,7 +126,10 @@ export function Metricas() {
             {datos && ` Actualizado el ${fechaLarga(datos.generado.slice(0, 10))} a las ${datos.generado.slice(11, 16)}.`}
           </p>
         </div>
-        <a className="boton-secundario" href={inicio}>← Volver al globo</a>
+        <span className="met-cabeza-botones">
+          <a className="boton-secundario" href="?presentar">▶ Modo presentación</a>
+          <a className="boton-secundario" href={inicio}>← Volver al globo</a>
+        </span>
       </header>
 
       {error && <p className="aviso aviso-error">No pudimos leer las métricas: {error}</p>}
@@ -155,7 +181,7 @@ export function Metricas() {
             </div>
             <Barras titulo="Acciones abiertas por comuna" unidad="acciones"
                     filas={filas.map((l) => ({
-                      id: l.slug, etiqueta: l.comuna, valor: l.acciones_abiertas,
+                      id: l.slug, etiqueta: l.comuna, valor: l.acciones_abiertas, href: enlaceGlobo(l),
                       detalle: [`${n(l.en_calificacion)} proyectos en calificación`, `${n(l.sancionatorios_en_curso)} sancionatorios en curso`, l.grupo],
                     }))} />
           </Seccion>
@@ -172,7 +198,7 @@ export function Metricas() {
             <div className="met-dos">
               <Barras titulo="Multas de la SMA por comuna" unidad="UTA"
                       filas={filas.map((l) => ({
-                        id: l.slug, etiqueta: l.comuna, valor: l.multa_uta,
+                        id: l.slug, etiqueta: l.comuna, valor: l.multa_uta, href: enlaceGlobo(l),
                         detalle: [`${n(l.sancionatorios)} procesos sancionatorios`, `${n(l.sma_unidades)} unidades fiscalizables`],
                       }))} />
               <Barras titulo="Proyectos del SEIA por estado" unidad="proyectos" todas
@@ -340,6 +366,9 @@ function Juego({ filas }: { filas: Lente[] }) {
             <span aria-hidden="true">{acerto ? "✓" : "✕"}</span> {acerto ? "¡Bien!" : "No esta vez."}{" "}
             {(ganadora === a.slug ? a : b).comuna} tiene {decimal.format(Math.max(p.valor(a)!, p.valor(b)!) / Math.min(p.valor(a)!, p.valor(b)!))} veces más.
             <small> Fuente: {p.fuente}.</small>
+            <span className="met-juego-links">
+              Ver en el globo: <a href={enlaceGlobo(a)}>{a.comuna}</a> · <a href={enlaceGlobo(b)}>{b.comuna}</a>
+            </span>
           </p>
           <button type="button" className="met-boton" onClick={siguiente} autoFocus>Siguiente →</button>
         </div>
@@ -545,7 +574,7 @@ function Tile({ etiqueta, valor, detalle, destacado }: { etiqueta: string; valor
   );
 }
 
-interface Fila { id: string; etiqueta: string; valor: number; detalle: string[] }
+interface Fila { id: string; etiqueta: string; valor: number; detalle: string[]; href?: string }
 
 /** Barras horizontales de una sola serie (un color), de mayor a menor, con el valor en la punta y el detalle al
  *  pasar el mouse o con el teclado. */
@@ -566,7 +595,7 @@ function Barras({ titulo, unidad, filas, todas: siempreTodas, orden: modo }: { t
               onMouseMove={(e) => mostrar(f, e)}
               onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); setTip({ x: r.left + r.width / 2, y: r.top, f }); }}
               onBlur={() => setTip(undefined)}>
-            <span className="met-barra-nombre">{f.etiqueta}</span>
+            <span className="met-barra-nombre">{f.href ? <a href={f.href} title={`Ver ${f.etiqueta} en el globo`}>{f.etiqueta}</a> : f.etiqueta}</span>
             <span className="met-barra-pista">
               <span className="met-barra" style={{ width: `${(f.valor / max) * 100}%` }} />
               <span className="met-barra-valor">{Number.isInteger(f.valor) ? corto(f.valor) : decimal.format(f.valor)}</span>
@@ -671,7 +700,7 @@ function TablaComunas({ filas }: { filas: Lente[] }) {
             <tr key={l.slug}>
               {COLUMNAS.map((c) => (
                 <td key={c.k} className={c.num ? "num" : ""}>
-                  {c.num ? n(l[c.k] as number) : String(l[c.k])}
+                  {c.num ? n(l[c.k] as number) : c.k === "comuna" ? <a href={enlaceGlobo(l)}>{l.comuna}</a> : String(l[c.k])}
                 </td>
               ))}
             </tr>
@@ -724,6 +753,118 @@ function TusTramites() {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+// ---------- modo presentación (/metricas?presentar): las cifras de los cuatro casos, a pantalla completa ----------
+
+interface Medida { etiqueta: string; valor: (l: Lente) => number; formato: (x: number) => string; fuente: string; extra?: (l: Lente) => string }
+const MEDIDAS: Record<string, Medida> = {
+  seia_hab: { etiqueta: "proyectos en el SEIA por cada 10 mil habitantes", valor: (l) => tasa(l.seia_proyectos, l.poblacion, 1e4),
+              formato: (x) => decimal.format(x), fuente: "SEIA y Censo 2024", extra: (l) => `${n(l.seia_proyectos)} proyectos para ${n(l.poblacion)} habitantes` },
+  multas_hab: { etiqueta: "UTA en multas de la SMA por cada 10 mil habitantes", valor: (l) => tasa(l.multa_uta, l.poblacion, 1e4),
+                formato: (x) => decimal.format(x), fuente: "SMA y Censo 2024", extra: (l) => `${n(l.multa_uta)} UTA en ${n(l.sancionatorios)} procesos sancionatorios` },
+  en_calificacion: { etiqueta: "proyectos en calificación ambiental: todavía se puede opinar", valor: (l) => l.en_calificacion,
+                     formato: (x) => n(x), fuente: "SEIA", extra: (l) => `y ${n(l.sancionatorios_en_curso)} sancionatorios en curso en la SMA` },
+  acciones: { etiqueta: "acciones abiertas hoy: proyectos para opinar y sancionatorios en curso", valor: (l) => l.acciones_abiertas,
+              formato: (x) => n(x), fuente: "SEIA y SMA", extra: (l) => `${n(l.en_calificacion)} en calificación · ${n(l.sancionatorios_en_curso)} sancionatorios en curso` },
+  desocupadas: { etiqueta: "viviendas desocupadas según el Censo 2024", valor: (l) => l.viviendas_desocupadas, formato: (x) => n(x),
+                 fuente: "Censo 2024 (INE)", extra: (l) => `el ${decimal.format(tasa(l.viviendas_desocupadas, l.viviendas, 100))}% de sus ${n(l.viviendas)} viviendas` },
+  agua_derechos: { etiqueta: "derechos de agua otorgados en la comuna", valor: (l) => l.agua_derechos, formato: (x) => n(x),
+                   fuente: "DGA", extra: (l) => `${n(l.agua_caudal_l_s)} litros por segundo en total` },
+};
+/** Para comparar con el promedio, la desocupación va en % (si no, gana la comuna con más viviendas). */
+const COMPARA: Record<string, (l: Lente) => number> = { desocupadas: (l) => tasa(l.viviendas_desocupadas, l.viviendas, 100) };
+
+interface Lamina { antetitulo: string; cifra: string; texto: string; contexto?: string; fuente?: string; href?: string; cta?: string }
+
+/** Por caso, las dos medidas donde la comuna queda más arriba entre las 52: lo que más la distingue. */
+function laminas(datos: Datos): Lamina[] {
+  const todas = datos.lentes;
+  const total = (k: keyof Lente) => todas.reduce((s, l) => s + (l[k] as number), 0);
+  const salida: Lamina[] = [{
+    antetitulo: "Lo que viene · 4 casos, 52 comunas", cifra: n(total("acciones_abiertas")),
+    texto: "acciones abiertas hoy en las comunas precargadas: proyectos donde todavía se puede opinar y sancionatorios en curso",
+    contexto: `${n(total("en_calificacion"))} proyectos en calificación · ${n(total("sancionatorios_en_curso"))} sancionatorios en curso`,
+    fuente: "SEIA y SMA",
+  }];
+  for (const [slug, caso] of Object.entries(CASOS)) {
+    const l = todas.find((x) => x.slug === slug);
+    if (!l) continue;
+    for (const clave of caso.medidas) {
+      const m = MEDIDAS[clave];
+      const compara = COMPARA[clave] ?? m.valor;
+      const v = compara(l);
+      const valores = todas.map(compara);
+      const puesto = 1 + valores.filter((x) => x > v).length;
+      const promedio = valores.reduce((s, x) => s + x, 0) / valores.length;
+      const veces = promedio ? v / promedio : 0;
+      const contexto = [m.extra?.(l), puesto <= 10 ? `${puesto}ª de ${todas.length} comunas` : "",
+                        veces >= 1.3 ? `${decimal.format(veces)} veces el promedio de las ${todas.length}` : ""].filter(Boolean).join(" · ");
+      salida.push({ antetitulo: `${l.comuna} · ${caso.tema}`, cifra: m.formato(m.valor(l)), texto: m.etiqueta, contexto,
+                    fuente: m.fuente, href: enlaceGlobo(l), cta: `Ver ${l.comuna} en el globo →` });
+    }
+  }
+  salida.push({
+    antetitulo: "Lo que viene", cifra: "A tiempo",
+    texto: "El problema no es que la información no exista. Es que llega después del plazo.",
+    contexto: "Una pregunta y, en minutos, qué viene, cómo se portó esa empresa, qué plazo corre y un borrador listo para enviar.",
+    href: import.meta.env.BASE_URL, cta: "Probar en el globo →",
+  });
+  return salida;
+}
+
+const SEGUNDOS = 8;
+
+function Presentacion({ datos }: { datos: Datos }) {
+  const lista = useMemo(() => laminas(datos), [datos]);
+  const [i, setI] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  const ir = (d: number) => setI((x) => (x + d + lista.length) % lista.length);
+  useEffect(() => {
+    if (pausa) return;
+    const t = window.setTimeout(() => ir(1), SEGUNDOS * 1000);
+    return () => window.clearTimeout(t);
+  }, [i, pausa, lista.length]);
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") ir(1);
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") ir(-1);
+      else if (e.key === " ") { e.preventDefault(); setPausa((p) => !p); }
+      else if (e.key === "Escape" && !document.fullscreenElement) window.location.search = "";
+    };
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  }, [lista.length]);
+  const l = lista[i];
+  return (
+    <div className="met-pres">
+      <div className="met-pres-barra">
+        <a href="?" className="met-pres-boton">← Métricas</a>
+        <span className="met-pres-puntos" role="tablist" aria-label="Láminas">
+          {lista.map((x, k) => (
+            <button key={k} type="button" role="tab" aria-selected={k === i} aria-label={`Lámina ${k + 1}: ${x.antetitulo}`}
+                    className={k === i ? "activo" : ""} onClick={() => setI(k)} />
+          ))}
+        </span>
+        <span>
+          <button type="button" className="met-pres-boton" onClick={() => setPausa(!pausa)}>{pausa ? "▶ Seguir" : "❚❚ Pausa"}</button>
+          <button type="button" className="met-pres-boton" onClick={() => document.documentElement.requestFullscreen?.()}>⛶ Pantalla completa</button>
+        </span>
+      </div>
+      <article key={i} className="met-pres-lamina" aria-live="polite">
+        <p className="met-pres-antetitulo">{l.antetitulo}</p>
+        <p className="met-pres-cifra">{l.cifra}</p>
+        <p className="met-pres-texto">{l.texto}</p>
+        {l.contexto && <p className="met-pres-contexto">{l.contexto}</p>}
+        <p className="met-pres-pie">
+          {l.fuente && <small>Fuente: {l.fuente}</small>}
+          {l.href && <a className="met-boton" href={l.href}>{l.cta}</a>}
+        </p>
+      </article>
+      {!pausa && <div key={`p${i}`} className="met-pres-progreso" style={{ animationDuration: `${SEGUNDOS}s` }} />}
+      <p className="met-pres-ayuda">← → para cambiar · espacio para pausar · Esc para salir</p>
     </div>
   );
 }
