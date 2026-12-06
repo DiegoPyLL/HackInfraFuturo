@@ -406,6 +406,19 @@ PATHS: dict[str, dict[str, Any]] = {
         "necesario para cambiar los pesos en el navegador (página /indice). Sin red: lee data/comunas/.",
         _json({"type": "object"}), errores=(),
         parametros=[_q("comuna", _s(), "La comuna del ejemplo (por omisión, Estación Central).", ejemplo="Calbuco")])},
+    "/api/salud-datos": {"get": _op(
+        "Comunas y métricas", "Salud de los datos",
+        "La última medición guardada (data/salud/estado.json, hif/zona/salud_datos.py): qué sabemos de cada comuna y "
+        "qué no está en línea. Sin red.",
+        _json({"type": "object"}), errores=())},
+    "/api/salud-datos/limites": {"get": _op(
+        "Comunas y métricas", "Polígonos de las comunas",
+        "Los polígonos de las 345 comunas con su código, para pintar el mapa de la salud de los datos. Sin red.",
+        _json({"type": "object"}), errores=())},
+    "/api/salud-datos/historial": {"get": _op(
+        "Comunas y métricas", "Historial de la salud de los datos",
+        "Una línea por medición (data/salud/historial.jsonl): cómo avanza lo que sabemos. Sin red.",
+        _json(_obj({"mediciones": _lista({"type": "object"})})), errores=())},
     "/mcp": {
         "post": _op(
             "MCP", "Servidor MCP (streamable HTTP)",
