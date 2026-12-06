@@ -217,3 +217,20 @@ def test_nominatim_caido_responde_502(osm, monkeypatch):
     respuestas["/search"] = httpx.Response(503, text="Service Unavailable")
     r = TestClient(crear_app(modo_demo=False)).get("/api/mapa/buscar", params={"q": "Alameda 3000"})
     assert r.status_code == 502 and "error" in r.json()
+
+
+def test_demo_calbuco_usa_los_datos_de_la_lente():
+    c = TestClient(crear_app(modo_demo=True))
+    d = c.post("/api/preguntar", json={"pregunta": "¿Qué van a construir cerca de las salmoneras de Calbuco?"}).json()
+    assert d["mapa"]["lente"] == "calbuco"  # no cae en la respuesta de Estación Central
+    if (mapa.DATOS_LENTES / "calbuco" / "demo.json").is_file():
+        assert "SEIA" in d["respuesta"] and d["fuentes"]
+        assert d["accion"]["destinatario"] and "[TU NOMBRE]" in d["accion"]["borrador"]  # nunca se envía solo
+        assert all(f["url"].startswith("https://") for f in d["fuentes"])
+
+
+def test_demo_calbuco_sin_datos_responde_igual(monkeypatch, tmp_path):
+    from chatbot import demo
+    monkeypatch.setattr(demo, "LENTES", tmp_path)
+    d = demo.responder("Calbuco", "vecino")
+    assert d["mapa"]["lente"] == "calbuco" and d["respuesta"] and "accion" not in d
