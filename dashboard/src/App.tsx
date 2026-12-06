@@ -79,6 +79,7 @@ export function App() {
         </div>
         <span className={salud?.ia ? "estado-ia estado-ia-ok" : "estado-ia"}>
           {sinApi ? "API apagada" : salud ? (salud.ia ? `IA: ${salud.modelo}` : "Sin IA: solo ficha") : "Conectando…"}
+          {salud && (salud.firecrawl ? " · Firecrawl ✔" : " · sin Firecrawl")}
         </span>
       </header>
 
