@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { comunas as pedirComunas } from "../api";
-import { centro, cuantas, type Delimitar, ESCALA, estilos, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
+import { centro, cuantas, type Delimitar, escalaDe, estilos, lectura, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
 import type { CapaComunas, ComunasMapa, FeatureComuna, IndicadorComunas, Marca, PropsComuna } from "../tipos";
 import { fechaCorta, miles } from "./comun";
 
@@ -71,7 +71,8 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
   const grupos = useMemo(() => {
     const inds = mapa?.indicadores ?? [];
     return [["Resumen", inds.filter((i) => i.tipo === "total")], ["Por dimensión", inds.filter((i) => i.tipo === "dimension")],
-            ["Por indicador", inds.filter((i) => i.tipo === "indicador")]] as const;
+            ["Por indicador", inds.filter((i) => i.tipo === "indicador" && i.grupo !== "precio")],
+            ["Precio de la vivienda (no entra al índice)", inds.filter((i) => i.grupo === "precio")]] as const;
   }, [mapa]);
   const porCut = useMemo(() => new Map((mapa?.geojson.features ?? []).map((f) => [f.properties.cut, f])), [mapa]);
   const ir = (x: PropsComuna) => {
@@ -82,7 +83,7 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
   const nombreRegion = datos[`comuna:${comuna ?? ""}`]?.region_nombre ?? "";
   const enRegion = ambito === "region" && nombreRegion ? ` de ${nombreRegion}` : " del país";
   const k = resultado ? cuantas(resultado.orden.length) : 0;
-  const escala = oscuro ? ESCALA.oscuro : ESCALA.claro;
+  const escala = escalaDe(indicador, oscuro);
 
   const fila = (x: PropsComuna) => (
     <li key={x.cut}>
@@ -111,7 +112,7 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
             <input type="checkbox" checked={activa} onChange={() => setActiva(!activa)} />
             <span className="capa-texto">
               <span className="capa-titulo">Pintar las comunas en el globo</span>
-              <small>Percentil frente a las 346 comunas del país: más es mejor</small>
+              <small>Percentil frente a las comunas del país con dato: {lectura(indicador)}</small>
             </span>
           </label>
           {error && <p className="aviso aviso-error">No se pudieron cargar las comunas: {error}</p>}
