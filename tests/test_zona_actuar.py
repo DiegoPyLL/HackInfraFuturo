@@ -176,3 +176,24 @@ def test_los_tipos_del_peritaje_van_a_su_organismo():
     assert canal == {"alcantarillado": "siss", "ruido": "sma", "luz": "sma", "seguridad": "transparencia"}
     ruido = _plan(hallazgos=[{"tipo": "ruido", "descripcion": "Una faena hace ruido de noche"}])["pasos"][0]
     assert "D.S. 38/2011" in ruido["borrador"] and "133" in ruido["nota"]
+
+
+def test_dos_areas_de_riesgo_con_la_misma_norma_quedan_en_un_solo_antecedente():
+    base = {"etiqueta": "Área de riesgo", "extra": {"hallazgo": True}, "fuente": "GeoIDE MINVU",
+            "url": "https://geoide.minvu.cl", "fecha": "2026-12-06"}
+    norma = "Norma: Art 8.2.1.2 Derrumbes."
+    datos = [{**base, "clave": "riesgo.a1", "valor": f"A menos de 4,0 km hay un área de riesgo: «IPI». {norma}"},
+             {**base, "clave": "riesgo.a2", "valor": f"A menos de 4,0 km hay un área de riesgo: «IPX». {norma}"},
+             {**base, "clave": "riesgo.a3", "valor": f"A menos de 4,0 km hay un área de riesgo: «IPI». {norma}"}]
+    p = _por_id(_plan(datos=datos), "riesgo")
+    assert [x["texto"] for x in p["por_que"]] == [f"A menos de 4,0 km hay un área de riesgo: «IPI» e «IPX». {norma}"]
+
+
+def test_juntar_citas_no_mezcla_fuentes_ni_lo_declarado():
+    a = {"texto": "Zona «A».", "fuente": "F1", "url": "", "fecha": "", "verificado": True}
+    b = {"texto": "Zona «B».", "fuente": "F2", "url": "", "fecha": "", "verificado": True}
+    c = {"texto": "Zona «C».", "fuente": "F1", "url": "", "fecha": "", "verificado": True}
+    yo = {"texto": "Zona «D».", "fuente": "Lo declaraste tú", "url": "", "fecha": "", "verificado": False}
+    r = actuar.juntar_citas([a, b, c, yo, yo])
+    assert [x["texto"] for x in r] == ["Zona «A» y «C».", "Zona «B».", "Zona «D»."]
+    assert a["texto"] == "Zona «A»."  # no toca el original
