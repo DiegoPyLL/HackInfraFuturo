@@ -1,7 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useAgente, type Agente } from "./agente";
 import { comparar, mapaConfig, salud as pedirSalud } from "./api";
-import { AccionesVista, AclaracionVista } from "./componentes/Acciones";
+import { AclaracionVista } from "./componentes/Acciones";
+import { Actuar } from "./componentes/Actuar";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { Conversacion } from "./componentes/Conversacion";
@@ -374,7 +375,6 @@ export function App() {
                   {listoReporte && detalle && (
                     <>
                       {s.respuesta && <Simple r={s.respuesta} />}
-                      {s.acciones && <AccionesVista items={s.acciones} />}
                       {(s.tablero || s.proyectos || s.promesa?.length || s.ficha) && (
                         <div className="pliegues">
                           {s.tablero && (
@@ -401,6 +401,10 @@ export function App() {
                         </div>
                       )}
                     </>
+                  )}
+                  {/* después de todo el informe: qué hacer, ante quién y en qué plazo (las acciones de la lente van aquí) */}
+                  {listoReporte && actual && (
+                    <Actuar key={actual.id} s={s} hallazgos={hallazgosActual} pregunta={condensado.pregunta} />
                   )}
                 </>
               )}

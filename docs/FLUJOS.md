@@ -142,6 +142,20 @@ El reporte corto (una frase, 3 cifras, 2 puntos con fuente, lo que declaraste y 
 
 **Configuración del agente:** [hif/zona/voz.py](../hif/zona/voz.py). Espera 30 s de silencio antes de tomar el turno (antes eran 7), deja terminar la idea (`patient`), no usa muletillas y cada conversación dura hasta 30 min. Las herramientas responden al tiro: lo largo llega después como «[Aviso de la app]». **Si cambias la configuración o el prompt, vuelve a correr `python scripts/crear_agente_voz.py`**; el script también suma a los eventos del agente los que necesita la pantalla (`interruption`, `vad_score`, `agent_response_correction`).
 
+**Toma acción**, al final de todo el informe ([hif/zona/actuar.py](../hif/zona/actuar.py), `POST /api/actuar`, y [dashboard/src/componentes/Actuar.tsx](../dashboard/src/componentes/Actuar.tsx)). Después del reporte y su detalle, la persona ve los pasos para resolver su problema, ordenados así: primero lo que declaró, después los riesgos de la ficha, luego los proyectos en trámite o sancionados, al final la sugerencia de la IA y las acciones de la lente. Cada paso trae:
+
+- **Por qué:** el dato oficial con su fuente, o lo que declaró la persona, marcado como no verificado.
+- **Dónde y cómo:** formulario web, teléfono, correo y oficina. Los canales se revisaron en los sitios oficiales el 6-dic-2026: SMA, SEA, Portal de Transparencia, SISS, DGA, Sernapesca, Ley del Lobby, OIRS de Salud y SENAPRED. Para la OIRS municipal, la DOM y el Conservador, que no tienen un sitio único, va una búsqueda web marcada como tal.
+- **Plazo legal y qué hacer si no responden:**
+  - Transparencia: 20 días hábiles más 10 de prórroga; si no responden, amparo ante el CPLT en 15 días hábiles.
+  - SMA: 60 días hábiles; si no responde, reclamar ante la Contraloría.
+  - SEIA: 60 o 20 días para observar; para abrir la participación en una DIA hacen falta 10 personas o 2 organizaciones.
+  - Ley del Lobby: la autoridad responde en 3 días hábiles.
+- **La carta lista:** se completa con los datos de la persona (nombre, RUT, correo y dirección, que **no salen del navegador**). Se puede copiar, abrir en el correo, descargar en PDF o mandar por WhatsApp a los vecinos.
+- **«Ya lo envié»:** el trámite pasa a **Mis trámites**, que cuenta los días hábiles que quedan, avisa cuando vence, ofrece reclamar y deja un recordatorio `.ics`.
+
+Además, la sección permite **compartir el reporte** (WhatsApp, correo o enlace) y **dejar un mensaje anónimo a los vecinos** (`POST /api/mensaje`, capa Calle, no verificado), y muestra los números de emergencia.
+
 Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../hif/zona/voz.py), [hif/zona/hallazgos.py](../hif/zona/hallazgos.py), [prompts/zona/agente_voz.md](../prompts/zona/agente_voz.md), [dashboard/src/agente.ts](../dashboard/src/agente.ts) (turnos y avisos), [dashboard/src/investigaciones.ts](../dashboard/src/investigaciones.ts) (varios lugares) y [dashboard/src/conjunto.ts](../dashboard/src/conjunto.ts) (reporte conjunto).
 
 | Pieza del flujo 2 | Estado | Nota |
@@ -150,6 +164,7 @@ Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../
 | Agente de ElevenLabs (texto y voz), hallazgos y reporte corto | ✅ | Rama `feat/una-pantalla`. Agente creado con `scripts/crear_agente_voz.py`; probado en vivo por texto y por voz |
 | Varios lugares en paralelo, interrupciones, avisos y reporte conjunto con PDF | 🟡 | Rama `feat/una-pantalla`. Probado en vivo por texto con el agente actualizado (3 lugares a la vez, un hallazgo mientras corren, cada resultado contado solo y el reporte conjunto). Falta probar por voz: interrumpir y el eco con parlantes |
 | Las 4 etapas en streaming, para cualquier lugar de Chile | ✅ | PR #61 |
+| **Toma acción**: pasos con canal, plazo y carta; seguimiento; mensaje a los vecinos | 🟡 | Rama `feat/tomar-accion`. Probado contra Mejillones en vivo |
 | Fuentes en vivo (GeoIDE, INE, Sernageomin, Firecrawl) | ✅ | Firecrawl es la más lenta; `ZONA_FIRECRAWL=0` la apaga |
 | Servido por el chat en `/globo/` | ✅ | PR #94 · compilar una vez: `cd dashboard && npx pnpm install && npx pnpm build:globo` |
 | **Etapa 4 (explicar en simple)** | ⬜ | Falta `MISTRAL_API_KEY` en el `.env` de la demo. Sin ella sale la ficha, sin explicación. La tiene Diego |
