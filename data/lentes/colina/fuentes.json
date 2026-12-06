@@ -137,6 +137,45 @@
   }
  },
  {
+  "id": "dga_calidad",
+  "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas (https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0)",
+  "leido": "2026-12-06",
+  "archivo": "calidad_agua.geojson",
+  "registros": 24,
+  "fecha_corte": "2022-07-01",
+  "certeza": "✔",
+  "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+ },
+ {
+  "id": "siss_territorio",
+  "nombre": "SISS · Territorios operacionales 2026 (https://services5.arcgis.com/XizgAQ0wnOHjuKcQ/arcgis/rest/services/Territorios_Operacionales_2026/FeatureServer/6)",
+  "leido": "2026-12-06",
+  "archivo": "territorio_sanitario.geojson",
+  "registros": 21,
+  "fecha_corte": "2026",
+  "certeza": "≈",
+  "nota": "Referencial según la SISS: los límites oficiales están en cada decreto de concesión. Simplificado (~30 m) y recortado a la caja de la lente."
+ },
+ {
+  "id": "siss_coberturas",
+  "nombre": "SISS · Informe de Coberturas Sanitarias 2024 (planilla por localidad) (https://www.siss.gob.cl/589/w3-article-23520.html)",
+  "leido": "2026-12-06",
+  "archivo": "territorio_sanitario.geojson",
+  "registros": 13,
+  "fecha_corte": "2024-12-31",
+  "certeza": "✔",
+  "nota": "Cobertura dentro del territorio operacional (población estimada), no de toda la comuna."
+ },
+ {
+  "id": "areas_verdes",
+  "nombre": "OpenStreetMap · plazas y parques (extracto de Chile de Geofabrik) (https://download.geofabrik.de/south-america/chile/)",
+  "leido": "2026-12-06",
+  "archivo": "areas_verdes.geojson",
+  "registros": 175,
+  "fecha_corte": "2026-11-30",
+  "certeza": "≈"
+ },
+ {
   "id": "minsal_establecimientos",
   "nombre": "MINSAL · Establecimientos de salud de Chile (febrero 2026) (https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026)",
   "leido": "2026-12-06",
