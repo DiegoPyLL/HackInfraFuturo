@@ -167,7 +167,7 @@ def test_armar_y_anotar_la_fuente(extracto, tmp_path, monkeypatch):
     lente = tmp_path / "data" / "lentes" / "villa-prueba"
     lente.mkdir(parents=True)
     (lente / "resumen.json").write_text(json.dumps({"comuna": "Villa Prueba"}), encoding="utf-8")
-    (lente / "fuentes.json").write_text(json.dumps([{"id": "seia", "nombre": "SEIA (https://seia.cl)"}]),
+    (lente / "fuentes.json").write_text(json.dumps([{"id": "seia", "nombre": "SEIA (https://seia.cl)"}]) + "\n",
                                         encoding="utf-8")
     monkeypatch.setattr(pav, "RAIZ", tmp_path)
     datos = pav.armar("villa-prueba", extracto, "2026-11-30", hoy="2026-12-06")
@@ -176,7 +176,9 @@ def test_armar_y_anotar_la_fuente(extracto, tmp_path, monkeypatch):
     assert m["fecha_corte"] == "2026-11-30" and m["fecha_consulta"] == "2026-12-06" and m["certeza"] == "aproximado"
     pav.anotar_fuente("villa-prueba", datos)
     pav.anotar_fuente("villa-prueba", datos)  # reemplaza, no duplica
-    fuentes = json.loads((lente / "fuentes.json").read_text(encoding="utf-8"))
+    texto = (lente / "fuentes.json").read_text(encoding="utf-8")
+    fuentes = json.loads(texto)
+    assert texto.endswith("\n")  # el final del archivo queda como estaba
     assert [f["id"] for f in fuentes] == ["seia", "areas_verdes"]
     assert fuentes[1]["registros"] == 3 and fuentes[1]["leido"] == "2026-12-06"
     assert fuentes[1]["nombre"].endswith("(https://download.geofabrik.de/south-america/chile/)")
