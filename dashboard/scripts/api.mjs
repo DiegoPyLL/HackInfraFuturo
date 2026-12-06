@@ -9,7 +9,8 @@ const candidatos = [join(raiz, ".venv", "bin", "python"), join(raiz, ".venv", "S
 const python = candidatos.find(existsSync) ?? "python3";
 if (python === "python3") console.warn("No encontré .venv: uso python3 del sistema (pip install -e . en la raíz).");
 
-const api = spawn(python, ["-m", "hif.zona.api", "--port", process.env.ZONA_API_PORT ?? "8765"], {
+// --recargar: la API se reinicia sola cuando cambia el código de hif/ (y con eso vuelve a leer el .env).
+const api = spawn(python, ["-m", "hif.zona.api", "--port", process.env.ZONA_API_PORT ?? "8765", "--recargar"], {
   cwd: raiz,
   stdio: "inherit",
   env: { ...process.env, PYTHONUNBUFFERED: "1" },
