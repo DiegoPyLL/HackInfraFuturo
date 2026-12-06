@@ -66,6 +66,9 @@ export interface CapaMapa {
   color?: string;
   /** una imagen sobre el terreno en vez de features (luz nocturna, #105). Solo el globo la dibuja. */
   imagen?: ImagenCapa;
+  /** qué significa cada color de la capa (operadores de SUBTEL, categorías de salud…): se muestra a la vista */
+  leyenda?: { color: string; texto: string }[];
+  leyenda_nota?: string;
   geojson: { type: "FeatureCollection"; features: FeatureMapa[] };
 }
 

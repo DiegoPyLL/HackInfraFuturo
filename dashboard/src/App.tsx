@@ -6,7 +6,7 @@ import { Actuar, type PedidoAccion } from "./componentes/Actuar";
 import { carta, cuerpoPlan, elegirPaso, hoyIso, leerDatos, pedirPlan, textoPasoAgente, textoPasosAgente } from "./actuar";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
-import { ControlCapas } from "./componentes/ControlCapas";
+import { ControlCapas, LeyendaCapas } from "./componentes/ControlCapas";
 import { ControlComunas } from "./componentes/ControlComunas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
@@ -458,6 +458,7 @@ export function App() {
                         abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
           <ControlComunas comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
                           onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={setCapaComunas} onIr={marcar} />
+          <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />
         </div>
       )}
 

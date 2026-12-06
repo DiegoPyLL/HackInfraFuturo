@@ -5,7 +5,8 @@ import { CERTEZA, fechaCorta, miles } from "./comun";
 /** Las capas del aire no vienen en `proyectos.capas`: el globo las dibuja aparte y las prende con estas llaves. */
 export const CAPAS_AIRE = { fuentes: "aire:fuentes", pluma: "aire:pluma", sinca: "aire:sinca" } as const;
 
-interface Interruptor { id: string; titulo: string; detalle: string; certeza: Certeza; imagen?: ImagenCapa }
+type Leyenda = NonNullable<CapaMapa["leyenda"]>;
+interface Interruptor { id: string; titulo: string; detalle: string; certeza: Certeza; imagen?: ImagenCapa; leyenda?: Leyenda }
 
 function interruptoresAire(a?: Afectacion): Interruptor[] {
   if (!a) return [];
@@ -30,7 +31,7 @@ function interruptoresAire(a?: Afectacion): Interruptor[] {
 function interruptoresLugar(capas: CapaMapa[]): Interruptor[] {
   // una capa de imagen (luz nocturna, #105) no trae features, pero se muestra igual
   return capas.filter((c) => c.total || c.imagen).map((c) => ({
-    id: c.id, titulo: c.titulo, certeza: c.certeza, imagen: c.imagen,
+    id: c.id, titulo: c.titulo, certeza: c.certeza, imagen: c.imagen, leyenda: c.leyenda,
     detalle: `${c.imagen ? "Imagen" : miles(c.total)} · ${c.fuente}${c.fecha && !c.fuente.includes(c.fecha)
       ? `, ${fechaCorta(c.fecha)}` : ""}`,
   }));
@@ -51,6 +52,39 @@ function Rampa({ im }: { im: ImagenCapa }) {
   );
 }
 
+/** Un cuadrito de color por cada cosa que pinta la capa, con lo que significa. */
+function Muestras({ leyenda }: { leyenda: Leyenda }) {
+  return (
+    <span className="capa-leyenda">
+      {leyenda.map((l) => (
+        <span key={l.color + l.texto} className="capa-leyenda-item">
+          <span className="capa-leyenda-color" style={{ background: l.color }} aria-hidden="true" />{l.texto}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * La leyenda de las capas prendidas, siempre a la vista sobre el mapa (aunque el panel «Capas» esté cerrado):
+ * sin ella no se sabe qué operadora es cada color de SUBTEL, ni qué es cada punto de salud o de seguridad.
+ */
+export function LeyendaCapas({ capas, apagadas }: { capas: CapaMapa[]; apagadas: Record<string, boolean> }) {
+  const prendidas = capas.filter((c) => c.leyenda?.length && c.total && !apagadas[c.id]);
+  if (!prendidas.length) return null;
+  return (
+    <section className="leyenda-capas" aria-label="Leyenda de las capas prendidas">
+      {prendidas.map((c) => (
+        <div key={c.id} className="leyenda-capa">
+          <strong>{c.titulo}</strong>
+          <Muestras leyenda={c.leyenda!} />
+          {c.leyenda_nota && <small>{c.leyenda_nota}</small>}
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function Fila({ i, encendida, onCambiar }: { i: Interruptor; encendida: boolean; onCambiar: (id: string) => void }) {
   const c = CERTEZA[i.certeza];
   return (
@@ -60,6 +94,7 @@ function Fila({ i, encendida, onCambiar }: { i: Interruptor; encendida: boolean;
         <span className="capa-titulo">{i.titulo}</span>
         <small>{i.detalle}</small>
         {i.imagen && <Rampa im={i.imagen} />}
+        {i.leyenda && i.leyenda.length > 0 && <Muestras leyenda={i.leyenda} />}
       </span>
       <span className={`capa-certeza sello-${i.certeza}`} title={c.texto} aria-label={c.texto}>{c.icono}</span>
     </label>
