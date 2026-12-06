@@ -1,4 +1,4 @@
-// Chile Claro · lógica del chat. Sin frameworks ni build: se edita y se recarga.
+// Lo que viene · lógica del chat. Sin frameworks ni build: se edita y se recarga.
 // Todo texto que viene del servidor se inserta con textContent (o escapado) para evitar inyección de HTML.
 
 const $ = (sel) => document.querySelector(sel);
@@ -233,12 +233,26 @@ function agregarPensando() {
   const estado = el("span", { text: PASOS_PENSANDO[0] });
   const puntos = el("span", { class: "puntos", "aria-hidden": "true" }, el("i"), el("i"), el("i"));
   const msg = el("div", { class: "msg msg-agente" },
-    el("div", { class: "encabezado" }, iconoMarca(), "Chile Claro"),
+    el("div", { class: "encabezado" }, iconoMarca(), "Lo que viene"),
     el("div", { class: "pensando", role: "status" }, puntos, estado));
   conversacion.append(msg);
   let i = 0;
   const t = setInterval(() => { i = (i + 1) % PASOS_PENSANDO.length; estado.textContent = PASOS_PENSANDO[i]; }, 2600);
   return { msg, parar: () => clearInterval(t) };
+}
+
+// Enlaces a otras vistas (por ejemplo, el globo 3D de afectación del aire en /globo/).
+// Solo rutas del mismo sitio ("/…") o http(s); se abren en otra pestaña para no perder la conversación.
+function piezaEnlaces(enlaces) {
+  const validos = (enlaces || []).filter((e) => e?.url && (e.url.startsWith("/") || urlSegura(e.url)));
+  if (!validos.length) return null;
+  const t = el("div", { class: "tarjeta" }, el("p", { class: "tarjeta-titulo", text: "Ver más" }));
+  for (const e of validos) {
+    t.append(el("div", { class: "accion" },
+      e.descripcion ? el("p", { class: "para", text: e.descripcion }) : null,
+      el("a", { class: "boton", href: e.url, target: "_blank", rel: "noopener", text: e.titulo || "Abrir" })));
+  }
+  return t;
 }
 
 function pintarRespuesta(msg, r) {
@@ -250,6 +264,7 @@ function pintarRespuesta(msg, r) {
     piezaMapa(r.mapa) || "",
     piezaFicha(r.ficha) || "",
     piezaAccion(r.accion) || "",
+    piezaEnlaces(r.enlaces) || "",
     piezaFuentes(r.fuentes) || "",
   );
 }

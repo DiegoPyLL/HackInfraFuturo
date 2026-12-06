@@ -120,7 +120,7 @@ export function FichaVista({ ficha }: { ficha: Ficha }) {
             </header>
             {capa === "construccion" && <Indicadores datos={datos} />}
             {capa === "alertas" && <Radar temas={ficha.radar} />}
-            <ul className="datos">{datos.map((d) => <DatoVista key={d.clave} d={d} />)}</ul>
+            <ul className="datos">{datos.map((d, i) => <DatoVista key={`${d.clave}-${i}`} d={d} />)}</ul>
             {!!hechos.length && (
               <>
                 <p className="antetitulo">{capa === "alertas" ? "En la prensa (últimos meses)" : "Proyectos y noticias"}</p>

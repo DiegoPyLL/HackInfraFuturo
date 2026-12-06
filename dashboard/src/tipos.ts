@@ -108,7 +108,48 @@ export interface Aclaracion {
   campo: "lugar" | "perfil"; bloquea: boolean; pregunta: string; opciones: { valor: string; etiqueta: string }[];
 }
 
-export interface Marca { id: string; nombre: string; lat: number; lon: number }
+export interface Marca { id: string; nombre: string; lat: number; lon: number; distancia?: number }
+
+// ---------- Afectación (#45): fuentes de la pluma, viento y estaciones SINCA (hif/zona/afectacion.py) ----------
+
+export type EscenarioId = "hoy" | "aprobado" | "en_tramite";
+
+export interface FuenteAire {
+  id: string; nombre: string; lat: number; lon: number; tipo_fuente: string; tipo_nombre: string; contaminante: string;
+  altura_m: number; ascenso_m: number; color: string; fundamento: string; intensidad: Record<EscenarioId, number>;
+  escenario: EscenarioId; inversion_mmusd: number; total_proyectos: number; certeza: Certeza; fuente: string;
+  proyectos: { nombre: string; escenario: EscenarioId; url: string; fiscalizaciones: number }[];
+}
+
+export interface HoraViento { t: string; vel_ms: number; dir_grados: number }
+
+export interface Viento {
+  horas: HoraViento[]; ahora: number; fuente: string; url: string; fecha: string; certeza: Certeza; nota: string;
+}
+
+export interface ParametroAire {
+  parametro: string; unidad: string; anio: string | null; promedio: number | null; norma_anual: number | null;
+  decreto: string | null; desde: string; hasta: string; vigente: boolean; razon_norma: number | null;
+}
+
+export interface EstacionAire {
+  nombre: string; propietario: string; lat: number; lon: number; en_comuna: boolean; activa: boolean;
+  distancia_km: number | null; ubicacion: string; url: string; parametros: ParametroAire[];
+}
+
+export interface AireMedido {
+  estaciones: EstacionAire[]; estaciones_en_comuna: number; medidos_hoy: string[];
+  dejaron_de_medirse: { parametro: string; hasta: string }[]; advertencia: string; fuente: string; url: string;
+  fecha: string; certeza: Certeza;
+}
+
+export interface Afectacion {
+  lente: LenteId; precarga: string; lat: number; lon: number; radio_m: number; fecha: string;
+  fuentes: FuenteAire[]; conteo: Record<EscenarioId, number>; sin_ubicacion: Record<EscenarioId, number>;
+  viento: Viento | null; aire: AireMedido | null; nota: string;
+}
+
+export interface MapaConfig { proveedor: "google3d" | "ion" | "osm"; google_key: string | null; cesium_token: string | null }
 
 export interface Fuente { id: string; nombre: string; estado: "en_curso" | "ok" | "sin_dato" | "error"; ms?: number; detalle?: string }
 
@@ -134,6 +175,7 @@ export type Evento =
   | ({ evento: "respuesta" } & Respuesta)
   | ({ evento: "lente" } & LenteInfo)
   | ({ evento: "proyectos" } & Proyectos)
+  | ({ evento: "afectacion" } & Afectacion)
   | ({ evento: "tablero" } & Tablero)
   | { evento: "promesa"; lente: LenteId; items: Promesa[] }
   | { evento: "acciones"; lente: LenteId; items: AccionLente[] }
@@ -143,10 +185,10 @@ export type Evento =
   | { evento: "fin"; segundos: number; uso: Uso };
 
 export interface Salud {
-  ok: boolean; ia: boolean; firecrawl: boolean; modelo: string; modelo_rapido: string;
+  ok: boolean; ia: boolean; firecrawl: boolean; globo?: MapaConfig["proveedor"]; modelo: string; modelo_rapido: string;
   perfiles: Record<string, string>; ejemplos: Consulta[];
   lentes: Record<LenteId, { nombre: string; icono: string; pregunta: string }>;
-  precargas: Record<string, { slug: string; comuna: string; lente: LenteId; generado: string }>;
+  precargas: Record<string, { slug: string; comuna: string; lente: LenteId; generado: string; centroide?: [number, number] }>;
   estados: Record<EstadoProyecto, string>;
 }
 
