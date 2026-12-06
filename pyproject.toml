@@ -11,6 +11,7 @@ dependencies = [
     "mcp>=1.28,<2",  # cliente MCP de los sponsors (hif/mcp.py)
     "xlrd>=2.0.2",  # planillas .xls de la DGA (hif/lentes/dga.py)
     "tzdata; sys_platform == 'win32'",  # zona horaria de Chile en Windows (hif/zona/afectacion.py usa ZoneInfo)
+    "pyjwt[crypto]>=2.10",  # verificar el ID token de Google (hif/cuentas.py); ya venía con mcp
 ]
 
 [project.optional-dependencies]

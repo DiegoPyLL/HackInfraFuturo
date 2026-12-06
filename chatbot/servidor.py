@@ -16,6 +16,10 @@ Capa Calle de «Lo que viene» (issue #38), página /calle:
   POST /api/reportes                multipart: audio o texto; lat+lon, direccion o proyecto; lente opcional
 El audio y la dirección no se guardan. En --demo no se llama a ElevenLabs: un audio sin texto recibe una
 transcripción de ejemplo.
+
+Cuentas opcionales (chatbot/cuentas_web.py, hif/cuentas.py): nada pide iniciar sesión. Con sesión, cada pregunta
+del chat y del globo queda en «Mis consultas» (data/cuentas.sqlite); sin sesión no se guarda nada. Arrancar no sale
+a la red: solo el botón de Google habla con Google.
 """
 
 from __future__ import annotations
@@ -25,14 +29,15 @@ import logging
 from pathlib import Path
 
 from starlette.applications import Starlette
+from starlette.middleware import Middleware
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from chatbot import demo, globo, mapa
-from hif import calle
+from chatbot import cuentas_web, demo, globo, mapa
+from hif import calle, cuentas
 from hif.calle import LENTES
 
 log = logging.getLogger("chatbot")
@@ -78,7 +83,23 @@ def _numero(v) -> float | None:
         return None
 
 
-def crear_app(modo_demo: bool = False) -> Starlette:
+def _anotar(registro: cuentas.Cuentas, uid: int | None, pregunta: str, perfil: str, lente: str, r: dict) -> None:
+    """Guarda la consulta del chat en el historial, solo con sesión. Un fallo aquí no afecta la respuesta."""
+    if not uid:
+        return
+    try:
+        lente = str((r.get("mapa") or {}).get("lente") or lente or "")
+        registro.guardar_consulta(uid, pregunta, origen="chat", lente=lente, perfil=perfil,
+                                  resumen=str(r.get("respuesta") or ""))
+    except Exception:
+        log.exception("no se pudo guardar la consulta en el historial")
+
+
+def crear_app(modo_demo: bool = False, ruta_cuentas: Path | str | None = None) -> Starlette:
+    registro = cuentas.Cuentas(ruta_cuentas or cuentas.RUTA_DB)
+    registro.iniciar()  # crea data/cuentas.sqlite si no existe; local, sin red
+    firmador = cuentas.Firmador()
+
     async def inicio(request: Request):
         return FileResponse(STATIC / "index.html")
 
@@ -156,14 +177,20 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         if len(pregunta) > MAX_PREGUNTA:
             return JSONResponse({"error": f"La pregunta es muy larga (máximo {MAX_PREGUNTA} caracteres)."},
                                 status_code=400)
+        lente = str(datos.get("lente") or "")
         if modo_demo:  # `lente`: la de la respuesta anterior, para las preguntas de seguimiento
-            return JSONResponse(globo.con_enlaces(pregunta, demo.responder(pregunta, perfil, str(datos.get("lente") or ""))))
-        try:
-            return JSONResponse(globo.con_enlaces(pregunta, await run_in_threadpool(_respuesta_agente, pregunta, perfil)))
-        except Exception:  # el detalle va al log, no a la persona
-            log.exception("falló el agente")
-            return JSONResponse({"error": "No pudimos responder ahora. Intenta de nuevo en un momento."},
-                                status_code=502)
+            r = globo.con_enlaces(pregunta, demo.responder(pregunta, perfil, lente))
+        else:
+            try:
+                r = globo.con_enlaces(pregunta, await run_in_threadpool(_respuesta_agente, pregunta, perfil))
+            except Exception:  # el detalle va al log, no a la persona
+                log.exception("falló el agente")
+                return JSONResponse({"error": "No pudimos responder ahora. Intenta de nuevo en un momento."},
+                                    status_code=502)
+        uid = cuentas_web.usuario_id(request, firmador)
+        if uid:
+            await run_in_threadpool(_anotar, registro, uid, pregunta, perfil, lente, r)
+        return JSONResponse(r)
 
     async def cielo_imagen(request: Request):
         """Miniaturas de la capa Cielo (#39), desde la caché del repo: funcionan sin red."""
@@ -184,8 +211,9 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         Route("/api/reportes", listar_reportes, methods=["GET"]),
         Route("/api/reportes", crear_reporte, methods=["POST"]),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
+        *cuentas_web.rutas(registro, firmador),
         *globo.rutas(),  # globo 3D de Diego en /globo y su API en /globo/api
-    ])
+    ], middleware=[Middleware(cuentas_web.HistorialGlobo, cuentas=registro, firmador=firmador)])
 
 
 def main() -> None:
