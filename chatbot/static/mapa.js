@@ -10,6 +10,7 @@
 
 (() => {
   const RADIO_M = 500;
+  const RADIO_ENCUADRE_M = 40000; // vista inicial: lo que está a menos de 40 km de la dirección o del centro de la lente
   const MAX_LISTA = 12; // proyectos listados por grupo; el resto se resume en «y N más»
   const CERTEZA = {
     "✔": { color: "#0e7a6d", texto: "Dato oficial y vigente", orden: 0 },
@@ -417,7 +418,9 @@
     }
     if (hayPunto) elegir(mapa);
     grupos.forEach((g) => adaptador.agregarGrupo(g, tituloGrupo(g), popupGrupo(g, verCalle)));
-    adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos]);
+    // La vista inicial encuadra solo lo cercano a la dirección o al centro de la lente: un punto lejano (otra
+    // comuna, una coordenada mal cargada) no aleja el mapa hasta el continente. Igual queda dibujado.
+    adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos.filter((g) => metros(centro, g) <= RADIO_ENCUADRE_M)]);
   }
 
   window.ChileMapa = { dibujar, normalizar, agrupar, cercanos };
