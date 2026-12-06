@@ -31,7 +31,7 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from chatbot import demo, mapa
+from chatbot import demo, globo, mapa
 from hif import calle
 from hif.proyectos import LENTES, buscar_proyectos
 
@@ -155,9 +155,9 @@ def crear_app(modo_demo: bool = False) -> Starlette:
             return JSONResponse({"error": f"La pregunta es muy larga (máximo {MAX_PREGUNTA} caracteres)."},
                                 status_code=400)
         if modo_demo:
-            return JSONResponse(demo.responder(pregunta, perfil))
+            return JSONResponse(globo.con_enlaces(pregunta, demo.responder(pregunta, perfil)))
         try:
-            return JSONResponse(await run_in_threadpool(_respuesta_agente, pregunta, perfil))
+            return JSONResponse(globo.con_enlaces(pregunta, await run_in_threadpool(_respuesta_agente, pregunta, perfil)))
         except Exception:  # el detalle va al log, no a la persona
             log.exception("falló el agente")
             return JSONResponse({"error": "No pudimos responder ahora. Intenta de nuevo en un momento."},
@@ -173,6 +173,7 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         Route("/api/reportes", listar_reportes, methods=["GET"]),
         Route("/api/reportes", crear_reporte, methods=["POST"]),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
+        *globo.rutas(),  # globo 3D de Diego en /globo y su API en /globo/api
     ])
 
 

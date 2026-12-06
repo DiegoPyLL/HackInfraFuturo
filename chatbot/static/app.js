@@ -238,6 +238,20 @@ function agregarPensando() {
   return { msg, parar: () => clearInterval(t) };
 }
 
+// Enlaces a otras vistas (por ejemplo, el globo 3D de afectación del aire en /globo/).
+// Solo rutas del mismo sitio ("/…") o http(s); se abren en otra pestaña para no perder la conversación.
+function piezaEnlaces(enlaces) {
+  const validos = (enlaces || []).filter((e) => e?.url && (e.url.startsWith("/") || urlSegura(e.url)));
+  if (!validos.length) return null;
+  const t = el("div", { class: "tarjeta" }, el("p", { class: "tarjeta-titulo", text: "Ver más" }));
+  for (const e of validos) {
+    t.append(el("div", { class: "accion" },
+      e.descripcion ? el("p", { class: "para", text: e.descripcion }) : null,
+      el("a", { class: "boton", href: e.url, target: "_blank", rel: "noopener", text: e.titulo || "Abrir" })));
+  }
+  return t;
+}
+
 function pintarRespuesta(msg, r) {
   msg.querySelector(".pensando")?.remove();
   for (const a of r.advertencias || []) msg.append(el("div", { class: "advertencia", text: a }));
@@ -247,6 +261,7 @@ function pintarRespuesta(msg, r) {
     piezaMapa(r.mapa) || "",
     piezaFicha(r.ficha) || "",
     piezaAccion(r.accion) || "",
+    piezaEnlaces(r.enlaces) || "",
     piezaFuentes(r.fuentes) || "",
   );
 }
