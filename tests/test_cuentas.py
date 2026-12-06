@@ -292,3 +292,9 @@ def test_google_cancelado(cliente, google):
     ir_a_google(cliente, google)
     r = cliente.get("/auth/google/callback?error=access_denied", follow_redirects=False)
     assert r.headers["location"] == "/?cuenta=cancelado"
+
+
+def test_portada_con_boton_discreto(cliente):
+    html = cliente.get("/").text
+    assert 'id="cuenta-boton"' in html and "/static/cuenta.js" in html
+    assert cliente.get("/static/cuenta.js").status_code == 200

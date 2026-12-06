@@ -470,3 +470,46 @@ body.chateando .pie { display: none; }
 .aviso-privacidad ul { margin: 0 0 8px; padding-left: 1.2em; }
 .aviso-privacidad li + li { margin-top: 4px; }
 .aviso-privacidad a { display: inline-block; padding: 4px 0; font-weight: 600; }  /* área de toque más alta */
+
+/* ---------- cuentas opcionales y «Mis consultas» (cuenta.js) ---------- */
+.boton-cuenta {
+  border: 0; background: none; padding: 7px 4px; cursor: pointer; color: var(--tinta-2); font-size: 15px;
+}
+@media (hover: hover) { .boton-cuenta:hover { color: var(--tinta); text-decoration: underline; } }
+.dialogo {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 0;
+  border-radius: var(--radio); background: var(--papel); color: var(--tinta); box-shadow: var(--sombra), var(--sombra-borde);
+}
+.dialogo::backdrop { background: rgba(10, 25, 41, .4); }
+#cuenta-cuerpo { padding: 20px 24px 24px; }
+.dialogo-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dialogo-cabeza h2 { margin: 0; font-family: var(--fuente-titulo); font-style: italic; font-weight: 800; font-size: 22px; }
+.dialogo-cerrar { border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--tinta-3); padding: 4px 8px; }
+.dialogo-texto { color: var(--tinta-2); font-size: 15px; }
+.dialogo-error { color: #a12a1d; font-size: 14px; margin: 0; }
+.dialogo-error:empty { display: none; }
+.dialogo-pestanas { display: flex; gap: 4px; margin: 12px 0; border-bottom: 1px solid var(--linea); }
+.dialogo-pestanas button {
+  border: 0; background: none; padding: 8px 12px; cursor: pointer; color: var(--tinta-3); border-bottom: 2px solid transparent;
+}
+.dialogo-pestanas button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--acento); }
+.dialogo-form { display: grid; gap: 12px; }
+.dialogo-form label { display: grid; gap: 4px; font-size: 14px; color: var(--tinta-2); }
+.dialogo-form input {
+  padding: 10px 12px; border: 1px solid var(--linea); border-radius: var(--radio-chico); background: var(--papel);
+}
+.dialogo-form .boton { justify-self: start; }
+.dialogo-google { display: grid; justify-items: start; gap: 8px; margin-top: 16px; color: var(--tinta-3); font-size: 14px; }
+.dialogo-google .boton { text-decoration: none; }
+.dialogo-pie { font-size: 13px; color: var(--tinta-3); margin: 16px 0 0; }
+.consultas { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.consulta { padding: 12px 14px; border-radius: var(--radio-chico); box-shadow: var(--sombra-borde); }
+.consulta-meta { font-family: var(--fuente-datos); font-size: 12px; color: var(--tinta-3); }
+.consulta-pregunta { margin: 4px 0; font-weight: 600; }
+.consulta-resumen { margin: 0 0 8px; font-size: 14px; color: var(--tinta-2); }
+.consulta .boton { text-decoration: none; }
+.boton-texto { border: 0; background: none; padding: 6px 4px; cursor: pointer; color: var(--acento); font-size: 14px; text-decoration: underline; }
+.boton-texto:disabled { opacity: .5; cursor: default; }
+.boton-texto.peligro { color: #a12a1d; }
+.dialogo-acciones { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.consulta .botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

@@ -29,6 +29,8 @@
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#fuentes">Fuentes</a>
       <button class="boton-nuevo" id="nueva" type="button" hidden>Nueva conversación</button>
+      <!-- Cuentas opcionales: cuenta.js muestra el botón solo si el servidor responde /api/cuenta. -->
+      <button class="boton-cuenta" id="cuenta-boton" type="button" hidden>Entrar</button>
     </nav>
   </header>
 
@@ -141,6 +143,11 @@
 
   <script src="/static/vendor/leaflet/leaflet.js"></script>
   <script src="/static/mapa.js"></script>
+  <dialog class="dialogo" id="cuenta-dialogo" aria-label="Tu cuenta">
+    <div id="cuenta-cuerpo"></div>
+  </dialog>
+
   <script src="/static/app.js"></script>
+  <script src="/static/cuenta.js"></script>
 </body>
 </html>
