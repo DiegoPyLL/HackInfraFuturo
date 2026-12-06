@@ -17,7 +17,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable
 
-from hif import mcp, prompts
+from hif import calle, mcp, prompts
 from hif.fuentes import Fuente, Parte, Registro, oficial
 from hif.http import ServiceError
 from hif.verify import verificar
@@ -29,6 +29,7 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 EFFORT = "medium"  # tope de razonamiento del #7; súbelo a "high" si las respuestas largas lo necesitan
 MAX_PASOS = 12
 MAX_CARACTERES_DOC = 60_000  # por lectura: cuida el contexto y el costo
+MAX_REPORTES = 15  # reportes de vecinos que ve el modelo; el resumen por tema y gravedad cuenta todos
 # USD por millón de tokens de claude-opus-5-5 (entrada, salida, escritura y lectura de caché)
 PRECIOS = {"input": 4.00, "output": 20.00, "cache_write": 5.00, "cache_read": 0.20}
 
@@ -87,6 +88,7 @@ HERRAMIENTAS = [
             "url": {"type": "string", "description": "URL https completa."},
         }, "required": ["url"], "additionalProperties": False},
     },
+    calle.HERRAMIENTA,  # Capa Calle (#81): lo que cuentan los vecinos, no verificado
     {
         "name": "responder",
         "description": (
@@ -204,10 +206,27 @@ class Herramientas:
         aviso = "" if oficial(url) else "\n(Fuente NO oficial: cítala solo si no hay otra y adviértelo.)"
         return _documento(fuente, partes, aviso)
 
+    def reportes_vecinos(self, lat: float | None = None, lon: float | None = None, radio_m: float = calle.RADIO_M,
+                         lente: str | None = None, id_proyecto: str | None = None) -> str:
+        """Capa Calle (#81): lo que cuentan los vecinos cerca de un punto o de un proyecto.
+
+        No son fuentes oficiales: no entran al registro de fuentes ni se pueden citar, y el resultado lleva siempre
+        el aviso de que no están verificados.
+        """
+        r = calle.reportes_vecinos(lat, lon, radio_m, lente or None, id_proyecto or None)
+        resumen = {k: r[k] for k in ("aviso", "total", "por_tema", "por_gravedad", "ultimo")}
+        if not r["total"]:
+            return json.dumps({**resumen, "nota": "No hay reportes de vecinos con esos filtros."}, ensure_ascii=False)
+        reportes = [{"tema": x.get("tema_etiqueta"), "gravedad": x.get("gravedad"), "fecha": x.get("fecha"),
+                     "texto": x.get("texto"), "proyecto": (x.get("proyecto") or {}).get("nombre"),
+                     "demostracion": bool(x.get("ejemplo"))} for x in r["reportes"][:MAX_REPORTES]]
+        return json.dumps({**resumen, "reportes": reportes}, ensure_ascii=False)
+
     def ejecutar(self, nombre: str, args: dict) -> tuple[str, bool]:
         funcion: Callable | None = {"buscar_norma": self.buscar_norma, "leer_norma": self.leer_norma,
                                     "buscar_articulos": self.buscar_articulos,
-                                    "leer_pagina_oficial": self.leer_pagina_oficial}.get(nombre)
+                                    "leer_pagina_oficial": self.leer_pagina_oficial,
+                                    "reportes_vecinos": self.reportes_vecinos}.get(nombre)
         if funcion is None:
             return f"Herramienta desconocida: {nombre}", True
         try:
