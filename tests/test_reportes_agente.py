@@ -1,10 +1,13 @@
-"""Capa Calle en el chat (#81): la herramienta reportes_vecinos en el agente y en el MCP. Sin llaves ni red."""
+"""Capa Calle en el chat (#81): la herramienta reportes_vecinos en el agente del chat. Sin llaves ni red.
+
+La versión MCP de la herramienta es la de la capa Calle (#85) y se prueba en tests/test_reportes_vecinos.py.
+"""
 
 import json
 
 import pytest
 
-from hif import agente, calle, servidor_mcp
+from hif import agente, calle
 from hif.fuentes import Registro
 
 REPORTES = [
@@ -51,8 +54,3 @@ def test_el_agente_por_proyecto_y_sin_resultados():
     vacio = json.loads(h.ejecutar("reportes_vecinos", {"lente": "ciudad"})[0])
     assert vacio["total"] == 0 and "No hay reportes" in vacio["nota"] and vacio["aviso"]
 
-
-def test_el_mcp_publica_la_herramienta():
-    d = servidor_mcp.reportes_vecinos(lat=-41.79, lon=-73.10, radio_m=500)
-    assert d["total"] == 2 and d["aviso"] and len(d["reportes"]) == 2
-    assert servidor_mcp.reportes_vecinos(lente="industria")["total"] == 1
