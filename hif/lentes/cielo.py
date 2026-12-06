@@ -1,39 +1,42 @@
 """Capa Cielo de «Lo que viene» (#39): Sentinel-2 antes y después de un sitio por lente.
 
-Las imágenes se preparan de antemano (ver docs/CIELO.md) y quedan en data/lentes/<lugar>/cielo/:
+Las imágenes salen de Earth Search (Element 84): catálogo STAC sobre AWS Open Data, colección `sentinel-2-c1-l2a`,
+en COG. No pide cuenta ni credenciales, así que el jurado puede usar la herramienta por MCP. La lectura en vivo está
+en `cielo_stac.py` (extra opcional `cielo`); este módulo es Python puro y lee la caché de data/lentes/<lugar>/cielo/:
 
-    sitio.json       qué proyecto es, su polígono, las fechas, el índice y las bandas (lo escribe una persona)
-    antes.png        color natural para mostrar en el chat
+    sitio.json       qué proyecto es, de dónde sale su polígono, las ventanas de fecha y el índice (lo escribe una persona)
+    resultado.json   escenas elegidas, % de nube, índice y URL STAC (lo escribe cielo_stac / scripts/preparar_cielo.py)
+    antes.png        miniaturas en color natural, para el chat y la demo sin red
     despues.png
-    antes.tif        bandas de reflectancia L2A en EPSG:4326 (solo para calcular; no se commitean)
-    despues.tif
-    resultado.json   el índice ya calculado (lo escribe scripts/preparar_cielo.py)
 
-El cálculo es Python puro sobre rejillas pequeñas (un sitio de ~1 km² a 10 m son ~100 × 100 píxeles), para que la
-herramienta del chat no dependa de numpy ni rasterio. Solo el script de preparación lee GeoTIFF.
-
-Todo lo que sale de aquí es **inferencia satelital, indicativa** (certeza ≈): nunca un dato oficial.
+`imagen_satelital` lee la caché y solo consulta en vivo si falta. Todo lo que sale de aquí es
+**inferencia satelital, indicativa** (certeza ≈): nunca un dato oficial.
 """
 from __future__ import annotations
 
 import json
+import logging
 import math
 from pathlib import Path
 
 from hif.fuentes import normalizar
 
+log = logging.getLogger(__name__)
+
 TIPO_DATO = "inferencia satelital, indicativa"
 CERTEZA = "≈"
 BASE = Path(__file__).resolve().parents[2] / "data" / "lentes"
 FUENTE = {
-    "organismo": "Programa Copernicus (Unión Europea / ESA)",
-    "producto": "Sentinel-2 L2A (reflectancia de superficie)",
+    "organismo": "Programa Copernicus (Unión Europea / ESA), vía Earth Search de Element 84 en AWS Open Data",
+    "producto": "Sentinel-2 L2A, colección 1 (sentinel-2-c1-l2a)",
     "resolucion_m": 10,
-    "url": "https://browser.dataspace.copernicus.eu",
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
 }
 # Umbral por píxel desde el que se cuenta como «cambió». Reflectancia L2A en 0–1; NDVI en −1–1.
 UMBRALES = {"brillo": 0.05, "ndvi": 0.15}
+BANDAS = {"brillo": ["blue", "green", "red"], "ndvi": ["nir", "red"]}  # nombres de los assets STAC
 PIXELES_MINIMOS = 25  # 25 píxeles de 10 m = 0,25 ha; menos que eso es ruido
+HA_LOCALIZADO = 1.0  # bajo el 10% del polígono, igual se informa si cambió al menos 1 ha (p. ej. balsas en el mar)
 ADVERTENCIA_BASE = ("Inferencia satelital, indicativa: compara dos imágenes de 10 m. No es un dato oficial, no "
                     "prueba avance ni incumplimiento y puede confundirse con nubes, sombras, mareas o estaciones.")
 
@@ -43,7 +46,7 @@ Rejilla = list[list[float | None]]
 # ---------- geometría ----------
 
 def _en_anillo(x: float, y: float, anillo: list[list[float]]) -> bool:
-    """Rayo hacia el este (par-impar). El anillo va en [lon, lat] como en GeoJSON."""
+    """Rayo hacia el este (par-impar). El anillo va en [x, y] como en GeoJSON."""
     dentro = False
     n = len(anillo)
     for i in range(n):
@@ -68,7 +71,8 @@ def en_poligono(x: float, y: float, geometria: dict) -> bool:
 def pixeles_dentro(geometria: dict, ancho: int, alto: int, transformada: dict) -> list[tuple[int, int]]:
     """(fila, columna) de los píxeles cuyo centro cae en el polígono.
 
-    `transformada` = {"oeste", "norte", "paso_x", "paso_y"} en grados (EPSG:4326), norte arriba.
+    `transformada` = {"oeste", "norte", "paso_x", "paso_y", "unidades"} con norte arriba, en las mismas unidades que
+    la geometría: grados (EPSG:4326, por defecto) o metros (UTM, `"unidades": "m"`).
     """
     o, n = transformada["oeste"], transformada["norte"]
     px, py = transformada["paso_x"], transformada["paso_y"]
@@ -100,9 +104,11 @@ def indice_cambio(antes: dict[str, Rejilla], despues: dict[str, Rejilla], geomet
     """Compara el índice dentro del polígono entre dos fechas.
 
     `antes` y `despues` mapean nombre de banda → rejilla (filas × columnas) en la misma malla.
-    brillo: promedio de `bandas` (por defecto B02, B03, B04). ndvi: `bandas` = [NIR, rojo] (por defecto B08, B04).
+    brillo: promedio de `bandas` (por defecto blue, green, red). ndvi: `bandas` = [NIR, rojo] (por defecto nir, red).
     """
-    bandas = bandas or (["B08", "B04"] if indice == "ndvi" else ["B02", "B03", "B04"])
+    if indice not in BANDAS:
+        raise ValueError(f"Índice desconocido: {indice} (usa brillo o ndvi)")
+    bandas = bandas or BANDAS[indice]
     if indice == "ndvi" and len(bandas) != 2:
         raise ValueError("ndvi necesita dos bandas: [NIR, rojo]")
     umbral = UMBRALES[indice] if umbral is None else umbral
@@ -111,7 +117,7 @@ def indice_cambio(antes: dict[str, Rejilla], despues: dict[str, Rejilla], geomet
     for juego in (antes, despues):
         for b in bandas:
             if len(juego[b]) != alto or any(len(fila) != ancho for fila in juego[b]):
-                raise ValueError(f"La banda {b} no calza con la malla {alto}×{ancho}: exporta ambas fechas igual")
+                raise ValueError(f"La banda {b} no calza con la malla {alto}×{ancho}: ambas fechas deben ir igual")
 
     dentro = pixeles_dentro(geometria, ancho, alto, transformada)
     pares = []
@@ -135,7 +141,9 @@ def indice_cambio(antes: dict[str, Rejilla], despues: dict[str, Rejilla], geomet
 
 
 def _area_pixel_ha(t: dict) -> float:
-    """Área de un píxel en hectáreas, aproximada a la latitud central de la malla."""
+    """Área de un píxel en hectáreas. En grados se aproxima a la latitud del borde norte de la malla."""
+    if t.get("unidades") == "m":
+        return t["paso_x"] * t["paso_y"] / 10_000
     lat = math.radians(t["norte"])
     return (t["paso_x"] * 111_320 * math.cos(lat)) * (t["paso_y"] * 110_574) / 10_000
 
@@ -147,13 +155,19 @@ def lectura(r: dict, fecha_antes: str = "", fecha_despues: str = "") -> str:
         return f"{periodo} no hay píxeles despejados dentro del polígono: sin lectura satelital."
     nombre = "el brillo" if r["indice"] == "brillo" else "la vegetación (NDVI)"
     pct = r["pct_cambio"]
-    if pct < 10:
-        cuanto = "no se ve un cambio apreciable"
+    ha = pct / 100 * (r.get("area_ha") or 0)
+    if pct >= 30:
+        nivel = "cambio extenso"
+    elif pct >= 10:
+        nivel = "cambio parcial"
+    elif ha >= HA_LOCALIZADO:
+        nivel = "cambio localizado"
     else:
-        sentido = "subió" if r["pct_sube"] >= r["pct_baja"] else "bajó"
-        cuanto = (f"{nombre} {sentido} en el {pct:.0f}% del polígono"
-                  + (" (cambio extenso)" if pct >= 30 else " (cambio parcial)"))
-    return f"{periodo}, {cuanto}. Es una inferencia satelital, indicativa."
+        return f"{periodo}, no se ve un cambio apreciable. Es una inferencia satelital, indicativa."
+    sentido = "subió" if r["pct_sube"] >= r["pct_baja"] else "bajó"
+    superficie = f", unas {ha:.1f} ha".replace(".", ",") if ha else ""
+    return (f"{periodo}, {nombre} {sentido} en el {pct:.0f}% del polígono{superficie} ({nivel}). "
+            "Es una inferencia satelital, indicativa.")
 
 
 # ---------- la herramienta del chat ----------
@@ -174,10 +188,25 @@ def _calza(consulta: str, lugar: str, sitio: dict) -> bool:
     return any(q == normalizar(c) or (len(q) >= 4 and q in normalizar(c)) for c in candidatos if c)
 
 
-def imagen_satelital(proyecto: str, base: Path | None = None) -> dict:
+def _calcular_en_vivo(carpeta: Path, sitio: dict) -> dict | None:
+    """Consulta Earth Search y escribe la caché. None si falta el extra `cielo` o la red no responde."""
+    try:
+        from hif.lentes import cielo_stac
+    except ImportError:
+        log.warning("Cielo: falta el extra opcional (uv sync --extra cielo); no se consulta en vivo")
+        return None
+    try:
+        return cielo_stac.preparar(carpeta, sitio)
+    except Exception as exc:  # red, STAC o COG: la demo sigue sin la capa
+        log.warning("Cielo: la consulta en vivo falló (%s)", exc)
+        return None
+
+
+def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = True) -> dict:
     """Las dos imágenes y el índice de cambio de un proyecto (por id SEIA, nombre, lugar o lente).
 
-    Siempre devuelve `tipo_dato` = «inferencia satelital, indicativa» y certeza ≈, también cuando falta el sitio.
+    Lee la caché de data/lentes/<lugar>/cielo/; si falta y el sitio tiene polígono, consulta en vivo (con `en_vivo`).
+    Siempre devuelve `tipo_dato` = «inferencia satelital, indicativa» y certeza ≈, también cuando no hay imagen.
     """
     base = base or BASE
     sitios = _sitios(base) if base.exists() else []
@@ -186,35 +215,49 @@ def imagen_satelital(proyecto: str, base: Path | None = None) -> dict:
     if not hallado:
         disponibles = [f"{lugar}: {(s.get('proyecto') or {}).get('nombre') or 'pendiente'}" for lugar, _, s in sitios]
         return comun | {"estado": "sin_sitio", "proyecto": proyecto,
-                        "mensaje": "No hay imagen satelital preparada para ese proyecto. Dilo así: «sin dato» no "
-                                   "es «sin cambios».", "sitios_disponibles": disponibles}
+                        "mensaje": "No hay imagen satelital para ese proyecto. Dilo así: «sin dato» no es "
+                                   "«sin cambios».", "sitios_disponibles": disponibles}
 
     lugar, carpeta, sitio = hallado
-    rel = Path("data", "lentes", lugar, "cielo")  # ruta que sirve el chatbot
     salida = comun | {"lugar": lugar, "lente": sitio.get("lente"), "proyecto": sitio.get("proyecto"),
-                      "origen_poligono": sitio.get("origen_poligono")}
+                      "certeza_poligono": sitio.get("certeza_poligono"), "origen_poligono": sitio.get("origen_poligono")}
     resultado_json = carpeta / "resultado.json"
-    if sitio.get("estado") != "listo" or not resultado_json.exists():
+    if resultado_json.exists():
+        r = json.loads(resultado_json.read_text(encoding="utf-8"))
+    elif sitio.get("poligono") and en_vivo:
+        r = _calcular_en_vivo(carpeta, sitio)
+    else:
+        r = None
+    if not r:
         return salida | {"estado": "pendiente", "pendiente": sitio.get("pendiente") or [],
-                         "mensaje": "El sitio satelital de esta lente aún no está preparado. Dilo así: «sin dato» "
-                                    "no es «sin cambios»."}
+                         "mensaje": "La imagen satelital de este sitio no está disponible. Dilo así: «sin dato» no "
+                                    "es «sin cambios»."}
 
-    r = json.loads(resultado_json.read_text(encoding="utf-8"))
+    rel = Path("data", "lentes", lugar, "cielo")  # ruta que sirve el chatbot
+    indice = r["indice"]
     advertencias = [ADVERTENCIA_BASE] + list(sitio.get("advertencias") or [])
-    if r.get("pixeles_validos", 0) < PIXELES_MINIMOS:
-        advertencias.append(f"Solo {r.get('pixeles_validos', 0)} píxeles despejados en el polígono: lectura débil.")
+    if sitio.get("certeza_poligono") == "≈":
+        advertencias.append("El área es aproximada (recuadro alrededor del punto del proyecto), no su polígono oficial.")
+    if indice.get("pixeles_validos", 0) < PIXELES_MINIMOS:
+        advertencias.append(f"Solo {indice.get('pixeles_validos', 0)} píxeles despejados en el polígono: lectura débil.")
     imagenes = {}
     for momento in ("antes", "despues"):
-        m = sitio.get(momento) or {}
-        png = m.get("imagen") or f"{momento}.png"
+        e = (r.get("escenas") or {}).get(momento) or {}
+        png = f"{momento}.png"
         if not (carpeta / png).exists():
-            advertencias.append(f"Falta la imagen {png}.")
-        imagenes[momento] = {"fecha": m.get("fecha"), "imagen": (Path(rel) / png).as_posix(),
-                             "nubes_pct": m.get("nubes_pct"), "escena": m.get("escena")}
+            advertencias.append(f"Falta la miniatura {png}.")
+        if (e.get("nubes_poligono_pct") or 0) > 0:
+            advertencias.append(f"La escena «{momento}» tiene {e['nubes_poligono_pct']}% del polígono con nube o "
+                                "sombra; esos píxeles no se cuentan.")
+        imagenes[momento] = {"fecha": e.get("fecha"), "imagen": (rel / png).as_posix(), "escena": e.get("id"),
+                             "nubes_escena_pct": e.get("nubes_escena_pct"),
+                             "nubes_poligono_pct": e.get("nubes_poligono_pct"), "stac": e.get("stac")}
     return salida | imagenes | {
         "estado": "listo",
-        "indice": r,
-        "lectura": lectura(r, imagenes["antes"]["fecha"] or "", imagenes["despues"]["fecha"] or ""),
+        "indice": indice,
+        "limites_imagen": r.get("limites_imagen"),
+        "calculado": r.get("calculado"),
+        "lectura": lectura(indice, imagenes["antes"]["fecha"] or "", imagenes["despues"]["fecha"] or ""),
         "advertencias": advertencias,
     }
 

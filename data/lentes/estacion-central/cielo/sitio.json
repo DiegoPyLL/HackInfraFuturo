@@ -2,46 +2,30 @@
  "lugar": "estacion-central",
  "lente": "ciudad",
  "issue_lente": 34,
- "indice": "brillo",
- "bandas": [
-  "B02",
-  "B03",
-  "B04"
- ],
  "proyecto": {
   "id": null,
   "nombre": null
  },
+ "certeza_poligono": null,
+ "origen_poligono": null,
+ "poligono": null,
+ "indice": "brillo",
+ "bandas": [
+  "blue",
+  "green",
+  "red"
+ ],
+ "antes": {
+  "ventana": null
+ },
+ "despues": {
+  "ventana": null
+ },
  "pendiente": [
-  "Elegir el paño con edificios nuevos (depende de #34: aún no hay datos de la lente Ciudad).",
-  "Polígono del paño (predio o manzana) desde una fuente citable, no dibujado a ojo.",
-  "Fechas antes/después: el antes debe ser previo al inicio de obra."
+  "No hay datos de la lente Ciudad en el repo (ni SEIA, ni SMA, ni permisos de edificación): sin un proyecto aprobado y construido con fuente, no hay candidato honesto.",
+  "Cuando #34 precargue data/lentes/estacion-central/, elegir un edificio aprobado y terminado en 2019–2025 y usar su predio o un recuadro ≈ alrededor de su punto."
  ],
  "advertencias": [
   "En ciudad el NDVI casi no sirve: se usa brillo (techos y losas nuevas suelen aclarar)."
- ],
- "estado": "pendiente",
- "poligono": null,
- "origen_poligono": null,
- "antes": {
-  "fecha": null,
-  "escena": null,
-  "nubes_pct": null,
-  "imagen": "antes.png",
-  "tif": "antes.tif"
- },
- "despues": {
-  "fecha": null,
-  "escena": null,
-  "nubes_pct": null,
-  "imagen": "despues.png",
-  "tif": "despues.tif"
- },
- "bandas_archivo": [
-  "B02",
-  "B03",
-  "B04",
-  "B08"
- ],
- "factor_escala": 10000
+ ]
 }

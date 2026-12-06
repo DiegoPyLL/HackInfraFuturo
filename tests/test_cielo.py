@@ -1,4 +1,4 @@
-"""Capa Cielo (#39): índice de cambio dentro de un polígono y forma de imagen_satelital, con rejillas sintéticas."""
+"""Capa Cielo (#39): índice de cambio en un polígono, imagen_satelital con caché y cliente STAC sin red."""
 from __future__ import annotations
 
 import json
@@ -43,110 +43,261 @@ def test_poligono_con_agujero_y_multipoligono():
         cielo.en_poligono(0, 0, {"type": "Point", "coordinates": [0, 0]})
 
 
+
 def test_brillo_cambia_solo_dentro_del_poligono_cuenta():
-    antes = {b: rejilla(0.1) for b in ("B02", "B03", "B04")}
+    antes = {b: rejilla(0.1) for b in ("blue", "green", "red")}
     # Después: la mitad del cuadrado (filas 2–3) se aclara y fuera del polígono también cambia todo (no debe contar).
-    despues = {b: pintar(rejilla(0.5), range(2, 6), range(2, 6), 0.1) for b in ("B02", "B03", "B04")}
+    despues = {b: pintar(rejilla(0.5), range(2, 6), range(2, 6), 0.1) for b in ("blue", "green", "red")}
     for b in despues:
         pintar(despues[b], range(2, 4), range(2, 6), 0.3)
     r = cielo.indice_cambio(antes, despues, CUADRADO, T)
+    assert r["bandas"] == ["blue", "green", "red"]
     assert r["pixeles_poligono"] == 16 and r["pixeles_validos"] == 16
     assert r["pct_cambio"] == 50.0 and r["pct_sube"] == 50.0 and r["pct_baja"] == 0.0
     assert r["media_antes"] == pytest.approx(0.1) and r["diferencia"] == pytest.approx(0.1)
     assert r["area_ha"] == pytest.approx(0.15, abs=0.005)  # 16 píxeles de ~8,3 × 11,1 m a 41,7° S
 
 
+def test_malla_en_metros_utm():
+    t = {"oeste": 600_000, "norte": 5_380_000, "paso_x": 10, "paso_y": 10, "unidades": "m"}
+    cuadro = {"type": "Polygon", "coordinates": [[[600_020, 5_379_980], [600_060, 5_379_980], [600_060, 5_379_940],
+                                                  [600_020, 5_379_940], [600_020, 5_379_980]]]}
+    r = cielo.indice_cambio({"nir": rejilla(0.0)}, {"nir": rejilla(0.2)}, cuadro, t, bandas=["nir"])
+    assert r["pixeles_validos"] == 16 and r["area_ha"] == 0.16 and r["pct_sube"] == 100.0
+
+
 def test_ndvi_detecta_perdida_de_vegetacion():
-    antes = {"B08": rejilla(0.5), "B04": rejilla(0.1)}            # NDVI ≈ 0,67
-    despues = {"B08": pintar(rejilla(0.5), range(2, 6), range(2, 6), 0.2), "B04": rejilla(0.1)}  # NDVI ≈ 0,33
+    antes = {"nir": rejilla(0.5), "red": rejilla(0.1)}            # NDVI ≈ 0,67
+    despues = {"nir": pintar(rejilla(0.5), range(2, 6), range(2, 6), 0.2), "red": rejilla(0.1)}  # NDVI ≈ 0,33
     r = cielo.indice_cambio(antes, despues, CUADRADO, T, indice="ndvi")
-    assert r["bandas"] == ["B08", "B04"] and r["umbral"] == 0.15
+    assert r["bandas"] == ["nir", "red"] and r["umbral"] == 0.15
     assert r["pct_baja"] == 100.0 and r["diferencia"] == pytest.approx(-1 / 3, abs=1e-3)
-    assert "bajó en el 100%" in cielo.lectura(r)
+    assert "bajó en el 100% del polígono" in cielo.lectura(r)
 
 
 def test_sin_dato_se_descarta_y_sin_pixeles_no_inventa():
-    antes = {"B08": pintar(rejilla(0.1), range(2, 4), range(2, 6), None)}
-    despues = {"B08": rejilla(0.1)}
-    r = cielo.indice_cambio(antes, despues, CUADRADO, T, bandas=["B08"])
+    antes = {"nir": pintar(rejilla(0.1), range(2, 4), range(2, 6), None)}
+    despues = {"nir": rejilla(0.1)}
+    r = cielo.indice_cambio(antes, despues, CUADRADO, T, bandas=["nir"])
     assert r["pixeles_validos"] == 8 and r["pct_cambio"] == 0.0
-    vacio = cielo.indice_cambio({"B08": rejilla(None)}, despues, CUADRADO, T, bandas=["B08"])
+    vacio = cielo.indice_cambio({"nir": rejilla(None)}, despues, CUADRADO, T, bandas=["nir"])
     assert vacio["pixeles_validos"] == 0 and vacio["diferencia"] is None
     assert "sin lectura satelital" in cielo.lectura(vacio)
 
 
 def test_mallas_distintas_se_rechazan():
     with pytest.raises(ValueError, match="no calza"):
-        cielo.indice_cambio({"B08": rejilla()}, {"B08": rejilla(n=9)}, CUADRADO, T, bandas=["B08"])
+        cielo.indice_cambio({"nir": rejilla()}, {"nir": rejilla(n=9)}, CUADRADO, T, bandas=["nir"])
     with pytest.raises(ValueError, match="dos bandas"):
-        cielo.indice_cambio({"B08": rejilla()}, {"B08": rejilla()}, CUADRADO, T, indice="ndvi", bandas=["B08"])
+        cielo.indice_cambio({"nir": rejilla()}, {"nir": rejilla()}, CUADRADO, T, indice="ndvi", bandas=["nir"])
+    with pytest.raises(ValueError, match="desconocido"):
+        cielo.indice_cambio({"nir": rejilla()}, {"nir": rejilla()}, CUADRADO, T, indice="ndwi")
 
 
 def test_lectura_dice_siempre_que_es_indicativa():
-    r = {"indice": "brillo", "pixeles_validos": 100, "pct_cambio": 4.0, "pct_sube": 2.0, "pct_baja": 2.0}
+    r = {"indice": "brillo", "pixeles_validos": 100, "pct_cambio": 4.0, "pct_sube": 2.0, "pct_baja": 2.0,
+         "area_ha": 1.0}
     assert cielo.lectura(r, "2025-01-10", "2026-11-20") == (
         "Entre 2025-01-10 y 2026-11-20, no se ve un cambio apreciable. Es una inferencia satelital, indicativa.")
     assert "cambio extenso" in cielo.lectura(r | {"pct_cambio": 45.0, "pct_sube": 40.0, "pct_baja": 5.0})
+    # Pocas balsas en una concesión grande: bajo el 10% pero más de 1 ha → se informa como localizado.
+    mar = r | {"pct_cambio": 6.4, "pct_sube": 6.3, "pct_baja": 0.1, "area_ha": 36.0}
+    assert cielo.lectura(mar) == ("Entre las dos fechas, el brillo subió en el 6% del polígono, unas 2,3 ha "
+                                  "(cambio localizado). Es una inferencia satelital, indicativa.")
 
 
 # ---------- imagen_satelital ----------
 
+RESULTADO = {
+    "tipo_dato": cielo.TIPO_DATO,
+    "escenas": {
+        "antes": {"id": "S2A_X_20190330", "fecha": "2019-03-30", "nubes_escena_pct": 3.1, "nubes_poligono_pct": 0.0,
+                  "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_X"},
+        "despues": {"id": "S2B_X_20260102", "fecha": "2026-01-02", "nubes_escena_pct": 12.0,
+                    "nubes_poligono_pct": 4.5, "stac": "https://earth-search…/S2B_X"},
+    },
+    "limites_imagen": [[-41.71, -73.0], [-41.70, -72.99]],
+    "calculado": "2026-12-05T12:00:00+00:00",
+}
+
+
 def _sitio(base: Path, lugar: str, **extra) -> Path:
     carpeta = base / lugar / "cielo"
     carpeta.mkdir(parents=True)
-    sitio = {"lugar": lugar, "lente": "mar", "estado": "listo", "indice": "brillo", "bandas": ["B08"],
-             "proyecto": {"id": "123", "nombre": "Centro de cultivo Ejemplo"},
+    sitio = {"lugar": lugar, "lente": "mar", "indice": "brillo", "bandas": ["nir"],
+             "proyecto": {"id": "123", "nombre": "Centro de cultivo Ejemplo"}, "certeza_poligono": "✔",
              "origen_poligono": "Concesión SUBPESCA (sintética)", "poligono": CUADRADO,
-             "antes": {"fecha": "2025-01-10", "imagen": "antes.png", "nubes_pct": 2},
-             "despues": {"fecha": "2026-11-20", "imagen": "despues.png", "nubes_pct": 0}} | extra
+             "antes": {"ventana": ["2018-12-01", "2019-03-31"]},
+             "despues": {"ventana": ["2025-12-01", "2026-03-31"]}} | extra
     (carpeta / "sitio.json").write_text(json.dumps(sitio), encoding="utf-8")
     return carpeta
 
 
-def test_imagen_satelital_listo(tmp_path):
-    carpeta = _sitio(tmp_path, "calbuco")
-    r = cielo.indice_cambio({"B08": rejilla(0.02)}, {"B08": pintar(rejilla(0.02), range(2, 6), range(2, 6), 0.2)},
-                            CUADRADO, T, bandas=["B08"])
-    (carpeta / "resultado.json").write_text(json.dumps(r), encoding="utf-8")
+def _cache(carpeta: Path):
+    r = cielo.indice_cambio({"nir": rejilla(0.02)}, {"nir": pintar(rejilla(0.02), range(2, 6), range(2, 6), 0.2)},
+                            CUADRADO, T, bandas=["nir"])
+    (carpeta / "resultado.json").write_text(json.dumps(RESULTADO | {"indice": r}), encoding="utf-8")
     (carpeta / "antes.png").write_bytes(b"png")
     (carpeta / "despues.png").write_bytes(b"png")
+
+
+def test_imagen_satelital_lee_la_cache_sin_red(tmp_path, monkeypatch):
+    _cache(_sitio(tmp_path, "calbuco"))
+    monkeypatch.setattr(cielo, "_calcular_en_vivo", lambda *a: pytest.fail("no debía consultar en vivo"))
 
     for consulta in ("123", "centro de cultivo ejemplo", "Calbuco", "mar"):
         out = cielo.imagen_satelital(consulta, base=tmp_path)
         assert out["estado"] == "listo", consulta
     assert out["tipo_dato"] == "inferencia satelital, indicativa" and out["certeza"] == "≈"
-    assert out["antes"] == {"fecha": "2025-01-10", "imagen": "data/lentes/calbuco/cielo/antes.png",
-                            "nubes_pct": 2, "escena": None}
+    assert out["antes"] == {"fecha": "2019-03-30", "imagen": "data/lentes/calbuco/cielo/antes.png",
+                            "escena": "S2A_X_20190330", "nubes_escena_pct": 3.1, "nubes_poligono_pct": 0.0,
+                            "stac": RESULTADO["escenas"]["antes"]["stac"]}
     assert out["despues"]["imagen"] == "data/lentes/calbuco/cielo/despues.png"
-    assert out["indice"]["pct_sube"] == 100.0
-    assert out["lectura"].endswith("Es una inferencia satelital, indicativa.")
+    assert out["indice"]["pct_sube"] == 100.0 and out["limites_imagen"] == RESULTADO["limites_imagen"]
+    assert out["lectura"].startswith("Entre 2019-03-30 y 2026-01-02, el brillo subió en el 100%")
     assert out["advertencias"][0].startswith("Inferencia satelital, indicativa")
     assert any("16 píxeles" in a for a in out["advertencias"])  # menos de 25 → lectura débil
+    assert any("4.5% del polígono con nube" in a for a in out["advertencias"])
     assert out["fuente"]["producto"].startswith("Sentinel-2")
 
 
-def test_imagen_satelital_pendiente_y_sin_sitio(tmp_path):
-    _sitio(tmp_path, "mejillones", estado="pendiente", lente="industria", poligono=None,
-           proyecto={"id": None, "nombre": None}, pendiente=["Elegir el proyecto"])
+def test_poligono_aproximado_se_advierte(tmp_path):
+    _cache(_sitio(tmp_path, "mejillones", certeza_poligono="≈", lente="industria"))
     out = cielo.imagen_satelital("mejillones", base=tmp_path)
+    assert out["certeza_poligono"] == "≈" and any("aproximada" in a for a in out["advertencias"])
+
+
+def test_sin_cache_consulta_en_vivo_y_si_falla_queda_pendiente(tmp_path, monkeypatch):
+    carpeta = _sitio(tmp_path, "calbuco")
+    llamadas = []
+
+    def falso(c, sitio):
+        llamadas.append(c)
+        _cache(c)
+        return json.loads((c / "resultado.json").read_text(encoding="utf-8"))
+
+    monkeypatch.setattr(cielo, "_calcular_en_vivo", falso)
+    assert cielo.imagen_satelital("calbuco", base=tmp_path)["estado"] == "listo" and llamadas == [carpeta]
+
+    (carpeta / "resultado.json").unlink()
+    monkeypatch.setattr(cielo, "_calcular_en_vivo", lambda *a: None)  # sin extra o sin red
+    out = cielo.imagen_satelital("calbuco", base=tmp_path)
+    assert out["estado"] == "pendiente" and "sin dato" in out["mensaje"] and out["tipo_dato"] == cielo.TIPO_DATO
+    assert cielo.imagen_satelital("calbuco", base=tmp_path, en_vivo=False)["estado"] == "pendiente"
+
+
+def test_pendiente_y_sin_sitio(tmp_path):
+    _sitio(tmp_path, "estacion-central", lente="ciudad", poligono=None, proyecto={"id": None, "nombre": None},
+           pendiente=["Elegir el proyecto"])
+    out = cielo.imagen_satelital("estacion-central", base=tmp_path)
     assert out["estado"] == "pendiente" and out["pendiente"] == ["Elegir el proyecto"]
-    assert out["tipo_dato"] == cielo.TIPO_DATO and "sin dato" in out["mensaje"]
 
     nada = cielo.imagen_satelital("Proyecto que no existe", base=tmp_path)
     assert nada["estado"] == "sin_sitio" and nada["tipo_dato"] == cielo.TIPO_DATO
-    assert nada["sitios_disponibles"] == ["mejillones: pendiente"]
+    assert nada["sitios_disponibles"] == ["estacion-central: pendiente"]
     assert cielo.imagen_satelital("", base=tmp_path)["estado"] == "sin_sitio"
     assert cielo.imagen_satelital("x", base=tmp_path / "no-existe")["estado"] == "sin_sitio"
 
 
-def test_sitios_del_repo_estan_pendientes_y_sin_coordenadas_inventadas():
-    for lugar in ("estacion-central", "mejillones", "calbuco"):
-        sitio = json.loads((cielo.BASE / lugar / "cielo" / "sitio.json").read_text(encoding="utf-8"))
-        assert sitio["estado"] == "pendiente" and sitio["poligono"] is None and sitio["pendiente"]
-        assert cielo.imagen_satelital(lugar)["estado"] == "pendiente"
+def test_sitios_del_repo():
+    """Mejillones y Calbuco con caché (la demo no depende de la red); Estación Central pendiente (#34)."""
+    for lugar, certeza in (("mejillones", "≈"), ("calbuco", "✔")):
+        out = cielo.imagen_satelital(lugar, en_vivo=False)
+        assert out["estado"] == "listo", lugar
+        assert out["certeza_poligono"] == certeza and out["tipo_dato"] == cielo.TIPO_DATO
+        assert out["antes"]["fecha"] < out["despues"]["fecha"]
+        assert out["antes"]["stac"].startswith("https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a")
+        assert out["indice"]["pixeles_validos"] >= cielo.PIXELES_MINIMOS
+    sitio = json.loads((cielo.BASE / "estacion-central" / "cielo" / "sitio.json").read_text(encoding="utf-8"))
+    assert sitio["poligono"] is None and sitio["pendiente"]
+    assert cielo.imagen_satelital("estacion-central", en_vivo=False)["estado"] == "pendiente"
 
 
 def test_herramienta_para_claude():
     assert cielo.HERRAMIENTA["name"] == "imagen_satelital"
     assert cielo.HERRAMIENTA["input_schema"]["required"] == ["proyecto"]
     assert "indicativa" in cielo.HERRAMIENTA["description"]
+
+
+# ---------- cielo_stac, sin red: COG locales en UTM y un cliente STAC falso ----------
+
+class _Asset:
+    def __init__(self, href, escala=None):
+        self.href = href
+        self.extra_fields = {"raster:bands": [{"scale": 0.0001, "offset": -0.1}]} if escala else {}
+
+
+class _Item:
+    def __init__(self, ident, fecha, nubes, assets):
+        from datetime import datetime, timezone
+        self.id, self.assets = ident, assets
+        self.datetime = datetime.fromisoformat(fecha).replace(tzinfo=timezone.utc)
+        self.properties = {"eo:cloud_cover": nubes, "proj:code": "EPSG:32718"}
+
+    def get_self_href(self):
+        return f"https://stac.falso/items/{self.id}"
+
+
+class _Cliente:
+    def __init__(self, por_ventana):
+        self.por_ventana = por_ventana
+
+    def search(self, datetime, **_):
+        cliente = self
+
+        class _B:
+            def items(self):
+                return iter(cliente.por_ventana[datetime])
+        return _B()
+
+
+def test_preparar_elige_la_escena_despejada_y_enmascara_nubes(tmp_path):
+    rasterio = pytest.importorskip("rasterio")
+    pytest.importorskip("pystac_client")
+    import numpy as np
+    from rasterio.transform import from_origin
+    from rasterio.warp import transform_geom
+
+    from hif.lentes import cielo_stac
+
+    # Malla UTM 18S de 40 × 40 píxeles de 10 m; SCL a 20 m (20 × 20).
+    oeste, norte = 640_000, 5_380_000
+    poli_utm = {"type": "Polygon", "coordinates": [[[oeste + 100, norte - 100], [oeste + 300, norte - 100],
+                                                    [oeste + 300, norte - 300], [oeste + 100, norte - 300],
+                                                    [oeste + 100, norte - 100]]]}
+    poli = transform_geom("EPSG:32718", "EPSG:4326", poli_utm)
+
+    def tif(nombre, datos, paso=10, dtype="uint16"):
+        ruta = tmp_path / f"{nombre}.tif"
+        with rasterio.open(ruta, "w", driver="GTiff", width=datos.shape[-1], height=datos.shape[-2],
+                           count=1 if datos.ndim == 2 else datos.shape[0], dtype=dtype, crs="EPSG:32718",
+                           transform=from_origin(oeste, norte, paso, paso)) as dst:
+            dst.write(datos if datos.ndim == 3 else datos[None])
+        return str(ruta)
+
+    def escena(ident, fecha, nubes, nir_dn, scl_valor):
+        scl = np.full((20, 20), 6, dtype="uint8")  # 6 = agua
+        scl[5:10, 5:10] = scl_valor               # un cuarto del polígono (20 m × 5 = 100 m)
+        return _Item(ident, fecha, nubes, {
+            "nir": _Asset(tif(f"{ident}_nir", np.full((40, 40), nir_dn, dtype="uint16")), escala=True),
+            "scl": _Asset(tif(f"{ident}_scl", scl, paso=20, dtype="uint8")),
+            "visual": _Asset(tif(f"{ident}_vis", np.full((3, 40, 40), 90, dtype="uint8"), dtype="uint8")),
+        })
+
+    nublada = escena("A_nublada", "2019-01-10", 1.0, 1000, 9)     # poca nube en la escena, pero sobre el polígono
+    despejada = escena("A_despejada", "2019-02-10", 20.0, 1000, 6)
+    despues = escena("B", "2026-01-02", 5.0, 3000, 8)             # nube en un cuarto del polígono
+    cliente = _Cliente({"2018-12-01/2019-03-31": [nublada, despejada], "2025-12-01/2026-03-31": [despues]})
+    sitio = {"poligono": poli, "indice": "brillo", "bandas": ["nir"], "margen_m": 0,
+             "antes": {"ventana": ["2018-12-01", "2019-03-31"]}, "despues": {"ventana": ["2025-12-01", "2026-03-31"]}}
+
+    r = cielo_stac.preparar(tmp_path, sitio, cliente=cliente)
+    assert r["escenas"]["antes"]["id"] == "A_despejada" and r["escenas"]["antes"]["nubes_poligono_pct"] == 0.0
+    assert r["escenas"]["despues"]["nubes_poligono_pct"] == 25.0
+    i = r["indice"]
+    assert i["pixeles_poligono"] == 400 and i["pixeles_validos"] == 300          # el cuarto nublado no cuenta
+    assert i["media_antes"] == pytest.approx(0.0) and i["media_despues"] == pytest.approx(0.2)  # DN×1e-4 − 0,1
+    assert i["pct_sube"] == 100.0
+    assert (tmp_path / "antes.png").exists() and (tmp_path / "despues.png").exists()
+    assert json.loads((tmp_path / "resultado.json").read_text(encoding="utf-8"))["tipo_dato"] == cielo.TIPO_DATO
+    assert r["escenas"]["antes"]["stac"] == "https://stac.falso/items/A_despejada"
