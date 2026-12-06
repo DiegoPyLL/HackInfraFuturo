@@ -1,0 +1,1303 @@
+[
+ {
+  "pregunta": "Vivo en La Granja. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "La Granja tiene 112.022 habitantes (Censo 2024). En La Granja el SEIA registra 120 proyectos desde 1993: 52 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 45 instalaciones en La Granja: 40 fiscalizaciones y 13 procedimientos sancionatorios en 12 instalaciones. Abiertos hoy: Colegio Bahía Darwin - La Granja (D-172-2026, en curso); Bodega De Chatarra Metálica Sin Proceso De Corte (D-027-2022, con un programa de cumplimiento en ejecución); Budnik Hermanos S.A. (F-070-2020, con un programa de cumplimiento en ejecución); Plex Spa (D-173-2020, con un programa de cumplimiento en ejecución). Terminados: 9 con sanción. Multas registradas en SNIFA: 132,2 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 13 hechos (13 leves). Los casos más graves:\n• Hormigones Transex - La Granja (D-148-2019, leve, multa de 106 UTA, pagada): «La obtención, con fecha 11 de julio de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 68 dB(A) y 69 dB(A), mediciones efectuadas en horario diurno, en condición externa, en un receptor sensible ubicado en Zona III; la obtención, con fecha 9 de agosto de 2019, de NPC de 56 dB(A) y 67 dB(A), mediciones…».\n• Construcción Condominio Las Uvas Y El Viento (D-071-2023, leve, multa de 18 UTA, pagada): «La obtención, con fecha 13 de julio de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 70 dB(A), medición efectuada en horario diurno, en condición interna, con ventana abierta y en un receptor sensible ubicado en Zona III».\nLos otros 11 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "HORMIGONES TRANSEX - LA GRANJA",
+    "id_sma": "16819",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta de asfalto",
+    "lat": -33.5432538,
+    "lon": -70.62102870000001,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16819",
+    "multa_total_uta": 106.0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-148-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "14-10-2019",
+      "pdc": "No",
+      "multa_uta": 106.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2018",
+      "titular": "HORMIGONES TRANSEX LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 11 de julio de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 68 dB(A) y 69 dB(A), mediciones efectuadas en horario diurno, en condición externa, en un receptor sensible ubicado en Zona III; la obtención, con fecha 9 de agosto de 2019, de NPC de 56 dB(A) y 67 dB(A), mediciones efectuadas en horario nocturno, en condición externa, en receptores sensibles ubicados en Zona III; la obtención, con fecha 12 de agosto de 2019, de NPC de 68 dB(A) y 66 dB(A), mediciones efectuadas en horario diurno, en condición externa, en receptores sensibles ubicados en Zona III; y la obtención, con fecha 13 de agosto de 2019, de NPC de 72 dB(A) y 70 dB(A), mediciones efectuadas en horario diurno, en condición externa, en receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 106.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N° 1 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-10-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100031915"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1684 SMA 2022",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-09-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800054676"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Correo Electrónico RESOL 325 SMA 2023",
+       "tipo": "Otros",
+       "fecha": "2023-02-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200060034"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CONSTRUCCIÓN CONDOMINIO LAS UVAS Y EL VIENTO",
+    "id_sma": "19045",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Conjunto habitacional",
+    "lat": -33.54692208196655,
+    "lon": -70.62720774141808,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19045",
+    "multa_total_uta": 18.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-071-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "29-03-2023",
+      "pdc": "No",
+      "multa_uta": 18.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3246",
+      "titular": "CONSTRUCTORA INGAL SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de julio de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 70 dB(A), medición efectuada en horario diurno, en condición interna, con ventana abierta y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 18.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-03-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100059518"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-01-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800068046"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N° 1430/2026",
+       "tipo": "Otros",
+       "fecha": "2026-05-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094601"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "GIMNASIO MAX PROGRESS",
+    "id_sma": "13859",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.5220498,
+    "lon": -70.62954150000002,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13859",
+    "multa_total_uta": 3.1,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-016-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "09-03-2018",
+      "pdc": "No",
+      "multa_uta": 3.1,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1686",
+      "titular": "GIMNASIO MAX PROGRESS LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 09 de agosto de 2016, de Nivel de Presión Sonora Corregido (NPC) de 69 dB(A), en horario diurno, en condición externa, medido en un receptor sensible, ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.1
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-03-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100021869"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-05-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800053088"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación CC Pablo Herrera RESOL 1846 SMA",
+       "tipo": "Otros",
+       "fecha": "2022-10-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200055715"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "IGLESIA EVANGÉLICA DIOS ES AMOR",
+    "id_sma": "13943",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -33.5580414,
+    "lon": -70.6235709,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13943",
+    "multa_total_uta": 1.6,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-179-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "22-11-2019",
+      "pdc": "No",
+      "multa_uta": 1.6,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2073",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 2 de diciembre de 2016 y 25 de enero de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 64 dB(A) y 58 dB(A), respectivamente, ambas mediciones efectuadas en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.6
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-11-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032413"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2048 de 2020 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-10-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800039296"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 2048 de 2020",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2020-12-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500040058"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MUEBLERÍA PABLO INFANTAS",
+    "id_sma": "19086",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -33.525695651311366,
+    "lon": -70.61950853108742,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19086",
+    "multa_total_uta": 1.3,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-051-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "21-03-2024",
+      "pdc": "No",
+      "multa_uta": 1.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3616",
+      "titular": "MUEBLERIA PABLO LEANDRO INFANTAS VARGAS E.I.R.L.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 02 de junio de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 69 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.3
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100069729"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-12-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800079288"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 2417/2024",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2025-01-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500079753"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "IGLESIA METODISTA PENTECOSTAL ES TIEMPO DE CRECER",
+    "id_sma": "17121",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -33.538714,
+    "lon": -70.634547,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17121",
+    "multa_total_uta": 1.2,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-076-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-04-2022",
+      "pdc": "No",
+      "multa_uta": 1.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2872",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 07 de septiembre de 2019, de un Nivel de Presión Sonora Corregidos (NPC) de 58 dB(A), medición efectuada en horario nocturno, en condición interna, con ventana abierta, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.2
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-04-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100051277"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-12-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800057036"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res. Ex. N° 2322 interesado",
+       "tipo": "Otros",
+       "fecha": "2023-01-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200057835"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRO RELIGIOSOIGLESIA MINISTERIO RESTAURACIÓN EN ACCIÓN",
+    "id_sma": "13286",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -33.5447122260055,
+    "lon": -70.6123194583359,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13286",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-015-2014",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "08-09-2014",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1153",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La superación del límite de nivel de presión sonora fijado para la zona III en horario nocturno, correspondiente a 55 db(A) lento, arrojando la medición de fecha 17 de abril de 2014, 68,5 db(A) lento como valor de presión sonora corregido.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "146/1997",
+          "link": "http://bcn.cl/4tk5"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos y antecedentes SEREMI",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-09-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100006612"
+      },
+      "resolucion": {
+       "nombre": "Resolución sanción",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2015-03-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800006728"
+      },
+      "ultimo_documento": {
+       "nombre": "Resuelve recurso de reposición interpuesto en contra de la Resolución Exenta N190 de fecha 17 de marzo de 2015",
+       "tipo": "Resolución Reposición",
+       "fecha": "2015-09-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061900010444"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "COLEGIO BAHÍA DARWIN - LA GRANJA",
+    "id_sma": "14838",
+    "categoria": "Equipamiento",
+    "subcategoria": "Establecimiento educacional",
+    "lat": -33.5453043,
+    "lon": -70.619935,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14838",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-137-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "16-10-2020",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2320",
+      "titular": "SOC. EDUCACIONAL BAHIA DARWIN LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 31\nde octubre de 2017 y 11 de\nnoviembre de 2017, de\nNiveles de Presión Sonora\nCorregidos (NPC) de 4\ndB(A) y 6 dB(A)\nrespectivamente, todas las\nmediciones efectuadas en\nhorario diurno, en\ncondición interna, con\nventana abierta,\nrespectivamente, en un\nreceptor sensible ubicado\nen Zona III",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-10-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100038754"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-04-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800043090"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res. Ex 824 interesado",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2021-06-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400044545"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-172-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "19-08-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4601",
+      "titular": "SOC. EDUCACIONAL BAHIA DARWIN LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha\n28 de agosto de 2024, de\nun Nivel de Presión\nSonora Corregido (NPC) de 69 dB(A), medición\nefectuada en horario\ndiurno,\nen condición\nexterna y en un receptor\nsensible ubicado en Zona\nIII.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-08-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100097481"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "notificacion interesado RE N°2",
+       "tipo": "Otros",
+       "fecha": "2026-10-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099298"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "BODEGA DE CHATARRA METÁLICA SIN PROCESO DE CORTE",
+    "id_sma": "18356",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -33.52529234276624,
+    "lon": -70.62306066954001,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18356",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-027-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "07-02-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2814",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 12 de febrero y 5 de noviembre de 2021, de Niveles de Presión Sonora Corregidos (NPC) de 68 dB(A) y 69 dB(A) respectivamente, ambas mediciones efectuadas en horario diurno, en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-02-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100049923"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación por correo electrónico",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2022-04-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000051449"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "BUDNIK HERMANOS S.A.",
+    "id_sma": "17652",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -33.5269484,
+    "lon": -70.6326814,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17652",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-070-2020",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "20-10-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2321",
+      "titular": "BUDNIK HERMANOS S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Haber superado el límite máximo de emisión de MP respecto de la fuente tipo proceso sin combustión, denominada granalladora con número de registro PR-17068.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "31/2016",
+          "link": "http://bcn.cl/22tx3"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-10-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100038820"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notifica",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2021-03-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000042259"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "DISPOSITIVO MINIMARKET 5 NORTE 0231  LA GRANJA",
+    "id_sma": "21657",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -33.53341,
+    "lon": -70.62898,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21657",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-235-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "18-10-2024",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3853",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 30 de enero de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-10-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100075784"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-10-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800087955"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 2228/2025",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2025-11-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500088458"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLEX SPA",
+    "id_sma": "15076",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta metalúrgica",
+    "lat": -33.5295156,
+    "lon": -70.63286010000002,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15076",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-173-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "22-12-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2383",
+      "titular": "PLEX SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 01 de febrero de 2018, de un Nivel de Presión Sonora Corregidos (NPC) de 66 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-12-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040330"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°2 titular",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2021-02-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000041735"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en La Granja. La más cercana es La Florida (Acreditada), a 3.9 km. Promedio del último año con norma de referencia: SO₂ 3.0 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en La Florida (Acreditada); NO₂ 19.99 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en La Florida (Acreditada); MP10 48.91 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en La Florida (Acreditada); MP2,5 21.84 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en La Florida (Acreditada); SO₂ 1.42 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en El Bosque (Acreditada); NO₂ 15.92 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en El Bosque (Acreditada); MP10 68.54 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en El Bosque (Acreditada); MP2,5 26.97 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en El Bosque (Acreditada); MP10 66.68 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cerrillos II; MP2,5 21.93 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cerrillos II; NO₂ 18.88 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Puente Alto; MP10 61.02 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puente Alto; MP2,5 18.95 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puente Alto; NO₂ 20.66 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Parque O'Higgins; MP10 64.66 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Parque O'Higgins; MP2,5 20.6 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Parque O'Higgins.",
+  "estaciones": [
+   {
+    "nombre": "La Florida (Acreditada)",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 3.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D12",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-05-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.0,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.75,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.99,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.54,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.0,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.65,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-05-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 48.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.84,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 21
+     }
+    ]
+   },
+   {
+    "nombre": "El Bosque (Acreditada)",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 5.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D17",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-07-29",
+      "hasta": "2026-12-03",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.42,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.75,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.92,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-05",
+      "hasta": "2026-09-30",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.44,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.65,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.87,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 68.54,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.97,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     }
+    ]
+   },
+   {
+    "nombre": "Cerrillos II",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 7.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D35",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2022-04-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 66.68,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 21
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2022-04-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.93,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 27
+     }
+    ]
+   },
+   {
+    "nombre": "Puente Alto",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 7.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D27",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2022-03-28",
+      "ultimo_anio": "2022",
+      "promedio_ultimo_anio": 2.15,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.2,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.88,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.66,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.62,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.09,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 61.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 9
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.95,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 13
+     }
+    ]
+   },
+   {
+    "nombre": "Parque O'Higgins",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 7.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D14",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-07-19",
+      "hasta": "2015-09-27",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 1.17,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.19,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.66,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.33,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.36,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 51.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 64.66,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 18
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.6,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1 derechos de agua concedidos en La Granja, por 5,0 l/s en total (subterránea: 5,0 l/s). Quienes más tienen: Hormigones Transex Limitada (5,0 l/s).",
+  "agua": {
+   "derechos": 1,
+   "caudal_total_l_s": 5.0,
+   "por_tipo_l_s": {
+    "Consuntivo": 5.0
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 5.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 5.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "HORMIGONES TRANSEX LIMITADA",
+     "caudal_l_s": 5.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

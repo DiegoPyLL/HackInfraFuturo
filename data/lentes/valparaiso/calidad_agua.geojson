@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "valparaiso",
+  "caja": [
+   -71.8122,
+   -33.253,
+   -71.3586,
+   -32.9303
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44125762,
+     -32.93135912
+    ]
+   },
+   "properties": {
+    "id": "dga:05427003",
+    "red": "DGA",
+    "cod_bna": "05427003",
+    "nombre": "Estero De Limache Antes Junta Rio Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "Concón",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2014-06-10",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.93135912,
+    "lon": -71.44125762,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.38551165,
+     -32.95385222
+    ]
+   },
+   "properties": {
+    "id": "dga:05427004",
+    "red": "DGA",
+    "cod_bna": "05427004",
+    "nombre": "Estero Limache Despues Embalse Aromos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Limache",
+    "vigente": false,
+    "desde": "1975-04-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.95385222,
+    "lon": -71.38551165,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.64639484,
+     -33.11058394
+    ]
+   },
+   "properties": {
+    "id": "dga:05510008",
+    "red": "DGA",
+    "cod_bna": "05510008",
+    "nombre": "Apr Laguna Verde",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Valparaíso",
+    "vigente": true,
+    "desde": "2015-11-16",
+    "hasta": "",
+    "subcuenca": "Lago Peñuelas",
+    "actualizado": "2022-07-01",
+    "lat": -33.11058394,
+    "lon": -71.64639484,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.45097503,
+     -33.24499274
+    ]
+   },
+   "properties": {
+    "id": "dga:05520031",
+    "red": "DGA",
+    "cod_bna": "05520031",
+    "nombre": "Apr La Playa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Casablanca",
+    "vigente": true,
+    "desde": "2015-11-10",
+    "hasta": "",
+    "subcuenca": "E. Casablanca y E.  San Jeronimo (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -33.24499274,
+    "lon": -71.45097503,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.47386447,
+     -33.21684913
+    ]
+   },
+   "properties": {
+    "id": "dga:05520035",
+    "red": "DGA",
+    "cod_bna": "05520035",
+    "nombre": "Apr Paso Hondo Casa Blanca",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Casablanca",
+    "vigente": true,
+    "desde": "2018-08-22",
+    "hasta": "",
+    "subcuenca": "E. Casablanca y E.  San Jeronimo (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -33.21684913,
+    "lon": -71.47386447,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

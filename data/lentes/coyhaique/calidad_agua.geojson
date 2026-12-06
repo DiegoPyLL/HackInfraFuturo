@@ -1,0 +1,515 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "coyhaique",
+  "caja": [
+   -72.2923,
+   -45.79,
+   -71.8077,
+   -45.3945
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 16,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.8587652,
+     -45.67479199
+    ]
+   },
+   "properties": {
+    "id": "dga:11314005",
+    "red": "DGA",
+    "cod_bna": "11314005",
+    "nombre": "Lago Pollux Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2018-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.67479199,
+    "lon": -71.8587652,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.88567756,
+     -45.66380854
+    ]
+   },
+   "properties": {
+    "id": "dga:11314007",
+    "red": "DGA",
+    "cod_bna": "11314007",
+    "nombre": "Lago Pollux Desague 1",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.66380854,
+    "lon": -71.88567756,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.87674924,
+     -45.7014875
+    ]
+   },
+   "properties": {
+    "id": "dga:11314008",
+    "red": "DGA",
+    "cod_bna": "11314008",
+    "nombre": "Lago Pollux Afluente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.7014875,
+    "lon": -71.87674924,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.87612365,
+     -45.70631884
+    ]
+   },
+   "properties": {
+    "id": "dga:11314009",
+    "red": "DGA",
+    "cod_bna": "11314009",
+    "nombre": "Rio Pollux Afluente 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2020-12-17",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.70631884,
+    "lon": -71.87612365,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08385473,
+     -45.57489461
+    ]
+   },
+   "properties": {
+    "id": "dga:11315001",
+    "red": "DGA",
+    "cod_bna": "11315001",
+    "nombre": "Rio Claro En Pisicultura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.57489461,
+    "lon": -72.08385473,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08172713,
+     -45.57489424
+    ]
+   },
+   "properties": {
+    "id": "dga:11315003",
+    "red": "DGA",
+    "cod_bna": "11315003",
+    "nombre": "Rio Claro En El Puente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": false,
+    "desde": "1985-11-01",
+    "hasta": "2002-07-24",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.57489424,
+    "lon": -72.08172713,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.1027139,
+     -45.58749054
+    ]
+   },
+   "properties": {
+    "id": "dga:11315005",
+    "red": "DGA",
+    "cod_bna": "11315005",
+    "nombre": "Rio Claro 800 M.A,Arriba Pte. Ramon Osse",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.58749054,
+    "lon": -72.1027139,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.03103921,
+     -45.56729511
+    ]
+   },
+   "properties": {
+    "id": "dga:11316001",
+    "red": "DGA",
+    "cod_bna": "11316001",
+    "nombre": "Rio Coyhaique En Tejas Verdes",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.56729511,
+    "lon": -72.03103921,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.06742069,
+     -45.55575094
+    ]
+   },
+   "properties": {
+    "id": "dga:11316002",
+    "red": "DGA",
+    "cod_bna": "11316002",
+    "nombre": "Rio Coyhaique Antes Junta Con Rio Simpso",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.55575094,
+    "lon": -72.06742069,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84511711,
+     -45.54960245
+    ]
+   },
+   "properties": {
+    "id": "dga:11316005",
+    "red": "DGA",
+    "cod_bna": "11316005",
+    "nombre": "Laguna Perdices Boya",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2018-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.54960245,
+    "lon": -71.84511711,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84144862,
+     -45.54951381
+    ]
+   },
+   "properties": {
+    "id": "dga:11316006",
+    "red": "DGA",
+    "cod_bna": "11316006",
+    "nombre": "Laguna Las Perdices Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.54951381,
+    "lon": -71.84144862,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.0684901,
+     -45.55268198
+    ]
+   },
+   "properties": {
+    "id": "dga:11317002",
+    "red": "DGA",
+    "cod_bna": "11317002",
+    "nombre": "Rio Simpson En P. Entel A.Ab. De Coyhaiq",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.55268198,
+    "lon": -72.0684901,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.0684762,
+     -45.55245659
+    ]
+   },
+   "properties": {
+    "id": "dga:11317003",
+    "red": "DGA",
+    "cod_bna": "11317003",
+    "nombre": "Rio Simpson En Pte. O.Mondaca A.Ab.Coyha",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.55245659,
+    "lon": -72.0684762,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.06649675,
+     -45.55085751
+    ]
+   },
+   "properties": {
+    "id": "dga:11317004",
+    "red": "DGA",
+    "cod_bna": "11317004",
+    "nombre": "Rio Simpson Antes Rio Coihayque",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": false,
+    "desde": "1997-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Simpson",
+    "actualizado": "2022-07-01",
+    "lat": -45.55085751,
+    "lon": -72.06649675,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.1938504,
+     -45.784596
+    ]
+   },
+   "properties": {
+    "id": "dga:11332003",
+    "red": "DGA",
+    "cod_bna": "11332003",
+    "nombre": "Lago Elizalde Boya",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2018-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Riesco",
+    "actualizado": "2022-07-01",
+    "lat": -45.784596,
+    "lon": -72.1938504,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.24190847,
+     -45.78523603
+    ]
+   },
+   "properties": {
+    "id": "dga:11332005",
+    "red": "DGA",
+    "cod_bna": "11332005",
+    "nombre": "Lago Elizalde Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihaique",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "Rio Riesco",
+    "actualizado": "2022-07-01",
+    "lat": -45.78523603,
+    "lon": -72.24190847,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}
