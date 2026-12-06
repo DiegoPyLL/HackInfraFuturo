@@ -7,7 +7,7 @@ Abre http://localhost:8080. Usa Starlette y uvicorn, que ya vienen con `mcp`: no
 
 Contrato de POST /api/preguntar  {"pregunta": str, "perfil": "vecino" | "municipio" | "profesional"}
 Responde un JSON con: respuesta, citas[], advertencias[], fuentes[], costo_usd, y opcionalmente
-ficha {capas[]}, mapa {lat, lon, etiqueta} y accion {titulo, destinatario, borrador}. La interfaz dibuja
+ficha {capas[]}, mapa {lat, lon, etiqueta, puntos[]} y accion {titulo, destinatario, borrador}. La interfaz dibuja
 ficha, mapa y acción solo si vienen: así el agente puede sumarlos de a poco sin tocar el front.
 
 Capa Calle de «Lo que viene» (issue #38), página /calle:
@@ -31,7 +31,7 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from chatbot import demo
+from chatbot import demo, mapa
 from hif import calle
 from hif.proyectos import LENTES, buscar_proyectos
 
@@ -162,6 +162,7 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         Route("/", inicio),
         Route("/api/estado", estado),
         Route("/api/preguntar", preguntar, methods=["POST"]),
+        *mapa.rutas(modo_demo),
         Route("/calle", pagina_calle),
         Route("/api/proyectos", proyectos),
         Route("/api/reportes", listar_reportes, methods=["GET"]),
