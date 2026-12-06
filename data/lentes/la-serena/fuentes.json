@@ -1,0 +1,54 @@
+[
+ {
+  "id": "seia",
+  "nombre": "SEIA · buscador de proyectos (https://seia.sea.gob.cl/busqueda/buscarProyecto.php)",
+  "leido": "2026-12-06",
+  "registros": 444
+ },
+ {
+  "id": "sma",
+  "nombre": "SMA · SNIFA datos abiertos (https://snifa.sma.gob.cl/DatosAbiertos)",
+  "leido": "2026-12-06",
+  "registros": {
+   "UF_Instrumentos": 285,
+   "Sancionatorios": 59,
+   "Fiscalizaciones": 107
+  }
+ },
+ {
+  "id": "sinca",
+  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
+  "leido": "2026-12-06",
+  "archivo": "aire.json",
+  "registros": {
+   "La Serena": "https://sinca.mma.gob.cl/index.php/estacion/index/id/95"
+  }
+ },
+ {
+  "id": "censo2024",
+  "nombre": "INE · Censo de Población y Vivienda 2024, tabulados (https://censo2024.ine.gob.cl/estadisticas/)",
+  "leido": "2026-12-06",
+  "archivo": "censo.json",
+  "registros": [
+   "D1.2 2. Población censada por sexo y razón hombre-mujer, según comuna.",
+   "D1.4 4. Población censada por sexo y razón hombre-mujer, según grupos de edad quinquenal y comuna.",
+   "V1.2 2. Viviendas particulares y colectivas censadas, según comuna.",
+   "V1.4 4. Viviendas particulares censadas por estado de ocupación, según comuna.",
+   "V1.6 6. Hogares censados y promedio de personas por hogar, según comuna."
+  ]
+ },
+ {
+  "id": "relaves",
+  "nombre": "SERNAGEOMIN · Catastro Nacional de Depósitos de Relaves 2026 (https://www.sernageomin.cl/catastro-relaves.html)",
+  "leido": "2026-12-06",
+  "archivo": "relaves.json",
+  "registros": 27
+ },
+ {
+  "id": "dga",
+  "nombre": "DGA · Derechos de aprovechamiento de aguas concedidos (https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/)",
+  "leido": "2026-12-06",
+  "archivo": "agua.json",
+  "registros": 655
+ }
+]

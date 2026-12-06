@@ -1,0 +1,575 @@
+{
+ "comuna": "Puerto Montt",
+ "region_sinca": "X",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Mirasol",
+   "en_comuna": true,
+   "key": "A07",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -41.479529,
+   "lon_utm": -72.968828,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/54",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2013-06-05",
+     "ultimo_dato": "2015-05-07",
+     "registros": {
+      "preliminar": 664
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 188,
+       "promedio": 42.21,
+       "max_diario": 182.45,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 350,
+       "promedio": 31.27,
+       "max_diario": 181.54,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 126,
+       "promedio": 38.18,
+       "max_diario": 179.22,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2013-06-05",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 760,
+      "validado": 3716,
+      "no validado": 69
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 188,
+       "promedio": 40.06,
+       "max_diario": 176.9,
+       "dias_sobre_norma_diaria": 51,
+       "sobre_norma_anual": true
+      },
+      "2014": {
+       "dias": 350,
+       "promedio": 28.76,
+       "max_diario": 178.81,
+       "dias_sobre_norma_diaria": 58,
+       "sobre_norma_anual": true
+      },
+      "2015": {
+       "dias": 126,
+       "promedio": 30.88,
+       "max_diario": 154.48,
+       "dias_sobre_norma_diaria": 22,
+       "sobre_norma_anual": true
+      },
+      "2016": {
+       "dias": 318,
+       "promedio": 26.73,
+       "max_diario": 157.39,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 365,
+       "promedio": 30.15,
+       "max_diario": 294.0,
+       "dias_sobre_norma_diaria": 52,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 363,
+       "promedio": 22.96,
+       "max_diario": 233.0,
+       "dias_sobre_norma_diaria": 38,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 357,
+       "promedio": 28.24,
+       "max_diario": 197.0,
+       "dias_sobre_norma_diaria": 43,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 28.02,
+       "max_diario": 208.0,
+       "dias_sobre_norma_diaria": 50,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 362,
+       "promedio": 23.99,
+       "max_diario": 222.0,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 28.38,
+       "max_diario": 241.0,
+       "dias_sobre_norma_diaria": 56,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 358,
+       "promedio": 19.9,
+       "max_diario": 122.0,
+       "dias_sobre_norma_diaria": 32,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 20.04,
+       "max_diario": 139.0,
+       "dias_sobre_norma_diaria": 40,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 353,
+       "promedio": 18.12,
+       "max_diario": 139.0,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 319,
+       "promedio": 19.21,
+       "max_diario": 160.0,
+       "dias_sobre_norma_diaria": 29,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -41.4795069236,
+   "lon": -72.968755930145,
+   "certeza": "✔",
+   "distancia_km": 1.2
+  },
+  {
+   "nombre": "Alerce",
+   "en_comuna": true,
+   "key": "A08",
+   "propietario": "Sub Secretaría del Medio Ambiente",
+   "operador": "Sub Secretaria del Medio Ambiente",
+   "lat_utm": -41.399151,
+   "lon_utm": -66.899563,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/198",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2017-03-18",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 102,
+      "preliminar": 294,
+      "validado": 3017
+     },
+     "por_anio": {
+      "2017": {
+       "dias": 247,
+       "promedio": 33.54,
+       "max_diario": 1307.0,
+       "dias_sobre_norma_diaria": 31,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 344,
+       "promedio": 25.97,
+       "max_diario": 225.0,
+       "dias_sobre_norma_diaria": 37,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 362,
+       "promedio": 26.73,
+       "max_diario": 288.0,
+       "dias_sobre_norma_diaria": 45,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 24.89,
+       "max_diario": 139.0,
+       "dias_sobre_norma_diaria": 40,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 357,
+       "promedio": 25.18,
+       "max_diario": 223.0,
+       "dias_sobre_norma_diaria": 43,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 26.78,
+       "max_diario": 186.0,
+       "dias_sobre_norma_diaria": 45,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 353,
+       "promedio": 21.77,
+       "max_diario": 193.0,
+       "dias_sobre_norma_diaria": 29,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 26.04,
+       "max_diario": 221.0,
+       "dias_sobre_norma_diaria": 46,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 355,
+       "promedio": 18.15,
+       "max_diario": 123.0,
+       "dias_sobre_norma_diaria": 24,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 316,
+       "promedio": 19.34,
+       "max_diario": 116.0,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -41.399169537038,
+   "lon": -72.899522781372,
+   "certeza": "✔",
+   "distancia_km": 11.2
+  },
+  {
+   "nombre": "Trapén Sur",
+   "en_comuna": true,
+   "key": "A03",
+   "propietario": "ENLASA Generación Chile S.A.",
+   "operador": "Ambiente y Tecnología",
+   "lat_utm": -41.518897,
+   "lon_utm": -67.087989,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/93",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-11-30",
+     "registros": {
+      "preliminar": 328
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 328,
+       "promedio": 4.72,
+       "max_diario": 45.55,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-11-30",
+     "registros": {
+      "preliminar": 319
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 319,
+       "promedio": 2.15,
+       "max_diario": 10.36,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-11-30",
+     "registros": {
+      "preliminar": 327
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 327,
+       "promedio": 0.08,
+       "max_diario": 0.42
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-11-30",
+     "registros": {
+      "preliminar": 316
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 316,
+       "promedio": 13.04,
+       "max_diario": 28.02
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2009-03-24",
+     "ultimo_dato": "2010-11-29",
+     "registros": {
+      "preliminar": 201
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 95,
+       "promedio": 8.13,
+       "max_diario": 20.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 106,
+       "promedio": 9.05,
+       "max_diario": 30.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -41.518895,
+   "lon": -70.087933,
+   "certeza": "≈",
+   "distancia_km": 239.3
+  },
+  {
+   "nombre": "Trapén Norte",
+   "en_comuna": true,
+   "key": "A02",
+   "propietario": "ENLASA Generación Chile S.A.",
+   "operador": "Ambiente y Tecnología",
+   "lat_utm": -41.510465,
+   "lon_utm": -73.065326,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/74",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-03-31",
+     "registros": {
+      "preliminar": 89
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 89,
+       "promedio": 0.56,
+       "max_diario": 1.27,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-03-31",
+     "registros": {
+      "preliminar": 89
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 89,
+       "promedio": 2.12,
+       "max_diario": 5.89,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-03-31",
+     "registros": {
+      "preliminar": 80
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 80,
+       "promedio": 0.01,
+       "max_diario": 0.06
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2010-01-01",
+     "ultimo_dato": "2010-03-31",
+     "registros": {
+      "preliminar": 89
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 89,
+       "promedio": 9.84,
+       "max_diario": 15.65
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2008-05-20",
+     "ultimo_dato": "2010-03-31",
+     "registros": {
+      "preliminar": 132
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 1,
+       "promedio": 5.0,
+       "max_diario": 5.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 101,
+       "promedio": 8.77,
+       "max_diario": 30.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 30,
+       "promedio": 13.07,
+       "max_diario": 79.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -41.510463,
+   "lon": -76.06527,
+   "certeza": "≈",
+   "distancia_km": 258.5
+  }
+ ],
+ "estaciones_en_comuna": 4,
+ "parametros_medidos_hoy_en_comuna": [
+  "MP2,5"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "CO",
+  "MP10",
+  "NO₂",
+  "O₃",
+  "SO₂"
+ ]
+}
