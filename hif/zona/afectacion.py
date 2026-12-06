@@ -17,11 +17,11 @@ from __future__ import annotations
 import csv
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 
@@ -30,7 +30,13 @@ from hif.zona import herramientas, lentes
 
 CSV = Path(__file__).with_name("afectacion.csv")
 OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
-ZONA_HORARIA = ZoneInfo("America/Santiago")
+try:
+    ZONA_HORARIA = ZoneInfo("America/Santiago")
+except ZoneInfoNotFoundError:
+    # Windows no trae la base de zonas horarias y el paquete tzdata no está en las dependencias: sin este respaldo,
+    # importar el módulo falla (el dashboard, el modo real del chat y los tests de hif/zona). Chile continental
+    # está en UTC−3 en diciembre (horario de verano), que es cuando corre la demo.
+    ZONA_HORARIA = timezone(timedelta(hours=-3), "America/Santiago")
 ESCENARIOS = ("hoy", "aprobado", "en_tramite")
 
 VIENTO = {"fuente": "Open-Meteo · pronóstico del tiempo (modelos meteorológicos)",
