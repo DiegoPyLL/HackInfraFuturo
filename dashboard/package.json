@@ -9,6 +9,7 @@
     "dev:api": "node scripts/api.mjs",
     "dev:web": "vite",
     "build": "pnpm cesium && tsc -b && vite build",
+    "build:globo": "pnpm cesium && tsc -b && vite build --base /globo/ --outDir dist-globo",
     "typecheck": "tsc -b --noEmit",
     "cesium": "node scripts/copiar-cesium.mjs"
   },
