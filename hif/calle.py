@@ -15,8 +15,9 @@ el texto se guarda sin RUT, correos ni teléfonos (`hif.privacidad.ocultar_datos
 de La Ley Clara).
 
 La clasificación es por palabras clave, no con IA: gratis, instantánea, no inventa y muestra por qué
-clasificó así (`motivo`). Los proyectos salen de `hif.proyectos.buscar_proyectos`, conectada al motor del #33
-(`hif.zona`, precargas de `data/lentes/`).
+clasificó así (`motivo`). Los proyectos salen de `hif.zona.herramientas.buscar_proyectos` (motor del #33, precargas
+de `data/lentes/`); solo se asocian los que tienen ubicación precisa (✔). Los reportes se ven en el mapa común como
+una capa más (`capa_reportes`), con el mismo formato que las capas del motor.
 Un reporte de vecino **no está verificado**: la herramienta `reportes_vecinos` lo dice siempre.
 """
 
@@ -29,11 +30,14 @@ import unicodedata
 import uuid
 from collections.abc import Callable
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Literal
 
 from hif.config import ROOT
 from hif.privacidad import ocultar_datos
-from hif.proyectos import LENTES, Lente, Proyecto, buscar_proyectos, distancia_m
+from hif.zona.recolectar import distancia_m
+
+Lente = Literal["ciudad", "industria", "mar"]
+LENTES: tuple[Lente, ...] = ("ciudad", "industria", "mar")
 
 REPORTES = ROOT / "data" / "processed" / "reportes_vecinos.jsonl"
 RADIO_M = 1000       # más lejos que esto, el reporte queda en el mapa pero sin proyecto asociado
@@ -186,6 +190,47 @@ def transcribir_elevenlabs(audio: bytes, nombre_archivo: str) -> str:
     return str(elevenlabs.stt(audio, filename=nombre_archivo).get("text", "")).strip()
 
 
+# ---------- proyectos (motor del #33) ----------
+
+def _precargas() -> list[dict[str, Any]]:
+    from hif.zona import lentes
+    return [p for p in lentes.precargas().values() if p.get("centroide")]
+
+
+def _del_motor(precarga: dict[str, Any], lat: float, lon: float, radio_m: float | None) -> list[dict[str, Any]]:
+    """Proyectos del motor con ubicación precisa (✔), con la lente de su precarga y la distancia al punto."""
+    from hif.zona import herramientas
+
+    r = herramientas.buscar_proyectos(precarga["lente"], lat, lon, int(radio_m or 0), comuna=precarga["comuna"],
+                                      permisos=[], max_lista=1_000_000)  # permisos=[]: sin consulta en vivo al INE
+    salida = []
+    for p in r["proyectos"]:
+        if p.get("certeza") == "✔" and p.get("lat") is not None and p.get("lon") is not None and p.get("nombre"):
+            salida.append({**p, "lente": precarga["lente"], "comuna": precarga["comuna"],
+                           "estado_texto": herramientas.ESTADOS.get(p.get("estado"), p.get("estado") or ""),
+                           "distancia_m": round(distancia_m(lat, lon, p["lat"], p["lon"]))})
+    return salida
+
+
+def proyectos_cercanos(lat: float, lon: float, radio_m: float | None = RADIO_M,
+                       lente: Lente | None = None) -> list[dict[str, Any]]:
+    """Proyectos ✔ de la precarga más cercana al punto (a menos de 25 km), del más cercano al más lejano."""
+    from hif.zona import lentes
+
+    pc = lentes.precarga_para(lat=lat, lon=lon)
+    if not pc or (lente is not None and pc["lente"] != lente):
+        return []
+    return sorted(_del_motor(pc, lat, lon, radio_m), key=lambda p: p["distancia_m"])
+
+
+def proyecto_por_id(id_proyecto: str) -> dict[str, Any] | None:
+    for pc in _precargas():
+        for p in _del_motor(pc, *pc["centroide"], None):
+            if p["id"] == str(id_proyecto):
+                return p
+    return None
+
+
 # ---------- reportes ----------
 
 class ReporteInvalido(ValueError):
@@ -195,7 +240,7 @@ class ReporteInvalido(ValueError):
 _escritura = threading.Lock()
 
 
-def _ref(p: Proyecto, lat: float, lon: float) -> dict[str, Any]:
+def _ref(p: dict[str, Any], lat: float, lon: float) -> dict[str, Any]:
     d = distancia_m(lat, lon, p["lat"], p["lon"])
     return {"id": p["id"], "nombre": p["nombre"], "lente": p["lente"],
             "distancia_m": int(round(d, -2)), "ejemplo": bool(p.get("ejemplo"))}  # a 100 m, como la ubicación
@@ -211,7 +256,8 @@ def procesar_reporte(
     direccion: str | None = None,
     id_proyecto: str | None = None,
     lente: Lente | None = None,
-    buscar: Callable[..., list[Proyecto]] = buscar_proyectos,
+    cercanos: Callable[..., list[dict[str, Any]]] = proyectos_cercanos,
+    por_id: Callable[[str], dict[str, Any] | None] = proyecto_por_id,
     transcribir: Callable[[bytes, str], str] = transcribir_elevenlabs,
     geocodificador: Callable[[str], dict[str, float] | None] = geocodificar,
     guardar: bool = True,
@@ -237,7 +283,7 @@ def procesar_reporte(
 
     elegido = None
     if id_proyecto:
-        elegido = next((p for p in buscar() if p["id"] == str(id_proyecto)), None)
+        elegido = por_id(str(id_proyecto))
         if elegido is None:
             raise ReporteInvalido("No encontramos ese proyecto.")
     fuente = None
@@ -258,8 +304,8 @@ def procesar_reporte(
     del direccion  # solo sirvió para ubicar: nunca se guarda
 
     if elegido is None:
-        cercanos = buscar(lat, lon, RADIO_M, lente)
-        elegido = cercanos[0] if cercanos else None
+        cerca = cercanos(lat, lon, RADIO_M, lente)
+        elegido = cerca[0] if cerca else None
     proyecto = _ref(elegido, lat, lon) if elegido else None
     lente_final: Lente = lente or (elegido["lente"] if elegido else detectar_lente(texto))
 
@@ -324,22 +370,28 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio_m
     }
 
 
-# Definición para el agente (formato de herramientas de la Claude API). Falta sumarla a hif.agente y al MCP.
-HERRAMIENTA = {
-    "name": "reportes_vecinos",
-    "description": (
-        "Reportes de vecinos (por voz, anonimizados y NO verificados) cerca de un punto o de un proyecto: "
-        "tema, gravedad y fecha, con un resumen por tema y gravedad. Úsala para contrastar lo que dicen los "
-        "papeles con lo que cuenta la gente. Preséntalos siempre como reportes, nunca como hechos."
-    ),
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "lat": {"type": "number"},
-            "lon": {"type": "number"},
-            "radio_m": {"type": "number", "description": f"Radio en metros (por defecto {RADIO_M})"},
-            "lente": {"type": "string", "enum": list(LENTES)},
-            "id_proyecto": {"type": "string"},
-        },
-    },
-}
+
+# ---------- capa del mapa común (mismo formato que las capas de hif.zona.herramientas) ----------
+
+FUENTE_CAPA = {"fuente": "Reportes de vecinos · capa Calle", "url": "", "responsable": "Vecinos (reporte ciudadano)"}
+ESTADO_REPORTE = "Reporte ciudadano, no verificado"
+
+
+def capa_reportes(rv: dict[str, Any]) -> dict[str, Any]:
+    """`reportes_vecinos(...)` como capa GeoJSON del mapa: {id, titulo, tipo, fuente, …, geojson}.
+
+    `estado` va en null porque los estados del contrato son de proyectos (aprobado, en trámite…): la marca de
+    «reporte ciudadano, no verificado» va en `detalle` y `verificacion`, que el mapa muestra en el tooltip.
+    """
+    feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r["lon"], r["lat"]]},
+              "properties": {"id": f"reporte:{r['id']}", "nombre": r["tema_etiqueta"], "tipo": "reporte_vecino",
+                             "estado": None, "verificacion": ESTADO_REPORTE,
+                             "detalle": f"{ESTADO_REPORTE} · gravedad {r['gravedad']}",
+                             "gravedad": r["gravedad"], "lente": r.get("lente"), "texto": r["texto"],
+                             "proyecto": (r.get("proyecto") or {}).get("id"), "fuente": FUENTE_CAPA["fuente"],
+                             "fecha": (r.get("fecha") or "")[:10], "certeza": "≈", "lat": r["lat"], "lon": r["lon"]}}
+             for r in rv.get("reportes") or []]
+    return {"id": "reportes_vecinos", "titulo": "Reportes de vecinos (no verificados)", "tipo": "reporte_vecino",
+            **FUENTE_CAPA, "fecha": (rv.get("ultimo") or "")[:10], "certeza": "aproximado", "visible": True,
+            "nota": f"{rv.get('aviso') or AVISO} Ubicación aproximada (~100 m).", "total": len(feats),
+            "geojson": {"type": "FeatureCollection", "features": feats}}

@@ -74,6 +74,7 @@ Las herramientas del motor también se publican por MCP en el servidor `chile-la
 - `indicadores`
 - `fiscalizacion`
 - `investigar_zona`
+- `reportes_vecinos` (capa Calle: reportes de vecinos anonimizados y marcados como no verificados)
 - las de ley chilena con citas verificadas
 
 ```bash

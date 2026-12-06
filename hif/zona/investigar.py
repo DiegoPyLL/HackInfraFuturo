@@ -25,6 +25,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from hif import calle
 from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
@@ -41,6 +42,8 @@ RADIO_MIN = {"ciudad": 0, "industria": 5000, "mar": 10000}
 CIELO_RADIO_MIN = 2000  # la imagen satelital del sitio de la lente se muestra si queda a menos de esto (o del radio)
 # Lo que se respira viene de más lejos que los proyectos «cerca»: la pluma toma las chimeneas a 15 km.
 RADIO_AIRE = 15000
+MAX_REPORTES = 20  # reportes de vecinos que viajan con la respuesta; el resumen cuenta todos
+MAX_REPORTES_MAPA = 300  # puntos de la capa «Reportes de vecinos» del mapa
 FUERA_DE_ALCANCE = ("Eso no lo podemos responder: no damos precios ni plusvalía, no damos veredictos legales sobre "
                     "casos personales y no opinamos de política. Sí podemos decirte qué permite la norma en un lugar, "
                     "qué se está construyendo cerca, qué riesgos hay y a quién preguntar.")
@@ -134,8 +137,9 @@ def verificar_datos(datos: list[Dato], hoy: date) -> tuple[list[Dato], list[dict
 
 
 def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dict[str, Any]:
-    """Las herramientas del #33 sobre el lugar ya ubicado: proyectos, tablero, promesa vs. historial y, si la lente
-    tiene sitio satelital, la capa Cielo (#39). Cielo lee solo la caché: no suma una consulta en vivo a la respuesta."""
+    """Las herramientas del #33 sobre el lugar ya ubicado: proyectos, tablero, promesa vs. historial, reportes de
+    vecinos (capa Calle, #38: anonimizados y no verificados; no se le pasan al modelo) y, si la lente tiene sitio
+    satelital, la capa Cielo (#39). Cielo lee solo la caché: no suma una consulta en vivo a la respuesta."""
     radio = 0 if lugar.alcance == "comuna" else max(lugar.radio_m, RADIO_MIN.get(c.lente, 0))
     permisos = [p for d in datos if d.grupo == "permisos_radio" for p in d.puntos]
     proyectos = herramientas.buscar_proyectos(c.lente, lugar.lat, lugar.lon, radio, comuna=lugar.comuna,
@@ -145,8 +149,14 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
     promesa = herramientas.promesa_vs_historial(proyectos["precarga"], lugar.lat, lugar.lon, radio)
     aire = afectacion.afectacion(c.lente, lugar.lat, lugar.lon, max(radio, RADIO_AIRE) if radio else 0,
                                  comuna=lugar.comuna)
+    radio_reportes = radio or max(lugar.radio_m, calle.RADIO_M)
+    todos = calle.reportes_vecinos(lugar.lat, lugar.lon, radio_reportes, c.lente)
+    if todos["total"]:  # la capa se suma a las del motor: el mapa común la dibuja como cualquier otra
+        proyectos["capas"].append(calle.capa_reportes({**todos, "reportes": todos["reportes"][:MAX_REPORTES_MAPA]}))
+    reportes = {**todos, "radio_m": radio_reportes, "reportes": todos["reportes"][:MAX_REPORTES]}
     return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa, "afectacion": aire,
             "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
+            "reportes_vecinos": reportes,
             "cielo": _cielo(proyectos["precarga"], lugar, radio)}
 
 
@@ -330,6 +340,7 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         yield _evento("tablero", **extra["tablero"])
         yield _evento("promesa", lente=c.lente, items=extra["promesa"])
         yield _evento("acciones", lente=c.lente, items=extra["acciones"])
+        yield _evento("reportes_vecinos", **extra["reportes_vecinos"])
         if extra.get("cielo"):
             yield _evento("cielo", **extra["cielo"])
 

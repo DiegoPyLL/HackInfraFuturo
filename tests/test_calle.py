@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from hif import calle, proyectos
+from hif import calle
 
 PROYECTOS = [
     {"id": "c1", "nombre": "Edificio", "lente": "ciudad", "lat": -33.4535, "lon": -70.6905},
@@ -13,12 +13,17 @@ PROYECTOS = [
 ]
 
 
-def buscar(lat=None, lon=None, radio_m=None, lente=None):
+def cercanos(lat, lon, radio_m=None, lente=None):
     ps = [p for p in PROYECTOS if lente is None or p["lente"] == lente]
-    if lat is None:
-        return ps
-    ps = sorted(ps, key=lambda p: proyectos.distancia_m(lat, lon, p["lat"], p["lon"]))
-    return [p for p in ps if radio_m is None or proyectos.distancia_m(lat, lon, p["lat"], p["lon"]) <= radio_m]
+    ps = sorted(ps, key=lambda p: calle.distancia_m(lat, lon, p["lat"], p["lon"]))
+    return [p for p in ps if radio_m is None or calle.distancia_m(lat, lon, p["lat"], p["lon"]) <= radio_m]
+
+
+def por_id(id_proyecto):
+    return next((p for p in PROYECTOS if p["id"] == id_proyecto), None)
+
+
+FALSOS = {"cercanos": cercanos, "por_id": por_id}  # proyectos de prueba en vez del motor
 
 
 @pytest.fixture(autouse=True)
@@ -83,50 +88,55 @@ MEJILLONES = (-23.091, -70.411)
 CALBUCO = (-41.780, -73.158)
 
 
-def test_buscar_proyectos_usa_el_motor_del_33():
-    # industria y mar salen de las precargas de data/lentes/ (motor de hif.zona), con ubicación precisa
-    ind = proyectos.buscar_proyectos(*MEJILLONES, 5000)
-    assert ind and all(p["lente"] == "industria" and not p["ejemplo"] for p in ind)
+def test_proyectos_cercanos_usa_el_motor_del_33():
+    # industria y mar salen de las precargas de data/lentes/ vía hif.zona.herramientas.buscar_proyectos
+    ind = calle.proyectos_cercanos(*MEJILLONES, 5000)
+    assert ind and all(p["lente"] == "industria" for p in ind)
     assert all(p["id"].split(":")[0] in {"seia", "sma", "subpesca"} for p in ind)
-    d = [proyectos.distancia_m(*MEJILLONES, p["lat"], p["lon"]) for p in ind]
+    d = [p["distancia_m"] for p in ind]
     assert d == sorted(d) and d[-1] <= 5000  # del más cercano al más lejano, dentro del radio
-    mar = proyectos.buscar_proyectos(*CALBUCO, 3000, lente="mar", limite=5)
-    assert len(mar) == 5 and all(p["lente"] == "mar" for p in mar)
-    assert proyectos.buscar_proyectos(*CALBUCO, 3000, lente="industria") == []
+    mar = calle.proyectos_cercanos(*CALBUCO, 3000, lente="mar")
+    assert mar and all(p["lente"] == "mar" for p in mar)
+    assert calle.proyectos_cercanos(*CALBUCO, 3000, lente="industria") == []
+    assert calle.proyectos_cercanos(-30.0, -71.0) == []  # lejos de toda precarga
 
 
-def test_buscar_proyectos_solo_ubicacion_precisa():
+def test_proyectos_cercanos_solo_ubicacion_precisa():
     from hif.zona import herramientas, lentes
     pc = lentes.precargas()["mejillones"]
     motor = herramientas.buscar_proyectos("industria", *pc["centroide"], 0, comuna=pc["comuna"], permisos=[],
                                           max_lista=10**6)["proyectos"]
     aproximados = {p["id"] for p in motor if p.get("certeza") != "✔"}
     assert aproximados  # en Mejillones hay proyectos ubicados solo en el centro de la comuna…
-    assert not aproximados & {p["id"] for p in proyectos.buscar_proyectos(lente="industria")}  # …y no se usan
+    assert not aproximados & {p["id"] for p in calle.proyectos_cercanos(*pc["centroide"], None)}  # …y no se usan
 
 
-def test_lente_sin_precarga_usa_ejemplos(monkeypatch):
-    # Simula una lente Ciudad sin precarga: el test no depende de qué carpetas hay en data/lentes/.
-    # precarga_para() llama a precargas() por dentro, así que basta con reemplazar esta.
-    from hif.zona import lentes as zona_lentes
-    reales = zona_lentes.precargas()
-    monkeypatch.setattr(zona_lentes, "precargas", lambda: {k: v for k, v in reales.items() if v["lente"] != "ciudad"})
-    ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
-    assert ciudad and all(p["lente"] == "ciudad" and p["ejemplo"] for p in ciudad)
-    assert proyectos.proyecto_por_id(ciudad[0]["id"])["nombre"] == ciudad[0]["nombre"]
-
-
-def test_lente_con_precarga_usa_datos_reales():
-    from hif.zona import lentes as zona_lentes
-    if not any(p["lente"] == "ciudad" for p in zona_lentes.precargas().values()):
+def test_proyecto_por_id_y_reporte_real_en_ciudad():
+    cerca = calle.proyectos_cercanos(-33.4536, -70.6904, 1000)
+    if not cerca:
         pytest.skip("este checkout no trae data/lentes/estacion-central/")
-    ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
-    assert ciudad and all(p["lente"] == "ciudad" and not p["ejemplo"] for p in ciudad)
+    assert calle.proyecto_por_id(cerca[0]["id"])["nombre"] == cerca[0]["nombre"]
+    r = calle.procesar_reporte(texto="ruido de noche", lat=-33.4536, lon=-70.6904, guardar=False)
+    assert r["lente"] == "ciudad" and r["proyecto"]["id"] == cerca[0]["id"]
+
+
+def test_capa_reportes_con_el_formato_del_motor(datos_temporales):
+    calle.procesar_reporte(texto="cientos de peces muertos", lat=-41.79, lon=-73.10, **FALSOS)
+    capa = calle.capa_reportes(calle.reportes_vecinos())
+    assert {"id", "titulo", "tipo", "fuente", "url", "responsable", "fecha", "certeza", "visible", "nota", "total",
+            "geojson"} <= capa.keys()
+    assert capa["certeza"] in {"oficial", "aproximado", "sin_dato"} and capa["total"] == 1
+    f = capa["geojson"]["features"][0]
+    assert f["geometry"] == {"type": "Point", "coordinates": [-73.1, -41.79]}
+    props = f["properties"]
+    assert props["tipo"] == "reporte_vecino" and props["estado"] is None  # estado: solo los de proyectos
+    assert props["verificacion"] == "Reporte ciudadano, no verificado" and props["detalle"].startswith(props["verificacion"])
+    assert props["fuente"] and props["fecha"] and props["nombre"] == "Mortandad"
 
 
 def test_reporte_gps_toma_lente_del_proyecto(datos_temporales):
     r = calle.procesar_reporte(texto="Hay salmones muertos flotando cerca del centro", lat=-41.7905, lon=-73.1003,
-                               buscar=buscar)
+                               **FALSOS)
     assert r["lente"] == "mar" and r["tema"] == "mortandad" and r["proyecto"]["id"] == "m1"
     assert r["verificado"] is False
     assert calle.reportes_vecinos(id_proyecto="m1")["total"] == 1
@@ -134,12 +144,12 @@ def test_reporte_gps_toma_lente_del_proyecto(datos_temporales):
 
 def test_lente_explicita_filtra_proyectos():
     r = calle.procesar_reporte(texto="mucho polvo", lat=-33.4536, lon=-70.6904, lente="industria",
-                               buscar=buscar, guardar=False)
+                               **FALSOS, guardar=False)
     assert r["lente"] == "industria" and r["proyecto"] is None  # el proyecto cercano es de ciudad
 
 
 def test_sin_proyecto_cerca_detecta_lente_por_texto():
-    r = calle.procesar_reporte(texto="pasan camiones con tolva", lat=-30.0, lon=-71.0, buscar=buscar, guardar=False)
+    r = calle.procesar_reporte(texto="pasan camiones con tolva", lat=-30.0, lon=-71.0, **FALSOS, guardar=False)
     assert r["proyecto"] is None and r["lente"] == "industria" and r["tema"] == "camiones"
 
 
@@ -147,7 +157,7 @@ def test_privacidad(datos_temporales):
     audios = []
     r = calle.procesar_reporte(
         audio=b"RIFF-audio", nombre_archivo="x.wav", direccion="Pasaje Los Aromos 1234, Estación Central",
-        buscar=buscar, geocodificador=lambda d: {"lat": -33.453712, "lon": -70.690488},
+        **FALSOS, geocodificador=lambda d: {"lat": -33.453712, "lon": -70.690488},
         transcribir=lambda a, n: audios.append(a) or
         "Soy Rosa, RUT 12.345.678-9, mi fono es +56 9 8765 4321 y mi correo rosa@mail.cl. La faena está detenida")
     assert audios == [b"RIFF-audio"]  # se transcribió…
@@ -163,7 +173,7 @@ def test_privacidad(datos_temporales):
 
 
 def test_ubicacion_por_proyecto_elegido():
-    r = calle.procesar_reporte(texto="polvo", id_proyecto="i1", buscar=buscar, guardar=False)
+    r = calle.procesar_reporte(texto="polvo", id_proyecto="i1", **FALSOS, guardar=False)
     assert r["ubicacion"] == "proyecto" and r["lente"] == "industria" and r["proyecto"]["distancia_m"] == 0
 
 
@@ -177,17 +187,16 @@ def test_reporte_invalido():
         {"texto": "x", "id_proyecto": "no-existe"},
     ):
         with pytest.raises(calle.ReporteInvalido):
-            calle.procesar_reporte(buscar=buscar, guardar=False, **kwargs)
+            calle.procesar_reporte(**FALSOS, guardar=False, **kwargs)
 
 
 def test_reportes_vecinos_filtros():
-    calle.procesar_reporte(texto="ruido", lat=-33.4535, lon=-70.6905, buscar=buscar)
-    calle.procesar_reporte(texto="peces muertos", lat=-41.79, lon=-73.10, buscar=buscar)
+    calle.procesar_reporte(texto="ruido", lat=-33.4535, lon=-70.6905, **FALSOS)
+    calle.procesar_reporte(texto="peces muertos", lat=-41.79, lon=-73.10, **FALSOS)
     assert calle.reportes_vecinos()["total"] == 2
     assert calle.reportes_vecinos(lente="mar")["por_tema"] == {"Mortandad": 1}
     cerca = calle.reportes_vecinos(lat=-33.4535, lon=-70.6905, radio_m=500)
     assert cerca["total"] == 1 and "no están verificados" in cerca["aviso"]
-    assert calle.HERRAMIENTA["name"] == "reportes_vecinos"
 
 
 def test_geocodificar_cache_solo_en_memoria(monkeypatch, datos_temporales):
