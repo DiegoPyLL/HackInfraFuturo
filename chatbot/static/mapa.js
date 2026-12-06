@@ -642,7 +642,10 @@
         if (!window.L) throw new Error("sin Leaflet");
         adaptador = mapaLeaflet(caja, centro, central);
         tarjeta.dataset.proveedor = "osm";
+        // Se puede destruir desde ya: mientras espera el mapa base, otra respuesta puede reemplazar el panel.
+        tarjeta.destruirMapa = () => adaptador?.destruir?.();
         const geoBase = mapa.lente ? await cargarBase(mapa.lente) : null;
+        if (!tarjeta.isConnected) { adaptador.destruir?.(); return; } // el panel ya muestra otro mapa
         if (geoBase) adaptador.dibujarBase(geoBase);
       }
       tarjeta.destruirMapa = () => adaptador?.destruir?.();
