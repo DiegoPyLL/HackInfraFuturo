@@ -48,7 +48,7 @@ from starlette.routing import Route
 
 from hif import config
 from hif.zona import (actuar, afectacion, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
-                      paginas, plan, voz)
+                      metricas, paginas, plan, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -154,6 +154,11 @@ async def proyectos_ruta(request: Request) -> JSONResponse:
 async def comunas_ruta(request: Request) -> JSONResponse:
     q = request.query_params
     return JSONResponse(await run_in_threadpool(comunas.mapa, q.get("region", ""), q.get("comuna", "")))
+
+
+async def metricas_ruta(_: Request) -> JSONResponse:
+    """Métricas de todo lo precargado (hif/zona/metricas.py): sin red, recalculadas como mucho una vez por minuto."""
+    return JSONResponse(await run_in_threadpool(metricas.metricas))
 
 
 async def indicadores_ruta(request: Request) -> JSONResponse:
@@ -339,6 +344,7 @@ app = Starlette(routes=[
     Route("/api/herramientas/reportes", reportes_ruta),
     Route("/api/mapa/config", mapa_config),
     Route("/api/comunas", comunas_ruta),
+    Route("/api/metricas", metricas_ruta),
     Route("/api/voz/sesion", voz_sesion),
     Route("/api/voz/leer", voz_leer, methods=["POST"]),
     Route("/api/hallazgo", hallazgo_ruta, methods=["POST"]),
