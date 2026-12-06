@@ -475,6 +475,27 @@ def comuna(lugar: Lugar) -> list[Dato]:
     return datos_comuna(lugar.comuna)
 
 
+def internet_fija(nombre: str) -> list[Dato]:
+    """Internet fija en el hogar (SUBTEL, #99): conexiones residenciales de la comuna (✔) y proveedores con presencia
+    en la región (≈: SUBTEL no publica empresas por comuna). Capa «conectividad» de la ficha."""
+    from hif.lentes import conectividad as subtel
+    c = subtel.de_comuna(nombre)
+    if not c or not c.get("residenciales"):
+        return []
+    base = dict(capa="conectividad", fuente="SUBTEL · Series de conexiones de internet fija", url=subtel.PAGINA,
+                responsable=subtel.RESPONSABLE)
+    datos = [Dato("conectividad.internet_fija", etiqueta="Internet fija en el hogar (SUBTEL)", **base,
+                  fecha=f"{c['mes']}-01", valor=subtel.frase_conexiones(c),
+                  advertencia=" ".join(x for x in (c.get("advertencia"), "Son las conexiones que informan las "
+                                       "empresas; algunas las asignan a la comuna de su cabecera.") if x))]
+    if c.get("proveedores_region"):
+        datos.append(Dato("conectividad.proveedores", etiqueta="Proveedores de internet fija (región)", **base,
+                          fecha=f"{c.get('periodo_proveedores') or c['mes']}-01", certeza="aproximado",
+                          valor=subtel.frase_proveedores(c),
+                          extra={"proveedores": c["proveedores_region"], "rnc": subtel.RNC}))
+    return datos
+
+
 def datos_comuna(nombre: str) -> list[Dato]:
     """Lo que se sabe de la comuna entera: Censo 2024, casos policiales, ICVU y norma lumínica."""
     datos: list[Dato] = []
@@ -502,6 +523,7 @@ def datos_comuna(nombre: str) -> list[Dato]:
             datos.append(Dato("censo.lena", etiqueta="Calefacción a leña (Censo 2024)", **base,
                               valor=f"En {nombre}, el {_pct(n['calef_lena'], hog)} de los hogares se calefacciona "
                                     f"principalmente con leña (Censo 2024)."))
+    datos += internet_fija(nombre)
     if d := cercanos.de_comuna("delitos_comunas", nombre):
         base = _base_nacional("delitos_comunas")
         tasa = lambda k: rc._miles(cercanos.numero(d.get(k)))  # noqa: E731
