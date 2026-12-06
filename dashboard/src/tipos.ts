@@ -51,12 +51,16 @@ export interface FeatureMapa {
   type: "Feature";
   geometry: { type: string; coordinates: unknown };
   properties: { id: string; nombre: string; tipo: string; estado: EstadoProyecto | null; fuente: string; fecha: string;
-                url?: string; certeza?: string; titular?: string; detalle?: string; peso?: number };
+                url?: string; certeza?: string; titular?: string; detalle?: string; peso?: number;
+                /** pinta solo este feature (temas de hif/zona/temas, #104) */
+                color?: string };
 }
 
 export interface CapaMapa {
   id: string; titulo: string; tipo: string; fuente: string; url: string; responsable: string; fecha: string;
   certeza: Certeza; visible: boolean; nota: string; total: number;
+  /** pinta la capa entera cuando sus features no traen estado ni color propio (temas de hif/zona/temas, #104) */
+  color?: string;
   geojson: { type: "FeatureCollection"; features: FeatureMapa[] };
 }
 

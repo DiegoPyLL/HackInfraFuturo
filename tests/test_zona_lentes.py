@@ -147,7 +147,7 @@ def test_buscar_proyectos_ciudad_usa_los_permisos_que_ya_trajo_la_ficha(monkeypa
 
 def test_tablero_tiene_las_siete_filas_y_sin_dato_trae_solicitud():
     t = herramientas.indicadores("mar", "Calbuco")
-    assert [c["dimension"] for c in t["tablero"]] == DIMENSIONES
+    assert [c["dimension"] for c in t["tablero"]][:len(DIMENSIONES)] == DIMENSIONES  # los temas (#104) van después
     for c in t["tablero"]:
         if c["certeza"] == "sin_dato":
             assert c["valor"] == "Sin dato" and c["solicitud"]["borrador"].startswith("Solicito")
@@ -296,7 +296,7 @@ def test_contrato_del_chatbot(calbuco_sin_red):
     assert {"acuicultura_aprobado", "acuicultura_en_tramite"} <= set(m["encender"])
     assert m["marcar"] and all(c["geojson"]["type"] == "FeatureCollection" for c in m["capas"])
     assert any(p.get("type") == "Feature" for p in m["puntos"])  # lo que se marca va como Feature del chatbot
-    assert [c["dimension"] for c in r["tablero"]] == DIMENSIONES
+    assert [c["dimension"] for c in r["tablero"]][:len(DIMENSIONES)] == DIMENSIONES
     assert r["promesa_vs_historial"][0]["compromiso_rca"]
     assert all({"dato", "solicitud"} <= set(x) for x in r["no_sabemos"])
     assert r["accion"]["borrador"]  # sin IA, el primer borrador de la lente

@@ -46,7 +46,9 @@ _PLURAL = {"Humedal (inventario nacional)": "humedales del inventario nacional",
 
 DIMENSIONES = (("aire", "Aire", "💨"), ("agua", "Agua", "💧"), ("verde", "Verde y ecosistema", "🌿"),
                ("servicios", "Servicios", "🏥"), ("trabajo", "Trabajo", "🧰"), ("fiscalizacion", "Fiscalización", "🔎"),
-               ("riesgos", "Riesgos", "⚠️"))
+               ("riesgos", "Riesgos", "⚠️"),
+               # las suman los temas de hif/zona/temas/ (#104)
+               ("luz", "Luz nocturna", "🌃"), ("seguridad", "Seguridad", "🛡️"), ("conectividad", "Conectividad", "📶"))
 
 
 # ---------- lectura de las precargas ----------
@@ -149,10 +151,14 @@ def _punto(p: dict[str, Any]) -> dict[str, Any]:
 
 
 def _capa(id_: str, titulo: str, tipo: str, base: dict[str, str], fecha: str, features: list[dict[str, Any]], *,
-          visible: bool = True, certeza: str = "oficial", nota: str = "") -> dict[str, Any]:
-    return {"id": id_, "titulo": titulo, "tipo": tipo, "fuente": base["fuente"], "url": base["url"],
+          visible: bool = True, certeza: str = "oficial", nota: str = "", color: str = "") -> dict[str, Any]:
+    """Una capa del mapa. `color` pinta la capa entera; la propiedad `color` de un feature pinta solo ese feature."""
+    capa = {"id": id_, "titulo": titulo, "tipo": tipo, "fuente": base["fuente"], "url": base["url"],
             "responsable": base["responsable"], "fecha": fecha, "certeza": certeza, "visible": visible, "nota": nota,
             "total": len(features), "geojson": {"type": "FeatureCollection", "features": features}}
+    if color:
+        capa["color"] = color
+    return capa
 
 
 def capa_permisos(puntos: list[dict[str, Any]], fecha: str = "2022–2023") -> dict[str, Any]:
@@ -260,6 +266,10 @@ def buscar_proyectos(lente: str, lat: float, lon: float, radio_m: int = 0, *, co
             capas.append(capa)
             proyectos += [{**f["properties"], "titular": "", "url": INE["url"], "responsable": INE["responsable"]}
                           for f in capa["geojson"]["features"]]
+
+    from hif.zona import temas  # cada indicador del globo (#104) suma sus capas desde su propio archivo
+    capas += temas.capas(temas.Zona(slug=slug, comuna=precarga["comuna"] if precarga else comuna, lente=lente,
+                                    fecha=fecha, lat=lat, lon=lon, radio_m=radio_m))
 
     resumen = {e: sum(1 for p in proyectos if p["estado"] == e) for e in ESTADOS}
     resumen.update(otros_estados=otros, sin_ubicacion_precisa=sin_ubicacion)
@@ -454,6 +464,8 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
                                                                               f"unidades ubicadas en {comuna}.")))
     tablero.append(_riesgos(datos))
     tablero += _data_centers(slug, comuna, fecha)
+    from hif.zona import temas  # cada indicador del globo (#104) suma sus celdas desde su propio archivo
+    tablero += temas.celdas(temas.Zona(slug=slug, comuna=comuna, lente=lente, fecha=fecha, lat=lat, lon=lon))
     return {"lente": lente, "zona": comuna, "precarga": slug, "tablero": tablero,
             "escenarios": escenarios(lente, slug, datos, proyectos)}
 
