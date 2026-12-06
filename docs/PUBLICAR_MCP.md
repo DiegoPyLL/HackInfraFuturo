@@ -2,6 +2,21 @@
 
 chile-law es el servidor MCP del proyecto ([hif/servidor_mcp.py](../hif/servidor_mcp.py)). Corre en un notebook del equipo y se publica en internet con un túnel de **ngrok** con **dominio fijo**, así la URL no cambia aunque se reinicie (ver la especificación en [docs/DISENO.md](DISENO.md)).
 
+## Lo más simple: el MCP viene con la API
+
+Desde que la API pasó a FastAPI, el servidor MCP también está montado en **`/mcp` de la misma app**
+(`python -m hif.zona.api`, o `cd dashboard && npx pnpm dev`). Donde se publique la API (Render, ngrok al puerto 8765,
+otro servidor), el MCP queda en `https://<host>/mcp`, con el mismo tope de peticiones por IP:
+
+```sh
+claude mcp add --transport http lo-que-viene https://<host>/mcp        # Claude Code
+# claude.ai: Settings → Connectors → Add custom connector → https://<host>/mcp
+```
+
+Trae todas las herramientas: las de ley chilena, las de zona y las por comuna (`comuna`, `consultar`, `proyecto`,
+`comparar_con`, `reclamar`), más la plantilla de recursos `comuna://{comuna}/{recurso}`. Lo que sigue explica el modo
+antiguo: el servidor MCP solo, en el puerto 8000, con su propio túnel.
+
 ## Una sola vez
 
 1. **Instalar ngrok** (3.20 o más nuevo). En Windows: `winget install Ngrok.Ngrok` y luego `ngrok update`. En Mac: `brew install ngrok`.

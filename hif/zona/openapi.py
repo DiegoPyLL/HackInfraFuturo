@@ -43,6 +43,8 @@ TAGS = [
                                                   "inventario de las comunas con datos completos."},
     {"name": "Acción", "description": "Del hallazgo a la acción: a quién acudir, por qué canal, en qué plazo y con "
                                       "qué borrador. Nunca se envía nada en nombre de la persona."},
+    {"name": "MCP", "description": "El servidor MCP en la misma app: ley chilena y las herramientas por comuna, para "
+                                   "agentes (claude.ai, Claude Code y cualquier cliente MCP)."},
     {"name": "Pantalla", "description": "Rutas que solo usa el globo (configuración, voz, imágenes)."},
 ]
 
@@ -385,6 +387,27 @@ PATHS: dict[str, dict[str, Any]] = {
         {"description": "Audio.", "content": {"audio/mpeg": {"schema": {"type": "string", "format": "binary"}}}},
         gasto="elevenlabs", errores=(400, 502, 503),
         cuerpo=_cuerpo(_obj({"frases": _lista(_obj({"tono": _s(), "texto": _s()}))}, ["frases"])))},
+    "/mcp": {
+        "post": _op(
+            "MCP", "Servidor MCP (streamable HTTP)",
+            "JSON-RPC 2.0 del protocolo MCP, sin sesiones: `initialize`, `tools/list`, `tools/call`, "
+            "`resources/templates/list`, `resources/read`… Herramientas: `comuna`, `consultar`, `proyecto`, "
+            "`comparar_con`, `reclamar`, las de zona y las de ley chilena (`chile_law_*`). Plantilla de recursos: "
+            "`comuna://{comuna}/{recurso}`.\n\nNo se usa desde Swagger: se conecta un cliente MCP. En claude.ai: "
+            "Settings → Connectors → Add custom connector → `https://<host>/mcp`. En Claude Code: `claude mcp add "
+            "--transport http lo-que-viene https://<host>/mcp`. Tope de peticiones por IP por hora "
+            "(`MCP_TOPE_IP_HORA`, 300 por defecto).",
+            {"description": "Respuesta JSON-RPC (como evento SSE o JSON, según `Accept`).",
+             "content": {"text/event-stream": {"schema": _s()}, "application/json": {"schema": {"type": "object"}}}},
+            gasto="mistral, firecrawl, croma, claude", errores=(400,),
+            cuerpo=_cuerpo(_obj({"jsonrpc": _s(const="2.0"), "id": {"type": ["integer", "string"]},
+                                 "method": _s(), "params": {"type": "object"}}, ["jsonrpc", "method"]),
+                           {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})),
+        "get": _op("MCP", "No aplica (sin sesiones)", "El modo sin sesiones no abre un canal GET: responde 405 o 406.",
+                   {"description": "No se usa."}, errores=()),
+        "delete": _op("MCP", "No aplica (sin sesiones)", "Sin sesiones no hay nada que cerrar: responde 405.",
+                      {"description": "No se usa."}, errores=()),
+    },
     "/api/cielo/{lugar}/{archivo}": {"get": _op(
         "Pantalla", "Miniatura satelital",
         "Las imágenes guardadas de la capa Cielo (antes y después).",

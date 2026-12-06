@@ -33,6 +33,7 @@ tope de peticiones por IP. Ver docs/TECNICO.md.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import re
 from typing import Any
 
@@ -553,13 +554,43 @@ def recurso_de_comuna(comuna: str, recurso: str) -> str:
 
 # ---------- arranque ----------
 
-def app_http():
-    """La app ASGI del modo HTTP, con el tope por IP. Sin protección de DNS rebinding: el host público es el de ngrok."""
+def _configurar_http() -> None:
+    """Sin sesiones (cada petición es independiente) y sin protección de DNS rebinding: el host es público."""
     from mcp.server.transport_security import TransportSecuritySettings
     servidor.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
     servidor.settings.stateless_http = True
+
+
+def app_http():
+    """La app ASGI del modo HTTP solo (`--http`), con el tope por IP."""
+    _configurar_http()
     return presupuesto.TopePorIP(servidor.streamable_http_app())
 
+
+# ---------- montado en la API (/mcp en hif/zona/api.py) ----------
+
+class _ManejadorMcp:
+    """ASGI: pasa cada petición al session manager vigente (se crea uno nuevo en cada arranque de la API)."""
+
+    async def __call__(self, scope, receive, send) -> None:
+        await servidor.session_manager.handle_request(scope, receive, send)
+
+
+@contextlib.asynccontextmanager
+async def ciclo_http(_app=None):
+    """El ciclo de vida que necesita /mcp dentro de otra app. `run()` vale una vez por session manager, así que cada
+    arranque (uvicorn --reload, cada TestClient) crea uno nuevo."""
+    _configurar_http()
+    servidor._session_manager = None
+    servidor.streamable_http_app()
+    async with servidor.session_manager.run():
+        yield
+
+
+def ruta_http(ruta: str = "/mcp"):
+    """La ruta /mcp para montar en otra app Starlette o FastAPI, con el mismo tope por IP que el modo --http."""
+    from starlette.routing import Route
+    return Route(ruta, endpoint=presupuesto.TopePorIP(_ManejadorMcp()), methods=["GET", "POST", "DELETE"])
 
 def main() -> None:
     p = argparse.ArgumentParser(description="chile-law: servidor MCP de normativa chilena")

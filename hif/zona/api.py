@@ -40,12 +40,17 @@ La API por comuna y recurso, para personas y agentes (hif/zona/api_v1.py):
     GET  /v1/comunas/ñuñoa/hospitales     (y proyectos, sanciones, derechos-agua, comisarias…)
     POST /v1/comunas/ñuñoa/preguntar      (y reclamar, plan-de-accion, comparar)
 
+El servidor MCP (hif/servidor_mcp.py: ley chilena y las herramientas por comuna) en la misma app, por HTTP:
+
+    POST /mcp                              (streamable HTTP, sin sesiones, con tope por IP)
+
 Solo escucha en 127.0.0.1: es para uso local.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import logging
 from typing import Any
@@ -341,8 +346,23 @@ async def cielo_imagen(request: Request):
     return FileResponse(ruta, media_type="image/png")
 
 
+@contextlib.asynccontextmanager
+async def _ciclo(_app):
+    """Arranca el servidor MCP montado en /mcp (hif/servidor_mcp.py) junto con la API."""
+    from hif import servidor_mcp
+    async with servidor_mcp.ciclo_http():
+        yield
+
+
+def _ruta_mcp():
+    from hif import servidor_mcp
+    return servidor_mcp.ruta_http("/mcp")
+
+
 app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url="/api/openapi.json",
-              docs_url="/api/docs", redoc_url="/api/redoc", swagger_ui_oauth2_redirect_url=None, routes=[
+              docs_url="/api/docs", redoc_url="/api/redoc", swagger_ui_oauth2_redirect_url=None, lifespan=_ciclo,
+              routes=[
+    _ruta_mcp(),
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
     Route("/api/preguntar", preguntar_ruta, methods=["POST"]),

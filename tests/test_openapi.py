@@ -9,7 +9,7 @@ from starlette.routing import Route
 
 from hif.zona import api, api_v1, openapi
 
-GASTOS = {"ninguno", "mistral", "firecrawl", "elevenlabs"}
+GASTOS = {"ninguno", "mistral", "firecrawl", "elevenlabs", "croma", "claude"}
 DE_FASTAPI = {"/api/openapi.json", "/api/docs", "/api/redoc"}
 cliente = TestClient(api.app)
 

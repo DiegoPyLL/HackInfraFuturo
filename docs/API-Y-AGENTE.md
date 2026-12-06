@@ -126,7 +126,7 @@ Un nombre mal escrito devuelve 404 con sugerencias («ñuñuoa» ▸ «Ñuñoa»
 recurso basta una entrada en `CATALOGO` de [hif/zona/recursos.py](../hif/zona/recursos.py): aparece solo en la API, en
 Swagger y en el MCP.
 
-**En el MCP**, el mismo árbol: la herramienta `comuna` (ficha), la herramienta `consultar(comuna, recurso, filtros…)`,
+**En el MCP** (`https://<host>/mcp`, en la misma app que la API), el mismo árbol: la herramienta `comuna` (ficha), la herramienta `consultar(comuna, recurso, filtros…)`,
 `proyecto`, `comparar_con`, `reclamar`, y la plantilla de recursos `comuna://{comuna}/{recurso}`. Son pocas
 herramientas genéricas que el agente puede explorar, en vez de una por tema.
 
@@ -233,7 +233,7 @@ Cuatro encargos que el flujo fijo no puede hacer:
 
 | Fase | Qué | Por qué |
 |---|---|---|
-| 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. Falta: `afectacion`, `metricas` y `actuar` en el MCP; renombrar el servidor; montarlo en `/mcp` de la misma API | Que todo lo que hace la app lo pueda hacer un agente |
+| 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API. Falta: `afectacion`, `metricas` y `actuar` en el MCP; renombrar el servidor | Que todo lo que hace la app lo pueda hacer un agente |
 | 2 | **Almacén** (SQLite + búsqueda de texto FTS5): cada página leída con Firecrawl o por monitor se guarda con su fecha y hash, más una tabla de versiones y entidades enlazadas (proyecto ▸ unidad SMA ▸ sanción) | Dejar de perder lo que se scrapea; herramientas `cambios(desde)` y `buscar_en_lo_recolectado` |
 | 3 | **Bucle del agente**: el modelo con *tool use* sobre las herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. El flujo fijo queda como camino rápido para preguntas simples | Que siga pistas y cruce fuentes por su cuenta |
 | 4 | **Casos y vigilancia**: un caso guarda el lugar, el proyecto, las acciones tomadas y sus plazos, y los monitores despiertan al agente cuando algo cambia | Que actúe por iniciativa propia y haga seguimiento |
