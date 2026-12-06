@@ -72,7 +72,7 @@ def consulta(area: tuple[float, float, float, float], urbana: bool) -> str:
     s, o, n, e = area
     caja = f"{s},{o},{n},{e}"
     rutas = "motorway|trunk|primary|secondary" + ("|tertiary" if urbana else "")
-    lugares = "city|town|village" + ("|suburb|neighbourhood" if urbana else "")
+    lugares = "city|town|village" + ("|suburb" if urbana else "")  # sin neighbourhood: en ciudad son condominios y se enciman
     return (f'[out:json][timeout:120];('
             f'way["natural"="coastline"]({caja});'
             f'way["highway"~"^({rutas})$"]({caja});'
@@ -119,9 +119,9 @@ def tierra(area, costas: list[list[tuple[float, float]]]):
     return salida
 
 
-def pedir(q: str) -> dict:
+def pedir(q: str, servidor: str = OVERPASS) -> dict:
     for intento in range(3):
-        r = httpx.post(OVERPASS, data={"data": q}, headers=UA, timeout=180)
+        r = httpx.post(servidor, data={"data": q}, headers=UA, timeout=180)
         if r.status_code == 200:
             return r.json()
         if r.status_code in (429, 504) and intento < 2:  # ocupado: esperar y reintentar, sin insistir de más
@@ -131,12 +131,12 @@ def pedir(q: str) -> dict:
     raise RuntimeError("Overpass no respondió")
 
 
-def armar(slug: str, centro: tuple[float, float]) -> Path:
+def armar(slug: str, centro: tuple[float, float], servidor: str = OVERPASS) -> Path:
     from shapely.geometry import LineString, mapping
 
     area = area_de_la_lente(slug, centro)
     urbana = es_urbana(area)
-    datos = pedir(consulta(area, urbana))
+    datos = pedir(consulta(area, urbana), servidor)
     costas, rutas, lugares = [], [], []
     for el in datos.get("elements", []):
         t = el.get("tags", {})
@@ -181,13 +181,15 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lentes", nargs="*", help="slugs (por defecto, todas las de chatbot/mapa.py)")
+    ap.add_argument("--overpass", default=OVERPASS,
+                    help="servidor Overpass (si el principal no responde, por ejemplo https://maps.mail.ru/osm/tools/overpass/api/interpreter)")
     args = ap.parse_args()
     for i, slug in enumerate(args.lentes or list(LENTES)):
         if slug not in LENTES:
             sys.exit(f"Lente desconocida: {slug}. Hay: {', '.join(LENTES)}")
         if i:
             time.sleep(5)  # Overpass es un servicio compartido: una consulta a la vez, con pausa
-        armar(slug, (LENTES[slug]["lat"], LENTES[slug]["lon"]))
+        armar(slug, (LENTES[slug]["lat"], LENTES[slug]["lon"]), args.overpass)
 
 
 if __name__ == "__main__":
