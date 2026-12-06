@@ -35,6 +35,11 @@ Documentación (OpenAPI 3.1, hif/zona/openapi.py):
     GET  /api/openapi.json → la especificación
     GET  /api/docs         → Swagger UI
 
+La API por comuna y recurso, para personas y agentes (hif/zona/api_v1.py):
+
+    GET  /v1/comunas/ñuñoa/hospitales     (y proyectos, sanciones, derechos-agua, comisarias…)
+    POST /v1/comunas/ñuñoa/preguntar      (y reclamar, plan-de-accion, comparar)
+
 Solo escucha en 127.0.0.1: es para uso local.
 """
 
@@ -52,8 +57,8 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Respon
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import (actuar, afectacion, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
-                      metricas, openapi, paginas, plan, voz)
+from hif.zona import (actuar, afectacion, api_v1, comparar, comunas, contrato, hallazgos, herramientas, investigar,
+                      lentes, llm, metricas, openapi, paginas, plan, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -366,6 +371,7 @@ app = Starlette(routes=[
     Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
     Route("/api/openapi.json", openapi_json),
     Route("/api/docs", docs),
+    *api_v1.RUTAS,
 ])
 
 

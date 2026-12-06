@@ -43,6 +43,7 @@ def test_las_referencias_existen():
 
 def test_herramientas_del_mcp_existen():
     import asyncio
+
     from hif.servidor_mcp import servidor
     nombres = {t.name for t in asyncio.run(servidor.list_tools())}
     for ruta, ops in openapi.PATHS.items():
