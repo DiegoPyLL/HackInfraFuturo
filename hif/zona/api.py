@@ -5,7 +5,7 @@
          -d '{"lugar": "Buin", "pregunta": "¿Qué van a construir cerca de mi casa?"}'
 
 `POST /api/investigar` responde un evento JSON por línea (NDJSON) a medida que avanza cada etapa, así la pantalla
-muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez, en el contrato del chatbot Chile Claro
+muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez, en el contrato del chat «Lo que viene»
 (#33). Las herramientas del agente también se pueden llamar sueltas:
 
     GET /api/herramientas/proyectos?lente=mar&lat=-41.77&lon=-73.13&radio=10000

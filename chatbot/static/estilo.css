@@ -1,4 +1,4 @@
-/* Chile Claro · interfaz de chat con portada amplia, inspirada en la sobriedad de America.gov
+/* Lo que viene · interfaz de chat con portada amplia, inspirada en la sobriedad de America.gov
    (identidad propia: no usa colores ni marcas del Gobierno de Chile).
 
    Identidad visual de Volutus (manual: bóveda, 3. Resources/Marca Volutus):
@@ -144,6 +144,60 @@ button { -webkit-tap-highlight-color: transparent; }
 .ventajas h3 { font-size: 19px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
 .ventajas p { margin: 0; color: var(--tinta-2); font-size: 15px; }
 
+/* ---------- mapa al centro (#72) ----------
+   El mapa es el protagonista. En escritorio la página ocupa la pantalla justa: el mapa llena la columna ancha
+   y solo la conversación (columna derecha) tiene scroll. En pantallas angostas el mapa va arriba y la
+   conversación debajo. Todo va bajo body.con-mapa para no tocar otras páginas que usan esta hoja (/calle, #64). */
+:root { --ancho-chat: 480px; }
+.panel-mapa { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.panel-lentes { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.panel-lentes-etiqueta {
+  font-family: var(--fuente-datos); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3);
+}
+.lentes-mapa { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; } /* en 375 px los lugares bajan de línea */
+.lente-boton {
+  display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.25;
+  padding: 6px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--papel);
+  box-shadow: var(--sombra-borde); cursor: pointer;
+  transition-property: box-shadow, background-color, scale; transition-duration: 150ms; transition-timing-function: ease-out;
+}
+.lente-nombre { font-weight: 600; font-size: 15px; }
+.lente-caso { font-size: 12px; color: var(--tinta-3); }
+.lente-boton[aria-pressed="true"] { background: var(--acento-suave); box-shadow: 0 0 0 1px var(--acento), var(--sombra-borde); }
+@media (hover: hover) { .lente-boton:hover { box-shadow: 0 0 0 1px var(--acento), var(--sombra-borde-hover); } }
+@media (prefers-reduced-motion: no-preference) { .lente-boton:active, .ver-en-mapa:active { scale: 0.96; } }
+.lienzo-mapa { flex: 1; min-height: 0; display: flex; }
+.lienzo-mapa > .lienzo {
+  flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--papel);
+  border-radius: var(--radio); box-shadow: var(--sombra-borde), var(--sombra); overflow: hidden;
+}
+.lienzo-mapa .mapa { flex: 1 1 auto; height: auto; min-height: 300px; }
+.lienzo-mapa .lienzo > :not(.mapa) { flex: none; }
+.lienzo-mapa .lienzo > :last-child:not(.mapa) { max-height: 34vh; overflow-y: auto; padding-bottom: 12px; } /* Street View y cercanos */
+.ver-en-mapa {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 6px 14px; cursor: pointer;
+  border: 1px solid var(--acento-borde); border-radius: 999px; background: var(--papel); color: var(--acento-oscuro);
+  font-size: 14px; font-weight: 600;
+  transition-property: background-color, border-color, scale; transition-duration: 150ms; transition-timing-function: ease-out;
+}
+@media (hover: hover) { .ver-en-mapa:hover { background: var(--acento-suave); border-color: var(--acento); } }
+body.con-mapa .panel-mapa { padding: 12px 16px 0; }
+body.con-mapa .lienzo-mapa { min-height: 55dvh; }
+
+@media (min-width: 901px) {
+  body.con-mapa { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  body.con-mapa .cabecera { max-width: none; width: 100%; }
+  body.con-mapa .escritorio {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--ancho-chat);
+  }
+  body.con-mapa .panel-mapa { padding: 0 8px 16px 24px; }
+  body.con-mapa .lienzo-mapa { min-height: 0; }
+  body.con-mapa #principal { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  body.con-mapa .portada { padding-top: 24px; }
+  /* la barra del chat vive en la columna de la conversación, no bajo el mapa */
+  body.con-mapa .escritorio ~ .dock { left: auto; right: 0; width: var(--ancho-chat); }
+}
+
 /* ---------- conversación ---------- */
 .conversacion { max-width: var(--ancho); margin: 0 auto; padding: 24px 24px 200px; }
 .msg { margin: 0 0 28px; }
@@ -152,6 +206,14 @@ button { -webkit-tap-highlight-color: transparent; }
   .msg { animation: aparecer 300ms ease-out both; }
 }
 @keyframes aparecer { from { opacity: 0; filter: blur(4px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
+/* Con «reducir movimiento», el mensaje entra con un fundido de opacidad, sin moverse ni desenfocarse (better-ui).
+   La regla del final apaga toda animación con `* { animation: none !important }`; esta gana porque, con
+   !important en ambos lados, manda el selector más específico (.msg sobre *), no el orden. Va aquí y no al
+   final para no chocar con lo que agrega la capa Calle (#64) en las últimas líneas. */
+@media (prefers-reduced-motion: reduce) {
+  .msg { animation: desvanecer 200ms ease-out both !important; }
+}
+@keyframes desvanecer { from { opacity: 0; } to { opacity: 1; } }
 
 .msg-usuario { display: flex; justify-content: flex-end; }
 .msg-usuario .burbuja {
@@ -210,6 +272,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .mapa-popup > * + * { margin-top: 4px; }
 .mapa-popup-sma { font-size: 13px; color: var(--tinta-2); }
 .mapa-popup-lista { margin: 2px 0 0; padding-left: 18px; font-size: 13px; }
+.mapa-popup-lista li + li { margin-top: 6px; }
+.mapa-popup-hecho { font-size: 12px; line-height: 1.35; color: var(--tinta-2); margin-top: 2px; }
+.mapa-popup-gravedad { display: block; font-weight: 600; color: var(--tinta); }
+.mapa-popup-gravedad.gravedad-gravisima { color: #a8321f; }  /* contraste ~6:1 sobre blanco */
+.mapa-popup-gravedad.gravedad-grave { color: #8a5a00; }
 .mapa-popup-grupo details { border-top: 1px solid var(--linea); padding: 4px 0; font-size: 13px; }
 .mapa-popup-grupo summary { cursor: pointer; font-weight: 600; }
 .mapa-popup-mas { font-size: 13px; color: var(--tinta-3); }
@@ -307,3 +374,51 @@ body.chateando .pie { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- capa Calle (/calle) ---------- */
+.calle { max-width: var(--ancho); margin: 0 auto; padding: 40px 24px 48px; }
+.calle-titulo { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; }
+.calle-form fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+.calle-form legend { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
+.campo { display: grid; gap: 6px; margin-top: 14px; font-size: 15px; color: var(--tinta-2); }
+.campo input[type="text"], .campo select, .campo textarea {
+  font-size: 17px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: var(--radio-chico);
+  background: var(--papel); color: var(--tinta); width: 100%;
+}
+.grabadora { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.boton-grabar {
+  display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600;
+  padding: 14px 22px; border-radius: 999px; border: 2px solid var(--tinta); background: var(--papel); cursor: pointer;
+}
+.boton-grabar:disabled { opacity: .5; cursor: not-allowed; }
+.punto-rec { width: 14px; height: 14px; border-radius: 50%; background: #c0392b; }
+.boton-grabar.grabando { background: #fdecea; border-color: #c0392b; }
+.boton-grabar.grabando .punto-rec { animation: latido 1s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .boton-grabar.grabando .punto-rec { animation: none; } }
+.grabadora-estado { color: var(--tinta-2); font-size: 15px; }
+#escuchar { width: 100%; margin-top: 12px; }
+.boton-principal { background: var(--acento); color: #fff; border-color: var(--acento); font-size: 17px; padding: 12px 22px; }
+.boton-principal:hover { background: var(--acento-oscuro); }
+.resultado blockquote { margin: 0 0 12px; font-size: 17px; }
+.gravedad-alta { color: #c0392b; font-weight: 700; }
+.gravedad-media { color: #a86400; font-weight: 700; }
+.gravedad-baja { color: #2e8b57; font-weight: 700; }
+.mapa-grande { height: 420px; }
+.leyenda, .lista-reportes { list-style: none; padding: 0; margin: 12px 0 0; }
+.leyenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--tinta-2); }
+.leyenda li, .lista-reportes li { display: flex; align-items: center; gap: 8px; }
+.lista-reportes li { padding: 8px 0; border-top: 1px solid var(--linea); align-items: baseline; }
+.bola { flex: none; width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.bola.alta { background: #c0392b; } .bola.media { background: #e08a00; } .bola.baja { background: #2e8b57; }
+.bola.proyecto { background: #fff; border: 3px solid var(--tinta); }
+.calle-form { padding: 20px; }
+.calle .botones { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.resultado { padding-bottom: 6px; }
+.resultado blockquote, .resultado > p, .resultado > .advertencia { margin: 10px 16px; }
+.leyenda, .lista-reportes { padding: 0 16px; }
+.lista-reportes { margin-bottom: 12px; }
+.lentes { display: flex; gap: 8px; flex-wrap: wrap; }
+.lentes label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--linea); border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--papel); }
+.lentes label:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); font-weight: 600; }
+.nota-mapa { margin: 4px 16px 10px; font-size: 13px; color: var(--tinta-3); }
