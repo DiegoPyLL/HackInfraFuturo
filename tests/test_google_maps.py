@@ -133,10 +133,14 @@ def test_rutas_validan(google):
     assert c.get("/api/mapa/streetview", params={"lat": "a", "lon": "b"}).status_code == 400
 
 
-def test_demo_trae_proyectos_con_certeza():
-    r = TestClient(crear_app(modo_demo=True)).post(
-        "/api/preguntar", json={"pregunta": "¿Pueden construir 30 pisos en Estación Central?"})
-    puntos = r.json()["mapa"]["puntos"]
+def test_demo_trae_proyectos_con_certeza(tmp_path, monkeypatch):
+    # Con la lente precargada (#34), el mapa pide la capa real; sin datos, usa los proyectos de ejemplo (✔ ≈ ?).
+    c = TestClient(crear_app(modo_demo=True))
+    pregunta = {"pregunta": "¿Pueden construir 30 pisos en Estación Central?"}
+    assert c.post("/api/preguntar", json=pregunta).json()["mapa"]["lente"] == "estacion-central"
+    from chatbot import demo
+    monkeypatch.setattr(demo, "LENTES", tmp_path)
+    puntos = c.post("/api/preguntar", json=pregunta).json()["mapa"]["puntos"]
     assert {p["certeza"] for p in puntos} == {"✔", "≈", "?"}
     assert all(google_maps.en_chile(p["lat"], p["lon"]) for p in puntos)
 
