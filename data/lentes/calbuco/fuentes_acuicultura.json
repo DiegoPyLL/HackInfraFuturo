@@ -1,0 +1,56 @@
+[
+  {
+    "capa": "concesiones_acuicultura",
+    "descripcion": "Concesiones de acuicultura otorgadas, por tipo de cultivo",
+    "organismo": "SUBPESCA",
+    "servicio": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA/MapServer/1",
+    "filtro": "COMUNA='CALBUCO'",
+    "registros": 223,
+    "fecha_consulta": "2026-12-05"
+  },
+  {
+    "capa": "solicitudes_acuicultura",
+    "descripcion": "Solicitudes de concesión de acuicultura en trámite",
+    "organismo": "SUBPESCA",
+    "servicio": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUICULTURA/MapServer/2",
+    "filtro": "COMUNA='CALBUCO'",
+    "registros": 27,
+    "fecha_consulta": "2026-12-05"
+  },
+  {
+    "capa": "ecmpo",
+    "descripcion": "Espacios costeros marinos de pueblos originarios (ECMPO, Ley 20.249)",
+    "organismo": "SUBPESCA",
+    "servicio": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_ACUIECMPO/MapServer/0",
+    "filtro": "rectángulo -73.52422555427692,-41.96682576238818,-72.80072500258123,-41.58746162529132 (WGS84)",
+    "registros": 0,
+    "fecha_consulta": "2026-12-05",
+    "nota": "Sin registros de esta capa en el área: la ficha dice «sin dato» (?), no «no hay»."
+  },
+  {
+    "capa": "areas_marinas_protegidas",
+    "descripcion": "Áreas marinas protegidas",
+    "organismo": "SUBPESCA",
+    "servicio": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_AMARINAS_PROT/MapServer/0",
+    "filtro": "rectángulo -73.52422555427692,-41.96682576238818,-72.80072500258123,-41.58746162529132 (WGS84)",
+    "registros": 0,
+    "fecha_consulta": "2026-12-05",
+    "nota": "Sin registros de esta capa en el área: la ficha dice «sin dato» (?), no «no hay»."
+  },
+  {
+    "capa": "caletas",
+    "descripcion": "Caletas pesqueras artesanales",
+    "organismo": "SUBPESCA",
+    "servicio": "https://geoportal.subpesca.cl/server/rest/services/IDE_PUBLICO/SRMPUB_CALETAS_PESQUERAS/MapServer/0",
+    "filtro": "rectángulo -73.52422555427692,-41.96682576238818,-72.80072500258123,-41.58746162529132 (WGS84)",
+    "registros": 31,
+    "fecha_consulta": "2026-12-05"
+  },
+  {
+    "capa": "cruce SMA",
+    "descripcion": "Sancionatorios y fiscalizaciones por código de centro (RNA)",
+    "organismo": "Superintendencia del Medio Ambiente (SNIFA, datos abiertos)",
+    "servicio": "https://snifa.sma.gob.cl/DatosAbiertos",
+    "fecha_consulta": "2026-12-05"
+  }
+]
