@@ -228,7 +228,7 @@ Para reportar un problema, mandar el `X-Request-Id`.
 - **Plantilla:** [croma-chat-template](https://github.com/croma-ai/croma-chat-template), un chat en Next.js con el AI SDK. Demo en https://chat.usecroma.com.
 - Hay plugin para Perplexity (`croma-labs/croma-perplexity`) y se agrega a Claude en un clic desde la página del MCP.
 
-En el proyecto, [hif/mcp.py](../hif/mcp.py) busca las herramientas por palabras clave (`buscar_herramienta("croma", ("leychile", "norm"))`), así que no depende del nombre exacto.
+En el proyecto, [hif/mcp.py](../../hif/mcp.py) busca las herramientas por palabras clave (`buscar_herramienta("croma", ("leychile", "norm"))`), así que no depende del nombre exacto.
 
 ## 13. Herramientas globales (web)
 

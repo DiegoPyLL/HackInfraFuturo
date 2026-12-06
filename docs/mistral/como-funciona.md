@@ -20,7 +20,7 @@ curl https://api.mistral.ai/v1/chat/completions \
 
 La respuesta trae el texto en `choices[0].message.content`, junto con `id`, `model`, `usage` (tokens de entrada y de salida) y `finish_reason` (`stop`, `length`, `tool_calls`…).
 
-**Endpoints que nos importan** (la lista completa está en [docs/vendor/mistral/openapi.yaml](../docs/vendor/mistral/openapi.yaml)):
+**Endpoints que nos importan** (la lista completa está en [docs/vendor/mistral/openapi.yaml](../../docs/vendor/mistral/openapi.yaml)):
 
 | Endpoint | Para qué |
 |---|---|

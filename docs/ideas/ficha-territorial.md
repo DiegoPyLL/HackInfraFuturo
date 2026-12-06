@@ -418,4 +418,4 @@ Reutiliza todo lo que existe; un frontend nuevo en 24 horas es un riesgo.
 - GeoIDE MINVU, PRMS: https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer
 - INE Geodatos Abiertos: https://www.ine.gob.cl/herramientas/portal-de-mapas/geodatos-abiertos
 - INE, permisos de edificación: https://www.ine.cl/estadisticas/economia/edificacion-y-construccion/permisos-de-edificacion
-- Croma, catálogo de Chile: [croma/chile.md](../../croma/chile.md)
+- Croma, catálogo de Chile: [croma/chile.md](../croma/chile.md)

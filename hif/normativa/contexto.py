@@ -10,7 +10,7 @@ Croma busca con "todas las palabras deben aparecer" y cada fuente escribe el nú
 Contraloría, "Ley 16.395" en SUSESO, "19.628" en el texto de los fallos). Por eso se prueba primero con puntos y, si no
 hay resultados, sin puntos. La variante que encuentra resultados queda en las métricas para ajustar esta tabla.
 
-Las fuentes y sus campos están documentados en croma/chile.md y croma/referencia-chile-global.md.
+Las fuentes y sus campos están documentados en docs/croma/chile.md y docs/croma/referencia-chile-global.md.
 """
 import re
 from contextlib import nullcontext

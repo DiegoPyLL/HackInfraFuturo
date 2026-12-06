@@ -215,7 +215,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [agente.py](../scripts/agente.py) | Pregúntale al agente de normativa desde la terminal. |
 | [capturar_pantallas.mjs](../scripts/capturar_pantallas.mjs) | Capturas del globo «¿Qué pasa en tu zona?» para Pantallas/ (jurado y video de respaldo). Usa Playwright sin interfaz (headless) y no agrega dependencias: recibe la ruta de playwright-core por variable de entorno. Usa un … |
 | [cargar_audios.py](../scripts/cargar_audios.py) | Carga en lote los audios de prueba de la capa Calle (issue #38): los 20 a 30 que graba el equipo para la demo. |
-| [catalogo_mistral.py](../scripts/catalogo_mistral.py) | Genera mistral/modelos.md: todos los modelos de Mistral con su id, estado, contexto y precio. |
+| [catalogo_mistral.py](../scripts/catalogo_mistral.py) | Genera docs/mistral/modelos.md: todos los modelos de Mistral con su id, estado, contexto y precio. |
 | [check.py](../scripts/check.py) | Valida cada llave y muestra su estado y los créditos restantes. |
 | [check_mcp.py](../scripts/check_mcp.py) | Levanta el servidor MCP de cada sponsor y lista sus herramientas. No llama ninguna herramienta: no gasta créditos. |
 | [crear_agente_voz.py](../scripts/crear_agente_voz.py) | Crea (o actualiza) el agente de ElevenLabs del globo «¿Qué pasa en tu zona?». |

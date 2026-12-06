@@ -1,8 +1,8 @@
 """Mistral AI: modelos de lenguaje y embeddings.
 
 API nativa: `https://api.mistral.ai/v1`, `Authorization: Bearer <llave>`. Basta httpx; no hace falta el SDK
-`mistralai`. Toda la mecánica (planes, límites, errores, razonamiento, JSON) está en mistral/como-funciona.md
-y los modelos con su precio en mistral/modelos.md.
+`mistralai`. Toda la mecánica (planes, límites, errores, razonamiento, JSON) está en docs/mistral/como-funciona.md
+y los modelos con su precio en docs/mistral/modelos.md.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def models() -> list[dict[str, Any]]:
 
 
 def _error_detail(exc: ServiceError) -> str:
-    """Explica los errores frecuentes con el `code` de Mistral (mistral/como-funciona.md, «Errores»)."""
+    """Explica los errores frecuentes con el `code` de Mistral (docs/mistral/como-funciona.md, «Errores»)."""
     text = str(exc)
     if exc.status == 401:
         return "llave inválida, vencida o revocada"
