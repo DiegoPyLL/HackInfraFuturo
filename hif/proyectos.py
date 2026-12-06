@@ -5,7 +5,7 @@ de `data/lentes/<lugar>/` (SEIA, SMA y SUBPESCA). Se quedan solo los que tienen 
 un proyecto ubicado en el centro de la comuna (≈) no sirve para decir «el reporte está junto a este proyecto».
 Tampoco se piden los permisos del INE en vivo: la capa Calle no hace consultas a la red para esto.
 
-Una lente sin precarga todavía (hoy, ciudad: falta `data/lentes/estacion-central/`) usa los ejemplos ilustrativos
+Una lente sin precarga todavía (como Ciudad antes de `data/lentes/estacion-central/`) usa los ejemplos ilustrativos
 de `proyectos_demo.json`, marcados con `ejemplo: true`. Cuando llegue su precarga, se usan los datos reales sin
 cambiar nada aquí.
 """
