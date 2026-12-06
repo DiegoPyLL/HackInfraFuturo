@@ -37,6 +37,7 @@ PROMPT_EXPLICAR = PROMPTS / "explicar.md"
 # Radio mínimo de proyectos por lente: una planta o un centro de cultivo afecta más allá de la cuadra.
 RADIO_MIN = {"ciudad": 0, "industria": 5000, "mar": 10000}
 MAX_REPORTES = 20  # reportes de vecinos que viajan con la respuesta; el resumen cuenta todos
+MAX_REPORTES_MAPA = 300  # puntos de la capa «Reportes de vecinos» del mapa
 FUERA_DE_ALCANCE = ("Eso no lo podemos responder: no damos precios ni plusvalía, no damos veredictos legales sobre "
                     "casos personales y no opinamos de política. Sí podemos decirte qué permite la norma en un lugar, "
                     "qué se está construyendo cerca, qué riesgos hay y a quién preguntar.")
@@ -140,8 +141,10 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
                                        proyectos=proyectos)
     promesa = herramientas.promesa_vs_historial(proyectos["precarga"], lugar.lat, lugar.lon, radio)
     radio_reportes = radio or max(lugar.radio_m, calle.RADIO_M)
-    reportes = calle.reportes_vecinos(lugar.lat, lugar.lon, radio_reportes, c.lente)
-    reportes = {**reportes, "radio_m": radio_reportes, "reportes": reportes["reportes"][:MAX_REPORTES]}
+    todos = calle.reportes_vecinos(lugar.lat, lugar.lon, radio_reportes, c.lente)
+    if todos["total"]:  # la capa se suma a las del motor: el mapa común la dibuja como cualquier otra
+        proyectos["capas"].append(calle.capa_reportes({**todos, "reportes": todos["reportes"][:MAX_REPORTES_MAPA]}))
+    reportes = {**todos, "radio_m": radio_reportes, "reportes": todos["reportes"][:MAX_REPORTES]}
     return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa,
             "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
             "reportes_vecinos": reportes}

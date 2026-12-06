@@ -381,7 +381,9 @@ def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio: 
         return {"error": {"code": "invalid_point", "message": "Give both lat and lon, or neither.",
                           "mensaje": "Indica lat y lon juntas, o ninguna."}}
     r = calle.reportes_vecinos(lat, lon, radio, lente or None, proyecto or None)
-    return {**r, "reportes": r["reportes"][:MAX_REPORTES_MCP], "mostrados": min(r["total"], MAX_REPORTES_MCP)}
+    capa = calle.capa_reportes({**r, "reportes": r["reportes"][:MAX_REPORTES_MCP]})
+    return {**r, "reportes": r["reportes"][:MAX_REPORTES_MCP], "mostrados": min(r["total"], MAX_REPORTES_MCP),
+            "capas": [{k: v for k, v in capa.items() if k != "geojson"}]}  # como buscar_proyectos: sin geometría
 
 
 @servidor.tool()
