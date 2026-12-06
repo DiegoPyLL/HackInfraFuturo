@@ -10,6 +10,7 @@ import {
 } from "cesium";
 import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { lectura } from "../comunas";
 import { COLOR_PROTEGIDA, ESTADO, miles } from "../componentes/comun";
 import { CAPAS_AIRE } from "../componentes/ControlCapas";
 import type {
@@ -834,7 +835,7 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
               {comuna.lugar && comuna.de && <li>Índice comparativo: lugar {comuna.lugar} de {comuna.de} en el país</li>}
             </ul>
             <small className="dato-fuente">{ind.fuente}{ind.fecha ? ` · ${ind.fecha}` : ""} · percentil frente a las comunas con
-              dato (más es mejor)</small>
+              dato ({lectura(ind)})</small>
             {ind.advertencia && <small className="dato-advertencia">{ind.advertencia}</small>}
           </>
         );
