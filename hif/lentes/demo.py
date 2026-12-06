@@ -6,9 +6,11 @@ nunca «va a empeorar»; siempre valores, norma y fuente.
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from pathlib import Path
 
-from hif.lentes import sma
+from hif.lentes import sma, snifa
 
 PREGUNTAS = (
     "Vivo en {comuna}. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
@@ -75,7 +77,75 @@ def cumplen(res: dict) -> dict:
         total = f"{sum(m for m, _ in multas):,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
         nota = " (incluye procedimientos aún abiertos)" if any(a for _, a in multas) else ""
         texto += f" Multas registradas en SNIFA: {total} UTA{nota}."
-    return {"texto": texto, "promesa_vs_historial": pvh, "fuentes": ["sma", "seia"]}
+    detalle = que_incumplieron(pvh)
+    return {"texto": texto + detalle, "promesa_vs_historial": pvh,
+            "fuentes": ["sma", "seia"] + (["snifa_fichas"] if detalle else [])}
+
+
+ADJETIVO = {"gravísima": ("gravísimo", "gravísimos"), "grave": ("grave", "graves"), "leve": ("leve", "leves")}
+
+
+def _uta(v: float) -> str:
+    return f"{v:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".").removesuffix(",0")
+
+
+def _fecha_cl(iso: str) -> str:
+    return "-".join(reversed(iso.split("-"))) if iso else ""
+
+
+def _corto(hecho: str, largo: int = 320) -> str:
+    """Primera frase útil del hecho, sin el detalle enumerado («Lo anterior se expresa en: 1. …»)."""
+    t = re.split(r"\s*Lo anterior se expresa en", hecho.split("\n")[0])[0].rstrip(" :;,.")
+    return t if len(t) <= largo else t[:largo].rsplit(" ", 1)[0] + "…"
+
+
+def _lista(partes: list[str]) -> str:
+    return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1]
+
+
+def que_incumplieron(pvh: list[dict], maximo: int = 3) -> str:
+    """«Promesa vs. historial» con contenido: los hechos que la SMA consideró (fichas SNIFA, hif.lentes.snifa).
+
+    Vacío si la lente no tiene sancionatorios_snifa.json (precargar_snifa.py no se ha corrido).
+    """
+    casos = [(u, s, h) for u in pvh for s in u["sancionatorios"] for h in s.get("hechos") or []]
+    if not casos:
+        return ""
+    n = Counter(h["clasificacion"] for _, _, h in casos)
+    partes = [f"{n[c]} {ADJETIVO[c][n[c] != 1]}" for c in ("gravísima", "grave", "leve") if n[c]]
+    con_rca = sum(1 for _, _, h in casos if snifa.infringe_rca(h))
+    texto = f" Qué incumplieron, según las fichas de SNIFA: la SMA consideró {len(casos)} hechos ({_lista(partes)})"
+    texto += (f"; {con_rca} incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó."
+              if con_rca else ".")
+
+    orden = sorted(casos, key=lambda c: (-snifa.GRAVEDAD.get(c[2]["clasificacion"], 0), not snifa.infringe_rca(c[2]),
+                                         -(c[2].get("multa_uta") or 0)))
+    vistos, destacados = set(), []
+    for u, s, h in orden:  # un hecho por procedimiento
+        if s["expediente"] not in vistos:
+            vistos.add(s["expediente"])
+            destacados.append((u, s, h))
+    frases = []
+    for u, s, h in destacados[:maximo]:
+        rcas = snifa.infringe_rca(h)
+        extra = [ADJETIVO[h["clasificacion"]][0]] if h["clasificacion"] else []
+        if rcas:
+            numeros = [r.removeprefix("RCA ") for r in rcas]
+            extra.append(f"incumple la {rcas[0]}" if len(rcas) == 1 else
+                         f"incumple las RCA {_lista(numeros)}" if len(rcas) == 2 else
+                         f"incumple {len(rcas)} RCA ({_lista(numeros)})")
+        if h.get("multa_uta"):
+            extra.append(f"multa de {_uta(h['multa_uta'])} UTA" + (", pagada" if s.get("estado_pago") == "Pagada" else ""))
+        frases.append(f"{u['unidad'].title()} ({s['expediente']}, {', '.join(extra)}): «{_corto(h['hecho'])}»")
+    texto += " Los casos más graves: " + "; ".join(frases) + "."
+
+    resueltos = [s for u in pvh for s in u["sancionatorios"]
+                 if sma.abierto(s["estado"]) and (s.get("resolucion") or {}).get("tipo") == "Resolución Sancionatoria"]
+    if resueltos:
+        texto += (" Con resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: " + "; ".join(
+            f"{s['expediente']} ({s['resolucion']['nombre']}, {_fecha_cl(s['resolucion']['fecha'])})" for s in resueltos)
+                  + ".")
+    return texto
 
 
 def aire(res: dict, en_calificacion: list[dict], anio_actual: int) -> dict:
