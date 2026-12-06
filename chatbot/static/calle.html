@@ -45,6 +45,17 @@
 
       <fieldset>
         <legend>2. Cuéntanos qué pasa</legend>
+        <div class="aviso-privacidad" role="note" aria-labelledby="aviso-privacidad-titulo">
+          <p class="aviso-privacidad-titulo" id="aviso-privacidad-titulo">Antes de grabar, lee esto</p>
+          <ul>
+            <li>Tu audio va a ElevenLabs, una empresa de Estados Unidos, que lo pasa a texto.</li>
+            <li>Nosotros no guardamos el audio. ElevenLabs lo trata según sus propias reglas.</li>
+            <li>Guardamos solo el texto y un punto aproximado del lugar. Borramos el reporte a los 90 días.</li>
+            <li>No digas tu nombre ni el de otras personas.</li>
+            <li>Si no quieres usar la voz, escribe tu reporte más abajo.</li>
+          </ul>
+          <a href="https://github.com/DiegoPyLL/HackInfraFuturo/blob/main/docs/PRIVACIDAD.md" target="_blank" rel="noopener">Leer el aviso de privacidad completo</a>
+        </div>
         <div class="grabadora">
           <button class="boton-grabar" id="grabar" type="button" aria-pressed="false">
             <span class="punto-rec" aria-hidden="true"></span><span id="grabar-texto">Grabar audio</span>
@@ -82,7 +93,7 @@
         <button class="boton boton-principal" id="enviar-reporte" type="submit">Enviar reporte</button>
         <span class="boton-nota" id="envio-estado" role="status"></span>
       </div>
-      <p class="dock-nota">No guardamos tu audio ni tu dirección: solo el texto, sin RUT, correos ni teléfonos, y un punto aproximado (~100 m). No pedimos tu nombre.</p>
+      <p class="dock-nota">No guardamos tu audio ni tu dirección. Guardamos el texto sin RUT, correos, teléfonos ni nombres, y un punto aproximado (unos 100 m en ciudad y 500 m en industria y mar), por 90 días. No pedimos tu nombre.</p>
     </form>
 
     <section id="resultado" aria-live="polite"></section>

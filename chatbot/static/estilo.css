@@ -397,7 +397,7 @@ body.chateando .pie { display: none; }
 /* ---------- capa Calle (/calle) ---------- */
 .calle { max-width: var(--ancho); margin: 0 auto; padding: 40px 24px 48px; }
 .calle-titulo { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; }
-.calle-form fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+.calle-form fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }  /* sin esto, en celular se sale de la tarjeta */
 .calle-form legend { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
 .campo { display: grid; gap: 6px; margin-top: 14px; font-size: 15px; color: var(--tinta-2); }
 .campo input[type="text"], .campo select, .campo textarea {
@@ -457,3 +457,13 @@ body.chateando .pie { display: none; }
 .cielo-botones { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; }
 .cielo-botones button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; cursor: pointer; }
 .cielo-botones button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+/* Aviso antes de grabar un reporte (issue #100, Ley 21.719) */
+.aviso-privacidad {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--acento-suave);
+  border: 1px solid var(--acento-borde); color: var(--tinta); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.aviso-privacidad-titulo { margin: 0 0 6px; font-weight: 700; }
+.aviso-privacidad ul { margin: 0 0 8px; padding-left: 1.2em; }
+.aviso-privacidad li + li { margin-top: 4px; }
+.aviso-privacidad a { display: inline-block; padding: 4px 0; font-weight: 600; }  /* área de toque más alta */

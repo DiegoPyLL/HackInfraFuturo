@@ -4,6 +4,7 @@ import csv
 import importlib.util
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -37,7 +38,8 @@ def test_el_guion_se_clasifica_como_se_espera():
 
 
 def test_carga_como_demostracion_y_se_borra_despues(script, monkeypatch):
-    real = {"id": "real1", "fecha": "2026-12-01T00:00:00+00:00", "lente": "mar", "tema": "olor", "tema_etiqueta": "Olor",
+    hoy = datetime.now(timezone.utc).isoformat(timespec="seconds")  # una fecha fija vencería a los 90 días (#100)
+    real = {"id": "real1", "fecha": hoy, "lente": "mar", "tema": "olor", "tema_etiqueta": "Olor",
             "gravedad": "baja", "texto": "x", "lat": -41.78, "lon": -73.15, "proyecto": None, "ejemplo": False}
     calle.REPORTES.write_text(json.dumps(real) + "\n", encoding="utf-8")
     assert correr(script, monkeypatch, str(GUION), "--sin-voz") == 0
