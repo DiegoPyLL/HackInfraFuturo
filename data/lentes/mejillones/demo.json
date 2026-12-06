@@ -1018,5 +1018,117 @@
   "fuentes": [
    "sinca"
   ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 3 derechos de agua concedidos en Mejillones, por 9,6 l/s en total (subterránea: 9,6 l/s). Quienes más tienen: Empresa Sanitaria Angamos S.A. (9,6 l/s). El agua de mar no requiere derechos de la DGA: en el SEIA hay 9 proyectos de desalación (7 aprobados); los más recientes: Regularización de instalaciones complementarias a la operación del Proyecto Planta desalinizadora y suministro de agua industrial. Modificación de RCA 217/2017; Ampliación Planta Desalinizadora de agua de mar, Central Termoeléctrica Angamos; Planta desalinizadora y suministro de agua industrial.",
+  "agua": {
+   "derechos": 3,
+   "caudal_total_l_s": 9.6,
+   "por_tipo_l_s": {
+    "Consuntivo": 9.6
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 9.6
+   },
+   "por_uso_l_s": {
+    "Otros Usos": 9.6
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA SANITARIA ANGAMOS S.A.",
+     "caudal_l_s": 9.6
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [
+    {
+     "id": "5438",
+     "nombre": "Planta de Osmosis Inversa",
+     "titular": "Cemento Polpaico S.A.",
+     "estado": "Aprobado",
+     "fecha_presentacion": "31/05/2002",
+     "inversion_mmusd": 0.25,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5438&modo=ficha"
+    },
+    {
+     "id": "322640",
+     "nombre": "Instalación Planta Desalinizadora",
+     "titular": "Moly-Cop Chile S.A.",
+     "estado": "Aprobado",
+     "fecha_presentacion": "21/04/2004",
+     "inversion_mmusd": 0.557,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=322640&modo=ficha"
+    },
+    {
+     "id": "3981859",
+     "nombre": "Modificación Proyecto Minero Algorta Sistema de Bombeo de Agua de Mar y del Tendido Eléctrico",
+     "titular": "Algorta Norte S.A.",
+     "estado": "Aprobado",
+     "fecha_presentacion": "21/08/2009",
+     "inversion_mmusd": 4.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3981859&modo=ficha"
+    },
+    {
+     "id": "4448801",
+     "nombre": "Planta desalinizadora Hornitos",
+     "titular": "Caja de Compensación Los Andes",
+     "estado": "No Admitido a Tramitación",
+     "fecha_presentacion": "23/03/2010",
+     "inversion_mmusd": 0.8,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4448801&modo=ficha"
+    },
+    {
+     "id": "4628309",
+     "nombre": "Planta Desalinizadora Hornitos",
+     "titular": "Caja de Compensación Los Andes",
+     "estado": "Aprobado",
+     "fecha_presentacion": "03/06/2010",
+     "inversion_mmusd": 0.8,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4628309&modo=ficha"
+    },
+    {
+     "id": "2130636325",
+     "nombre": "Ampliación Planta Desalinizadora de agua de mar, Central Termoeléctrica Angamos",
+     "titular": "Empresa Eléctrica Angamos S.A",
+     "estado": "Aprobado",
+     "fecha_presentacion": "23/07/2015",
+     "inversion_mmusd": 15.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130636325&modo=ficha"
+    },
+    {
+     "id": "2130634267",
+     "nombre": "Planta desalinizadora y suministro de agua industrial",
+     "titular": "Caitan SpA",
+     "estado": "Aprobado",
+     "fecha_presentacion": "31/07/2015",
+     "inversion_mmusd": 800.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130634267&modo=ficha"
+    },
+    {
+     "id": "2167503858",
+     "nombre": "Regularización de instalaciones complementarias a la operación del Proyecto Planta desalinizadora y suministro de agua industrial. Modificación de RCA 217/2017",
+     "titular": "Caitan SpA",
+     "estado": "Aprobado",
+     "fecha_presentacion": "14/01/2026",
+     "inversion_mmusd": 1.2,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167503858&modo=ficha"
+    },
+    {
+     "id": "2167925893",
+     "nombre": "Continuidad Operacional Minera El Abra y Desarrollo de Planta Concentradora con Transición Hídrica a Agua Desalada",
+     "titular": "Sociedad Contractual Minera El Abra",
+     "estado": "En Calificación",
+     "fecha_presentacion": "26/03/2026",
+     "inversion_mmusd": 7500.0003,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167925893&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
  }
 ]

@@ -7,7 +7,8 @@
 Baja los CSV de la SMA a data/cache/sma/ (una vez, ~38 MB; `--sma-dir` usa otros ya bajados) y consulta el
 buscador del SEIA (`--seia-json` reutiliza un volcado). Escribe en data/lentes/<slug>/:
 seia_proyectos.json, sma_unidades.json, proyectos.geojson (certeza ✔/≈), aire.json (SINCA), censo.json
-(INE), relaves.json (SERNAGEOMIN), resumen.json, fuentes.json
+(INE), relaves.json (SERNAGEOMIN), agua.json (DGA),
+resumen.json, fuentes.json
 y demo.json (las 3 preguntas de la demo, precalculadas).
 """
 from __future__ import annotations
@@ -22,7 +23,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.stdout.reconfigure(encoding="utf-8")
 
-from hif.lentes import censo, demo, precarga, relaves, seia, sinca, sma  # noqa: E402
+from hif.lentes import censo, demo, dga, precarga, relaves, seia, sinca, sma  # noqa: E402
 
 
 def main() -> int:
@@ -40,6 +41,10 @@ def main() -> int:
     p.add_argument("--sin-aire", action="store_true", help="no consultar SINCA")
     p.add_argument("--sin-censo", action="store_true", help="no leer el Censo 2024")
     p.add_argument("--sin-relaves", action="store_true", help="no consultar el catastro de relaves")
+    p.add_argument("--sin-agua", action="store_true", help="no leer los derechos de agua de la DGA")
+    p.add_argument("--dga-region", help="región de la planilla DGA (II, X, XIII…; por defecto según la comuna)")
+    p.add_argument("--dga-dir", type=Path, default=RAIZ / "data" / "cache" / "dga",
+                   help="carpeta para las planillas de la DGA (se bajan una vez por región)")
     p.add_argument("--censo-dir", type=Path, default=RAIZ / "data" / "cache" / "censo",
                    help="carpeta para los tabulados D1 y V1 del Censo 2024 (se bajan una vez)")
     args = p.parse_args()
@@ -88,6 +93,15 @@ def main() -> int:
     if not args.sin_relaves:
         r = precarga.escribir_relaves(destino, relaves.depositos(args.comuna, tuple(res["centroide"]), args.radio_aire))
         print(f"Relaves: {r['en_comuna']} en la comuna, {r['cercanos']} a menos de {r['radio_km']} km · {r['por_estado']}")
+    if not args.sin_agua:
+        region = args.dga_region or dga.REGIONES.get(sma.normalizar(args.comuna))
+        if region:
+            print(f"DGA: planilla región {region}…", flush=True)
+            r = precarga.escribir_agua(destino, dga.leer(dga.descargar(region, args.dga_dir), args.comuna))
+            print(f"  {r['derechos']} derechos, {r['caudal_total_l_s']} l/s · {r['por_naturaleza_l_s']} · "
+                  f"{len(r['desaladoras_seia'])} desaladoras en el SEIA")
+        else:
+            print("DGA: falta --dga-region para esta comuna")
     print("Demo (demo.json):")
     for r in demo.respuestas(destino, date.today().year):
         print(f"  {r['pregunta']}")
