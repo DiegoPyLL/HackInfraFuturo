@@ -1,11 +1,11 @@
 /* ¿Qué pasa en tu zona? · una sola pantalla sobre el globo.
-   Marca Volutus, la misma del chat «Lo que viene» (chatbot/static/estilo.css): Geist y acción #116492.
+   Marca Volutus: Geist (src/fuentes/, licencia OFL) y acción #116492.
    Superficies y movimiento según better-ui y animate (.claude/skills/): radios concéntricos, sombras en capas en vez
    de bordes de relieve, curva ease-out fuerte, nada sobre 300 ms salvo el velo del globo, y todo el movimiento
    pasa a un fundido con «reducir movimiento». */
 
-@font-face { font-family: "Geist"; src: url("../../chatbot/static/marca/Geist-Regular.otf") format("opentype"); font-weight: 100 450; font-display: swap; }
-@font-face { font-family: "Geist"; src: url("../../chatbot/static/marca/Geist-Bold.otf") format("opentype"); font-weight: 451 900; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./fuentes/Geist-Regular.otf") format("opentype"); font-weight: 100 450; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./fuentes/Geist-Bold.otf") format("opentype"); font-weight: 451 900; font-display: swap; }
 
 :root {
   color-scheme: light;

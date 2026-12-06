@@ -140,7 +140,7 @@ def test_sin_fichas_la_respuesta_queda_como_antes(tmp_path):
 
 
 def test_la_fuente_tiene_el_formato_que_lista_el_chat():
-    """chatbot/demo.py::_fuentes_lente solo muestra fuentes «Nombre (https://…)» con la URL al final."""
+    """Formato «Nombre (https://…)», con la URL al final, el que listaba el chat «Lo que viene»."""
     import re
     m = re.match(r"^(.*?)\s*\((https?://[^)\s]+)\)\s*$", snifa.FUENTE)
     assert m and m[2] == "https://snifa.sma.gob.cl/Sancionatorio"

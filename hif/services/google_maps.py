@@ -2,7 +2,7 @@
 
 `https://maps.googleapis.com`, la llave va en el parámetro `key`. Usa `GOOGLE_MAPS_API_KEY`, la llave
 de servidor: restríngela por API (Geocoding y Street View Static) y nunca la mandes al navegador.
-El mapa interactivo usa otra llave, `GOOGLE_MAPS_BROWSER_KEY`, restringida por dominio (ver chatbot/mapa.py).
+El globo 3D usa otra llave, `GOOGLE_MAPS_BROWSER_KEY`, restringida por dominio (ver hif/zona/api.py).
 
 Google responde HTTP 200 incluso cuando falla: el error viene en el campo `status` del JSON.
 Precios y cuota gratuita: https://developers.google.com/maps/billing-and-pricing/pricing
