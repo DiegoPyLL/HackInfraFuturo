@@ -54,3 +54,14 @@ def test_el_globo_usa_la_capital_precargada():
 def test_talca_no_toma_talcahuano():
     assert lentes.precarga_para("Talca")["slug"] == "talca"
     assert (lentes.precarga_para("Talcahuano") or {}).get("slug") != "talca"
+
+
+@pytest.mark.skipif(not (lentes.DATOS / "vitacura" / "resumen.json").is_file(), reason="Vitacura no está precargada")
+def test_manda_la_comuna_que_se_nombra_primero():
+    from hif.zona import clasificar
+    assert clasificar._lugar_en("Vivo en Vitacura, Santiago. ¿Qué proyectos vienen?") == "Vitacura"
+    assert clasificar._lugar_en("¿Qué se construye en Puente Alto?") == "Puente Alto"
+
+
+def test_los_data_centers_sin_lugar_siguen_en_colina():
+    assert (lentes.precarga_data_centers() or {}).get("slug") in (None, "colina")
