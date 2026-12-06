@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { comunas as pedirComunas } from "../api";
-import { centro, cuantas, type Delimitar, escalaDe, estilos, lectura, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
+import { centro, cuantas, type Delimitar, enlaceIndice, escalaDe, estilos, lectura, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
 import type { CapaComunas, ComunasMapa, FeatureComuna, IndicadorComunas, Marca, PropsComuna } from "../tipos";
 import { fechaCorta, miles } from "./comun";
 
@@ -191,6 +191,9 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
                 {indicador.tipo !== "indicador" && " · promedio de percentiles de sus indicadores (Censo 2024, CEAD, RETC, SINIM y MINSAL)"}
               </small>
               {indicador.advertencia && <small className="dato-advertencia">{indicador.advertencia}</small>}
+              <a className="enlace-indice" href={enlaceIndice(comuna)} target="_blank" rel="noreferrer">
+                ¿Cómo se calcula el puntaje? Cada paso, con datos reales →
+              </a>
             </>
           )}
         </div>

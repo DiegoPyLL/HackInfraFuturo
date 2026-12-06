@@ -31,6 +31,11 @@ export function escalaDe(ind: IndicadorComunas | undefined, oscuro: boolean): re
   return oscuro ? ESCALA.oscuro : ESCALA.claro;
 }
 
+/** Página que explica el cálculo del índice (src/indice/Indice.tsx), con la comuna de ejemplo. */
+export function enlaceIndice(comuna?: string): string {
+  return `${import.meta.env.BASE_URL}indice${comuna ? `?${new URLSearchParams({ comuna })}` : ""}`;
+}
+
 /** Cómo leer el percentil del indicador elegido. */
 export function lectura(ind: IndicadorComunas | undefined): string {
   return ind?.escala === "secuencial" ? "más alto, más cara" : "más es mejor";

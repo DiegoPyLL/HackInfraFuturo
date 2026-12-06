@@ -387,6 +387,12 @@ PATHS: dict[str, dict[str, Any]] = {
         {"description": "Audio.", "content": {"audio/mpeg": {"schema": {"type": "string", "format": "binary"}}}},
         gasto="elevenlabs", errores=(400, 502, 503),
         cuerpo=_cuerpo(_obj({"frases": _lista(_obj({"tono": _s(), "texto": _s()}))}, ["frases"])))},
+    "/api/indice/metodo": {"get": _op(
+        "Comunas y métricas", "Cómo se calcula el índice",
+        "Cada paso del índice comparativo con datos reales, la validación de cada indicador contra el ICVU 2025 y lo "
+        "necesario para cambiar los pesos en el navegador (página /indice). Sin red: lee data/comunas/.",
+        _json({"type": "object"}), errores=(),
+        parametros=[_q("comuna", _s(), "La comuna del ejemplo (por omisión, Estación Central).", ejemplo="Calbuco")])},
     "/mcp": {
         "post": _op(
             "MCP", "Servidor MCP (streamable HTTP)",
