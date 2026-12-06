@@ -255,7 +255,35 @@ def _ficha_lente(comuna: str, res: dict, leido: dict[str, str]) -> dict:
                  "dga_escasez"),
             item("Norma de ruido", "DS 38/2011 MMA: se mide en la casa del receptor, según su zona",
                  "Ley Chile", "Ministerio del Medio Ambiente", "ds38")]))
+    if red := res.get("conectividad"):  # #99: internet fija en el hogar (SUBTEL)
+        capas.append(("Conectividad", _items_conectividad(red, leido.get("subtel_internet_fija", ""))))
     return {"titulo": f"Ficha · {comuna}", "capas": [{"titulo": t, "items": i} for t, i in capas if i]}
+
+
+def _items_conectividad(red: dict, fecha: str) -> list[dict]:
+    """Conexiones de la comuna (✔), un chip por proveedor con presencia en la región (≈) y el enlace al RNC."""
+    from hif.lentes import conectividad as subtel
+    fuente, responsable = "Series de conexiones de internet fija", "SUBTEL"
+    valor = f"{_miles(red.get('residenciales'))} conexiones ({subtel.mes_texto(red['mes'])})"
+    if antes := red.get("residenciales_hace_un_ano"):
+        cambio = round(100 * (red["residenciales"] - antes) / antes)
+        valor += f" · {'+' if cambio >= 0 else ''}{cambio} % en un año"
+    if red.get("advertencia"):
+        valor += f". ⚠ {red['advertencia']}"
+    items = [{"dato": "Internet fija en el hogar", "valor": valor, "fuente": fuente, "responsable": responsable,
+              "fecha": fecha, "certeza": "✔", "advertencia": red.get("advertencia") or ""}]
+    region = red.get("region") or ""
+    donde = ("la Región Metropolitana" if region.startswith("Metropolitana") else
+             f"la región de {region}" if region else "la región")
+    for p in red.get("proveedores_region") or []:
+        if isinstance(p, dict):
+            items.append({"dato": p["empresa"], "valor": f"{p['pct_region']:.0f} % de {donde}", "fuente": fuente,
+                          "responsable": responsable, "fecha": fecha, "certeza": "≈", "chip": True,
+                          "advertencia": f"Tecnologías en la región: {', '.join(p.get('tecnologias') or [])}."})
+    items.append({"dato": "Proveedores en tu dirección", "valor": "Los de arriba están en la región, no "
+                  "necesariamente en tu calle.", "enlace": "Consulta tu dirección en SUBTEL", "url": subtel.RNC,
+                  "fuente": "Registro Nacional de Conectividad", "responsable": responsable, "fecha": ""})
+    return items
 
 
 def _ficha_mejillones(res: dict, leido: dict[str, str]) -> dict:  # nombre anterior
