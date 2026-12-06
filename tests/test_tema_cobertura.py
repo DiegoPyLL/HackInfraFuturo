@@ -156,7 +156,7 @@ def test_script_filtra_por_caja_antes_de_recortar():
     assert pc.se_tocan((0, 0, 2, 2), (1, 1, 3, 3)) and not pc.se_tocan((0, 0, 1, 1), (2, 2, 3, 3))
     assert pc.servicio("WOM", "4G").endswith("/Wom_4G/MapServer")
     assert pc.redondear({"coordinates": [[-70.1234567, -33.7654321]]}) == {"coordinates": [[-70.12346, -33.76543]]}
-    assert set(pc.CUT) == set(LENTES)
+    assert set(LENTES) <= set(pc.CUT)  # más las capitales regionales (hif/lentes/capitales.py)
 
 
 def test_script_recorta_a_la_comuna():

@@ -11,6 +11,7 @@ import math
 import re
 from pathlib import Path
 
+from hif.lentes.capitales import CAPITALES
 from hif.zona.lentes import es_data_center
 
 AVISO = "Modo demo: respuesta de ejemplo para probar la interfaz. Los datos de la ficha son ilustrativos."
@@ -190,6 +191,21 @@ LENTES_DEMO = {
                 "sea": "Servicio de Evaluación Ambiental, Región de Los Lagos",
                 "seremi": "Ministerio del Medio Ambiente, Seremi de Los Lagos"},
 }
+# Capitales regionales precargadas (scripts/precargar_capitales.py): responden igual que las lentes de la demo.
+# Se nombran con palabra completa: «Talca» no debe tomar «Talcahuano».
+CAPITALES_DEMO: dict[str, re.Pattern] = {}
+for _slug, _c in CAPITALES.items():
+    if not (LENTES / _slug / "resumen.json").is_file():
+        continue
+    _region = "Región Metropolitana" if _c["region"] == "Metropolitana" else f"Región de {_c['region']}"
+    _seremi = "Seremi Metropolitana" if _c["region"] == "Metropolitana" else f"Seremi de {_c['region']}"
+    _nombres = {_c["comuna"].lower(), _c["comuna"].lower().translate(str.maketrans("áéíóúñ", "aeioun"))}
+    if _slug == "coyhaique":
+        _nombres.add("coihaique")
+    LENTES_DEMO[_slug] = {"comuna": _c["comuna"], "claves": tuple(sorted(_nombres)),
+                          "sea": f"Servicio de Evaluación Ambiental, {_region}",
+                          "seremi": f"Ministerio del Medio Ambiente, {_seremi}"}
+    CAPITALES_DEMO[_slug] = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(_nombres))) + r")\b")
 CLAVES_MEJILLONES = LENTES_DEMO["mejillones"]["claves"]
 SUGERENCIAS_MEJILLONES = _sugerencias("Mejillones")
 SUGERENCIAS_ESTACION_CENTRAL = _sugerencias("Estación Central")
@@ -434,8 +450,11 @@ def _responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
     if any(p in q for p in LENTES_DEMO["colina"]["claves"]) or es_data_center(q):  # data centers (#79)
         return _lente("colina", q)
     legal = any(p in q for p in ("construir", "edificio", "pisos", "terreno"))
-    if not legal and any(p in q for p in LENTES_DEMO["estacion-central"]["claves"]):
+    en_estacion_central = any(p in q for p in LENTES_DEMO["estacion-central"]["claves"])
+    if not legal and en_estacion_central:
         return _lente("estacion-central", q)
+    if not en_estacion_central and (capital := next((s for s, r in CAPITALES_DEMO.items() if r.search(q)), None)):
+        return _lente(capital, q)
     if legal:
         return _estacion_central_legal(base)
     if lente == "calbuco":

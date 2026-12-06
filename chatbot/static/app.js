@@ -125,6 +125,11 @@ const CASOS = { ciudad: "Ciudad", industria: "Industria y minería", mar: "Mar y
 
 function marcarLente(slug) {
   botonesLente?.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lente === slug)));
+  const capitales = botonesLente?.querySelector("select");
+  if (capitales) {
+    capitales.value = [...capitales.options].some((o) => o.value === slug) ? slug : "";
+    capitales.classList.toggle("activa", Boolean(capitales.value));
+  }
 }
 
 function mostrarEnMapa(mapa, { enfocar = false } = {}) {
@@ -144,12 +149,26 @@ function mostrarEnMapa(mapa, { enfocar = false } = {}) {
   if (!botonesLente || !window.ChileMapa) return;
   const cfg = await window.ChileMapa.config();
   const lentes = cfg.lentes || {};
-  for (const [slug, l] of Object.entries(lentes)) {
+  // Las capitales regionales (grupo "capital", scripts/precargar_capitales.py) van en una lista: son muchas para botones.
+  const capitales = Object.entries(lentes).filter(([, l]) => l.grupo === "capital");
+  for (const [slug, l] of Object.entries(lentes).filter(([, l]) => l.grupo !== "capital")) {
     botonesLente.append(el("button", {
       type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
       // Elegir un lugar en el mapa también decide la lente de la próxima pregunta que no nombre la comuna.
       onclick: () => { ultimaLente = slug; mostrarEnMapa({ lente: slug, etiqueta: l.titulo }); },
     }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
+  }
+  if (capitales.length) {
+    botonesLente.append(el("select", {
+      class: "lente-capitales", "aria-label": "Capitales regionales",
+      onchange: (e) => {
+        const slug = e.target.value;
+        if (!slug) return;
+        ultimaLente = slug;
+        mostrarEnMapa({ lente: slug, etiqueta: lentes[slug].titulo });
+      },
+    }, el("option", { value: "", text: "Capitales regionales…" }),
+    ...capitales.map(([slug, l]) => el("option", { value: slug, text: l.titulo }))));
   }
   // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
   const pedida = new URLSearchParams(location.search).get("lente");
