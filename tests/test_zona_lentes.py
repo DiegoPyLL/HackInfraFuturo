@@ -10,7 +10,17 @@ import pytest
 import httpx
 
 from hif.zona import afectacion, clasificar, contrato, herramientas, investigar, lentes, llm, plan, recolectar, temas
+from hif.lentes.capitales import PRECARGAS
 from hif.zona.tipos import Dato, Lugar
+
+
+@pytest.fixture(autouse=True)
+def solo_las_lentes_de_la_demo(monkeypatch):
+    """Estas pruebas usan lugares sin precarga (Punta Arenas, Buin, Puente Alto). Las capitales y el Gran Santiago
+    (hif/lentes/capitales.py) también viven en data/lentes/ y cubren esos lugares, así que aquí se dejan solo las cuatro
+    lentes de la demo; que el globo descubra las nuevas lo prueba tests/test_capitales.py."""
+    todas = lentes.precargas()
+    monkeypatch.setattr(lentes, "precargas", lambda: {s: p for s, p in todas.items() if s not in PRECARGAS})
 
 HOY = date(2026, 12, 5)
 MEJILLONES = (-23.0910, -70.4114)
