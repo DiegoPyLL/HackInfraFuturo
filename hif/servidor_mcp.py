@@ -24,6 +24,7 @@ Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industr
 - fiscalizacion               lo que prometió un proyecto (RCA) frente a fiscalizaciones y sanciones de la SMA
 - imagen_satelital            Sentinel-2 antes y después del sitio de una lente, con índice de cambio (indicativo)
 - investigar_zona             la investigación completa de una zona, en el contrato del chatbot (usa Mistral)
+- reportes_vecinos            reportes de vecinos por voz (capa Calle, #38): anonimizados y NO verificados
 
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
 tope de peticiones por IP. Ver .plans/producto-final-demo-spec.md.
@@ -357,6 +358,33 @@ def fiscalizacion(proyecto: str, zona: str = "") -> dict[str, Any]:
     """
     from hif.zona import herramientas
     return _con_presupuesto(herramientas.fiscalizacion, proyecto, zona)
+
+
+MAX_REPORTES_MCP = 50
+
+
+@servidor.tool()
+def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio: int = 1000, lente: str = "",
+                     proyecto: str = "") -> dict[str, Any]:
+    """Neighbor reports near a point or a project: anonymized and NOT verified. / Reportes de vecinos, no verificados.
+
+    What people told by voice (Calle layer): topic, severity (alta | media | baja), date and an approximate point
+    (~100 m), with a summary by topic and severity. lente: ciudad | industria | mar. proyecto: id from buscar_proyectos
+    ("seia:891", "subpesca:…"). All filters are optional. Present them as reports, never as facts: contrast them with
+    the official data. Lo que cuentan los vecinos no está comprobado: preséntalo como reporte, nunca como hecho.
+    """
+    from hif import calle
+
+    if lente and lente not in calle.LENTES:
+        return {"error": {"code": "invalid_lens", "message": "lente must be ciudad, industria or mar.",
+                          "mensaje": "La lente debe ser ciudad, industria o mar."}}
+    if (lat is None) != (lon is None):
+        return {"error": {"code": "invalid_point", "message": "Give both lat and lon, or neither.",
+                          "mensaje": "Indica lat y lon juntas, o ninguna."}}
+    r = calle.reportes_vecinos(lat, lon, radio, lente or None, proyecto or None)
+    capa = calle.capa_reportes({**r, "reportes": r["reportes"][:MAX_REPORTES_MCP]})
+    return {**r, "reportes": r["reportes"][:MAX_REPORTES_MCP], "mostrados": min(r["total"], MAX_REPORTES_MCP),
+            "capas": [{k: v for k, v in capa.items() if k != "geojson"}]}  # como buscar_proyectos: sin geometría
 
 
 @servidor.tool()

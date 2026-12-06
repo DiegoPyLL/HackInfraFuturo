@@ -14,6 +14,7 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/imagen_satelital?zona=Calbuco      (o ?proyecto=seia:2131976603)
     GET /api/cielo/calbuco/antes.png                         (miniaturas de la capa Cielo, #39)
     GET /api/herramientas/afectacion?lente=industria&zona=Mejillones
+    GET /api/herramientas/reportes?lente=mar&zona=Calbuco      (reportes de vecinos, no verificados: capa Calle)
     GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
 
 Solo escucha en 127.0.0.1: es para uso local.
@@ -163,6 +164,22 @@ async def fiscalizacion_ruta(request: Request) -> JSONResponse:
     return JSONResponse(herramientas.fiscalizacion(proyecto, request.query_params.get("zona", "")))
 
 
+async def reportes_ruta(request: Request) -> JSONResponse:
+    """Reportes de vecinos (capa Calle, #38): resumen, lista y la capa GeoJSON del mapa. No verificados."""
+    from hif import calle
+
+    lente = request.query_params.get("lente") or None
+    if lente is not None and lente not in calle.LENTES:
+        return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
+    lat, lon = _numero(request, "lat"), _numero(request, "lon")
+    zona = request.query_params.get("zona", "")
+    if (lat is None or lon is None) and zona and (p := lentes.precarga_para(zona)):
+        lat, lon = p["centroide"]
+    r = await run_in_threadpool(calle.reportes_vecinos, lat, lon, _numero(request, "radio") or calle.RADIO_M, lente,
+                                request.query_params.get("proyecto") or None)
+    return JSONResponse({**r, "capa": calle.capa_reportes(r)})
+
+
 async def imagen_satelital_ruta(request: Request) -> JSONResponse:
     proyecto, zona = request.query_params.get("proyecto", "").strip(), request.query_params.get("zona", "").strip()
     if not (proyecto or zona):
@@ -188,6 +205,7 @@ app = Starlette(routes=[
     Route("/api/herramientas/imagen_satelital", imagen_satelital_ruta),
     Route("/api/cielo/{lugar}/{archivo}", cielo_imagen),
     Route("/api/herramientas/afectacion", afectacion_ruta),
+    Route("/api/herramientas/reportes", reportes_ruta),
     Route("/api/mapa/config", mapa_config),
 ])
 
