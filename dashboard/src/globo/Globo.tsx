@@ -16,7 +16,7 @@ import type {
   Afectacion, CapaComunas, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, PropsComuna,
   Proyectos,
 } from "../tipos";
-import { configurarControles, duracion } from "./camara";
+import { configurarControles, duracion, volarAEsfera } from "./camara";
 import { colorNorma, principal } from "./colores";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
@@ -443,10 +443,8 @@ export default function Globo(props: Props) {
       if (!pos.length) return;
       const esfera = BoundingSphere.fromPoints(pos);
       const hacia = (vientoDe(afectacion, afectacion.viento?.ahora ?? 0).dir + 180) % 360;
-      encuadrar("Encuadrar la pluma", () => viewer.camera.flyToBoundingSphere(esfera, {
-        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-35),
-                                      Math.max(esfera.radius * 2.2, 8000)), duration: duracion(2.5),
-      }));
+      encuadrar("Encuadrar la pluma", () => volarAEsfera(viewer, esfera, CMath.toRadians(hacia - 90), CMath.toRadians(-35),
+                                                          Math.max(esfera.radius * 2.2, 8000), 2.5));
     })();
     return () => {
       vivo = false;
