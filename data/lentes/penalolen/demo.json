@@ -1,0 +1,1670 @@
+[
+ {
+  "pregunta": "Vivo en Peñalolén. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Peñalolén tiene 236.478 habitantes (Censo 2024). En Peñalolén el SEIA registra 208 proyectos desde 1993: 112 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): Conjunto Habitacional DS49 Álvaro Casanova (Municipalidad de Peñalolen, DIA, US$ 80 millones).",
+  "en_calificacion": [
+   {
+    "id": "2168084532",
+    "nombre": "Conjunto Habitacional DS49 Álvaro Casanova",
+    "titular": "Municipalidad de Peñalolen",
+    "presentacion": "DIA",
+    "inversion_mmusd": 79.8037,
+    "fecha_presentacion": "02/06/2026",
+    "tipologia_descripcion": "Que se emplacen en una superficie igual o superior a siete hectáreas (7 ha) o consulten la construcción de trescientas (300) o más viviendas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168084532&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 89 instalaciones en Peñalolén: 49 fiscalizaciones y 20 procedimientos sancionatorios en 20 instalaciones. Abiertos hoy: Complejo Arqviva Peñalolén (D-302-2025, con un programa de cumplimiento en ejecución); Condominio Refugio Quilin - Peñalolén (D-010-2025, en curso); Construcción Edificio Vista Valle (D-055-2020, con un programa de cumplimiento en ejecución); Corporación Municipal De Deportes Y Recreación - Peñalolen (D-072-2026, con un programa de cumplimiento en ejecución); Padel House Las Pircas - Peñalolen (D-181-2025, con un programa de cumplimiento en ejecución); Universidad Adolfo Ibañez - Peñalolen (A-001-2022, con un programa de cumplimiento en ejecución). Terminados: 10 con sanción; 3 con un programa de cumplimiento cumplido, sin multa; 1 con absolución. Multas registradas en SNIFA: 570,9 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 27 hechos (1 gravísimo, 5 graves y 21 leves); 7 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Universidad Adolfo Ibañez - Peñalolen (A-001-2022, gravísimo): «No presentar antecedentes para la calificación como fuente emisora y obtención de una Resolución de Programa de Monitoreo respecto de las PTAS del recinto universitario, por cuanto las aguas tratadas son destinadas para infiltración a través de drenes».\n• Parque Cousiño Macul, Loteo S1 Y S2, Peñalolén (D-006-2022, grave, incumple la RCA 311/2017, multa de 244 UTA, pagada): «Deficiente manejo de residuos sólidos: (i) No realiza registros permanentes que acredite la disposición final en lugar autorizado,; y (ii) Disposición en sitio no autorizado».\nLos otros 18 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PARQUE COUSIÑO MACUL, LOTEO S1 Y S2, PEÑALOLÉN",
+    "id_sma": "15383",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Proyecto Inmobiliario",
+    "lat": -33.4590774,
+    "lon": -70.6990045,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15383",
+    "multa_total_uta": 297.7,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 311-2017-XIII",
+      "id_seia": "2131316792",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131316792"
+     },
+     {
+      "descripcion": "RCA 202213001142-2022-XIII",
+      "id_seia": "2152461421",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2152461421"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Loteo con Construcción Simultánea - Lotes S1 y S2",
+      "id_seia": "2131316792",
+      "estado": "Aprobado",
+      "titular": "Crillon S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131316792&modo=ficha"
+     },
+     {
+      "nombre": "Parque Los Encinos - Viviendas de Integración Social",
+      "id_seia": "2152461421",
+      "estado": "Aprobado",
+      "titular": "Consorcio Parque Los Encinos SpA.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2152461421&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-006-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "11-01-2022",
+      "pdc": "No",
+      "multa_uta": 297.7,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2782",
+      "titular": "CRILLON S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Deficiente manejo de residuos sólidos: (i) No realiza registros permanentes que acredite la disposición final en lugar autorizado,; y (ii) Disposición en sitio no autorizado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "311/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131316792"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 244.0
+       },
+       {
+        "hecho": "No implementar una bodega de residuos peligrosos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "311/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131316792"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.7
+       },
+       {
+        "hecho": "Deficientes medidas de control y mitigación de ruidos: (i) Barrera acústica se implementó de forma discontinua y no de manera hermética; y (ii) Pantalla acústica del taller de enfierradora no cumple con las características necesarias para la eficacia de la medida.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "311/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131316792"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 37.0
+       },
+       {
+        "hecho": "Informes de Monitoreo semestrales de ruido (octubre de 2018 y julio de 2019) no satisfacen los presupuestos para tenerlos por válidos:\n• Su elaboración no estuvo a cargo de una ETFA.\n• No se acreditaron los certificados de calibración del instrumental de medición.\n• Informe N°2018_0227_Oct_v06, no cumple con la metodología de presentación del informe, ya que no presenta reporte técnico de las mediciones realizadas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "311/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131316792"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.5
+       },
+       {
+        "hecho": "Implementar acceso a las faenas por Av. Los Cerezos, durante la fase de construcción.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "311/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131316792"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.5
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-01-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100049429"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-01-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800090745"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación tercero Res. Ex. 2249/2026",
+       "tipo": "Otros",
+       "fecha": "2026-09-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098414"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "METRO S.A. LINEA 4",
+    "id_sma": "7864",
+    "categoria": "Infraestructura de Transporte",
+    "subcategoria": "Metro",
+    "lat": -33.488108,
+    "lon": -70.580222,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7864",
+    "multa_total_uta": 124.4,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 446-2002-XIII",
+      "id_seia": "5373",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5373"
+     },
+     {
+      "descripcion": "RCA 722-2002-XIII",
+      "id_seia": "5951",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5951"
+     },
+     {
+      "descripcion": "RCA 693-2002-XIII",
+      "id_seia": "5990",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5990"
+     },
+     {
+      "descripcion": "RCA 146-2003-XIII",
+      "id_seia": "6047",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6047"
+     },
+     {
+      "descripcion": "RCA 184-2003-XIII",
+      "id_seia": "6048",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6048"
+     },
+     {
+      "descripcion": "RCA 160-2003-XIII",
+      "id_seia": "6054",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6054"
+     },
+     {
+      "descripcion": "RCA 118-2003-XIII",
+      "id_seia": "6107",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6107"
+     },
+     {
+      "descripcion": "RCA 249-2003-XIII",
+      "id_seia": "6109",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6109"
+     },
+     {
+      "descripcion": "RCA 226-2009-XIII",
+      "id_seia": "2905978",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2905978"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Construcción Obras Previas y Piques Tramo Tobalaba - Rotonda Grecia Línea 4",
+      "id_seia": "5990",
+      "estado": "Aprobado",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5990&modo=ficha"
+     },
+     {
+      "nombre": "Cocheras Intermedias. Tramo Rotonda Grecia-Vicuña Mackenna",
+      "id_seia": "6048",
+      "estado": "Aprobado",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6048&modo=ficha"
+     },
+     {
+      "nombre": "Estaciones y Túneles Interestaciones Tramo Tobalaba-Rotonda Grecia",
+      "id_seia": "6107",
+      "estado": "Aprobado",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6107&modo=ficha"
+     },
+     {
+      "nombre": "Estaciones e Interestaciones Tramo Rotonda Grecia-Vicuña Mackenna",
+      "id_seia": "6109",
+      "estado": "Aprobado",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6109&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-009-2014",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "11-06-2014",
+      "pdc": "No",
+      "multa_uta": 124.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1140",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La superación del límite de nivel de presión sonora fijado para la zona II en horario nocturno",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "184/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6048"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 124.4
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-06-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100005112"
+      },
+      "resolucion": {
+       "nombre": "Resolución sanción",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2014-11-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800005972"
+      },
+      "ultimo_documento": {
+       "nombre": "Resuelve reposición",
+       "tipo": "Resolución Reposición",
+       "fecha": "2015-02-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061900010171"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CONSTRUCCIÓN CENTRO COMERCIAL ALTOS DEL PARQUE",
+    "id_sma": "16113",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.49763130000001,
+    "lon": -70.5546726,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16113",
+    "multa_total_uta": 85.0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-016-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "28-01-2021",
+      "pdc": "No",
+      "multa_uta": 85.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2433",
+      "titular": "EMPRESA CONSTRUCTORA TECSA S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 16 de noviembre y 07 de diciembre del año 2018, de Niveles de Presión Sonora Corregidos (NPC) de 65 dB(A) y 69 dB(A) respectivamente, ambas efectuadas en horario diurno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 85.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos Empresa Constructora TECSA S.A.",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-01-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041102"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°2268 SMA 2021",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-10-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800047235"
+      },
+      "ultimo_documento": {
+       "nombre": "RESOL 1375 SMA 2022",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2022-08-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700053718"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CLÍNICA DENTAL RED SALUD - PEÑALOLEN",
+    "id_sma": "21064",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de salud humana",
+    "lat": -33.47622,
+    "lon": -70.54372,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21064",
+    "multa_total_uta": 36.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-127-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-06-2024",
+      "pdc": "No",
+      "multa_uta": 36.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3700",
+      "titular": "MEGASALUD S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 11 de mayo de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 60 dB(A) medición efectuada en horario nocturno, en condición interna, con ventana abierta y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 36.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-06-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100072090"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-03-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800081510"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 2447/2026",
+       "tipo": "Notificación Resolución Reposición",
+       "fecha": "2026-09-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063600098206"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TERRAPLUS FAMILY TOWNHOUSES",
+    "id_sma": "15715",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Proyecto Inmobiliario",
+    "lat": -33.4975323,
+    "lon": -70.53627770000003,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15715",
+    "multa_total_uta": 11.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-087-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "17-03-2021",
+      "pdc": "No",
+      "multa_uta": 11.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2530",
+      "titular": "CONSTRUCTORA GESTION UNO SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 21 de marzo de 2018, de Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), medición efectuada en horario diurno, en condición externa, y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 9.4
+       },
+       {
+        "hecho": "No cumplir con el requerimiento de información de esta Superintendencia, en los siguientes términos:\nEl titular no presenta la documentación requerida por esta Superintendencia en el plazo establecido.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.4
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos Constructora Gestión Uno SpA",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-03-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100042493"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°2527 SMA 2021",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-11-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800048438"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación RS al titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2021-12-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500048944"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SUPERMERCADO 10",
+    "id_sma": "2899",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.506269,
+    "lon": -70.57961,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2899",
+    "multa_total_uta": 8.0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-024-2013",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "21-11-2013",
+      "pdc": "No",
+      "multa_uta": 8.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/63",
+      "titular": "SUPER 10 S.A",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Superación límite establecido en DS 146/97 sobre emisión de presión sonora",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "146/1997",
+          "link": "http://bcn.cl/4tk5"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 8.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Ord. UIPS N° 957 - SMA a Super 10 S.A.",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-11-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100002467"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2014-02-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800003621"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Exenta 932 de 2015 Acredita pago de multa",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2015-10-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700010704"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PÁDEL POINT PARQUE PUYEHUE SUR PEÑALOLÉN",
+    "id_sma": "22414",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.490298,
+    "lon": -70.543799,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22414",
+    "multa_total_uta": 5.5,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-251-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "25-10-2024",
+      "pdc": "No",
+      "multa_uta": 5.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3869",
+      "titular": "PADEL POINT SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 17 de marzo y 28 de abril, ambas de 2023, de Niveles de Presión Sonora Corregidos (NPC) de 47 dB(A) y 54 dB(A) respectivamente, todas las mediciones efectuadas en horario nocturno, en condición externa la primera y en condición interna, con ventana abierta, la segunda; ambas en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.5
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-10-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100075979"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-07-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800085334"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación interesado RAP",
+       "tipo": "Otros",
+       "fecha": "2026-06-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200095007"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "GIMNASIO JARDÍN DE LA FORESTA",
+    "id_sma": "14529",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.5027056,
+    "lon": -70.56033379999997,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14529",
+    "multa_total_uta": 2.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-188-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "27-11-2019",
+      "pdc": "No",
+      "multa_uta": 2.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2083",
+      "titular": "CRISTIAN PEREZ PALACIOS E.I.R.L.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 21 de junio de 2017, de un Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), medición efectuada en horario Nocturno (21:00 a 07:00), en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.95
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-11-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032500"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-07-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800039005"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Sancionatoria a Terceros",
+       "tipo": "Otros",
+       "fecha": "2020-07-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200039007"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRO COMERCIAL PORTAL MAYOR",
+    "id_sma": "17128",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.475542,
+    "lon": -70.544817,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17128",
+    "multa_total_uta": 1.3,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-045-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "25-03-2022",
+      "pdc": "No",
+      "multa_uta": 1.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2855",
+      "titular": "INMOBILIARIA LAGO TRANCURA LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 18 de julio de 2019, de un Nivel de Presión Sonora Corregidos (NPC) de 51 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.3
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-03-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100051057"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-01-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800057332"
+      },
+      "ultimo_documento": {
+       "nombre": "Acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2023-08-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700063958"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRO RELIGIOSOPASAJE LA TOMA 10072",
+    "id_sma": "13291",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -33.4815295,
+    "lon": -70.5289296,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13291",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-060-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "21-10-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1285",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Obtención de un NPC de 67 dBA en horario diurno, con fecha 1 de marzo de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-10-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010583"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 766 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-06-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700030453"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 766",
+       "tipo": "Otros",
+       "fecha": "2019-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200030454"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "COMPLEJO ARQVIVA PEÑALOLÉN",
+    "id_sma": "24072",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.481792,
+    "lon": -70.550291,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24072",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-302-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "21-11-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4364",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 4 de diciembre de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 55dB(A), medición efectuada en horario nocturno, en condición interna, con ventana abierta, y en un receptor\nsensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100088926"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesado por correo electrónico",
+       "tipo": "Otros",
+       "fecha": "2026-03-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092428"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "COMPLEJO DEPORTIVO ORIENTALES",
+    "id_sma": "15872",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.4719116,
+    "lon": -70.5627854,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15872",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-096-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "16-08-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1976",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 19 de junio de 2018, de Nivel de Presión Sonora Corregido (NPC) de 57 dB(A), en horario nocturno, en condición interna con ventana abierta; medido en un receptor sensible, ubicado en Zona III",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-08-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100030922"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1668 de 2021 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2021-07-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700045683"
+      },
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N° 1668 de 2021 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2021-07-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700045683"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CONDOMINIO REFUGIO QUILIN - PEÑALOLÉN",
+    "id_sma": "22932",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Proyecto Inmobiliario",
+    "lat": -33.494068,
+    "lon": -70.582867,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22932",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-010-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "16-01-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3993",
+      "titular": "EMPRESA CONSTRUCTORA DLP S.A",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 15 de febrero de 2024, de Niveles de Presión Sonora Corregido (NPC) de 66 dB(A) y 71 dB(A) respectivamente, ambas mediciones efectuadas en horario diurno, en condición interna, con ventana abierta la primera, y en condición externa la segunda, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-01-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100079300"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación RE3 titular Redacted",
+       "tipo": "Otros",
+       "fecha": "2026-12-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200101187"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CONSTRUCCIÓN EDIFICIO VISTA VALLE",
+    "id_sma": "15954",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Edificio Habitacional",
+    "lat": -33.4990825,
+    "lon": -70.53688829999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15954",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-055-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "24-04-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2188",
+      "titular": "CONSTRUCTORA K Y P LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 20 y 26 de marzo; y, 21 de agosto, todas del año 2019, de Niveles de Presión Sonora Corregidos (NPC) de 67 dB(A), 74 dB(A) y 67 dB(A), respectivamente, todas las mediciones efectuadas en horario diurno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos Edificio Vista Valle",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-04-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100035501"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación por correo electrónico a la titular Res. Ex. 3",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2021-01-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000040756"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CORPORACIÓN MUNICIPAL DE DEPORTES Y RECREACIÓN - PEÑALOLEN",
+    "id_sma": "23475",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.478406,
+    "lon": -70.542186,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23475",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-072-2026",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "30-04-2026",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4495",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 28 de agosto de 2024, de\nun Nivel de Presión Sonora Corregidos (NPC)\nde 63 dB(A), medición efectuada en horario\ndiurno, en condición externa, y en un receptor\nsensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-04-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100093801"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesados",
+       "tipo": "Otros",
+       "fecha": "2026-09-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098148"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "DOÑA CARNE - CENTRO COMERCIAL EL FARO",
+    "id_sma": "18723",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -33.47576480608121,
+    "lon": -70.5447612791763,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18723",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-230-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "28-09-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3445",
+      "titular": "COMERCIALIZADORA EL MIRADOR S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 17 de agosto de 2021, de Niveles de Presión Sonora Corregidos (NPC) de 61 dB(A) y 53 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-09-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100065028"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1987/2026 resuelve ejecución de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-07-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700096080"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por correo electrónico a interesados Res. Ex. N° 1987/2026",
+       "tipo": "Otros",
+       "fecha": "2026-07-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200096145"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PADEL HOUSE LAS PIRCAS - PEÑALOLEN",
+    "id_sma": "23969",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.501001,
+    "lon": -70.537786,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23969",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-181-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "18-07-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4191",
+      "titular": "ULTIMATE SPORTECHA S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 09 de abril de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 59 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-07-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100084907"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N°2",
+       "tipo": "Otros",
+       "fecha": "2025-12-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200091203"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PROYECTO INMOBILIARIO PEÑALOLEN",
+    "id_sma": "11524",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Proyecto Inmobiliario",
+    "lat": -33.482382,
+    "lon": -70.5241553217803,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11524",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-041-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Absolución",
+      "inicio": "19-07-2016",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1405",
+      "titular": "INMOBILIARIA MACUL S.A.",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "Fraccionar los proyectos inmobiliarios de los lotes 4H1, 4H2 y 4R, por parte de Inmobiliaria Macul S.A, que en conjunto suman 13,8 hectáreas.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "n) El incumplimiento cualquiera de toda otra norma de carácter ambiental que no tenga establecida una sanción específica",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-07-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100013553"
+      },
+      "resolucion": {
+       "nombre": "Resolución Exenta N°1432.Dicta nueva resolución sancionatoria en cumplimiento de sentencia",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-08-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800053939"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación a interesado",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2022-09-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400054098"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RESTAURANT NAZCA MISTIK",
+    "id_sma": "18772",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -33.47575471631212,
+    "lon": -70.54484067096523,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18772",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-172-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "28-07-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3383",
+      "titular": "GASTRONOMICA HERMANOS PEREZ CORONEL RPC SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 17 de agosto de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), en medición homologada a horario nocturno, en condición externa, en un receptor sensible ubicado en Zona III",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-07-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100062899"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-05-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800070963"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 701",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2024-05-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500071400"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "UNIVERSIDAD ADOLFO IBAÑEZ - PEÑALOLEN",
+    "id_sma": "9986",
+    "categoria": "Equipamiento",
+    "subcategoria": "Establecimiento educacional",
+    "lat": -33.48687733333333,
+    "lon": -70.51772366666667,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9986",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [
+     {
+      "descripcion": "RCA 318-2011-XIII",
+      "id_seia": "5139657",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5139657"
+     },
+     {
+      "descripcion": "RCA 305-2001-XIII",
+      "id_seia": "3633",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3633"
+     },
+     {
+      "descripcion": "RCA 393-2004-XIII",
+      "id_seia": "283984",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=283984"
+     },
+     {
+      "descripcion": "RCA 256-2019-XIII",
+      "id_seia": "2141599737",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2141599737"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Universidad Adolfo Ibañez",
+      "id_seia": "3633",
+      "estado": "Aprobado",
+      "titular": "Universidad Adolfo Ibañez",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3633&modo=ficha"
+     },
+     {
+      "nombre": "Campus de post grado Universidad Adolfo Ibáñez",
+      "id_seia": "283984",
+      "estado": "Aprobado",
+      "titular": "Universidad Adolfo Ibañez",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=283984&modo=ficha"
+     },
+     {
+      "nombre": "Edificios Talleres Universidad Adolfo Ibáñez",
+      "id_seia": "5139657",
+      "estado": "Aprobado",
+      "titular": "Universidad Adolfo Ibañez",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5139657&modo=ficha"
+     },
+     {
+      "nombre": "Nuevo Edificio Biblioteca Universidad Adolfo Ibañez",
+      "id_seia": "2141599737",
+      "estado": "Aprobado",
+      "titular": "Universidad Adolfo Ibañez",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2141599737&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "A-001-2022",
+      "tipo": "Autodenuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "02-02-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2809",
+      "titular": "FUNDACION ADOLFO IBAÑEZ",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "El titular ha ejecutado la corta de especies nativas e intervenciones prediales adicionales no autorizadas al interior de un Área de Preservación Ecológica de acuerdo al PRMS, lo que se expresa en:\n1.1. Corta de especies nativas arbustivas, sin contar previamente con autorización sectorial, de acuerdo a lo requerido en el PAS 153.\n1.2. Modificación del área de instalación de faena y ensanchamiento y apertura de una nueva huella de acceso.\n1.3. Modificación del área de construcción de los estacionamientos.\n1.4. Intervención adicional superficial por construcción de la nueva biblioteca.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "256/2019",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2141599737"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No reportar a la Superintendencia del Medio Ambiente, en el Sistema de Seguimiento Ambiental, los monitoreos semestrales de la calidad del agua tratada en las PTAS, de acuerdo al D.S. Nº 46/2003, desde el año 2013 a la fecha.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No presentar antecedentes para la calificación como fuente emisora y obtención de una Resolución de Programa de Monitoreo respecto de las PTAS del recinto universitario, por cuanto las aguas tratadas son destinadas para infiltración a través de drenes.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-02-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100049849"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 7",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2023-10-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000065605"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Peñalolén. La más cercana es La Florida (Acreditada), a 4.8 km. Promedio del último año con norma de referencia: SO₂ 3.0 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en La Florida (Acreditada); NO₂ 19.99 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en La Florida (Acreditada); MP10 48.91 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en La Florida (Acreditada); MP2,5 21.84 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en La Florida (Acreditada). Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "La Florida (Acreditada)",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 4.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D12",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-05-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.0,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.75,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.99,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.54,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.0,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.65,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-05-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 48.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.84,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 21
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 10 derechos de agua concedidos en Peñalolén, por 62,4 l/s en total (subterránea: 57,8 l/s, superficial y corriente: 4,6 l/s). Quienes más tienen: Emp. Agua Potable Qda. De Macul S.A. (37,8 l/s); Carlos Arturo Cousiño Valdes Y Otros (6,0 l/s); Sociedad Inmobiliaria Tierra Fertil S.A. (5,6 l/s). Por uso: riego 7,0 l/s; bebida/uso domestico/saneamiento 5,6 l/s.",
+  "agua": {
+   "derechos": 10,
+   "caudal_total_l_s": 62.4,
+   "por_tipo_l_s": {
+    "Consuntivo": 62.4
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 57.8,
+    "Superficial y Corriente": 4.6
+   },
+   "por_uso_l_s": {
+    "sin informar": 49.8,
+    "Riego": 7.0,
+    "Bebida/Uso Domestico/Saneamiento": 5.6
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMP. AGUA POTABLE QDA. DE MACUL S.A.",
+     "caudal_l_s": 37.8
+    },
+    {
+     "titular": "CARLOS ARTURO COUSIÑO VALDES Y OTROS",
+     "caudal_l_s": 6.0
+    },
+    {
+     "titular": "SOCIEDAD INMOBILIARIA TIERRA FERTIL S.A.",
+     "caudal_l_s": 5.6
+    },
+    {
+     "titular": "DIVISION DE BIENESTAR",
+     "caudal_l_s": 4.5
+    },
+    {
+     "titular": "INVERSIONES LO ABARCA S.A.",
+     "caudal_l_s": 3.0
+    },
+    {
+     "titular": "INM MACUL S.A.",
+     "caudal_l_s": 2.9
+    },
+    {
+     "titular": "INVERSIONES ELEUTERA S.A.",
+     "caudal_l_s": 2.5
+    },
+    {
+     "titular": "GLORIA DEL CARMEN NUÑEZ CONTRERAS",
+     "caudal_l_s": 0.1
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

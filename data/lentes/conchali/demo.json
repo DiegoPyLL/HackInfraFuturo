@@ -1,0 +1,892 @@
+[
+ {
+  "pregunta": "Vivo en Conchalí. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Conchalí tiene 121.587 habitantes (Censo 2024). En Conchalí el SEIA registra 221 proyectos desde 1993: 92 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 3.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 38 instalaciones en Conchalí: 38 fiscalizaciones y 5 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Metro S.A. Linea 3 (D-025-2023, en curso). Terminados: 3 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 1.130,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 12 hechos (6 graves y 6 leves); 9 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Metro S.A. Linea 3 (D-043-2017, grave, incumple la RCA 243/2014, multa de 431 UTA, pagada): «No haberse efectuado correcciones al proceso constructivo, frente a la superación de los valores de deformaciones o asentamientos estimados, respecto a edificios de interés patrimonial adyacentes a la línea 3».\n• Metro S.A. Linea 3 (D-025-2023, grave, incumple 5 RCA (029/2018, 110/2017, 243/2014, 353/2015 y 469/2012)): «No adoptar las acciones necesarias para controlar y hacerse cargo del impacto ambiental no previsto consistente en el ruido inducido por vibraciones asociado al funcionamiento del proyecto “metro línea 3”».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "METRO S.A. LINEA 3",
+    "id_sma": "7863",
+    "categoria": "Infraestructura de Transporte",
+    "subcategoria": "Metro",
+    "lat": -33.366277,
+    "lon": -70.697176,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7863",
+    "multa_total_uta": 1110.0,
+    "fiscalizaciones": 8,
+    "rca": [
+     {
+      "descripcion": "RCA 469-2012-XIII",
+      "id_seia": "7016578",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7016578"
+     },
+     {
+      "descripcion": "RCA 243-2014-XIII",
+      "id_seia": "8290836",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+     },
+     {
+      "descripcion": "RCA 353-2015-XIII",
+      "id_seia": "2129654944",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129654944"
+     },
+     {
+      "descripcion": "RCA 110-2017-XIII",
+      "id_seia": "2130954371",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130954371"
+     },
+     {
+      "descripcion": "RCA 029-2018-XIII",
+      "id_seia": "2132295649",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132295649"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Línea 3 - Etapa 1: Piques y Galerías",
+      "id_seia": "7016578",
+      "estado": "Aprobado",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7016578&modo=ficha"
+     },
+     {
+      "nombre": "Linea 3 - Etapa 2: Tuneles, Estaciones, Talleres y Cocheras",
+      "id_seia": "8290836",
+      "estado": "Aprobado",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8290836&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-043-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "22-06-2017",
+      "pdc": "No",
+      "multa_uta": 1006.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1569",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No haber dado cumplimiento al procedimiento frente a hallazgos no previstos, de tipo arqueológicos, paleontológicos o antropológicos, en tanto, respecto a hallazgos de 28 de mayo y 1° de octubre de 2014, y 4 y 12 de marzo de 2015, Metro: a.- No dio aviso inmediato y por escrito al CMN; b.- Procedió al rescate directo de los hallazgos, sin esperar las instrucciones del CMN.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 6.9
+       },
+       {
+        "hecho": "No haber presentado ante el CMN el Informe complementario al presentado en el anexo K2 del EIA ‘Catastro y Estudio Técnico Estructural de Inmuebles con Valor Patrimonial adyacentes a la Línea 3.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 407.0
+       },
+       {
+        "hecho": "No haberse efectuado correcciones al proceso constructivo, frente a la superación de los valores de deformaciones o asentamientos estimados, respecto a edificios de interés patrimonial adyacentes a la línea 3.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 431.0
+       },
+       {
+        "hecho": "La obtención, con fecha 23 de febrero de 2017, de un NPC, en horario nocturno, de 59 dB(A); y, la obtención de un NPC, en horario diurno, de las siguientes magnitudes: 03 de mayo de 2016, una medición de 68 dB(A); 01 de junio de 2016, dos mediciones de 71 dB(A), cada una; 13 de septiembre de 2016, tres mediciones de 74 dB(A), 66 dB(A) y 73 dB(A), cada una; y, 12 de octubre de 2016, dos mediciones de 77 dB(A) y 80 dB(A), cada una. Todos medidos en receptores ubicados en Zona III, en sector Pique Plaza de Armas (Línea 3)",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 100.0
+       },
+       {
+        "hecho": "Implementación deficiente de medidas de control de ruido asociadas al Pique Plaza de Armas (Línea 3- Etapa 2), en tanto:\na.- No se constató la existencia de barreras modulares de 3.6 metros de altura dispuestas en las maquinarias que participan de la faena constructiva, primero; y luego, una vez implementadas las barreras, no contaban con material absorbente en ninguna de sus caras, y no fue asociada a todas las maquinarias.\nb.- No se constató la existencia de semi-encierros, a pesar de verificarse el desarrollo de labores de corte de fierros; y, luego, se implementó sin material absorbente en su interior (v.gr. grúa telescópica).",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 14.0
+       },
+       {
+        "hecho": "No se ha implementado el monitoreo de ruidos con la periodicidad comprometida en el respectivo Plan de Inspección Ambiental, en Pique Plaza de Armas (Línea 3-Etapa 2), al haberse realizado este, solo 1 vez al mes, en el periodo comprendido entre abril de 2016 a marzo de 2017.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.3
+       },
+       {
+        "hecho": "Ejecución de faenas superficiales nocturnas en sector Pique 10 de Julio (Línea 3-Etapa 1), con fecha 24 de junio de 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "469/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7016578"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 31.0
+       },
+       {
+        "hecho": "No haber cargado en el Sistema de Seguimiento Ambiental de la SMA, los Informes de Monitoreo de Edificios de Interés Patrimonial correspondientes a los años 2013, 2014 y 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         },
+         {
+          "sigla": "RSMA",
+          "numero": "844/2012",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_844_SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 11.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100017797"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-02-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800049947"
+      },
+      "ultimo_documento": {
+       "nombre": "notifica acredita pago",
+       "tipo": "Otros",
+       "fecha": "2022-03-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200051390"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-076-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "08-03-2021",
+      "pdc": "No",
+      "multa_uta": 104.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2520",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No haberse efectuado de manera previa a la entrada en operación del proyecto, el ensayo de método de diferencia de Transferencia de Movilidad, bajo la metodología descrita en la norma ISO 7626-2:1990, para verificar la efectividad de la medida de mitigación -20 dB en la Línea 3 de Metro; y el efectuado en octubre de 2020 fue realizado bajo una metodología distinta a la exigida.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 104.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-03-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100042297"
+      },
+      "resolucion": {
+       "nombre": "RES 1646. Resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-09-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800054856"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 1758 SMA 2026 titular",
+       "tipo": "Otros",
+       "fecha": "2026-07-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097228"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-025-2023",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "30-01-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3183",
+      "titular": "EMPRESA DE TRANSPORTE DE PASAJEROS METRO S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No adoptar las acciones necesarias para controlar y hacerse cargo del impacto ambiental no previsto consistente en el ruido inducido por vibraciones asociado al funcionamiento del proyecto “metro línea 3”.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "029/2018",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132295649"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "110/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130954371"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "243/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8290836"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "353/2015",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129654944"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "469/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7016578"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-01-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100057673"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memo 7 2025 D 025 2023",
+       "tipo": "Otros",
+       "fecha": "2025-01-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200078785"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RECINTO DEPORTIVO MARCO SOTO",
+    "id_sma": "15939",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.3726714,
+    "lon": -70.68124269999998,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15939",
+    "multa_total_uta": 20.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-181-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "16-08-2021",
+      "pdc": "No",
+      "multa_uta": 20.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2675",
+      "titular": "ACTIVIDADES DEPORTIVAS Y RECREATIVAS MARCO SOTO EIRL",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 06 de septiembre de 2018, de un Nivel de Presión Sonora Corregidos (NPC) de 59 dB(A), medición efectuada en horario nocturno, en condición interna, con ventana abierta, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 20.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-08-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100045775"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 668 SMA 2022 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-05-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800051858"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación interesado Res Ex 2117 2024 SMA",
+       "tipo": "Otros",
+       "fecha": "2024-11-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200076885"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "METALMECANICA FAVI Y CIA. LTDA",
+    "id_sma": "13274",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta metalúrgica",
+    "lat": -33.3883894622066,
+    "lon": -70.6746397174318,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13274",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-058-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "14-10-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1280",
+      "titular": "METALMECANICA FAVI Y COMPAÑIA LTDA.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención de un nivel de presión sonora corregido de 72 dBA, en horario diurno, con fecha 9 de junio de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-10-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100011749"
+      },
+      "resolucion": {
+       "nombre": "Res. Ejecución satisfactoria del PdC y fin del sancionatorio",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-07-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700032216"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Correos Chile",
+       "tipo": "Otros",
+       "fecha": "2019-11-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200032217"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Conchalí. La más cercana es Quilicura, a 6.3 km. Promedio del último año con norma de referencia: MP10 58.88 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Quilicura; MP2,5 20.28 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Quilicura; NO₂ 19.15 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Cerro Navia; MP10 64.58 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cerro Navia; MP2,5 23.48 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cerro Navia; NO₂ 20.66 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Parque O'Higgins; MP10 64.66 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Parque O'Higgins; MP2,5 20.6 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Parque O'Higgins; NO₂ 19.15 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Pudahuel (Acreditada); MP10 59.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Pudahuel (Acreditada); MP2,5 23.44 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Pudahuel (Acreditada).",
+  "estaciones": [
+   {
+    "nombre": "Quilicura",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 6.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D30",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 58.88,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 11
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-04-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.28,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   },
+   {
+    "nombre": "Cerro Navia",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 7.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D18",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2001-03-24",
+      "hasta": "2009-03-18",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.87,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.98,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.15,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2001-03-24",
+      "hasta": "2026-10-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.52,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2001-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.21,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 50.56,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2001-03-27",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 64.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 25
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-10",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.48,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 41
+     }
+    ]
+   },
+   {
+    "nombre": "Parque O'Higgins",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 8.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D14",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-07-19",
+      "hasta": "2015-09-27",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 1.17,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.19,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.66,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.33,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.36,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 51.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 64.66,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 18
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.6,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   },
+   {
+    "nombre": "Pudahuel (Acreditada)",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 8.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D15",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-07-29",
+      "hasta": "2009-03-02",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 2.84,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-11-09",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 33.6,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.15,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-10",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.57,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.53,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 46.18,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 59.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 20
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.44,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 38
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 48 derechos de agua concedidos en Conchalí, por 1.364,7 l/s en total (subterránea: 1.343,7 l/s, superficial y corriente: 21,0 l/s). Quienes más tienen: Aguas Andinas S.A (655,5 l/s); Aguas Andinas S.A. (426,5 l/s); Inmobiliaria Los Parques Limitada (70,0 l/s). Por uso: bebida/uso domestico/saneamiento 184,0 l/s; riego 71,5 l/s.",
+  "agua": {
+   "derechos": 48,
+   "caudal_total_l_s": 1364.68,
+   "por_tipo_l_s": {
+    "Consuntivo": 1364.68
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 1343.68,
+    "Superficial y Corriente": 21.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 953.18,
+    "Bebida/Uso Domestico/Saneamiento": 184.0,
+    "Otros Usos": 156.0,
+    "Riego": 71.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGUAS ANDINAS S.A",
+     "caudal_l_s": 655.5
+    },
+    {
+     "titular": "AGUAS ANDINAS S.A.",
+     "caudal_l_s": 426.5
+    },
+    {
+     "titular": "INMOBILIARIA LOS PARQUES LIMITADA",
+     "caudal_l_s": 70.0
+    },
+    {
+     "titular": "UNILEVER",
+     "caudal_l_s": 30.0
+    },
+    {
+     "titular": "SOCIEDAD DERIVADOS DE PETROLEO S.A.",
+     "caudal_l_s": 29.5
+    },
+    {
+     "titular": "INVERSIONES MUBEL S.A.",
+     "caudal_l_s": 28.5
+    },
+    {
+     "titular": "SOC. WENCO S.A. INDUSTRIAL AGRICOLA Y GANADERA",
+     "caudal_l_s": 25.0
+    },
+    {
+     "titular": "PRODUCTOS QUIMICOS Y ALIMENTICIOS  OSKU S.A.",
+     "caudal_l_s": 22.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]
