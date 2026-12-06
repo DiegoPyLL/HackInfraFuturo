@@ -19,6 +19,7 @@ from typing import Any, TypeVar
 from hif import config
 from hif.http import ServiceError, json_or_raise
 from hif.services import mistral
+from hif.zona import publico
 
 MODELO = os.environ.get("ZONA_MODELO", "mistral-medium-latest")
 MODELO_RAPIDO = os.environ.get("ZONA_MODELO_RAPIDO", "mistral-small-latest")
@@ -46,7 +47,8 @@ def _con_reintentos(llamada: Callable[[], T]) -> T:
 
 
 def disponible() -> bool:
-    return not config.missing("mistral")
+    """En el sitio público (hif/zona/publico.py) no se llama a Mistral, aunque esté la llave."""
+    return not config.missing("mistral") and not publico.activo()
 
 
 @dataclass

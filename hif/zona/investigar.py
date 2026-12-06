@@ -30,7 +30,7 @@ from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
 from hif.zona import clasificar as clasificador
-from hif.zona import afectacion, herramientas, lentes, llm, paginas, plan, radar, recolectar
+from hif.zona import afectacion, herramientas, lentes, llm, paginas, plan, publico, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
 log = logging.getLogger(__name__)
@@ -269,6 +269,12 @@ def explicar(c: Clasificacion, ficha: Ficha, uso: llm.Uso | None = None) -> dict
 
 # ---------- orquestador ----------
 
+def _opciones_lugar() -> list[dict[str, str]]:
+    """Los botones para elegir lugar: las comunas de la demo (las otras 48 precargadas se escriben)."""
+    return [{"valor": p["comuna"], "etiqueta": f"{lentes.LENTES[p['lente']]['icono']} {p['comuna']}"}
+            for s, p in lentes.precargas().items() if s in lentes.LENTE_DE_PRECARGA]
+
+
 def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str = "",
                hoy: date | None = None) -> Iterator[dict[str, Any]]:
     t0, uso, hoy = time.monotonic(), llm.Uso(), hoy or date.today()
@@ -284,9 +290,7 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
     if not c.lugar:
         yield _evento("aclaracion", campo="lugar", bloquea=True,
                       pregunta="¿Dónde? Escribe una dirección, un sector o una comuna.",
-                      opciones=[{"valor": p["comuna"], "etiqueta": f"{lentes.LENTES[p['lente']]['icono']} {p['comuna']}"}
-                                for s, p in lentes.precargas().items()
-                                if s in lentes.LENTE_DE_PRECARGA])  # las de la demo; las otras 48 se escriben
+                      opciones=_opciones_lugar())
         yield _evento("fin", segundos=round(time.monotonic() - t0, 1), uso=asdict(uso))
         return
     if c.perfil == "no_dice":
@@ -302,6 +306,11 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         return
     except ServiceError as exc:
         yield _evento("error", mensaje=f"No pudimos ubicar el lugar (OpenStreetMap no respondió: {exc}).")
+        return
+    if publico.activo() and not lentes.precarga_para(ubicado.comuna, ubicado.lat, ubicado.lon):
+        yield _evento("aclaracion", campo="lugar", bloquea=True, pregunta=publico.FUERA_DE_PRECARGAS,
+                      opciones=_opciones_lugar())
+        yield _evento("fin", segundos=round(time.monotonic() - t0, 1), uso=asdict(uso))
         return
     yield _evento("lugar", **asdict(ubicado), radio_m=ubicado.radio_m)
     c.lente, motivo_lente = lentes.elegir(c.lente, ubicado.comuna, ubicado.lat, ubicado.lon)

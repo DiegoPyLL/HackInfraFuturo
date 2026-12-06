@@ -1,0 +1,19 @@
+# Blueprint de Render para la API (docs/DESPLIEGUE.md). En Render: New ▶ Blueprint ▶ este repo.
+# Si cambias `name`, cambia también la URL en dashboard/vercel.json.
+services:
+  - type: web
+    name: lo-que-viene-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter  # 512 MB: la API usa ~200 MB con las 52 comunas
+    region: virginia  # la más cercana a Chile que ofrece Render
+    branch: main
+    healthCheckPath: /api/salud
+    envVars:
+      - key: ZONA_PUBLICO
+        value: "1"
+      - key: ZONA_TOPE_IP
+        value: "20"
+      # Opcional: globo 3D con Cesium ion. Sin él, el globo usa OpenStreetMap. Restringe el token a tu dominio.
+      - key: CESIUM_ION_TOKEN
+        sync: false

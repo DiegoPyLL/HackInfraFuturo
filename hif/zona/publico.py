@@ -1,0 +1,98 @@
+"""Modo público: la app desplegada en internet responde solo sobre lo precargado y no gasta créditos.
+
+Se enciende con `ZONA_PUBLICO=1` en el entorno del servidor (docs/DESPLIEGUE.md). Con el modo encendido:
+
+- solo se responde sobre las comunas precargadas (data/lentes/, o un punto a menos de 25 km de una);
+- no se llama a ningún servicio pagado, aunque sus llaves estén en el entorno: ni Mistral (la ficha sale sin la
+  explicación «En simple»), ni Firecrawl, ni ElevenLabs;
+- no se guardan mensajes ni hallazgos de vecinos: en un sitio abierto serían escritura anónima sin moderación;
+- los titulares que son personas naturales (cientos en las concesiones de SUBPESCA, la DGA o el SEIA) salen como
+  «titular persona natural», con el mismo criterio que SNIFA (`hif.lentes.snifa.titular`, Ley 19.628 y 21.719);
+- cada IP tiene un tope de consultas, para no cargar los servicios públicos que se consultan en vivo (OpenStreetMap,
+  GeoIDE, INE, Sernageomin).
+
+Sin la variable, todo sigue como en la demo local.
+"""
+
+from __future__ import annotations
+
+import os
+import threading
+import time
+from collections import deque
+from typing import Any
+
+from starlette.requests import Request
+
+FUERA_DE_PRECARGAS = ("Este sitio responde solo sobre las comunas que ya tenemos cargadas: las 16 capitales "
+                      "regionales, el Gran Santiago, Mejillones, Calbuco y Colina, entre otras. Escribe una de ellas "
+                      "o una dirección dentro de una.")
+SIN_GUARDAR = "En el sitio público no se guardan mensajes ni reportes de vecinos."
+DEMASIADAS = "Hiciste muchas consultas seguidas. Espera unos minutos y vuelve a intentarlo."
+
+VENTANA_S = 600  # 10 minutos
+
+
+def activo() -> bool:
+    return os.environ.get("ZONA_PUBLICO", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def tope_por_ip() -> int:
+    """Consultas por IP cada 10 minutos (ZONA_TOPE_IP, 20 por defecto)."""
+    try:
+        return max(1, int(os.environ.get("ZONA_TOPE_IP", "20")))
+    except ValueError:
+        return 20
+
+
+_consultas: dict[str, deque[float]] = {}
+_candado = threading.Lock()
+
+
+def ip(request: Request) -> str:
+    """La IP de quien consulta. Detrás de Vercel y del servidor llega en X-Forwarded-For: la primera es la de la
+    persona (se puede falsear, pero alcanza para frenar un abuso casual)."""
+    reenviada = request.headers.get("x-forwarded-for", "")
+    if reenviada.split(",")[0].strip():
+        return reenviada.split(",")[0].strip()
+    return request.client.host if request.client else "?"
+
+
+def permitir(clave: str, ahora: float | None = None) -> bool:
+    """¿Le queda cupo a esta IP? Si le queda, cuenta la consulta."""
+    ahora = time.monotonic() if ahora is None else ahora
+    with _candado:
+        cola = _consultas.setdefault(clave, deque())
+        while cola and ahora - cola[0] > VENTANA_S:
+            cola.popleft()
+        if len(cola) >= tope_por_ip():
+            return False
+        cola.append(ahora)
+        if len(_consultas) > 10_000:  # que la tabla no crezca sin fin
+            for k in [k for k, c in _consultas.items() if not c or ahora - c[-1] > VENTANA_S]:
+                del _consultas[k]
+        return True
+
+
+def limitado(request: Request) -> bool:
+    """True si hay que rechazar la consulta (solo en modo público)."""
+    return activo() and not permitir(ip(request))
+
+
+CAMPOS_TITULAR = ("titular", "TITULAR")
+
+
+def anonimizar(valor: Any) -> Any:
+    """Copia de la respuesta con cada campo `titular` que no es empresa ni organismo cambiado por «titular persona
+    natural». Recorre diccionarios y listas a cualquier profundidad."""
+    from hif.lentes.snifa import titular
+    if isinstance(valor, dict):
+        return {k: titular(v) if k in CAMPOS_TITULAR and isinstance(v, str) else anonimizar(v) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [anonimizar(v) for v in valor]
+    return valor
+
+
+def reiniciar() -> None:
+    with _candado:
+        _consultas.clear()
