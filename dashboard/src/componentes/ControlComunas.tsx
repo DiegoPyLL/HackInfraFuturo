@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { comunas as pedirComunas } from "../api";
 import { centro, cuantas, type Delimitar, ESCALA, estilos, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
 import type { CapaComunas, ComunasMapa, FeatureComuna, IndicadorComunas, Marca, PropsComuna } from "../tipos";
@@ -28,6 +28,14 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
   const [rango, setRango] = useState<[number, number]>([0, 100]);
   const [datos, setDatos] = useState<Record<string, ComunasMapa>>({});
   const [error, setError] = useState("");
+
+  // Al cambiar de lugar (otra pestaña, otra consulta) el color de las comunas se apaga: era de la comparación anterior
+  // y taparía el lugar nuevo. Cuando la comuna recién llega (antes no había), no se toca.
+  const comunaAnterior = useRef(comuna);
+  useEffect(() => {
+    if (comunaAnterior.current && comuna !== comunaAnterior.current) setActiva(false);
+    comunaAnterior.current = comuna;
+  }, [comuna]);
 
   const clave = ambito === "todas" ? "todas" : `comuna:${comuna ?? ""}`;
   const mapa = datos[clave];
@@ -90,7 +98,7 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
   return (
     <section className="control-capas control-comunas" aria-label="Comparar comunas">
       <button type="button" className={activa ? "control-capas-asa activa" : "control-capas-asa"} aria-expanded={abierto}
-              aria-controls="lista-comunas" onClick={() => { if (!activa) setActiva(true); onAbrir(!abierto); }}>
+              aria-controls="lista-comunas" onClick={() => { if (!abierto && !activa) setActiva(true); onAbrir(!abierto); }}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" fill="none" stroke="currentColor" strokeWidth="1.8"
                 strokeLinecap="round" strokeLinejoin="round" />
