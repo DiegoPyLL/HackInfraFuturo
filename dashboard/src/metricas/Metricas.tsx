@@ -132,6 +132,7 @@ export function Metricas() {
         </div>
         <span className="met-cabeza-botones">
           <a className="boton-secundario" href="?presentar">▶ Modo presentación</a>
+          <a className="boton-secundario" href={`${inicio}salud-datos`}>Salud de los datos</a>
           <a className="boton-secundario" href={inicio}>← Volver al globo</a>
         </span>
       </header>
