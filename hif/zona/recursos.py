@@ -7,7 +7,7 @@ gente («ñuñoa / hospitales») y con la misma envoltura en cada respuesta.
 
 Cada respuesta trae `comuna`, `recurso`, `cobertura` (completa · parcial · sin_datos), `total`, `datos[]`, `fuentes[]`,
 `certeza`, `consultado`, `no_sabemos[]` y `avisos[]`. Así la fuente y la certeza vienen siempre, se pregunte lo que se
-pregunte. Las 52 comunas de `data/lentes/` tienen todos los recursos; las otras 294, el índice comparativo.
+pregunte. Las comunas de `data/lentes/` (345 de 346) tienen todos los recursos; el resto, el índice y los precios.
 
 Sin red ni IA: todo sale de archivos. Para sumar un recurso, una entrada en `CATALOGO`; la API, Swagger y el MCP lo
 toman solos. Los titulares que no se reconocen como empresa u organismo se ocultan (`privacidad.titular_publico`).
@@ -327,6 +327,27 @@ def _reportes(_carpeta: Path | None, c: dict) -> Extraccion:
         "avisos": ["Reportes de vecinos: anónimos y NO verificados. Preséntalos como reportes, nunca como hechos."]}
 
 
+def _vivienda(_carpeta: Path | None, c: dict) -> Extraccion:
+    from hif.zona import precios
+    if not precios.disponible():
+        return [], [], {}
+    r = precios.de_comuna(c["nombre"]) or {}
+    valores, pct = r.get("valores") or {}, r.get("percentiles") or {}
+    filas, fuentes, vistas = [], [], set()
+    for ind in precios.indicadores():
+        if valores.get(ind["id"]) is None:
+            continue
+        filas.append({"indicador": ind["id"], "nombre": ind["nombre"], "valor": round(valores[ind["id"]], 2),
+                      "unidad": ind["unidad"], "percentil": pct.get(ind["id"]), "advertencia": ind["advertencia"],
+                      "certeza": "oficial" if "SII" in ind["fuente"] else "aproximado"})
+        if ind["fuente"] not in vistas:
+            vistas.add(ind["fuente"])
+            fuentes.append(_fuente(ind["fuente"], ind["url"], fecha=ind["fecha"]))
+    aviso = ("El precio no entra al índice: «más caro» no es «mejor». El precio de mercado (avisos) solo está en las "
+             "comunas con 30 avisos o más.")
+    return filas, fuentes, {"avisos": [aviso]}
+
+
 # ---------- catálogo ----------
 
 @dataclass(frozen=True)
@@ -406,6 +427,9 @@ CATALOGO: dict[str, Recurso] = {r.id: r for r in [
     Recurso("indice", "Población", "Índice comparativo",
             "Puntaje 0–100 y lugar entre las 346 comunas, con percentil por indicador y dimensión.", _indice,
             todas=True),
+    Recurso("vivienda", "Población", "Precio de la vivienda",
+            "Precio de venta y arriendo por m² (avisos, Índice Aguila), % de predios exentos y avalúo fiscal (SII), y "
+            "calidad de vida frente al precio.", _vivienda, ("indicador",), todas=True),
     Recurso("reportes", "Vecinos", "Reportes de vecinos",
             "Lo que contaron vecinos (capa Calle), anónimo y no verificado.", _reportes, ("tema", "gravedad")),
 ]}
@@ -461,7 +485,7 @@ def _comuna_publica(c: dict[str, Any]) -> dict[str, Any]:
 
 def _falta_precarga(c: dict[str, Any]) -> dict[str, str]:
     return {"que": f"Datos detallados de {c['nombre']} (proyectos, salud, agua, seguridad…)",
-            "por_que": "La comuna no está entre las 52 precargadas.",
+            "por_que": "La comuna no está entre las precargadas.",
             "como": "Pedirla con POST /v1/comunas/{comuna}/preguntar, que consulta las fuentes en vivo, o agregarla a "
                     "hif/lentes/capitales.py y correr la precarga."}
 
@@ -507,6 +531,8 @@ def consultar(nombre: str, recurso: str, *, filtros: dict[str, str] | None = Non
         k = cercanos.clave(q)
         filas = [f for f in filas if k in cercanos.clave(" ".join(str(f.get(x) or "") for x in
                                                                    ("nombre", "tipo", "unidad", "titular", "direccion")))]
+    if (lat is None) != (lon is None):
+        avisos.append("Falta lat o lon: no se ordenó por distancia.")
     if lat is not None and lon is not None:
         con_punto = [(distancia_m(lat, lon, f["lat"], f["lon"]), f) for f in filas
                      if isinstance(f.get("lat"), (int, float)) and isinstance(f.get("lon"), (int, float))]

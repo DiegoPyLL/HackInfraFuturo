@@ -5,10 +5,10 @@ de una búsqueda con IA a una solución agéntica. Cifras al 6 de diciembre de 2
 
 **La forma recomendada de usar la API es por comuna y recurso:** `GET /v1/comunas/ñuñoa/hospitales`. Ver la sección 4.
 
-Documentación de los endpoints: `GET /api/docs` (Swagger UI) y `GET /api/openapi.json`, con la API corriendo
-(`cd dashboard && npx pnpm dev`, o `python -m hif.zona.api`). La especificación está en
-[hif/zona/openapi.py](../hif/zona/openapi.py); [tests/test_openapi.py](../tests/test_openapi.py) falla si una ruta queda
-sin documentar.
+Documentación de los endpoints: `GET /api/docs` (Swagger UI), `GET /api/redoc` (ReDoc) y `GET /api/openapi.json`,
+con la API corriendo (`cd dashboard && npx pnpm dev`, o `python -m hif.zona.api`). FastAPI genera la parte `/v1`
+desde sus modelos; las rutas `/api` del globo se describen en [hif/zona/openapi.py](../hif/zona/openapi.py), y
+[tests/test_openapi.py](../tests/test_openapi.py) falla si una queda sin documentar.
 
 ## 1. Lo que tenemos
 
@@ -80,6 +80,7 @@ La forma recomendada, para personas y agentes. Se lee como se pregunta: *la comu
 
 ```
 GET  /v1/comunas                          las 346, con su cobertura
+GET  /v1/recursos                         el catálogo: recursos, filtros, acciones y qué significa cada certeza
 GET  /v1/comunas/ñuñoa                    ficha: población, índice, recursos y acciones (un agente parte aquí)
 GET  /v1/comunas/ñuñoa/hospitales         un recurso
 POST /v1/comunas/ñuñoa/preguntar          una acción
@@ -96,7 +97,7 @@ GET  /v1/proyectos/seia:308               un proyecto, y /fiscalizacion o /satel
 | Agua | `derechos-agua`, `calidad-agua`, `sanitario` |
 | Entorno | `aire`, `areas-verdes` (339), `relaves`, `luz` (344) |
 | Conectividad | `internet` (342), `cobertura-movil` |
-| Población | `censo`, `indicadores`, `indice` (346) |
+| Población | `censo`, `indicadores`, `indice` (346), `vivienda` (346: SII en todas; precio de mercado en ~107) |
 | Vecinos | `reportes` |
 
 **Acciones** (POST): `preguntar` (con IA: Mistral y Firecrawl), `reclamar` (organismo, canal y borrador; no guarda ni
@@ -104,7 +105,8 @@ envía nada), `plan-de-accion` y `comparar` (con el índice, sin IA).
 
 **Parámetros de los recursos:** `?cercanos=true` (incluye lo de las comunas vecinas que trae la precarga), `?q=texto`,
 filtros exactos como `?estado=en_tramite` (cada respuesta dice cuáles admite en `filtros_posibles`), `?lat&lon&radio`
-(ordena por distancia), `?limite&desde` (paginación) y `?formato=geojson`.
+(ordena por distancia), `?limite&desde` (paginación) y `?formato=geojson` o `?formato=csv` (planilla para descargar).
+Cualquier sitio web puede leer `/v1` con GET (CORS abierto); las acciones POST y las rutas `/api` no.
 
 **La misma envoltura en todas las respuestas**, para que la fuente y la certeza vengan siempre:
 
@@ -127,6 +129,40 @@ Swagger y en el MCP.
 **En el MCP**, el mismo árbol: la herramienta `comuna` (ficha), la herramienta `consultar(comuna, recurso, filtros…)`,
 `proyecto`, `comparar_con`, `reclamar`, y la plantilla de recursos `comuna://{comuna}/{recurso}`. Son pocas
 herramientas genéricas que el agente puede explorar, en vez de una por tema.
+
+### Cómo se construye y se valida
+
+Antes de cerrar la API buscamos qué usan los desarrolladores a diario para crear y sanear endpoints (6 de diciembre
+de 2026):
+
+| Qué | Para qué | Reputación | Decisión |
+|---|---|---|---|
+| [FastAPI](https://github.com/fastapi/fastapi) | Crear los endpoints y generar OpenAPI/Swagger desde los tipos | ~105.000 ⭐, MIT, el framework de APIs más usado en Python | **Usado** en `/v1`. Está construido sobre Starlette, así que las rutas `/api` del globo siguen igual |
+| [Pydantic v2](https://github.com/pydantic/pydantic) | Validar y limpiar lo que entra y lo que sale | ~30.000 ⭐, MIT, la base de FastAPI | **Usado**: cada parámetro y cuerpo tiene tipo, largo, rango y patrón |
+| [Schemathesis](https://github.com/schemathesis/schemathesis) | Probar la API con peticiones generadas desde su OpenAPI, válidas e inválidas | ~3.900 ⭐, MIT | **Usado** en `tests/test_api_v1_fuzz.py` |
+| Skill `fastapi-expert` ([Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills), ~12.600 ⭐, MIT) | Guía para que un agente escriba APIs con FastAPI | Comunidad; Anthropic no publica una skill oficial para esto | **Tomamos su flujo** (esquemas ▸ endpoints ▸ seguridad ▸ pruebas ▸ revisar `/docs`). No la instalamos: su contenido es sobre JWT y bases de datos SQL, que no usamos |
+
+Lo que hace `/v1` con cada petición, antes de tocar los datos ([hif/zona/api_v1.py](../hif/zona/api_v1.py)):
+
+- **Tipos, largos, rangos y patrones** en cada parámetro: la comuna solo admite letras, espacios, puntos, apóstrofes y
+  guiones; `lat` y `lon` tienen que caer en Chile; `limite` va de 1 a 1.000.
+- **Un parámetro desconocido es un error (422)**, no se ignora: `?estdo=aprobado` avisa en vez de devolver todo sin
+  filtrar.
+- **Los cuerpos rechazan campos de más**, y los textos libres pierden los caracteres de control y los datos personales
+  (RUT, correos y teléfonos, con `privacidad.ocultar_datos`) antes de llegar a la IA o a un borrador.
+- **Las respuestas se validan contra su modelo**: lo que no está declarado no sale.
+- **Los errores no repiten lo que mandó el cliente** y tienen siempre la forma `{"error", "sugerencias"}` o
+  `{"error", "detalle": [{campo, problema}]}`.
+- **Titulares**: los que no son empresa u organismo salen como «Persona natural (no se muestra)».
+
+Schemathesis encontró 4 problemas reales mientras armábamos esto, y quedaron corregidos:
+
+1. `lat` sin `lon` daba un 422 que la especificación no podía anunciar. Ahora se ignora y se avisa.
+2. Un método equivocado en `/reclamar` respondía `Allow: GET`. La ruta genérica quedó después de las acciones.
+3. Un cuerpo que no es JSON daba un 400 sin documentar y con otro formato.
+4. Un texto de solo espacios cumplía la especificación, pero quedaba vacío al limpiarlo.
+
+Corre con 30 casos por endpoint en la suite normal; se probó también con 150.
 
 ### Las rutas `/api/*` (las del globo)
 
@@ -151,7 +187,7 @@ Siguen igual. Esta es su correspondencia con el MCP:
 | — | `chile_law_*` (8 herramientas) | Croma, Claude (`ask_chile_law`) |
 | `/api/salud`, `/api/mapa/config`, `/api/voz/*`, `/api/cielo/*` | — (solo pantalla) | ElevenLabs (voz) |
 
-Cada operación de Swagger lleva `x-gasto` y, si existe, `x-mcp`. El servidor MCP se llama hoy `chile-law` y mezcla los
+Estas rutas no tienen modelos Pydantic, así que se describen a mano en [hif/zona/openapi.py](../hif/zona/openapi.py) y se juntan con lo que genera FastAPI en una sola especificación (`/api/openapi.json`, `/api/docs`, `/api/redoc`). Cada operación lleva `x-gasto` y, si existe, `x-mcp`. El servidor MCP se llama hoy `chile-law` y mezcla los
 dos productos; hay que renombrarlo o separarlo.
 
 ## 5. De la búsqueda a la solución agéntica

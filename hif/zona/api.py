@@ -30,10 +30,10 @@ Después del reporte, «Toma acción» (hif/zona/actuar.py):
     POST /api/actuar       {lugar, datos, proyectos, hallazgos, sugerido, acciones} → {pasos, emergencias, aviso}
     POST /api/mensaje      {texto, lat?, lon?, lugar?} → mensaje anónimo a los vecinos (capa Calle, no verificado)
 
-Documentación (OpenAPI 3.1, hif/zona/openapi.py):
+Documentación (OpenAPI 3.1: FastAPI para /v1, hif/zona/openapi.py para /api):
 
     GET  /api/openapi.json → la especificación
-    GET  /api/docs         → Swagger UI
+    GET  /api/docs         → Swagger UI   ·   GET /api/redoc → ReDoc
 
 La API por comuna y recurso, para personas y agentes (hif/zona/api_v1.py):
 
@@ -50,10 +50,10 @@ import json
 import logging
 from typing import Any
 
-from starlette.applications import Starlette
+from fastapi import FastAPI
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from hif import config
@@ -341,15 +341,8 @@ async def cielo_imagen(request: Request):
     return FileResponse(ruta, media_type="image/png")
 
 
-async def openapi_json(_: Request) -> JSONResponse:
-    return JSONResponse(openapi.especificacion())
-
-
-async def docs(_: Request) -> HTMLResponse:
-    return HTMLResponse(openapi.SWAGGER_HTML)
-
-
-app = Starlette(routes=[
+app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url="/api/openapi.json",
+              docs_url="/api/docs", redoc_url="/api/redoc", swagger_ui_oauth2_redirect_url=None, routes=[
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
     Route("/api/preguntar", preguntar_ruta, methods=["POST"]),
@@ -369,10 +362,17 @@ app = Starlette(routes=[
     Route("/api/comparar", comparar_ruta, methods=["POST"]),
     Route("/api/actuar", actuar_ruta, methods=["POST"]),
     Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
-    Route("/api/openapi.json", openapi_json),
-    Route("/api/docs", docs),
-    *api_v1.RUTAS,
 ])
+api_v1.instalar(app)
+
+
+def _especificacion() -> dict[str, Any]:
+    if app.openapi_schema is None:
+        app.openapi_schema = openapi.combinar(app)
+    return app.openapi_schema
+
+
+app.openapi = _especificacion
 
 
 def main() -> None:

@@ -495,7 +495,7 @@ def consultar(comuna: str, recurso: str, filtros: dict[str, str] | None = None, 
 
     recurso: salud, hospitales, cesfam, urgencias, clinicas, comisarias, delitos, proyectos, unidades-fiscalizables,
     sanciones, derechos-agua, calidad-agua, sanitario, aire, areas-verdes, relaves, luz, internet, cobertura-movil,
-    censo, indicadores, indice, reportes. filtros: exact matches on the fields listed in `filtros_posibles`
+    censo, indicadores, indice, vivienda, reportes. filtros: exact matches on the fields listed in `filtros_posibles`
     (e.g. {"estado": "en_tramite"} for proyectos). cercanos: include what the preload has from neighboring communes.
     lat/lon: sort by distance (radio in meters limits it). Paginate with limite/desde. Titulares that are not a company
     or public body come as «Persona natural (no se muestra)»: never try to identify them. Show `avisos` with the data.

@@ -90,14 +90,14 @@ def test_comparar_sin_ia():
     r = cliente.post("/v1/comunas/ñuñoa/comparar", json={"con": ["providencia", "zzz"]}).json()
     assert [c["comuna"]["slug"] for c in r["comunas"]] == ["nunoa", "providencia"]
     assert r["desconocidas"][0]["nombre"] == "zzz"
-    assert cliente.post("/v1/comunas/ñuñoa/comparar", json={"con": []}).status_code == 400
+    assert cliente.post("/v1/comunas/ñuñoa/comparar", json={"con": []}).status_code == 422
 
 
 def test_reclamar_da_organismo_y_borrador():
     r = cliente.post("/v1/comunas/ñuñoa/reclamar", json={"tipo": "ruido", "descripcion": "Obra con maquinaria de "
                                                                                           "noche"}).json()
     assert r["accion"]["destinatario"] and r["accion"]["borrador"]
-    assert cliente.post("/v1/comunas/ñuñoa/reclamar", json={}).status_code == 400
+    assert cliente.post("/v1/comunas/ñuñoa/reclamar", json={}).status_code == 422
 
 
 def test_get_de_una_accion_no_es_un_recurso():
@@ -118,3 +118,58 @@ def test_ningun_titular_de_persona_natural_sale_en_derechos_de_agua():
     r = recursos.consultar("calbuco", "derechos-agua", limite=1000)
     for d in r["datos"]:
         assert d["titular"] in ("", PERSONA_NATURAL) or titular_publico(d["titular"]) == d["titular"]
+
+
+def test_parametro_desconocido_es_un_error_y_no_se_ignora():
+    r = cliente.get("/v1/comunas/nunoa/proyectos?estdo=aprobado")
+    assert r.status_code == 422 and r.json()["detalle"][0]["campo"] == "estdo"
+
+
+def test_los_errores_no_repiten_lo_que_mando_el_cliente():
+    r = cliente.get("/v1/comunas/nunoa/proyectos?limite=<script>")
+    assert r.status_code == 422 and "<script>" not in r.text
+
+
+def test_comuna_con_caracteres_raros_se_rechaza():
+    assert cliente.get("/v1/comunas/x%3Cscript%3E/salud").status_code == 422
+
+
+def test_textos_libres_pierden_datos_personales_y_caracteres_de_control():
+    r = cliente.post("/v1/comunas/nunoa/reclamar",
+                     json={"tipo": "ruido", "descripcion": "Ruido de noche\x00, llamar al +56 9 1234 5678"}).json()
+    assert "[TELÉFONO]" in r["descripcion"] and "\x00" not in r["descripcion"] and "1234" not in r["accion"]["borrador"]
+
+
+def test_campos_de_mas_en_el_cuerpo_se_rechazan():
+    r = cliente.post("/v1/comunas/nunoa/reclamar", json={"descripcion": "ruido", "admin": True})
+    assert r.status_code == 422
+
+
+def test_lat_sin_lon_se_ignora_y_se_avisa():
+    r = cliente.get("/v1/comunas/nunoa/salud?lat=-33.45").json()
+    assert any("lat o lon" in a for a in r["avisos"])
+
+
+def test_csv_para_descargar():
+    r = cliente.get("/v1/comunas/nunoa/hospitales?formato=csv")
+    assert r.headers["content-type"].startswith("text/csv") and "nunoa-hospitales.csv" in r.headers["content-disposition"]
+    assert r.text.splitlines()[0].startswith("codigo,nombre")
+
+
+def test_cors_abierto_solo_para_leer_v1():
+    origen = {"Origin": "https://otra-app.cl"}
+    assert cliente.get("/v1/comunas/nunoa/salud", headers=origen).headers.get("access-control-allow-origin") == "*"
+    assert "access-control-allow-origin" not in cliente.get("/api/salud", headers=origen).headers
+    previa = cliente.options("/v1/comunas/nunoa/preguntar",
+                             headers={**origen, "Access-Control-Request-Method": "POST"})
+    assert previa.headers.get("access-control-allow-origin") is None or previa.status_code >= 400
+
+
+def test_vivienda_en_todas_las_comunas_con_precio():
+    r = cliente.get("/v1/comunas/nunoa/vivienda").json()
+    assert {d["indicador"] for d in r["datos"]} >= {"venta_m2", "exentos"}
+
+
+def test_catalogo():
+    c = cliente.get("/v1/recursos").json()
+    assert {r["id"] for r in c["recursos"]} == set(recursos.CATALOGO)

@@ -1,10 +1,11 @@
 """La especificación OpenAPI 3.1 de la API del globo (`hif/zona/api.py`) y su página Swagger.
 
-    GET /api/openapi.json   la especificación
-    GET /api/docs           Swagger UI (carga swagger-ui-dist desde jsDelivr: necesita red)
+    GET /api/openapi.json   la especificación (la sirve FastAPI con `combinar`)
+    GET /api/docs           Swagger UI · GET /api/redoc   ReDoc (cargan sus archivos desde un CDN: necesitan red)
 
-Se escribe a mano, al lado de las rutas, en vez de pasar la API a FastAPI: así los handlers que usa el dashboard no
-cambian. Para que no se desfase, `tests/test_openapi.py` falla si una ruta de `api.app` no está aquí (o al revés).
+Las rutas /v1 (hif/zona/api_v1.py) las documenta FastAPI desde sus modelos Pydantic. Las /api del globo son
+handlers de Starlette sin modelos, así que se describen aquí a mano; `tests/test_openapi.py` falla si una queda sin
+describir.
 
 Cada operación lleva `x-gasto`: qué servicio pagado puede usar (ninguno, mistral, firecrawl, elevenlabs). Sirve para
 decidir qué se publica abierto y qué va con llave o con tope, y le dice a un agente qué llamadas son baratas.
@@ -20,7 +21,7 @@ DESCRIPCION = """\
 **Lo que viene**: qué se construye, qué se prometió y qué se ha cumplido en un lugar de Chile, con fuente, fecha y
 certeza en cada dato (✔ oficial · ≈ aproximado · ? sin confirmar).
 
-- **Sin gasto** (`x-gasto: ninguno`): leen los datos precargados de `data/` (52 comunas, índice de las 346) o
+- **Sin gasto** (`x-gasto: ninguno`): leen los datos precargados de `data/` (345 de las 346 comunas) o
   servicios públicos gratuitos. Responden en menos de un segundo o pocos segundos.
 - **Con IA** (`x-gasto: mistral`, a veces `firecrawl`): la investigación completa clasifica la pregunta, recolecta,
   explica en simple y verifica cada cifra y cita con código antes de responder.
@@ -39,7 +40,7 @@ TAGS = [
     {"name": "Herramientas", "description": "Las piezas que usa el agente, sueltas y sin IA: proyectos, indicadores, "
                                             "fiscalización, afectación, imagen satelital, reportes de vecinos."},
     {"name": "Comunas y métricas", "description": "Lo precargado: índice comparativo de las 346 comunas y el "
-                                                  "inventario de las 52 comunas con datos completos."},
+                                                  "inventario de las comunas con datos completos."},
     {"name": "Acción", "description": "Del hallazgo a la acción: a quién acudir, por qué canal, en qué plazo y con "
                                       "qué borrador. Nunca se envía nada en nombre de la persona."},
     {"name": "Pantalla", "description": "Rutas que solo usa el globo (configuración, voz, imágenes)."},
@@ -391,141 +392,11 @@ PATHS: dict[str, dict[str, Any]] = {
         errores=(404,),
         parametros=[{"name": "lugar", "in": "path", "required": True, "schema": _s(), "example": "calbuco"},
                     {"name": "archivo", "in": "path", "required": True, "schema": _s(), "example": "antes.png"}])},
-    "/api/openapi.json": {"get": _op(
-        "Pantalla", "Esta especificación", "OpenAPI 3.1.", _json({"type": "object"}), errores=())},
-    "/api/docs": {"get": _op(
-        "Pantalla", "Swagger UI", "Esta página.",
-        {"description": "HTML.", "content": {"text/html": {"schema": _s()}}}, errores=())},
 }
 
 
-# ---------- /v1: por comuna y recurso (hif/zona/recursos.py) ----------
-
-def _v1() -> dict[str, dict[str, Any]]:
-    from hif.zona import recursos
-
-    catalogo = recursos.CATALOGO
-    grupos: dict[str, list[str]] = {}
-    for r in catalogo.values():
-        grupos.setdefault(r.grupo, []).append(f"`{r.id}`")
-    tabla = "\n".join(f"- **{g}**: {', '.join(ids)}" for g, ids in grupos.items())
-    filtros = sorted({f for r in catalogo.values() for f in r.filtros})
-    comuna = {"name": "comuna", "in": "path", "required": True, "schema": _s(), "example": "ñuñoa",
-              "description": "Nombre con o sin tildes (`ñuñoa`, `Ñuñoa`, `nunoa`), slug o código CUT (`13120`)."}
-    id_proyecto = {"name": "id", "in": "path", "required": True, "schema": _s(), "example": "seia:308",
-                   "description": "`seia:<id>` (proyecto del SEIA) o `sma:<id>` (unidad fiscalizable)."}
-    accion = lambda resumen, desc, cuerpo, respuesta, gasto="ninguno", ejemplo=None: {"post": _op(
-        "Por comuna (v1)", resumen, desc, respuesta, gasto=gasto, errores=(400, 404),
-        parametros=[comuna], cuerpo=_cuerpo(cuerpo, ejemplo))}
-    return {
-        "/v1/comunas": {"get": _op(
-            "Por comuna (v1)", "Las 346 comunas",
-            "Cada comuna con su slug, región y cobertura (`completa` si tiene todos los recursos, `parcial` si solo "
-            "el índice). También lista los recursos y acciones que existen.",
-            _json(_obj({"total": _i(), "completas": _i(), "comunas": _lista(_obj({
-                "slug": _s(), "nombre": _s(), "cut": _s(), "region": _s(), "cobertura": _s(), "url": _s()})),
-                "recursos": _lista(_s()), "acciones": _lista(_s())})), errores=())},
-        "/v1/comunas/{comuna}": {"get": _op(
-            "Por comuna (v1)", "Ficha de una comuna",
-            "Población, puntaje del índice comparativo y la lista de recursos y acciones, con su URL y si hay datos. "
-            "Un agente debería empezar aquí.",
-            _json(_obj({"comuna": _ref("Comuna"), "cobertura": _s(), "poblacion": _n(), "indice": {"type": ["object", "null"]},
-                        "recursos": _lista(_obj({"id": _s(), "grupo": _s(), "titulo": _s(), "descripcion": _s(),
-                                                 "url": _s(), "disponible": {"type": "boolean"}})),
-                        "acciones": _lista(_obj({"id": _s(), "url": _s(), "metodo": _s(), "descripcion": _s()})),
-                        "no_sabemos": _lista(_ref("NoSabemos"))})),
-            parametros=[comuna], errores=(404,))},
-        "/v1/comunas/{comuna}/{recurso}": {"get": _op(
-            "Por comuna (v1)", "Un recurso de la comuna",
-            "Lo precargado de la comuna sobre un tema, con fuente, fecha y certeza.\n\n" + tabla +
-            "\n\nPor defecto, solo lo que está dentro de la comuna (`resumen.fuera_de_la_comuna` dice cuánto hay "
-            "cerca). Los titulares que no son empresa u organismo salen como «Persona natural (no se muestra)».",
-            _json(_ref("Recurso")), errores=(404,),
-            parametros=[comuna,
-                        {"name": "recurso", "in": "path", "required": True, "example": "hospitales",
-                         "schema": {"type": "string", "enum": list(catalogo)}, "description": "El tema."},
-                        _q("cercanos", {"type": "boolean"}, "Incluir lo de las comunas vecinas que trae la precarga."),
-                        _q("q", _s(), "Texto a buscar en nombre, tipo, unidad, titular o dirección."),
-                        *[_q(f, _s(), "Filtro exacto (sin tildes ni mayúsculas). Solo en los recursos que lo "
-                                      "listan en `filtros_posibles`.") for f in filtros],
-                        _q("lat", _n(), "Con lon: ordena por distancia y agrega `distancia_m`."),
-                        _q("lon", _n(), "Longitud."), _q("radio", _n(), "Con lat/lon: solo hasta estos metros."),
-                        _q("limite", _i(), f"Máximo por página (por defecto {recursos.LIMITE_DEFECTO}, tope "
-                                           f"{recursos.LIMITE_MAXIMO})."),
-                        _q("desde", _i(), "Desde qué fila (paginación; ver `siguiente`)."),
-                        _q("formato", _s(enum=["json", "geojson"]), "`geojson`: FeatureCollection de puntos.")])},
-        "/v1/comunas/{comuna}/preguntar": accion(
-            "Preguntar sobre la comuna (IA)",
-            "La investigación completa, acotada a la comuna: clasifica, recolecta (también fuentes en vivo), explica "
-            "en simple y verifica cada cifra y cita con código. Tarda de 10 a 60 s.",
-            _obj({"pregunta": _s(maxLength=500), "lugar": _s("Dirección o referencia dentro de la comuna.",
-                                                             maxLength=200),
-                  "perfil": _s("vecino · municipio · profesional"), "lente": LENTE}, ["pregunta"]),
-            _json(RESPUESTA_AGENTE), gasto="mistral, firecrawl",
-            ejemplo={"pregunta": "¿Qué edificios vienen cerca del Estadio Nacional?", "perfil": "vecino"}),
-        "/v1/comunas/{comuna}/reclamar": accion(
-            "Reclamar: a quién acudir",
-            "Un problema concreto ▶ el organismo competente, el canal y un borrador sin datos personales. No guarda ni "
-            "envía nada.",
-            _obj({"descripcion": _s(maxLength=500), "tipo": _s("agua, aire, ruido, obra, basura, otro…")},
-                 ["descripcion"]),
-            _json(HALLAZGO), ejemplo={"tipo": "ruido", "descripcion": "Una obra trabaja con maquinaria de noche"}),
-        "/v1/comunas/{comuna}/plan-de-accion": accion(
-            "Plan de acción",
-            "Lo encontrado (datos, proyectos, hallazgos) ▶ pasos ante quién, por qué canal, en qué plazo legal y con "
-            "qué fundamento, con borradores.",
-            PATHS["/api/actuar"]["post"]["requestBody"]["content"]["application/json"]["schema"],
-            _json(_obj({"pasos": _lista({"type": "object"}), "emergencias": _lista({"type": "object"}),
-                        "aviso": _s()})),
-            ejemplo={"hallazgos": [{"tipo": "agua", "descripcion": "Sale agua turbia de la llave"}]}),
-        "/v1/comunas/{comuna}/comparar": accion(
-            "Comparar con otras comunas",
-            "Puntaje, lugar, dimensiones y valores del índice comparativo (validado contra el ICVU 2025), tal cual: "
-            "sin IA.",
-            _obj({"con": _lista(_s(), "De 1 a 9 comunas.")}, ["con"]),
-            _json(_obj({"comunas": _lista({"type": "object"}), "mejor": _s(), "desconocidas": _lista({"type": "object"}),
-                        "fuentes": _lista(_ref("Fuente")), "avisos": _lista(_s())})),
-            ejemplo={"con": ["providencia", "la florida", "la pintana"]}),
-        "/v1/proyectos/{id}": {"get": _op(
-            "Proyectos (v1)", "Un proyecto o unidad fiscalizable",
-            "Lo que hay del proyecto en lo precargado y la comuna donde está.",
-            _json(_obj({"proyecto": _ref("Proyecto"), "comuna": _ref("Comuna"), "relacionados": {"type": "object"}})),
-            parametros=[id_proyecto], errores=(404,))},
-        "/v1/proyectos/{id}/fiscalizacion": {"get": _op(
-            "Proyectos (v1)", "Promesa vs. historial",
-            "Lo que prometió en su RCA frente a fiscalizaciones, sancionatorios y multas de la SMA.",
-            _json(FISCALIZACION), parametros=[id_proyecto], errores=(), mcp="fiscalizacion")},
-        "/v1/proyectos/{id}/satelite": {"get": _op(
-            "Proyectos (v1)", "Imagen satelital antes y después",
-            "Sentinel-2 con índice de cambio. Indicativo (≈): nunca es prueba de avance ni de incumplimiento.",
-            _json({"type": "object"}), parametros=[id_proyecto], errores=(), mcp="imagen_satelital")},
-    }
-
-
-COMUNA = _obj({"slug": _s(), "nombre": _s(), "cut": {"type": ["string", "null"]},
-               "region": {"type": ["string", "null"]}, "centroide": {"type": ["array", "null"], "items": _n()},
-               "datos_al": {"type": ["string", "null"]}})
-NO_SABEMOS = _obj({"que": _s(), "por_que": _s(), "como": _s("Cómo conseguirlo.")})
-FUENTE_V1 = _obj({"fuente": _s(), "url": _s(), "responsable": _s(), "fecha": _s("Corte del dato."),
-                  "consultado": _s("Cuándo lo leímos."), "certeza": CERTEZA, "nota": _s()})
-RECURSO = _obj({
-    "comuna": _ref("Comuna"), "recurso": _s(), "titulo": _s(), "descripcion": _s(),
-    "cobertura": _s("completa · parcial (comuna sin precarga) · sin_datos (la precarga no trae este archivo)"),
-    "total": _i("Filas después de los filtros."), "desde": _i(), "mostrados": _i(),
-    "datos": _lista({"type": "object"}, "Una fila por elemento, cada una con `certeza`."),
-    "resumen": {"type": "object", "description": "Conteos (por estado, categoría…) y `fuera_de_la_comuna`."},
-    "fuentes": _lista(FUENTE_V1), "certeza": {"type": ["string", "null"], "description": "oficial · aproximado · "
-                                                                                      "sin_confirmar · mixta"},
-    "consultado": {"type": ["string", "null"]}, "no_sabemos": _lista(_ref("NoSabemos")),
-    "avisos": _lista(_s(), "Lo que hay que decir al mostrar estos datos."),
-    "filtros_posibles": _lista(_s()), "siguiente": {"type": ["string", "null"], "description": "Próxima página."},
-})
-ESQUEMAS.update({"Comuna": COMUNA, "NoSabemos": NO_SABEMOS, "Recurso": RECURSO})
-PATHS.update(_v1())
-
-
 def especificacion(servidor: str = "") -> dict[str, Any]:
-    """La especificación completa. `servidor`: la URL base que verá Swagger (por defecto, la misma de la página)."""
+    """Solo las rutas /api escritas a mano (sin las /v1, que genera FastAPI). La completa: `combinar(app)`."""
     return {
         "openapi": "3.1.0",
         "info": {"title": "Lo que viene · API", "version": VERSION, "description": DESCRIPCION,
@@ -537,21 +408,16 @@ def especificacion(servidor: str = "") -> dict[str, Any]:
     }
 
 
-SWAGGER_HTML = """<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lo que viene · API</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
-</head>
-<body>
-  <div id="swagger"></div>
-  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
-  <script>
-    SwaggerUIBundle({url: "/api/openapi.json", dom_id: "#swagger", deepLinking: true,
-                     docExpansion: "list", defaultModelsExpandDepth: 0, tryItOutEnabled: false});
-  </script>
-</body>
-</html>
-"""
+def combinar(app: Any) -> dict[str, Any]:
+    """La especificación de toda la API: lo que FastAPI genera de las rutas /v1 (Pydantic) más las /api de aquí."""
+    from fastapi.openapi.utils import get_openapi
+
+    generada = get_openapi(title="Lo que viene · API", version=VERSION, description=DESCRIPCION, routes=app.routes,
+                           tags=TAGS)
+    base = especificacion()
+    base["paths"] = {**generada.get("paths", {}), **PATHS}
+    comunes = generada.get("components", {}).get("schemas", {})
+    choque = set(comunes) & set(ESQUEMAS)
+    assert not choque, f"Esquemas con el mismo nombre en Pydantic y en openapi.py: {choque}"
+    base["components"] = {"schemas": {**ESQUEMAS, **comunes}}
+    return base
