@@ -37,6 +37,6 @@ Para agregar una idea: copia la estructura de las anteriores (la historia, qué 
 Hay dos documentos que se complementan:
 
 - **[PropIA · plan maestro](03-propia.md)** (Diego): el **motor**. Un agente para todo Chile que elige las fuentes según el lugar, con un registro de fuentes, niveles de certeza ✔ ≈ ?, perfiles, «A mí me pasa» y «Vigilar esta cuadra». Integra las ideas 1, 2 y 3.
-- **[Lo que viene](04-lo-que-viene.md)** (equipo): las **tres lentes de la demo** sobre ese motor (Estación Central, Mejillones y Chiloé), con la promesa de cada proyecto (RCA) contra su historial (SMA), y las capas Papel, Calle y Cielo de la idea de Jorge. Su tabla «Qué toma de cada idea del equipo» dice qué entra de cada propuesta.
+- **[Lo que viene](04-lo-que-viene.md)** (equipo): las **tres lentes de la demo** sobre ese motor (Estación Central, Mejillones y Calbuco), con la promesa de cada proyecto (RCA) contra su historial (SMA), y las capas Papel, Calle y Cielo de la idea de Jorge. Su tabla «Qué toma de cada idea del equipo» dice qué entra de cada propuesta.
 
 Contexto previo: [../.plans/findings-2026-12-05.md](../.plans/findings-2026-12-05.md)
