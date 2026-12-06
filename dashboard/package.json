@@ -1,0 +1,30 @@
+{
+  "name": "zona-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dashboard local del agente investigador de zonas (hif/zona). pnpm dev levanta la API en Python y la web.",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"pnpm:dev:api\" \"pnpm:dev:web\"",
+    "dev:api": "node scripts/api.mjs",
+    "dev:web": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
