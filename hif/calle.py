@@ -1,0 +1,340 @@
+"""Capa Calle de «Lo que viene» (issue #38): reportes de vecinos por voz, en el mapa, junto al proyecto más cercano.
+
+    audio ─(ElevenLabs STT)→ texto ─(se descarta el audio)
+    texto ─(reglas por lente)→ tema + gravedad ─(ocultar_datos)→ texto anonimizado
+    GPS | dirección (Nominatim) | proyecto elegido → lat/lon → proyecto más cercano (≤ RADIO_M)
+                                                  → se guarda solo lat/lon redondeadas (~100 m)
+
+Tres lentes con sus temas: ciudad (ruido, faena, vereda cerrada, falta de agua), industria (polvo, olor,
+camiones) y mar (mortandad, basura de centros de cultivo, olor, marea roja). Los temas de obra pública
+(faena, vereda cerrada) viven dentro de ciudad.
+
+Privacidad (Ley 21.719): **nunca se guarda el audio** (se transcribe y se descarta), **nunca se guarda la
+dirección** (solo lat/lon redondeadas a 3 decimales), la caché de geocodificación vive solo en memoria y
+el texto se guarda sin RUT, correos ni teléfonos (`hif.privacidad.ocultar_datos`, la misma de los votos
+de La Ley Clara).
+
+La clasificación es por palabras clave, no con IA: gratis, instantánea, no inventa y muestra por qué
+clasificó así (`motivo`). Los proyectos salen de `hif.proyectos.buscar_proyectos` (pendiente del #33).
+Un reporte de vecino **no está verificado**: la herramienta `reportes_vecinos` lo dice siempre.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import threading
+import time
+import unicodedata
+import uuid
+from collections.abc import Callable
+from datetime import datetime, timezone
+from typing import Any
+
+from hif.config import ROOT
+from hif.privacidad import ocultar_datos
+from hif.proyectos import LENTES, Lente, Proyecto, buscar_proyectos, distancia_m
+
+REPORTES = ROOT / "data" / "processed" / "reportes_vecinos.jsonl"
+RADIO_M = 1000       # más lejos que esto, el reporte queda en el mapa pero sin proyecto asociado
+DECIMALES = 3        # 0,001° ≈ 111 m de latitud (≈ 93 m de longitud en Santiago)
+MAX_TEXTO = 4000
+AVISO = "Reportes de vecinos: no están verificados. Muestran lo que la gente cuenta, no un hecho comprobado."
+
+# ---------- clasificación ----------
+
+# lente → tema → (etiqueta, palabras clave). Se comparan sin tildes ni mayúsculas, al inicio de palabra.
+TEMAS: dict[str, dict[str, tuple[str, tuple[str, ...]]]] = {
+    "ciudad": {
+        "ruido": ("Ruido", (
+            "ruido", "bulla", "martill", "vibracion", "de noche", "madrugada", "taladr", "golpes",
+        )),
+        "faena": ("Faena de la obra", (
+            "faena", "sin trabajadores", "no hay trabajadores", "nadie trabajando", "paralizad", "detenid",
+            "abandonad", "obra parada", "no avanza", "no ha avanzado", "sin avance", "atrasad",
+        )),
+        "vereda_cerrada": ("Vereda o calle cerrada", (
+            "vereda", "cerraron la calle", "calle cerrada", "cortaron la calle", "no se puede pasar",
+            "no puedo pasar", "desvio", "bloquead", "taparon la entrada",
+        )),
+        "falta_agua": ("Falta de agua", (
+            "sin agua", "falta de agua", "no hay agua", "no tenemos agua", "corte de agua", "cortaron el agua",
+            "poca presion", "baja presion", "presion del agua",
+        )),
+    },
+    "industria": {
+        "polvo": ("Polvo", (
+            "polvo", "polvillo", "material particulado", "hollin", "ceniza", "carbon", "tierra",
+        )),
+        "olor": ("Olor", ("olor", "hediond", "pestilen", "huele", "azufre", "gas ")),
+        "camiones": ("Camiones", (
+            "camion", "transito pesado", "trafico pesado", "tolva", "rampla", "maquinaria pesada",
+        )),
+    },
+    "mar": {
+        "mortandad": ("Mortandad", (
+            "mortandad", "muert", "varad", "flotando", "aparecieron peces", "aparecieron salmones",
+        )),
+        "basura_cultivo": ("Basura de centros de cultivo", (
+            "basura", "plumavit", "boya", "cabos", "redes", "jaula", "flotador", "desecho", "ensucia",
+        )),
+        "olor": ("Olor", ("olor", "hediond", "pestilen", "huele", "podrid")),
+        "marea_roja": ("Marea roja", (
+            "marea roja", "floracion", "algas", "veda", "toxina", "vpm", "mariscos", "agua roja", "agua cafe",
+        )),
+    },
+}
+SIN_TEMA = ("otro", "Otro")
+
+# Sube la gravedad a «alta»: daño a personas o un evento masivo.
+ALTA = ("accidente", "herid", "intoxic", "vomit", "hospital", "urgencia", "enferm", "ninos", "adulto mayor",
+        "peligro", "miles", "masiv", "toneladas")
+# Sube la gravedad a «media»: el problema dura o se repite.
+MEDIA = ("semana", "meses", "mes ", "todos los dias", "cada dia", "hace tiempo", "otra vez", "de nuevo",
+         "no puedo", "no se puede", "de noche", "madrugada")
+# Temas que de por sí son al menos «media».
+BASE_MEDIA = {"faena", "vereda_cerrada", "falta_agua", "mortandad", "marea_roja"}
+GRAVEDADES = ("baja", "media", "alta")
+
+
+def normalizar(texto: str) -> str:
+    sin_tildes = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return " " + re.sub(r"[^a-z0-9]+", " ", sin_tildes.lower()).strip() + " "
+
+
+def _hallar(t: str, claves: tuple[str, ...]) -> list[str]:
+    # " clave" al inicio de palabra: «herid» calza con «herido», pero «mes » no calza con «mesa».
+    return [c for c in claves if f" {c}" in t]
+
+
+def detectar_lente(texto: str) -> Lente:
+    """La lente con más palabras clave en el texto; ciudad si empatan o no hay ninguna."""
+    t = normalizar(texto)
+    puntos = {lente: sum(len(_hallar(t, c)) for _, c in TEMAS[lente].values()) for lente in LENTES}
+    mejor = max(LENTES, key=lambda le: (puntos[le], le == "ciudad"))
+    return mejor if puntos[mejor] else "ciudad"
+
+
+def clasificar(texto: str, lente: Lente) -> dict[str, Any]:
+    """Tema (el con más palabras clave dentro de la lente), temas secundarios y gravedad, con el porqué."""
+    t = normalizar(texto)
+    temas = TEMAS[lente]
+    puntajes = {tema: _hallar(t, claves) for tema, (_, claves) in temas.items()}
+    hallados = sorted((k for k, v in puntajes.items() if v), key=lambda k: -len(puntajes[k]))
+    tema = hallados[0] if hallados else SIN_TEMA[0]
+    alta, media = _hallar(t, ALTA), _hallar(t, MEDIA)
+    if alta:
+        gravedad, motivo_g = "alta", alta
+    elif media or tema in BASE_MEDIA:
+        gravedad, motivo_g = "media", media
+    else:
+        gravedad, motivo_g = "baja", []
+    return {
+        "lente": lente,
+        "tema": tema,
+        "tema_etiqueta": temas[tema][0] if tema in temas else SIN_TEMA[1],
+        "otros_temas": hallados[1:],
+        "gravedad": gravedad,
+        "motivo": sorted({c.strip() for c in puntajes.get(tema, []) + motivo_g}),
+    }
+
+
+# ---------- geocodificación (Nominatim; caché solo en memoria y 1 consulta por segundo) ----------
+
+NOMINATIM = "https://nominatim.openstreetmap.org/search"
+_geo_lock = threading.Lock()
+_geo_cache: dict[str, dict[str, float] | None] = {}
+_ultima_consulta = 0.0
+
+
+def geocodificar(direccion: str) -> dict[str, float] | None:
+    """`{lat, lon}` de una dirección en Chile, o None. La caché vive en memoria: nunca se escribe a disco."""
+    global _ultima_consulta
+    clave = normalizar(direccion).strip()
+    if not clave:
+        return None
+    with _geo_lock:
+        if clave in _geo_cache:
+            return _geo_cache[clave]
+        import httpx
+
+        from hif.http import USER_AGENT
+
+        espera = 1.0 - (time.monotonic() - _ultima_consulta)
+        if espera > 0:
+            time.sleep(espera)
+        _ultima_consulta = time.monotonic()
+        resp = httpx.get(NOMINATIM, params={"q": direccion, "format": "jsonv2", "countrycodes": "cl", "limit": 1},
+                         headers={"User-Agent": USER_AGENT, "Accept-Language": "es"}, timeout=15)
+        resp.raise_for_status()
+        hits = resp.json()
+        hallado = {"lat": float(hits[0]["lat"]), "lon": float(hits[0]["lon"])} if hits else None
+        _geo_cache[clave] = hallado
+        return hallado
+
+
+# ---------- transcripción ----------
+
+def transcribir_elevenlabs(audio: bytes, nombre_archivo: str) -> str:
+    from hif.services import elevenlabs
+
+    return str(elevenlabs.stt(audio, filename=nombre_archivo).get("text", "")).strip()
+
+
+# ---------- reportes ----------
+
+class ReporteInvalido(ValueError):
+    """El reporte no trae lo mínimo (texto o audio, y una ubicación)."""
+
+
+_escritura = threading.Lock()
+
+
+def _ref(p: Proyecto, lat: float, lon: float) -> dict[str, Any]:
+    d = distancia_m(lat, lon, p["lat"], p["lon"])
+    return {"id": p["id"], "nombre": p["nombre"], "lente": p["lente"],
+            "distancia_m": int(round(d, -2)), "ejemplo": bool(p.get("ejemplo"))}  # a 100 m, como la ubicación
+
+
+def procesar_reporte(
+    *,
+    audio: bytes | None = None,
+    nombre_archivo: str = "audio.webm",
+    texto: str | None = None,
+    lat: float | None = None,
+    lon: float | None = None,
+    direccion: str | None = None,
+    id_proyecto: str | None = None,
+    lente: Lente | None = None,
+    buscar: Callable[..., list[Proyecto]] = buscar_proyectos,
+    transcribir: Callable[[bytes, str], str] = transcribir_elevenlabs,
+    geocodificador: Callable[[str], dict[str, float] | None] = geocodificar,
+    guardar: bool = True,
+    ejemplo: bool = False,
+) -> dict[str, Any]:
+    """Arma (y guarda) un reporte. Si viene `texto`, no se transcribe (sirve para la demo sin llaves).
+
+    Ubicación, en orden de preferencia: lat/lon (GPS) → dirección → el proyecto elegido.
+    Lente: la indicada → la del proyecto asociado → la que sugieren las palabras del texto.
+    El audio y la dirección se usan y se descartan: no salen de esta función.
+    """
+    if lente is not None and lente not in LENTES:
+        raise ReporteInvalido("La lente debe ser ciudad, industria o mar.")
+    texto = (texto or "").strip()
+    if not texto:
+        if not audio:
+            raise ReporteInvalido("Graba un audio o escribe lo que pasa.")
+        texto = transcribir(audio, nombre_archivo)
+        if not texto:
+            raise ReporteInvalido("No se entendió el audio. Intenta grabarlo de nuevo, más cerca del micrófono.")
+    del audio  # se transcribe y se descarta: nunca se guarda
+    texto = texto[:MAX_TEXTO]
+
+    elegido = None
+    if id_proyecto:
+        elegido = next((p for p in buscar() if p["id"] == str(id_proyecto)), None)
+        if elegido is None:
+            raise ReporteInvalido("No encontramos ese proyecto.")
+    fuente = None
+    if lat is not None and lon is not None:
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            raise ReporteInvalido("La ubicación no es válida.")
+        fuente = "gps"
+    elif direccion and direccion.strip():
+        g = geocodificador(direccion.strip())
+        if g:
+            lat, lon, fuente = g["lat"], g["lon"], "direccion"
+        elif elegido is None:
+            raise ReporteInvalido("No encontramos esa dirección. Prueba con calle, número y comuna.")
+    if fuente is None:
+        if elegido is None:
+            raise ReporteInvalido("Indica dónde es: usa tu ubicación, escribe una dirección o elige el proyecto.")
+        lat, lon, fuente = elegido["lat"], elegido["lon"], "proyecto"
+    del direccion  # solo sirvió para ubicar: nunca se guarda
+
+    if elegido is None:
+        cercanos = buscar(lat, lon, RADIO_M, lente)
+        elegido = cercanos[0] if cercanos else None
+    proyecto = _ref(elegido, lat, lon) if elegido else None
+    lente_final: Lente = lente or (elegido["lente"] if elegido else detectar_lente(texto))
+
+    reporte = {
+        "id": uuid.uuid4().hex[:12],
+        "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        **clasificar(texto, lente_final),  # se clasifica con el texto original…
+        "texto": ocultar_datos(texto),     # …y se guarda sin RUT, correos ni teléfonos
+        "lat": round(lat, DECIMALES),
+        "lon": round(lon, DECIMALES),
+        "ubicacion": fuente,
+        "proyecto": proyecto,
+        "verificado": False,
+        "ejemplo": ejemplo,
+    }
+    if guardar:
+        with _escritura:
+            REPORTES.parent.mkdir(parents=True, exist_ok=True)
+            with REPORTES.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(reporte, ensure_ascii=False) + "\n")
+    return reporte
+
+
+def listar_reportes() -> list[dict[str, Any]]:
+    """Todos los reportes guardados, del más nuevo al más antiguo. Ignora líneas corruptas."""
+    if not REPORTES.exists():
+        return []
+    salida = []
+    for linea in REPORTES.read_text(encoding="utf-8").splitlines():
+        try:
+            salida.append(json.loads(linea))
+        except ValueError:
+            continue
+    return sorted(salida, key=lambda r: r.get("fecha", ""), reverse=True)
+
+
+def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio_m: float = RADIO_M,
+                     lente: Lente | None = None, id_proyecto: str | None = None) -> dict[str, Any]:
+    """Herramienta `reportes_vecinos`: reportes cerca de un punto o de un proyecto, con su resumen.
+
+    Filtros (todos opcionales y combinables): un punto y un radio, una lente, un proyecto.
+    """
+    rs = listar_reportes()
+    if lente:
+        rs = [r for r in rs if r.get("lente") == lente]
+    if id_proyecto:
+        rs = [r for r in rs if (r.get("proyecto") or {}).get("id") == str(id_proyecto)]
+    if lat is not None and lon is not None:
+        rs = [r for r in rs if distancia_m(lat, lon, r["lat"], r["lon"]) <= radio_m]
+    por_tema: dict[str, int] = {}
+    por_gravedad = {g: 0 for g in GRAVEDADES}
+    for r in rs:
+        por_tema[r["tema_etiqueta"]] = por_tema.get(r["tema_etiqueta"], 0) + 1
+        por_gravedad[r["gravedad"]] = por_gravedad.get(r["gravedad"], 0) + 1
+    return {
+        "aviso": AVISO,
+        "total": len(rs),
+        "por_tema": dict(sorted(por_tema.items(), key=lambda kv: -kv[1])),
+        "por_gravedad": por_gravedad,
+        "ultimo": rs[0]["fecha"] if rs else None,
+        "reportes": rs,
+    }
+
+
+# Definición para el agente (formato de herramientas de la Claude API). Falta sumarla a hif.agente y al MCP.
+HERRAMIENTA = {
+    "name": "reportes_vecinos",
+    "description": (
+        "Reportes de vecinos (por voz, anonimizados y NO verificados) cerca de un punto o de un proyecto: "
+        "tema, gravedad y fecha, con un resumen por tema y gravedad. Úsala para contrastar lo que dicen los "
+        "papeles con lo que cuenta la gente. Preséntalos siempre como reportes, nunca como hechos."
+    ),
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "lat": {"type": "number"},
+            "lon": {"type": "number"},
+            "radio_m": {"type": "number", "description": f"Radio en metros (por defecto {RADIO_M})"},
+            "lente": {"type": "string", "enum": list(LENTES)},
+            "id_proyecto": {"type": "string"},
+        },
+    },
+}
