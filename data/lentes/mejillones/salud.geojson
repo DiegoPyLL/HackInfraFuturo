@@ -1,0 +1,132 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Mejillones",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "103104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.44633,
+     -23.10267
+    ]
+   },
+   "properties": {
+    "codigo": "103104",
+    "nombre": "Hospital de Mejillones",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bernardo O'Higgins 451",
+    "comuna": "Mejillones",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200912",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.845764,
+     -23.335784
+    ]
+   },
+   "properties": {
+    "codigo": "200912",
+    "nombre": "SUR Baquedano",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Salvador Allende 112",
+    "comuna": "Sierra Gorda",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201273",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.27598,
+     -22.71075
+    ]
+   },
+   "properties": {
+    "codigo": "201273",
+    "nombre": "Posta Rural Tomislav Oscoic",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Carolina de Michilla S/N",
+    "comuna": "Mejillones",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.846695,
+     -23.335961
+    ]
+   },
+   "properties": {
+    "codigo": "103400",
+    "nombre": "Posta de Salud Rural Baquedano",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Salvador Allende 112",
+    "comuna": "Sierra Gorda",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103220",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.398916,
+     -23.645191
+    ]
+   },
+   "properties": {
+    "codigo": "103220",
+    "nombre": "Clínica La Portada",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Balmaceda 2648",
+    "comuna": "Antofagasta",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}
