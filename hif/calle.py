@@ -15,7 +15,8 @@ el texto se guarda sin RUT, correos ni teléfonos (`hif.privacidad.ocultar_datos
 de La Ley Clara).
 
 La clasificación es por palabras clave, no con IA: gratis, instantánea, no inventa y muestra por qué
-clasificó así (`motivo`). Los proyectos salen de `hif.proyectos.buscar_proyectos` (pendiente del #33).
+clasificó así (`motivo`). Los proyectos salen de `hif.proyectos.buscar_proyectos`, conectada al motor del #33
+(`hif.zona`, precargas de `data/lentes/`).
 Un reporte de vecino **no está verificado**: la herramienta `reportes_vecinos` lo dice siempre.
 """
 
