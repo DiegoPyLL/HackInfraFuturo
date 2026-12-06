@@ -6,7 +6,6 @@ RUT, correos y teléfonos. El archivo está en .gitignore: nunca se sube al repo
 """
 import json
 import os
-import re
 import threading
 from datetime import datetime
 from pathlib import Path
@@ -14,28 +13,17 @@ from pathlib import Path
 from core import filtro, prompts
 from core.citas import hay_verificada
 from core.llm import ultimo_modelo
+from hif.privacidad import ocultar_datos  # noqa: F401  (también la usan quienes importan votos)
 
 ARCHIVO = Path(os.getenv("VOTOS_ARCHIVO") or Path(__file__).resolve().parents[1] / "data" / "votos" / "votos.jsonl")
 MOTIVOS = ["No responde lo que pregunté", "Difícil de entender", "La cita no respalda la respuesta", "Suena a opinión"]
 _candado = threading.Lock()  # varias personas pueden votar a la vez
-
-_DATOS_PERSONALES = [
-    (re.compile(r"(?<!\d)\d{1,2}\.?\d{3}\.?\d{3}-[\dkK](?![\w])"), "[RUT]"),
-    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "[CORREO]"),
-    (re.compile(r"(?:\+?56[\s.-]?)?(?<!\d)[29](?:[\s.-]?\d){8}(?!\d)"), "[TELÉFONO]"),  # celulares y fijos
-]
 
 
 def traza():
     """Con qué se generó una respuesta."""
     proveedor, modelo = ultimo_modelo()  # el que respondió, que en una cadena puede ser un respaldo
     return {"proveedor": proveedor, "modelo": modelo, "version": prompts.VERSION}
-
-
-def ocultar_datos(texto):
-    for patron, reemplazo in _DATOS_PERSONALES:
-        texto = patron.sub(reemplazo, texto)
-    return texto
 
 
 def citas_de(r):

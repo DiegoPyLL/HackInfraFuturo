@@ -62,10 +62,13 @@ def _leer_lente(slug: str, archivo: str):
         return None
 
 
-def _fuentes_lente(slug: str) -> list[dict]:
+def _fuentes_lente(slug: str, ids: set[str] | None = None) -> list[dict]:
     # fuentes.json trae «Nombre (https://…)» en un solo campo: se separan para la lista de fuentes.
+    # Con `ids`, solo las fuentes de esa respuesta (los «fuentes» de cada entrada de demo.json).
     salida = []
     for f in _leer_lente(slug, "fuentes.json") or []:
+        if ids is not None and f.get("id") not in ids:
+            continue
         m = re.match(r"^(.*?)\s*\((https?://[^)\s]+)\)\s*$", f.get("nombre", ""))
         if m:
             salida.append({"titulo": m[1], "url": m[2], "oficial": True,
@@ -73,85 +76,267 @@ def _fuentes_lente(slug: str) -> list[dict]:
     return salida
 
 
-def _calbuco() -> dict:
-    """Lente Mar (#36) con los datos reales precargados: textos de demo.json, capa del mapa y la solicitud
-    a Sernapesca de acciones.json. Si faltan los archivos, responde solo con el mapa."""
-    textos = [d["texto"] for d in (_leer_lente("calbuco", "demo.json") or [])[:2] if d.get("texto")]
-    respuesta = "\n\n".join(textos) or "En el mapa están los proyectos del SEIA y las instalaciones que fiscaliza la SMA en Calbuco."
-    respuesta += ("\n\nEn el mapa, **✔** es la ubicación oficial de la SMA y **≈** una ubicación aproximada. "
-                  "Toca un pin para ver sus fiscalizaciones y sanciones.")
+# Lente Mar: pregunta → entrada de demo_mar.json (scripts/demo_mar.py: 0 salmoneras, 1 fondo marino, 2 sanciones).
+# «¿Cumplen lo que prometieron?» sigue con demo.json (toda la SMA de la comuna, no solo las salmoneras).
+CUMPLEN = ("cumpl", "promet")
+TEMAS_MAR = (
+    (("sanci", "multa", "infrac", "multad"), 2),
+    (("fondo", "infa", "antibi", "antimicrob", "mortalidad", "floraci", "marea roja"), 1),
+    (("cuánt", "cuant", "crecer", "concesi", "solicitud"), 0),
+)
+SUGERENCIAS_MAR = ("¿Cuántas salmoneras hay en Calbuco y cuáles quieren crecer?",
+                   "¿Cómo está el fondo marino donde están las salmoneras de Calbuco?",
+                   "¿Alguna salmonera de Calbuco ha sido sancionada?")
+
+
+def _fuentes_mar(entrada: dict) -> list[dict]:
+    """Fuentes de una respuesta de demo_mar.json. SUBPESCA, Sernapesca y el MMA no están en fuentes.json:
+    salen de fuentes_acuicultura.json, fuentes_areas_protegidas.json y del «por qué» de la entrada."""
+    ids = set(entrada.get("fuentes", []))
+    salida = _fuentes_lente("calbuco", ids & {f.get("id") for f in _leer_lente("calbuco", "fuentes.json") or []})
+    if "subpesca" in ids:  # solo las capas de concesiones y solicitudes: las que usan estas respuestas
+        for f in _leer_lente("calbuco", "fuentes_acuicultura.json") or []:
+            if (f.get("capa") in ("concesiones_acuicultura", "solicitudes_acuicultura")
+                    and str(f.get("servicio", "")).startswith("https://")):
+                salida.append({"titulo": f"{f.get('organismo') or 'SUBPESCA'} · {f.get('descripcion') or f['capa']}",
+                               "url": f["servicio"], "oficial": True,
+                               "vigencia": f"leído el {f['fecha_consulta']}" if f.get("fecha_consulta") else ""})
+    if "mma_ide" in ids:  # las capas de las áreas que cita la respuesta (o todas las que tienen áreas en la lente)
+        areas = _leer_lente("calbuco", "fuentes_areas_protegidas.json") or {}
+        citadas = {a.get("tipo") for a in entrada.get("areas_cercanas", []) if a.get("tipo")}
+        for c in areas.get("capas", []) if isinstance(areas, dict) else []:
+            if citadas and c.get("tipo") not in citadas:
+                continue
+            if c.get("areas_en_la_lente") and str(c.get("descarga", "")).startswith("https://"):
+                salida.append({"titulo": f"Ministerio del Medio Ambiente · {c.get('tipo') or c.get('capa')}",
+                               "url": c["descarga"], "oficial": True,
+                               "vigencia": f"leído el {c['fecha_consulta']}" if c.get("fecha_consulta") else ""})
+    if "sernapesca" in ids and (m := re.search(r"https://\S+", entrada.get("por_que", ""))):
+        salida.append({"titulo": "Sernapesca · boletín ambiental de los informes INFA", "url": m[0].rstrip(".,"),
+                       "oficial": True, "vigencia": ""})
+    return salida
+
+
+def _calbuco(q: str = "") -> dict:
+    """Lente Mar (#36) con los datos reales precargados. Las preguntas del pescador (salmoneras, fondo marino,
+    sanciones) responden con su entrada de demo_mar.json (#92); «¿cumplen?», los proyectos y lo demás (aire, agua)
+    pasan por _lente(), como en las otras lentes (#75). Si la respuesta no trae otra acción, va la solicitud a
+    Sernapesca de acciones.json."""
+    mar = _leer_lente("calbuco", "demo_mar.json") or []
+    # «¿Qué van a construir cerca de las salmoneras?» pregunta por proyectos: va a demo.json aunque nombre salmoneras.
+    otra_cosa = any(c in q for c in CUMPLEN) or any(p in q for p in ("construir", "proyecto"))
+    tema = None if otra_cosa else next((i for claves, i in TEMAS_MAR
+                                        if i < len(mar) and any(c in q for c in claves)), None)
     campos = ("titulo", "destinatario", "borrador")
-    accion = next(({k: a[k] for k in campos} for a in _leer_lente("calbuco", "acciones.json") or []
-                   if all(a.get(k) for k in campos)), None)
-    r = {
-        "advertencias": ["Modo demo: respuesta armada con los datos precargados de la lente Calbuco (SEIA y SMA), "
-                         "sin el agente. El borrador no se envía solo: complétalo y envíalo tú."],
-        "costo_usd": 0.0,
-        "respuesta": respuesta,
-        "citas": [],
-        "fuentes": _fuentes_lente("calbuco"),
-        "mapa": {"lente": "calbuco", "etiqueta": "Calbuco"},
-    }
-    if accion:
+    acciones = [a for a in _leer_lente("calbuco", "acciones.json") or [] if all(a.get(k) for k in campos)]
+    if tema is None:
+        r = _lente("calbuco", q)
+        if "accion" not in r and acciones:
+            r["accion"] = {k: acciones[0][k] for k in campos}
+        return r
+    elegida = mar[tema]
+    respuesta = elegida.get("texto", "") + ("\n\nEn el mapa, **✔** es la ubicación oficial de la SMA y **≈** una "
+                                            "ubicación aproximada. Toca un pin para ver sus fiscalizaciones y sanciones.")
+    otras = [s for i, s in enumerate(SUGERENCIAS_MAR[:len(mar)]) if i != tema]
+    if otras:
+        respuesta += "\n\nTambién puedes preguntar: " + " · ".join(f"«{o}»" for o in otras)
+    advertencias = ["Modo demo: respuesta armada con los datos precargados de la lente Calbuco (SUBPESCA, SMA, "
+                    "Sernapesca y Ministerio del Medio Ambiente), sin el agente. El borrador no se envía solo."]
+    if elegida.get("por_que"):
+        advertencias.append(elegida["por_que"])
+    r = {"advertencias": advertencias, "costo_usd": 0.0, "respuesta": respuesta, "citas": [],
+         "fuentes": _fuentes_mar(elegida), "mapa": {"lente": "calbuco", "etiqueta": "Calbuco"}}
+    _, res, leido = _datos_lente("calbuco")
+    if res:
+        r["ficha"] = _ficha_lente("Calbuco", res, leido)
+    accion = next((a for a in acciones if a.get("id") == elegida.get("accion")), None) if elegida.get("accion") else None
+    if accion or (acciones and not elegida.get("accion")):
+        r["accion"] = {k: (accion or acciones[0])[k] for k in campos}
+    return r
+
+
+# Pregunta → entrada de demo.json (0 proyectos, 1 ¿cumplen?, 2 aire, 3 agua); por defecto, la 0.
+TEMAS = (
+    (("cumpl", "promet", "sanci", "multa", "fiscaliz", "sma"), 1),
+    (("aire", "contamin", "emisi", "respir", "humo", "polvo", "smog"), 2),
+    (("agua", "desal", "pozo"), 3),
+)
+TEMAS_MEJILLONES = TEMAS  # nombre anterior
+
+
+def _sugerencias(comuna: str) -> tuple[str, ...]:
+    """Las 4 preguntas nombrando la comuna: el chat aún no guarda historial y cada pregunta va sola."""
+    return (f"Vivo en {comuna}. ¿Qué proyectos vienen?", f"¿Las empresas de {comuna} cumplen lo que prometieron?",
+            f"¿Cómo está el aire en {comuna}?", f"¿Y el agua en {comuna}?")
+
+
+# Lentes con datos precargados (data/lentes/<slug>/) que responden con demo.json, ficha, fuentes y acción.
+LENTES_DEMO = {
+    "mejillones": {"comuna": "Mejillones", "claves": ("mejillones", "angamos", "hornitos", "norquim"),
+                   "sea": "Servicio de Evaluación Ambiental, Región de Antofagasta",
+                   "seremi": "Ministerio del Medio Ambiente, Seremi de Antofagasta"},
+    "estacion-central": {"comuna": "Estación Central",
+                         "claves": ("estación central", "estacion central", "san alberto hurtado"),
+                         "sea": "Servicio de Evaluación Ambiental, Región Metropolitana",
+                         "seremi": "Ministerio del Medio Ambiente, Seremi Metropolitana"},
+    # Calbuco responde con _calbuco(): las preguntas del pescador van a demo_mar.json y las demás pasan por _lente().
+    "calbuco": {"comuna": "Calbuco", "claves": CLAVES_CALBUCO,
+                "sea": "Servicio de Evaluación Ambiental, Región de Los Lagos",
+                "seremi": "Ministerio del Medio Ambiente, Seremi de Los Lagos"},
+}
+CLAVES_MEJILLONES = LENTES_DEMO["mejillones"]["claves"]
+SUGERENCIAS_MEJILLONES = _sugerencias("Mejillones")
+SUGERENCIAS_ESTACION_CENTRAL = _sugerencias("Estación Central")
+NOMBRES_FUENTES = {"seia": "SEIA", "sma": "SMA", "sinca": "SINCA", "censo2024": "INE", "relaves": "SERNAGEOMIN",
+                   "dga": "DGA", "snifa_fichas": "fichas SNIFA"}
+
+
+def _miles(n) -> str:
+    return f"{n:,.0f}".replace(",", ".") if isinstance(n, (int, float)) else "—"
+
+
+def _datos_lente(slug: str) -> tuple[list[dict], dict, dict[str, str]]:
+    """(entradas de demo.json, resumen.json, {id de fuente: fecha de lectura}); vacíos si la lente no está."""
+    leido = {f.get("id"): f.get("leido", "") for f in _leer_lente(slug, "fuentes.json") or []}
+    return _leer_lente(slug, "demo.json") or [], _leer_lente(slug, "resumen.json") or {}, leido
+
+
+def _ficha_lente(comuna: str, res: dict, leido: dict[str, str]) -> dict:
+    """Ficha con las cifras de resumen.json, cada una con su fuente, responsable y fecha de lectura."""
+    s, sma, aire, censo = res.get("seia", {}), res.get("sma", {}), res.get("aire", {}), res.get("censo", {})
+    relaves, agua = res.get("relaves", {}), res.get("agua", {})
+
+    def item(dato, valor, fuente, responsable, fid):
+        return {"dato": dato, "valor": valor, "fuente": fuente, "responsable": responsable, "fecha": leido.get(fid, "")}
+
+    territorio = [item("Proyectos en el SEIA", f"{_miles(s.get('proyectos'))} · {s.get('en_calificacion', 0)} en calificación",
+                       "SEIA", "Servicio de Evaluación Ambiental", "seia")]
+    if relaves and relaves.get("depositos"):
+        estados = ", ".join(f"{n} {e.lower()}" for e, n in relaves.get("por_estado", {}).items()) or "ninguno"
+        territorio.append(item("Depósitos de relaves", f"{relaves.get('en_comuna', 0)} ({estados})",
+                               "Catastro de relaves 2026", "SERNAGEOMIN", "relaves"))
+    sociedad = [item("Población", _miles(censo.get("poblacion")), "Censo 2024", "INE", "censo2024"),
+                item("Hogares", _miles(censo.get("hogares")), "Censo 2024", "INE", "censo2024")] if censo else []
+    ambiente = [item("Instalaciones fiscalizadas", f"{_miles(sma.get('unidades'))} · {sma.get('sancionatorios', 0)} "
+                     "procedimientos sancionatorios", "SNIFA", "Superintendencia del Medio Ambiente", "sma")]
+    if aire:
+        if aire.get("estaciones_en_comuna"):
+            ambiente.append(item("Calidad del aire: se mide hoy",
+                                 ", ".join(aire.get("parametros_medidos_hoy_en_comuna", [])) or "nada",
+                                 "SINCA", "Ministerio del Medio Ambiente", "sinca"))
+        elif aire.get("estaciones"):
+            e = aire["estaciones"][0]
+            ambiente.append(item("Calidad del aire: estación más cercana", f"{e['nombre']}, a {e['distancia_km']} km",
+                                 "SINCA", "Ministerio del Medio Ambiente", "sinca"))
+        if aire.get("parametros_que_se_dejaron_de_medir_en_comuna"):
+            ambiente.append(item("Calidad del aire: se dejó de medir",
+                                 ", ".join(aire["parametros_que_se_dejaron_de_medir_en_comuna"]),
+                                 "SINCA", "Ministerio del Medio Ambiente", "sinca"))
+    if agua:
+        ambiente.append(item("Derechos de agua", f"{agua.get('derechos', 0)} · {agua.get('caudal_total_l_s', 0)} l/s",
+                             "Derechos concedidos", "Dirección General de Aguas", "dga"))
+    capas = [("Territorio", territorio), ("Sociedad", sociedad), ("Ambiente", ambiente)]
+    return {"titulo": f"Ficha · {comuna}", "capas": [{"titulo": t, "items": i} for t, i in capas if i]}
+
+
+def _ficha_mejillones(res: dict, leido: dict[str, str]) -> dict:  # nombre anterior
+    return _ficha_lente("Mejillones", res, leido)
+
+
+def _accion_lente(cfg: dict, tema: int, entradas: list[dict], res: dict) -> dict | None:
+    """«¿A quién le pregunto?» según el tema, con nombres y expedientes de los datos. No se envía sola."""
+    comuna, firma = cfg["comuna"], "\n\nSaluda atentamente,\n[TU NOMBRE]\n[TU RUT] · [TU CORREO]"
+    if tema == 0 and entradas and entradas[0].get("en_calificacion"):
+        p = entradas[0]["en_calificacion"][0]
+        return {"titulo": "Opinar sobre un proyecto en evaluación", "destinatario": cfg["sea"],
+                "borrador": (f"Señor(a) Director(a) Regional del SEA:\n\nVivo en {comuna}. Respecto del proyecto "
+                             f"«{p['nombre']}» ({p['titular']}, expediente {p['id']}), solicito saber si tiene abierto un "
+                             "proceso de participación ciudadana y cómo presentar observaciones sobre sus efectos en el "
+                             "aire, el agua y el tránsito de la comuna." + firma)}
+    if tema == 1:
+        abiertos = [(u, s) for u in res.get("promesa_vs_historial", []) for s in u.get("sancionatorios", [])
+                    if not (s.get("estado") or "").startswith("Terminado") and "Cumplimiento" in (s.get("estado") or "")]
+        if abiertos:
+            u, s = abiertos[0]
+            return {"titulo": "Preguntar cómo va un programa de cumplimiento",
+                    "destinatario": "Superintendencia del Medio Ambiente",
+                    "borrador": (f"Señor(a) Superintendente(a):\n\nEn virtud de la Ley 20.285, solicito el estado de "
+                                 f"avance del programa de cumplimiento del procedimiento {s['expediente']} "
+                                 f"({u['unidad'].title()}, {comuna}): acciones comprometidas, plazos y reportes "
+                                 "entregados." + firma)}
+    if tema == 2:
+        aire = res.get("aire", {})
+        dejados = ", ".join(aire.get("parametros_que_se_dejaron_de_medir_en_comuna", []))
+        if dejados:
+            return {"titulo": "Pedir que se mida el aire", "destinatario": cfg["seremi"],
+                    "borrador": ("Señor(a) Seremi del Medio Ambiente:\n\nEn virtud de la Ley 20.285, solicito saber qué "
+                                 f"mediciones de {dejados} existen hoy en {comuna}, quién las realiza y dónde se "
+                                 "publican, ya que en el SINCA no hay datos públicos actuales de esos contaminantes."
+                                 + firma)}
+        if not aire.get("estaciones_en_comuna") and aire.get("estaciones"):
+            e = aire["estaciones"][0]
+            return {"titulo": "Pedir una estación de monitoreo en la comuna", "destinatario": cfg["seremi"],
+                    "borrador": ("Señor(a) Seremi del Medio Ambiente:\n\nEn virtud de la Ley 20.285, solicito saber si "
+                                 f"existe algún plan para instalar una estación de calidad del aire en {comuna}: hoy la "
+                                 f"más cercana del SINCA es {e['nombre']}, a {e['distancia_km']} km." + firma)}
+    return None
+
+
+def _lente(slug: str, q: str) -> dict:
+    """Lente con datos precargados: la entrada de demo.json según el tema de la pregunta, la ficha de la comuna,
+    el mapa de la lente y una acción. Si faltan los archivos, responde solo con el mapa."""
+    cfg = LENTES_DEMO[slug]
+    comuna = cfg["comuna"]
+    entradas, res, leido = _datos_lente(slug)
+    if not entradas:
+        return {"advertencias": [AVISO], "costo_usd": 0.0, "citas": [], "fuentes": [],
+                "respuesta": f"En el mapa están los proyectos del SEIA y las instalaciones que fiscaliza la SMA en {comuna}.",
+                "mapa": {"lente": slug, "etiqueta": comuna}}
+    tema = next((i for claves, i in TEMAS if i < len(entradas) and any(c in q for c in claves)), 0)
+    elegida = entradas[tema]
+    sugerencias = _sugerencias(comuna)
+    otras = [sugerencias[i] for i in range(min(len(entradas), len(sugerencias))) if i != tema]
+    respuesta = elegida["texto"]
+    respuesta += ("\n\nEn el mapa, **✔** es la ubicación oficial (SMA o catastro) y **≈** una ubicación aproximada, "
+                  "en el centro de la comuna. Toca un pin para ver su estado, fiscalizaciones y sanciones.")
+    if otras:
+        respuesta += "\n\nTambién puedes preguntar: " + " · ".join(f"«{o}»" for o in otras)
+    fuentes = ", ".join(NOMBRES_FUENTES[f] for f in leido if f in NOMBRES_FUENTES)
+    advertencias = [f"Modo demo: respuesta armada con los datos precargados de la lente {comuna} ({fuentes}), "
+                    "sin el agente. El borrador no se envía solo."]
+    if elegida.get("advertencia"):
+        advertencias.append(elegida["advertencia"])
+    r = {"advertencias": advertencias, "costo_usd": 0.0, "respuesta": respuesta, "citas": [],
+         "fuentes": _fuentes_lente(slug, set(elegida.get("fuentes", [])) or None),
+         "mapa": {"lente": slug, "etiqueta": comuna}, "ficha": _ficha_lente(comuna, res, leido)}
+    if accion := _accion_lente(cfg, tema, entradas, res):
         r["accion"] = accion
     return r
 
 
-def responder(pregunta: str, perfil: str) -> dict:
+def _mejillones(q: str) -> dict:  # nombre anterior
+    return _lente("mejillones", q)
+
+
+def responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
+    """`lente` es la de la respuesta anterior (la manda la interfaz): una pregunta de seguimiento que no nombra
+    la comuna («¿Alguna ha sido sancionada?») se responde con esa lente."""
     q = pregunta.lower()
     base = {"advertencias": [AVISO], "costo_usd": 0.0}
     # Primero las lentes: «¿qué van a construir en Calbuco?» no debe caer en Estación Central.
     if any(p in q for p in CLAVES_CALBUCO):
-        return _calbuco()
-    if "mejillones" in q:
-        return {
-            **base,
-            "respuesta": (
-                "En el mapa están los **proyectos del SEIA** de Mejillones y las **unidades que fiscaliza la SMA**. "
-                "Los pines con número agrupan proyectos en el mismo punto: los ≈ no tienen ubicación exacta y se "
-                "muestran en el centro de la comuna. Toca un pin para ver su estado, sus fiscalizaciones y sanciones."
-            ),
-            "citas": [],
-            "fuentes": [
-                {"titulo": "SEIA · Servicio de Evaluación Ambiental", "url": "https://seia.sea.gob.cl", "oficial": True,
-                 "vigencia": ""},
-                {"titulo": "SNIFA · Superintendencia del Medio Ambiente", "url": "https://snifa.sma.gob.cl",
-                 "oficial": True, "vigencia": ""},
-            ],
-            "mapa": {"lente": "mejillones", "etiqueta": "Mejillones"},
-        }
-    if any(p in q for p in ("construir", "edificio", "pisos", "terreno", "estación central", "estacion central")):
-        return {
-            **base,
-            "respuesta": (
-                "Para construir un edificio se necesita un **permiso de la Dirección de Obras Municipales** "
-                "(DOM). La altura que se puede construir en ese punto la fija el **Plan Regulador Comunal** "
-                "de Estación Central; el plan metropolitano solo define la zona general.\n\n"
-                "Si quieres certeza para tu terreno, pide el **Certificado de Informaciones Previas** a la DOM."
-            ),
-            "citas": [{
-                "norma": "LGUC (DFL 458)", "articulo": "Artículo 116", "oficial": True, "url": LGUC,
-                "texto": ("La construcción, reconstrucción, reparación, alteración, ampliación y demolición de "
-                          "edificios y obras de urbanización de cualquier naturaleza, sean urbanas o rurales, "
-                          "requerirán permiso de la Dirección de Obras Municipales"),
-            }],
-            "fuentes": [
-                {"titulo": "Ley General de Urbanismo y Construcciones", "url": LGUC, "oficial": True,
-                 "vigencia": ""},
-                {"titulo": "GeoIDE MINVU · PRMS", "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer",
-                 "oficial": True, "vigencia": ""},
-            ],
-            "mapa": {"lat": -33.4535, "lon": -70.6905, "etiqueta": "Metro San Alberto Hurtado",
-                     "puntos": _proyectos_estacion_central()},
-            "ficha": _ficha_estacion_central(),
-            "accion": {
-                "titulo": "Pedir el Certificado de Informaciones Previas",
-                "destinatario": "Dirección de Obras Municipales de Estación Central",
-                "borrador": ("Señor(a) Director(a) de Obras Municipales:\n\nSolicito el Certificado de "
-                             "Informaciones Previas del predio ubicado en [dirección], rol [rol].\n\n"
-                             "Saluda atentamente,\n[nombre]"),
-            },
-        }
+        return _calbuco(q)
+    if any(p in q for p in CLAVES_MEJILLONES):
+        return _lente("mejillones", q)
+    legal = any(p in q for p in ("construir", "edificio", "pisos", "terreno"))
+    if not legal and any(p in q for p in LENTES_DEMO["estacion-central"]["claves"]):
+        return _lente("estacion-central", q)
+    if legal:
+        return _estacion_central_legal(base)
+    if lente == "calbuco":
+        return _calbuco(q)
+    if lente in LENTES_DEMO:
+        return _lente(lente, q)
     return {
         **base,
         "respuesta": (
@@ -161,4 +346,66 @@ def responder(pregunta: str, perfil: str) -> dict:
         ),
         "citas": [],
         "fuentes": [],
+    }
+
+
+def _estacion_central_legal(base: dict) -> dict:
+    """«¿Pueden construir 30 pisos al lado?»: la respuesta legal (LGUC art. 116 y el CIP) con el mapa y la ficha
+    de la lente Estación Central si está precargada; si no, con los proyectos y la ficha de ejemplo."""
+    entradas, res, leido = _datos_lente("estacion-central")
+    r = _estacion_central_ejemplo(base)
+    if not res:
+        return r
+    s, sma = res.get("seia", {}), res.get("sma", {})
+    r["respuesta"] += (
+        f"\n\nEn el mapa están los **{_miles(s.get('proyectos'))} proyectos del SEIA** de Estación Central "
+        f"({s.get('en_calificacion', 0)} en calificación) y las **{_miles(sma.get('unidades'))} instalaciones que fiscaliza "
+        f"la SMA**, con {sma.get('sancionatorios', 0)} procedimientos sancionatorios. Ojo: los permisos de edificación "
+        "los otorga la DOM y no pasan por el SEIA, así que un edificio puede no estar en el mapa.\n\nTambién puedes "
+        "preguntar: " + " · ".join(f"«{o}»" for o in SUGERENCIAS_ESTACION_CENTRAL[:3]))
+    r["mapa"] = {"lat": -33.4535, "lon": -70.6905, "etiqueta": "Metro San Alberto Hurtado", "lente": "estacion-central"}
+    ficha = _ficha_lente("Estación Central", res, leido)
+    ficha["titulo"] = "Ficha · Metro San Alberto Hurtado, Estación Central"
+    ficha["capas"][0]["items"].insert(0, {"dato": "Altura máxima", "valor": "La fija el Plan Regulador Comunal",
+                                          "fuente": "PRC Estación Central", "responsable": "Municipalidad de Estación Central",
+                                          "fecha": ""})
+    r["ficha"] = ficha
+    r["fuentes"] = r["fuentes"] + _fuentes_lente("estacion-central", {"seia", "sma", "censo2024"})
+    r["advertencias"] = ["Modo demo: la respuesta legal es de ejemplo (sin el agente); el mapa y la ficha usan los datos "
+                         "precargados de la lente Estación Central."]
+    return r
+
+
+def _estacion_central_ejemplo(base: dict) -> dict:
+    """La respuesta legal con los proyectos y la ficha de ejemplo (sin datos precargados)."""
+    return {
+        **base,
+        "respuesta": (
+            "Para construir un edificio se necesita un **permiso de la Dirección de Obras Municipales** "
+            "(DOM). La altura que se puede construir en ese punto la fija el **Plan Regulador Comunal** "
+            "de Estación Central; el plan metropolitano solo define la zona general.\n\n"
+            "Si quieres certeza para tu terreno, pide el **Certificado de Informaciones Previas** a la DOM."
+        ),
+        "citas": [{
+            "norma": "LGUC (DFL 458)", "articulo": "Artículo 116", "oficial": True, "url": LGUC,
+            "texto": ("La construcción, reconstrucción, reparación, alteración, ampliación y demolición de "
+                      "edificios y obras de urbanización de cualquier naturaleza, sean urbanas o rurales, "
+                      "requerirán permiso de la Dirección de Obras Municipales"),
+        }],
+        "fuentes": [
+            {"titulo": "Ley General de Urbanismo y Construcciones", "url": LGUC, "oficial": True,
+             "vigencia": ""},
+            {"titulo": "GeoIDE MINVU · PRMS", "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer",
+             "oficial": True, "vigencia": ""},
+        ],
+        "mapa": {"lat": -33.4535, "lon": -70.6905, "etiqueta": "Metro San Alberto Hurtado",
+                 "puntos": _proyectos_estacion_central()},
+        "ficha": _ficha_estacion_central(),
+        "accion": {
+            "titulo": "Pedir el Certificado de Informaciones Previas",
+            "destinatario": "Dirección de Obras Municipales de Estación Central",
+            "borrador": ("Señor(a) Director(a) de Obras Municipales:\n\nSolicito el Certificado de "
+                         "Informaciones Previas del predio ubicado en [dirección], rol [rol].\n\n"
+                         "Saluda atentamente,\n[nombre]"),
+        },
     }

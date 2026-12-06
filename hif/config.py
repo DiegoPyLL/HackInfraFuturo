@@ -130,6 +130,14 @@ SPECS: dict[str, ServiceSpec] = {
                 secret=False, required=False, default="DEMO_MAP_ID"),
         ),
     ),
+    "cesium": ServiceSpec(
+        label="Cesium ion (globo 3D del dashboard)",
+        required=False,
+        signup="https://ion.cesium.com/tokens (cuenta gratis; restringe el token a http://localhost:5173)",
+        vars=(Var("CESIUM_ION_TOKEN",
+                  "Token de NAVEGADOR: terreno mundial, edificios OSM 3D e imagen satelital en el globo. "
+                  "Vacío: el globo usa la imagen de OpenStreetMap, plana"),),
+    ),
     "wallbit": ServiceSpec(
         label="Wallbit (solo lectura)",
         required=False,
