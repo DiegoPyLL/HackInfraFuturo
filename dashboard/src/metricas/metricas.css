@@ -13,6 +13,9 @@ body:has(.met) { overflow: auto; height: auto; }
 .met-chip.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
 .met-chip.activo small { color: inherit; opacity: 0.85; }
 .met-chip:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.met-select { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--texto-2); margin-left: auto; }
+.met-select select { font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: 5px 10px; }
+.met-select select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 .met-seccion { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--superficie); border-radius: var(--r-panel); box-shadow: var(--sombra-borde); }
 .met-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }

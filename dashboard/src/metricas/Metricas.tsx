@@ -14,7 +14,9 @@ interface Lente {
   seia_proyectos: number; seia_aprobados: number; seia_por_estado: Record<string, number>; en_calificacion: number;
   sma_unidades: number; sancionatorios: number; sancionatorios_en_curso: number; fiscalizaciones: number;
   multa_uta: number; acciones_abiertas: number; fuentes: number; registros: number;
+  region: string; ciudad: string; certeza: Certeza;
 }
+interface Certeza { verificado: number; aproximado: number; sin_confirmar: number }
 interface Fuente { id: string; nombre: string; lentes: number; registros: number; leido: string }
 interface Canal {
   id: string; organismo: string; modo: string; plazo_dias: number | null; plazo: string; fundamento: string;
@@ -24,6 +26,7 @@ interface Datos {
   generado: string; grupos: string[]; lentes: Lente[]; fuentes: Fuente[]; canales: Canal[];
   vecinos: { total: number; ejemplos: number; por_lente: Record<string, number>; por_tema: Record<string, number> };
   comunas_con_indice: number; indice_fuentes: number;
+  pruebas: { total: number; archivos: number; por_area: Record<string, number> } | null;
 }
 
 // ---------- formato ----------
@@ -33,6 +36,30 @@ const compacto = new Intl.NumberFormat("es-CL", { notation: "compact", maximumFr
 const n = (x: number) => entero.format(x);
 const corto = (x: number) => (x < 10000 ? entero.format(x) : compacto.format(x));
 const suma = (filas: Lente[], k: keyof Lente) => filas.reduce((t, f) => t + (f[k] as number), 0);
+const pct = (x: number, total: number) => (total ? Math.round((x / total) * 100) : 0);
+const datosCerteza = (c: Certeza) => c.verificado + c.aproximado + c.sin_confirmar;
+
+/** Una fila por región o ciudad, con la suma de sus comunas. */
+interface Grupo {
+  nombre: string; comunas: number; poblacion: number; acciones_abiertas: number; en_calificacion: number;
+  sancionatorios_en_curso: number; seia_proyectos: number; sancionatorios: number; multa_uta: number; certeza: Certeza;
+}
+function agrupar(filas: Lente[], clave: "region" | "ciudad"): Grupo[] {
+  const salida = new Map<string, Grupo>();
+  for (const l of filas) {
+    const g = salida.get(l[clave]) ?? { nombre: l[clave], comunas: 0, poblacion: 0, acciones_abiertas: 0, en_calificacion: 0,
+      sancionatorios_en_curso: 0, seia_proyectos: 0, sancionatorios: 0, multa_uta: 0,
+      certeza: { verificado: 0, aproximado: 0, sin_confirmar: 0 } };
+    g.comunas += 1; g.poblacion += l.poblacion; g.acciones_abiertas += l.acciones_abiertas;
+    g.en_calificacion += l.en_calificacion; g.sancionatorios_en_curso += l.sancionatorios_en_curso;
+    g.seia_proyectos += l.seia_proyectos; g.sancionatorios += l.sancionatorios; g.multa_uta += l.multa_uta;
+    g.certeza.verificado += l.certeza.verificado; g.certeza.aproximado += l.certeza.aproximado;
+    g.certeza.sin_confirmar += l.certeza.sin_confirmar;
+    salida.set(l[clave], g);
+  }
+  return [...salida.values()];
+}
+
 /** «SEIA · buscador de proyectos (https://…)» ▶ «SEIA · buscador de proyectos». */
 const sinUrl = (t: string) => t.replace(/\s*\(https?:[^)]*\)/g, "").replace(/\s*\([^)]*https?:[^)]*\)/g, "");
 
@@ -42,6 +69,7 @@ export function Metricas() {
   const [datos, setDatos] = useState<Datos>();
   const [error, setError] = useState("");
   const [grupo, setGrupo] = useState("");
+  const [region, setRegion] = useState("");
 
   useEffect(() => {
     document.title = "Métricas · Lo que viene";
@@ -51,7 +79,11 @@ export function Metricas() {
       .catch((e: Error) => setError(e.message));
   }, []);
 
-  const filas = useMemo(() => (datos?.lentes ?? []).filter((l) => !grupo || l.grupo === grupo), [datos, grupo]);
+  const filas = useMemo(() => (datos?.lentes ?? []).filter((l) => (!grupo || l.grupo === grupo) && (!region || l.region === region)),
+                        [datos, grupo, region]);
+  const regiones = useMemo(() => agrupar(filas, "region"), [filas]);
+  const ciudades = useMemo(() => agrupar(filas, "ciudad"), [filas]);
+  const nombresRegion = useMemo(() => [...new Set((datos?.lentes ?? []).map((l) => l.region))].sort((a, b) => a.localeCompare(b, "es")), [datos]);
   const inicio = import.meta.env.BASE_URL;
 
   return (
@@ -83,6 +115,13 @@ export function Metricas() {
                 </button>
               );
             })}
+            <label className="met-select">
+              <span>Región</span>
+              <select value={region} onChange={(e) => setRegion(e.target.value)}>
+                <option value="">Todas</option>
+                {nombresRegion.map((r) => <option key={r} value={r}>{r}</option>)}
+              </select>
+            </label>
           </div>
 
           <Seccion titulo="Cobertura" nota="Lo que alguien puede preguntar hoy sin esperar una investigación nueva.">
@@ -136,6 +175,31 @@ export function Metricas() {
             </div>
           </Seccion>
 
+          <Seccion titulo="Por región" nota="La suma de las comunas precargadas de cada región. La Metropolitana pesa más porque tiene el Gran Santiago completo.">
+            <div className="met-tiles">
+              <Tile etiqueta="Regiones con datos" valor={n(regiones.length)} detalle="de 16 regiones del país" />
+              {[...regiones].sort((a, b) => b.acciones_abiertas - a.acciones_abiertas).slice(0, 3).map((g) => (
+                <Tile key={g.nombre} etiqueta={g.nombre} valor={n(g.acciones_abiertas)}
+                      detalle={`acciones abiertas en ${n(g.comunas)} ${g.comunas === 1 ? "comuna" : "comunas"}`} />
+              ))}
+            </div>
+            <div className="met-dos">
+              <Barras titulo="Acciones abiertas por región" unidad="acciones" todas filas={regiones.map((g) => filaGrupo(g, g.acciones_abiertas))} />
+              <Barras titulo="Multas de la SMA por región" unidad="UTA" todas filas={regiones.map((g) => filaGrupo(g, g.multa_uta))} />
+            </div>
+            <TablaGrupos grupos={regiones} titulo="Región" />
+          </Seccion>
+
+          <Seccion titulo="Por ciudad" nota="Cada capital regional es una ciudad; las 34 comunas del Gran Santiago se suman como una sola.">
+            <div className="met-dos">
+              <Barras titulo="Personas que viven ahí" unidad="habitantes" filas={ciudades.map((g) => filaGrupo(g, g.poblacion))} />
+              <Barras titulo="Proyectos en el SEIA por ciudad" unidad="proyectos" filas={ciudades.map((g) => filaGrupo(g, g.seia_proyectos))} />
+            </div>
+            <TablaGrupos grupos={ciudades} titulo="Ciudad" />
+          </Seccion>
+
+          <Verificacion filas={filas} regiones={regiones} pruebas={datos.pruebas} />
+
           <Seccion titulo="Fuentes oficiales" nota="Cada fuente, en cuántas comunas está precargada y cuántos registros se leyeron (todas las comunas).">
             <TablaFuentes fuentes={datos.fuentes} total={datos.lentes.length} />
           </Seccion>
@@ -166,6 +230,94 @@ export function Metricas() {
 
 // ---------- piezas ----------
 
+function filaGrupo(g: Grupo, valor: number): Fila {
+  return { id: g.nombre, etiqueta: g.nombre, valor, detalle: [
+    `${n(g.comunas)} ${g.comunas === 1 ? "comuna" : "comunas"} · ${corto(g.poblacion)} habitantes`,
+    `${n(g.en_calificacion)} en calificación · ${n(g.sancionatorios_en_curso)} sancionatorios en curso`,
+    `${pct(g.certeza.verificado, datosCerteza(g.certeza))}% de los datos verificados (✔)`,
+  ] };
+}
+
+function TablaGrupos({ grupos, titulo }: { grupos: Grupo[]; titulo: string }) {
+  const lista = [...grupos].sort((a, b) => b.acciones_abiertas - a.acciones_abiertas || b.poblacion - a.poblacion);
+  return (
+    <div className="met-tabla-caja">
+      <table className="met-tabla">
+        <thead>
+          <tr>
+            <th>{titulo}</th><th className="num">Comunas</th><th className="num">Población</th>
+            <th className="num">Acciones abiertas</th><th className="num">Proyectos SEIA</th>
+            <th className="num">Sancionatorios</th><th className="num">Multas (UTA)</th><th className="num">Datos ✔</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lista.map((g) => (
+            <tr key={g.nombre}>
+              <td>{g.nombre}</td><td className="num">{n(g.comunas)}</td><td className="num">{n(g.poblacion)}</td>
+              <td className="num">{n(g.acciones_abiertas)}</td><td className="num">{n(g.seia_proyectos)}</td>
+              <td className="num">{n(g.sancionatorios)}</td><td className="num">{n(g.multa_uta)}</td>
+              <td className="num">{pct(g.certeza.verificado, datosCerteza(g.certeza))}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const CALCULOS = [
+  { que: "Acciones abiertas", como: "Proyectos en calificación ambiental + procesos sancionatorios en curso", fuente: "SEIA y SMA" },
+  { que: "Proyectos en calificación", como: "Proyectos del SEIA cuyo estado es «En calificación»: todavía se puede opinar", fuente: "SEIA" },
+  { que: "Sancionatorios en curso", como: "Procesos de la SMA de las unidades de la comuna cuyo estado empieza con «En curso»", fuente: "SMA (SNIFA)" },
+  { que: "Multas", como: "Suma de las multas cursadas por la SMA, en UTA", fuente: "SMA" },
+  { que: "Población", como: "Habitantes de la comuna", fuente: "Censo 2024 (INE)" },
+  { que: "Región y ciudad", como: "Cada capital es una ciudad; las 34 comunas del Gran Santiago cuentan como una", fuente: "Tabla de capitales (Censo 2024)" },
+  { que: "Certeza de un dato", como: "✔ sale tal cual de la fuente oficial · ≈ se calculó o aproximó (por ejemplo, la distancia a un punto) · ? la fuente no lo confirma", fuente: "Cada dato precargado" },
+  { que: "Citas de la explicación", como: "Una cita solo llega a la persona si el texto está literal en la fuente que se leyó; las cifras no toleran ni un dígito de diferencia", fuente: "hif/verify.py" },
+];
+
+function Verificacion({ filas, regiones, pruebas }: { filas: Lente[]; regiones: Grupo[]; pruebas: Datos["pruebas"] }) {
+  const c = filas.reduce<Certeza>((t, l) => ({ verificado: t.verificado + l.certeza.verificado,
+    aproximado: t.aproximado + l.certeza.aproximado, sin_confirmar: t.sin_confirmar + l.certeza.sin_confirmar }),
+    { verificado: 0, aproximado: 0, sin_confirmar: 0 });
+  const total = datosCerteza(c);
+  const niveles = [
+    { id: "verificado", etiqueta: "✔ Verificado", valor: c.verificado, detalle: ["Sale tal cual de la fuente oficial"] },
+    { id: "aproximado", etiqueta: "≈ Aproximado", valor: c.aproximado, detalle: ["Calculado o aproximado a partir de la fuente"] },
+    { id: "sin_confirmar", etiqueta: "? Sin confirmar", valor: c.sin_confirmar, detalle: ["La fuente no lo confirma: la app lo dice"] },
+  ];
+  return (
+    <Seccion titulo="Cómo verificamos" nota="Cada dato precargado lleva su nivel de certeza, y el código se revisa con pruebas automáticas antes de cada cambio.">
+      <div className="met-tiles">
+        <Tile etiqueta="Datos con nivel de certeza" valor={corto(total)} detalle={`en ${n(filas.length)} comunas`} />
+        <Tile etiqueta="Verificados (✔)" valor={`${pct(c.verificado, total)}%`} detalle={`${corto(c.verificado)} datos`} destacado />
+        <Tile etiqueta="Aproximados (≈)" valor={`${pct(c.aproximado, total)}%`} detalle={`${corto(c.aproximado)} datos`} />
+        {pruebas
+          ? <Tile etiqueta="Pruebas automáticas" valor={n(pruebas.total)} detalle={`en ${n(pruebas.archivos)} archivos de pytest`} />
+          : <Tile etiqueta="Sin confirmar (?)" valor={`${pct(c.sin_confirmar, total)}%`} detalle={`${corto(c.sin_confirmar)} datos`} />}
+      </div>
+      <div className="met-dos">
+        <Barras titulo="Datos precargados por nivel de certeza" unidad="datos" todas orden="fijo" filas={niveles} />
+        <Barras titulo="Datos verificados (✔) por región" unidad="%" todas
+                filas={regiones.map((g) => ({ id: g.nombre, etiqueta: g.nombre, valor: pct(g.certeza.verificado, datosCerteza(g.certeza)),
+                  detalle: [`${n(g.certeza.verificado)} de ${n(datosCerteza(g.certeza))} datos`] }))} />
+      </div>
+      {pruebas && (
+        <Barras titulo="Pruebas automáticas por área" unidad="pruebas" todas
+                filas={Object.entries(pruebas.por_area).map(([area, cuantas]) => ({ id: area, etiqueta: area, valor: cuantas, detalle: [] }))} />
+      )}
+      <div className="met-tabla-caja">
+        <table className="met-tabla">
+          <thead><tr><th>Número</th><th>Cómo se calcula</th><th>De dónde sale</th></tr></thead>
+          <tbody>
+            {CALCULOS.map((x) => <tr key={x.que}><td><strong>{x.que}</strong></td><td>{x.como}</td><td>{x.fuente}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </Seccion>
+  );
+}
+
 function Seccion({ titulo, nota, children }: { titulo: string; nota: string; children: ReactNode }) {
   return (
     <section className="met-seccion">
@@ -190,10 +342,10 @@ interface Fila { id: string; etiqueta: string; valor: number; detalle: string[] 
 
 /** Barras horizontales de una sola serie (un color), de mayor a menor, con el valor en la punta y el detalle al
  *  pasar el mouse o con el teclado. */
-function Barras({ titulo, unidad, filas, todas: siempreTodas }: { titulo: string; unidad: string; filas: Fila[]; todas?: boolean }) {
+function Barras({ titulo, unidad, filas, todas: siempreTodas, orden: modo }: { titulo: string; unidad: string; filas: Fila[]; todas?: boolean; orden?: "fijo" }) {
   const [todas, setTodas] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; f: Fila }>();
-  const orden = [...filas].filter((f) => f.valor > 0).sort((a, b) => b.valor - a.valor);
+  const orden = [...filas].filter((f) => f.valor > 0).sort((a, b) => (modo === "fijo" ? 0 : b.valor - a.valor));
   const visibles = siempreTodas || todas ? orden : orden.slice(0, 12);
   const max = Math.max(1, ...orden.map((f) => f.valor));
   const mostrar = (f: Fila, e: { clientX: number; clientY: number }) => setTip({ x: e.clientX, y: e.clientY, f });
