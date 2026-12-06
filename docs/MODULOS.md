@@ -38,6 +38,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 |---|---|---|
 | `data/lentes/<comuna>/` | Proyectos SEIA, historial SMA, Censo, agua, aire y capas por comuna (`resumen.json` + `fuentes.json`) | `scripts/precargar_lente.py`, `scripts/precargar_capitales.py` |
 | `data/comunas/` | Índice comparativo de las 346 comunas | `scripts/precargar_comunas.py` |
+| `data/salud/` | Salud de los datos: estado de cada dato en cada comuna (`estado.json`) y una línea por medición (`historial.jsonl`) | `scripts/medir_salud_datos.py` (sin red; correrlo después de cada precarga) |
 | `data/grupos/` | Polígonos unidos del Gran Santiago | `scripts/precargar_grupos.py` |
 | `data/nacional/` | Colegios, salud, Carabineros, etc. (no se versiona) | `scripts/precargar_nacional.py` |
 | `prompts/` | Instrucciones del modelo, en Markdown | Se editan a mano: cambiar el comportamiento es editar texto, no código |
@@ -79,6 +80,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [recolectar.py](../hif/zona/recolectar.py) | Etapa 2a: recolección automática, sin IA. Cada recolector consulta un servicio público en vivo y devuelve `Dato`s. |
 | [referencia.py](../hif/zona/referencia.py) | Lugares relativos: «Quilicura cerca del aeropuerto», «frente a la plaza de Buin». |
 | [referencias.py](../hif/zona/referencias.py) | Puntos de referencia y distancias en el lugar que dice la persona. |
+| [salud_datos.py](../hif/zona/salud_datos.py) | Salud de los datos: qué sabemos de cada comuna, qué falta traer y qué no está en línea (ruta `/api/salud-datos`, página `/salud-datos`). |
 | [territorio.py](../hif/zona/territorio.py) | Qué fuentes aplican a cada lugar, leídas del registro de fuentes (`fuentes.csv`) y del registro de planes reguladores conocidos (`planes.csv`). Sumar un territorio o una fuente es agregar una fila: no hay que programar. |
 | [tipos.py](../hif/zona/tipos.py) | Tipos del agente investigador de zonas. |
 | [validar.py](../hif/zona/validar.py) | Validación de los textos de la búsqueda contra la base real de donde salen. |

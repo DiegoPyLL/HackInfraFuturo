@@ -65,7 +65,7 @@ from starlette.routing import Route
 
 from hif import config
 from hif.zona import (actuar, afectacion, api_v1, clima, comparar, comunas, contrato, hallazgos, herramientas,
-                      investigar, lentes, llm, metodo, metricas, openapi, paginas, plan, voz)
+                      investigar, lentes, llm, metodo, metricas, openapi, paginas, plan, salud_datos, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -185,6 +185,21 @@ async def metodo_ruta(request: Request) -> JSONResponse:
 async def metricas_ruta(_: Request) -> JSONResponse:
     """Métricas de todo lo precargado (hif/zona/metricas.py): sin red, recalculadas como mucho una vez por minuto."""
     return JSONResponse(await run_in_threadpool(metricas.metricas))
+
+
+async def salud_datos_ruta(_: Request) -> JSONResponse:
+    """Salud de los datos (hif/zona/salud_datos.py): la última medición guardada en data/salud/estado.json."""
+    return JSONResponse(await run_in_threadpool(salud_datos.estado))
+
+
+async def salud_datos_limites(_: Request) -> JSONResponse:
+    """Polígonos de las 345 comunas con su código, para pintar el mapa de la salud de los datos."""
+    return JSONResponse(await run_in_threadpool(salud_datos.limites))
+
+
+async def salud_datos_historial(_: Request) -> JSONResponse:
+    """Una línea por medición (data/salud/historial.jsonl): cómo avanza lo que sabemos."""
+    return JSONResponse({"mediciones": await run_in_threadpool(salud_datos.historial)})
 
 
 async def indicadores_ruta(request: Request) -> JSONResponse:
@@ -389,6 +404,9 @@ app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url=
     Route("/api/clima", clima_ruta),
     Route("/api/metricas", metricas_ruta),
     Route("/api/indice/metodo", metodo_ruta),
+    Route("/api/salud-datos", salud_datos_ruta),
+    Route("/api/salud-datos/limites", salud_datos_limites),
+    Route("/api/salud-datos/historial", salud_datos_historial),
     Route("/api/voz/sesion", voz_sesion),
     Route("/api/voz/leer", voz_leer, methods=["POST"]),
     Route("/api/hallazgo", hallazgo_ruta, methods=["POST"]),

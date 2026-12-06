@@ -1,0 +1,75 @@
+/* /salud-datos: página propia con los tokens del globo (claro y oscuro salen de estilos.css) */
+body:has(.sd) { overflow: auto; height: auto; }
+.sd { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; color: var(--texto); display: flex; flex-direction: column; gap: 20px; }
+.sd h1 { font-size: 26px; line-height: 1.2; margin: 4px 0 6px; letter-spacing: -0.01em; }
+.sd h2 { font-size: 16px; margin: 0; }
+.sd h3 { font-size: 13px; margin: 0 0 4px; color: var(--texto-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.sd-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.sd-nota { margin: 0; font-size: 13.5px; color: var(--texto-2); max-width: 75ch; }
+
+.sd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.sd-tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--r-interno); background: var(--superficie); box-shadow: var(--sombra-borde); }
+.sd-tile-etiqueta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--texto-2); }
+.sd-tile-valor { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sd-tile-detalle { font-size: 12.5px; color: var(--texto-2); }
+
+.sd-filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; position: sticky; top: 0; z-index: 500; padding: 10px 0; background: var(--fondo); }
+.sd-campo { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--texto-2); }
+.sd-campo select, .sd-campo input { font: inherit; font-size: 14px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 7px 10px; min-width: 220px; }
+.sd-campo select:focus-visible, .sd-campo input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+.sd-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .sd-cuerpo { grid-template-columns: 1fr; } }
+.sd-mapa { height: min(82vh, 920px); min-height: 520px; border-radius: var(--r-panel); background: var(--superficie-2); box-shadow: var(--sombra-borde); }
+.sd-mapa.leaflet-container { font: inherit; }
+.sd-tip { font-size: 13px; }
+.sd-panel { display: flex; flex-direction: column; gap: 14px; max-height: min(82vh, 920px); overflow: auto; padding: 16px; border-radius: var(--r-panel); background: var(--superficie); box-shadow: var(--sombra-borde); }
+
+.sd-muestra { display: inline-block; width: 14px; height: 14px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.08); }
+.sd-icono { width: 1.2em; text-align: center; color: var(--texto-2); }
+.sd-leyenda { display: flex; flex-direction: column; gap: 6px; }
+.sd-leyenda ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sd-leyenda li { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.sd-num { margin-left: auto; font-variant-numeric: tabular-nums; }
+.sd-num small { color: var(--texto-2); margin-left: 4px; }
+
+.sd-ficha { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--borde); padding-top: 12px; }
+.sd-ficha-cabeza { display: flex; justify-content: space-between; gap: 8px; }
+.sd-ficha-cabeza h2 { font-size: 18px; }
+.sd-cerrar { font: inherit; font-size: 20px; line-height: 1; border: 0; background: var(--superficie-2); color: var(--texto); border-radius: 999px; width: 30px; height: 30px; cursor: pointer; }
+.sd-cerrar:focus-visible { outline: 2px solid var(--acento); }
+.sd-ficha-tema ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sd-fila-dato { width: 100%; display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; text-align: left; color: var(--texto); background: none; border: 0; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.sd-fila-dato:hover, .sd-fila-dato:focus-visible { background: var(--superficie-2); outline: none; }
+.sd-dato-estado { font-size: 12.5px; color: var(--texto-2); white-space: nowrap; }
+.sd-dato-detalle { margin: 0 6px 4px 28px; font-size: 12.5px; color: var(--texto-2); }
+.sd-alerta-item { font-size: 12.5px; padding: 2px 0; }
+
+.sd-seccion { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--superficie); border-radius: var(--r-panel); box-shadow: var(--sombra-borde); }
+.sd-seccion-cabeza { display: flex; flex-direction: column; gap: 4px; }
+.sd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-tabla-caja { overflow-x: auto; border-radius: var(--r-interno); box-shadow: inset 0 0 0 1px var(--borde); }
+.sd-mas { align-self: flex-start; }
+.sd-enlace { font: inherit; color: var(--acento); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.sd-enlace:hover { text-decoration: underline; }
+
+.sd-matriz-caja { overflow: auto; max-height: 70vh; border-radius: var(--r-interno); box-shadow: inset 0 0 0 1px var(--borde); }
+.sd-matriz { border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.sd-matriz th, .sd-matriz td { padding: 2px; border-bottom: 1px solid var(--borde); }
+.sd-matriz thead th { position: sticky; top: 0; z-index: 2; background: var(--superficie-2); vertical-align: bottom; }
+.sd-matriz-dato { height: 150px; width: 22px; }
+.sd-matriz-dato button { font: inherit; font-size: 12px; color: var(--texto-2); background: none; border: 0; padding: 0; cursor: pointer; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 146px; overflow: hidden; text-overflow: ellipsis; }
+.sd-matriz-dato.activo button { color: var(--acento); font-weight: 650; }
+.sd-matriz-comuna { position: sticky; left: 0; z-index: 1; background: var(--superficie); text-align: left; padding: 2px 8px !important; white-space: nowrap; }
+.sd-matriz thead .sd-matriz-comuna { z-index: 3; background: var(--superficie-2); }
+.sd-matriz-comuna button { font: inherit; color: var(--texto); background: none; border: 0; padding: 0; cursor: pointer; }
+.sd-matriz .num { text-align: right; font-variant-numeric: tabular-nums; padding: 2px 8px; color: var(--texto-2); white-space: nowrap; }
+.sd-matriz tbody tr { cursor: pointer; }
+.sd-matriz tbody tr:hover td, .sd-matriz tbody tr:hover th { background: var(--superficie-2); }
+.sd-matriz tbody tr.elegida th, .sd-matriz tbody tr.elegida td { background: var(--acento-suave); }
+.sd-celda { text-align: center; }
+.sd-cuadro { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: middle; }
+.sd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.sd-barra { display: flex; gap: 2px; width: 220px; height: 12px; }
+.sd-barra span { min-width: 3px; border-radius: 3px; }
