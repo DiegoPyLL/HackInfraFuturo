@@ -454,6 +454,23 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .capa-certeza { flex: none; width: 18px; text-align: center; font-size: 15px; line-height: 1.2; font-weight: 700; color: var(--texto-2); }
 .control-capas-asa.activa { background: var(--superficie); box-shadow: 0 0 0 2px var(--acento-borde), var(--sombra-flotante); }
 
+/* navegación del globo (#132): a la derecha, al medio; con el panel abierto, a su izquierda */
+.navegacion-globo { position: absolute; z-index: 2; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; transition: right 200ms var(--ease-out); }
+.app-globo:has(.panel.abierto) .navegacion-globo { right: calc(min(440px, 100vw - 68px) + 64px); }
+.nav-grupo { display: flex; flex-direction: column; border-radius: var(--r-interno); background: var(--vidrio); backdrop-filter: blur(12px); box-shadow: var(--sombra-flotante); overflow: hidden; }
+.nav-grupo button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; color: var(--texto); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.nav-grupo button + button { border-top: 1px solid var(--borde); }
+@media (hover: hover) { .nav-grupo button:hover { background: var(--superficie); } }
+.nav-grupo button:active { background: var(--superficie-2); }
+.nav-grupo button:focus-visible, .nav-encuadrar:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+.nav-brujula svg { transition: transform 120ms linear; }
+.nav-encuadrar { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 12px; border-radius: 999px; border: 0; background: var(--superficie); color: var(--acento); font: inherit; font-size: 13.5px; font-weight: 700; box-shadow: 0 0 0 2px var(--acento-borde), var(--sombra-flotante); cursor: pointer; white-space: nowrap; animation: entrar-lado 200ms var(--ease-out) both; }
+.nav-ayuda { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); width: min(290px, calc(100vw - 80px)); padding: 14px 16px; box-shadow: var(--sombra-flotante); font-size: 13px; animation: entrar-lado 200ms var(--ease-out) both; }
+.nav-ayuda h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); }
+.nav-ayuda h4 + ul { margin: 0 0 10px; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.nav-ayuda .nota { margin: 0; font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .navegacion-globo { transition: none; } .nav-brujula svg { transition: none; } }
+
 /* comunas comparadas (#128) */
 .control-comunas .control-capas-lista { width: min(380px, calc(100vw - 24px)); }
 .campo-comunas { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); }
@@ -606,6 +623,8 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
   .panel-contenido { width: 100%; max-height: none; flex: 1; min-height: 0; }
   .control-aire { max-width: none; right: 12px; bottom: calc(52vh + 24px); padding: 8px 10px; }
   .control-capas { max-height: calc(48vh - 112px); }
+  .navegacion-globo, .app-globo:has(.panel.abierto) .navegacion-globo { right: 12px; top: 112px; transform: none; }
+  .nav-grupo button { width: 36px; height: 36px; }
   .control-capas-lista { background: var(--superficie); }
   .app-globo:has(.control-capas-lista) .control-aire { visibility: hidden; } /* con la lista abierta no caben las dos */
   .control-aire .control-leyenda, .control-aire .control-nota { display: none; }

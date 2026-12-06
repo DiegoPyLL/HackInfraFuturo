@@ -16,7 +16,9 @@ import type {
   Afectacion, CapaComunas, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, PropsComuna,
   Proyectos,
 } from "../tipos";
+import { configurarControles, duracion } from "./camara";
 import { colorNorma, principal } from "./colores";
+import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
 
 const PARTICULAS = 24000;
@@ -153,7 +155,7 @@ export default function Globo(props: Props) {
           fullscreenButton: false,
           globe: m === "google3d" ? false : undefined,
           baseLayer: m === "google3d" ? false : m === "ion" ? ImageryLayer.fromWorldImagery({})
-            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" })),
+            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 })),
           terrain: m === "ion" ? Terrain.fromWorldTerrain() : undefined,
         });
       } catch (err) {
@@ -166,6 +168,7 @@ export default function Globo(props: Props) {
         createOsmBuildingsAsync().then((t) => { if (!v!.isDestroyed()) v!.scene.primitives.add(t); }).catch(() => {});
       }
       v.camera.setView({ destination: CHILE });
+      configurarControles(v);
       const clic = new ScreenSpaceEventHandler(v.scene.canvas);
       clic.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => {
         const p = v!.scene.pick(e.position);
@@ -184,6 +187,31 @@ export default function Globo(props: Props) {
       if (v && !v.isDestroyed()) v.destroy();
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- quién manda la cámara (#132) ----------
+  // Si la persona ya movió el mapa, los encuadres automáticos (la pluma, las comunas) no vuelan: quedan como un botón
+  // «Encuadrar …». Tocar el mapa también corta un vuelo automático que esté en curso.
+  const movio = useRef(false);
+  const [pendiente, setPendiente] = useState<{ texto: string; ir: () => void } | null>(null);
+  const encuadrar = (texto: string, volar: () => void) => {
+    if (!movio.current) { volar(); return; }
+    setPendiente({ texto, ir: () => { volar(); movio.current = false; setPendiente(null); } });
+  };
+  useEffect(() => {
+    if (!viewer) return;
+    const h = new ScreenSpaceEventHandler(viewer.scene.canvas);
+    let abajo: Cartesian2 | null = null;
+    const tomar = () => { movio.current = true; viewer.camera.cancelFlight(); };
+    h.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => { abajo = e.position.clone(); viewer.camera.cancelFlight(); },
+                     ScreenSpaceEventType.LEFT_DOWN);
+    h.setInputAction((m: ScreenSpaceEventHandler.MotionEvent) => {
+      if (abajo && Cartesian2.distance(abajo, m.endPosition) > 4) movio.current = true; // arrastrar, no un clic
+    }, ScreenSpaceEventType.MOUSE_MOVE);
+    h.setInputAction(() => { abajo = null; }, ScreenSpaceEventType.LEFT_UP);
+    for (const t of [ScreenSpaceEventType.RIGHT_DOWN, ScreenSpaceEventType.MIDDLE_DOWN, ScreenSpaceEventType.WHEEL,
+                     ScreenSpaceEventType.PINCH_START]) h.setInputAction(tomar, t);
+    return () => { if (!h.isDestroyed()) h.destroy(); };
+  }, [viewer]);
 
   // ---------- portada: de vuelta a Chile y un vaivén lento (±9°, ciclo de ~2 min) ----------
   const primeraVista = useRef(true);
@@ -264,6 +292,12 @@ export default function Globo(props: Props) {
   }, [viewer, claveEncuadre]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- el lugar y los proyectos ----------
+  const lugarVolado = useRef<{ clave: string; radio: number } | null>(null);
+  const volarAlLugar = (l: Lugar, radio: number) => {
+    viewer?.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(l.lon, l.lat), radio), {
+      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: duracion(2),
+    });
+  };
   useEffect(() => {
     if (!viewer || !lugar) return;
     let vivo = true;
@@ -317,11 +351,16 @@ export default function Globo(props: Props) {
           viewer.dataSources.add(g);
         }).catch(() => {});
     }
-    // primer vuelo: al lugar (la pluma ajusta el encuadre cuando llega)
+    // primer vuelo: al lugar, una vez por consulta. Si después llegan proyectos más lejos, se amplía solo si la
+    // persona no ha movido el mapa (la pluma ajusta el encuadre cuando llega).
     const radio = Math.max(lugar.radio_m, proyectos?.radio_m ?? 0, 3000);
-    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(lugar.lon, lugar.lat), radio), {
-      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: 2,
-    });
+    const clave = `${lugar.lat.toFixed(5)},${lugar.lon.toFixed(5)}`;
+    const nuevo = lugarVolado.current?.clave !== clave;
+    if (nuevo) { movio.current = false; setPendiente(null); }
+    if (nuevo || (!movio.current && radio > (lugarVolado.current?.radio ?? 0))) {
+      lugarVolado.current = { clave, radio };
+      volarAlLugar(lugar, radio);
+    }
     return () => {
       vivo = false;
       ids.forEach((id) => grupos.current.delete(id));
@@ -382,12 +421,15 @@ export default function Globo(props: Props) {
       if (!pos.length) return;
       const esfera = BoundingSphere.fromPoints(pos);
       const hacia = (vientoDe(afectacion, afectacion.viento?.ahora ?? 0).dir + 180) % 360;
-      viewer.camera.flyToBoundingSphere(esfera, {
-        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-24),
-                                      Math.max(esfera.radius * 1.9, 7000)), duration: 2.5,
-      });
+      encuadrar("Encuadrar la pluma", () => viewer.camera.flyToBoundingSphere(esfera, {
+        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-35),
+                                      Math.max(esfera.radius * 2.2, 8000)), duration: duracion(2.5),
+      }));
     })();
-    return () => { vivo = false; };
+    return () => {
+      vivo = false;
+      setPendiente((x) => (x?.texto === "Encuadrar la pluma" ? null : x));
+    };
   }, [viewer, afectacion, modo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // la colección de puntos de la pluma (una vez por afectación)
@@ -594,10 +636,11 @@ export default function Globo(props: Props) {
     pintarComunas();
     if (oeste > este) [oeste, sur, este, norte] = [-76, -56, -66, -17]; // solo islas: todo Chile continental
     const margen = Math.max(0.05, (norte - sur) * 0.08);
-    viewer.camera.flyTo({ destination: Rectangle.fromDegrees(oeste - margen, sur - margen, este + margen, norte + margen),
-                          duration: 1.8 });
+    const caja = Rectangle.fromDegrees(oeste - margen, sur - margen, este + margen, norte + margen);
+    encuadrar("Encuadrar las comunas", () => viewer.camera.flyTo({ destination: caja, duration: duracion(1.8) }));
     return () => {
       comunasGeo.current = null;
+      setPendiente((x) => (x?.texto === "Encuadrar las comunas" ? null : x));
       if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true);
     };
   }, [viewer, featuresComunas, modo]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -645,6 +688,13 @@ export default function Globo(props: Props) {
   return (
     <>
       <div ref={div} className="globo-lienzo" />
+      {viewer && !inactivo && (
+        <Navegacion viewer={viewer} onMover={() => { movio.current = true; }} pendiente={pendiente}
+                    volver={lugar ? { texto: `Volver a ${lugar.nombre}`,
+                                      ir: () => { movio.current = false; setPendiente(null);
+                                                  volarAlLugar(lugar, lugarVolado.current?.radio ?? Math.max(lugar.radio_m, 3000)); } }
+                          : undefined} />
+      )}
       {comunas && (
         <div ref={tooltip} className="globo-tooltip" hidden={!comunaBajo || !comunaPorCut.get(comunaBajo)} aria-hidden>
           {comunaBajo && comunaPorCut.get(comunaBajo) && (
