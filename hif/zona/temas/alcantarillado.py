@@ -19,6 +19,7 @@ from typing import Any
 from hif.zona import herramientas as h
 from hif.zona import lentes
 from hif.zona.recolectar import distancia_m
+from hif.zona import temas
 from hif.zona.temas import Zona
 
 AGUAS_SERVIDAS = re.compile(r"aguas servidas|\bptas\b", re.I)
@@ -91,25 +92,26 @@ def capas(z: Zona) -> list[dict[str, Any]]:
     unidades = h._leer(z.slug, "sma_unidades.json") if z.slug else None
     if unidades is None:
         return []
-    centro = (lentes.precargas().get(z.slug) or {}).get("centroide")
     fecha = _fecha_sma(z.slug, z)
     feats = []
-    for u in unidades:
-        t = tipo(u)
-        if not t or u.get("lat") is None or u.get("lon") is None:
-            continue
-        if centro and distancia_m(*centro, u["lat"], u["lon"]) > MAX_KM * 1000:
-            continue
-        if z.radio_m and z.lat is not None and z.lon is not None and \
-                distancia_m(z.lat, z.lon, u["lat"], u["lon"]) > z.radio_m + 2000:
-            continue
-        feats.append(h._feature({"type": "Point", "coordinates": [u["lon"], u["lat"]]},
-                                id=f"alcantarillado:{u['id']}", nombre=str(u.get("nombre") or "").title(), tipo=t,
-                                estado=None, detalle=_detalle(u, t), fuente=h.SMA["fuente"], fecha=fecha,
-                                url=u.get("link") or h.SMA["url"], certeza="✔", color=COLOR[t],
-                                lat=u["lat"], lon=u["lon"], fiscalizaciones=(u.get("fiscalizaciones") or {}).get("total", 0),
-                                procedimientos=len(u.get("sancionatorios") or []),
-                                multa_uta=u.get("multa_total_uta") or 0))
+    vistas: set[str] = set()
+    for slug in temas.slugs(z):  # la comuna y, en el Gran Santiago, toda la ciudad (sin cortar por radio)
+        centro = (lentes.precargas().get(slug) or {}).get("centroide")
+        for u in (unidades if slug == z.slug else h._leer(slug, "sma_unidades.json")) or []:
+            t = tipo(u)
+            if not t or u.get("lat") is None or u.get("lon") is None or str(u.get("id")) in vistas:
+                continue
+            if centro and distancia_m(*centro, u["lat"], u["lon"]) > MAX_KM * 1000:
+                continue
+            vistas.add(str(u.get("id")))
+            feats.append(h._feature({"type": "Point", "coordinates": [u["lon"], u["lat"]]},
+                                    id=f"alcantarillado:{u['id']}", nombre=str(u.get("nombre") or "").title(), tipo=t,
+                                    estado=None, detalle=_detalle(u, t), fuente=h.SMA["fuente"], fecha=fecha,
+                                    url=u.get("link") or h.SMA["url"], certeza="✔", color=COLOR[t],
+                                    lat=u["lat"], lon=u["lon"],
+                                    fiscalizaciones=(u.get("fiscalizaciones") or {}).get("total", 0),
+                                    procedimientos=len(u.get("sancionatorios") or []),
+                                    multa_uta=u.get("multa_total_uta") or 0))
     plantas = sum(1 for f in feats if f["properties"]["tipo"] == "planta_aguas_servidas")
     if feats:
         hay = [texto for n, texto in ((plantas, _n(plantas, "planta", "plantas") + " de tratamiento de aguas servidas "
@@ -138,7 +140,8 @@ def _territorio(z: Zona) -> list[dict[str, Any]]:
     """El territorio operacional de cada sanitaria (SISS) con la cobertura 2024 de su localidad. Es ≈: la SISS lo
     publica como referencial (los límites oficiales están en los decretos de concesión) y estar dentro no garantiza
     que cada casa esté conectada."""
-    datos = h._leer(z.slug, ARCHIVO_TERRITORIO)
+    # en el Gran Santiago, el archivo unido de toda la ciudad (scripts/precargar_grupos.py); si no, el de la comuna
+    datos = temas.leer_grupo(z, ARCHIVO_TERRITORIO) or h._leer(z.slug, ARCHIVO_TERRITORIO)
     if datos is None:
         return []
     fuentes = {f["id"]: f for f in (datos.get("metadatos") or {}).get("fuentes") or []}
@@ -163,7 +166,7 @@ def _territorio(z: Zona) -> list[dict[str, Any]]:
     nota = ("Dentro del polígono la sanitaria debe dar agua potable y alcantarillado a quien lo pida; eso no garantiza "
             "que cada casa esté conectada. Fuera no hay red concesionada (no quiere decir «sin alcantarillado»): ahí "
             "operan Servicios Sanitarios Rurales (Ley 20.998) o soluciones particulares. Límites referenciales de la "
-            "SISS, recortados al área de la lente.")
+            f"SISS, recortados al área {'del Gran Santiago' if temas.grupo(z) else 'de la lente'}.")
     return [h._capa("alcantarillado_territorio", "Territorio operacional de las sanitarias (SISS)",
                     "territorio_sanitario", base, to.get("fecha_consulta", ""), feats, visible=False,
                     certeza="aproximado", nota=nota, color=COLOR["territorio"])]

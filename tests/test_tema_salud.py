@@ -45,13 +45,13 @@ def test_la_precarga_registra_la_fuente_en_la_lente(slug):
     assert f["archivo"] == "salud.geojson" and f["corte"] and f["leido"] and f["certeza"] == "✔" and f["registros"]
 
 
-def test_con_radio_quedan_los_de_adentro_y_el_mas_cercano_de_cada_categoria():
+def test_el_radio_no_corta_la_capa_y_en_santiago_se_ve_toda_la_ciudad():
     capa = salud.capas(zona("estacion-central", radio_m=500))[0]
     feats = [f["properties"] for f in capa["geojson"]["features"]]
-    lejos = [p for p in feats if p["distancia_km"] > 2.5]  # radio + 2 km
-    assert len({p["categoria"] for p in lejos}) == len(lejos)  # fuera del radio, a lo más uno por categoría
     assert {p["categoria"] for p in feats} == set(salud.CATEGORIAS)
-    assert len(feats) < salud.capas(zona("estacion-central"))[0]["total"]
+    assert len(feats) == salud.capas(zona("estacion-central"))[0]["total"]  # el radio es para contar, no para esconder
+    assert len({p["id"] for p in feats}) == len(feats)  # las comunas vecinas no repiten establecimientos
+    assert any(p["distancia_km"] > 15 for p in feats)  # llega a la otra punta de Santiago
     assert feats == sorted(feats, key=lambda p: p["distancia_km"])  # del más cercano al más lejano
 
 

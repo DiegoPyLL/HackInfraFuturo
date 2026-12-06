@@ -71,17 +71,24 @@ def test_capa_alcantarillado_mar_e_industria():
 
 
 def test_sin_plantas_la_capa_lo_dice_y_sin_precarga_no_hay_capa():
-    capa = alcantarillado.capas(zona("estacion-central"))[0]
+    capa = alcantarillado.capas(zona("punta-arenas"))[0]
     assert capa["total"] == 0 and "no registra plantas" in capa["nota"]
     assert alcantarillado.capas(Zona(slug="", comuna="Ñuñoa", lente="ciudad")) == []
 
 
-def test_radio_filtra_las_plantas():
+def test_en_el_gran_santiago_se_ven_las_plantas_de_toda_la_ciudad():
+    # Estación Central no tiene plantas propias: en el Gran Santiago la capa junta las de sus 34 comunas
+    capa = alcantarillado.capas(zona("estacion-central"))[0]
+    assert capa["total"] > 0 and "no registra plantas" not in capa["nota"]
+    assert len(set(_por_id(capa))) == capa["total"]  # sin repetidas
+
+
+def test_el_radio_no_corta_las_plantas():
     z = zona("colina")
     cerca = Zona(slug=z.slug, comuna=z.comuna, lente=z.lente, fecha=z.fecha, lat=-33.2924, lon=-70.6971, radio_m=500)
     ids = set(_por_id(alcantarillado.capas(cerca)[0]))
     assert "alcantarillado:9173" in ids  # Pan de Azúcar, en el punto
-    assert "alcantarillado:18238" not in ids  # Reina Norte, a 11 km
+    assert "alcantarillado:18238" in ids  # Reina Norte, a 11 km: el radio es para contar, no para esconder
 
 
 def test_territorio_operacional_con_cobertura_de_la_localidad():

@@ -48,14 +48,14 @@ def test_mejillones_muestra_la_pdi_mas_cercana_aunque_este_en_antofagasta():
     assert pdi[0]["distancia_km"] > 50 and "Brigada de Homicidios Antofagasta" in pdi[0]["detalle"]
 
 
-def test_con_radio_quedan_los_de_adentro_y_el_mas_cercano_de_cada_institucion():
+def test_el_radio_no_corta_los_cuarteles_y_en_santiago_se_ve_toda_la_ciudad():
     feats = comisarias.capas(zona("estacion-central", radio_m=500))[0]["geojson"]["features"]
-    lejos = [f["properties"] for f in feats if f["properties"]["distancia_km"] > 2.5]  # radio + 2 km
-    assert len(lejos) == 1 and "PDI" in lejos[0]["institucion"]  # la PDI más cercana está a ~3 km
     assert feats[0]["properties"]["nombre"].startswith("21a.Comisaría Estacion Central")
     assert "a 1,0 km del lugar consultado" in feats[0]["properties"]["detalle"]
-    todos = comisarias.capas(zona("estacion-central"))[0]["total"]
-    assert len(feats) < todos
+    assert len(feats) == comisarias.capas(zona("estacion-central"))[0]["total"]
+    nombres = [(f["properties"]["nombre"], *f["geometry"]["coordinates"]) for f in feats]
+    assert len(set(nombres)) == len(nombres)  # el mismo cuartel no se repite aunque venga en varias comunas
+    assert any(f["properties"]["distancia_km"] > 15 for f in feats)  # llega a la otra punta de Santiago
 
 
 def test_sin_punto_no_hay_distancias_pero_si_la_capa():
@@ -75,7 +75,7 @@ def test_sin_precarga_no_hay_capas():
                                         ("calbuco", "#e0a526"), ("colina", "#2e86c1")])
 def test_la_comuna_se_colorea_segun_su_tasa_frente_a_la_region(slug, color):
     [capa] = seguridad.capas(zona(slug))
-    [f] = capa["geojson"]["features"]
+    f = capa["geojson"]["features"][0]  # la comuna consultada va primero
     p = f["properties"]
     assert capa["id"] == "seguridad" and capa["color"] == p["color"] == color and not capa["visible"]
     assert f["geometry"]["type"] in ("Polygon", "MultiPolygon")
@@ -145,3 +145,10 @@ def test_area_y_punto_en_poligono():
     assert pc.caja(cuadrado, 0.1) == (-0.1, -0.1, 1.1, 1.1)
     lejos = [{"lat": 5.0, "lon": 5.0}, {"lat": 9.0, "lon": 9.0}]
     assert pc.en_area(lejos, (0, 0, 1, 1), (0.5, 0.5)) == [{"lat": 5.0, "lon": 5.0, "fuera_del_area": True}]
+
+
+def test_en_el_gran_santiago_se_pintan_todas_sus_comunas():
+    [capa] = seguridad.capas(zona("estacion-central"))
+    ids = [f["properties"]["id"] for f in capa["geojson"]["features"]]
+    assert len(ids) == len(set(ids)) == 34 and ids[0] == "seguridad:13106"
+    assert len(seguridad.capas(zona("calbuco"))[0]["geojson"]["features"]) == 1  # fuera de Santiago, la comuna sola
