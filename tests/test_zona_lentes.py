@@ -16,6 +16,13 @@ CALBUCO = (-41.7730, -73.1300)
 DIMENSIONES = ["aire", "agua", "verde", "servicios", "trabajo", "fiscalizacion", "riesgos"]
 
 
+@pytest.fixture(autouse=True)
+def sin_firecrawl(monkeypatch):
+    """Con FIRECRAWL_API_KEY en .env, estas pruebas igual no salen a la red (Firecrawl se prueba en test_zona_paginas)."""
+    from hif.zona import paginas
+    monkeypatch.setattr(paginas, "disponible", lambda: False)
+
+
 # ---------- lentes ----------
 
 @pytest.mark.parametrize("pregunta, lente", [

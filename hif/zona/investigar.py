@@ -28,7 +28,7 @@ from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
 from hif.zona import clasificar as clasificador
-from hif.zona import herramientas, lentes, llm, plan, radar, recolectar
+from hif.zona import herramientas, lentes, llm, paginas, plan, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts" / "zona"
@@ -65,6 +65,10 @@ def _web(nombre: str, consulta: str, uso: llm.Uso) -> list[Hecho]:
 
 def _tareas(c: Clasificacion, lugar: Lugar, hoy: date, uso: llm.Uso) -> list[tuple[str, str, Any]]:
     tareas: list[tuple[str, str, Any]] = [(r.id, r.nombre, (r.funcion, lugar)) for r in recolectar.RECOLECTORES]
+    if paginas.disponible():  # Firecrawl: las páginas sin API (web municipal y fichas del SEIA)
+        tareas.append(("plan_web", "Plan regulador en la web municipal (Firecrawl)", (paginas.plan_web, lugar)))
+        if not lentes.precarga_para(lugar.comuna, lugar.lat, lugar.lon):
+            tareas.append(("seia_web", "Fichas del SEIA de la comuna (Firecrawl)", (paginas.seia_web, lugar)))
     if p := lentes.precarga_para(lugar.comuna, lugar.lat, lugar.lon):
         organismos = "SEIA, SMA, SUBPESCA y MMA" if (lentes.DATOS / p["slug"] / "concesiones_acuicultura.geojson").is_file() \
             else "SEIA y SMA"

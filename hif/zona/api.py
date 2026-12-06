@@ -28,7 +28,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, StreamingResponse
 from starlette.routing import Route
 
-from hif.zona import contrato, herramientas, investigar, lentes, llm, plan
+from hif.zona import contrato, herramientas, investigar, lentes, llm, paginas, plan
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -52,7 +52,8 @@ def _linea(evento: dict[str, Any]) -> bytes:
 
 
 async def salud(_: Request) -> JSONResponse:
-    return JSONResponse({"ok": True, "ia": llm.disponible(), "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
+    return JSONResponse({"ok": True, "ia": llm.disponible(), "firecrawl": paginas.disponible(),
+                         "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
                          "tipos": plan.NOMBRES, "perfiles": plan.PERFILES, "lentes": lentes.LENTES,
                          "precargas": lentes.precargas(), "estados": herramientas.ESTADOS, "ejemplos": EJEMPLOS})
 

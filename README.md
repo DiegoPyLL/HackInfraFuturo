@@ -44,7 +44,7 @@ cd dashboard && pnpm install && pnpm dev   # API en 127.0.0.1:8765 + web en http
 python scripts/zona.py "Buin" "¿Qué van a construir cerca de mi casa?" --perfil vivo_aqui   # lo mismo en la terminal
 ```
 
-Solo necesita `MISTRAL_API_KEY` en `.env`. Sin la llave, la ficha sale igual (clasificación por reglas, sin búsqueda web ni explicación). Un enlace como `http://localhost:5173/?lugar=Buin&pregunta=¿Qué van a construir?&perfil=vivo_aqui` corre la consulta al abrirlo.
+Solo necesita `MISTRAL_API_KEY` en `.env`. Sin la llave, la ficha sale igual (clasificación por reglas, sin búsqueda web ni explicación). Con `FIRECRAWL_API_KEY` se suman dos recolectores para las páginas que no tienen API ([hif/zona/paginas.py](hif/zona/paginas.py)): el estado del plan regulador en la web municipal, que entra como extracto literal para citarlo y verificarlo, y, en comunas sin precarga, las fichas del SEIA, con estado, titular y fecha extraídos de la propia ficha (≈). Hacen una búsqueda por recolector y leen hasta 3 fichas, con caché de un día. `ZONA_FIRECRAWL=0` los apaga. Un enlace como `http://localhost:5173/?lugar=Buin&pregunta=¿Qué van a construir?&perfil=vivo_aqui` corre la consulta al abrirlo.
 
 | Etapa | Qué hace | Con qué |
 |---|---|---|

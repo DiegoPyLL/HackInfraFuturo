@@ -130,7 +130,7 @@ export type Evento =
   | { evento: "fin"; segundos: number; uso: Uso };
 
 export interface Salud {
-  ok: boolean; ia: boolean; modelo: string; modelo_rapido: string;
+  ok: boolean; ia: boolean; firecrawl: boolean; modelo: string; modelo_rapido: string;
   perfiles: Record<string, string>; ejemplos: Consulta[];
   lentes: Record<LenteId, { nombre: string; icono: string; pregunta: string }>;
   precargas: Record<string, { slug: string; comuna: string; lente: LenteId; generado: string }>;
