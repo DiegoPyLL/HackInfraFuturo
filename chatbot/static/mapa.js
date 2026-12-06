@@ -16,6 +16,8 @@
     "≈": { color: "#b7791f", texto: "Aproximado", orden: 1 },
     "?": { color: "#6b778a", texto: "Sin dato público", orden: 2 },
   };
+  // Punto consultado y su radio: azul Acción de Volutus. El ✔ sigue verde: es un color de significado.
+  const PUNTO = { relleno: "#116492", borde: "#0b4a6d" };
   const certeza = (c) => CERTEZA[c] || CERTEZA["?"];
   const simbolo = (c) => (CERTEZA[c] ? c : "?");
 
@@ -133,11 +135,11 @@
         radio?.setMap(null);
         principal = new g.marker.AdvancedMarkerElement({
           map: m, position: { lat: p.lat, lng: p.lon }, title: p.etiqueta || "Punto consultado",
-          content: pin("#0a5c52", 1.2), zIndex: 1000,
+          content: pin(PUNTO.borde, 1.2), zIndex: 1000,
         });
         radio = new g.Circle({
           map: m, center: { lat: p.lat, lng: p.lon }, radius: RADIO_M,
-          strokeColor: "#0e7a6d", strokeWeight: 1, fillColor: "#0e7a6d", fillOpacity: 0.06, clickable: false,
+          strokeColor: PUNTO.relleno, strokeWeight: 1, fillColor: PUNTO.relleno, fillOpacity: 0.06, clickable: false,
         });
         m.panTo({ lat: p.lat, lng: p.lon });
       },
@@ -167,9 +169,9 @@
       marcarPrincipal(p) {
         capa?.remove();
         capa = L.layerGroup().addTo(m);
-        const marca = L.circleMarker([p.lat, p.lon], { radius: 9, color: "#0a5c52", fillColor: "#0e7a6d", fillOpacity: .9 }).addTo(capa);
+        const marca = L.circleMarker([p.lat, p.lon], { radius: 9, color: PUNTO.borde, fillColor: PUNTO.relleno, fillOpacity: .9 }).addTo(capa);
         if (p.etiqueta) marca.bindTooltip(p.etiqueta, { permanent: true, direction: "top", offset: [0, -8] });
-        L.circle([p.lat, p.lon], { radius: RADIO_M, color: "#0e7a6d", weight: 1, fillOpacity: .06 }).addTo(capa);
+        L.circle([p.lat, p.lon], { radius: RADIO_M, color: PUNTO.relleno, weight: 1, fillOpacity: .06 }).addTo(capa);
         m.panTo([p.lat, p.lon]);
       },
       agregarGrupo(grupo, titulo, contenido) {

@@ -12,7 +12,7 @@ URL = ("https://services1.arcgis.com/OyjvVdFTl5hfSdX3/arcgis/rest/services/Catas
        "FeatureServer/31/query")
 CAMPOS = {
     "ID": "id", "NOMBRE_EMPRESA_O_PRODUCTOR_MINE": "empresa", "NOMBRE_FAENA": "faena",
-    "NOMBRE_INSTALACION": "instalacion", "TIPO_DEPOSITO": "tipo", "RECURSO": "recurso",
+    "NOMBRE_INSTALACION": "instalacion", "TIPO_DEPOSITO": "tipo_deposito", "RECURSO": "recurso",
     "TIPO_MINERIA": "mineria", "COMUNA": "comuna", "ESTADO_INSTALACION_2026": "estado",
     "METODO_CONSTRUCTIVO_MURO": "metodo_muro", "VOL_AUTORIZADO": "volumen_autorizado_m3",
     "TONELAJE_AUTORIZADO": "tonelaje_autorizado_t", "RES_APRUEBA": "resolucion",
