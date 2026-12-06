@@ -9,7 +9,7 @@
 // Después:
 //   PLAYWRIGHT_CORE=/ruta/a/node_modules/playwright-core node scripts/capturar_pantallas.mjs
 // Variables opcionales: API (por omisión http://127.0.0.1:8094), DIST (por omisión dashboard/dist),
-// SALIDA (por omisión Pantallas), SOLO (pasos separados por coma: portada, mejillones,
+// GL (swiftshader para dibujar sin GPU), SALIDA (por omisión Pantallas), SOLO (pasos separados por coma: portada, mejillones,
 // lentes, aereo-mineria, celular).
 
 import { createRequire } from "node:module";
@@ -148,15 +148,14 @@ async function capturar(navegador) {
     await guardar(p, "05-fuentes-revisadas");
     await pasos.click();
 
-    // «Ver borrador» de la primera acción del reporte corto.
+    // «Ver borrador» de la primera acción: el borrador queda abierto en las capturas siguientes.
     await p.getByRole("button", { name: "Ver borrador" }).first().click();
-    await espera(800);
-    await guardar(p, "06-reporte-y-borrador");
+    await espera(2500);
 
     // Escenario «+ en trámite» de la pluma: suma las fuentes de los proyectos que todavía se evalúan.
     await p.getByRole("radio", { name: /\+ en trámite/ }).click();
     await espera(6000);
-    await guardar(p, "07-escenario-en-tramite");
+    await guardar(p, "06-escenario-y-borrador");
     await p.getByRole("radio", { name: /^Hoy/ }).click();
 
     // Panel de capas con salud, internet, seguridad, áreas verdes y luz encendidas.
@@ -168,26 +167,13 @@ async function capturar(navegador) {
       const fila = filas.nth(i);
       const texto = (await fila.innerText()).toLowerCase();
       const casilla = fila.locator("input[type=checkbox]");
-      if (/salud|cesfam|cobertura|internet|comisar|policial|plaza|parque|verde|luz/.test(texto) && !(await casilla.isChecked())) {
+      if (/salud|cesfam|cobertura|internet|comisar|plaza|parque|verde|luz/.test(texto) && !(await casilla.isChecked())) {
         await casilla.click({ force: true });
       }
     }
     await espera(6000);
-    await guardar(p, "08-capas-encendidas");
+    await guardar(p, "07-capas-encendidas");
     await asaCapas.click();
-
-    // Comparar comunas: percentil frente a las 346 comunas del país.
-    const asaComunas = p.locator(".control-comunas .control-capas-asa");
-    await asaComunas.click();
-    await p.waitForFunction(() => !/Cargando las comunas/.test(document.querySelector("#lista-comunas")?.innerText || ""), null,
-      { timeout: 30000 }).catch(() => {});
-    await espera(6000);
-    await guardar(p, "09-comparar-comunas");
-    // Se apaga el color de las comunas antes de cerrar el panel, para que no tape las capturas siguientes.
-    const pintar = p.locator(".control-comunas input[type=checkbox]");
-    if (await pintar.count() && await pintar.isChecked()) await pintar.click({ force: true });
-    await asaComunas.click();
-    await espera(2000);
 
     // Todo el detalle.
     await p.getByRole("button", { name: /Ver todo el detalle/ }).click();
@@ -195,34 +181,34 @@ async function capturar(navegador) {
     const simple = p.locator(".panel .antetitulo", { hasText: "En simple" });
     if (await simple.count()) {
       await arriba(simple.locator("xpath=.."));
-      await guardar(p, "10-en-simple-requiere-llave");
+      await guardar(p, "09-en-simple-requiere-llave");
     }
     await abrirPliegue(p, "Calidad de vida");
-    await guardar(p, "11-calidad-de-vida");
+    await guardar(p, "10-calidad-de-vida");
     const tabla = p.locator(".panel table").first();
     if (await tabla.count()) {
       await tabla.evaluate((t) => t.scrollIntoView({ block: "center", behavior: "instant" }));
       await espera(800);
-      await guardar(p, "12-escenarios-hoy-aprobado-en-tramite");
+      await guardar(p, "11-escenarios-hoy-aprobado-en-tramite");
     }
     await cerrarPliegue(p, "Calidad de vida");
     await abrirPliegue(p, "Proyectos cerca");
-    await guardar(p, "13-proyectos-cerca");
+    await guardar(p, "12-proyectos-cerca");
     await cerrarPliegue(p, "Proyectos cerca");
     await abrirPliegue(p, "Lo que prometieron");
-    await guardar(p, "14-promesa-vs-historial");
+    await guardar(p, "13-promesa-vs-historial");
     await cerrarPliegue(p, "Lo que prometieron");
     await abrirPliegue(p, "Ficha completa");
-    await guardar(p, "15-ficha-completa");
+    await guardar(p, "14-ficha-completa");
     await cerrarPliegue(p, "Ficha completa");
 
     // Toma acción: pasos con canal, plazo y la carta; «Ya lo envié» pasa a «Mis trámites».
     await arriba(p.locator(".panel").getByText("Qué puedes hacer ahora").locator("xpath=.."));
-    await guardar(p, "16-toma-accion");
+    await guardar(p, "15-toma-accion");
     const carta = p.locator(".panel").getByText(/Tu carta, lista para enviar/i).first();
     if (await carta.count()) {
       await arriba(carta);
-      await guardar(p, "17-carta-lista");
+      await guardar(p, "16-carta-lista");
     }
     const envie = p.getByRole("button", { name: /Ya lo envié/ }).first();
     if (await envie.count()) {
@@ -233,15 +219,25 @@ async function capturar(navegador) {
       const tramites = p.locator(".panel .tramites").first();
       if (await tramites.count()) await arriba(tramites);
       else await arriba(p.locator(".panel").getByText(/Lo anotamos en/).first());
-      await guardar(p, "18-mis-tramites");
+      await guardar(p, "17-mis-tramites");
     }
     // Compartir el reporte y dejar un mensaje anónimo a los vecinos (no se publica nada).
     const anonimo = p.getByRole("button", { name: /Publicar anónimo en el mapa/ });
     if (await anonimo.count()) {
       await anonimo.evaluate((b) => b.scrollIntoView({ block: "end", behavior: "instant" }));
       await espera(800);
-      await guardar(p, "19-compartir-y-mensaje-a-vecinos");
+      await guardar(p, "18-compartir-y-mensaje-a-vecinos");
     }
+
+    // Comparar comunas, al final: la app no deja apagar el color de las comunas, que taparía las otras capturas.
+    await arriba(p.locator(".panel .reporte, .panel section").first());
+    const asaComunas = p.locator(".control-comunas .control-capas-asa");
+    await asaComunas.click();
+    await p.waitForFunction(() => !/Cargando las comunas/.test(document.querySelector("#lista-comunas")?.innerText || ""), null,
+      { timeout: 30000 }).catch(() => {});
+    await espera(6000);
+    await guardar(p, "08-comparar-comunas");
+    await asaComunas.click();
 
     // Varios lugares a la vez y el reporte conjunto. El botón queda bajo los controles del globo: el clic va directo.
     await p.getByRole("button", { name: "+ Otro lugar" }).dispatchEvent("click");
@@ -249,21 +245,21 @@ async function capturar(navegador) {
     await p.press("#otro-lugar", "Enter");
     await p.getByRole("button", { name: /Reporte de los 2/ }).waitFor({ timeout: 150000 });
     await espera(12000);
-    await guardar(p, "20-varios-lugares");
+    await guardar(p, "19-varios-lugares");
     await p.getByRole("button", { name: /Reporte de los 2/ }).click();
     await espera(8000);
-    await guardar(p, "21-reporte-conjunto");
+    await guardar(p, "20-reporte-conjunto");
     await p.context().close();
   });
 
   await paso("lentes", async () => {
     // La lente Mar (Calbuco), la lente Ciudad (Estación Central) y los data centers de Colina.
     for (const [nombre, url] of [
-      ["22-lente-mar-calbuco", consulta("Calbuco",
+      ["21-lente-mar-calbuco", consulta("Calbuco",
         "Soy pescador: ¿cuántas concesiones de acuicultura nuevas vienen y quién ha sido sancionado?", { lente: "mar" })],
-      ["23-lente-ciudad-estacion-central", consulta("Estación Central",
+      ["22-lente-ciudad-estacion-central", consulta("Estación Central",
         "¿Cuánta gente nueva llega y alcanzan los servicios?", { lente: "ciudad" })],
-      ["24-data-centers-colina", consulta("Colina",
+      ["23-data-centers-colina", consulta("Colina",
         "¿Se va a instalar un data center cerca de mi casa y qué pasa con el agua y el ruido?")],
     ]) {
       const p = await nuevaPagina(navegador, ESCRITORIO);
@@ -285,8 +281,8 @@ async function capturar(navegador) {
     await espera(6000);
     const asaCapas = p.locator(".control-capas:not(.control-comunas) .control-capas-asa");
     for (const [nombre, patron, apagar] of [
-      ["27-capas-aereo-y-drones", /aeród|helipuert|dron|aerov|ruta.? aérea/, /miner|pasivo|sigex|exploraci/],
-      ["28-capas-mineria", /miner|pasivo|sigex|exploraci/, /aeród|helipuert|dron|aerov|ruta.? aérea/],
+      ["26-capas-aereo-y-drones", /aeród|helipuert|dron|aerov|ruta.? aérea/, /miner|pasivo|sigex|exploraci/],
+      ["27-capas-mineria", /miner|pasivo|sigex|exploraci/, /aeród|helipuert|dron|aerov|ruta.? aérea/],
     ]) {
       await asaCapas.click();
       const filas = p.locator("#lista-capas label");
@@ -310,7 +306,7 @@ async function capturar(navegador) {
     await abrirPliegue(p, "Ficha completa");
     const frase = pliegue(p, "Ficha completa").getByText(/aeródromo|drones|minera/i).first();
     if (await frase.count()) await arriba(frase);
-    await guardar(p, "29-ficha-aereo-y-mineria");
+    await guardar(p, "28-ficha-aereo-y-mineria");
     await p.context().close();
   });
 
@@ -318,20 +314,22 @@ async function capturar(navegador) {
     const c = await nuevaPagina(navegador, CELULAR);
     await c.goto(MEJILLONES);
     await esperarInvestigacion(c);
-    await guardar(c, "25-resultado-celular");
+    await guardar(c, "24-resultado-celular");
     const actuar = c.getByText("Qué puedes hacer ahora").first();
     if (await actuar.count()) {
       await arriba(actuar.locator("xpath=.."));
-      await guardar(c, "26-toma-accion-celular");
+      await guardar(c, "25-toma-accion-celular");
     }
     await c.context().close();
   });
 }
 
 mkdirSync(SALIDA, { recursive: true });
-const navegador = await chromium.launch({
-  headless: true, args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
-});
+// GPU por omisión (ANGLE sobre EGL). Si el globo sale negro o en blanco, GL=swiftshader lo dibuja por software (lento).
+const ARGS_GL = process.env.GL === "swiftshader"
+  ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+  : ["--use-angle=gl-egl", "--ignore-gpu-blocklist", "--enable-gpu"];
+const navegador = await chromium.launch({ headless: true, args: ARGS_GL });
 try {
   await capturar(navegador);
 } finally {
