@@ -114,7 +114,8 @@ def que_incumplieron(pvh: list[dict], maximo: int = 3) -> str:
     n = Counter(h["clasificacion"] for _, _, h in casos)
     partes = [f"{n[c]} {ADJETIVO[c][n[c] != 1]}" for c in ("gravísima", "grave", "leve") if n[c]]
     con_rca = sum(1 for _, _, h in casos if snifa.infringe_rca(h))
-    texto = f" Qué incumplieron, según las fichas de SNIFA: la SMA consideró {len(casos)} hechos ({_lista(partes)})"
+    # Párrafo propio, **negrita** y una línea por caso: es el markdown mínimo que dibuja el chat (chatbot/static/app.js)
+    texto = f"\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró {len(casos)} hechos ({_lista(partes)})"
     texto += (f"; {con_rca} incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó."
               if con_rca else ".")
 
@@ -137,12 +138,12 @@ def que_incumplieron(pvh: list[dict], maximo: int = 3) -> str:
         if h.get("multa_uta"):
             extra.append(f"multa de {_uta(h['multa_uta'])} UTA" + (", pagada" if s.get("estado_pago") == "Pagada" else ""))
         frases.append(f"{u['unidad'].title()} ({s['expediente']}, {', '.join(extra)}): «{_corto(h['hecho'])}»")
-    texto += " Los casos más graves: " + "; ".join(frases) + "."
+    texto += " Los casos más graves:" + "".join(f"\n• {f}." for f in frases)
 
     resueltos = [s for u in pvh for s in u["sancionatorios"]
                  if sma.abierto(s["estado"]) and (s.get("resolucion") or {}).get("tipo") == "Resolución Sancionatoria"]
     if resueltos:
-        texto += (" Con resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: " + "; ".join(
+        texto += ("\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: " + "; ".join(
             f"{s['expediente']} ({s['resolucion']['nombre']}, {_fecha_cl(s['resolucion']['fecha'])})" for s in resueltos)
                   + ".")
     return texto
