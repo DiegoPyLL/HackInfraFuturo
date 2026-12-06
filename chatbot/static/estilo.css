@@ -218,6 +218,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .mapa-popup > * + * { margin-top: 4px; }
 .mapa-popup-sma { font-size: 13px; color: var(--tinta-2); }
 .mapa-popup-lista { margin: 2px 0 0; padding-left: 18px; font-size: 13px; }
+.mapa-popup-lista li + li { margin-top: 6px; }
+.mapa-popup-hecho { font-size: 12px; line-height: 1.35; color: var(--tinta-2); margin-top: 2px; }
+.mapa-popup-gravedad { display: block; font-weight: 600; color: var(--tinta); }
+.mapa-popup-gravedad.gravedad-gravisima { color: #a8321f; }  /* contraste ~6:1 sobre blanco */
+.mapa-popup-gravedad.gravedad-grave { color: #8a5a00; }
 .mapa-popup-grupo details { border-top: 1px solid var(--linea); padding: 4px 0; font-size: 13px; }
 .mapa-popup-grupo summary { cursor: pointer; font-weight: 600; }
 .mapa-popup-mas { font-size: 13px; color: var(--tinta-3); }
