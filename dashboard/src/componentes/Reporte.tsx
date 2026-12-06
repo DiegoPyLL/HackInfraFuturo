@@ -84,6 +84,8 @@ export function Fuente({ cita }: { cita: Cita }) {
 
 interface Props {
   c: Condensado;
+  /** Sin «Lo que puedes hacer» ni el botón del detalle (versión solo respuesta + contraste). */
+  soloRespuesta?: boolean;
   /** Identifica la narración de este reporte (la investigación): la que suena sola usa la misma. */
   clave: string;
   puedeLeer: boolean;
@@ -93,7 +95,7 @@ interface Props {
 
 /** «Tu reporte»: lo esencial en un minuto. El resto queda tras «Ver todo el detalle». La respuesta final suena sola
  *  desde App (una a la vez, por voces.ts); aquí queda el botón para volver a escucharla. */
-export function Reporte({ c, clave, puedeLeer, detalle, onDetalle }: Props) {
+export function Reporte({ c, clave, puedeLeer, detalle, onDetalle, soloRespuesta = false }: Props) {
   const [borrador, setBorrador] = useState(false);
   return (
     <section className="reporte" aria-labelledby="titulo-reporte">
@@ -147,7 +149,7 @@ export function Reporte({ c, clave, puedeLeer, detalle, onDetalle }: Props) {
         </div>
       )}
 
-      {c.accion && (
+      {c.accion && !soloRespuesta && (
         <div className="reporte-bloque reporte-accion">
           <p className="antetitulo">Lo que puedes hacer</p>
           <p><strong>{c.accion.titulo}</strong> · {c.accion.destinatario}</p>
@@ -168,12 +170,12 @@ export function Reporte({ c, clave, puedeLeer, detalle, onDetalle }: Props) {
         </p>
       )}
 
-      <button type="button" className="boton-detalle" aria-expanded={detalle} onClick={onDetalle}>
+      {!soloRespuesta && <button type="button" className="boton-detalle" aria-expanded={detalle} onClick={onDetalle}>
         {detalle ? "Ocultar el detalle" : "Ver todo el detalle"}
         <svg className="pliegue-flecha" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </button>
+      </button>}
     </section>
   );
 }
