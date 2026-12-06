@@ -125,7 +125,10 @@ def capas(z: Zona) -> list[dict[str, Any]]:
         nota = (f"La SMA no registra plantas de tratamiento de aguas servidas ni emisarios en {z.comuna}: las aguas "
                 f"servidas de la comuna pueden tratarse en otra.")
     return [h._capa("alcantarillado", "Aguas servidas: plantas de tratamiento y emisarios", "planta_aguas_servidas",
-                    h.SMA, fecha, feats, visible=False, nota=nota, color=COLOR["planta_aguas_servidas"]),
+                    h.SMA, fecha, feats, visible=False, nota=nota, color=COLOR["planta_aguas_servidas"],
+                    leyenda=[(COLOR[t], n) for t, n in (("planta_aguas_servidas", "Planta de tratamiento"),
+                                                        ("emisario", "Emisario"))
+                             if any(f["properties"]["tipo"] == t for f in feats)]),
             *_territorio(z)]
 
 
