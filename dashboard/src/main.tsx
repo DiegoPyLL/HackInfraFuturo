@@ -9,11 +9,13 @@ import "./estilos.css";
 
 // /metricas es una página propia (src/metricas/Metricas.tsx): no carga el globo ni el agente
 const Metricas = lazy(() => import("./metricas/Metricas").then((m) => ({ default: m.Metricas })));
+// /indice: cómo se calcula el índice comparativo de comunas (src/indice/Indice.tsx), también sin globo
+const Indice = lazy(() => import("./indice/Indice").then((m) => ({ default: m.Indice })));
 const ruta = window.location.pathname.slice(import.meta.env.BASE_URL.length - 1).replace(/\/+$/, "");
 
-createRoot(document.getElementById("raiz")!).render(ruta === "/metricas" ? (
+createRoot(document.getElementById("raiz")!).render(ruta === "/metricas" || ruta === "/indice" ? (
   <StrictMode>
-    <Suspense fallback={null}><Metricas /></Suspense>
+    <Suspense fallback={null}>{ruta === "/metricas" ? <Metricas /> : <Indice />}</Suspense>
   </StrictMode>
 ) : (
   <StrictMode>
