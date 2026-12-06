@@ -26,7 +26,7 @@ La cuenta es **opcional**. El chat, el mapa, el globo y `/calle` funcionan igual
 
 | Dato | Detalle |
 |---|---|
-| **Tu cuenta** | Correo, nombre (opcional) y fecha de creación. Si usas correo y contraseña, guardamos un hash de la contraseña (`scrypt` con sal propia), nunca la contraseña. Si entras con Google, guardamos el identificador que Google asigna a tu cuenta (`sub`) |
+| **Tu cuenta** | Correo, nombre (opcional) y fecha de creación. Si usas correo y contraseña, guardamos un hash de la contraseña (`scrypt` con sal propia), nunca la contraseña. Si entras con Google, guardamos el identificador que Google asigna a tu cuenta (`sub`). Si ya tenías una cuenta con contraseña y el mismo correo, la app borra esa contraseña al vincular Google: la app nunca comprobó ese correo y Google sí. Desde ese momento entras solo con Google |
 | **Tus consultas** | Por cada pregunta del chat o del globo: la fecha, el lugar o lente, el perfil («vecino», «municipio», «profesional»), el texto de la pregunta, un resumen de hasta 300 caracteres de la respuesta y el origen (chat o globo) |
 
 Tu pregunta puede incluir datos personales si los escribes (por ejemplo, tu dirección). Esos datos quedan en el historial hasta que lo borres.

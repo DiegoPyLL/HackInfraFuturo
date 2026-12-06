@@ -252,7 +252,7 @@ def test_google_vincula_correo_existente(cliente, google, ruta_db):
     state = ir_a_google(cliente, google)
     cliente.get(f"/auth/google/callback?code=abc&state={state}", follow_redirects=False)
     u = cliente.get("/api/cuenta").json()["usuario"]
-    assert u["con_google"] and u["con_contrasena"]
+    assert u["con_google"] and not u["con_contrasena"]  # la contraseña sin verificar se borra al vincular
     assert cuentas.Cuentas(ruta_db)._con().execute("SELECT COUNT(*) FROM usuarios").fetchone()[0] == 1
 
 

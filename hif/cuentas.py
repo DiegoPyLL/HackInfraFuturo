@@ -166,7 +166,8 @@ class Cuentas:
     # --- Google ---
 
     def entrar_con_google(self, sub: str, correo: str, correo_verificado: bool, nombre: str = "") -> Usuario:
-        """Busca por `sub`; si no, vincula por correo verificado; si no, crea la cuenta sin contraseña."""
+        """Busca por `sub`; si no, vincula por correo verificado (y borra la contraseña, que nadie verificó);
+        si no, crea la cuenta sin contraseña."""
         if not sub:
             raise GoogleInvalido("token sin sub")
         with self._candado, self._con() as con:
@@ -180,8 +181,11 @@ class Cuentas:
             if fila:
                 if fila["google_sub"]:  # el correo ya está ligado a otra cuenta de Google
                     raise GoogleInvalido("correo ligado a otro sub")
-                con.execute("UPDATE usuarios SET google_sub = ?, nombre = CASE WHEN nombre = '' THEN ? ELSE nombre END "
-                            "WHERE id = ?", (sub, nombre.strip()[:80], fila["id"]))
+                # Google demostró quién es dueño del correo; la contraseña nunca se verificó y pudo crearla otra
+                # persona («toma de cuenta anticipada»). Se borra: desde ahora la cuenta entra solo con Google.
+                con.execute("UPDATE usuarios SET google_sub = ?, hash_contrasena = NULL, "
+                            "nombre = CASE WHEN nombre = '' THEN ? ELSE nombre END WHERE id = ?",
+                            (sub, nombre.strip()[:80], fila["id"]))
                 usuario_id = fila["id"]
             else:
                 usuario_id = con.execute("INSERT INTO usuarios (correo, google_sub, nombre) VALUES (?, ?, ?)",

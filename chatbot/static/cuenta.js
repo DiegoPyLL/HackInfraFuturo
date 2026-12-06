@@ -189,6 +189,8 @@
     return [
       encabezado("Mis consultas"),
       el("p", { class: "dialogo-texto", text: `Sesión iniciada como ${u.nombre ? `${u.nombre} (${u.correo})` : u.correo}.` }),
+      // Al vincular Google, la contraseña se borra (nadie verificó el correo): se avisa cómo entrar la próxima vez.
+      u.con_google && !u.con_contrasena ? el("p", { class: "dialogo-texto", text: "Entras con Google. Esta cuenta no usa contraseña." }) : null,
       error,
       lista,
       el("div", { class: "dialogo-acciones" }, borrarTodo, salir, eliminar),
