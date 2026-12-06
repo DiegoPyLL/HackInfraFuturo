@@ -23,6 +23,7 @@ Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industr
 - indicadores                 tablero de calidad de vida y escenarios (hoy, con aprobados, con en trámite)
 - fiscalizacion               lo que prometió un proyecto (RCA) frente a fiscalizaciones y sanciones de la SMA
 - investigar_zona             la investigación completa de una zona, en el contrato del chatbot (usa Mistral)
+- ruido_zona                  niveles de ruido ambiental (dBA) SINCA/IoT, promedios día/noche, alertas
 
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
 tope de peticiones por IP. Ver .plans/producto-final-demo-spec.md.
@@ -373,6 +374,27 @@ def investigar_zona(pregunta: str, lugar: str = "", perfil: str = "") -> dict[st
             r["mapa"] = {**r["mapa"], "capas": _sin_geometria(r["mapa"]["capas"])}
         return r
     return _con_presupuesto(investigar)
+
+
+@servidor.tool()
+def ruido_zona(comuna: str = "", lat: float = 0.0, lon: float = 0.0, lente: str = "ciudad") -> dict[str, Any]:
+    """Noise levels (dBA) for a zone from SINCA/IoT sensors. / Niveles de ruido ambiental (dBA) SINCA/IoT.
+
+    Returns day/night averages, whether limits are exceeded (DS 38/2011: 55/45 dBA residential),
+    sensor locations for mapping, and alerts. Lente: ciudad | industria | mar.
+    """
+    from hif.zona import herramientas
+
+    def ruido():
+        if not lat or not lon:
+            return {"error": "lat y lon requeridos", "mensaje": "Coordenadas requeridas para buscar sensores cercanos"}
+        tablero = herramientas.indicadores(lente, comuna, lat=lat, lon=lon)["tablero"]
+        ruido_item = next((c for c in tablero if c["dimension"] == "ruido"), None)
+        if ruido_item is None:
+            return {"error": "No se encontró indicador de ruido", "mensaje": "El tablero no incluye ruido para esta lente"}
+        # Devolver solo el indicador de ruido con sus sensores
+        return ruido_item
+    return _con_presupuesto(ruido)
 
 
 # ---------- arranque ----------

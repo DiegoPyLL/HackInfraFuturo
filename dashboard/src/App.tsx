@@ -9,7 +9,7 @@ import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
 import { Simple } from "./componentes/Simple";
 import { TableroVista } from "./componentes/Tablero";
 import { INICIAL, reducir } from "./estado";
-import type { Consulta, Marca, Salud } from "./tipos";
+import type { Consulta, Marca, Salud, SensorRuido } from "./tipos";
 
 export function App() {
   const [s, despachar] = useReducer(reducir, INICIAL);
@@ -117,7 +117,7 @@ export function App() {
                 {s.ficha && <FichaVista ficha={s.ficha} />}
               </div>
               <aside className="columna-lateral">
-                <Mapa lugar={s.lugar} ficha={s.ficha} proyectos={s.proyectos} marca={marca} />
+                <Mapa lugar={s.lugar} ficha={s.ficha} proyectos={s.proyectos} marca={marca} ruido={(s.tablero?.tablero?.find(c => c.dimension === "ruido")?.extra?.sensores as SensorRuido[]) || undefined} />
                 <Fuentes fuentes={s.fuentes} />
                 {s.fin && (
                   <p className="nota">

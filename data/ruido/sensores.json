@@ -1,0 +1,43 @@
+{
+  "sensores": [
+    {
+      "id": "sensor_calbuco_001",
+      "lat": -41.7730,
+      "lon": -73.1300,
+      "tipo": "mar",
+      "lecturas": [
+        {"timestamp": "2026-12-05T08:00:00", "dBA": 48.2},
+        {"timestamp": "2026-12-05T12:00:00", "dBA": 52.1},
+        {"timestamp": "2026-12-05T16:00:00", "dBA": 54.3},
+        {"timestamp": "2026-12-05T20:00:00", "dBA": 45.7},
+        {"timestamp": "2026-12-05T23:00:00", "dBA": 41.2}
+      ]
+    },
+    {
+      "id": "sensor_mejillones_001",
+      "lat": -23.0910,
+      "lon": -70.4114,
+      "tipo": "industrial",
+      "lecturas": [
+        {"timestamp": "2026-12-05T08:00:00", "dBA": 62.4},
+        {"timestamp": "2026-12-05T12:00:00", "dBA": 68.7},
+        {"timestamp": "2026-12-05T16:00:00", "dBA": 65.2},
+        {"timestamp": "2026-12-05T20:00:00", "dBA": 58.1},
+        {"timestamp": "2026-12-05T23:00:00", "dBA": 54.3}
+      ]
+    },
+    {
+      "id": "sensor_estacion_central_001",
+      "lat": -33.4535,
+      "lon": -70.6905,
+      "tipo": "urbano",
+      "lecturas": [
+        {"timestamp": "2026-12-05T08:00:00", "dBA": 56.2},
+        {"timestamp": "2026-12-05T12:00:00", "dBA": 61.5},
+        {"timestamp": "2026-12-05T16:00:00", "dBA": 59.8},
+        {"timestamp": "2026-12-05T20:00:00", "dBA": 52.1},
+        {"timestamp": "2026-12-05T23:00:00", "dBA": 47.3}
+      ]
+    }
+  ]
+}

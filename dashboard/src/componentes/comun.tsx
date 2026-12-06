@@ -18,6 +18,14 @@ export const COLOR_PROTEGIDA = oscuro ? "#00a888" : "#00b894";
 export const COLOR_RELAVE = oscuro ? "#e76624" : "#f47230";
 export const COLOR_LUGAR = oscuro ? "#efefef" : "#191919";
 
+/** Color según nivel de ruido (dBA): verde <55, amarillo 55-65, naranja 65-75, rojo >75 */
+export function colorRuido(dBA: number): string {
+  if (dBA < 55) return oscuro ? "#00c853" : "#00b853";      // verde: dentro de norma residencial día
+  if (dBA < 65) return oscuro ? "#ffd600" : "#f9c700";      // amarillo: acercándose al límite
+  if (dBA < 75) return oscuro ? "#ff6d00" : "#f47230";      // naranja: supera residencial
+  return oscuro ? "#ff1744" : "#dc3c3d";                     // rojo: supera industrial
+}
+
 export const CERTEZA = {
   oficial: { icono: "✔", texto: "Oficial" },
   aproximado: { icono: "≈", texto: "Aproximado" },

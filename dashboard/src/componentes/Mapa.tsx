@@ -2,14 +2,21 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useMemo, useState } from "react";
 import { Circle, CircleMarker, GeoJSON, MapContainer, Marker, TileLayer, Tooltip, useMap } from "react-leaflet";
-import type { CapaMapa, EstadoProyecto, FeatureMapa, Ficha, Lugar, Marca, Proyectos, Punto } from "../tipos";
-import { COLOR_LUGAR, COLOR_PROTEGIDA, COLOR_RELAVE, ESTADO, fechaCorta } from "./comun";
+import type { CapaMapa, EstadoProyecto, FeatureMapa, Ficha, Lugar, Marca, Proyectos, Punto, SensorRuido } from "../tipos";
+import { COLOR_LUGAR, COLOR_PROTEGIDA, COLOR_RELAVE, ESTADO, fechaCorta, colorRuido } from "./comun";
 
 type DatosGeo = NonNullable<Parameters<typeof L.geoJSON>[0]>;
 type ObjetoGeo = Exclude<DatosGeo, unknown[]>;
 
 // Los relaves llevan forma de rombo (codificación secundaria): su naranjo queda cerca del rojo de «sancionado».
 const ROMBO = L.divIcon({ className: "rombo", html: `<span style="background:${COLOR_RELAVE}"></span>`, iconSize: [14, 14] });
+
+/** Icono de sensor de ruido: círculo con onda sonora */
+const ICONO_RUIDO = (color: string) => L.divIcon({
+  className: "icono-ruido",
+  html: `<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9" fill="${color}" fill-opacity="0.9"/><path d="M12 5v14M7 10h10M7 14h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>`,
+  iconSize: [24, 24], iconAnchor: [12, 12]
+});
 
 function colorDe(p: FeatureMapa["properties"]): string {
   if (p.tipo === "area_protegida") return COLOR_PROTEGIDA;
@@ -47,8 +54,8 @@ function IrA({ marca }: { marca?: Marca }) {
   return null;
 }
 
-export function Mapa({ lugar, ficha, proyectos, marca }: {
-  lugar?: Lugar; ficha?: Ficha; proyectos?: Proyectos; marca?: Marca;
+export function Mapa({ lugar, ficha, proyectos, marca, ruido }: {
+  lugar?: Lugar; ficha?: Ficha; proyectos?: Proyectos; marca?: Marca; ruido?: SensorRuido[];
 }) {
   const capas = useMemo(() => proyectos?.capas ?? [], [proyectos]);
   const [apagadas, setApagadas] = useState<Record<string, boolean>>({});
@@ -56,6 +63,8 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
   const visibles = useMemo(() => capas.filter((c) => !apagadas[c.id] && c.total), [capas, apagadas]);
   // Los permisos ya vienen como capa: de la ficha solo quedan los relaves y los proyectos sueltos.
   const puntos = useMemo(() => (ficha?.datos ?? []).flatMap((d) => d.puntos).filter((p) => p.tipo === "relave"), [ficha]);
+  // Sensores de ruido: vienen como prop (desde tablero). Los de la ficha son Punto (no SensorRuido).
+  const sensoresRuido = useMemo((): SensorRuido[] => ruido || [], [ruido]);
   const [todo, setTodo] = useState(false);
   if (!lugar) {
     return <div className="tarjeta mapa mapa-vacio"><p>El mapa aparece apenas ubicamos el lugar.</p></div>;
@@ -96,7 +105,18 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
                    onEachFeature={(f, capa) => capa.bindTooltip(etiqueta((f as unknown as FeatureMapa).properties))} />
         ))}
         {puntos.map((p, i) => (
-          <Marker key={i} position={[p.lat, p.lon]} icon={ROMBO}><Tooltip>Relave: {p.etiqueta}</Tooltip></Marker>
+          <Marker key={i} position={[p.lat, p.lon]} icon={ROMBO}>
+            <Tooltip>Relave: {p.etiqueta}</Tooltip>
+          </Marker>
+        ))}
+        {sensoresRuido.map((s, i) => (
+          <Marker key={`ruido-${i}`} position={[s.lat, s.lon]} icon={ICONO_RUIDO(colorRuido(s.dBA_dia))}>
+            <Tooltip>
+              <strong>Sensor de ruido</strong><br />
+              Día: {s.dBA_dia} dBA · Noche: {s.dBA_noche} dBA<br />
+              <small>{s.tipo} · {s.fuente} · {s.ultima_lectura}</small>
+            </Tooltip>
+          </Marker>
         ))}
         <CircleMarker center={[lugar.lat, lugar.lon]} radius={8}
                       pathOptions={{ color: "#ffffff", weight: 3, fillColor: COLOR_LUGAR, fillOpacity: 1 }}>
@@ -119,6 +139,13 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
             <li>
               <span className="rombo-leyenda" style={{ background: COLOR_RELAVE }} />Depósitos de relaves (Sernageomin)
               <button type="button" className="enlace" onClick={() => setTodo(!todo)}>{todo ? "Volver al lugar" : "Ver todo"}</button>
+            </li>
+          )}
+          {sensoresRuido.length > 0 && (
+            <li>
+              <span className="punto" style={{ background: "linear-gradient(90deg, #00b853, #f9c700, #f47230, #dc3c3d)" }} />
+              {" "}
+              Sensores de ruido ({sensoresRuido.length}) — Verde &lt;55 · Amarillo 55–65 · Naranja 65–75 · Rojo &gt;75 dBA
             </li>
           )}
         </ul>

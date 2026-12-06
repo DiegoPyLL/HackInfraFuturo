@@ -1,9 +1,9 @@
 // Espejo de hif/zona/tipos.py y de los eventos de hif/zona/investigar.py.
 
 export type Certeza = "oficial" | "aproximado" | "sin_dato";
-export type Capa = "norma" | "construccion" | "entorno" | "alertas";
+export type Capa = "norma" | "construccion" | "entorno" | "alertas" | "ruido";
 
-export interface Punto { lat: number; lon: number; tipo: "permiso" | "relave" | "proyecto"; etiqueta: string; peso: number }
+export interface Punto { lat: number; lon: number; tipo: "permiso" | "relave" | "proyecto" | "ruido"; etiqueta: string; peso: number }
 
 export interface Dato {
   clave: string; capa: Capa; etiqueta: string; valor: string; fuente: string; url: string; fecha: string;
@@ -73,6 +73,7 @@ export interface Celda {
   dimension: string; nombre: string; icono: string; indicador: string; valor: string; certeza: Certeza;
   estandar: string; fuente: string; url: string; fecha: string; responsable: string; nota: string;
   solicitud: Solicitud | null;
+  extra?: Record<string, unknown>;
 }
 
 export interface Escenario {
@@ -87,6 +88,18 @@ export interface Promesa {
   compromiso_rca: { descripcion: string; url: string }[]; fiscalizaciones: number;
   sanciones: { expediente: string; estado: string; inicio: string; multa_uta: number | null; url: string; sancion: boolean }[];
   multa_total_uta: number; fuente: string; fecha: string;
+}
+
+export interface SensorRuido {
+  id: string; lat: number; lon: number; tipo: "urbano" | "industrial" | "portuario" | "submarino";
+  dBA_dia: number; dBA_noche: number; ultima_lectura: string; distancia_m?: number;
+  fuente: "mock" | "iot" | "sinca" | "mma";
+}
+
+export interface RuidoResumen {
+  dBA_dia_promedio: number; dBA_noche_promedio: number; estaciones: number;
+  supera_norma_dia: boolean; supera_norma_noche: boolean; estandar: string;
+  sensores: SensorRuido[]; ultima_actualizacion: string;
 }
 
 export interface AccionLente { titulo: string; canal: string; destinatario: string; url: string; borrador: string }

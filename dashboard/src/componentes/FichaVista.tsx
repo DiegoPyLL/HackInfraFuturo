@@ -5,6 +5,7 @@ const CAPAS: Record<Capa, { titulo: string; bajada: string }> = {
   construccion: { titulo: "Construcción", bajada: "Qué se aprobó y qué viene" },
   entorno: { titulo: "Entorno", bajada: "Patrimonio y lo que rodea al lugar" },
   alertas: { titulo: "Alertas y riesgos", bajada: "Riesgos oficiales y problemas recientes" },
+  ruido: { titulo: "Ruido", bajada: "Niveles de ruido ambiental (dBA) y sensores" },
 };
 
 const CERTEZA = {

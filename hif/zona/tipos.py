@@ -15,7 +15,7 @@ TIPOS = ("que_viene", "que_se_puede_construir", "impacto_entorno", "legalidad_y_
          "riesgos_y_alertas", "patrimonio", "tramite", "general", "fuera_de_alcance")
 PERFILES = ("busco_vivir", "vivo_aqui", "trabajo_aqui", "construyo", "municipio", "no_dice")
 LENTES = ("ciudad", "industria", "mar")
-CAPAS = ("norma", "construccion", "entorno", "alertas")
+CAPAS = ("norma", "construccion", "entorno", "alertas", "ruido")
 CERTEZAS = ("oficial", "aproximado", "sin_dato")
 
 

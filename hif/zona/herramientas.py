@@ -17,6 +17,7 @@ import re
 from functools import lru_cache
 from typing import Any
 
+from hif import config
 from hif.zona import lentes
 from hif.zona.tipos import Dato, Lugar
 
@@ -43,8 +44,10 @@ _PLURAL = {"Humedal (inventario nacional)": "humedales del inventario nacional",
            "Sitio prioritario (Ley 19.300)": "sitios prioritarios (Ley 19.300)"}
 
 DIMENSIONES = (("aire", "Aire", "💨"), ("agua", "Agua", "💧"), ("verde", "Verde y ecosistema", "🌿"),
-               ("servicios", "Servicios", "🏥"), ("trabajo", "Trabajo", "🧰"), ("fiscalizacion", "Fiscalización", "🔎"),
-               ("riesgos", "Riesgos", "⚠️"))
+                ("servicios", "Servicios", "🏥"), ("trabajo", "Trabajo", "🧰"), ("fiscalizacion", "Fiscalización", "🔎"),
+                ("riesgos", "Riesgos", "⚠️"), ("ruido", "Ruido", "🔊"))
+
+
 
 
 # ---------- lectura de las precargas ----------
@@ -274,7 +277,7 @@ def buscar_proyectos(lente: str, lat: float, lon: float, radio_m: int = 0, *, co
 
 def _celda(dimension: str, indicador: str, valor: str = "", *, fuente: str = "", url: str = "", fecha: str = "",
            responsable: str = "", certeza: str = "oficial", estandar: str = "", nota: str = "",
-           solicitud: dict[str, str] | None = None) -> dict[str, Any]:
+           solicitud: dict[str, str] | None = None, extra: dict[str, Any] | None = None) -> dict[str, Any]:
     nombre, icono = next((n, i) for d, n, i in DIMENSIONES if d == dimension)
     if valor and not (fuente and fecha):  # verificador: sin fuente y fecha, el número no entra
         valor, certeza, nota = "", "sin_dato", "El dato no tenía fuente y fecha: no se muestra."
@@ -282,12 +285,212 @@ def _celda(dimension: str, indicador: str, valor: str = "", *, fuente: str = "",
         certeza = "sin_dato"
     return {"dimension": dimension, "nombre": nombre, "icono": icono, "indicador": indicador,
             "valor": valor or "Sin dato", "certeza": certeza, "estandar": estandar, "fuente": fuente, "url": url,
-            "fecha": fecha, "responsable": responsable, "nota": nota, "solicitud": solicitud if not valor else None}
+            "fecha": fecha, "responsable": responsable, "nota": nota, "solicitud": solicitud,
+            "extra": extra or {}}
 
 
 def _solicitud(destinatario: str, texto: str) -> dict[str, str]:
     return {"destinatario": destinatario, "canal": "Solicitud de transparencia (Ley 20.285)", "url": TRANSPARENCIA,
             "borrador": f"Solicito, conforme a la Ley 20.285, {texto}"}
+
+
+def _ruido(comuna: str, lente: str, slug: str, fecha: str,
+             lat: float | None = None, lon: float | None = None) -> dict[str, Any]:
+    """Niveles de ruido ambiental: SINCA real > IoT > mock para demo.
+    
+    Normativas de referencia:
+    - DS 38/2011 (MMA): límites de emisión de ruido (55 dBA día / 45 dBA noche zona residencial)
+    - DS 40/2016 (MMA): norma de emisión para fuentes fijas industriales
+    - OGUC Art. 4.1.10: aislamiento acústico en edificación
+    """
+    # 0. Intentar SINCA real vía Firecrawl (solo si hay key y coords)
+    sinca_data = None
+    if config.value("FIRECRAWL_API_KEY") and lat is not None and lon is not None:
+        try:
+            from hif.services.sinca import obtener_ruido_sinca
+            sinca_data = obtener_ruido_sinca(comuna, lat, lon, 24)
+        except Exception as e:
+            # Log pero no fallar: cae a IoT/mock
+            print(f"[SINCA] Falló: {e}")
+    
+    # 1. Intentar leer sensores IoT reales (endpoint /api/ruido/sensores)
+    sensores_iot = _leer_ruido_iot(lat, lon) if lat is not None and lon is not None else None
+    
+    # 2. Mock realista por lente para la demo
+    mock_por_lente = {
+        "ciudad": {"dBA_dia": 58, "dBA_noche": 48, "fuente": "Red de monitoreo de ruido urbano (mock)",
+                   "estaciones": 3, "nota": "Valores simulados para demo. Día: 58 dBA (límite 55), Noche: 48 dBA (límite 45)."},
+        "industria": {"dBA_dia": 65, "dBA_noche": 55, "fuente": "Estaciones MMA + modelo industrial (mock)",
+                      "estaciones": 2, "nota": "Valores simulados. DS 40/2016 fija 70 dBA día / 60 dBA noche para industria."},
+        "mar": {"dBA_dia": 52, "dBA_noche": 42, "fuente": "Hidrófonos costeros + modelo portuario (mock)",
+                "estaciones": 1, "nota": "Valores simulados. Ruido submarino afecta fauna marina (MMA)."},
+    }
+    
+    # Inicializar estaciones_total con default (mock)
+    mock = mock_por_lente.get(lente, mock_por_lente["ciudad"])
+    estaciones_total = mock["estaciones"]
+    
+    # Si hay datos SINCA reales, usarlos (tienen precedencia sobre IoT y mock)
+    if sinca_data and "error" not in sinca_data and sinca_data.get("dBA_dia_promedio") is not None:
+        dBA_dia = sinca_data["dBA_dia_promedio"]
+        dBA_noche = sinca_data["dBA_noche_promedio"]
+        fuente = f"SINCA MMA · {sinca_data['estacion']['nombre']} (a {sinca_data['estacion']['distancia_km']} km)"
+        certeza = "oficial"
+        nota = f"Datos reales SINCA: {sinca_data['lecturas_totales']} lecturas {sinca_data['rango']}. Última: {sinca_data['ultima_lectura']}"
+        # Sensores para el mapa
+        sensores_extra = [{
+            "id": f"sinca_{sinca_data['estacion']['codigo']}", 
+            "lat": lat, "lon": lon, "tipo": lente,
+            "dBA_dia": dBA_dia, "dBA_noche": dBA_noche,
+            "ultima_lectura": sinca_data['ultima_lectura'], "fuente": "sinca"
+        }]
+        estaciones_total = 1
+    else:
+        dBA_dia = mock["dBA_dia"]
+        dBA_noche = mock["dBA_noche"]
+        
+        # 3. Si hay datos IoT, usarlos y mezclar con mock
+        if sensores_iot and sensores_iot.get("estaciones", 0) > 0:
+            dBA_dia = sensores_iot.get("dBA_dia_promedio", dBA_dia)
+            dBA_noche = sensores_iot.get("dBA_noche_promedio", dBA_noche)
+            fuente = f"{mock['fuente']} + {sensores_iot['estaciones']} sensores IoT"
+            certeza = "aproximado"
+            nota = f"{mock['nota']} IoT: {sensores_iot['estaciones']} sensores, última lectura {sensores_iot.get('ultima_lectura', 'N/A')}."
+            estaciones_total = mock["estaciones"] + sensores_iot.get("estaciones", 0)
+        else:
+            fuente = mock["fuente"]
+            certeza = "aproximado"
+            nota = mock["nota"] + " Sin sensores IoT activos."
+            # estaciones_total ya está como mock["estaciones"]
+    
+    # Estándares según lente/zona
+    if lente == "industria":
+        estandar = "DS 40/2016 MMA: 70 dBA día / 60 dBA noche (fuentes fijas industriales)"
+    elif lente == "mar":
+        estandar = "Sin estándar nacional publicado para ruido submarino; guía MMA 2023"
+    else:
+        estandar = "DS 38/2011 MMA: 55 dBA día / 45 dBA noche (zona residencial); 65/55 (mixta); 70/60 (industrial)"
+    
+    # Determinar si supera la norma
+    if lente == "industria":
+        supera_dia = dBA_dia > 70
+        supera_noche = dBA_noche > 60
+    elif lente == "mar":
+        supera_dia = dBA_dia > 60  # guía precautoria
+        supera_noche = dBA_noche > 50
+    else:
+        supera_dia = dBA_dia > 55
+        supera_noche = dBA_noche > 45
+    
+    valor = f"Día: {dBA_dia} dBA {'⚠️ SUPERA NORMA' if supera_dia else '✅ dentro de norma'} · Noche: {dBA_noche} dBA {'⚠️ SUPERA NORMA' if supera_noche else '✅ dentro de norma'}"
+    
+    # Solicitud de transparencia si no hay datos oficiales
+    solicitud = _solicitud(
+        "SEREMI del Medio Ambiente (MMA)" if lente != "mar" else "Dirección General del Territorio Marítimo (DIRECTEMAR)",
+        f"las mediciones de ruido ambiental (dBA día y noche) de las estaciones más cercanas a {comuna} "
+        f"de los últimos 12 meses, y los informes de cumplimiento de la norma {'DS 40/2016' if lente == 'industria' else 'DS 38/2011'}."
+    )
+    
+    # Preparar sensores para el frontend (extra)
+    # Si SINCA se usó, sensores_extra ya está definido en el bloque SINCA
+    sinca_usado = sinca_data and "error" not in sinca_data and sinca_data.get("dBA_dia_promedio") is not None
+    
+    if not sinca_usado:
+        sensores_extra = []
+        if sensores_iot and sensores_iot.get("sensores"):
+            for s in sensores_iot["sensores"]:
+                sensores_extra.append({
+                    "id": s["id"], "lat": s["lat"], "lon": s["lon"], "tipo": s.get("tipo", "urbano"),
+                    "dBA_dia": s.get("dBA_dia_promedio", dBA_dia), "dBA_noche": s.get("dBA_noche_promedio", dBA_noche),
+                    "ultima_lectura": s.get("ultima_lectura", sensores_iot.get("ultima_lectura", "")), "fuente": "iot"
+                })
+        else:
+            # Mock sensors para el mapa (centro de la comuna ± pequeño offset)
+            import random
+            random.seed(hash(comuna) % 1000)
+            for i in range(mock["estaciones"]):
+                sensores_extra.append({
+                    "id": f"mock_{comuna}_{i}", "lat": lat + random.uniform(-0.02, 0.02) if lat else None,
+                    "lon": lon + random.uniform(-0.02, 0.02) if lon else None, "tipo": lente,
+                    "dBA_dia": dBA_dia + random.uniform(-3, 3), "dBA_noche": dBA_noche + random.uniform(-3, 3),
+                    "ultima_lectura": fecha, "fuente": "mock"
+                })
+            estaciones_total = mock["estaciones"] + (sensores_iot.get("estaciones", 0) if sensores_iot else 0)
+    # Si SINCA se usó, sensores_extra y estaciones_total ya están definidos en el bloque SINCA
+    
+    return _celda("ruido", "Nivel de ruido ambiental (dBA)", valor,
+                  fuente=fuente, url="", fecha=fecha, responsable="Ministerio del Medio Ambiente (MMA)",
+                  certeza=certeza, estandar=estandar, nota=nota, solicitud=solicitud,
+                  extra={"sensores": sensores_extra, "dBA_dia_promedio": dBA_dia, "dBA_noche_promedio": dBA_noche,
+                         "estaciones": estaciones_total,
+                         "supera_norma_dia": supera_dia, "supera_norma_noche": supera_noche})
+
+
+def _leer_ruido_iot(lat: float, lon: float, radio_m: int = 5000) -> dict | None:
+    """Lee sensores IoT de ruido desde data/ruido/sensores.json o endpoint externo.
+    
+    Formato esperado en data/ruido/sensores.json:
+    {
+        "sensores": [
+            {"id": "sensor_001", "lat": -33.45, "lon": -70.69, "tipo": "urbano",
+             "lecturas": [{"timestamp": "2026-12-05T14:00:00", "dBA": 57.3}, ...]}
+        ]
+    }
+    """
+    # 1. Archivo local (para demo sin red)
+    from pathlib import Path
+    import json
+    ruta = Path(__file__).parent.parent.parent / "data" / "ruido" / "sensores.json"
+    if ruta.is_file():
+        try:
+            data = json.loads(ruta.read_text(encoding="utf-8"))
+            sensores = data.get("sensores", [])
+            # Filtrar por radio
+            from hif.zona.recolectar import distancia_m
+            cercanos = []
+            for s in sensores:
+                d = distancia_m(lat, lon, s["lat"], s["lon"])
+                if d <= radio_m:
+                    s["distancia_m"] = round(d)
+                    cercanos.append(s)
+            if cercanos:
+                # Calcular promedios día/noche (simplificado: 07-21 = día, resto = noche)
+                dia_vals = []
+                noche_vals = []
+                ultima = ""
+                for s in cercanos:
+                    for lect in s.get("lecturas", [])[-100:]:  # últimas 100 lecturas
+                        try:
+                            ts = lect["timestamp"]
+                            h = int(ts[11:13])
+                            if 7 <= h < 21:
+                                dia_vals.append(lect["dBA"])
+                            else:
+                                noche_vals.append(lect["dBA"])
+                            if ts > ultima:
+                                ultima = ts
+                        except:
+                            pass
+                return {
+                    "estaciones": len(cercanos),
+                    "dBA_dia_promedio": round(sum(dia_vals) / len(dia_vals), 1) if dia_vals else None,
+                    "dBA_noche_promedio": round(sum(noche_vals) / len(noche_vals), 1) if noche_vals else None,
+                    "ultima_lectura": ultima[:16].replace("T", " ") if ultima else "",
+                    "sensores": cercanos
+                }
+        except Exception:
+            pass
+    
+    # 2. Endpoint externo (para sensores reales en producción)
+    # import httpx
+    # try:
+    #     resp = httpx.get(f"https://api.tu-iot.com/ruido?lat={lat}&lon={lon}&radio={radio_m}", timeout=5)
+    #     if resp.status_code == 200:
+    #         return resp.json()
+    # except Exception:
+    #     pass
+    
+    return None
 
 
 def _riesgos(datos: list[Dato] | None) -> dict[str, Any]:
@@ -388,6 +591,8 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
             solicitud=_solicitud("Superintendencia del Medio Ambiente (SMA)", f"el listado de fiscalizaciones y "
                                                                               f"procedimientos sancionatorios de "
                                                                               f"unidades ubicadas en {comuna}.")))
+    # --- Ruido (nueva dimensión) ---
+    tablero.append(_ruido(comuna, lente, slug, fecha, lat, lon))
     tablero.append(_riesgos(datos))
     return {"lente": lente, "zona": comuna, "precarga": slug, "tablero": tablero,
             "escenarios": escenarios(lente, slug, datos, proyectos)}

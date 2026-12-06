@@ -34,6 +34,7 @@ from starlette.staticfiles import StaticFiles
 from chatbot import demo, mapa
 from hif import calle
 from hif.proyectos import LENTES, buscar_proyectos
+from hif.zona.herramientas import _leer_ruido_iot
 
 log = logging.getLogger("chatbot")
 STATIC = Path(__file__).parent / "static"
@@ -142,6 +143,21 @@ def crear_app(modo_demo: bool = False) -> Starlette:
     async def estado(request: Request):
         return JSONResponse({"ok": True, "demo": modo_demo})
 
+    async def sensores_ruido(request: Request):
+        """GET /api/ruido/sensores?lat=&lon=&radio_m= - sensores de ruido cerca de un punto."""
+        try:
+            lat = float(request.query_params["lat"])
+            lon = float(request.query_params["lon"])
+        except (KeyError, ValueError):
+            return JSONResponse({"error": "lat y lon son requeridos"}, status_code=400)
+        radio_m = int(request.query_params.get("radio_m", 5000))
+        try:
+            data = await run_in_threadpool(_leer_ruido_iot, lat, lon, radio_m)
+        except Exception:
+            log.exception("falló sensores_ruido")
+            return JSONResponse({"error": "No pudimos leer los sensores ahora."}, status_code=502)
+        return JSONResponse(data or {"sensores": [], "estaciones": 0})
+
     async def preguntar(request: Request):
         try:
             datos = await request.json()
@@ -172,6 +188,7 @@ def crear_app(modo_demo: bool = False) -> Starlette:
         Route("/api/proyectos", proyectos),
         Route("/api/reportes", listar_reportes, methods=["GET"]),
         Route("/api/reportes", crear_reporte, methods=["POST"]),
+        Route("/api/ruido/sensores", sensores_ruido, methods=["GET"]),
         Mount("/static", StaticFiles(directory=STATIC), name="static"),
     ])
 
