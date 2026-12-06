@@ -37,22 +37,22 @@ Solo necesita `MISTRAL_API_KEY` en `.env`. Sin la llave, la ficha sale igual (cl
 | Etapa | Qué hace | Con qué |
 |---|---|---|
 | 1. Identificar | Tipo de consulta (qué viene, qué se puede construir, riesgos, participación…), perfil y lugar | `mistral-small-latest`, JSON ([prompts/zona/clasificar.md](../prompts/zona/clasificar.md)); reglas si falla |
-| 2. Investigar | En paralelo: plan regulador comunal e intercomunal, áreas de riesgo y patrimonio (GeoIDE MINVU), permisos de edificación (INE), relaves (Sernageomin), ubicación (OpenStreetMap) y dos búsquedas web: el radar de problemas recientes y una según el tipo (SEIA, plan regulador…) | Servicios públicos sin llave · `web_search` de Mistral (Conversations API) |
+| 2. Investigar | En paralelo: plan regulador comunal e intercomunal, áreas de riesgo y patrimonio (GeoIDE MINVU), permisos de edificación (INE), relaves, instalaciones mineras, pasivos ambientales mineros y exploración SIGEX (Sernageomin; las tres últimas precargadas con `scripts/precargar_nacional.py mineria pasivos sigex`), aeródromos, helipuertos, rutas aéreas y zonas sin drones (AIP Chile y DAN 151 de la DGAC, con pistas de OpenStreetMap; precargado con `scripts/precargar_nacional.py aerodromos aerovias pistas`), ubicación (OpenStreetMap) y dos búsquedas web: el radar de problemas recientes y una según el tipo (SEIA, plan regulador…) | Servicios públicos sin llave · `web_search` de Mistral (Conversations API) |
 | 3. Ficha | Cada dato con fuente, fecha, responsable y certeza (✔ oficial, ≈ aproximado, ? sin dato). Radar: incendios, inundaciones, relaves, vertederos y quemas, agua. La prensa siempre va marcada como no oficial | [hif/zona/recolectar.py](../hif/zona/recolectar.py), [hif/zona/radar.py](../hif/zona/radar.py) |
 | 4. En simple | Respuesta, 2 a 4 puntos según el perfil, lo que no sabemos y un siguiente paso con borrador. Cada punto se cita contra la ficha y se verifica con `hif/verify.py`: «807 viviendas» pasa, «870» no | `mistral-medium-latest` ([prompts/zona/explicar.md](../prompts/zona/explicar.md)) |
 
 Funciona en todo Chile: la región decide qué servicios de GeoIDE se consultan ([hif/zona/territorio.py](../hif/zona/territorio.py), que lee el registro de fuentes [fuentes.csv](../hif/zona/fuentes.csv) y el de planes reguladores conocidos [planes.csv](../hif/zona/planes.csv); sumar un territorio es agregar una fila). La API ([hif/zona/api.py](../hif/zona/api.py)) entrega cada etapa como un evento NDJSON, para mostrar el avance en vivo. Tests sin red con respuestas reales guardadas: `pytest tests/test_zona.py tests/test_zona_lentes.py`.
 
-### Lo que viene (#33): lentes, contrato del chatbot y herramientas
+### Lo que viene (#33): lentes, contrato de respuesta y herramientas
 
-Un solo motor para el dashboard y para el chat «Lo que viene» ([chatbot/](../chatbot/)):
+Un solo motor para el dashboard, su API y el MCP:
 
 - **Lentes** ([hif/zona/lentes.py](../hif/zona/lentes.py)): ciudad 🏙️, industria y minería ⛏️, mar y acuicultura 🐟. Primero manda la pregunta, después los datos precargados del lugar ([data/lentes/](../data/lentes/): Mejillones, Calbuco) y, si no hay nada, ciudad.
 - **Herramientas** ([hif/zona/herramientas.py](../hif/zona/herramientas.py)), las mismas en la API, el MCP y el motor:
   - `buscar_proyectos(lente, lat, lon, radio)`: proyectos del SEIA, unidades de la SMA, concesiones y solicitudes de acuicultura (SUBPESCA) y permisos del INE. Cada uno trae su estado: aprobado, en trámite, sancionado o fiscalizado. Lo que tiene ubicación aproximada (≈) se cuenta, pero no se dibuja.
   - `indicadores(lente, zona)`: tablero de calidad de vida con Aire, Agua, Verde y ecosistema, Servicios, Trabajo, Fiscalización y Riesgos. Trae escenarios «hoy · con lo aprobado · con lo que está en trámite» (por ejemplo, Calbuco: 223 ▶ 250 concesiones). «Sin dato» nunca se muestra como «no hay»: cada falta trae el borrador de la solicitud de transparencia.
   - `fiscalizacion(proyecto)`: lo que prometió (su RCA) frente a las fiscalizaciones y sanciones de la SMA.
-- **Contrato del chatbot**: `POST /api/preguntar {"pregunta", "perfil": vecino|municipio|profesional, "lugar"?, "lente"?}` ([hif/zona/contrato.py](../hif/zona/contrato.py)). Devuelve lo que el chat ya dibuja (`respuesta`, `citas`, `fuentes`, `mapa`, `ficha`, `accion`) y además:
+- **Contrato de respuesta**: `POST /api/preguntar {"pregunta", "perfil": vecino|municipio|profesional, "lugar"?, "lente"?}` ([hif/zona/contrato.py](../hif/zona/contrato.py)), el mismo que entrega `investigar_zona` por MCP. Devuelve `respuesta`, `citas`, `fuentes`, `mapa`, `ficha` y `accion`, y además:
   - `lente`;
   - `mapa.capas[]`: GeoJSON con tipo, estado, fuente y fecha, junto con `encender` y `marcar`;
   - `tablero` y `escenarios`;
@@ -198,5 +198,5 @@ data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
 laleyclara/           la app (Streamlit): core/, modulos/, data/documentos, tests/
 hif/zona/             agente investigador de zonas: clasificar, recolectar, radar, investigar, lentes, herramientas, contrato, api
-dashboard/            dashboard local del agente de zonas (Vite + React + Leaflet), pnpm dev
+dashboard/            la app del agente de zonas, sobre el globo 3D (Vite + React + Cesium), pnpm dev
 ```

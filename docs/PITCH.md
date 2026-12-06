@@ -19,6 +19,8 @@ Las láminas [pitch-laminas.html](pitch-laminas.html) ([PDF](pitch-laminas.pdf))
 
 El flujo va en vivo: con `--demo`, el servidor responde cada una de las cinco preguntas del guion en menos de 0,1 s (medido el 6-dic). En el navegador, las teclas 1, 2 y 3 saltan al comienzo de cada bloque y N muestra las notas del orador. Si el chat funciona, después de la lámina 4 se salta con la tecla 3.
 
+Si se edita el HTML, el PDF se regenera con `uv run --with playwright python scripts/laminas_pdf.py`, que también avisa si algo se sale de su lámina (`--capturas <carpeta>` guarda un PNG por lámina).
+
 ## La frase
 
 **«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta en un chat con mapa, con la fuente de cada número.»**
@@ -31,16 +33,16 @@ Una persona habla y otra maneja el computador. Calbuco no se corta. Todas las pr
 
 | Tiempo | Qué se dice | Qué se muestra |
 |---|---|---|
-| 0:00 | **El marco.** «Según el Índice de Calidad de Vida Urbana de la propia Cámara Chilena de la Construcción, 39 comunas de Chile, casi 4 millones de personas, viven en el nivel más bajo. Y la dimensión peor evaluada del país es salud y medioambiente. Pero hay comunas que ni siquiera aparecen en ese índice, porque son demasiado chicas para medirlas. Como Calbuco.» | La portada del chat |
-| 0:25 | **Don Luis.** «Don Luis es pescador en Calbuco. Quiere saber qué le pasa a su mar. Para eso tendría que revisar cuatro portales del Estado, y nadie lo hace.» Pregunta: «¿Cuántas salmoneras hay cerca de Calbuco y cuáles quieren crecer?» | 45 concesiones de salmón y 4 solicitudes nuevas de salmónidos |
+| 0:00 | **El marco.** «Según el Índice de Calidad de Vida Urbana de la propia Cámara Chilena de la Construcción, 39 comunas de Chile, casi 4 millones de personas, viven en el nivel más bajo. Y en su informe anterior, la dimensión peor evaluada del país fue salud y medioambiente. Pero hay comunas que ni siquiera aparecen en ese índice, porque son demasiado chicas para medirlas. Como Calbuco.» | La portada del chat. **Si no se confirma en el PDF del ICVU 2024 lo de salud y medioambiente, se quita esa frase** (ver «Números») |
+| 0:25 | **Calbuco.** «Según el catastro de caletas de Subpesca, en Calbuco hay casi 5 mil pescadores y pescadoras artesanales, en 31 caletas. Su pregunta es una sola: ¿qué le está pasando a nuestro mar? Para responderla tendrían que revisar cuatro portales del Estado. Ningún sindicato tiene tiempo para eso.» Pregunta: «¿Cuántas salmoneras hay cerca de Calbuco y cuáles quieren crecer?» | 45 concesiones de salmón y 4 solicitudes nuevas de salmónidos. El mapa no dibuja las concesiones: mostrar el texto |
 | 0:45 | «¿Alguna ha sido sancionada?» «Juntamos lo que cada empresa prometió con lo que la Superintendencia le fiscalizó.» | El mayor caso: escape masivo de salmones (cita de la ficha SNIFA) y una multa de 8.914 UTA, ya pagada. Se dice «casi 9 mil UTA, unos 7.800 millones de pesos» |
 | 1:00 | «¿Cómo está el fondo marino?» «No hay dato público por centro. El chat no inventa: lo dice y prepara la solicitud a Sernapesca.» | El «sin dato» y la solicitud a Sernapesca, lista para que la persona la envíe |
 | 1:10 | **Dos ciudades.** «El mismo motor, la misma pregunta, en dos ciudades.» «¿Cómo está el aire en Estación Central?» → «El promedio del último año supera el límite anual de material particulado.» | MP10 64,8 µg/m³N con un límite anual de 50, en Parque O'Higgins, a 3,5 km. **Señalarlo con el cursor**: la respuesta nombra primero el NO₂ |
-| 1:30 | «¿Y en Mejillones?», una comuna rodeada de termoeléctricas → «Ya no se mide el material particulado.» «En un caso el dato preocupa. En el otro, preocupa que no exista. Un vacío de información también es una respuesta.» | «Se dejaron de medir: CO, MP10, O₃, SO₂». El año (2009) no sale en pantalla: decirlo solo si se tiene la fuente a mano (ver «Números») |
-| 1:45 | **El sistema.** «Debajo hay un sistema real: 8 bases de datos de 7 organismos del Estado, cruzadas por ubicación, con la fuente y la fecha de cada número. Los números los calcula el código desde la fuente, no un modelo de IA. Y cualquier agente lo puede consultar: escaneen el QR y pruébenlo en su Claude.» | La ficha con fuente y fecha; el QR del MCP |
-| 2:15 | **Cierre.** «Los datos del Estado existen. Lo que falta es que lleguen a quien vive con las consecuencias. La brecha no es solo de infraestructura: es de poder entender y participar a tiempo. Hoy funciona en Calbuco, Mejillones y Estación Central, y sumar una comuna es un comando. Chile tiene 346. Esto no es para frenar proyectos. Es para que don Luis se entere antes. Esto es Lo que viene.» | El mapa de Calbuco |
+| 1:30 | «¿Y en Mejillones?», una comuna con varias centrales termoeléctricas → «El material particulado ya no se mide.» «En un caso el dato preocupa. En el otro, preocupa que no exista. Un vacío de información también es una respuesta.» | «Se dejaron de medir: CO, MP10, O₃, SO₂». No se dice el año: el chat no lo muestra (igual que `DEMO.md`, #131) |
+| 1:45 | **El sistema.** «Debajo hay un sistema real: 8 bases de datos de 7 organismos del Estado, cruzadas por ubicación, con la fuente y la fecha de cada número. Los números salen de la fuente y los verifica el código: la IA no los inventa. Y está hecho para gente, no para expertos: se pregunta como se le pregunta a una persona, y un vecino puede dejar su reporte hablando. Además es infraestructura abierta: un municipio, un sindicato o una radio local puede conectarlo a sus propios sistemas.» | La ficha con fuente y fecha; `/calle` si sale en el video (si no, se omite «un vecino puede dejar su reporte hablando»); el QR del MCP |
+| 2:15 | **Cierre.** «Los datos del Estado existen. Lo que falta es que lleguen a quien vive con las consecuencias. La brecha no es solo de infraestructura: es de poder entender y participar a tiempo. Hoy funciona en Calbuco, Mejillones, Estación Central y Colina, y sumar una comuna es un comando. Chile tiene 346. Esto no es para frenar proyectos. Es para que las caletas, los barrios y los pueblos se enteren antes. Esto es Lo que viene.» | El mapa de Calbuco |
 
-Dónde suma cada criterio: Impacto en el marco del ICVU, en don Luis y en el cierre; Creatividad en la multa, en el «sin dato» y en el contraste entre dos ciudades; Funcionalidad porque todo va en vivo; Complejidad en el bloque de 1:45.
+Dónde suma cada criterio: Impacto en el marco del ICVU, en los pescadores de Calbuco y en el cierre; Creatividad en la multa, en el «sin dato» y en el contraste entre dos ciudades; Funcionalidad porque todo va en vivo; Complejidad en el bloque de 1:45.
 
 Las preguntas de seguimiento («¿Alguna ha sido sancionada?») no nombran la comuna: el chat usa la lente de la respuesta anterior. Las preguntas del aire sí nombran la comuna, para que el chat cambie de lente.
 
@@ -48,10 +50,11 @@ Las preguntas de seguimiento («¿Alguna ha sido sancionada?») no nombran la co
 
 Del 5 y 6 de diciembre de 2026. Las cifras de las lentes tienen su fuente en `data/lentes/`.
 
-- **ICVU (CChC y Pontificia Universidad Católica):** en el ICVU 2025, 39 comunas están en nivel bajo, con 3.998.196 habitantes. En el ICVU 2024, salud y medioambiente fue la dimensión con peor desempeño (64% de las comunas en nivel medio bajo o bajo). El ICVU solo mide comunas de más de 50.000 habitantes: Mejillones (14 mil) y Calbuco (36 mil) no aparecen. **Llevar el informe a mano** por si el jurado pregunta.
-- **Calbuco:** 223 concesiones de acuicultura, 45 de salmónidos. 27 solicitudes en trámite, 4 de salmónidos. Multa mayor: Delifish Farming, centro Sur Punta Redonda, expediente D-103-2018, 8.914 UTA, pagada. Son $7.787 millones con la UTA de diciembre ($873.624, SII). La ficha SNIFA registra 8.909 UTA: por eso se dice «casi 9 mil UTA». El humedal Caicaén tiene 8 concesiones de salmón a menos de 2 km.
+- **ICVU (CChC y Pontificia Universidad Católica):** en el ICVU 2025, 39 comunas están en nivel bajo, con 3.998.196 habitantes. En el ICVU 2024, salud y medioambiente habría sido la dimensión con peor desempeño (64% de las comunas en nivel medio bajo o bajo): **no verificado en el PDF** (#119, no tiene texto legible), solo en prensa. Revisarlo a mano o quitar la frase. El ICVU solo mide comunas de más de 50.000 habitantes (99 comunas, 79,3% de la población; `docs/INDICE.md`): Mejillones (14 mil) y Calbuco (36 mil) no aparecen. **Llevar el informe a mano** por si el jurado pregunta.
+- **Pescadores de Calbuco:** 1.675 pescadoras y 3.169 pescadores (4.844) en 31 caletas, catastro de Subpesca 2019 (`data/lentes/calbuco/caletas.geojson`).
+- **Calbuco:** 223 concesiones de acuicultura, 45 de salmónidos. 27 solicitudes en trámite, 4 de salmónidos. Multa mayor: Delifish Farming, centro Sur Punta Redonda, expediente D-103-2018: 8.909 UTA por el escape y 8.914 UTA en total del procedimiento (#131), pagada. Son $7.787 millones con la UTA de diciembre ($873.624, SII). Por eso se dice «casi 9 mil UTA». El humedal Caicaén tiene 8 concesiones de salmón a menos de 2 km.
 - **Estación Central:** 181.049 habitantes. 2 proyectos en calificación en el SEIA: Ruta 78 (US$ 915 millones) y Ruta 68 (US$ 570 millones). No hay estación SINCA en la comuna; en Parque O'Higgins, a 3,5 km, el MP10 promedia 64,8 µg/m³N (límite anual: 50) y el MP2,5, 20,7 (límite: 20).
-- **Mejillones:** 7 proyectos en calificación; el mayor es El Abra, de US$ 7.500 millones. El chat cuenta 4 estaciones SINCA en la comuna, que hoy miden solo óxidos de nitrógeno, bajo la norma. MP10 no se mide desde 2009 ni SO₂ desde 2008 (red pública, confirmado en SINCA).
+- **Mejillones:** el SEIA registra proyectos de al menos 4 centrales termoeléctricas (Angamos, Mejillones con su Unidad 2, CTM3 e Illapa): se dice «varias». 7 proyectos en calificación; el mayor es El Abra, de US$ 7.500 millones. El chat cuenta 4 estaciones SINCA en la comuna, que hoy miden solo óxidos de nitrógeno, bajo la norma. MP10 no se mide desde 2009 ni SO₂ desde 2008 (red pública, confirmado en SINCA).
 - **El motor:** 8 bases de datos de 7 organismos. En Mejillones, 179 proyectos tienen ubicación exacta y 471 aproximada.
 
 ## Si pregunta el jurado
@@ -61,7 +64,7 @@ Del 5 y 6 de diciembre de 2026. Las cifras de las lentes tienen su fuente en `da
 - **¿Sirve para frenar proyectos?** No. También muestra quién cumplió: en Mejillones, 6 casos se cerraron sin multa.
 - **¿Por qué no un chat de IA cualquiera?** Inventa números. Aquí los calcula el código desde la fuente.
 - **¿Funciona en otra comuna?** Sí, con un comando. Hoy están Calbuco, Estación Central y Mejillones, y Colina para data centers (#79).
-- **¿Y los datos personales?** No guardamos audio ni dirección. Los reportes de vecinos se guardan sin nombres ni datos de contacto, con ubicación aproximada, por 90 días, y no van al modelo. El aviso dice qué datos van a qué servicio y país (Ley 21.719): [PRIVACIDAD.md](PRIVACIDAD.md).
+- **¿Y los datos personales?** No guardamos audio ni dirección. Los reportes de vecinos se guardan sin nombres ni datos de contacto, con ubicación aproximada, por 90 días. El modelo del chat ve como máximo 15, ya sin nombres ni datos de contacto. El aviso dice qué datos van a qué servicio y país (Ley 21.719): [PRIVACIDAD.md](PRIVACIDAD.md).
 - **¿Por qué Calbuco y Mejillones?** Porque son invisibles dos veces: no están en los índices de calidad de vida y sus datos no los cruza nadie.
 
 ## Lo que no decimos
@@ -89,7 +92,9 @@ Las dos capas ya están en `main`: reportes de vecinos por voz (#38) e imagen sa
 - [x] Dato de SINCA confirmado: MP10 hasta 2009 y SO₂ hasta 2008
 - [x] Multa en pesos: 8.914 UTA × $873.624 = $7.787 millones
 - [x] Fuentes oficiales del ICVU y de las cifras de cada lente: sección «Fuentes oficiales»
-- [ ] Decidir si el chat muestra el año del último dato de MP10 en Mejillones, o se dice solo «ya no se mide»
+- [x] Mejillones: se dice solo «ya no se mide», sin el año (como el chat y `DEMO.md`)
+- [ ] Confirmar en el PDF del ICVU 2024 lo de salud y medioambiente, o quitar la frase
+- [ ] Publicar el video o las láminas con **link público** (lo pide la Fase 1, #127; el repo es privado)
 - [x] Láminas en los tres bloques de la Fase 1 (#127)
 - [ ] Grabar el **video demostrativo** de respaldo (ver «Video demostrativo»)
 - [ ] Ensayar 3 veces con cronómetro, con las láminas y el chat en vivo
