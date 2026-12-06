@@ -26,13 +26,14 @@ Ojo: la CChC (Cámara Chilena de la Construcción) auspicia el evento. Mejor ide
 | 1 | [Letrero Claro](01-letrero-claro.md) | Rodrigo | Foto al letrero de obra ▶ qué es, qué dice la ley y qué puede hacer la vecina, con firma colectiva |
 | 2 | [Carga de Barrio](02-carga-de-barrio.md) | Rodrigo | Suma todos los edificios que vienen y muestra si alcanzan colegios, consultorio, plazas y transporte |
 | 3 | [PropIA](03-propia.md) | Diego | Agente que investiga una propiedad antes de comprar: qué te pueden construir al frente y qué riesgos tiene (demo en Estación Central) |
-| 4 | _pendiente_ | | |
-| 5 | _pendiente_ | | |
+| 4 | [¿Y mi obra?](Idea-Jorge.md) | Jorge | Cruza papeles del Estado, reportes de vecinos y satélite para saber cuánto atraso lleva de verdad una obra pública |
+| 5 | [Ficha Territorial](ficha-territorial.md) | Rodrigo | Chatbot tipo America.gov: preguntas por una dirección y responde con mapa, ficha y citas verificadas |
+| ★ | [**Lo que viene** (mashup)](04-lo-que-viene.md) | Equipo | Un chat con mapa y tres lentes (ciudad, industria y minería, mar y acuicultura): qué proyectos vienen y cómo cambia tu calidad de vida |
 
 Para agregar una idea: copia la estructura de las anteriores (la historia, qué hace la app, datos, por qué nos gusta, lo que nos preocupa, stack) en `0N-nombre.md` y súmala a la tabla.
 
 ## Mashup
 
-_Se completa cuando estén todas las ideas._ Para cada una: qué parte se lleva al mashup y qué se descarta.
+Ver [04-lo-que-viene.md](04-lo-que-viene.md). Su tabla «Qué toma de cada idea del equipo» dice qué parte de cada propuesta entra y qué se deja.
 
 Contexto previo: [../.plans/findings-2026-12-05.md](../.plans/findings-2026-12-05.md)
