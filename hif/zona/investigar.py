@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 from collections.abc import Iterator
@@ -31,10 +32,13 @@ from hif.zona import clasificar as clasificador
 from hif.zona import herramientas, lentes, llm, paginas, plan, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
+log = logging.getLogger(__name__)
+
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts" / "zona"
 PROMPT_EXPLICAR = PROMPTS / "explicar.md"
 # Radio mínimo de proyectos por lente: una planta o un centro de cultivo afecta más allá de la cuadra.
 RADIO_MIN = {"ciudad": 0, "industria": 5000, "mar": 10000}
+CIELO_RADIO_MIN = 2000  # la imagen satelital del sitio de la lente se muestra si queda a menos de esto (o del radio)
 FUERA_DE_ALCANCE = ("Eso no lo podemos responder: no damos precios ni plusvalía, no damos veredictos legales sobre "
                     "casos personales y no opinamos de política. Sí podemos decirte qué permite la norma en un lugar, "
                     "qué se está construyendo cerca, qué riesgos hay y a quién preguntar.")
@@ -137,10 +141,28 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
     tablero = herramientas.indicadores(c.lente, lugar.comuna, lat=lugar.lat, lon=lugar.lon, datos=datos,
                                        proyectos=proyectos)
     promesa = herramientas.promesa_vs_historial(proyectos["precarga"], lugar.lat, lugar.lon, radio)
-    cielo = herramientas.imagen_satelital(zona=proyectos["precarga"], en_vivo=False) if proyectos["precarga"] else None
     return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa,
             "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
-            "cielo": cielo if cielo and cielo.get("estado") == "listo" else None}
+            "cielo": _cielo(proyectos["precarga"], lugar, radio)}
+
+
+def _cielo(slug: str, lugar: Lugar, radio: int) -> dict[str, Any] | None:
+    """El sitio satelital de la lente, si tiene caché y queda cerca de lo que se preguntó (una comuna entera, o dentro
+    del radio). Un error aquí no bota las otras herramientas de la lente."""
+    if not slug:
+        return None
+    try:
+        r = herramientas.imagen_satelital(zona=slug, en_vivo=False)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Cielo: %s", exc)
+        return None
+    if r.get("estado") != "listo":
+        return None
+    c = r.get("centro")
+    if radio and c and lugar.lat is not None:
+        if recolectar.distancia_m(lugar.lat, lugar.lon, c["lat"], c["lon"]) > max(radio, CIELO_RADIO_MIN):
+            return None
+    return r
 
 
 def _perfil_prompt(perfil: str) -> str:

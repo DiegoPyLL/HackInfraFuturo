@@ -1,5 +1,6 @@
 {
  "tipo_dato": "inferencia satelital, indicativa",
+ "sitio_clave": "4cc5dede8bc4",
  "indice": {
   "indice": "brillo",
   "bandas": [
@@ -12,11 +13,11 @@
   "pixeles_validos": 402,
   "area_ha": 4.02,
   "media_antes": 0.0993,
-  "media_despues": 0.1208,
-  "diferencia": 0.0216,
-  "pct_cambio": 34.6,
-  "pct_sube": 28.1,
-  "pct_baja": 6.5
+  "media_despues": 0.094,
+  "diferencia": -0.0053,
+  "pct_cambio": 20.6,
+  "pct_sube": 10.0,
+  "pct_baja": 10.7
  },
  "escenas": {
   "antes": {
@@ -27,11 +28,11 @@
    "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T19HCD_20180916T144751_L2A"
   },
   "despues": {
-   "id": "S2A_T19HCD_20251026T144508_L2A",
-   "fecha": "2025-10-26",
+   "id": "S2B_T19HCD_20250919T145007_L2A",
+   "fecha": "2025-09-19",
    "nubes_escena_pct": 0.0,
    "nubes_poligono_pct": 0.0,
-   "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T19HCD_20251026T144508_L2A"
+   "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T19HCD_20250919T145007_L2A"
   }
  },
  "malla": {
@@ -59,8 +60,9 @@
   "producto": "Sentinel-2 L2A, colección 1 (sentinel-2-c1-l2a)",
   "resolucion_m": 10,
   "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+  "licencia": "Datos Sentinel de Copernicus: uso libre con atribución",
   "stac": "https://earth-search.aws.element84.com/v1",
   "coleccion": "sentinel-2-c1-l2a"
  },
- "calculado": "2026-12-06T02:19:13+00:00"
+ "calculado": "2026-12-06T02:26:28+00:00"
 }

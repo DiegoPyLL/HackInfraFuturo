@@ -30,8 +30,12 @@ COLECCION = "sentinel-2-c1-l2a"
 PASO_M = 10
 # SCL: 0 sin dato, 1 saturado, 3 sombra de nube, 8 y 9 nube, 10 cirro
 SCL_MALOS = (0, 1, 3, 8, 9, 10)
+TIMEOUT_S = 30  # por petición (STAC y cada lectura de COG): una consulta en vivo desde el MCP no puede colgarse
 GDAL = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
-        "GDAL_HTTP_MULTIPLEX": "YES", "AWS_NO_SIGN_REQUEST": "YES", "GDAL_PAM_ENABLED": "NO"}
+        "GDAL_HTTP_MULTIPLEX": "YES", "AWS_NO_SIGN_REQUEST": "YES", "GDAL_PAM_ENABLED": "NO",
+        "GDAL_HTTP_TIMEOUT": str(TIMEOUT_S), "GDAL_HTTP_MAX_RETRY": "2", "GDAL_HTTP_RETRY_DELAY": "1"}
+# Una escena con hasta este % del polígono nublado se acepta si su fecha calza mejor con la del «antes».
+NUBE_TOLERABLE = 5.0
 
 
 def _crs(item) -> str:
@@ -83,7 +87,7 @@ def _mascara_poligono(malla: Malla) -> np.ndarray:
     return m
 
 
-def buscar(cliente, bbox: list[float], ventana: list[str], max_nubes: float, maximo: int = 8) -> list:
+def buscar(cliente, bbox: list[float], ventana: list[str], max_nubes: float, maximo: int = 12) -> list:
     """Escenas de la ventana de fechas, de menos a más nube en la escena entera."""
     busqueda = cliente.search(collections=[COLECCION], bbox=bbox, datetime=f"{ventana[0]}/{ventana[1]}",
                               query={"eo:cloud_cover": {"lt": max_nubes}}, max_items=200)
@@ -98,18 +102,31 @@ def nubes_en_poligono(item, malla: Malla, dentro: np.ndarray) -> tuple[float, np
     return round(100 * float(malos[dentro].mean()), 1), malos
 
 
-def elegir(items: list, malla: Malla, dentro: np.ndarray, crs: str) -> tuple | None:
-    """La escena con menos nube dentro del polígono (solo del mismo UTM, para que las mallas calcen)."""
-    mejor = None
+def _dias_del_anio(a, b) -> int:
+    """Distancia en días entre dos fechas dentro del año (circular): 20-dic y 5-ene están a 16 días."""
+    d = abs(a.timetuple().tm_yday - b.timetuple().tm_yday)
+    return min(d, 365 - d)
+
+
+def elegir(items: list, malla: Malla, dentro: np.ndarray, crs: str, fecha_ref=None) -> tuple | None:
+    """La escena del mismo UTM (para que las mallas calcen) con menos nube dentro del polígono.
+
+    Con `fecha_ref` (la del «antes»), entre las escenas con nube tolerable gana la más cercana en el año: el sol a otra
+    altura cambia las sombras y el brillo, y eso no es un cambio del terreno.
+    """
+    evaluadas = []
     for item in items:
         if _crs(item) != crs:
             continue
         pct, malos = nubes_en_poligono(item, malla, dentro)
-        if mejor is None or pct < mejor[1]:
-            mejor = (item, pct, malos)
-        if pct == 0:
+        evaluadas.append((item, pct, malos))
+        if pct == 0 and fecha_ref is None:
             break
-    return mejor
+    if not evaluadas:
+        return None
+    if fecha_ref is None:
+        return min(evaluadas, key=lambda e: e[1])
+    return min(evaluadas, key=lambda e: (e[1] > NUBE_TOLERABLE, _dias_del_anio(e[0].datetime, fecha_ref), e[1]))
 
 
 def reflectancia(item, banda: str, malla: Malla, malos: np.ndarray) -> list[list[float | None]]:
@@ -124,14 +141,20 @@ def reflectancia(item, banda: str, malla: Malla, malos: np.ndarray) -> list[list
             for fila, finv in zip(refl.tolist(), invalido.tolist())]
 
 
+def _reemplazar(tmp: Path, ruta: Path) -> None:
+    tmp.replace(ruta)  # atómico: quien lee la caché nunca ve un archivo a medio escribir
+
+
 def miniatura(item, malla: Malla, ruta: Path) -> None:
     """PNG en color natural (asset `visual`, 8 bits) de la misma ventana."""
     rgb = malla.leer(item.assets["visual"].href, bandas=3)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", NotGeoreferencedWarning)  # un PNG no lleva georreferencia
-        with rasterio.Env(**GDAL), rasterio.open(ruta, "w", driver="PNG", width=malla.ancho, height=malla.alto,
+        tmp = ruta.with_name(ruta.stem + ".tmp.png")
+        with rasterio.Env(**GDAL), rasterio.open(tmp, "w", driver="PNG", width=malla.ancho, height=malla.alto,
                                                  count=3, dtype="uint8") as dst:
             dst.write(rgb.astype("uint8"))
+    _reemplazar(tmp, ruta)
 
 
 def _escena(item, pct: float) -> dict:
@@ -146,7 +169,7 @@ def preparar(carpeta: Path, sitio: dict, cliente=None) -> dict:
     indice = sitio.get("indice", "brillo")
     bandas = sitio.get("bandas") or cielo.BANDAS[indice]
     max_nubes = float(sitio.get("max_nubes_escena", 60))
-    cliente = cliente or Client.open(STAC)
+    cliente = cliente or Client.open(STAC, timeout=TIMEOUT_S)
     xs, ys = zip(*(pt for anillo in _anillos(geometria) for pt in anillo))
     bbox = [min(xs), min(ys), max(xs), max(ys)]
 
@@ -157,7 +180,8 @@ def preparar(carpeta: Path, sitio: dict, cliente=None) -> dict:
     malla = Malla(geometria, crs, float(sitio.get("margen_m", 200)))
     dentro = _mascara_poligono(malla)
     antes = elegir(candidatos_antes, malla, dentro, crs)
-    despues = elegir(buscar(cliente, bbox, sitio["despues"]["ventana"], max_nubes), malla, dentro, crs)
+    despues = elegir(buscar(cliente, bbox, sitio["despues"]["ventana"], max_nubes), malla, dentro, crs,
+                     fecha_ref=antes[0].datetime if antes else None)
     if not antes or not despues:
         raise LookupError("No hay escenas del mismo UTM en las dos ventanas")
 
@@ -169,6 +193,7 @@ def preparar(carpeta: Path, sitio: dict, cliente=None) -> dict:
     miniatura(idp, malla, carpeta / "despues.png")
     resultado = {
         "tipo_dato": cielo.TIPO_DATO,
+        "sitio_clave": cielo.sitio_clave(sitio),
         "indice": r,
         "escenas": {"antes": _escena(ia, pa), "despues": _escena(idp, pd)},
         "malla": {"crs": crs, **malla.transformada, "ancho": malla.ancho, "alto": malla.alto},
@@ -176,6 +201,7 @@ def preparar(carpeta: Path, sitio: dict, cliente=None) -> dict:
         "fuente": cielo.FUENTE | {"stac": STAC, "coleccion": COLECCION},
         "calculado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    (carpeta / "resultado.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + "\n",
-                                            encoding="utf-8")
+    tmp = carpeta / "resultado.tmp.json"
+    tmp.write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    _reemplazar(tmp, carpeta / "resultado.json")
     return resultado
