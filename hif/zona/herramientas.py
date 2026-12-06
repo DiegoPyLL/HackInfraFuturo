@@ -54,7 +54,7 @@ DIMENSIONES = (("aire", "Aire", "💨"), ("agua", "Agua", "💧"), ("verde", "Ve
 
 # ---------- lectura de las precargas ----------
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=512)  # las capas del Gran Santiago leen ~10 archivos de cada una de sus 34 comunas
 def _leer(slug: str, archivo: str) -> Any:
     ruta = lentes.DATOS / slug / archivo
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else None
