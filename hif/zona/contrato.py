@@ -1,6 +1,6 @@
 """El contrato de respuesta del chatbot (#33), armado desde la investigación de zona.
 
-Chile Claro (`chatbot/`) ya dibuja `respuesta`, `citas`, `advertencias`, `fuentes`, `mapa`, `ficha` y `accion`. Este
+El chat «Lo que viene» (`chatbot/`) ya dibuja `respuesta`, `citas`, `advertencias`, `fuentes`, `mapa`, `ficha` y `accion`. Este
 módulo entrega esas mismas piezas y suma las de «Lo que viene»: `lente`, `mapa.capas[]` (GeoJSON por tipo y estado,
 con fuente y fecha), `tablero`, `escenarios`, `promesa_vs_historial`, `no_sabemos[]` con la solicitud sugerida,
 `acciones[]` y `aclaracion`. El chatbot puede llamar `POST /api/preguntar` sin cambiar nada.
