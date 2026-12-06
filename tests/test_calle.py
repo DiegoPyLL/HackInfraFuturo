@@ -105,10 +105,23 @@ def test_buscar_proyectos_solo_ubicacion_precisa():
     assert not aproximados & {p["id"] for p in proyectos.buscar_proyectos(lente="industria")}  # …y no se usan
 
 
-def test_lente_sin_precarga_usa_ejemplos():
+def test_lente_sin_precarga_usa_ejemplos(monkeypatch):
+    # Simula una lente Ciudad sin precarga: el test no depende de qué carpetas hay en data/lentes/.
+    # precarga_para() llama a precargas() por dentro, así que basta con reemplazar esta.
+    from hif.zona import lentes as zona_lentes
+    reales = zona_lentes.precargas()
+    monkeypatch.setattr(zona_lentes, "precargas", lambda: {k: v for k, v in reales.items() if v["lente"] != "ciudad"})
     ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
     assert ciudad and all(p["lente"] == "ciudad" and p["ejemplo"] for p in ciudad)
     assert proyectos.proyecto_por_id(ciudad[0]["id"])["nombre"] == ciudad[0]["nombre"]
+
+
+def test_lente_con_precarga_usa_datos_reales():
+    from hif.zona import lentes as zona_lentes
+    if not any(p["lente"] == "ciudad" for p in zona_lentes.precargas().values()):
+        pytest.skip("este checkout no trae data/lentes/estacion-central/")
+    ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
+    assert ciudad and all(p["lente"] == "ciudad" and not p["ejemplo"] for p in ciudad)
 
 
 def test_reporte_gps_toma_lente_del_proyecto(datos_temporales):
