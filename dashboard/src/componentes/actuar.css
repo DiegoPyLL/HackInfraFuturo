@@ -29,6 +29,7 @@ a.boton-secundario { display: inline-flex; align-items: center; text-decoration:
 .pasos-accion { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .paso-accion { border-radius: var(--r-interno); background: var(--superficie); box-shadow: var(--sombra-borde); }
 .paso-accion.urgencia-alta { box-shadow: inset 3px 0 0 var(--acento), var(--sombra-borde); }
+.paso-accion.paso-pedido { box-shadow: 0 0 0 2px var(--acento), var(--sombra-flotante); }
 .paso-cabeza { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .paso-numero { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acento-suave); color: var(--acento); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .paso-titulos { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }

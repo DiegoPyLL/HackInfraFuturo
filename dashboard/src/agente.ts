@@ -54,6 +54,8 @@ interface Opciones {
   onConjunto: (lugares: string[]) => string;
   /** Lleva el globo y el panel a un lugar; devuelve lo que se le dice al agente. */
   onMostrar: (lugar: string) => string;
+  /** «Toma acción»: abre los pasos (o uno, con los detalles para la carta) y devuelve lo que se le dice al agente. */
+  onAccion: (p: { lugar: string; paso: string; detalles: string }) => Promise<string>;
   /** Las investigaciones de la conversación, en una línea por lugar. */
   resumenLugares: () => string;
   /** Se entregó un aviso: el globo va a ese lugar mientras AnIA lo cuenta. */
@@ -264,6 +266,14 @@ export function useAgente(opciones: Opciones) {
     reporte_conjunto: async (p: Record<string, unknown>) =>
       ref.current.onConjunto(Array.isArray(p.lugares) ? p.lugares.map(String).filter((x) => x.trim()) : []),
     mostrar_lugar: async (p: Record<string, unknown>) => ref.current.onMostrar(String(p.lugar ?? "")),
+    tomar_accion: async (p: Record<string, unknown>) => {
+      try {
+        return await ref.current.onAccion({ lugar: String(p.lugar ?? "").trim(), paso: String(p.paso ?? "").trim(),
+                                            detalles: String(p.detalles ?? "").trim() });
+      } catch (e) {
+        return `No pude abrir los pasos: ${(e as Error).message}. Dile que los tiene en «Toma acción», bajo el reporte.`;
+      }
+    },
   });
 
   const abrir = useCallback(async (conVoz: boolean) => {

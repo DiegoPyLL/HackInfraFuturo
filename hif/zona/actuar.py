@@ -299,7 +299,7 @@ def _por_hallazgo(h: dict[str, str], comuna: str, i: int) -> dict[str, Any] | No
                                    f"fiscalice y me informe de las medidas adoptadas."), **base)
         return _paso(f"h{i}", tipo="denuncia", titulo="Denunciar a la empresa ante la Superintendencia del Medio Ambiente",
                      canal_id="sma", asunto=f"Denuncia ambiental en {lugar}",
-                     borrador=(f"Denuncio que la empresa o instalación [nombre], ubicada en [dirección o sector], comuna de "
+                     borrador=(f"Denuncio que la empresa o instalación [nombre de la empresa], ubicada en [dirección o sector], comuna de "
                                f"{lugar}, genera lo siguiente: {d}. Lo he observado desde [fecha], en [horario y "
                                f"frecuencia]. Solicito que la Superintendencia del Medio Ambiente fiscalice si cumple su "
                                f"Resolución de Calificación Ambiental y las normas de emisión que le aplican, que se me "
@@ -317,7 +317,7 @@ def _por_hallazgo(h: dict[str, str], comuna: str, i: int) -> dict[str, Any] | No
         if re.search(r"corte|presion|suministro|boleta|cuenta|cobro|potable|turbia|alcantarillado|colector", t):
             return _paso(f"h{i}", tipo="reclamo", titulo="Reclamar a la sanitaria y a la SISS", canal_id="siss",
                          asunto=f"Reclamo por el servicio de agua en {lugar}",
-                         borrador=(f"Reclamo contra la empresa sanitaria [nombre] por el servicio en [dirección], comuna "
+                         borrador=(f"Reclamo contra la empresa sanitaria [nombre de la sanitaria] por el servicio en [dirección], comuna "
                                    f"de {lugar}, número de cliente [número]: {d}. Ocurre desde [fecha]. Solicito que la "
                                    f"SISS revise el caso y ordene a la empresa regularizar el servicio."), **base)
         if re.search(r"pozo|extra|camion|rio|canal|estero|napa|derecho|riego|seco", t):

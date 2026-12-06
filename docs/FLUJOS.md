@@ -154,6 +154,13 @@ El reporte corto (una frase, 3 cifras, 2 puntos con fuente, lo que declaraste y 
 - **La carta lista:** se completa con los datos de la persona (nombre, RUT, correo y dirección, que **no salen del navegador**). Se puede copiar, abrir en el correo, descargar en PDF o mandar por WhatsApp a los vecinos.
 - **«Ya lo envié»:** el trámite pasa a **Mis trámites**, que cuenta los días hábiles que quedan, avisa cuando vence, ofrece reclamar y deja un recordatorio `.ics`.
 
+**AnIA acompaña la acción** (herramienta `tomar_accion`). Al contar cada resultado, ofrece «¿Quieres que te ayude a reclamar o a pedir esa información?». Si la persona acepta:
+
+- AnIA abre «Toma acción», cuenta las dos o tres primeras opciones y pregunta cuál quiere.
+- Con la elegida abre ese paso en el panel y dice ante quién va, por qué canal y en qué plazo responden.
+- Pregunta, de a una cosa, qué pasa, dónde y desde cuándo, y lo suma a la carta.
+- **No pide nombre, RUT ni correo**: la persona los escribe en la pantalla. AnIA no envía nada: la persona revisa la carta, la envía y toca «Ya lo envié».
+
 Además, la sección permite **compartir el reporte** (WhatsApp, correo o enlace) y **dejar un mensaje anónimo a los vecinos** (`POST /api/mensaje`, capa Calle, no verificado), y muestra los números de emergencia.
 
 Sin agente, la portada busca directo, como antes. Código: [hif/zona/voz.py](../hif/zona/voz.py), [hif/zona/hallazgos.py](../hif/zona/hallazgos.py), [prompts/zona/agente_voz.md](../prompts/zona/agente_voz.md), [dashboard/src/agente.ts](../dashboard/src/agente.ts) (turnos y avisos), [dashboard/src/investigaciones.ts](../dashboard/src/investigaciones.ts) (varios lugares) y [dashboard/src/conjunto.ts](../dashboard/src/conjunto.ts) (reporte conjunto).

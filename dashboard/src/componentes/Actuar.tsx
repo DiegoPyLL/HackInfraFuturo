@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   carta, cuerpoPlan, dejarMensaje, descargar, enlaceReporte, fechaLarga, guardarDatos, guardarTramites, habilesHasta,
   hoyIso, ics, imprimirCarta, leerDatos, leerTramites, mailto, nuevoTramite, pedirPlan, pendientes, whatsapp,
@@ -15,14 +15,18 @@ const TIPO: Record<TipoPaso, string> = {
 };
 const VISIBLES = 3;
 
+/** Lo que pidió AnIA con `tomar_accion`: abrir la sección o un paso, y sumar a su carta lo que contó la persona. */
+export interface PedidoAccion { inv: string; paso: string; detalles: string; n: number }
+
 interface Props {
   s: Estado;
   hallazgos: Hallazgo[];
   pregunta: string;
+  pedido?: PedidoAccion;
 }
 
 /** «Toma acción»: después del reporte, qué hacer, ante quién, por qué canal y en qué plazo, con la carta lista. */
-export function Actuar({ s, hallazgos, pregunta }: Props) {
+export function Actuar({ s, hallazgos, pregunta, pedido }: Props) {
   const [plan, setPlan] = useState<PlanAccion>();
   const [error, setError] = useState("");
   const [todos, setTodos] = useState(false);
@@ -49,13 +53,22 @@ export function Actuar({ s, hallazgos, pregunta }: Props) {
     guardarDatos(si ? datos : null);
   };
 
+  const seccion = useRef<HTMLElement>(null);
+  // AnIA abrió la sección o un paso: si el paso está más abajo de los visibles, se muestran todos
+  useEffect(() => {
+    if (!pedido || !plan) return;
+    const i = plan.pasos.findIndex((p) => p.id === pedido.paso);
+    if (i >= VISIBLES) setTodos(true);
+    if (i < 0) seccion.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [pedido?.n, plan]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const lugar = s.lugar?.nombre ?? plan?.lugar ?? "";
   const comuna = s.lugar?.comuna ?? plan?.comuna ?? "";
   const pasos = plan?.pasos ?? [];
   const visibles = todos ? pasos : pasos.slice(0, VISIBLES);
 
   return (
-    <section className="actuar" aria-labelledby="titulo-actuar">
+    <section className="actuar" aria-labelledby="titulo-actuar" ref={seccion}>
       <header className="actuar-cabeza">
         <p className="antetitulo">Toma acción</p>
         <h3 id="titulo-actuar">Qué puedes hacer ahora</h3>
@@ -73,7 +86,7 @@ export function Actuar({ s, hallazgos, pregunta }: Props) {
           <ol className="pasos-accion">
             {visibles.map((p, i) => (
               <PasoVista key={p.id} p={p} n={i + 1} datos={datos} comuna={comuna} lugar={lugar} pregunta={pregunta}
-                         abiertoInicial={i === 0} />
+                         abiertoInicial={i === 0} pedido={pedido?.paso === p.id ? pedido : undefined} />
             ))}
           </ol>
           {pasos.length > VISIBLES && (
@@ -133,10 +146,23 @@ function DatosVista({ datos, onDatos, recordar, onRecordar }: {
 
 // ---------- un paso ----------
 
-function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial }: {
+function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial, pedido }: {
   p: Paso; n: number; datos: DatosPersonales; comuna: string; lugar: string; pregunta: string; abiertoInicial: boolean;
+  pedido?: PedidoAccion;
 }) {
-  const [abierto, setAbierto] = useState(abiertoInicial);
+  const [abierto, setAbierto] = useState(abiertoInicial || !!pedido);
+  const [detalles, setDetalles] = useState(pedido?.detalles ?? "");
+  const li = useRef<HTMLLIElement>(null);
+  // AnIA eligió este paso: se abre, se trae a la vista y, si la persona contó algo, entra a la carta
+  useEffect(() => {
+    if (!pedido) return;
+    setAbierto(true);
+    if (pedido.detalles) {
+      setDetalles(pedido.detalles);
+      setEditado((e) => (e === undefined ? e : `${e}\n\nDetalle de lo ocurrido: ${pedido.detalles}`));
+    }
+    setTimeout(() => li.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  }, [pedido?.n]); // eslint-disable-line react-hooks/exhaustive-deps
   const [editado, setEditado] = useState<string>();
   const [copiado, setCopiado] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -144,7 +170,7 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial }: {
   const [fecha, setFecha] = useState(hoyIso);
   const [folio, setFolio] = useState("");
   const c = p.canal;
-  const generada = p.borrador ? carta(p, datos, comuna) : "";
+  const generada = p.borrador ? carta(p, datos, comuna, undefined, detalles) : "";
   const texto = editado ?? generada;
   const faltan = pendientes(texto);
 
@@ -163,7 +189,7 @@ function PasoVista({ p, n, datos, comuna, lugar, pregunta, abiertoInicial }: {
     + `\nRevisa el reporte: ${enlaceReporte(lugar, pregunta)}`;
 
   return (
-    <li className={`paso-accion urgencia-${p.urgencia}`}>
+    <li className={`paso-accion urgencia-${p.urgencia}${pedido ? " paso-pedido" : ""}`} ref={li}>
       <button type="button" className="paso-cabeza" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
         <span className="paso-numero" aria-hidden>{n}</span>
         <span className="paso-titulos">
