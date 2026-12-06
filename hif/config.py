@@ -115,6 +115,21 @@ SPECS: dict[str, ServiceSpec] = {
             ),
         ),
     ),
+    "google_maps": ServiceSpec(
+        label="Google Maps Platform",
+        required=False,
+        signup="https://console.cloud.google.com/google/maps-apis/credentials (activa Geocoding, Street View Static y Maps JavaScript)",
+        vars=(
+            Var("GOOGLE_MAPS_API_KEY",
+                "Llave de SERVIDOR: restríngela a Geocoding API y Street View Static API. No va al navegador"),
+            Var("GOOGLE_MAPS_BROWSER_KEY",
+                "Llave de NAVEGADOR para el mapa: restríngela a Maps JavaScript API y a tu dominio "
+                "(http://localhost:8080/*). Vacía: el chat usa OpenStreetMap",
+                required=False),
+            Var("GOOGLE_MAPS_MAP_ID", "Map ID para marcadores avanzados (vacío: DEMO_MAP_ID)",
+                secret=False, required=False, default="DEMO_MAP_ID"),
+        ),
+    ),
     "wallbit": ServiceSpec(
         label="Wallbit (solo lectura)",
         required=False,
