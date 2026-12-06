@@ -44,7 +44,7 @@ El equipo está inscrito en **Sociedad, Ciudades y Territorio**. Qué presentamo
 | Wallbit, Buk, CChC, SmartPlus Robotics | Solo logo | — | — |
 | CENIA | Da una charla el sábado | — | — |
 
-Las APIs que usa este repo y por qué entra o queda fuera cada sponsor están en el [documentación técnica](TECNICO.md#servicios).
+Las APIs que usa este repo y por qué entra o queda fuera cada sponsor están en la [documentación técnica](TECNICO.md#servicios).
 
 ## Horario (tentativo, no oficial)
 
