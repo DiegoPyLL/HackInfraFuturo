@@ -29,7 +29,7 @@ de la web («Agent-ready government», «Agent infrastructure» y Payku ya no ap
 | Digital Twins para la movilidad urbana | «¿Cómo reducirías la congestión sin mover el taco a otra calle? Pruébalo con un gemelo digital.» |
 | Fintech y Dinero | «Pagarle a alguien empieza con "pásame tus datos" y cobrar termina en una planilla. Haz más fácil y seguro mover y entender la plata.» |
 
-El equipo está inscrito en **Sociedad, Ciudades y Territorio**. Qué presentamos y cómo: [.plans/producto-final-demo-spec.md](../.plans/producto-final-demo-spec.md) y [docs/DEMO.md](DEMO.md).
+El equipo está inscrito en **Sociedad, Ciudades y Territorio**. Qué presentamos y cómo: [docs/DISENO.md](DISENO.md) y [docs/DEMO.md](DEMO.md).
 
 ## Sponsors y beneficios
 

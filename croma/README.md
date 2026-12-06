@@ -78,7 +78,6 @@ Ya estaban en el repo: [docs/vendor/croma/](../docs/vendor/croma/), con `llms.tx
 
 - [hif/services/croma.py](../hif/services/croma.py) es el cliente REST: Ley Chile (`norms-search`, `norm`, `articles-search`), sanciones de la CMF, Poder Judicial, búsqueda web y extracción.
 - [hif/mcp.py](../hif/mcp.py) se usa vía MCP desde La Ley Clara y el agente con `croma_laws_search`, `croma_articles_search` y `croma_law`.
-- [laleyclara/core/ley_chile.py](../laleyclara/core/ley_chile.py) es «Buscar otra ley»: Croma es la fuente principal y Firecrawl el respaldo.
 
 ## Enlaces
 

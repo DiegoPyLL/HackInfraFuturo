@@ -1,6 +1,6 @@
 # Publicar chile-law y conectarlo en claude.ai
 
-chile-law es el servidor MCP del proyecto ([hif/servidor_mcp.py](../hif/servidor_mcp.py)). Corre en un notebook del equipo y se publica en internet con un túnel de **ngrok** con **dominio fijo**, así la URL no cambia aunque se reinicie (ver la especificación en [.plans/producto-final-demo-spec.md](../.plans/producto-final-demo-spec.md)).
+chile-law es el servidor MCP del proyecto ([hif/servidor_mcp.py](../hif/servidor_mcp.py)). Corre en un notebook del equipo y se publica en internet con un túnel de **ngrok** con **dominio fijo**, así la URL no cambia aunque se reinicie (ver la especificación en [docs/DISENO.md](DISENO.md)).
 
 ## Una sola vez
 

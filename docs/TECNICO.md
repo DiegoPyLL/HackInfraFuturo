@@ -1,6 +1,6 @@
 # Documentación técnica
 
-Detalle de los componentes del repo: instalación, agente de zonas, agente de normativa, chile-law, La Ley Clara y servicios. Hasta el 6-dic era el `README.md` raíz; el README ahora presenta «Lo que viene».
+Detalle de los componentes del repo: instalación, agente de zonas, agente de normativa, chile-law y servicios. Hasta el 6-dic era el `README.md` raíz; el README ahora presenta «Lo que viene».
 
 ## Setup
 
@@ -108,45 +108,9 @@ En claude.ai: Settings → Connectors → Add custom connector → `https://<dom
 
 Por qué importan los transitorios: el art. 22 del Código del Trabajo dice «cuarenta horas», pero el artículo primero transitorio de la Ley 21.561 fija 44, 42 y 40 horas por etapas. Hoy rigen 42. `chile_law_read` y `verify_citation` devuelven ese transitorio junto al artículo.
 
-**Público con límites** ([hif/normativa/presupuesto.py](../hif/normativa/presupuesto.py)): tope diario de 500 créditos de Croma (`MCP_TOPE_CREDITOS`) y de USD 10 en Claude (`MCP_TOPE_USD`). Pasado el tope responde `budget_exceeded` sin botar el servidor. En HTTP hay además un tope de 300 peticiones por hora por IP (`MCP_TOPE_IP_HORA`). La capa compartida con La Ley Clara vive en [hif/normativa/](../hif/normativa/).
+**Público con límites** ([hif/normativa/presupuesto.py](../hif/normativa/presupuesto.py)): tope diario de 500 créditos de Croma (`MCP_TOPE_CREDITOS`) y de USD 10 en Claude (`MCP_TOPE_USD`). Pasado el tope responde `budget_exceeded` sin botar el servidor. En HTTP hay además un tope de 300 peticiones por hora por IP (`MCP_TOPE_IP_HORA`). La capa de normativa vive en [hif/normativa/](../hif/normativa/).
 
 Cada paso registra tokens de entrada, salida y caché, y su costo en USD (`Respuesta.pasos`, `Respuesta.costo_usd`).
-
-## La Ley Clara (laleyclara/)
-
-La app lee las llaves del mismo `.env` de la raíz y usa a los sponsors **solo por MCP**, con el cliente de [hif/mcp.py](../hif/mcp.py): nunca llama sus APIs directamente.
-
-| Servidor MCP | Cómo corre | Requisito |
-|---|---|---|
-| Firecrawl | Local, `npx -y firecrawl-mcp` (stdio) | Node 18+ |
-| ElevenLabs | Local, `uvx --from elevenlabs-mcp elevenlabs-mcp` (stdio) | [uv](https://docs.astral.sh/uv/) |
-| Croma | Alojado, `https://api.croma.run/mcp` (streamable HTTP, `Authorization: Bearer`) | Internet |
-
-Croma no publica un servidor MCP local. Los locales igual llaman a la nube de su sponsor con tu llave: MCP cambia el protocolo, no quita la red. Cada servidor se levanta una vez y queda vivo mientras corre la app. Recibe solo su propia llave y las variables de proxy y certificados, nunca las llaves de los demás.
-
-```bash
-python scripts/check_mcp.py   # levanta los 3 servidores y lista sus herramientas, sin gastar créditos
-```
-
-| Sponsor | Qué hace en la app | Dónde | Sin llave |
-|---|---|---|---|
-| **Claude** | Explica, compara y redacta; filtro de alcance y jueza opcional | `core/llm.py` (cadena `LLM_CADENA`) | No funciona |
-| **Croma** (MCP) | «Buscar otra ley»: cualquier norma de Ley Chile, texto vigente artículo por artículo | `core/ley_chile.py`, `modulos/buscar_ley.py` | Solo las leyes precargadas |
-| **Firecrawl** (MCP local) | Respaldo de Croma: lee la norma desde bcn.cl. Solo dominios oficiales (defensa contra prompt injection) | `core/ley_chile.py` | Sin respaldo |
-| **ElevenLabs** (MCP local) | «Escuchar con voz natural» (TTS) y «Dictar con voz natural» (Scribe) | `core/voz_natural.py`, `modulos/voz.py` | Voz del navegador |
-| Payku | Todavía nada: el desafío del track se anuncia el sábado a las 13:00 | | |
-
-Las citas se verifican igual para leyes de Croma que para los PDF: el texto citado tiene que estar literal en un artículo, o no se muestra. Las normas de Ley Chile no tienen páginas, así que la cita indica solo el artículo.
-
-```bash
-pip install -e .                          # la plantilla (hif)
-cd laleyclara
-pip install -r requirements-dev.txt
-streamlit run app.py                      # desde laleyclara/: ahí está .streamlit/config.toml
-python -m pytest -q                       # sin red: los sponsors se simulan
-```
-
-Créditos: cada búsqueda y cada norma nueva gastan 1 crédito de Croma (la app las guarda en caché 6 horas); cada lectura con voz natural, hasta 2.500 caracteres de ElevenLabs (también en caché).
 
 ## Servicios
 
@@ -184,7 +148,7 @@ Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `
 ```
 hif/config.py         almacén de llaves: SPECS, get(), missing(), status()
 hif/http.py           cliente httpx compartido + ServiceError
-hif/mcp.py            cliente MCP de los sponsors (lo usa laleyclara/)
+hif/mcp.py            cliente MCP de los sponsors
 hif/agente.py         loop del agente con verificación de citas dentro del loop
 hif/verify.py         verificación dura de citas · hif/fuentes.py registro de fuentes
 hif/servidor_mcp.py   chile-law: servidor MCP público (8 herramientas)
@@ -198,7 +162,6 @@ docs/vendor/          docs públicas de cada API (OpenAPI, catálogos, markdown 
 croma/, mistral/      resumen y mecánica de cada proveedor, catálogo y documentación original
 data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
-laleyclara/           la app (Streamlit): core/, modulos/, data/documentos, tests/
 hif/zona/             agente investigador de zonas: clasificar, recolectar, radar, investigar, lentes, herramientas, contrato, api
 dashboard/            la app del agente de zonas, sobre el globo 3D (Vite + React + Cesium), pnpm dev
 ```

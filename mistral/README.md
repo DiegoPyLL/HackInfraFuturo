@@ -67,7 +67,6 @@ En [docs/vendor/mistral/](../docs/vendor/mistral/) están `llms.txt` (el índice
 ## Cómo lo usa hoy el proyecto
 
 - [hif/services/mistral.py](../hif/services/mistral.py) es el cliente REST, con `httpx` y sin SDK. Tiene `ask()`, `chat()`, `embed()`, `models()`, `text_of()` y `check()`. Las llaves (`MISTRAL_API_KEY` y, de forma opcional, `MISTRAL_MODEL`) se declaran en [hif/config.py](../hif/config.py), y el servicio es opcional en `scripts/check.py`.
-- [laleyclara/core/llm.py](../laleyclara/core/llm.py) ya acepta `mistral:<modelo>` en `LLM_CADENA`, a través del SDK `openai`. Hay dos detalles pendientes, según esta documentación:
   - Usa `base_url="https://api.mistral.ai/v1"` (formato nativo). Para el SDK `openai`, Mistral indica `https://api.mistral.ai/openai/v1`.
   - Si se activa `LLM_RAZONAMIENTO=high` con Mistral, `content` llega como lista y `_parsear()` falla. Con `none`, o sin la variable, funciona.
 
