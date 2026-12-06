@@ -96,6 +96,8 @@ El ensayo prueba el MCP desde internet y que la pregunta estrella traiga los art
 - **Si dos personas o agentes usan el mismo computador, que cada uno use su propio worktree** (`git worktree add ../otra-carpeta -b mi-rama origin/main`). El 5-dic dos sesiones compartían carpeta, una cambió de rama a la otra, y un commit quedó en la rama equivocada.
 - Correr las pruebas antes del PR: `pytest -q` en la raíz y en `laleyclara/`. El CI las corre igual.
 
+**Con Paradev**, cada workspace nuevo se prepara solo con `.paradev/config.toml`: copia el `.env` de la carpeta principal del proyecto (si no hay, copia `.env.example`, que sirve para el modo demo) y corre `uv sync`. Si falta el `.env` o `uv`, avisa y sigue. El botón Run levanta el chatbot en modo demo (`chatbot.servidor --demo`) en el primer puerto libre desde el 8080, así dos workspaces no chocan; la URL sale en la terminal.
+
 ## Después del evento
 
 Regenerar las llaves que quedaron pegadas en chats: la de **Croma** (platform.usecroma.com), el **authtoken de ngrok** (dashboard.ngrok.com) y la de **Gemini** (aistudio.google.com).
