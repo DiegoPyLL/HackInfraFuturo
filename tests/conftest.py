@@ -1,0 +1,17 @@
+"""Fixtures compartidas de los tests."""
+from __future__ import annotations
+
+import pytest
+
+# Las lentes de la demo con las que se escribieron los tests de «lejos de toda precarga» (Buin, Punta Arenas).
+# Las capitales y el Gran Santiago agregan precargas cerca de esos lugares; esos tests las dejan fuera.
+PRECARGAS_BASE = ("calbuco", "colina", "estacion-central", "mejillones")
+
+
+@pytest.fixture
+def solo_precargas_base(monkeypatch):
+    from hif.zona import lentes
+    todas = lentes.precargas()
+    base = {s: p for s, p in todas.items() if s in PRECARGAS_BASE}
+    monkeypatch.setattr(lentes, "precargas", lambda: base)
+    return base

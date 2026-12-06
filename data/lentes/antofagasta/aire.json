@@ -1,0 +1,710 @@
+{
+ "comuna": "Antofagasta",
+ "region_sinca": "II",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Oncológico",
+   "en_comuna": true,
+   "key": "224",
+   "propietario": "Convenio AIA-CONAMA-SEREMI de Salud",
+   "operador": "Serpram S.A",
+   "lat_utm": -23.655847,
+   "lon_utm": -70.393095,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/154",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2006-01-02",
+     "ultimo_dato": "2009-12-30",
+     "registros": {
+      "preliminar": 485
+     },
+     "por_anio": {
+      "2006": {
+       "dias": 122,
+       "promedio": 33.99,
+       "max_diario": 64.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 121,
+       "promedio": 38.94,
+       "max_diario": 92.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 120,
+       "promedio": 35.77,
+       "max_diario": 74.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 122,
+       "promedio": 34.57,
+       "max_diario": 59.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -23.655837,
+   "lon": -70.393084,
+   "certeza": "≈",
+   "distancia_km": 0.5
+  },
+  {
+   "nombre": "Playa Blanca",
+   "en_comuna": true,
+   "key": "226",
+   "propietario": "Convenio AIA-CONAMA-SEREMI de Salud",
+   "operador": "Serpram S.A",
+   "lat_utm": -23.674214,
+   "lon_utm": -70.407262,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/70",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2007-09-01",
+     "ultimo_dato": "2009-12-30",
+     "registros": {
+      "preliminar": 275
+     },
+     "por_anio": {
+      "2007": {
+       "dias": 40,
+       "promedio": 38.6,
+       "max_diario": 53.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 122,
+       "promedio": 37.34,
+       "max_diario": 83.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 113,
+       "promedio": 37.57,
+       "max_diario": 68.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -23.674204,
+   "lon": -70.407251,
+   "certeza": "≈",
+   "distancia_km": 3.0
+  },
+  {
+   "nombre": "Antofagasta",
+   "en_comuna": true,
+   "key": "237",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -23.613552,
+   "lon_utm": -70.383327,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/259",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2018-06-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 2246,
+      "preliminar": 778,
+      "no validado": 13
+     },
+     "por_anio": {
+      "2018": {
+       "dias": 209,
+       "promedio": 1.05,
+       "max_diario": 1.46,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 1.0,
+       "max_diario": 1.24,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 350,
+       "promedio": 1.04,
+       "max_diario": 4.16,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 1.02,
+       "max_diario": 2.76,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 345,
+       "promedio": 1.0,
+       "max_diario": 1.01,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 361,
+       "promedio": 1.0,
+       "max_diario": 1.06,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 358,
+       "promedio": 1.0,
+       "max_diario": 1.05,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 347,
+       "promedio": 1.04,
+       "max_diario": 1.53,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 337,
+       "promedio": 1.01,
+       "max_diario": 1.54,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2013-06-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 4656,
+      "no validado": 80,
+      "preliminar": 129
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 189,
+       "promedio": 47.26,
+       "max_diario": 564.79,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 364,
+       "promedio": 42.51,
+       "max_diario": 545.62,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 360,
+       "promedio": 40.11,
+       "max_diario": 91.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 34.64,
+       "max_diario": 71.15,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 364,
+       "promedio": 35.66,
+       "max_diario": 68.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 31.32,
+       "max_diario": 69.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 364,
+       "promedio": 34.71,
+       "max_diario": 67.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 28.15,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 364,
+       "promedio": 35.59,
+       "max_diario": 76.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 359,
+       "promedio": 33.14,
+       "max_diario": 71.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 361,
+       "promedio": 33.41,
+       "max_diario": 68.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 32.09,
+       "max_diario": 73.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 346,
+       "promedio": 33.37,
+       "max_diario": 67.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 338,
+       "promedio": 39.19,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2013-06-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 4646,
+      "no validado": 66,
+      "preliminar": 132
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 210,
+       "promedio": 19.44,
+       "max_diario": 203.14,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 361,
+       "promedio": 17.02,
+       "max_diario": 472.88,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 353,
+       "promedio": 11.66,
+       "max_diario": 29.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 362,
+       "promedio": 9.05,
+       "max_diario": 22.32,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 356,
+       "promedio": 8.33,
+       "max_diario": 26.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 340,
+       "promedio": 9.56,
+       "max_diario": 22.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 11.88,
+       "max_diario": 27.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 9.43,
+       "max_diario": 23.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 364,
+       "promedio": 10.64,
+       "max_diario": 27.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 363,
+       "promedio": 10.67,
+       "max_diario": 22.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 359,
+       "promedio": 11.39,
+       "max_diario": 26.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 365,
+       "promedio": 10.95,
+       "max_diario": 26.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 346,
+       "promedio": 10.82,
+       "max_diario": 28.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 338,
+       "promedio": 10.33,
+       "max_diario": 26.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -23.61354215815,
+   "lon": -70.383315682411,
+   "certeza": "✔",
+   "distancia_km": 4.3
+  },
+  {
+   "nombre": "Rendic",
+   "en_comuna": true,
+   "key": "225",
+   "propietario": "Convenio AIA-CONAMA-SEREMI de Salud",
+   "operador": "Serpram S.A",
+   "lat_utm": -23.612492,
+   "lon_utm": -70.380728,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/33",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2006-01-02",
+     "ultimo_dato": "2009-12-30",
+     "registros": {
+      "preliminar": 486
+     },
+     "por_anio": {
+      "2006": {
+       "dias": 122,
+       "promedio": 44.43,
+       "max_diario": 92.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 121,
+       "promedio": 50.32,
+       "max_diario": 162.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": true
+      },
+      "2008": {
+       "dias": 122,
+       "promedio": 45.07,
+       "max_diario": 96.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 121,
+       "promedio": 43.64,
+       "max_diario": 82.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -23.612482,
+   "lon": -70.380717,
+   "certeza": "≈",
+   "distancia_km": 4.4
+  },
+  {
+   "nombre": "Sur",
+   "en_comuna": true,
+   "key": "213",
+   "propietario": "Complejo Metalúrgico Altonorte, Xstrata Copper Chile S.A.",
+   "operador": "Serpram S.A",
+   "lat_utm": -23.833389,
+   "lon_utm": -70.308916,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/46",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2000-01-01",
+     "ultimo_dato": "2008-12-31",
+     "registros": {
+      "preliminar": 3130
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 359,
+       "promedio": 76.03,
+       "max_diario": 383.75,
+       "dias_sobre_norma_diaria": 30,
+       "sobre_norma_anual": true
+      },
+      "2001": {
+       "dias": 356,
+       "promedio": 106.83,
+       "max_diario": 3018.79,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2002": {
+       "dias": 357,
+       "promedio": 113.14,
+       "max_diario": 562.06,
+       "dias_sobre_norma_diaria": 85,
+       "sobre_norma_anual": true
+      },
+      "2003": {
+       "dias": 364,
+       "promedio": 64.24,
+       "max_diario": 315.4,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": true
+      },
+      "2004": {
+       "dias": 366,
+       "promedio": 56.01,
+       "max_diario": 251.89,
+       "dias_sobre_norma_diaria": 13,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 364,
+       "promedio": 81.22,
+       "max_diario": 385.29,
+       "dias_sobre_norma_diaria": 41,
+       "sobre_norma_anual": true
+      },
+      "2006": {
+       "dias": 363,
+       "promedio": 81.29,
+       "max_diario": 564.76,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2007": {
+       "dias": 295,
+       "promedio": 107.6,
+       "max_diario": 426.51,
+       "dias_sobre_norma_diaria": 75,
+       "sobre_norma_anual": true
+      },
+      "2008": {
+       "dias": 306,
+       "promedio": 143.67,
+       "max_diario": 770.17,
+       "dias_sobre_norma_diaria": 118,
+       "sobre_norma_anual": true
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2000-01-01",
+     "ultimo_dato": "2009-12-30",
+     "registros": {
+      "preliminar": 1170
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 122,
+       "promedio": 45.4,
+       "max_diario": 122.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 119,
+       "promedio": 43.34,
+       "max_diario": 102.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 121,
+       "promedio": 43.68,
+       "max_diario": 98.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 122,
+       "promedio": 36.33,
+       "max_diario": 67.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 122,
+       "promedio": 36.13,
+       "max_diario": 111.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 121,
+       "promedio": 43.16,
+       "max_diario": 83.62,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 121,
+       "promedio": 47.81,
+       "max_diario": 143.0,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 106,
+       "promedio": 57.2,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "2008": {
+       "dias": 104,
+       "promedio": 66.98,
+       "max_diario": 166.0,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": true
+      },
+      "2009": {
+       "dias": 112,
+       "promedio": 49.95,
+       "max_diario": 101.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -23.833379,
+   "lon": -70.308905,
+   "certeza": "≈",
+   "distancia_km": 22.0
+  }
+ ],
+ "estaciones_en_comuna": 5,
+ "parametros_medidos_hoy_en_comuna": [
+  "MP10",
+  "MP2,5",
+  "SO₂"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

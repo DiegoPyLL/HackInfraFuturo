@@ -36,6 +36,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.stdout.reconfigure(encoding="utf-8")
 
+from hif.lentes.capitales import PRECARGAS  # noqa: E402
+
 SERVIDOR = "https://licancabur.subtel.gob.cl/server/rest/services"
 PORTAL = "https://licancabur.subtel.gob.cl/portal/sharing/rest/content/items"
 VISOR = ("https://licancabur.subtel.gob.cl/portal/apps/webappviewer/index.html"
@@ -47,6 +49,7 @@ OPERADORES = {"Claro": "Claro", "Entel": "Entel", "Movistar": "Movistar", "WOM":
 TECNOLOGIAS = ("4G", "5G")
 # Código único territorial de las comunas de las lentes (DPA_2019 de SUBTEL); otra comuna se busca por nombre.
 CUT = {"estacion-central": "13106", "mejillones": "02102", "calbuco": "10102", "colina": "13301"}
+CUT |= {s: c["cut"] for s, c in PRECARGAS.items()}  # capitales y Gran Santiago (hif/lentes/capitales.py)
 GENERALIZAR = 0.0005   # ~50 m: lo que el servidor simplifica al entregar la capa nacional
 SIMPLIFICAR = 0.0005   # ~50 m: lo que se simplifica aquí, ya recortado; deja archivos chicos y alcanza para el globo
 MIN_PARTE = 2e-5       # ~0,2 km²: islotes de cobertura más chicos que esto no se guardan (sí cuentan en el %)

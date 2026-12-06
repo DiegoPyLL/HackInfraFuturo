@@ -61,6 +61,7 @@ def test_elegir_lente_por_pregunta_precarga_o_defecto():
     assert lentes.elegir("", "Buin") == ("ciudad", "por defecto")
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_precargas_se_descubren_desde_disco():
     p = lentes.precargas()
     assert {"mejillones", "calbuco"} <= set(p)
@@ -141,6 +142,7 @@ def test_buscar_proyectos_calbuco_concesiones_y_solicitudes():
     assert r["no_sabemos"][0]["dato"] == "Qué obras están en construcción hoy"
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_buscar_proyectos_ciudad_usa_los_permisos_que_ya_trajo_la_ficha(monkeypatch):
     monkeypatch.setattr(herramientas, "_permisos_en_vivo", lambda *a: pytest.fail("no debía consultar el INE"))
     # los temas nacionales (aeródromos y aerovías de la DGAC) también responden en Buin: se prueban aparte
@@ -225,6 +227,7 @@ def test_promesa_vs_historial_pone_primero_lo_sancionado():
     assert herramientas.promesa_vs_historial("") == []
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_datos_precarga_entran_a_la_ficha_con_fuente_y_fecha():
     datos = herramientas.datos_precarga(Lugar("Calbuco", *CALBUCO, comuna="Calbuco"))
     claves = {d.clave for d in datos}
@@ -417,6 +420,7 @@ def test_tablero_aire_usa_las_estaciones_sinca():
     assert herramientas.indicadores("ciudad", "Buin")["tablero"][0]["certeza"] == "sin_dato"
 
 
+@pytest.mark.usefixtures("solo_precargas_base")
 def test_afectacion_sin_precarga_no_pide_viento(monkeypatch):
     monkeypatch.setattr(afectacion, "viento", lambda *_: pytest.fail("no debía pedir el viento"))
     a = afectacion.afectacion("ciudad", -53.16, -70.91)  # Punta Arenas: lejos de toda precarga

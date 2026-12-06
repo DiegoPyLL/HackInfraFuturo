@@ -1,0 +1,2491 @@
+[
+ {
+  "pregunta": "Vivo en Valparaíso. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Valparaíso tiene 284.938 habitantes (Censo 2024). En Valparaíso el SEIA registra 285 proyectos desde 1993: 122 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 4. Lo que viene (en calificación): Ampliación Portuaria - Sitio 3, San Mateo y Muelle Preferente Cruceros (Empresa Portuaria Valparaíso, EIA, US$ 642 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2169952255",
+    "nombre": "Ampliación Portuaria - Sitio 3, San Mateo y Muelle Preferente Cruceros",
+    "titular": "Empresa Portuaria Valparaíso",
+    "presentacion": "EIA",
+    "inversion_mmusd": 642.0,
+    "fecha_presentacion": "30/11/2026",
+    "tipologia_descripcion": "Puertos (agua)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169952255&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 95 instalaciones en Valparaíso: 161 fiscalizaciones y 27 procedimientos sancionatorios en 27 instalaciones. Abiertos hoy: Puerto Valparaiso (D-290-2023, en curso); Club Lodevi (D-260-2022, en curso); Terraza Bellavista Valparaiso (D-035-2026, en curso); Magura Curauma (D-229-2025, en curso); Multiespacio El Huevo Valparaiso (D-318-2025, en curso); Cambiaso Planta Placilla (D-278-2024, con un programa de cumplimiento en ejecución); Etfa 013-01- Silob Laboratorio Puerto Montt (F-002-2022, con un programa de cumplimiento en ejecución); Sistema Individual De Gestión Insacomex Spa (F-013-2025, en curso); Ñam Burguer Valparaíso (D-073-2026, con un programa de cumplimiento en ejecución). Terminados: 12 con sanción; 6 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 326,6 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 36 hechos (1 gravísimo, 9 graves y 26 leves); 10 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Etfa 013-01- Silob Laboratorio Puerto Montt (F-002-2022, gravísimo): «La realización de actividades de medición y análisis, en aguas residuales, para las cuales no poseía autorización de la SMA al momento de ejecutarlas, según lo indicado en la Tabla N° 3 de esta Formulación de Cargos».\n• Relleno Sanitario El Molle (D-115-2020, grave, incumple la RCA 271/2008): «Modificación de proyecto consistente en la no implementación del sistema de tratamiento de lixiviados, y su reemplazo por la acumulación y aspersión de estos en piscinas».\nLos otros 24 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-290-2023 (Resolución Sancionatoria, 14-08-2025); D-260-2022 (Resolución sancionatoria, 16-05-2023); D-229-2025 (Resolución Sancionatoria, 12-06-2026); D-318-2025 (Resolución Sancionatoria, 28-09-2026).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PUERTO VALPARAISO",
+    "id_sma": "1608",
+    "categoria": "Infraestructura Portuaria",
+    "subcategoria": "Puerto",
+    "lat": -33.032738,
+    "lon": -71.62953,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1608",
+    "multa_total_uta": 110.0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 211-2004-V",
+      "id_seia": "340495",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=340495"
+     },
+     {
+      "descripcion": "RCA 1631-2006-V",
+      "id_seia": "1258911",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1258911"
+     },
+     {
+      "descripcion": "RCA 199-2013-V",
+      "id_seia": "7795240",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7795240"
+     },
+     {
+      "descripcion": "RCA 334-2014-V",
+      "id_seia": "2128462409",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128462409"
+     },
+     {
+      "descripcion": "RCA 71-2005-V",
+      "id_seia": "451603",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=451603"
+     },
+     {
+      "descripcion": "RCA 4-2026-V",
+      "id_seia": "2129815535",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129815535"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Dragado de Mantenimiento Frente de Atraque Nº 1 Puerto de Valparaíso",
+      "id_seia": "340495",
+      "estado": "Aprobado",
+      "titular": "Terminal Pacífico Sur Valparaíso S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=340495&modo=ficha"
+     },
+     {
+      "nombre": "Dragado de Conservacion del Sitio 6 de la Empresa Portuaria Valparaiso",
+      "id_seia": "451603",
+      "estado": "Aprobado",
+      "titular": "Empresa Portuaria Valparaíso",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=451603&modo=ficha"
+     },
+     {
+      "nombre": "PROFUNDIZACION SITIOS 2 Y 3 FRENTE DE ATRAQUE Nº 1 PUERTO VALPARAISO,  V REGION",
+      "id_seia": "1258911",
+      "estado": "Aprobado",
+      "titular": "Terminal Pacifico Sur Valparaíso S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1258911&modo=ficha"
+     },
+     {
+      "nombre": "Extensión y Mejoramiento Frente de Atraque N° 1 del Puerto de Valparaíso",
+      "id_seia": "7795240",
+      "estado": "Aprobado",
+      "titular": "Terminal Pacífico Sur S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7795240&modo=ficha"
+     },
+     {
+      "nombre": "Zona de Almacenamiento para Carga Peligrosa en Tránsito",
+      "id_seia": "2128462409",
+      "estado": "Aprobado",
+      "titular": "Terminal Pacífico Sur S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128462409&modo=ficha"
+     },
+     {
+      "nombre": "Terminal Cerros de Valparaíso TCVAL",
+      "id_seia": "2129815535",
+      "estado": "Aprobado",
+      "titular": "Empresa Portuaria Valparaíso",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129815535&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-290-2023",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "29-12-2023",
+      "pdc": "No",
+      "multa_uta": 110.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3563",
+      "titular": "EMPRESA PORTUARIA VALPARAISO",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 25 de abril de 2023, de Niveles de Presión Sonora Corregidos (NPC) de 62 dB(A), 60 dB(A), 61 dB(A), 66 dB(A) y 64 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa la primera, tercera y cuarta y, en condición interna con ventana abierta la segunda y quinta, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-12-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100067513"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-08-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800086237"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación RES 1505 2026 SMA a Interesados",
+       "tipo": "Otros",
+       "fecha": "2026-05-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094533"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PROYECTO ALTO MIRADOR TORRE 1-RVC",
+    "id_sma": "19380",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Proyecto Inmobiliario",
+    "lat": -33.060194038201416,
+    "lon": -71.58412798813957,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19380",
+    "multa_total_uta": 88.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-086-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "25-04-2023",
+      "pdc": "No",
+      "multa_uta": 88.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3287",
+      "titular": "RVC INGENIERIA Y CONSTRUCCION S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 9 de marzo de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 82 dB(A), medición realizada en horario diurno, en condición interna con ventana abierta, en un receptor sensible ubicado en Zona III; y, la obtención, con fecha 18 de julio de 2022, de unos NPC de 66 dB(A), 70 dB(A) y 69 dB(A), todas las mediciones efectuadas en horario diurno, en condición externa, y en receptores sensibles ubicados en Zona III",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 88.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-04-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100060085"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. 149 Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-02-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800068577"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N° 2990/2026",
+       "tipo": "Otros",
+       "fecha": "2026-11-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100639"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PARQUEADERO DE BUSES TURBUS",
+    "id_sma": "13904",
+    "categoria": "Otras categorías",
+    "subcategoria": "Otros",
+    "lat": -33.0478782,
+    "lon": -71.60907279999998,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13904",
+    "multa_total_uta": 43.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-020-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "24-04-2017",
+      "pdc": "No",
+      "multa_uta": 43.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1527",
+      "titular": "EMPRESA DE TRANSPORTES RURALES SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 5, 20 y 21 de diciembre de 2016, de un NPC nocturno de 65 dB(A), de 66 y 67 dB(A), y de 66 dB(A), respectivamente; y la obtención, con fechas 19 y 20 de diciembre de 2016, de un NPC diurno de 63 dB(A), y de 62 y 63 dB(A), respectivamente. Todos medidos en receptores ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 43.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-04-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100016934"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-12-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800042941"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 2568 Turbus",
+       "tipo": "Otros",
+       "fecha": "2021-04-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200044413"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLAN REGULADOR COMUNAL DE VALPARAISO",
+    "id_sma": "1606",
+    "categoria": "Otras categorías",
+    "subcategoria": "Instrumentos de Planificación Territorial",
+    "lat": -33.0848,
+    "lon": -71.5944,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1606",
+    "multa_total_uta": 28.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA -2000-V",
+      "id_seia": "3119",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3119"
+     },
+     {
+      "descripcion": "RCA 1785-2009-V",
+      "id_seia": "2847569",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2847569"
+     },
+     {
+      "descripcion": "RCA -2002-V",
+      "id_seia": "3861",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3861"
+     },
+     {
+      "descripcion": "RCA 400-2007-V",
+      "id_seia": "1959573",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1959573"
+     },
+     {
+      "descripcion": "RCA -1999-V",
+      "id_seia": "2063",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2063"
+     },
+     {
+      "descripcion": "RCA 102-2004-V",
+      "id_seia": "259844",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=259844"
+     },
+     {
+      "descripcion": "RCA 23-2005-V",
+      "id_seia": "229040",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=229040"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Modificación del Plan Regulador de Valparaíso Localidad de Placilla de Peñuelas Sector Plaza Cívica",
+      "id_seia": "2063",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Valparaíso",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2063&modo=ficha"
+     },
+     {
+      "nombre": "Modificación al Plan Regulador Comunal de Valparaíso.  Incorporación de Edificios de Conservación Histórica Afectos a Protección en el Plan de Valparaíso. Sector Almendral",
+      "id_seia": "3119",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Valparaíso",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3119&modo=ficha"
+     },
+     {
+      "nombre": "Plan Regulador Comunal de Valparaiso Sector Tranque La Luz",
+      "id_seia": "3861",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Valparaíso",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3861&modo=ficha"
+     },
+     {
+      "nombre": "MODIFICACION PLAN REGULADOR DE LA COMUNA DE VALPARAISO, SECTOR BARON",
+      "id_seia": "229040",
+      "estado": "Aprobado",
+      "titular": "IILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=229040&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Plan Regulador Comunal de Valparaíso, sector Placilla de Peñuelas",
+      "id_seia": "259844",
+      "estado": "Aprobado",
+      "titular": "IILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=259844&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Plan Regulador  Comunal de Valparaiso",
+      "id_seia": "1959573",
+      "estado": "Aprobado",
+      "titular": "IILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1959573&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Plan Regulador Valparaíso, Sector Playa Ancha",
+      "id_seia": "2847569",
+      "estado": "Aprobado",
+      "titular": "IILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2847569&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-053-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "29-09-2015",
+      "pdc": "No",
+      "multa_uta": 28.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1274",
+      "titular": "ILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No elaborar el Catastro de Patrimonio Arqueológico, consistente en restos de naufragios y de estructuras marítimas en El Almendral, para que éste fuese y sea entregado como Información Previa a los titulares de los proyectos que se vayan a desarrollar en el área del Sector Barón.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "217/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=655931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 17.0
+       },
+       {
+        "hecho": "No elaborar el Plan de Prevención de Riesgos y Medidas de Contingencia para tsunamis, inundaciones y/o sismos que exige la RCA N° 23/2005, debiendo hacerlo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "217/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=655931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 11.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-09-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010369"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-12-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800020116"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Resolución Sancionatoria",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2017-12-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500020411"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "BAR ROMA",
+    "id_sma": "13733",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.02531788448914,
+    "lon": -71.63957348308105,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13733",
+    "multa_total_uta": 17.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-040-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "15-05-2019",
+      "pdc": "No",
+      "multa_uta": 17.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1884",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 24 de mayo de 2016, de Nivel de Presión Sonora Corregido (NPC) de 65, 70 y 63 dB(A), en horario nocturno, en condición externa; la obtención con fecha 25 de mayo de 2016, de Nivel de Presión Sonora Corregido (NPC) de 83, 83 y 74 dB(A), en horario nocturno, en condición externa; y la obtención, con fecha 26 de mayo de 2016, de Nivel de Presión Sonora Corregido (NPC) de 77, 77 y 73 dB (A), en horario nocturno, en condición externa; todas mediciones efectuadas desde receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 17.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-05-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100029301"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. 216 2019",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-02-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800033684"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res. Ex.1778 Bar Roma",
+       "tipo": "Otros",
+       "fecha": "2021-08-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200046007"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PUB LIVERPOOL",
+    "id_sma": "13978",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.048630202710996,
+    "lon": -71.60866803105466,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13978",
+    "multa_total_uta": 9.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-040-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "27-06-2017",
+      "pdc": "No",
+      "multa_uta": 9.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1573",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 18 de febrero de 2017, de Nivel de Presión Sonora Corregido (NPC) de 55 dB(A) en el Receptor N° 1, en horario nocturno, medido en un receptor sensible, ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 9.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-06-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100017873"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-04-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800022596"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación resolución que rectifica Res. Ex. 392",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2018-07-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500024270"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CLUB LODEVI",
+    "id_sma": "20321",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.045939,
+    "lon": -71.624556,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/20321",
+    "multa_total_uta": 6.3,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-260-2022",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "12-12-2022",
+      "pdc": "No",
+      "multa_uta": 6.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3140",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 7 de abril de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 80 dB(A), medición efectuada en horario nocturno, en condición interna con ventana abierta, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-12-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100056350"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-05-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800060640"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación a interesados",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2023-05-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400060698"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TERRAZA BELLAVISTA VALPARAISO",
+    "id_sma": "24733",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.043,
+    "lon": -71.622711,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24733",
+    "multa_total_uta": 6.1,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-035-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "20-02-2026",
+      "pdc": "No",
+      "multa_uta": 6.1,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4438",
+      "titular": "CLUB O VALPARAÍSO SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 29 de noviembre de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 56 y 62 dB(A) respectivamente, todas las mediciones efectuadas en horario nocturno, en condición interna, con ventana abierta y en condición externa la siguiente y en un receptor sensible ubicado en Zona III y Zona II respectivamente.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-02-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100091680"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesados",
+       "tipo": "Otros",
+       "fecha": "2026-03-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099155"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "DISCOTEQUE PAGANO",
+    "id_sma": "14979",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.0361798,
+    "lon": -71.6296824,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14979",
+    "multa_total_uta": 4.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-047-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "24-02-2021",
+      "pdc": "No",
+      "multa_uta": 4.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2509",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 10 de marzo de 2018, de un Nivel de Presión Sonora Corregido (NPC) de 58 dB(A) respectivamente, medición efectuada en horario nocturno, en condición interna, en un receptor sensible ubicado en Zona II",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 4.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041979"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-11-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800048150"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Titular RES 1847 2026 SMA",
+       "tipo": "Otros",
+       "fecha": "2026-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200096048"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MAGURA CURAUMA",
+    "id_sma": "23762",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23762",
+    "multa_total_uta": 3.9,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-229-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "09-09-2025",
+      "pdc": "No",
+      "multa_uta": 3.9,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4251",
+      "titular": "ERAZO Y FORTUNATO LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 21 de febrero de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 48 y 51 dB(A) respectivamente, todas las mediciones efectuadas en horario Nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-09-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100086438"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-06-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800095116"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación resolución sancionatoria a titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2026-06-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500095353"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRO DE EVENTOS DON ELIAS",
+    "id_sma": "22781",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de eventos",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22781",
+    "multa_total_uta": 2.9,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-192-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "30-08-2024",
+      "pdc": "No",
+      "multa_uta": 2.9,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3801",
+      "titular": "CENTRO DE EVENTOS DON ELIAS FIGUEROA SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Las obtenciones, con fecha 28 de septiembre de 2021, de unos Niveles de Presión Sonora Corregidos (NPC) de 66, 70, 68 y 67 dB(A), mediciones efectuadas en horario diurno; y de unos Niveles de Presión Sonora Corregidos (NPC) de 67, 68, 65 y 68 dB(A), mediciones efectuadas en horario nocturno; y, las obtenciones con fechas 19 y 20 de enero de 2024, de unos NPC de 56 y 57 dB(A) respectivamente, todas las mediciones efectuadas en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.9
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-08-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100074349"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-12-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800079515"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación interesados resolución sancionatoria",
+       "tipo": "Otros",
+       "fecha": "2025-01-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200079703"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MULTIESPACIO EL HUEVO VALPARAISO",
+    "id_sma": "24549",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -33.043702,
+    "lon": -71.622004,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24549",
+    "multa_total_uta": 2.9,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-318-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "27-11-2025",
+      "pdc": "No",
+      "multa_uta": 2.9,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4385",
+      "titular": "SOCIEDAD AGÜERO Y VÁSQUEZ COMPAÑÍA LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 14 de agosto de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 63 dB(A), 63 dB(A) y\n61 dB(A), todas las mediciones efectuadas\nen horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100089231"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-09-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800099096"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación al titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2026-10-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500099097"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "GIMNASIO GALAXY",
+    "id_sma": "14095",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.0451577,
+    "lon": -71.6047797,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14095",
+    "multa_total_uta": 1.9,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-061-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-05-2020",
+      "pdc": "No",
+      "multa_uta": 1.9,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2201",
+      "titular": "GIMNASIO GYM GALAXY LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 23 de mayo de 2017, de Nivel de Presión Sonora Corregidos (NPC) de 69dB (A), medición efectuada en horario diurno, en condición interna, con ventana cerrada, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.9
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-05-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100035779"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 131 de 2021 Resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-01-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800041151"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a interesado Res. Ex. N°131/2021",
+       "tipo": "Otros",
+       "fecha": "2021-04-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200043672"
+      },
+      "estado_pago": "Pendiente con Convenio de Pago",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MALANDRINO",
+    "id_sma": "14797",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -33.0438019,
+    "lon": -71.6287545,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14797",
+    "multa_total_uta": 1.5,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-182-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "27-11-2019",
+      "pdc": "No",
+      "multa_uta": 1.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2088",
+      "titular": "GASTRONOMICA GIARDINO SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 09 de diciembre de 2017, de un Nivel de Presión Sonora Corregidos (NPC) de 49 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.5
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-11-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032512"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-05-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800071557"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 1751/2026",
+       "tipo": "Otros",
+       "fecha": "2026-06-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097978"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PORTAL MAYOR DE CURAUMA",
+    "id_sma": "18297",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.12537720857475,
+    "lon": -71.57849679218573,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18297",
+    "multa_total_uta": 1.1,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-283-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-12-2023",
+      "pdc": "No",
+      "multa_uta": 1.1,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3551",
+      "titular": "COMUNIDAD CENTRO COMERCIAL PORTAL MAYOR DE CURAUMA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 28 de diciembre de 2020, de un Nivel de Presión Sonora Corregido (NPC) de 53 dB(A), medición homologada a horario nocturno, en condición interna con ventana abierta, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.1
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-12-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100067372"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1781/2024 Resuelve procedimiento sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800075154"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificacion fallida por correo electrónico a interesado Res. Ex. N° 1769/2026",
+       "tipo": "Otros",
+       "fecha": "2026-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200095415"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRO DE CULTIVOPLANTA COSTA SUR S.A.",
+    "id_sma": "13302",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Elaboración y procesado de recursos hidrobiológicos",
+    "lat": -33.0353937,
+    "lon": -71.5886752,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13302",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-038-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "12-08-2015",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1256",
+      "titular": "PLANTA COSTA SUR S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención de un nivel de presión sonora corregido de 74,27 dBA lento en horario nocturno, con fecha 21 de noviembre de 2013.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "146/1997",
+          "link": "http://bcn.cl/4tk5"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-08-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010006"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-08-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800013792"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución que acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2017-01-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700015836"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "AGUA POTABLEPLANTA ELEVADORA DE AGUA POTABLE ESVAL",
+    "id_sma": "13348",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Sistema de agua potable",
+    "lat": -33.0644187256061,
+    "lon": -71.5973210334778,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13348",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-037-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "12-08-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1257",
+      "titular": "ESVAL S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención de un nivel de presión sonora corregido de 70,5 dB(A) lento, calculado en horario diurno, con fecha 04 de septiembre de 2013, en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-08-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010008"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 138 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2017-02-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700016111"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex 138",
+       "tipo": "Otros",
+       "fecha": "2017-02-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200016112"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CAMBIASO PLANTA PLACILLA",
+    "id_sma": "21683",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta de Polímeros sintéticos (Producción / tratamiento / reciclaje)",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21683",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-278-2024",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "29-11-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3929",
+      "titular": "CAMBIASO HNOS S.A.C.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 10 de abril de 2023, de Niveles de Presión Sonora Corregidos (NPC) de 57 dB(A), 50 dB(A), 50 dB(A), 49 dB(A) y 53 dB(A), las primeras cuatro mediciones efectuadas en condición externa, y la quinta en condición interna con ventana cerrada; todas las mediciones efectuadas en horario nocturno y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N°1 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-11-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100077591"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°2 Interesado",
+       "tipo": "Otros",
+       "fecha": "2025-03-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200081521"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "EDIFICIO ANCORA - INMOBILIA CHILE",
+    "id_sma": "21535",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Proyecto Inmobiliario",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21535",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-069-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-03-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3634",
+      "titular": "CONSTRUCTORA BRAVO E IZQUIERDO LIMITADA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 17 de octubre de 2022, de Niveles de Presión Sonora Corregidos (NPC) de 80 dB(A), 75 dB(A), 79 dB(A), 64 dB(A), 64 dB(A) y 72 dB(A), todas las mediciones efectuadas en horario diurno, en condición en condición externa las tres primeras y en condición interna con ventana cerrada las otras, todas en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100070032"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 662 SMA 2026 declara la ejecución satisfactoria del PDC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-03-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700092437"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 662 SMA 2026 Titular",
+       "tipo": "Otros",
+       "fecha": "2026-03-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094707"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ETFA 013-01- SILOB LABORATORIO PUERTO MONTT",
+    "id_sma": "14903",
+    "categoria": "ETFA",
+    "subcategoria": "Agua potable/bebida",
+    "lat": -33.0410428,
+    "lon": -71.58876659999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14903",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-002-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "04-01-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2777",
+      "titular": "SILOB LABORATORIO PUERTO MONTT LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La realización de actividades de medición y análisis, en aguas residuales, para las cuales no poseía autorización de la SMA al momento de ejecutarlas, según lo indicado en la Tabla N° 3 de esta Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "d) El incumplimiento por parte de entidades técnicas acreditadas por la Superintendencia, de los términos y condiciones bajo las cuales se les haya otorgado la autorización, o de las obligaciones que esta ley les imponga",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "La realización de una actividad de muestreo plasmada en el Informe de Resultados N° A2684.2019, por una persona natural que no poseía autorización de la SMA para ejecutar actividades como Inspector Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "127/2019",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2019/RESOL%20EXENTA%20N%20127%20SMA.PDF"
+         }
+        ],
+        "infraccion": "d) El incumplimiento por parte de entidades técnicas acreditadas por la Superintendencia, de los términos y condiciones bajo las cuales se les haya otorgado la autorización, o de las obligaciones que esta ley les imponga",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-01-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100049333"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memorándum N° 607 designa fiscal instructora",
+       "tipo": "Otros",
+       "fecha": "2023-09-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200065439"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LIDER EXPRESS CURAUMA",
+    "id_sma": "16997",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.12381372690847,
+    "lon": -71.57694160938263,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16997",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-109-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "10-08-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2287",
+      "titular": "WALMART CHILE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de agosto de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 59 y 56 dB(A) respectivamente, ambas mediciones efectuadas en horario nocturno, en condición externa la primera, y en condición interna con ventana abierta la segunda, en receptores sensibles ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-08-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100037635"
+      },
+      "resolucion": {
+       "nombre": "Res Ex N°39 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-01-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700064024"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 39",
+       "tipo": "Otros",
+       "fecha": "2022-01-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200064026"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA ELEVADORA DE AGUA POTABLE CERRO RAMADITAS",
+    "id_sma": "13270",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Sistema de agua potable",
+    "lat": -33.062148,
+    "lon": -71.596669,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13270",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-037-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "12-08-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1257",
+      "titular": "ESVAL S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención de un nivel de presión sonora corregido de 70,5 dB(A) lento, calculado en horario diurno, con fecha 04 de septiembre de 2013, en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-08-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010008"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 138 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2017-02-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700016111"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex 138",
+       "tipo": "Otros",
+       "fecha": "2017-02-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200016112"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RELLENO SANITARIO EL MOLLE",
+    "id_sma": "2019",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -33.079405,
+    "lon": -71.62636,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2019",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 7,
+    "rca": [
+     {
+      "descripcion": "RCA 271-2008-V",
+      "id_seia": "1048927",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+     },
+     {
+      "descripcion": "RCA 126-2015-V",
+      "id_seia": "2129570293",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129570293"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Relleno Sanitario El Molle",
+      "id_seia": "1048927",
+      "estado": "Aprobado",
+      "titular": "IILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1048927&modo=ficha"
+     },
+     {
+      "nombre": "Central de Generación Eléctrica El Molle.",
+      "id_seia": "2129570293",
+      "estado": "Aprobado",
+      "titular": "IILUSTRE MUNICIPALIDAD DE VALPARAISO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129570293&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-115-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "17-08-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2286",
+      "titular": "GESTION INTEGRAL DE RESIDUOS S.A",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Modificación de proyecto consistente en la no implementación del sistema de tratamiento de lixiviados, y su reemplazo por la acumulación y aspersión de estos en piscinas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Modificación estructural de los canales perimetrales de conducción de aguas lluvias, los que presentan trazado, características y dimensiones distintas a las evaluadas ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No realizar actividades de mantención y limpieza de los canales perimetrales de conducción de aguas lluvias.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No ejecutar medidas comprometidas frente al afloramiento de lixiviados.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No realizar monitoreo de agua superficial y subterránea con frecuencia trimestral:\na. De agua superficial en el primer trimestre de 2017 (punto M4), tercer trimestre de 2018 (puntos M1, M5 y M4), cuarto trimestre de 2019 (puntos M1, M5 y M4) y primer trimestre de 2020 (punto M1).\nb. De agua subterránea en el tercer trimestre de 2018 y, el cuarto trimestre de 2019, para los puntos M2 y M3.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No adoptar medidas de contingencia comprometidas ante la contaminación de aguas superficiales y subterráneas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No adopción de acciones ante el afloramiento y dispersión de residuos sólidos en frentes no activos del Relleno Sanitario, consistentes en:\na. Mantención frecuente de taludes y terrazas.\nb. Recolección manual de residuos sólidos con frecuencia diaria.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No informar inmediatamente a la autoridad, ni adoptar las medidas necesarias para controlar y mitigar los impactos no previstos asociados a la acumulación de aguas en el sector denominado Tranque Valencia, las que no pueden escurrir libremente y de forma natural debido al proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "271/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1048927"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-08-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100037615"
+      },
+      "resolucion": {
+       "nombre": "Resolución final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2025-04-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700082389"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a interesado 2",
+       "tipo": "Otros",
+       "fecha": "2025-05-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200083347"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SISTEMA INDIVIDUAL DE GESTIÓN INSACOMEX SPA",
+    "id_sma": "23787",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Otras",
+    "lat": -33.134488,
+    "lon": -71.559698,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23787",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-013-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "29-05-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4137",
+      "titular": "SISTEMA INDIVIDUAL DE GESTIÓN INSACOMEX SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No dar respuesta al requerimiento de información efectuado por la Superintendencia del Medio Ambiente.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "n) El incumplimiento cualquiera de toda otra norma de carácter ambiental que no tenga establecida una sanción específica",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-05-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100083428"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Descargos",
+       "tipo": "Descargos",
+       "fecha": "2025-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060500084479"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TERMINAL DE CONTENEDORES PLACILLA",
+    "id_sma": "11198",
+    "categoria": "Transportes y almacenajes",
+    "subcategoria": "Centro de almacenamiento de otras materias",
+    "lat": -33.1373,
+    "lon": -71.5534,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11198",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 50,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-017-2014",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-02-2014",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1101",
+      "titular": "SAAM S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No informar el cumplimiento del D.S. N° 46/2002 correspondiente a los meses de enero, febrero, marzo, abril, mayo, junio, julio, agosto y septiembre de 2013.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-02-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100003764"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex N° 1013/2019",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-07-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700030652"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex N° 1013",
+       "tipo": "Otros",
+       "fecha": "2019-08-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200030651"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "WE ON BAR",
+    "id_sma": "22061",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22061",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-010-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-01-2024",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3569",
+      "titular": "Sociedad Comercializadora RIBV Ltda",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 29 de julio de 2023, de Niveles de Presión Sonora Corregidos (NPC) de 73 dB(A) y de 70 dB(A), ambas mediciones efectuadas en horario nocturno, en condición interna con ventana abierta y en unos receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-01-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100068104"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-12-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800079453"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2025-01-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500079650"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ÑAM BURGUER VALPARAÍSO",
+    "id_sma": "24969",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -33.040972,
+    "lon": -71.627913,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24969",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-073-2026",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "24-04-2026",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4489",
+      "titular": "SOCIEDAD COMERCIAL HNOS Q&G RESTAURANTE LTDA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 29 de enero de 2026, de Niveles de Presión Sonora Corregidos (NPC) de 66 y 69 dB(A) respectivamente, todas las mediciones efectuadas en horario nocturno, en condición interna con ventana abierta y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-04-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100093622"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesado Res. Ex N°2",
+       "tipo": "Otros",
+       "fecha": "2026-09-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098841"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Valparaíso; hoy se mide MP2,5. Promedio del último año con norma de referencia: MP2,5 11.42 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Valparaiso; MP10 22.59 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Viña del Mar; MP2,5 10.92 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Viña del Mar. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Valparaiso",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 1.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/174",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-11-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.42,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Viña del Mar",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 6.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/529",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-07-09",
+      "hasta": "2009-05-25",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 6.1,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2004-11-01",
+      "hasta": "2008-09-01",
+      "ultimo_anio": "2008",
+      "promedio_ultimo_anio": 27.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-11-01",
+      "hasta": "2008-09-01",
+      "ultimo_anio": "2008",
+      "promedio_ultimo_anio": 15.58,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2004-07-09",
+      "hasta": "2009-08-14",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.26,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2004-07-09",
+      "hasta": "2016-10-03",
+      "ultimo_anio": "2016",
+      "promedio_ultimo_anio": 6.95,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2004-11-01",
+      "hasta": "2008-09-01",
+      "ultimo_anio": "2008",
+      "promedio_ultimo_anio": 43.49,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-07-09",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.59,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-07-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.92,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 245 derechos de agua concedidos en Valparaíso, por 6.540,9 l/s en total (superficial y detenida: 3.012,5 l/s, superficial y corriente: 2.719,6 l/s, subterránea: 795,6 l/s, superficial: 13,2 l/s). Quienes más tienen: Empresa De Servicios Sanitarios Lago Peñuelas S.A. (3.012,5 l/s); Enap (1.800,0 l/s); Forestal Valparaiso S.A (389,4 l/s). Por uso: uso industrial 1.844,3 l/s; riego 689,0 l/s; bebida/uso domestico/saneamiento 35,8 l/s.",
+  "agua": {
+   "derechos": 245,
+   "caudal_total_l_s": 6540.86,
+   "por_tipo_l_s": {
+    "Consuntivo": 6426.09,
+    "No Consuntivo": 114.78
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Detenida": 3012.5,
+    "Superficial y Corriente": 2719.58,
+    "Subterranea": 795.61,
+    "Superficial": 13.17
+   },
+   "por_uso_l_s": {
+    "sin informar": 3964.57,
+    "Uso Industrial": 1844.26,
+    "Riego": 689.03,
+    "Bebida/Uso Domestico/Saneamiento": 35.8,
+    "Otros Usos": 7.2
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA DE SERVICIOS SANITARIOS LAGO PEÑUELAS S.A.",
+     "caudal_l_s": 3012.5
+    },
+    {
+     "titular": "ENAP",
+     "caudal_l_s": 1800.0
+    },
+    {
+     "titular": "FORESTAL VALPARAISO S.A",
+     "caudal_l_s": 389.35
+    },
+    {
+     "titular": "ESVAL S.A.",
+     "caudal_l_s": 212.45
+    },
+    {
+     "titular": "GRACIELA ALDANA  S. VDA. DE CASTRO",
+     "caudal_l_s": 160.0
+    },
+    {
+     "titular": "FRANCISCO ECHEVERRIA O.",
+     "caudal_l_s": 120.0
+    },
+    {
+     "titular": "ROLANDO FRANCISCO HORMAZABAL ANDREO Y OTROS",
+     "caudal_l_s": 102.72
+    },
+    {
+     "titular": "HERNAN GOMEZ DIAZ",
+     "caudal_l_s": 75.0
+    }
+   ],
+   "sin_caudal_convertible": 6,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Se va a instalar un data center cerca de mi casa y qué pasa con el agua y el ruido?",
+  "texto": "**Proyectos (SEIA, dato oficial):** en Valparaíso el SEIA registra 1 data centers: Scala Data Center Curauma (Scala Chile Data Centers SpA, aprobado, RCA 202205001191 del 27-09-2022; ✔ unidad fiscalizable en la SMA). Además, «Ampliación Scala Data Center Curauma, Subestación Data Center y Línea de Transmisión 2x110 Kv SE Placilla - SE Curauma» (Scala Chile Data Centers SpA, aprobado): la energía también es parte del proyecto. Hoy no hay ninguno en calificación: no hay participación ciudadana abierta. Aprobado no quiere decir construido.\n\n**Agua (DGA, dato oficial):** Valparaíso tuvo escasez hídrica decretada: 25 decretos MOP la nombran, dictados entre 2008 y 2022 (N° 125/2008, N° 13/2018, N° 8/2019, N° 91/2019, N° 11/2020, N° 14/2020, N° 18/2020, N° 19/2020, N° 20/2020, N° 36/2020, N° 81/2020, N° 92/2020, N° 100/2020, N° 109/2020, N° 41/2021, N° 43/2021, N° 54/2021, N° 151/2021, N° 176/2021, N° 190/2021, N° 200/2021, N° 20/2022, N° 43/2022, N° 47/2022 y N° 149/2022); el último caducó el 11-09-2023. Al 06-12-2026 no hay decreto vigente en la comuna. La DGA registra 245 derechos de agua concedidos en la comuna, por 6.540,9 l/s (superficial y detenida: 3.012,5 l/s, superficial y corriente: 2.719,6 l/s, subterránea: 795,6 l/s y superficial: 13,2 l/s). Cuánta agua usa cada data center no está en datos abiertos: está en su expediente (ver «No sabemos»).\n\n**Ruido (norma, dato oficial):** aplica el DS 38/2011 del Ministerio del Medio Ambiente. Los niveles de ruido de una fuente se miden donde está el receptor (la casa del vecino) y no pueden superar los de la Tabla N° 1 según la zona del receptor (art. 7). La zona la certifica la Dirección de Obras con el Certificado de Informaciones Previas (art. 8). En zona rural, el máximo es el menor entre el ruido de fondo + 10 dB(A) y el límite de la Zona III (art. 9). La norma nombra como fuentes los generadores eléctricos y los equipos de climatización y ventilación (art. 6, «Dispositivo»). Las mediciones por ruido no están en los datos abiertos de la SMA.\n\n**Promesa (RCA) vs. historial (SMA):** 1 de 2 expedientes (incluida la subestación) tienen unidad fiscalizable en la SMA; registran 0 fiscalizaciones y 0 procedimientos sancionatorios. Sin fiscalizaciones registradas no se puede decir si cumplen o no: solo que la SMA no los ha revisado según sus datos abiertos.\n\n**Caso de referencia:** «Cerrillos Data Center» (Cerrillos y San Bernardo) obtuvo la RCA 127/2020 del 25-02-2020 (SEA Región Metropolitana) y el titular renunció a ella: Res. Ex. 202413001362 del 12-09-2024 (SEA Región Metropolitana). Fuente: ficha del SEIA.",
+  "data_centers": {
+   "comuna": "Valparaíso",
+   "proyectos": [
+    {
+     "id": "2160536868",
+     "nombre": "Ampliación Scala Data Center Curauma, Subestación Data Center y Línea de Transmisión 2x110 Kv SE Placilla - SE Curauma",
+     "titular": "Scala Chile Data Centers SpA",
+     "estado": "Aprobado",
+     "presentacion": "DIA",
+     "fecha_presentacion": "24/11/2023",
+     "inversion_mmusd": 290.0,
+     "lat": -33.05815,
+     "lon": -71.60329639999998,
+     "certeza": "≈",
+     "origen_ubicacion": "Centroide de la comuna (sin unidad SMA con coordenadas)",
+     "unidad_sma": [],
+     "rca_sma": [],
+     "rca_seia": "RCA 202405001240 del 24-12-2024",
+     "fiscalizaciones_sma": 0,
+     "sancionatorios_sma": [],
+     "link": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2160536868"
+    },
+    {
+     "id": "2155357362",
+     "nombre": "Scala Data Center Curauma",
+     "titular": "Scala Chile Data Centers SpA",
+     "estado": "Aprobado",
+     "presentacion": "DIA",
+     "fecha_presentacion": "18/03/2022",
+     "inversion_mmusd": 65.0,
+     "lat": -33.1379841843611,
+     "lon": -71.560930578543,
+     "certeza": "✔",
+     "origen_ubicacion": "Unidad fiscalizable SMA 22216 (IdSea = 2155357362)",
+     "unidad_sma": [
+      {
+       "id": "22216",
+       "nombre": "SCALA DATA CENTER CURAUMA",
+       "link": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22216"
+      }
+     ],
+     "rca_sma": [
+      "RCA 202205001191-2022-V"
+     ],
+     "rca_seia": "RCA 202205001191 del 27-09-2022",
+     "fiscalizaciones_sma": 0,
+     "sancionatorios_sma": [],
+     "link": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2155357362"
+    }
+   ],
+   "aprobados": 2,
+   "en_calificacion": [],
+   "con_unidad_sma": 1,
+   "agua": {
+    "derechos": 245,
+    "caudal_total_l_s": 6540.86,
+    "por_naturaleza_l_s": {
+     "Superficial y Detenida": 3012.5,
+     "Superficial y Corriente": 2719.58,
+     "Subterranea": 795.61,
+     "Superficial": 13.17
+    }
+   },
+   "escasez": {
+    "comuna": "Valparaíso",
+    "decretos": [
+     {
+      "anio": "2008",
+      "region": "Coquimbo, Valparaíso, Metropolitana, O'Higgins y Biobío",
+      "decreto": "N° 125 de 29 de enero de 2008",
+      "caducidad": "2008-07-29",
+      "territorio": "Cuenca de los ríos Cogotí, combarbalá y Pama, ubicados en la provincia de Limarí, la cuenca del río Illapel y Chalinga en la provincia de Choapa, de la región de Coquimbo; las cuancas de los ríos Petorca y Ligua, ubicados en la provincia de Petorca, de la región de Valparaíso; las cuencas de los ríos y esteros del sector de secano ubicado en la comuna de San Pedro, provincia de Melipilla, región Metropolitana; las cuencas de los ríos y esteros, ubicados en el sector de secano de la provincia de Cardenal Caro, región de O'Higgins; las cuencas de los ríos Ñiquén y Perquilauquén, Chagaral y Larqui, ubicados en la región del Biobío."
+     },
+     {
+      "anio": "2018",
+      "region": "Valparaíso",
+      "decreto": "Nº 13 de 1 de febrero de 2018",
+      "caducidad": "2018-08-01",
+      "territorio": "comunas de San Felipe, Santa María, Catemu y Panquehue, provincia San Felipe y a la comuna de Los Andes, en la provincia Los Andes, Region de Valparaíso."
+     },
+     {
+      "anio": "2019",
+      "region": "Valparaíso",
+      "decreto": "Nº 8 de 30 de enero de 2019",
+      "caducidad": "2019-07-30",
+      "territorio": "Provincia de Petorca, Región de Valparaíso"
+     },
+     {
+      "anio": "2019",
+      "region": "Valparaíso",
+      "decreto": "N°91 de 20 de agosto de 2019",
+      "caducidad": "2020-02-20",
+      "territorio": "Provincoas de Valparaíso y San Antonio"
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 11 de 04 de febrero de 2020",
+      "caducidad": "2020-08-04",
+      "territorio": "Provincia de Petorca, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 14 de 21 de febrero de 2020",
+      "caducidad": "2020-08-21",
+      "territorio": "Provincias de San Antonio y Valparaiso, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 18 de 03 de marzo de 2020",
+      "caducidad": "2020-09-03",
+      "territorio": "Provincia de San Felipe de Aconcagua, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 19 de 03 de marzo de 2020",
+      "caducidad": "2020-09-03",
+      "territorio": "Provincia de Quillota, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 20 de 03 de marzo de 2020",
+      "caducidad": "2020-09-03",
+      "territorio": "Provincia de Los Andes, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 36 de 17 de marzo de 2020",
+      "caducidad": "2020-03-17",
+      "territorio": "Provincia de Marga Marga, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 81 de 05 de agosto de 2020",
+      "caducidad": "2021-02-05",
+      "territorio": "Provincia de Petorca, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 92 de 27 de agosto de 2020",
+      "caducidad": "2021-02-27",
+      "territorio": "Provincias de San Antonio y Valparaiso, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Metropolitana",
+      "decreto": "N° 100 de 04 de septiembre de 2020",
+      "caducidad": "2021-03-04",
+      "territorio": "Provincias de San Felipe de Aconcagua, Quillota y Los Andes, Región de Valparaíso."
+     },
+     {
+      "anio": "2020",
+      "region": "Valparaíso",
+      "decreto": "N° 109 de 21 de septiembre de 2020",
+      "caducidad": "2021-03-21",
+      "territorio": "Provincia de Marga Marga, Región de Valparaíso."
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "Nº 41 de 28 de febrero de 2021",
+      "caducidad": "2021-08-28",
+      "territorio": "Provincias de San Antonio y Valparaíso, Región de Valparaíso"
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "Nº 43 de 8 de marzo de 2021",
+      "caducidad": "2021-09-08",
+      "territorio": "Provincias de San Felipe de Aconcagua, Quillota y Los Andes, Región de Valparaíso."
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "Nº 54 de 22 de marzo de 2021",
+      "caducidad": "2021-09-22",
+      "territorio": "Comunas de Quilpué, Limache, Olmué y Villa Alemana, Provincia de Marga Marga, Región de Valparaíso."
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "N° 151 del 09 de agosto de 2021",
+      "caducidad": "2022-02-09",
+      "territorio": "Provincia de Petorca, Región de Valparaíso"
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "N° 176 del 25 de agosto de 2021",
+      "caducidad": "2022-03-01",
+      "territorio": "Provincia de San Antonio y Valparaíso, Región de Valparaíso"
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "Nº 190 de 09 de septiembre de 2021",
+      "caducidad": "2022-03-09",
+      "territorio": "Provincias de San Felipe de Aconcagua, Quillota y Los Andes, Región de Valparaíso."
+     },
+     {
+      "anio": "2021",
+      "region": "Valparaíso",
+      "decreto": "Nº 200 de 22 de septiembre de 2021",
+      "caducidad": "2022-03-23",
+      "territorio": "Comunas de Quilpué, Limache, Olmué y Villa Alemana, Provincia de Marga Marga, Región de Valparaíso."
+     },
+     {
+      "anio": "2022",
+      "region": "Valparaíso",
+      "decreto": "N° 20 del 08 de febrero de 2022",
+      "caducidad": "2022-08-10",
+      "territorio": "Provincia de Petorca, Región de Valparaíso"
+     },
+     {
+      "anio": "2022",
+      "region": "Valparaíso",
+      "decreto": "N° 43 del 04 de marzo de 2022",
+      "caducidad": "2022-09-01",
+      "territorio": "Provincia de San Antonio y Valparaíso, Región de Valparaíso"
+     },
+     {
+      "anio": "2022",
+      "region": "Valparaíso",
+      "decreto": "Nº 47 de 10 de marzo de 2022",
+      "caducidad": "2022-09-10",
+      "territorio": "Provincias de San Felipe de Aconcagua, Quillota y Los Andes, Región de Valparaíso"
+     },
+     {
+      "anio": "2022",
+      "region": "Valparaíso",
+      "decreto": "N° 149 de 09 de septiembre de 2022",
+      "caducidad": "2023-09-11",
+      "territorio": "Provincias de Valparaiso, San Felipe de Aconcagua, Los Andes, Marga Marga y Quillota"
+     }
+    ],
+    "vigente": false,
+    "vigentes": [],
+    "periodo": "2008–2022",
+    "consultado": "2026-12-06",
+    "fuente": "DGA · Planilla decretos zonas de escasez hídrica 2008–2026, versión 04-09-2026 (https://dga.mop.gob.cl/uploads/sites/13/2024/07/Decretos_zonas_escasez_historico_04-09-2026.xls)"
+   },
+   "ruido": {
+    "norma": "DS 38/2011 del Ministerio del Medio Ambiente, norma de emisión de ruidos generados por fuentes que indica",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1040928",
+    "que_dice": "Los niveles de ruido de una fuente se miden donde está el receptor (la casa del vecino) y no pueden superar los de la Tabla N° 1 según la zona del receptor (art. 7). La zona la certifica la Dirección de Obras con el Certificado de Informaciones Previas (art. 8). En zona rural, el máximo es el menor entre el ruido de fondo + 10 dB(A) y el límite de la Zona III (art. 9). La norma nombra como fuentes los generadores eléctricos y los equipos de climatización y ventilación (art. 6, «Dispositivo»).",
+    "nota": "La Tabla N° 1 está publicada como imagen en Ley Chile: no transcribimos sus decibeles.",
+    "leido": "2026-12-06"
+   },
+   "referencia": {
+    "nombre": "Cerrillos Data Center",
+    "id": "2143763121",
+    "comunas": "Cerrillos y San Bernardo",
+    "titular": "Inversiones y Servicios Dataluna Ltda.",
+    "rca": "RCA 127/2020 del 25-02-2020 (SEA Región Metropolitana)",
+    "renuncia": "Res. Ex. 202413001362 del 12-09-2024 (SEA Región Metropolitana)",
+    "url": "https://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143763121"
+   },
+   "no_sabemos": [
+    {
+     "dato": "Cuánta agua usa cada data center y de dónde la saca",
+     "solicitud": "Solicitud de transparencia al SEA Región Metropolitana: «Solicito, conforme a la Ley 20.285, el consumo de agua comprometido (m³/día) y la fuente de abastecimiento declarada en la evaluación de los proyectos de data centers aprobados en la comuna de Valparaíso, con su número de RCA.»"
+    },
+    {
+     "dato": "Mediciones de ruido de los data centers (fiscalizaciones por ruido)",
+     "solicitud": "La SMA no publica en datos abiertos la materia de cada fiscalización. Solicitud de transparencia a la SMA: «Solicito, conforme a la Ley 20.285, las fiscalizaciones, mediciones de ruido según el DS 38/2011 y denuncias asociadas a las unidades fiscalizables de data centers de Valparaíso.»"
+    },
+    {
+     "dato": "Zonas residenciales cercanas a cada data center",
+     "solicitud": "La zonificación la certifica la Dirección de Obras Municipales de Valparaíso con el Certificado de Informaciones Previas del predio (DS 38/2011, art. 8)."
+    },
+    {
+     "dato": "Cuáles de los data centers aprobados ya operan",
+     "solicitud": "El SEIA no informa si un proyecto aprobado se construyó. Que la SMA lo tenga como unidad fiscalizable no prueba que opere; solicitud de transparencia a la SMA por el inicio de ejecución informado por cada titular."
+    }
+   ],
+   "encuadre": "Información para decidir dónde conviene instalar un data center, no una postura en contra. Dato oficial: SEIA, SMA, DGA y Ley Chile. Sin reportes de vecinos en esta precarga."
+  },
+  "advertencia": "Información para decidir dónde conviene instalar un data center, no una postura en contra. Dato oficial: SEIA, SMA, DGA y Ley Chile. Sin reportes de vecinos en esta precarga.",
+  "fuentes": [
+   "seia",
+   "sma",
+   "dga",
+   "dga_escasez",
+   "ds38"
+  ]
+ }
+]

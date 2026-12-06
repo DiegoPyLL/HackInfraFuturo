@@ -48,7 +48,11 @@ def precargar(slug: str, anio: int) -> dict:
     comuna = json.loads((destino / "resumen.json").read_text(encoding="utf-8"))["comuna"]
     fechas = luz.fechas_del_anio(anio)
     with httpx.Client(headers=luz.UA, timeout=120, follow_redirects=True) as c:
-        lim_comuna = luz.limite(c, f"{comuna}, Chile", COMUNA)
+        try:
+            lim_comuna = luz.limite(c, f"{comuna}, Chile", COMUNA)
+        except LookupError:  # Santiago: Nominatim clasifica la comuna (admin_level 8) como «neighbourhood»
+            time.sleep(1.1)
+            lim_comuna = luz.limite(c, f"{comuna}, Chile", COMUNA + ("neighbourhood",))
         time.sleep(1.1)  # Nominatim: una consulta por segundo como máximo
         lim_region = luz.limite(c, f"{lim_comuna['region']}, Chile", ("state",))
         paleta = luz.descargar_paleta(c)

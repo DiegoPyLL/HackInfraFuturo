@@ -1,0 +1,605 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "arica",
+  "caja": [
+   -70.4369,
+   -18.6781,
+   -70.0832,
+   -18.2593
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 19,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28821918,
+     -18.40473675
+    ]
+   },
+   "properties": {
+    "id": "dga:01110012",
+    "red": "DGA",
+    "cod_bna": "01110012",
+    "nombre": "Pozo Jica B",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.40473675,
+    "lon": -70.28821918,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.31210625,
+     -18.41028433
+    ]
+   },
+   "properties": {
+    "id": "dga:01110013",
+    "red": "DGA",
+    "cod_bna": "01110013",
+    "nombre": "Pozo Gallinazos",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.41028433,
+    "lon": -70.31210625,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.32361183,
+     -18.35500156
+    ]
+   },
+   "properties": {
+    "id": "dga:01110014",
+    "red": "DGA",
+    "cod_bna": "01110014",
+    "nombre": "B - 10",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-12",
+    "hasta": "",
+    "subcuenca": "Quebrada De La Concordia",
+    "actualizado": "2022-07-01",
+    "lat": -18.35500156,
+    "lon": -70.32361183,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.36699425,
+     -18.33978779
+    ]
+   },
+   "properties": {
+    "id": "dga:01110015",
+    "red": "DGA",
+    "cod_bna": "01110015",
+    "nombre": "B - 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-12",
+    "hasta": "",
+    "subcuenca": "Quebrada De La Concordia",
+    "actualizado": "2022-07-01",
+    "lat": -18.33978779,
+    "lon": -70.36699425,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.3144476,
+     -18.31694946
+    ]
+   },
+   "properties": {
+    "id": "dga:01110016",
+    "red": "DGA",
+    "cod_bna": "01110016",
+    "nombre": "D - 1B",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-12",
+    "hasta": "",
+    "subcuenca": "Quebrada De La Concordia",
+    "actualizado": "2022-07-01",
+    "lat": -18.31694946,
+    "lon": -70.3144476,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.35861514,
+     -18.33305908
+    ]
+   },
+   "properties": {
+    "id": "dga:01110017",
+    "red": "DGA",
+    "cod_bna": "01110017",
+    "nombre": "D - 4",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-12",
+    "hasta": "",
+    "subcuenca": "Quebrada De La Concordia",
+    "actualizado": "2022-07-01",
+    "lat": -18.33305908,
+    "lon": -70.35861514,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29647123,
+     -18.39935821
+    ]
+   },
+   "properties": {
+    "id": "dga:01211001",
+    "red": "DGA",
+    "cod_bna": "01211001",
+    "nombre": "Rio Lluta En Panamericana",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "1960-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.39935821,
+    "lon": -70.29647123,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.19806128,
+     -18.41000742
+    ]
+   },
+   "properties": {
+    "id": "dga:01211011",
+    "red": "DGA",
+    "cod_bna": "01211011",
+    "nombre": "Lluta N°1A",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.41000742,
+    "lon": -70.19806128,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.24638901,
+     -18.40222337
+    ]
+   },
+   "properties": {
+    "id": "dga:01211012",
+    "red": "DGA",
+    "cod_bna": "01211012",
+    "nombre": "Lluta N°3",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.40222337,
+    "lon": -70.24638901,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.10361872,
+     -18.41416704
+    ]
+   },
+   "properties": {
+    "id": "dga:01211013",
+    "red": "DGA",
+    "cod_bna": "01211013",
+    "nombre": "Lluta Nº18C",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.41416704,
+    "lon": -70.10361872,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.15416841,
+     -18.40639327
+    ]
+   },
+   "properties": {
+    "id": "dga:01211014",
+    "red": "DGA",
+    "cod_bna": "01211014",
+    "nombre": "Lluta Nº23",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Lluta Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -18.40639327,
+    "lon": -70.15416841,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28722985,
+     -18.39389071
+    ]
+   },
+   "properties": {
+    "id": "dga:01211015",
+    "red": "DGA",
+    "cod_bna": "01211015",
+    "nombre": "Rila Chile Ltda.",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-12",
+    "hasta": "",
+    "subcuenca": "Quebrada De La Concordia",
+    "actualizado": "2022-07-01",
+    "lat": -18.39389071,
+    "lon": -70.28722985,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.21672537,
+     -18.51689981
+    ]
+   },
+   "properties": {
+    "id": "dga:01310016",
+    "red": "DGA",
+    "cod_bna": "01310016",
+    "nombre": "Vertiente Conchalique (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": false,
+    "desde": "1992-02-01",
+    "hasta": "2021-02-18",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.51689981,
+    "lon": -70.21672537,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.21904512,
+     -18.51140875
+    ]
+   },
+   "properties": {
+    "id": "dga:01310075",
+    "red": "DGA",
+    "cod_bna": "01310075",
+    "nombre": "Pozo Albarracines",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.51140875,
+    "lon": -70.21904512,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.1333352,
+     -18.53944955
+    ]
+   },
+   "properties": {
+    "id": "dga:01310076",
+    "red": "DGA",
+    "cod_bna": "01310076",
+    "nombre": "Apr Cerro Moreno",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-14",
+    "hasta": "",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.53944955,
+    "lon": -70.1333352,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.26389457,
+     -18.50611723
+    ]
+   },
+   "properties": {
+    "id": "dga:01310077",
+    "red": "DGA",
+    "cod_bna": "01310077",
+    "nombre": "Apr Cerro Sombrero",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-14",
+    "hasta": "",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.50611723,
+    "lon": -70.26389457,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.17694862,
+     -18.515281
+    ]
+   },
+   "properties": {
+    "id": "dga:01310079",
+    "red": "DGA",
+    "cod_bna": "01310079",
+    "nombre": "Apr San Miguel",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-14",
+    "hasta": "",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.515281,
+    "lon": -70.17694862,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.09527994,
+     -18.53972826
+    ]
+   },
+   "properties": {
+    "id": "dga:01310081",
+    "red": "DGA",
+    "cod_bna": "01310081",
+    "nombre": "Cabuza 1",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-13",
+    "hasta": "",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.53972826,
+    "lon": -70.09527994,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29555793,
+     -18.47833324
+    ]
+   },
+   "properties": {
+    "id": "dga:01310082",
+    "red": "DGA",
+    "cod_bna": "01310082",
+    "nombre": "Pozo Tucapel",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Arica",
+    "vigente": true,
+    "desde": "2021-10-13",
+    "hasta": "",
+    "subcuenca": "Rio San Jose",
+    "actualizado": "2022-07-01",
+    "lat": -18.47833324,
+    "lon": -70.29555793,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}
