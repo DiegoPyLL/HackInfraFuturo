@@ -35,6 +35,7 @@ export interface Aviso {
 /** Prefijo de los mensajes de la pantalla (no los dijo la persona): igual que AVISO en hif/zona/voz.py. */
 export const AVISO = "[Aviso de la app";
 const SILENCIO = 1500; // ms sin voz ni teclas antes de entregar un aviso
+const MANTENER_SILENCIO = 15_000; // ms: menos que el turn_timeout (30 s) del agente, para que no hable sola
 const ESPERA_RESPUESTA = 10_000; // ms: si AnIA no responde (p. ej. usó skip_turn), el turnero no se queda esperando
 const VOZ = 0.5; // puntaje de voz (VAD de ElevenLabs) desde el que la persona está hablando
 const VOZ_SEGURA = 0.7; // …y desde el que, sostenido, corta la narración
@@ -336,6 +337,18 @@ export function useAgente(opciones: Opciones) {
     return () => clearInterval(t);
   }, [hayAvisos, abrir, agregar]);
 
+  // En silencio, ElevenLabs le devuelve el turno a AnIA a los `turn_timeout` s (máx. 30) y ella habla sola aunque el
+  // prompt le pida skip_turn. Mientras nadie espera nada de ella, la pantalla marca actividad y ese reloj no se cumple.
+  useEffect(() => {
+    const t = setInterval(() => {
+      const c = conversacionRef.current;
+      if (c.status !== "connected" || c.isSpeaking || avisos.current.length) return;
+      if (esperandoDesde.current > 0 && Date.now() - esperandoDesde.current < ESPERA_RESPUESTA) return;
+      c.sendUserActivity();
+    }, MANTENER_SILENCIO);
+    return () => clearInterval(t);
+  }, []);
+
   const enviar = useCallback((texto: string) => {
     const t = texto.trim();
     if (!t) return;
@@ -377,6 +390,20 @@ export function useAgente(opciones: Opciones) {
     void abrir(true);
   }, [abrir, saludoEnHilo]);
 
+  /** «Terminar»: se corta la conversación (y el micrófono). El hilo queda; si vuelve a escribir, sigue sin saludo. */
+  const terminar = useCallback(() => {
+    avisos.current = []; // sin esto, un aviso pendiente reabriría la sesión
+    setHayAvisos(0);
+    pendientes.current = [];
+    esperandoDesde.current = 0;
+    setPensando(false);
+    setMicrofono(false);
+    setVoz(false);
+    ref.current.voz = false;
+    detenerNarracion();
+    if (conversacionRef.current.status === "connected") conversacionRef.current.endSession();
+  }, []);
+
   const reiniciar = useCallback(() => {
     if (conversacionRef.current.status === "connected") conversacionRef.current.endSession();
     pendientes.current = [];
@@ -406,7 +433,7 @@ export function useAgente(opciones: Opciones) {
     enVoz: voz && conectado,
     /** El estado real del micrófono según el SDK (para depurar y para las pruebas). */
     mudo: conversacion.isMuted,
-    enviar, escribiendo, alternarMicrofono, reiniciar, callar, avisar,
+    enviar, escribiendo, alternarMicrofono, reiniciar, terminar, callar, avisar,
     /** Contexto para AnIA sin que responda (p. ej. la persona agregó un lugar desde la pantalla). */
     contar: (texto: string) => { if (conversacionRef.current.status === "connected") conversacionRef.current.sendContextualUpdate(texto); },
   };
