@@ -33,12 +33,16 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import precargar_nacional as nacional  # noqa: E402  (mismo directorio: la consulta al CEAD es la de la celda)
 from precargar_acuicultura import geometria  # noqa: E402  (ArcGIS ▶ GeoJSON con anillos Esri)
 
+from hif.lentes.capitales import PRECARGAS  # noqa: E402
+
 sys.stdout.reconfigure(encoding="utf-8")
 HOY = date.today().isoformat()
 
 # slug ▶ (código único territorial de la comuna, nombre como lo escribe el CEAD)
 LENTES = {"estacion-central": ("13106", "Estación Central"), "mejillones": ("02102", "Mejillones"),
           "calbuco": ("10102", "Calbuco"), "colina": ("13301", "Colina")}
+# Capitales regionales y Gran Santiago (hif/lentes/capitales.py): se piden por nombre, no corren por defecto.
+CUT_Y_NOMBRE = LENTES | {s: (c["cut"], c["comuna"]) for s, c in PRECARGAS.items()}
 ANOS = 5
 DPA = "https://rest-sit.mop.gob.cl/arcgis/rest/services/INTEROP/SERVICIO_DPA/MapServer/1"
 SIMPLIFICAR = 0.0003  # grados (~30 m)
@@ -74,7 +78,7 @@ def serie(cut: str, nombre: str, ultimo: int) -> list[dict]:
 
 
 def precargar(slug: str, ultimo: int) -> Path:
-    cut, nombre = LENTES[slug]
+    cut, nombre = CUT_Y_NOMBRE[slug]
     g, a = limite(cut)
     datos = {
         "comuna": nombre, "cut": cut, "region": a.get("REGION"), "advertencia": ADVERTENCIA,

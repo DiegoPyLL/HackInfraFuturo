@@ -130,7 +130,7 @@ def feature(p: dict, i: int, comuna: str, limite: dict) -> dict:
 
 
 def precargar(slug: str) -> Path:
-    cut, nombre = seguridad.LENTES[slug]
+    cut, nombre = seguridad.CUT_Y_NOMBRE[slug]
     carpeta = RAIZ / "data" / "lentes" / slug
     previo = carpeta / "seguridad.json"
     limite = (json.loads(previo.read_text(encoding="utf-8"))["limite"]["geometry"] if previo.is_file()

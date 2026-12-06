@@ -33,6 +33,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.stdout.reconfigure(encoding="utf-8")
 
+from hif.lentes.capitales import PRECARGAS  # noqa: E402
+
 OVERPASS = "https://overpass-api.de/api/interpreter"
 UA = {"User-Agent": "HackInfraFuturo-lo-que-viene/1.0 (mapa base sin red de una demo; una consulta por lente)"}
 ATRIBUCION = "© OpenStreetMap contribuidores (ODbL)"
@@ -47,6 +49,9 @@ LENTES = {
     "calbuco": {"lat": -41.7730, "lon": -73.1300},
     "colina": {"lat": -33.2900, "lon": -70.7000},
 }
+# Capitales regionales y Gran Santiago (hif/lentes/capitales.py, scripts/precargar_capitales.py): se piden por
+# nombre; sin argumentos siguen corriendo solo las cuatro de arriba.
+CENTROS = LENTES | {s: {"lat": c["lat"], "lon": c["lon"]} for s, c in PRECARGAS.items()}
 
 
 def km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -195,11 +200,11 @@ def main() -> None:
                     help="servidor Overpass (si el principal no responde, por ejemplo https://maps.mail.ru/osm/tools/overpass/api/interpreter)")
     args = ap.parse_args()
     for i, slug in enumerate(args.lentes or list(LENTES)):
-        if slug not in LENTES:
-            sys.exit(f"Lente desconocida: {slug}. Hay: {', '.join(LENTES)}")
+        if slug not in CENTROS:
+            sys.exit(f"Lente desconocida: {slug}. Hay: {', '.join(CENTROS)}")
         if i:
             time.sleep(5)  # Overpass es un servicio compartido: una consulta a la vez, con pausa
-        armar(slug, (LENTES[slug]["lat"], LENTES[slug]["lon"]), args.overpass)
+        armar(slug, (CENTROS[slug]["lat"], CENTROS[slug]["lon"]), args.overpass)
 
 
 if __name__ == "__main__":
