@@ -16,6 +16,7 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/afectacion?lente=industria&zona=Mejillones
     GET /api/herramientas/reportes?lente=mar&zona=Calbuco      (reportes de vecinos, no verificados: capa Calle)
     GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
+    GET /api/comunas?comuna=Mejillones  (o ?region=02 | ?region=todas) → comunas comparadas, para el globo (#128)
 
 El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rutas le dan lo que necesita:
 
@@ -46,8 +47,8 @@ from starlette.responses import FileResponse, JSONResponse, Response, StreamingR
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import (actuar, afectacion, comparar, contrato, hallazgos, herramientas, investigar, lentes, llm, paginas,
-                      plan, voz)
+from hif.zona import (actuar, afectacion, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
+                      paginas, plan, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -148,6 +149,11 @@ async def proyectos_ruta(request: Request) -> JSONResponse:
     r = await run_in_threadpool(herramientas.buscar_proyectos, request.query_params.get("lente", "ciudad"), lat, lon,
                                 int(_numero(request, "radio", 0) or 0), comuna=zona)
     return JSONResponse(r)
+
+
+async def comunas_ruta(request: Request) -> JSONResponse:
+    q = request.query_params
+    return JSONResponse(await run_in_threadpool(comunas.mapa, q.get("region", ""), q.get("comuna", "")))
 
 
 async def indicadores_ruta(request: Request) -> JSONResponse:
@@ -332,6 +338,7 @@ app = Starlette(routes=[
     Route("/api/herramientas/afectacion", afectacion_ruta),
     Route("/api/herramientas/reportes", reportes_ruta),
     Route("/api/mapa/config", mapa_config),
+    Route("/api/comunas", comunas_ruta),
     Route("/api/voz/sesion", voz_sesion),
     Route("/api/voz/leer", voz_leer, methods=["POST"]),
     Route("/api/hallazgo", hallazgo_ruta, methods=["POST"]),

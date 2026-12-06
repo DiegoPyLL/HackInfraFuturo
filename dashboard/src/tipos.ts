@@ -214,3 +214,40 @@ export interface Hallazgo {
 }
 
 export interface Frase { tono: "calma" | "serio" | "cercano" | "enfasis"; texto: string }
+
+/** Comunas comparadas (#128): GET /api/comunas, con el índice comparativo de hif/zona/indice.py. */
+export interface IndicadorComunas {
+  id: string; tipo: "total" | "dimension" | "indicador"; nombre: string; unidad: string; fuente: string; url: string;
+  fecha: string; dimension?: string; sentido?: number; advertencia?: string;
+}
+
+export interface PropsComuna {
+  cut: string; comuna: string; cut_reg: string; region: string; poblacion: number | null;
+  valores: Record<string, number | null>; percentiles: Record<string, number | null>;
+  dimensiones: Record<string, number>; puntaje: number | null; lugar: number | null; de: number | null;
+  /** percentil nacional del puntaje total y de cada dimensión (los puntajes se amontonan cerca de 50) */
+  rangos: Record<string, number>; areas_verdes_dudoso: boolean;
+}
+
+export interface FeatureComuna {
+  type: "Feature"; properties: PropsComuna;
+  geometry: { type: "Polygon"; coordinates: number[][][] } | { type: "MultiPolygon"; coordinates: number[][][][] };
+}
+
+export interface ComunasMapa {
+  disponible: boolean; motivo?: string; region: string; region_nombre: string;
+  regiones: { cut_reg: string; region: string }[]; indicadores: IndicadorComunas[]; generado: string; nota: string;
+  limites: { fuente?: string; url?: string }; geojson: { type: "FeatureCollection"; features: FeatureComuna[] };
+}
+
+/** Cómo pintar una comuna: color de su clase (null = sin dato), si queda dentro del filtro y su lugar en el ámbito. */
+export interface EstiloComuna {
+  color: string | null; dentro: boolean; etiqueta: boolean; percentil: number | null; valor: string;
+  puesto: number | null; de: number;
+}
+
+/** Lo que el globo recibe para pintar las comunas. `propia`: CUT de la comuna consultada (borde grueso). */
+export interface CapaComunas {
+  features: FeatureComuna[]; estilo: Record<string, EstiloComuna>; indicador: IndicadorComunas; propia: string;
+  ambito: string; palabras: { mejor: string; peor: string }; dimensiones: { clave: string; nombre: string }[];
+}
