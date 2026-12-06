@@ -9,9 +9,9 @@ script arma la pregunta que falta: toma de data/lentes/<slug>/ los centros de sa
 formato `accion` del contrato de respuesta ({titulo, destinatario, borrador}) más pasos, plazos, base legal y advertencias.
 
 Nunca envía nada: deja [TU NOMBRE] y [TU DIRECCIÓN] para que la persona los complete en el Portal de Transparencia.
-La plantilla, los pasos y los plazos son los ya verificados en laleyclara/config/transparencia.yaml (un test
+La plantilla, los pasos y los plazos son los ya verificados en tests/fixtures/transparencia.yaml (un test
 comprueba que sigan siendo iguales); los arts. 11 e), 13, 20 y 21 se verificaron el 5-dic-2026 en el PDF oficial
-de la Ley 20.285 que está en laleyclara/data/documentos/.
+de la Ley 20.285 (bcn.cl/leychile).
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ PERSONA = "titular persona natural"
 AVISO_PERSONA = ("Algún centro tiene como titular a una persona natural: el borrador no la nombra, porque el código "
                  "del centro basta para identificarlo (Ley 19.628, modificada por la Ley 21.719).")
 
-# Iguales a laleyclara/config/transparencia.yaml (verificados contra la Ley 20.285 y el CPLT).
+# Iguales a tests/fixtures/transparencia.yaml (verificados contra la Ley 20.285 y el CPLT).
 PLANTILLA = """A: {organismo}
 
 Yo, [TU NOMBRE], con domicilio en [TU DIRECCIÓN], en ejercicio del derecho de acceso a la información pública que establece la {ley}, solicito la siguiente información:

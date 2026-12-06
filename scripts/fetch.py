@@ -36,7 +36,7 @@ DOCS: dict[str, list[tuple[str, str]]] = {
     "mistral": [
         ("llms.txt", "https://docs.mistral.ai/llms.txt"),
         ("openapi.yaml", "https://docs.mistral.ai/openapi.yaml"),
-        # El catálogo de modelos y precios (mistral/modelos.md) sale de scripts/catalogo_mistral.py.
+        # El catálogo de modelos y precios (docs/mistral/modelos.md) sale de scripts/catalogo_mistral.py.
     ],
     "payku": [
         ("payku-docs-es.md", "https://docs.payku.com/ai/payku-docs-es.md"),

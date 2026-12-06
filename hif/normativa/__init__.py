@@ -1,1 +1,1 @@
-"""Capa de normativa chilena compartida por el servidor MCP y La Ley Clara (ver .plans/producto-final-demo-spec.md)."""
+"""Capa de normativa chilena del servidor MCP (chile-law) y del agente (ver docs/TECNICO.md)."""

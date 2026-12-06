@@ -1,4 +1,4 @@
-"""Genera mistral/modelos.md: todos los modelos de Mistral con su id, estado, contexto y precio.
+"""Genera docs/mistral/modelos.md: todos los modelos de Mistral con su id, estado, contexto y precio.
 
 Mistral no publica el catálogo como JSON: la página https://docs.mistral.ai/models lo trae embebido
 en el payload de Next.js (`self.__next_f.push`). Este script lo extrae de ahí. No usa llave.
@@ -17,7 +17,7 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "mistral" / "modelos.md"
+OUT = ROOT / "docs" / "mistral" / "modelos.md"
 URL = "https://docs.mistral.ai/models"
 
 PUSH = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')

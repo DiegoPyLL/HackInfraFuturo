@@ -24,7 +24,7 @@ MODELO = os.environ.get("ZONA_MODELO", "mistral-medium-latest")
 MODELO_RAPIDO = os.environ.get("ZONA_MODELO_RAPIDO", "mistral-small-latest")
 # Con varias investigaciones a la vez se comparte el cupo de Mistral (por organización y por modelo). Ante un 429
 # (límite de velocidad) o un 5xx pasajero se reintenta con espera exponencial, como recomienda la documentación
-# (mistral/como-funciona.md). Si la cuenta está en modo gratis (límite 0), reintentar no sirve y se ve el error.
+# (docs/mistral/como-funciona.md). Si la cuenta está en modo gratis (límite 0), reintentar no sirve y se ve el error.
 REINTENTOS = 2
 T = TypeVar("T")
 
