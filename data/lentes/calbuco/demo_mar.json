@@ -1,0 +1,103 @@
+[
+ {
+  "pregunta": "Vivo en Calbuco. ¿Cuántas salmoneras hay cerca y cuáles quieren crecer?",
+  "texto": "En Calbuco hay 223 concesiones de acuicultura otorgadas; 45 son de salmónidos (el resto, sobre todo choritos y algas). Las empresas con más concesiones de salmón: CERMAQ CHILE S.A. (9), MOWI CHILE S.A. (5), SALMONES AYSÉN S.A. (5), AQUACHILE SPA (3). Hay 27 solicitudes de concesión en trámite, 4 de salmónidos: CERMAQ CHILE S.A. en Isla Puluqui, al noreste del Río Chico; CERMAQ CHILE S.A. en Isla Puluqui, al sureste del Río Pollollo; CERMAQ CHILE S.A. en Isla Puluqui, al este de Punta Llancacheo; AQUACHILE MAULLIN LTDA. en Paso Queullín, al norte de Punta Huin, Isla Queullín. CERMAQ CHILE S.A. pide 3 concesiones nuevas de salmón. Fuente: SUBPESCA, geoportal IDE.",
+  "concesiones": 223,
+  "salmonidos": 45,
+  "solicitudes": 27,
+  "solicitudes_salmonidos": 4,
+  "mapa": "concesiones_acuicultura.geojson + solicitudes_acuicultura.geojson (filtrar salmonidos)",
+  "fuentes": [
+   "subpesca"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el fondo marino donde están?",
+  "texto": "No hay dato público por centro: Sernapesca publica los resultados de los informes ambientales (INFA) solo como boletines con porcentajes por región. Lo que sí sabemos: el humedal urbano Caicaén tiene 8 concesiones de salmón a menos de 2 km (Ministerio del Medio Ambiente y SUBPESCA; distancia aproximada). Siguiente paso: pedir a Sernapesca el estado ambiental de las salmoneras cerca del humedal urbano Caicaén, con el borrador listo.",
+  "certeza": "?",
+  "por_que": "Sernapesca no publica los resultados de las INFA por centro: solo boletines con porcentajes por región. Fuente: https://www.sernapesca.cl/noticias/sernapesca-publica-nuevo-boletin-ambiental-con-evaluacion-de-los-informes-ambientales-infas/",
+  "areas_cercanas": [
+   {
+    "nombre": "Caicaén",
+    "tipo": "Humedal urbano declarado (Ley 21.202)",
+    "salmonidos_a_menos_de_2km": 8,
+    "url": "https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/22"
+   },
+   {
+    "nombre": "San Rafael",
+    "tipo": "Humedal urbano declarado (Ley 21.202)",
+    "salmonidos_a_menos_de_2km": 3,
+    "url": "https://sistemahumedales.mma.gob.cl/HumedalesUrbanos/DetailsPublico/21"
+   },
+   {
+    "nombre": "Humedal sin nombre en el inventario",
+    "tipo": "Humedal (inventario nacional)",
+    "salmonidos_a_menos_de_2km": 2,
+    "url": null
+   }
+  ],
+  "accion": "transparencia-sernapesca-infa",
+  "mapa": "areas_protegidas.geojson + concesiones_acuicultura.geojson",
+  "fuentes": [
+   "sernapesca",
+   "mma_ide",
+   "subpesca"
+  ]
+ },
+ {
+  "pregunta": "¿Alguna ha sido sancionada?",
+  "texto": "Sí. La SMA tiene 5 procedimientos sancionatorios contra centros de acuicultura de la comuna, identificados por su código de centro. El mayor: DELIFISH FARMING SPA, centro 102833 (Sur Punta Redonda, Isla Guar), expediente D-103-2018, terminado con sanción, con una multa de 8.914 UTA (unidades tributarias anuales). Otros: SALMONES AYSÉN S.A. (D-209-2022, en curso); SAYSEN II SPA (D-063-2016, terminado: la empresa cumplió un programa de cumplimiento, sin multa); MOWI CHILE S.A. (F-022-2015, terminado: la empresa cumplió un programa de cumplimiento, sin multa). Fuente: SMA, SNIFA datos abiertos.",
+  "casos": [
+   {
+    "codigo": 102833,
+    "titular": "DELIFISH FARMING SPA",
+    "ubicacion": "Sur Punta Redonda, Isla Guar",
+    "expediente": "D-103-2018",
+    "estado": "Terminado - Sanción",
+    "multa_uta": 8914.0,
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1809"
+   },
+   {
+    "codigo": 100195,
+    "titular": "SALMONES AYSÉN S.A.",
+    "ubicacion": "Estero Huito",
+    "expediente": "D-209-2022",
+    "estado": "En curso",
+    "multa_uta": null,
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3038"
+   },
+   {
+    "codigo": 104066,
+    "titular": "SAYSEN II SPA",
+    "ubicacion": "Norte de Punta Perhue, Isla Puluqui",
+    "expediente": "D-063-2016",
+    "estado": "Terminado - PDC Satisfactorio",
+    "multa_uta": null,
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1435"
+   },
+   {
+    "codigo": 100622,
+    "titular": "MOWI CHILE S.A.",
+    "ubicacion": "Caleta Alfaro, Isla Guar",
+    "expediente": "F-022-2015",
+    "estado": "Terminado - PDC Satisfactorio",
+    "multa_uta": null,
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1247"
+   },
+   {
+    "codigo": 100219,
+    "titular": "AQUACHILE MAULLIN LTDA.",
+    "ubicacion": "Canal Chidguapi, Caleta la Escuela, Isla Chidguapi",
+    "expediente": "F-022-2025",
+    "estado": "Programa de Cumplimiento en ejecución",
+    "multa_uta": null,
+    "url": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4188"
+   }
+  ],
+  "mapa": "concesiones_acuicultura.geojson (las que tienen sma_sancionatorios)",
+  "fuentes": [
+   "sma",
+   "subpesca"
+  ]
+ }
+]
