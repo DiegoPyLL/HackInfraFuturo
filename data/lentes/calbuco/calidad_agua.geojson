@@ -1,0 +1,815 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "calbuco",
+  "caja": [
+   -73.6209,
+   -41.9691,
+   -72.7974,
+   -41.4831
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 14,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   },
+   {
+    "id": "poal",
+    "nombre": "DIRECTEMAR · POAL, Programa de Observación del Ambiente Litoral",
+    "url": "https://www.directemar.cl/directemar/site/tax/port/fid_adjunto/taxport_33___3.html",
+    "responsable": "Dirección General del Territorio Marítimo y de Marina Mercante (DIRECTEMAR)",
+    "fecha_corte": "2006-10-13",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 3,
+    "archivo": "https://www.directemar.cl/directemar/site/docs/20170302/20170302003608/a_pargua_2006.xls",
+    "nota": "La planilla de agua de mar más reciente que DIRECTEMAR publica para la comuna."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5717807,
+     -41.56792406
+    ]
+   },
+   "properties": {
+    "id": "dga:10407000",
+    "red": "DGA",
+    "cod_bna": "10407000",
+    "nombre": "Apr Coyan",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maullín",
+    "vigente": true,
+    "desde": "2020-09-08",
+    "hasta": "",
+    "subcuenca": "Costeras entre Rio Bueno y Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.56792406,
+    "lon": -73.5717807,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01806011,
+     -41.48635972
+    ]
+   },
+   "properties": {
+    "id": "dga:10411012",
+    "red": "DGA",
+    "cod_bna": "10411012",
+    "nombre": "Apr Alto Bonito",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2020-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.48635972,
+    "lon": -73.01806011,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.1170992,
+     -41.50066986
+    ]
+   },
+   "properties": {
+    "id": "dga:10414002",
+    "red": "DGA",
+    "cod_bna": "10414002",
+    "nombre": "Apr Las Quemas San Antonio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2020-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.50066986,
+    "lon": -73.1170992,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.09590325,
+     -41.52567499
+    ]
+   },
+   "properties": {
+    "id": "dga:10415000",
+    "red": "DGA",
+    "cod_bna": "10415000",
+    "nombre": "Apr Trapen Chinquihue Paitao",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2020-08-31",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.52567499,
+    "lon": -73.09590325,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.55244991,
+     -41.58874961
+    ]
+   },
+   "properties": {
+    "id": "dga:10417002",
+    "red": "DGA",
+    "cod_bna": "10417002",
+    "nombre": "Apr Lolcura",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maullín",
+    "vigente": true,
+    "desde": "2020-09-08",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.58874961,
+    "lon": -73.55244991,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.58851106,
+     -41.60264548
+    ]
+   },
+   "properties": {
+    "id": "dga:10417003",
+    "red": "DGA",
+    "cod_bna": "10417003",
+    "nombre": "Apr Lepihue - La Pasada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maullín",
+    "vigente": true,
+    "desde": "2020-09-08",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.60264548,
+    "lon": -73.58851106,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26841106,
+     -41.72518248
+    ]
+   },
+   "properties": {
+    "id": "dga:10421000",
+    "red": "DGA",
+    "cod_bna": "10421000",
+    "nombre": "Apr El Penasco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-09-02",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.72518248,
+    "lon": -73.26841106,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.16725594,
+     -41.77077139
+    ]
+   },
+   "properties": {
+    "id": "dga:10422000",
+    "red": "DGA",
+    "cod_bna": "10422000",
+    "nombre": "Apr Puntilla San Rafael",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-08-31",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.77077139,
+    "lon": -73.16725594,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.19218779,
+     -41.69690737
+    ]
+   },
+   "properties": {
+    "id": "dga:10422001",
+    "red": "DGA",
+    "cod_bna": "10422001",
+    "nombre": "Apr El Yale",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-09-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.69690737,
+    "lon": -73.19218779,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.16296077,
+     -41.80111765
+    ]
+   },
+   "properties": {
+    "id": "dga:10423001",
+    "red": "DGA",
+    "cod_bna": "10423001",
+    "nombre": "Apr Caicaen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-08-31",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.80111765,
+    "lon": -73.16296077,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.0793548,
+     -41.78096239
+    ]
+   },
+   "properties": {
+    "id": "dga:10423002",
+    "red": "DGA",
+    "cod_bna": "10423002",
+    "nombre": "Apr Punta Machil",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-09-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.78096239,
+    "lon": -73.0793548,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.03502939,
+     -41.80094526
+    ]
+   },
+   "properties": {
+    "id": "dga:10423003",
+    "red": "DGA",
+    "cod_bna": "10423003",
+    "nombre": "Apr Chauquear Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-09-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.80094526,
+    "lon": -73.03502939,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.22394582,
+     -41.74896551
+    ]
+   },
+   "properties": {
+    "id": "dga:10423004",
+    "red": "DGA",
+    "cod_bna": "10423004",
+    "nombre": "Apr Yaco Alto Y Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calbuco",
+    "vigente": true,
+    "desde": "2020-09-01",
+    "hasta": "",
+    "subcuenca": "Costeras e Islas entre Rio Maullin y Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.74896551,
+    "lon": -73.22394582,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.83960772,
+     -41.48859158
+    ]
+   },
+   "properties": {
+    "id": "dga:10432001",
+    "red": "DGA",
+    "cod_bna": "10432001",
+    "nombre": "Rio Chamiza En Puente Chamiza",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "1997-05-01",
+    "hasta": "",
+    "subcuenca": "Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.48859158,
+    "lon": -72.83960772,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.4225,
+     -41.785
+    ]
+   },
+   "properties": {
+    "id": "poal:010-A-Pg",
+    "red": "POAL",
+    "codigo": "010-A-Pg",
+    "nombre": "Pargua · Bahía Pargua (010-A-Pg)",
+    "medio": "agua de mar",
+    "vigente": null,
+    "desde": "",
+    "hasta": "",
+    "lat": -41.785,
+    "lon": -73.4225,
+    "mediciones": [
+     {
+      "parametro": "Aceites y Grasas",
+      "valor": "<10",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Amonio",
+      "valor": "<0.05",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Cadmio Total",
+      "valor": "0.06",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Cobre Total",
+      "valor": "1.87",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Coliformes Fecales",
+      "valor": "<1.8",
+      "unidad": "NMP/100 ml",
+      "fecha": "2006-10-13",
+      "limite": 1000.0,
+      "norma": "NCh 1333 (recreación con contacto directo)",
+      "razon_norma": 0.0009
+     },
+     {
+      "parametro": "Cromo Total",
+      "valor": "0.81",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Fosfato",
+      "valor": "0.46",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Fosforo Total",
+      "valor": "<0.2",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "HAP's",
+      "valor": "<10",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Mercurio Total",
+      "valor": "<1",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Nitrogeno Total Kjeldahl",
+      "valor": "<0.2",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Nitrogeno-Nitrato",
+      "valor": "0.3",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Plomo Total",
+      "valor": "0.28",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Zinc Total",
+      "valor": "9.55",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     }
+    ],
+    "razon_norma": 0.0009,
+    "fecha": "2006-10-13",
+    "fuente": "DIRECTEMAR · POAL, Programa de Observación del Ambiente Litoral",
+    "url": "https://www.directemar.cl/directemar/site/docs/20170302/20170302003608/a_pargua_2006.xls",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.4,
+     -41.816667
+    ]
+   },
+   "properties": {
+    "id": "poal:020-A-Pg",
+    "red": "POAL",
+    "codigo": "020-A-Pg",
+    "nombre": "Pargua · Challahue (020-A-Pg)",
+    "medio": "agua de mar",
+    "vigente": null,
+    "desde": "",
+    "hasta": "",
+    "lat": -41.816667,
+    "lon": -73.4,
+    "mediciones": [
+     {
+      "parametro": "Aceites y Grasas",
+      "valor": "<10",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Amonio",
+      "valor": "<0.05",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Cadmio Total",
+      "valor": "0.09",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Cobre Total",
+      "valor": "2.94",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Coliformes Fecales",
+      "valor": "<1.8",
+      "unidad": "NMP/100 ml",
+      "fecha": "2006-10-13",
+      "limite": 1000.0,
+      "norma": "NCh 1333 (recreación con contacto directo)",
+      "razon_norma": 0.0009
+     },
+     {
+      "parametro": "Cromo Total",
+      "valor": "0.38",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Fosfato",
+      "valor": "0.28",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Fosforo Total",
+      "valor": "<0.2",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "HAP's",
+      "valor": "<10",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Mercurio Total",
+      "valor": "<1",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Nitrogeno Total Kjeldahl",
+      "valor": "0.23",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Nitrogeno-Nitrato",
+      "valor": "0.34",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Plomo Total",
+      "valor": "0.26",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Zinc Total",
+      "valor": "3.23",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     }
+    ],
+    "razon_norma": 0.0009,
+    "fecha": "2006-10-13",
+    "fuente": "DIRECTEMAR · POAL, Programa de Observación del Ambiente Litoral",
+    "url": "https://www.directemar.cl/directemar/site/docs/20170302/20170302003608/a_pargua_2006.xls",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.483333,
+     -41.825
+    ]
+   },
+   "properties": {
+    "id": "poal:030-A-Pg",
+    "red": "POAL",
+    "codigo": "030-A-Pg",
+    "nombre": "Pargua · Chacao (030-A-Pg)",
+    "medio": "agua de mar",
+    "vigente": null,
+    "desde": "",
+    "hasta": "",
+    "lat": -41.825,
+    "lon": -73.483333,
+    "mediciones": [
+     {
+      "parametro": "Aceites y Grasas",
+      "valor": "<10",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Amonio",
+      "valor": "<0.05",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Cadmio Total",
+      "valor": "0.06",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Cobre Total",
+      "valor": "1.87",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Coliformes Fecales",
+      "valor": "<1.8",
+      "unidad": "NMP/100 ml",
+      "fecha": "2006-10-13",
+      "limite": 1000.0,
+      "norma": "NCh 1333 (recreación con contacto directo)",
+      "razon_norma": 0.0009
+     },
+     {
+      "parametro": "Cromo Total",
+      "valor": "0.91",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Fosfato",
+      "valor": "0.5",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Fosforo Total",
+      "valor": "<0.2",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "HAP's",
+      "valor": "<10",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Mercurio Total",
+      "valor": "<1",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Nitrogeno Total Kjeldahl",
+      "valor": "0.24",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Nitrogeno-Nitrato",
+      "valor": "0.34",
+      "unidad": "mg/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Plomo Total",
+      "valor": "0.37",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     },
+     {
+      "parametro": "Zinc Total",
+      "valor": "6.78",
+      "unidad": "ug/L",
+      "fecha": "2006-10-13"
+     }
+    ],
+    "razon_norma": 0.0009,
+    "fecha": "2006-10-13",
+    "fuente": "DIRECTEMAR · POAL, Programa de Observación del Ambiente Litoral",
+    "url": "https://www.directemar.cl/directemar/site/docs/20170302/20170302003608/a_pargua_2006.xls",
+    "certeza": "✔"
+   }
+  }
+ ]
+}
