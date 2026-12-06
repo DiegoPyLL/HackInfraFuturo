@@ -82,3 +82,93 @@ def test_escribir_une_por_idsea_con_certeza(tmp_path):
     assert pvh["unidad"] == "PUERTO X" and pvh["proyectos_seia"][0]["id_seia"] == "555"
     assert "crudo" not in json.loads((tmp_path / "out" / "seia_proyectos.json").read_text(encoding="utf-8"))[0]
     assert {f.name for f in (tmp_path / "out").iterdir()} >= {"resumen.json", "fuentes.json", "sma_unidades.json"}
+
+
+# --- SINCA, Censo, relaves y demo ---------------------------------------------------------------------------
+import zipfile  # noqa: E402
+
+from hif.lentes import censo, demo, sinca  # noqa: E402
+
+CSV_SINCA = """FECHA (YYMMDD);HORA (HHMM);Registros validados;Registros preliminares;Registros no validados;
+250101;0000;10,5;;;
+250102;0000;;140;;
+260101;0000;;;20;
+260102;0000;;;;
+"""
+
+
+def test_sinca_csv_prefiere_validado_y_resume_contra_norma():
+    filas = sinca.leer_csv_diario(CSV_SINCA)
+    assert filas == [("2025-01-01", 10.5, "validado"), ("2025-01-02", 140.0, "preliminar"),
+                     ("2026-01-01", 20.0, "no validado")]
+    r = sinca.resumir("PM10", filas)
+    assert r["unidad"] == "µg/m³N" and r["primer_dato"] == "2025-01-01" and r["ultimo_dato"] == "2026-01-01"
+    assert r["por_anio"]["2025"]["dias_sobre_norma_diaria"] == 1 and r["por_anio"]["2025"]["sobre_norma_anual"]
+    assert r["registros"] == {"validado": 1, "preliminar": 1, "no validado": 1}
+
+
+def test_utm_a_latlon():
+    assert sinca.utm_a_latlon(500000, 10000000, 19) == (0.0, -69.0)  # meridiano central del huso 19 en el ecuador
+    lat, lon = sinca.utm_a_latlon(352064, 7444407, 19)
+    assert abs(lat + 23.1) < 0.01 and abs(lon + 70.44) < 0.01
+
+
+def test_estaciones_de_la_comuna_y_calibracion():
+    html = ('<tr><td><a href="/index.php/estacion/index/id/1">Jardín Infantil</a></td><td>Mejillones</td></tr>'
+            '<tr><td><a href="/index.php/estacion/index/id/9">Otra</a></td><td>Antofagasta</td></tr>')
+
+    class C:
+        def get(self, _):
+            return type("R", (), {"text": html})()
+    assert sinca.estaciones_comuna(C(), "II", "mejillones") == [{"id": "1", "nombre": "Jardín Infantil"}]
+    est = [{"key": "209", "lat_utm": -23.1024, "lon_utm": -70.4445}, {"key": "252", "lat_utm": -23.1052, "lon_utm": -70.4418}]
+    sinca.ubicar(est, {"209": {"latitud": -23.0988, "longitud": -70.4427}})
+    assert est[0]["certeza"] == "✔" and est[0]["lat"] == -23.0988
+    assert est[1]["certeza"] == "≈" and abs(est[1]["lat"] - (-23.1052 + 0.0036)) < 1e-6
+
+
+def _xlsx(ruta, filas):
+    """xlsx mínimo de una hoja, con cadenas en línea."""
+    def celda(i, j, v):
+        ref = f"{chr(65 + j)}{i + 1}"
+        return (f'<c r="{ref}"><v>{v}</v></c>' if isinstance(v, (int, float))
+                else f'<c r="{ref}" t="inlineStr"><is><t>{v}</t></is></c>')
+    hoja = "".join(f'<row r="{i + 1}">' + "".join(celda(i, j, v) for j, v in enumerate(f)) + "</row>"
+                   for i, f in enumerate(filas))
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    with zipfile.ZipFile(ruta, "w") as z:
+        z.writestr("xl/workbook.xml", f'<workbook {ns} xmlns:r="http://schemas.openxmlformats.org/officeDocument/'
+                   '2006/relationships"><sheets><sheet name="2" sheetId="1" r:id="rId1"/></sheets></workbook>')
+        z.writestr("xl/_rels/workbook.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/'
+                   'relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>')
+        z.writestr("xl/worksheets/sheet1.xml", f"<worksheet {ns}><sheetData>{hoja}</sheetData></worksheet>")
+
+
+def test_censo_lee_xlsx_y_resume(tmp_path):
+    _xlsx(tmp_path / "D1.xlsx", [["2. Población censada según comuna."],
+                                 ["Código comuna", "Comuna", "Población censada", "Hombres", "Mujeres"],
+                                 [2102, "Mejillones", 14084, 7021, 7063], [2101, "Antofagasta", 1, 1, 0]])
+    _xlsx(tmp_path / "V1.xlsx", [["6. Hogares según comuna."], ["Comuna", "Hogares censados"], ["MEJILLONES", 4740]])
+    tablas = censo.comuna({"D1": tmp_path / "D1.xlsx", "V1": tmp_path / "V1.xlsx"}, "Mejillones")
+    r = censo.resumen(tablas)
+    assert (r["poblacion"], r["hombres"], r["hogares"]) == (14084, 7021, 4740)
+
+
+def test_demo_responde_las_tres_preguntas(tmp_path):
+    destino = tmp_path / "out"
+    precarga.escribir(destino, "mejillones", "Mejillones", SEIA, _csvs(tmp_path))
+    aire = {"estaciones_en_comuna": 1, "parametros_medidos_hoy_en_comuna": ["NO₂"],
+            "parametros_que_se_dejaron_de_medir_en_comuna": ["SO₂"], "estaciones": [{
+                "nombre": "Est", "propietario": "X", "en_comuna": True, "activa": True, "distancia_km": 1,
+                "certeza": "✔", "url": "u", "parametros": [
+                    {"codigo": "0003", "parametro": "NO₂", "unidad": "ppbv", "norma": sinca.NORMAS["0003"],
+                     "primer_dato": "2020-01-01", "ultimo_dato": "2026-11-30",
+                     "por_anio": {"2026": {"dias": 300, "promedio": 4.2, "max_diario": 9}}}]}]}
+    precarga.escribir_aire(destino, aire)
+    r = demo.respuestas(destino, 2026)
+    assert len(r) == 3 and (destino / "demo.json").exists()
+    assert "Hidrógeno Verde Z" in r[0]["texto"] and r[0]["en_calificacion"][0]["id"] == "999"
+    assert "D-127-2020" in r[1]["texto"]
+    assert "NO₂ 4.2 ppbv" in r[2]["texto"] and "SO₂" in r[2]["texto"]
+    fuentes = {f["id"] for f in json.loads((destino / "fuentes.json").read_text(encoding="utf-8"))}
+    assert fuentes == {"seia", "sma", "sinca"}

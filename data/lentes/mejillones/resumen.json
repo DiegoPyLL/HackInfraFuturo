@@ -698,5 +698,300 @@
  "centroide": [
   -23.090996,
   -70.411353
- ]
+ ],
+ "aire": {
+  "estaciones_en_comuna": 4,
+  "parametros_medidos_hoy_en_comuna": [
+   "NO",
+   "NOx",
+   "NO₂"
+  ],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [
+   "CO",
+   "MP10",
+   "O₃",
+   "SO₂"
+  ],
+  "estaciones": [
+   {
+    "nombre": "Juan Jose Latorre",
+    "propietario": "ENAEX S.A. Planta Prillex América",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 3.2,
+    "certeza": "≈",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/279",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-09-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.61,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-09-30",
+      "hasta": "2026-07-09",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.79,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-09-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.02,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     }
+    ]
+   },
+   {
+    "nombre": "Jardín Infantil Integra",
+    "propietario": "ENAEX S.A. Planta Prillex América",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 3.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/1",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.41,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.81,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.49,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2002-04-12",
+      "hasta": "2009-10-16",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 26.2,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Compañía de Bomberos",
+    "propietario": "Gas Atacama Generación Limitada",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 3.9,
+    "certeza": "≈",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/4",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 4.5,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 5.95,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.21,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2009-11-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 22.89,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 8.8,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 27.4,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     }
+    ]
+   },
+   {
+    "nombre": "Ferrocarriles",
+    "propietario": "EDELNOR S.A.",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 5.1,
+    "certeza": "≈",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/66",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2000-03-01",
+      "hasta": "2008-12-31",
+      "ultimo_anio": "2008",
+      "promedio_ultimo_anio": 3.26,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2000-03-01",
+      "hasta": "2008-12-31",
+      "ultimo_anio": "2008",
+      "promedio_ultimo_anio": 4.33,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2008-03-01",
+      "hasta": "2008-12-31",
+      "ultimo_anio": "2008",
+      "promedio_ultimo_anio": 4.52,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 20.44,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Promedios anuales orientativos con datos diarios (validados, preliminares o no validados, ver aire.json); la norma se evalúa por trienios y los valores de norma deben verificarse."
+ },
+ "censo": {
+  "poblacion": 14084,
+  "hombres": 7021,
+  "mujeres": 7063,
+  "viviendas": 5800,
+  "viviendas_desocupadas": 659,
+  "hogares": 4740,
+  "personas_por_hogar": 3,
+  "mayores_de_65": 1113,
+  "pct_mayores_de_65": 7.9
+ },
+ "relaves": {
+  "en_comuna": 1,
+  "cercanos": 0,
+  "radio_km": 25,
+  "por_estado": {
+   "INACTIVO": 1
+  },
+  "depositos": [
+   {
+    "instalacion": "MICHILLA",
+    "empresa": "MINERA MICHILLA S.A.",
+    "tipo": "TRANQUE DE RELAVE",
+    "estado": "INACTIVO",
+    "comuna": "Mejillones",
+    "en_comuna": true,
+    "tonelaje_autorizado_t": 43500
+   }
+  ]
+ }
 }
