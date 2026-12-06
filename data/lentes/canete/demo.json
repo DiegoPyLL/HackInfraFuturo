@@ -1,0 +1,323 @@
+[
+ {
+  "pregunta": "Vivo en Cañete. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Cañete tiene 34.640 habitantes (Censo 2024). En Cañete el SEIA registra 58 proyectos desde 1993: 26 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 21 instalaciones en Cañete: 7 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Barraca De Maderas Mario San Martin (D-090-2016, en curso); Rumbar Burgar-Cañete (D-231-2025, en curso). Terminados: 1 con sanción. Multas registradas en SNIFA: 10,8 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (3 leves). Los casos más graves:\n• Pub Restaurante Quitrahue (D-086-2016, leve, multa de 3,8 UTA): «La obtención de un nivel de presión sonora corregido de 51 dB(A) en horario nocturno, resultado de mediciones realizadas con fecha 12 de marzo de 2016».\n• Barraca De Maderas Mario San Martin (D-090-2016, leve): «La obtención de un nivel de presión sonora corregido de 67 dB(A) en horario diurno, resultado de mediciones realizadas con fecha 9 de junio de 2016».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "BARRACA DE MADERAS MARIO SAN MARTIN",
+    "id_sma": "13823",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -37.807613983060534,
+    "lon": -73.38592529296875,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13823",
+    "multa_total_uta": 7.0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-090-2016",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "29-12-2016",
+      "pdc": "No",
+      "multa_uta": 7.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1494",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención de un nivel de presión sonora corregido de 67 dB(A) en horario diurno, resultado de mediciones realizadas con fecha 9 de junio de 2016.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-12-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100015278"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Seguimiento Correos de Chile",
+       "tipo": "Otros",
+       "fecha": "2019-01-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200027032"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PUB RESTAURANTE QUITRAHUE",
+    "id_sma": "13635",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -37.78374010522721,
+    "lon": -73.4161376953125,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13635",
+    "multa_total_uta": 3.8,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-086-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "26-12-2016",
+      "pdc": "No",
+      "multa_uta": 3.8,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1488",
+      "titular": "COMERCIAL QUITRAHUE LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención de un nivel de presión sonora corregido de 51 dB(A) en horario nocturno, resultado de mediciones realizadas con fecha 12 de marzo de 2016.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.8
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-12-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100015232"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-09-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800019183"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación",
+       "tipo": "Otros",
+       "fecha": "2018-07-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200025265"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RUMBAR BURGAR-CAÑETE",
+    "id_sma": "23458",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -37.790359,
+    "lon": -73.388634,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23458",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-231-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "10-09-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4252",
+      "titular": "DELICIAS DEL MAR SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 28 de junio de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 57 dB(A), medición efectuadas en horario nocturno, en condición interna con ventana abierta y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-09-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100086466"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "notificación fallida Res. Ex. N°2 rechaza PDC",
+       "tipo": "Otros",
+       "fecha": "2026-02-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092134"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Cañete. La más cercana es Balneario Curanilahue, a 35.4 km. Promedio del último año con norma de referencia: MP2,5 25.23 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Balneario Curanilahue.",
+  "estaciones": [
+   {
+    "nombre": "Balneario Curanilahue",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 35.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/832",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2013-10-14",
+      "ultimo_anio": "2013",
+      "promedio_ultimo_anio": 80.35,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-01-09",
+      "hasta": "2015-09-30",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 56.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.23,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 997 derechos de agua concedidos en Cañete, por 434.991,5 l/s en total (superficial y corriente: 432.848,6 l/s, superficial y detenida: 1.279,1 l/s, superficial: 483,8 l/s, subterránea: 380,0 l/s). Quienes más tienen: John Erwing Araneda Peña (400.019,8 l/s); Astrid Beatriz Diaz Astudillo (12.362,7 l/s); Empresa Electrica El Pinar Spa (5.443,0 l/s). Por uso: energia hidroeléctrica 414.329,2 l/s; riego 1.007,3 l/s; uso industrial 369,1 l/s.",
+  "agua": {
+   "derechos": 997,
+   "caudal_total_l_s": 434991.49,
+   "por_tipo_l_s": {
+    "No Consuntivo": 427279.71,
+    "Consuntivo": 7711.78
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 432848.56,
+    "Superficial y Detenida": 1279.1,
+    "Superficial": 483.84,
+    "Subterranea": 379.99
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 414329.15,
+    "sin informar": 18937.36,
+    "Riego": 1007.31,
+    "Uso Industrial": 369.07,
+    "Bebida/Uso Domestico/Saneamiento": 291.68,
+    "Otros Usos": 56.92
+   },
+   "titulares_l_s": [
+    {
+     "titular": "JOHN ERWING ARANEDA PEÑA",
+     "caudal_l_s": 400019.8
+    },
+    {
+     "titular": "ASTRID BEATRIZ DIAZ ASTUDILLO",
+     "caudal_l_s": 12362.71
+    },
+    {
+     "titular": "EMPRESA ELECTRICA EL PINAR SPA",
+     "caudal_l_s": 5443.0
+    },
+    {
+     "titular": "HIDROELECTRICA CUYUCUPIL SPA.",
+     "caudal_l_s": 5408.3
+    },
+    {
+     "titular": "JOHN  ERWING ARANEDA PEÑA",
+     "caudal_l_s": 1667.31
+    },
+    {
+     "titular": "FORESTAL PEHUEN LTDA.",
+     "caudal_l_s": 1500.0
+    },
+    {
+     "titular": "VJEKOSLAV RAFAELI BAKULIC",
+     "caudal_l_s": 800.0
+    },
+    {
+     "titular": "JOSE  LEONARDO PIZARRO BLANCAIRE",
+     "caudal_l_s": 800.0
+    }
+   ],
+   "sin_caudal_convertible": 4,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

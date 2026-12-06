@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "pemuco",
+  "caja": [
+   -72.2923,
+   -37.1058,
+   -72.0081,
+   -36.8267
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.286473,
+     -37.0729402
+    ]
+   },
+   "properties": {
+    "id": "dga:08000001",
+    "red": "DGA",
+    "cod_bna": "08000001",
+    "nombre": "Apr El Progreso",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabrero",
+    "vigente": true,
+    "desde": "2018-08-31",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.0729402,
+    "lon": -72.286473,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.1265058,
+     -37.10161008
+    ]
+   },
+   "properties": {
+    "id": "dga:08124002",
+    "red": "DGA",
+    "cod_bna": "08124002",
+    "nombre": "Rio Itata En Trilaleo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.10161008,
+    "lon": -72.1265058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.04631402,
+     -36.8755406
+    ]
+   },
+   "properties": {
+    "id": "dga:08131004",
+    "red": "DGA",
+    "cod_bna": "08131004",
+    "nombre": "Apr Las Quilas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-30",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.8755406,
+    "lon": -72.04631402,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09289751,
+     -36.88083544
+    ]
+   },
+   "properties": {
+    "id": "dga:08131005",
+    "red": "DGA",
+    "cod_bna": "08131005",
+    "nombre": "Apr Pueblo Seco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.88083544,
+    "lon": -72.09289751,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.10112482,
+     -36.84065658
+    ]
+   },
+   "properties": {
+    "id": "dga:08133006",
+    "red": "DGA",
+    "cod_bna": "08133006",
+    "nombre": "Apr Quiriquina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.84065658,
+    "lon": -72.10112482,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

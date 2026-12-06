@@ -1,0 +1,110 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Taltal",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "103103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.48121,
+     -25.40817
+    ]
+   },
+   "properties": {
+    "codigo": "103103",
+    "nombre": "Hospital 21 de Mayo (Taltal)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "O'Higgins 450",
+    "comuna": "Taltal",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200950",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.622205,
+     -26.253258
+    ]
+   },
+   "properties": {
+    "codigo": "200950",
+    "nombre": "SUR Diego de Almagro",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Cobresal 2508",
+    "comuna": "Diego de Almagro",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.46516,
+     -25.00953
+    ]
+   },
+   "properties": {
+    "codigo": "103413",
+    "nombre": "Posta de Salud Rural Paposo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Paposo",
+    "comuna": "Taltal",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.631229,
+     -26.244865
+    ]
+   },
+   "properties": {
+    "codigo": "104200",
+    "nombre": "Clínica San Lorenzo",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales",
+    "comuna": "Diego de Almagro",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

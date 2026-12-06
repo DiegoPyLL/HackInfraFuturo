@@ -1,0 +1,200 @@
+{
+ "lente": "isla-de-pascua",
+ "comuna": "Isla de Pascua",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 17,
+  "por_estado": {
+   "Aprobado": 8,
+   "No Admitido a Tramitación": 5,
+   "Desistido": 2,
+   "Caducado": 1,
+   "Rechazado": 1
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 7,
+  "ubicados_≈": 10
+ },
+ "sma": {
+  "unidades": 8,
+  "sancionatorios": 0,
+  "fiscalizaciones": 0,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -27.1531155,
+  -109.42596800000001
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Balneario Curanilahue",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 3555.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/832",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2013-10-14",
+      "ultimo_anio": "2013",
+      "promedio_ultimo_anio": 80.35,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-01-09",
+      "hasta": "2015-09-30",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 56.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.23,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 4800,
+  "hombres": 2351,
+  "mujeres": 2449,
+  "viviendas": 3111,
+  "viviendas_desocupadas": 747,
+  "hogares": 2069,
+  "personas_por_hogar": 2.3,
+  "mayores_de_65": 405,
+  "pct_mayores_de_65": 8.4
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 6,
+  "caudal_total_l_s": 13.4,
+  "por_tipo_l_s": {
+   "Consuntivo": 13.4
+  },
+  "por_naturaleza_l_s": {
+   "Subterranea": 13.4
+  },
+  "por_uso_l_s": {
+   "sin informar": 11.4,
+   "Bebida/Uso Domestico/Saneamiento": 2.0
+  },
+  "titulares_l_s": [
+   {
+    "titular": "AGRICOLA Y SERVICIOS ISLA DE PASCUA LTDA.",
+    "caudal_l_s": 11.4
+   },
+   {
+    "titular": "ALFONSO RAPU HAOA",
+    "caudal_l_s": 2.0
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 2688,
+  "totales": 2779,
+  "residenciales_hace_un_ano": 2017,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 33.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 29.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 22.7,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 8.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 3.3,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "WOM",
+    "pct_region": 1.5,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ }
+}

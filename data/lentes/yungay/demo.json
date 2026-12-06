@@ -1,0 +1,213 @@
+[
+ {
+  "pregunta": "Vivo en Yungay. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Yungay tiene 18.680 habitantes (Censo 2024). En Yungay el SEIA registra 106 proyectos desde 1993: 56 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 7. Lo que viene (en calificación): Parque Eólico Tulipanes (Parque Eolico Tulipanes SpA, EIA, US$ 625 millones); Parque Eólico Las Lilas (Parque Eólico Las Lilas SpA, DIA, US$ 510 millones).",
+  "en_calificacion": [
+   {
+    "id": "2167271570",
+    "nombre": "Parque Eólico Tulipanes",
+    "titular": "Parque Eolico Tulipanes SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 625.0,
+    "fecha_presentacion": "06/01/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167271570&modo=ficha"
+   },
+   {
+    "id": "2168195565",
+    "nombre": "Parque Eólico Las Lilas",
+    "titular": "Parque Eólico Las Lilas SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 510.0,
+    "fecha_presentacion": "10/04/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168195565&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 7,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 34 instalaciones en Yungay: 82 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Aserradero Roca - Yungay (D-051-2025, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Aserradero Roca - Yungay (D-051-2025, leve): «La obtención, con fecha 16 de octubre de 2023, de Nivel de Presión Sonora Corregido (NPC) de 65 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Aserradero Roca - Yungay",
+    "id_sma": "22792",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -37.147955,
+    "lon": -72.066735,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22792",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-051-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "28-02-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4035",
+      "titular": "SOCIEDAD ROCA LTDA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 16 de octubre de 2023, de Nivel de Presión Sonora Corregido (NPC) de 65 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-02-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100080724"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "notificacion interesado Res. N°2/ Aprueba PDC",
+       "tipo": "Otros",
+       "fecha": "2025-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200084433"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Yungay. La más cercana es Los Ángeles Oriente, a 46.4 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 46.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 247 derechos de agua concedidos en Yungay, por 641.819,4 l/s en total (superficial y corriente: 635.381,7 l/s, superficial: 5.304,3 l/s, subterránea: 1.133,4 l/s). Quienes más tienen: Gestion De Aguas Y Generacion S.A. (265.334,9 l/s); Electrica Puntilla S.A. (130.000,0 l/s); Catalan Y Cia Ltda (52.694,8 l/s). Por uso: energia hidroeléctrica 409.347,0 l/s; riego 956,1 l/s; uso industrial 650,0 l/s.",
+  "agua": {
+   "derechos": 247,
+   "caudal_total_l_s": 641819.37,
+   "por_tipo_l_s": {
+    "No Consuntivo": 634685.89,
+    "Consuntivo": 7133.48
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 635381.72,
+    "Superficial": 5304.26,
+    "Subterranea": 1133.39
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 409347.03,
+    "sin informar": 230307.31,
+    "Riego": 956.08,
+    "Uso Industrial": 650.0,
+    "Bebida/Uso Domestico/Saneamiento": 440.95,
+    "Otros Usos": 117.0,
+    "SilvoAgropecuario": 1.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "GESTION DE AGUAS Y GENERACION S.A.",
+     "caudal_l_s": 265334.9
+    },
+    {
+     "titular": "ELECTRICA PUNTILLA S.A.",
+     "caudal_l_s": 130000.0
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 52694.8
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A.",
+     "caudal_l_s": 47000.0
+    },
+    {
+     "titular": "ASESORIAS  E INVERSIONES AS LTDA.",
+     "caudal_l_s": 31749.3
+    },
+    {
+     "titular": "EXPLOENERGIAS LTDA.",
+     "caudal_l_s": 23803.7
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A., ENDESA",
+     "caudal_l_s": 23000.0
+    },
+    {
+     "titular": "HIDRO DAÑICALQUI SPA",
+     "caudal_l_s": 16257.7
+    }
+   ],
+   "sin_caudal_convertible": 5,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,300 @@
+[
+ {
+  "pregunta": "Vivo en San José de Maipo. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "San José de Maipo tiene 17.441 habitantes (Censo 2024). En San José de Maipo el SEIA registra 154 proyectos desde 1993: 58 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 2. Lo que viene (en calificación): Planta Paneles de Yeso y Ampliación Cantera Rubí (Knauf de Chile Limitada, EIA, US$ 102 millones); Continuidad Operacional Mina de Yeso Romeral y Planta de Procesamiento de Yeso San Gabriel (Sociedad Industrial Romeral SA, EIA, US$ 8 millones).",
+  "en_calificacion": [
+   {
+    "id": "2161701083",
+    "nombre": "Planta Paneles de Yeso y Ampliación Cantera Rubí",
+    "titular": "Knauf de Chile Limitada",
+    "presentacion": "EIA",
+    "inversion_mmusd": 102.0,
+    "fecha_presentacion": "04/04/2024",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161701083&modo=ficha"
+   },
+   {
+    "id": "2161970235",
+    "nombre": "Continuidad Operacional Mina de Yeso Romeral y Planta de Procesamiento de Yeso San Gabriel",
+    "titular": "Sociedad Industrial Romeral SA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 8.0,
+    "fecha_presentacion": "01/07/2024",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161970235&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 38 instalaciones en San José de Maipo: 81 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Central Hidroelectrica Guayacan - San Jose De Maipo (D-226-2021, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 grave); 1 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Central Hidroelectrica Guayacan - San Jose De Maipo (D-226-2021, grave, incumple la RCA 187/2009): «Incumplimiento de las acciones exigidas respecto de los impactos ocasionados sobre el lecho del río Maipo y de las medidas para asegurar la mantención del caudal ecológico ambiental, por cuanto: (i) El programa de monitoreo no está basado en perfiles batimétricos tomados en los puntos de control, previamente definidos…».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CENTRAL HIDROELECTRICA GUAYACAN - SAN JOSE DE MAIPO",
+    "id_sma": "3905",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -33.626673,
+    "lon": -70.354519,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3905",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 187-2009-XIII",
+      "id_seia": "2733527",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2733527"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "CENTRAL HIDROELÉCTRICA GUAYACÁN",
+      "id_seia": "2733527",
+      "estado": "Aprobado",
+      "titular": "ENERGIA COYANCO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2733527&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-226-2021",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "08-10-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2728",
+      "titular": "ENERGIA COYANCO S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de las acciones exigidas respecto de los impactos ocasionados sobre el lecho del río Maipo y de las medidas para asegurar la mantención del caudal ecológico ambiental, por cuanto: (i) El programa de monitoreo no está basado en perfiles batimétricos tomados en los puntos de control, previamente definidos por la Dirección de Obras Hidráulicas; y (ii) El método de monitoreo del caudal del río no cuenta con la aprobación previa de la DGA ni mide directamente el caudal en el canal y bocatoma, mediante sistema de telecomando automático, sino que éste se determina mediante una fórmula que considera el caudal turbinable, en base a los valores que entregan 2 estaciones fluviométricas de la DGA, ubicadas aguas abajo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "187/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2733527"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-10-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100047092"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Aprobación PDC",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2026-03-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000098979"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en San José de Maipo. La más cercana es Puente Alto, a 35.0 km. Promedio del último año con norma de referencia: NO₂ 18.88 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Puente Alto; MP10 61.02 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puente Alto; MP2,5 18.95 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puente Alto. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Puente Alto",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 35.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D27",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2022-03-28",
+      "ultimo_anio": "2022",
+      "promedio_ultimo_anio": 2.15,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.2,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.88,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.66,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.62,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.09,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 61.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 9
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.95,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 13
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 405 derechos de agua concedidos en San José de Maipo, por 75.500.620,4 l/s en total (superficial y corriente: 75.467.003,2 l/s, superficial: 29.040,0 l/s, superficial y detenida: 4.030,0 l/s, subterránea: 547,2 l/s). Quienes más tienen: Exploenergias Ltda. (36.513.425,0 l/s); Augusto Pedro Guillon Cuevas (26.682.660,2 l/s); Rp El Arroyo Energias Renovables S.A. (8.052.778,3 l/s). Por uso: energia hidroeléctrica 44.839.033,2 l/s; uso industrial 113.100,0 l/s; bebida/uso domestico/saneamiento 58.265,3 l/s.",
+  "agua": {
+   "derechos": 405,
+   "caudal_total_l_s": 75500620.37,
+   "por_tipo_l_s": {
+    "No Consuntivo": 75447145.38,
+    "Consuntivo": 53475.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 75467003.2,
+    "Superficial": 29039.97,
+    "Superficial y Detenida": 4030.0,
+    "Subterranea": 547.2
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 44839033.25,
+    "sin informar": 30449467.85,
+    "Uso Industrial": 113100.0,
+    "Bebida/Uso Domestico/Saneamiento": 58265.28,
+    "Otros Usos": 38134.72,
+    "Riego": 2606.27,
+    "Uso Medicinal": 13.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EXPLOENERGIAS LTDA.",
+     "caudal_l_s": 36513424.95
+    },
+    {
+     "titular": "AUGUSTO PEDRO GUILLON CUEVAS",
+     "caudal_l_s": 26682660.22
+    },
+    {
+     "titular": "RP EL ARROYO ENERGIAS RENOVABLES S.A.",
+     "caudal_l_s": 8052778.35
+    },
+    {
+     "titular": "EOLICA MONTE REDONDO S.A.",
+     "caudal_l_s": 3588461.8
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 200833.3
+    },
+    {
+     "titular": "ALTO MAIPO SPA",
+     "caudal_l_s": 85041.7
+    },
+    {
+     "titular": "AES GENER S.A.",
+     "caudal_l_s": 50202.15
+    },
+    {
+     "titular": "ENERGIA COYANCO S.A.",
+     "caudal_l_s": 42698.9
+    }
+   ],
+   "sin_caudal_convertible": 30,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

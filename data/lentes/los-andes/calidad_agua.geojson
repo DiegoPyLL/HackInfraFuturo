@@ -1,0 +1,935 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "los-andes",
+  "caja": [
+   -70.7204,
+   -33.0893,
+   -70.1489,
+   -32.725
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 30,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.15126703,
+     -32.8691826
+    ]
+   },
+   "properties": {
+    "id": "dga:05400001",
+    "red": "DGA",
+    "cod_bna": "05400001",
+    "nombre": "Rio Juncal Antes Rio Juncalillo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1971-01-10",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.8691826,
+    "lon": -70.15126703,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29598629,
+     -32.90829185
+    ]
+   },
+   "properties": {
+    "id": "dga:05401002",
+    "red": "DGA",
+    "cod_bna": "05401002",
+    "nombre": "Rio Juncal Ante Junta Rio Blanco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-04-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.90829185,
+    "lon": -70.29598629,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29889649,
+     -32.91280749
+    ]
+   },
+   "properties": {
+    "id": "dga:05402001",
+    "red": "DGA",
+    "cod_bna": "05402001",
+    "nombre": "Rio Blanco En Rio Blanco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": true,
+    "desde": "1966-05-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.91280749,
+    "lon": -70.29889649,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.26673155,
+     -32.93383754
+    ]
+   },
+   "properties": {
+    "id": "dga:05402003",
+    "red": "DGA",
+    "cod_bna": "05402003",
+    "nombre": "Rio Blanco En Saladillo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-04-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.93383754,
+    "lon": -70.26673155,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.30208029,
+     -32.90385403
+    ]
+   },
+   "properties": {
+    "id": "dga:05402004",
+    "red": "DGA",
+    "cod_bna": "05402004",
+    "nombre": "Rio Blanco Antes Rio Juncal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-08-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.90385403,
+    "lon": -70.30208029,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.2520928,
+     -32.98720043
+    ]
+   },
+   "properties": {
+    "id": "dga:05402005",
+    "red": "DGA",
+    "cod_bna": "05402005",
+    "nombre": "Rio Blanco Antes Tranque Relave (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-04-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.98720043,
+    "lon": -70.2520928,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.20208103,
+     -32.9871959
+    ]
+   },
+   "properties": {
+    "id": "dga:05402006",
+    "red": "DGA",
+    "cod_bna": "05402006",
+    "nombre": "Rio Los Leones En Entrada Tunel (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1979-05-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.9871959,
+    "lon": -70.20208103,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.26875548,
+     -32.92052216
+    ]
+   },
+   "properties": {
+    "id": "dga:05402007",
+    "red": "DGA",
+    "cod_bna": "05402007",
+    "nombre": "Estero Polvareda Antes Rio Blanco (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-08-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.92052216,
+    "lon": -70.26875548,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28672315,
+     -32.9280141
+    ]
+   },
+   "properties": {
+    "id": "dga:05402008",
+    "red": "DGA",
+    "cod_bna": "05402008",
+    "nombre": "Rio Blanco En Piscicultura (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1968-04-01",
+    "hasta": "2003-01-27",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.9280141,
+    "lon": -70.28672315,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.25208225,
+     -32.97053246
+    ]
+   },
+   "properties": {
+    "id": "dga:05402009",
+    "red": "DGA",
+    "cod_bna": "05402009",
+    "nombre": "Rio Blanco Despues Tranque Relave (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.97053246,
+    "lon": -70.25208225,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.25208225,
+     -32.97053246
+    ]
+   },
+   "properties": {
+    "id": "dga:05402010",
+    "red": "DGA",
+    "cod_bna": "05402010",
+    "nombre": "Rio Blanco Antes Rio Leones (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.97053246,
+    "lon": -70.25208225,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.25208225,
+     -32.97053246
+    ]
+   },
+   "properties": {
+    "id": "dga:05402011",
+    "red": "DGA",
+    "cod_bna": "05402011",
+    "nombre": "Rio Los Leones Antes Rio Blanco (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1970-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.97053246,
+    "lon": -70.25208225,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.27376581,
+     -32.97609467
+    ]
+   },
+   "properties": {
+    "id": "dga:05402013",
+    "red": "DGA",
+    "cod_bna": "05402013",
+    "nombre": "Rio Blanco En Central Hidroelectrica",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": true,
+    "desde": "2002-01-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.97609467,
+    "lon": -70.27376581,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.26284249,
+     -32.9755021
+    ]
+   },
+   "properties": {
+    "id": "dga:05402014",
+    "red": "DGA",
+    "cod_bna": "05402014",
+    "nombre": "Rio Blanco En B.T. Central Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "2003-05-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.9755021,
+    "lon": -70.26284249,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.42788174,
+     -32.86050414
+    ]
+   },
+   "properties": {
+    "id": "dga:05403003",
+    "red": "DGA",
+    "cod_bna": "05403003",
+    "nombre": "Rio Aconcagua En Los Quilos",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": false,
+    "desde": "1966-03-01",
+    "hasta": "2002-05-15",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.86050414,
+    "lon": -70.42788174,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.35210523,
+     -32.92052309
+    ]
+   },
+   "properties": {
+    "id": "dga:05403005",
+    "red": "DGA",
+    "cod_bna": "05403005",
+    "nombre": "Rio Riecillos Antes Rio Aconcagua (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Andes",
+    "vigente": false,
+    "desde": "1972-07-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.92052309,
+    "lon": -70.35210523,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.3554128,
+     -32.83857209
+    ]
+   },
+   "properties": {
+    "id": "dga:05404001",
+    "red": "DGA",
+    "cod_bna": "05404001",
+    "nombre": "Canal Colorado En Bocatoma",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "1994-06-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.83857209,
+    "lon": -70.3554128,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.41202966,
+     -32.85689592
+    ]
+   },
+   "properties": {
+    "id": "dga:05404002",
+    "red": "DGA",
+    "cod_bna": "05404002",
+    "nombre": "Apr Rio Colorado",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "2015-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.85689592,
+    "lon": -70.41202966,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.41530445,
+     -32.85988945
+    ]
+   },
+   "properties": {
+    "id": "dga:05406001",
+    "red": "DGA",
+    "cod_bna": "05406001",
+    "nombre": "Rio Colorado En Colorado",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "1965-01-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.85988945,
+    "lon": -70.41530445,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.4114421,
+     -32.85893193
+    ]
+   },
+   "properties": {
+    "id": "dga:05406002",
+    "red": "DGA",
+    "cod_bna": "05406002",
+    "nombre": "Rio Colorado Antes Junta Rio Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": false,
+    "desde": "1968-04-01",
+    "hasta": "1955-06-01",
+    "subcuenca": "Aconcagua Alto",
+    "actualizado": "2022-07-01",
+    "lat": -32.85893193,
+    "lon": -70.4114421,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.44090557,
+     -32.85634117
+    ]
+   },
+   "properties": {
+    "id": "dga:05406003",
+    "red": "DGA",
+    "cod_bna": "05406003",
+    "nombre": "Rio Aconcagua Despues Rio Colorado (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": false,
+    "desde": "1989-03-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.85634117,
+    "lon": -70.44090557,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.5094312,
+     -32.85041915
+    ]
+   },
+   "properties": {
+    "id": "dga:05410002",
+    "red": "DGA",
+    "cod_bna": "05410002",
+    "nombre": "Rio Aconcagua En Chacabuquito",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "1966-05-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.85041915,
+    "lon": -70.5094312,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.5854272,
+     -32.82052758
+    ]
+   },
+   "properties": {
+    "id": "dga:05410004",
+    "red": "DGA",
+    "cod_bna": "05410004",
+    "nombre": "Rio Aconcagua En Los Andes (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": false,
+    "desde": "1969-03-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.82052758,
+    "lon": -70.5854272,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.54345129,
+     -32.92059727
+    ]
+   },
+   "properties": {
+    "id": "dga:05411001",
+    "red": "DGA",
+    "cod_bna": "05411001",
+    "nombre": "Estero Pocuro En El Sifon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calle Larga",
+    "vigente": true,
+    "desde": "1968-09-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.92059727,
+    "lon": -70.54345129,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.58543749,
+     -32.88717902
+    ]
+   },
+   "properties": {
+    "id": "dga:05411003",
+    "red": "DGA",
+    "cod_bna": "05411003",
+    "nombre": "Estero Pocuro En Asentamiento Cristo Redentor",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calle Larga",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.88717902,
+    "lon": -70.58543749,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.58898058,
+     -32.87966622
+    ]
+   },
+   "properties": {
+    "id": "dga:05411004",
+    "red": "DGA",
+    "cod_bna": "05411004",
+    "nombre": "Apr El Pimiento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calle Larga",
+    "vigente": true,
+    "desde": "2015-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.87966622,
+    "lon": -70.58898058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.6354397,
+     -32.73718734
+    ]
+   },
+   "properties": {
+    "id": "dga:05415003",
+    "red": "DGA",
+    "cod_bna": "05415003",
+    "nombre": "Estero San Francisco Antes Estero Jahuel",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santa María",
+    "vigente": false,
+    "desde": "1980-08-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.73718734,
+    "lon": -70.6354397,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.55671944,
+     -32.76746668
+    ]
+   },
+   "properties": {
+    "id": "dga:05415010",
+    "red": "DGA",
+    "cod_bna": "05415010",
+    "nombre": "Apr Higueral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "2015-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.76746668,
+    "lon": -70.55671944,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.68464949,
+     -33.02377065
+    ]
+   },
+   "properties": {
+    "id": "dga:05731007",
+    "red": "DGA",
+    "cod_bna": "05731007",
+    "nombre": "Apr Chacabuco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-06",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.02377065,
+    "lon": -70.68464949,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71743046,
+     -33.07285415
+    ]
+   },
+   "properties": {
+    "id": "dga:05731009",
+    "red": "DGA",
+    "cod_bna": "05731009",
+    "nombre": "Apr El Colorado",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-06",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.07285415,
+    "lon": -70.71743046,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

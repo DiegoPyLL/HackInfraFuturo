@@ -1,0 +1,111 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Timaukel",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "126102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.35838,
+     -53.29816
+    ]
+   },
+   "properties": {
+    "codigo": "126102",
+    "nombre": "Hospital Dr. Marco Antonio Chamorro (Porvenir)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Carlos Wood 480",
+    "comuna": "Porvenir",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126801",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.938015,
+     -53.174898
+    ]
+   },
+   "properties": {
+    "codigo": "126801",
+    "nombre": "SAR Dr. Juan Damianovic",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Zenteno 2850",
+    "comuna": "Punta Arenas",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.64585,
+     -53.64055
+    ]
+   },
+   "properties": {
+    "codigo": "126412",
+    "nombre": "Posta de Salud Rural Cameron",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Camerón",
+    "comuna": "Timaukel",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126225",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.896966,
+     -53.158399
+    ]
+   },
+   "properties": {
+    "codigo": "126225",
+    "nombre": "Clínica Croacia",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sarmiento 1053",
+    "comuna": "Punta Arenas",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

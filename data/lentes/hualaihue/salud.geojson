@@ -1,0 +1,547 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Hualaihué",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "124130",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.13317,
+     -41.76982
+    ]
+   },
+   "properties": {
+    "codigo": "124130",
+    "nombre": "Hospital de Calbuco",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Eulogio Goycolea 450",
+    "comuna": "Calbuco",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201443",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.295777,
+     -41.664237
+    ]
+   },
+   "properties": {
+    "codigo": "201443",
+    "nombre": "SUR COCHAMO - RIO PUELO",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "Santiago Bueras",
+    "comuna": "Cochamó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124420",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68656,
+     -42.02333
+    ]
+   },
+   "properties": {
+    "codigo": "124420",
+    "nombre": "Centro Comunitario de Salud Familiar Hualaihué",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Hualaihué Puerto",
+    "comuna": "Hualaihué",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124731",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78786,
+     -42.31861
+    ]
+   },
+   "properties": {
+    "codigo": "124731",
+    "nombre": "Centro Comunitario de Salud Familiar de Ayacara",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Ayacara",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2958,
+     -41.6641
+    ]
+   },
+   "properties": {
+    "codigo": "124412",
+    "nombre": "Centro de Salud Familiar Cochamó",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bueras",
+    "comuna": "Cochamó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124380",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.4689,
+     -41.96271
+    ]
+   },
+   "properties": {
+    "codigo": "124380",
+    "nombre": "Centro de Salud Familiar Río Negro Hornopirén",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales 25",
+    "comuna": "Hualaihué",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.80968,
+     -41.87667
+    ]
+   },
+   "properties": {
+    "codigo": "124417",
+    "nombre": "Posta de Salud Rural Aulén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Aulén",
+    "comuna": "Hualaihué",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124519",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.71769,
+     -42.40182
+    ]
+   },
+   "properties": {
+    "codigo": "124519",
+    "nombre": "Posta de Salud Rural Buill",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Buill",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124550",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.82447,
+     -42.56428
+    ]
+   },
+   "properties": {
+    "codigo": "124550",
+    "nombre": "Posta de Salud Rural Casa de Pesca",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Casa de Pesca",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.664982,
+     -41.627726
+    ]
+   },
+   "properties": {
+    "codigo": "124403",
+    "nombre": "Posta de Salud Rural Chaicas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Chaicas",
+    "comuna": "Puerto Montt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124533",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.831228,
+     -42.745111
+    ]
+   },
+   "properties": {
+    "codigo": "124533",
+    "nombre": "Posta de Salud Rural Chana",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Chana",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200082",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.799798,
+     -41.973619
+    ]
+   },
+   "properties": {
+    "codigo": "200082",
+    "nombre": "Posta de Salud Rural Chauchil",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Chauchil",
+    "comuna": "Hualaihué",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124530",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.81197,
+     -42.52119
+    ]
+   },
+   "properties": {
+    "codigo": "124530",
+    "nombre": "Posta de Salud Rural Chumeldén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Chumeldén",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72146,
+     -41.80106
+    ]
+   },
+   "properties": {
+    "codigo": "124419",
+    "nombre": "Posta de Salud Rural Contao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Contao",
+    "comuna": "Hualaihué",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124548",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.73722,
+     -42.24919
+    ]
+   },
+   "properties": {
+    "codigo": "124548",
+    "nombre": "Posta de Salud Rural Hueque",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Hueque",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124555",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48408,
+     -41.72217
+    ]
+   },
+   "properties": {
+    "codigo": "124555",
+    "nombre": "Posta de Salud Rural Llaguepe",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Cochamó",
+    "comuna": "Cochamó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.938716,
+     -41.871571
+    ]
+   },
+   "properties": {
+    "codigo": "124414",
+    "nombre": "Posta de Salud Rural Llanada Grande",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector de Llanada Grande",
+    "comuna": "Cochamó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124459",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.93758,
+     -41.67792
+    ]
+   },
+   "properties": {
+    "codigo": "124459",
+    "nombre": "Posta de Salud Rural Quetrulauquén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quetrulauquén",
+    "comuna": "Calbuco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124552",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90345,
+     -41.87726
+    ]
+   },
+   "properties": {
+    "codigo": "124552",
+    "nombre": "Posta de Salud Rural Queullín",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Queullín",
+    "comuna": "Calbuco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124418",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.84755,
+     -41.92205
+    ]
+   },
+   "properties": {
+    "codigo": "124418",
+    "nombre": "Posta de Salud Rural Rolecha",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Rolecha",
+    "comuna": "Hualaihué",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.428896,
+     -41.672807
+    ]
+   },
+   "properties": {
+    "codigo": "124413",
+    "nombre": "Posta de Salud Rural Sotomó",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector de Sotomó",
+    "comuna": "Cochamó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124520",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96194,
+     -42.74491
+    ]
+   },
+   "properties": {
+    "codigo": "124520",
+    "nombre": "Posta de Salud Rural Talcán",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Talcán",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124260",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90296,
+     -41.48308
+    ]
+   },
+   "properties": {
+    "codigo": "124260",
+    "nombre": "Clínica Andes Salud Puerto Montt",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bellavista 123",
+    "comuna": "Puerto Montt",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

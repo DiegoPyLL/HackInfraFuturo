@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "santa-juana",
+  "caja": [
+   -73.0886,
+   -37.34,
+   -72.7465,
+   -37.0385
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.81329234,
+     -37.20337936
+    ]
+   },
+   "properties": {
+    "id": "dga:08390000",
+    "red": "DGA",
+    "cod_bna": "08390000",
+    "nombre": "Rio Biobio Ante Junta Rio Gomero",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Rosendo",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20337936,
+    "lon": -72.81329234,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.9358116,
+     -37.1706099
+    ]
+   },
+   "properties": {
+    "id": "dga:08391001",
+    "red": "DGA",
+    "cod_bna": "08391001",
+    "nombre": "Rio Bio Bio En Santa Juana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santa Juana",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.1706099,
+    "lon": -72.9358116,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90329646,
+     -37.16413559
+    ]
+   },
+   "properties": {
+    "id": "dga:08391002",
+    "red": "DGA",
+    "cod_bna": "08391002",
+    "nombre": "Apr Talcamavida",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Hualqui",
+    "vigente": true,
+    "desde": "2018-08-06",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.16413559,
+    "lon": -72.90329646,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96144487,
+     -37.05267209
+    ]
+   },
+   "properties": {
+    "id": "dga:08392000",
+    "red": "DGA",
+    "cod_bna": "08392000",
+    "nombre": "Apr Quilacoya",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Hualqui",
+    "vigente": true,
+    "desde": "2018-08-06",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.05267209,
+    "lon": -72.96144487,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94965867,
+     -37.05565941
+    ]
+   },
+   "properties": {
+    "id": "dga:08392001",
+    "red": "DGA",
+    "cod_bna": "08392001",
+    "nombre": "Apr Unihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Hualqui",
+    "vigente": true,
+    "desde": "2018-08-06",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.05565941,
+    "lon": -72.94965867,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.00294044,
+     -37.19092163
+    ]
+   },
+   "properties": {
+    "id": "dga:08520001",
+    "red": "DGA",
+    "cod_bna": "08520001",
+    "nombre": "Apr Huallerehue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Santa Juana",
+    "vigente": true,
+    "desde": "2018-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Lia",
+    "actualizado": "2022-07-01",
+    "lat": -37.19092163,
+    "lon": -73.00294044,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

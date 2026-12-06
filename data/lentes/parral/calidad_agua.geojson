@@ -1,0 +1,695 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "parral",
+  "caja": [
+   -71.9592,
+   -36.3792,
+   -71.6005,
+   -35.9712
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 22,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.65376492,
+     -36.00502105
+    ]
+   },
+   "properties": {
+    "id": "dga:07118007",
+    "red": "DGA",
+    "cod_bna": "07118007",
+    "nombre": "Apr Los Cristales (Longavi)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Longaví",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -36.00502105,
+    "lon": -71.65376492,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.62420539,
+     -36.3767276
+    ]
+   },
+   "properties": {
+    "id": "dga:07330001",
+    "red": "DGA",
+    "cod_bna": "07330001",
+    "nombre": "Rio Perquilauquen En San Manuel",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Fabián",
+    "vigente": true,
+    "desde": "1963-10-01",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.3767276,
+    "lon": -71.62420539,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.69182106,
+     -36.25531114
+    ]
+   },
+   "properties": {
+    "id": "dga:07331005",
+    "red": "DGA",
+    "cod_bna": "07331005",
+    "nombre": "Apr Remulcao",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Parral",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.25531114,
+    "lon": -71.69182106,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.77130702,
+     -36.2081173
+    ]
+   },
+   "properties": {
+    "id": "dga:07332004",
+    "red": "DGA",
+    "cod_bna": "07332004",
+    "nombre": "Apr Villa Reina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Parral",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.2081173,
+    "lon": -71.77130702,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.86659663,
+     -36.08782846
+    ]
+   },
+   "properties": {
+    "id": "dga:07340004",
+    "red": "DGA",
+    "cod_bna": "07340004",
+    "nombre": "Apr Palma Rosa-La Florida",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Parral",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.08782846,
+    "lon": -71.86659663,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.72542575,
+     -36.18031358
+    ]
+   },
+   "properties": {
+    "id": "dga:07345002",
+    "red": "DGA",
+    "cod_bna": "07345002",
+    "nombre": "Apr El Carmen-Longavi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.18031358,
+    "lon": -71.72542575,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.73543081,
+     -36.15697705
+    ]
+   },
+   "properties": {
+    "id": "dga:07346000",
+    "red": "DGA",
+    "cod_bna": "07346000",
+    "nombre": "Apr Ajial",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.15697705,
+    "lon": -71.73543081,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.71043789,
+     -36.14701904
+    ]
+   },
+   "properties": {
+    "id": "dga:07346001",
+    "red": "DGA",
+    "cod_bna": "07346001",
+    "nombre": "Apr El Triunfo-Santa Cecilia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.14701904,
+    "lon": -71.71043789,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.72866096,
+     -36.02916999
+    ]
+   },
+   "properties": {
+    "id": "dga:07346002",
+    "red": "DGA",
+    "cod_bna": "07346002",
+    "nombre": "Apr Maitenes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -36.02916999,
+    "lon": -71.72866096,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.72932079,
+     -36.07975223
+    ]
+   },
+   "properties": {
+    "id": "dga:07346003",
+    "red": "DGA",
+    "cod_bna": "07346003",
+    "nombre": "Apr San Isidro-El Progreso",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.07975223,
+    "lon": -71.72932079,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.65542768,
+     -36.14030304
+    ]
+   },
+   "properties": {
+    "id": "dga:07346004",
+    "red": "DGA",
+    "cod_bna": "07346004",
+    "nombre": "Apr Santa Delfina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.14030304,
+    "lon": -71.65542768,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.70805183,
+     -36.1028299
+    ]
+   },
+   "properties": {
+    "id": "dga:07346005",
+    "red": "DGA",
+    "cod_bna": "07346005",
+    "nombre": "Apr Santa Ines",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.1028299,
+    "lon": -71.70805183,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.81826948,
+     -36.0578466
+    ]
+   },
+   "properties": {
+    "id": "dga:07346008",
+    "red": "DGA",
+    "cod_bna": "07346008",
+    "nombre": "Apr San Nicolas (Retiro)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2018-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.0578466,
+    "lon": -71.81826948,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.75347424,
+     -36.1126631
+    ]
+   },
+   "properties": {
+    "id": "dga:07346009",
+    "red": "DGA",
+    "cod_bna": "07346009",
+    "nombre": "Apr Santa Isabel Los Robles",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "2018-11-21",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.1126631,
+    "lon": -71.75347424,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.72503978,
+     -36.00393558
+    ]
+   },
+   "properties": {
+    "id": "dga:07351001",
+    "red": "DGA",
+    "cod_bna": "07351001",
+    "nombre": "Rio Longavi En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Retiro",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -36.00393558,
+    "lon": -71.72503978,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.67404572,
+     -36.0405767
+    ]
+   },
+   "properties": {
+    "id": "dga:07351003",
+    "red": "DGA",
+    "cod_bna": "07351003",
+    "nombre": "Apr Las Mercedes-Paihuen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Longaví",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -36.0405767,
+    "lon": -71.67404572,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.60362597,
+     -36.0275716
+    ]
+   },
+   "properties": {
+    "id": "dga:07352008",
+    "red": "DGA",
+    "cod_bna": "07352008",
+    "nombre": "Apr La Tercera-Chalet Quemado",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Longaví",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -36.0275716,
+    "lon": -71.60362597,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.77425027,
+     -36.36419656
+    ]
+   },
+   "properties": {
+    "id": "dga:08110011",
+    "red": "DGA",
+    "cod_bna": "08110011",
+    "nombre": "Apr Chacay",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ñiquén",
+    "vigente": true,
+    "desde": "2018-11-16",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.36419656,
+    "lon": -71.77425027,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.7642023,
+     -36.31482602
+    ]
+   },
+   "properties": {
+    "id": "dga:08110012",
+    "red": "DGA",
+    "cod_bna": "08110012",
+    "nombre": "Apr Colvindo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ñiquén",
+    "vigente": true,
+    "desde": "2018-11-16",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.31482602,
+    "lon": -71.7642023,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.82521539,
+     -36.28482095
+    ]
+   },
+   "properties": {
+    "id": "dga:08118005",
+    "red": "DGA",
+    "cod_bna": "08118005",
+    "nombre": "Pozo Ñiquen",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Ñiquén",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2021-03-01",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.28482095,
+    "lon": -71.82521539,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.77177933,
+     -36.34700451
+    ]
+   },
+   "properties": {
+    "id": "dga:08118006",
+    "red": "DGA",
+    "cod_bna": "08118006",
+    "nombre": "Pozo San Vicente En Sector Chacay",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Ñiquén",
+    "vigente": true,
+    "desde": "2002-01-01",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.34700451,
+    "lon": -71.77177933,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.90003448,
+     -36.28413681
+    ]
+   },
+   "properties": {
+    "id": "dga:08118014",
+    "red": "DGA",
+    "cod_bna": "08118014",
+    "nombre": "Apr San Jorge-San Roque",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ñiquén",
+    "vigente": true,
+    "desde": "2018-11-16",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.28413681,
+    "lon": -71.90003448,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

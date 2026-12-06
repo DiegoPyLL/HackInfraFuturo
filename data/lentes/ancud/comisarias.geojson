@@ -1,0 +1,170 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Ancud",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.82724,
+     -41.86538
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría Ancud",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Ancud",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.70652,
+     -41.745884
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carelmapu",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Maullín",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.525031,
+     -41.82955
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Chacao",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Ancud",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.722339,
+     -42.141444
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Chiloe (M.C)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Ancud",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46041,
+     -41.791281
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pargua",
+    "tipo_unidad": "Retén",
+    "comuna": "Calbuco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.473419,
+     -42.144052
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Quemchi",
+    "tipo_unidad": "Retén",
+    "comuna": "Quemchi",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.82091,
+     -41.87115
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Ancud",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Errázuriz 671, Ancud",
+    "unidades": [
+     "Brigada de Investigación Criminal Ancud"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": true
+   }
+  }
+ ]
+}

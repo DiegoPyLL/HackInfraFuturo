@@ -1,0 +1,382 @@
+[
+ {
+  "pregunta": "Vivo en Pelarco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Pelarco tiene 9.229 habitantes (Censo 2024). En Pelarco el SEIA registra 94 proyectos desde 1993: 39 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): Estudio de Impacto Ambiental Baipás Talca (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 371 millones); Parque Fotovoltaico El Retiro (Austriaenergy Chile Once SpA, DIA, US$ 272 millones); Proyecto Conjunto Habitacional Pelarco D.S. N°49 (Constructora Malpo SpA., DIA, US$ 15 millones).",
+  "en_calificacion": [
+   {
+    "id": "2163765634",
+    "nombre": "Estudio de Impacto Ambiental Baipás Talca",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 371.0,
+    "fecha_presentacion": "16/12/2024",
+    "tipologia_descripcion": "Autopistas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163765634&modo=ficha"
+   },
+   {
+    "id": "2166748862",
+    "nombre": "Parque Fotovoltaico El Retiro",
+    "titular": "Austriaenergy Chile Once SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 272.0,
+    "fecha_presentacion": "21/11/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166748862&modo=ficha"
+   },
+   {
+    "id": "2169789395",
+    "nombre": "Proyecto Conjunto Habitacional Pelarco D.S. N°49",
+    "titular": "Constructora Malpo SpA.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 15.3,
+    "fecha_presentacion": "14/10/2026",
+    "tipologia_descripcion": "Conjuntos habitacionales con una cantidad igual o superior a ochenta (80) viviendas o, tratándose de vivienda social, vivienda progresiva o infraestructura sanitaria, a ciento sesenta (160) viviendas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169789395&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 8 instalaciones en Pelarco: 55 fiscalizaciones y 2 procedimientos sancionatorios en 1 instalaciones. Terminados: 2 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 9 hechos (7 graves y 2 leves); 9 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Cerdos Pelarco (D-012-2016, grave, incumple la RCA 175/2013): «Estar disponiendo RILES de forma inadecuada, previo a la implementación de elementos esenciales para ello, como el sistema tecnificado de riego tipo californiano y los tensiómetros, provocando apozamiento de aguas tanto en Sitio 1 como en Sitio 2».\n• Cerdos Pelarco (F-072-2021, grave, incumple la RCA 175/2013): «Sistema de canales perimetrales implementados alrededor de área “Guanera” y cuadrantes de acopio 1 y 2 no permiten captar y recircular la totalidad de las aguas provenientes de las pilas de guano, imposibilitando la recirculación de los mismos y descargando hacia el Canal Maule».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CERDOS PELARCO",
+    "id_sma": "2428",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -35.37087464794349,
+    "lon": -71.30583435542479,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2428",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 54,
+    "rca": [
+     {
+      "descripcion": "RCA 455-2006-VII",
+      "id_seia": "1304585",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1304585"
+     },
+     {
+      "descripcion": "RCA 175-2013-VII",
+      "id_seia": "6827721",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Plantel de Cerdos Pelarco",
+      "id_seia": "1304585",
+      "estado": "Aprobado",
+      "titular": "Agrícola Chorombo S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1304585&modo=ficha"
+     },
+     {
+      "nombre": "Modificación y Regularización Proyecto Plantel de Cerdos Pelarco .",
+      "id_seia": "6827721",
+      "estado": "Aprobado",
+      "titular": "Agrícola Chorombo S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6827721&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-012-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "17-03-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1362",
+      "titular": "AGRICOLA CHOROMBO S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Estar disponiendo RILES de forma inadecuada, previo a la implementación de elementos esenciales para ello, como el sistema tecnificado de riego tipo californiano y los tensiómetros, provocando apozamiento de aguas tanto en Sitio 1 como en Sitio 2.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Transportar el guano y lodo seco en camiones no estancos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Acopiar lodo y guano seco en sectores no autorizados ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No recircular el agua utilizada para el lavado de camiones al sistema de tratamiento de purines, siendo en cambio conducida a una zanja, para luego ser dispuesta en un canal ciego, infiltrándola.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Mal manejo del guano y lodo, al acopiarlos sin formar pilas; sin cubrirlos con plástico los días de lluvia; y con falta de impermeabilización y cerco de la zona de acopio.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No realizar recirculación de aguas hacia el acopio de guano, al estar sobrepasada la zanja perimetral del sitio de acopio de guano, teniendo que derivar los líquidos hacia un canal e infiltrar.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No presentar información para el periodo de control de los meses entre marzo de 2013 y septiembre de 2015",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "455/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1304585"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-03-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012311"
+      },
+      "resolucion": {
+       "nombre": "RESOL 493 SMA 2018 Agrícola Chorombo S.A.",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-04-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700023177"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 493",
+       "tipo": "Otros",
+       "fecha": "2018-05-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200023178"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-072-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "02-07-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2628",
+      "titular": "AGRICOLA CHOROMBO S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No implementar techo y malla rachel en cuatro unidades del Sitio 1 y siete unidades del Sitio 2 del sistema de lombrifiltro.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "455/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1304585"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Sistema de canales perimetrales implementados alrededor de área “Guanera” y cuadrantes de acopio 1 y 2 no permiten captar y recircular la totalidad de las aguas provenientes de las pilas de guano, imposibilitando la recirculación de los mismos y descargando hacia el Canal Maule.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "175/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6827721"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100044853"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°1432 SMA 2023 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-08-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700064380"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 1432/2023",
+       "tipo": "Otros",
+       "fecha": "2023-09-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200083311"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Pelarco. La más cercana es U.C. Maule, a 15.7 km. Promedio del último año con norma de referencia: MP10 27.31 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en U.C. Maule; MP2,5 18.33 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en U.C. Maule. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "U.C. Maule",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 15.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/710",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 27.31,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.33,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 104 derechos de agua concedidos en Pelarco, por 26.807,3 l/s en total (superficial y corriente: 25.757,3 l/s, subterránea: 1.049,9 l/s). Quienes más tienen: Fisco De Chile (8.761,6 l/s); Fisco, Direccion De Obras Hidraulicas (5.300,0 l/s); Fisco Direccion De Obras Hidraulicas (3.338,7 l/s). Por uso: energia hidroeléctrica 8.761,6 l/s; riego 4.576,3 l/s; bebida/uso domestico/saneamiento 100,3 l/s.",
+  "agua": {
+   "derechos": 104,
+   "caudal_total_l_s": 26807.26,
+   "por_tipo_l_s": {
+    "Consuntivo": 18045.67,
+    "No Consuntivo": 8761.6
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 25757.35,
+    "Subterranea": 1049.91
+   },
+   "por_uso_l_s": {
+    "sin informar": 13331.87,
+    "Energia Hidroeléctrica": 8761.6,
+    "Riego": 4576.31,
+    "Bebida/Uso Domestico/Saneamiento": 100.26,
+    "Otros Usos": 32.73,
+    "SilvoAgropecuario": 4.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 8761.6
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 5300.0
+    },
+    {
+     "titular": "FISCO DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 3338.7
+    },
+    {
+     "titular": "ROSENDA DEL CARMEN CONTARDO CASTRO",
+     "caudal_l_s": 3100.0
+    },
+    {
+     "titular": "SOC.AGRICOLA HACIENDA ASTILLERO LTDA.",
+     "caudal_l_s": 3000.0
+    },
+    {
+     "titular": "VIÑA SAN PEDRO TARAPACA S.A.",
+     "caudal_l_s": 718.4
+    },
+    {
+     "titular": "SOCIEDAD CRESPO LIMITADA",
+     "caudal_l_s": 318.0
+    },
+    {
+     "titular": "AGRICOLA EL HUAPI",
+     "caudal_l_s": 280.0
+    }
+   ],
+   "sin_caudal_convertible": 4,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

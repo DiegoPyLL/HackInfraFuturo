@@ -1,0 +1,830 @@
+[
+ {
+  "pregunta": "Vivo en Cabildo. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Cabildo tiene 20.015 habitantes (Censo 2024). En Cabildo el SEIA registra 152 proyectos desde 1993: 68 aprobados y 4 en calificación hoy. En los últimos 5 años se aprobaron 6. Lo que viene (en calificación): Sistema de Captación, Desalación y Distribución de agua de mar, sector Huaquén, región de Valparaíso (GW La Ligua SpA, EIA, US$ 119 millones); Planta Fotovoltaica Cabildo (ENERGETICA SOLAR CABILDO SPA, DIA, US$ 10 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones); Estación de Transferencia de Residuos Sólidos Comuna de Cabildo (Ilustre Municipalidad de Cabildo, DIA, US$ 1 millones).",
+  "en_calificacion": [
+   {
+    "id": "2165802493",
+    "nombre": "Sistema de Captación, Desalación y Distribución de agua de mar, sector Huaquén, región de Valparaíso",
+    "titular": "GW La Ligua SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 118.9787,
+    "fecha_presentacion": "28/07/2025",
+    "tipologia_descripcion": "Emisarios submarinos",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165802493&modo=ficha"
+   },
+   {
+    "id": "2166748179",
+    "nombre": "Planta Fotovoltaica Cabildo",
+    "titular": "ENERGETICA SOLAR CABILDO SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 10.0,
+    "fecha_presentacion": "06/08/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166748179&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   },
+   {
+    "id": "2161679898",
+    "nombre": "Estación de Transferencia de Residuos Sólidos Comuna de Cabildo",
+    "titular": "Ilustre Municipalidad de Cabildo",
+    "presentacion": "DIA",
+    "inversion_mmusd": 1.4,
+    "fecha_presentacion": "20/05/2024",
+    "tipologia_descripcion": "Plantas de tratamiento y/o disposición de residuos sólidos de origen domiciliario, rellenos sanitarios y estaciones de transferencia y centros de acopio y clasificación que atiendan a una población igual o mayor a 5.000 habitantes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161679898&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 12 instalaciones en Cabildo: 10 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Mina Cerro Negro (D-038-2017, con un programa de cumplimiento en ejecución); Planta Cabildo Minera Las Cenizas (D-176-2025, en curso); Planta Cabilfrut (F-094-2022, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 21 hechos (1 gravísimo, 12 graves y 8 leves); 12 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Mina Cerro Negro (D-038-2017, gravísimo): «Modificaciones de consideración al proyecto sin evaluación ambiental, en relación a: - Construcción de pilas de lixiviación de dimensiones mayores a lo autorizado, y de tres pilas de lixiviación, así como de dos piscinas para el almacenamiento de soluciones que no han sido evaluadas ambientalmente, utilizando…».\n• Planta Cabildo Minera Las Cenizas (D-176-2025, grave, incumple la RCA 337/2007): «La piscina de aguas recuperadas de la planta de espesado presenta menores dimensiones, volumen total y efectivo respecto de lo contemplado en la evaluación ambiental, operando con una menor revancha que la establecida ambientalmente».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "MINA CERRO NEGRO",
+    "id_sma": "1850",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -32.58536,
+    "lon": -70.872167,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1850",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 594-2008-V",
+      "id_seia": "2313324",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2313324"
+     },
+     {
+      "descripcion": "RCA 505-2008-V",
+      "id_seia": "2422784",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2422784"
+     },
+     {
+      "descripcion": "RCA 645-2009-V",
+      "id_seia": "3190496",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3190496"
+     },
+     {
+      "descripcion": "RCA 463-2001-V",
+      "id_seia": "2729",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2729"
+     },
+     {
+      "descripcion": "RCA 249-2012-V",
+      "id_seia": "5484316",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5484316"
+     },
+     {
+      "descripcion": "RCA 8-2014-V",
+      "id_seia": "6991437",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6991437"
+     },
+     {
+      "descripcion": "RCA 40-2018-V",
+      "id_seia": "2137969123",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2137969123"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Normalización de la Operación de la Planta SX",
+      "id_seia": "2729",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2729&modo=ficha"
+     },
+     {
+      "nombre": "PROYECTO AMPLIACIÓN DE TRANQUES DE RELAVES Nº6",
+      "id_seia": "2313324",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2313324&modo=ficha"
+     },
+     {
+      "nombre": "PROYECTO REGULARIZACION BOTADERO DE RIPIOS",
+      "id_seia": "2422784",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2422784&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Expansion Rajo Medialuna - Chiringo",
+      "id_seia": "3190496",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3190496&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Disposición de Estériles Proyecto Medialuna-Chiringo",
+      "id_seia": "5484316",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5484316&modo=ficha"
+     },
+     {
+      "nombre": "Botadero de Ripios N° 2 Cerro Negro",
+      "id_seia": "6991437",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6991437&modo=ficha"
+     },
+     {
+      "nombre": "Peraltamiento Tranque de Relaves N°6",
+      "id_seia": "2137969123",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Negro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2137969123&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-038-2017",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "21-06-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1568",
+      "titular": "COMPAÑIA MINERA CERRO NEGRO S.A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "A1 No implementación de cordón de protección perimetral a la Planta SX con 60 pimientos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "463/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2729"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "A5 No realización de monitoreo de aguas superficiales durante los años 2014, 2015, 2016 y el primer trimestre de 2017..",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "463/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2729"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A2 Ejecución de la medida de reforestación asociada al Plan de Manejo de Obras Civiles se realizó en una superficie y densidad inferiores a lo establecido durante la evaluación ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "645/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3190496"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A3 No implementación de compromisos asociados al Plan de Manejo de Preservación, lo que se concreta en: - No reforestar en proporción 10:1. - Intervención del área de exclusión para preservación de formación vegetal que contiene la especie guayacán.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "645/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3190496"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A4 No implementación de los canales de contorno para desviar las aguas de las quebradas aledañas al rajo Medialuna Chiringo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "645/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3190496"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A6 Inadecuada implementación de pretiles en botaderos de estériles, lo que se observa en: - Pretil discontinuo en botadero de estériles N° 1 - No construcción de pretil de botadero de estériles N° 2.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "645/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3190496"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A7 No implementación de medidas de control de emisiones en el tranque de relaves N° 6, consistentes en: - Instalación de malla raschel - Instalación y operación de aspersores en los taludes del tranque - Reforestación del perímetro poniente con especie nativa.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2313324"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A9 No regularización del proyecto global de explotación minera Cerro Negro.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2313324"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "A8 Falta de implementación de las acciones asociadas al monitoreo de aguas subterráneas y al respectivo plan de contingencias, consistentes en: - No entrega de monitoreos trimestrales asociados al pozo “Lufi” para los meses de septiembre 2014, marzo 2015, y junio 2015. - No implementación de medidas ante la superación de los límites establecidos en la NCh 1333 para Hierro (Pozos Las Canchas y El Cuero), Manganeso (Pozos, El Cuero y Las Canchas), Sulfato (El Cuero y Las Canchas), y Vanadio (El Cuero y Las Canchas) en los pozos de monitoreo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "505/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2422784"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Modificaciones de consideración al proyecto sin evaluación ambiental, en relación a: - Construcción de pilas de lixiviación de dimensiones mayores a lo autorizado, y de tres pilas de lixiviación, así como de dos piscinas para el almacenamiento de soluciones que no han sido evaluadas ambientalmente, utilizando aproximadamente 5,9 hectáreas adicionales a lo autorizado. - Existencia de dos etapas de extracción y de una etapa de re extracción no autorizada en la Planta SX. - Altura del muro de tranque de relaves N° 6 excede en aproximadamente 2,5 metros el máximo autorizado, y su revancha es menor a 2 metros, que es lo mínimo autorizado. - Botadero de ripios N° 1 acumula aproximadamente 1.341.179 toneladas más de lo autorizado ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "C1 Inadecuada implementación de medida consistente en instalar señalética de prohibición de intervención en las áreas de exclusión para preservación de formaciones xerofíticas y en el área de exclusión de formaciones vegetales con presencia de Guayacán, que se constata en su implementación tardía y en la visibilidad obstruida de la señalética instalada.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "-",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-06-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100017778"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Compañía Minera Cerro Negro S.A. informa configuración de impedimento y solicita ampliación de plazo",
+       "tipo": "Otros",
+       "fecha": "2019-08-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200031017"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA CABILDO MINERA LAS CENIZAS",
+    "id_sma": "7872",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -32.460955,
+    "lon": -71.068819,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7872",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 5,
+    "rca": [
+     {
+      "descripcion": "RCA 274-2004-V",
+      "id_seia": "456985",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=456985"
+     },
+     {
+      "descripcion": "RCA 268-2004-V",
+      "id_seia": "457018",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=457018"
+     },
+     {
+      "descripcion": "RCA 199-2005-V",
+      "id_seia": "580146",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=580146"
+     },
+     {
+      "descripcion": "RCA 337-2007-V",
+      "id_seia": "1751213",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1751213"
+     },
+     {
+      "descripcion": "RCA 29-2013-V",
+      "id_seia": "7023812",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7023812"
+     },
+     {
+      "descripcion": "RCA 202305001187-2023-V",
+      "id_seia": "2155749878",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2155749878"
+     },
+     {
+      "descripcion": "RCA 202405001171-2024-V",
+      "id_seia": "2160640405",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2160640405"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Botadero Farellones II",
+      "id_seia": "456985",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=456985&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Botadero Las Guías II",
+      "id_seia": "457018",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=457018&modo=ficha"
+     },
+     {
+      "nombre": "PROYECTO DEPOSITACIÓN DE RELAVES ESPESADOS INTERIOR MINA CABILDO",
+      "id_seia": "580146",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=580146&modo=ficha"
+     },
+     {
+      "nombre": "Depósito de Pasta - Cabildo",
+      "id_seia": "1751213",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1751213&modo=ficha"
+     },
+     {
+      "nombre": "Mejoramiento Instalaciones Planta de Procesamiento de Minerales Cabildo",
+      "id_seia": "7023812",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7023812&modo=ficha"
+     },
+     {
+      "nombre": "Disposición de Relave en Pasta en Interior Mina",
+      "id_seia": "2155749878",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2155749878&modo=ficha"
+     },
+     {
+      "nombre": "Continuidad Operacional Mina Sauce",
+      "id_seia": "2160640405",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2160640405&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-176-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "15-07-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4194",
+      "titular": "MINERA LAS CENIZAS S.A",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La piscina de aguas recuperadas de la planta de espesado presenta menores dimensiones, volumen total y efectivo respecto de lo contemplado en la evaluación ambiental, operando con una menor revancha que la establecida ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "337/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1751213"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El manejo de las aguas captadas por las piscinas colectoras del sistema de manejo de aguas lluvias se efectúa en forma distinta a lo evaluado ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "337/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1751213"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Aplicación deficiente de medidas de prevención y manejo de contingencias, en el marco de las precipitaciones ocurridas en junio de 2024, al haberse constatado que:\na) Se efectuaron descargas de aguas contactadas hacia las Quebradas Los Maquis y Rincón del Chinchorro sin verificar el cumplimiento del D.S. N°90/2000;\nb) Falta de ejecución de tareas rutinarias de inspección y limpieza de las cámaras de inspección del sistema de drenaje, manteniéndose la cámara C-4 obstruida previo, durante y con posterioridad a la contingencia, y las cámaras C-1, C-2 y C-3 con posterioridad a dicho evento.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "337/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1751213"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento parcial de medidas provisionales pre-procedimentales ordenadas mediante la Resolución Exenta N°925/2024, de fecha 14 de junio de 2024, por lo siguientes hechos:\na) Retraso en la ejecución de las medidas de limpieza de los relaves depositados en los cursos de agua y sectores aledaños afectados por la contingencia;\nb) No haber realizado los monitoreos de la calidad de las aguas superficiales en la forma y dentro de los plazos ordenados.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No se inició la transmisión de datos dentro de plazo y no se han reportado todos los datos exigidos en la Resolución Exenta N°31/2022, “Instrucción general para la vigilancia ambiental del componente agua en relación a depósitos de relaves”.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-07-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100084945"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PDC Refundido",
+       "tipo": "Otros",
+       "fecha": "2025-12-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200090613"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA CABILFRUT",
+    "id_sma": "1684",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -32.41675,
+    "lon": -71.070945,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1684",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 500-2008-V",
+      "id_seia": "1600036",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1600036"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "TRATAMIENTO DEL EFLUENTE DE LAVADO DE LIMONES",
+      "id_seia": "1600036",
+      "estado": "Aprobado",
+      "titular": "Agricola y Comercial CABILFRUT S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1600036&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-094-2022",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "13-12-2022",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3142",
+      "titular": "AGRICOLA Y COMERCIAL CABILFRUT S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo Res. Ex. N° 275 SMA, de fecha 10 de febrero del año 2021, correspondiente a los meses de febrero de 2021 según se detalla en la Tabla N° 1.1 del Anexo N° 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo Res. Ex. N° 275 SMA, de fecha 10 de febrero del año 2021, para el parámetro caudal en el mes de marzo del año 2021 y pH en los meses de marzo y abril del año 2021, según se detalla en la Tabla N° 1.2 del Anexo N° 1 de la presente Resolución, correspondiente a su Programa de Monitoreo mensual asociado al D.S. N° 46/2002.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN:\nEl establecimiento industrial no reportó información asociada a los remuestreos de los parámetros aceites y grasas en el mes de julio y diciembre del año 2021; cobre en el mes de julio del año 2021; y, Nitrógeno Total Kjeldahl en el mes de julio del año 2021 conforme se detalla en la Tabla N° 1.3 del Anexo Nº 1 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 11 y del artículo 10 del D.S. N° 46/2002, para los parámetros:\n- Aceites y Grasas en los meses de marzo, abril, mayo, junio, julio, agosto, octubre, noviembre, diciembre del año 2021.\n- Cobre en los meses de julio y agosto del año 2021.\n- Manganeso en el mes de marzo del año 2021.\n- Nitrógeno Total Kjeldahl en los meses de marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre del año 2021.\n- pH en los meses de mayo, junio y septiembre del año 2021.\nEstas superaciones se detallan en la Tabla N° 1.4 del Anexo Nº 1 de esta Resolución; no configurándose los supuestos señalados en el artículo N° 25 del D.S. N° 46/2002.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en la Res. Ex. N° 275 SMA, de fecha 10 de febrero del año 2021, en los meses de marzo, abril, mayo, junio, julio, agosto y diciembre de 2021; según se detalla en la Tabla N° 1.5 del Anexo N° 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-12-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100056392"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Complemento PDC refundido",
+       "tipo": "Otros",
+       "fecha": "2026-11-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100252"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Cabildo. La más cercana es Puchuncaví, a 42.6 km. Promedio del último año con norma de referencia: SO₂ 4.94 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Puchuncaví; NO₂ 3.34 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Puchuncaví; MP10 38.37 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puchuncaví; MP2,5 14.44 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puchuncaví. Con lo que viene (4 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Puchuncaví",
+    "propietario": "Codelco División Ventanas- AESGENER.S.A",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 42.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/505",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1993-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.94,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-09-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.43,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "1986-05-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.34,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2010-01-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.97,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-09-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 9.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1993-01-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.37,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 14.44,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1645 derechos de agua concedidos en Cabildo, por 10.201,0 l/s en total (subterránea: 9.085,7 l/s, superficial y corriente: 1.093,7 l/s, superficial: 21,5 l/s). Quienes más tienen: Maria Mercedes Mandiola Fuenzalida (1.700,0 l/s); Direccion De Obras Hidraulicas Region De Valparaiso (331,6 l/s); Rebeca Cerda De Torres (313,0 l/s). Por uso: riego 3.621,3 l/s; energia hidroeléctrica 334,6 l/s; bebida/uso domestico/saneamiento 96,7 l/s. El agua de mar no requiere derechos de la DGA: en el SEIA hay 2 proyectos de desalación (0 aprobados); los más recientes: .",
+  "agua": {
+   "derechos": 1645,
+   "caudal_total_l_s": 10200.98,
+   "por_tipo_l_s": {
+    "Consuntivo": 9869.4,
+    "No Consuntivo": 331.58
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 9085.74,
+    "Superficial y Corriente": 1093.7,
+    "Superficial": 21.54
+   },
+   "por_uso_l_s": {
+    "sin informar": 5998.9,
+    "Riego": 3621.33,
+    "Energia Hidroeléctrica": 334.58,
+    "Otros Usos": 104.25,
+    "Bebida/Uso Domestico/Saneamiento": 96.7,
+    "SilvoAgropecuario": 45.22
+   },
+   "titulares_l_s": [
+    {
+     "titular": "MARIA MERCEDES MANDIOLA FUENZALIDA",
+     "caudal_l_s": 1700.0
+    },
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS REGION DE VALPARAISO",
+     "caudal_l_s": 331.58
+    },
+    {
+     "titular": "REBECA CERDA DE TORRES",
+     "caudal_l_s": 313.0
+    },
+    {
+     "titular": "COMPAÑIA AGRICOLA Y MINERA LOS ANGELES S.A.",
+     "caudal_l_s": 312.54
+    },
+    {
+     "titular": "RESERVA FISCO",
+     "caudal_l_s": 300.0
+    },
+    {
+     "titular": "ESVAL S.A.",
+     "caudal_l_s": 290.6
+    },
+    {
+     "titular": "JUAN WENKE WILLIAMS",
+     "caudal_l_s": 226.0
+    },
+    {
+     "titular": "AGRICOLA SAN JUAN LIMITADA",
+     "caudal_l_s": 168.5
+    }
+   ],
+   "sin_caudal_convertible": 37,
+   "desaladoras_seia": [
+    {
+     "id": "2165489911",
+     "nombre": "Sistema de Captación, Desalación y Distribución de agua de mar, sector Huaquén, región de Valparaíso",
+     "titular": "GW La Ligua SpA",
+     "estado": "Desistido",
+     "fecha_presentacion": "04/07/2025",
+     "inversion_mmusd": 118.9787,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165489911&modo=ficha"
+    },
+    {
+     "id": "2165802493",
+     "nombre": "Sistema de Captación, Desalación y Distribución de agua de mar, sector Huaquén, región de Valparaíso",
+     "titular": "GW La Ligua SpA",
+     "estado": "En Calificación",
+     "fecha_presentacion": "28/07/2025",
+     "inversion_mmusd": 118.9787,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165802493&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

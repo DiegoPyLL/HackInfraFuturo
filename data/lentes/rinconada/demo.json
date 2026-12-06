@@ -1,0 +1,235 @@
+[
+ {
+  "pregunta": "Vivo en Rinconada. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Rinconada tiene 11.855 habitantes (Censo 2024). En Rinconada el SEIA registra 133 proyectos desde 1993: 54 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 3.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 9 instalaciones en Rinconada: 2 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Terraza De Mandy (D-175-2026, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Terraza De Mandy (D-175-2026, leve): «La obtención, con fecha 06 de septiembre de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 48 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona II».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "TERRAZA DE MANDY",
+    "id_sma": "24496",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -32.846731,
+    "lon": -70.685858,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24496",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-175-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "20-08-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4604",
+      "titular": "COMERCIAL MANDY RESTOBAR SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 06 de septiembre de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 48 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-08-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100097588"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos respuesta a requerimiento de información",
+       "tipo": "Otros",
+       "fecha": "2026-09-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098914"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Rinconada. La más cercana es Los Andes, a 10.0 km. Promedio del último año con norma de referencia: NO₂ 7.02 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Los Andes.",
+  "estaciones": [
+   {
+    "nombre": "Los Andes",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 10.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/532",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.28,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.02,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2017-06-17",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2010-11-06",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 52.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-08-01",
+      "hasta": "2009-01-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 23.32,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 71 derechos de agua concedidos en Rinconada, por 2.198,9 l/s en total (subterránea: 2.086,3 l/s, superficial y corriente: 112,6 l/s). Quienes más tienen: Fernando Emilio Porcile Valenzuela (290,0 l/s); Agricola Maria Rossana Cruz S.A. (144,0 l/s); Maria Eugenia Martinez Balut (110,0 l/s). Por uso: riego 1.624,6 l/s; bebida/uso domestico/saneamiento 7,3 l/s.",
+  "agua": {
+   "derechos": 71,
+   "caudal_total_l_s": 2198.87,
+   "por_tipo_l_s": {
+    "Consuntivo": 2198.87
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 2086.3,
+    "Superficial y Corriente": 112.57
+   },
+   "por_uso_l_s": {
+    "Riego": 1624.63,
+    "sin informar": 387.14,
+    "Otros Usos": 179.8,
+    "Bebida/Uso Domestico/Saneamiento": 7.3
+   },
+   "titulares_l_s": [
+    {
+     "titular": "FERNANDO EMILIO PORCILE VALENZUELA",
+     "caudal_l_s": 290.0
+    },
+    {
+     "titular": "AGRICOLA MARIA ROSSANA CRUZ S.A.",
+     "caudal_l_s": 144.0
+    },
+    {
+     "titular": "MARIA EUGENIA MARTINEZ BALUT",
+     "caudal_l_s": 110.0
+    },
+    {
+     "titular": "INMOBILIARIA LA QUIMERA III LIMITADA",
+     "caudal_l_s": 105.0
+    },
+    {
+     "titular": "ESVAL S.A.",
+     "caudal_l_s": 100.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA LAS BANDURRIAS LTDA.",
+     "caudal_l_s": 100.0
+    },
+    {
+     "titular": "RAIMUNDO BENITO PORFIRI ROMAGNOLI",
+     "caudal_l_s": 99.0
+    },
+    {
+     "titular": "AGRICOLA LOS ALPES SPA.",
+     "caudal_l_s": 84.0
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

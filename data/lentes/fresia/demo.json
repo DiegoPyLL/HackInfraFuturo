@@ -1,0 +1,285 @@
+[
+ {
+  "pregunta": "Vivo en Fresia. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Fresia tiene 12.320 habitantes (Censo 2024). En Fresia el SEIA registra 22 proyectos desde 1993: 11 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 9 instalaciones en Fresia: 63 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 4 hechos (1 grave y 3 leves); 4 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Piscicultura Esperanza (F-032-2016, grave, incumple la RCA 333/2008): «El sistema de tratamiento de RILes de la Piscicultura no opera conforme fue evaluado, lo que se evidencia en que».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PISCICULTURA ESPERANZA",
+    "id_sma": "2486",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -41.096996749999995,
+    "lon": -73.70888099999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2486",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 60,
+    "rca": [
+     {
+      "descripcion": "RCA 202-2004-X",
+      "id_seia": "192936",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=192936"
+     },
+     {
+      "descripcion": "RCA 564-2005-X",
+      "id_seia": "849394",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=849394"
+     },
+     {
+      "descripcion": "RCA 333-2008-X",
+      "id_seia": "2167640",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2167640"
+     },
+     {
+      "descripcion": "RCA 326-2010-X",
+      "id_seia": "4211540",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4211540"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura Esperanza, Cultivos Marinos Chiloé, (N° de Sol. 201101104)",
+      "id_seia": "192936",
+      "estado": "Aprobado",
+      "titular": "Cermaq Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=192936&modo=ficha"
+     },
+     {
+      "nombre": "Atraviesos en El Rio Esperanza",
+      "id_seia": "849394",
+      "estado": "Aprobado",
+      "titular": "Cermaq Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=849394&modo=ficha"
+     },
+     {
+      "nombre": "REGULARIZACION AMPLIACION PISCICULTURA ESPERANZA",
+      "id_seia": "2167640",
+      "estado": "Aprobado",
+      "titular": "Cermaq Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167640&modo=ficha"
+     },
+     {
+      "nombre": "Implementación de Sistema de Ensilaje de Mortalidad, Piscicultura Esperanza, Cultivos Marinos Chiloé S.A.",
+      "id_seia": "4211540",
+      "estado": "Aprobado",
+      "titular": "Cermaq Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4211540&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-032-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "16-09-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1426",
+      "titular": "CERMAQ CHILE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El sistema de tratamiento de RILes de la Piscicultura no opera conforme fue evaluado, lo que se evidencia en que:\na) Uno de los cuatro filtros rotatorios no se encuentra operativo.\nb) El filtro de prensa no se encuentra operativo",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "333/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2167640"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El manejo de Residuos Peligrosos no se realiza conforme lo establece el D.S. Nº 148/2003, Ministerio de Salud, Reglamento Sanitario sobre Manejo de residuos peligrosos, lo que se evidencia en:\na) Presencia de tambores sin rotulación en la bodega de residuos peligrosos\nb) El pretil de contención de derrames de la bodega de Residuos Peligrosos se encuentra saturado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "333/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2167640"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La operación y mantención de sistema de tratamiento de RILes del Sistema de ensilaje no se realiza conforme a sus indicaciones técnicas",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "326/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4211540"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No contar con la tramitación sectorial del Permiso Ambiental Sectorial 90, 91, 93 y 101 del D.S. Nº 95/2001 del Ministerio Secretaría General de la Presidencia, Reglamento del Sistema de Evaluación de Impacto Ambiental",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "202/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=192936"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-09-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100014181"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 1418/2020",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2020-08-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700046021"
+      },
+      "ultimo_documento": {
+       "nombre": "Res Ex 1418/2020",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2020-08-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700046021"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Fresia. La más cercana es Puerto Varas, a 42.4 km. Promedio del último año con norma de referencia: MP10 36.48 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puerto Varas; MP2,5 31.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puerto Varas.",
+  "estaciones": [
+   {
+    "nombre": "Puerto Varas",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 42.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A09",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-02-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.48,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 14
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2020-05-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 60
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 659 derechos de agua concedidos en Fresia, por 32.008,8 l/s en total (superficial y corriente: 30.852,3 l/s, subterránea: 981,0 l/s, superficial: 142,5 l/s, superficial y detenida: 25,0 l/s, sin informar: 8,0 l/s). Quienes más tienen: Pedro Alejandro Poklepovic Braun (8.603,2 l/s); Maria Cecilia Puschmann Gonzalez (3.137,6 l/s); Cermaq Chile S.A. (3.112,0 l/s). Por uso: energia hidroeléctrica 11.246,9 l/s; piscicultura 6.366,2 l/s; bebida/uso domestico/saneamiento 4.607,2 l/s.",
+  "agua": {
+   "derechos": 659,
+   "caudal_total_l_s": 32008.8,
+   "por_tipo_l_s": {
+    "No Consuntivo": 26315.0,
+    "Consuntivo": 5693.8
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 30852.29,
+    "Subterranea": 981.01,
+    "Superficial": 142.5,
+    "Superficial y Detenida": 25.0,
+    "sin informar": 8.0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 11246.92,
+    "Piscicultura": 6366.25,
+    "sin informar": 5929.6,
+    "Bebida/Uso Domestico/Saneamiento": 4607.2,
+    "Riego": 1977.15,
+    "Uso Industrial": 1200.0,
+    "Otros Usos": 681.68
+   },
+   "titulares_l_s": [
+    {
+     "titular": "PEDRO ALEJANDRO POKLEPOVIC BRAUN",
+     "caudal_l_s": 8603.25
+    },
+    {
+     "titular": "MARIA CECILIA PUSCHMANN GONZALEZ",
+     "caudal_l_s": 3137.58
+    },
+    {
+     "titular": "CERMAQ CHILE S.A.",
+     "caudal_l_s": 3112.0
+    },
+    {
+     "titular": "HECTOR BORIS CONTRERAS DEL RIO",
+     "caudal_l_s": 1902.5
+    },
+    {
+     "titular": "ANGEL LAGOMARSINO SCHAFFINO",
+     "caudal_l_s": 1800.0
+    },
+    {
+     "titular": "EDITH  ALICIA SCHWERTER BIRKE",
+     "caudal_l_s": 1250.0
+    },
+    {
+     "titular": "AQUACHILE SPA",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "PEDRO ALEJANDRO SANTIAGO POKLEPOVIC BRAUN",
+     "caudal_l_s": 839.33
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,182 @@
+{
+ "comuna": "Curaco de Vélez",
+ "region_sinca": "X",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Mirasol",
+   "en_comuna": false,
+   "key": "A07",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -41.479529,
+   "lon_utm": -72.968828,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A07",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2013-06-05",
+     "ultimo_dato": "2015-05-07",
+     "registros": {
+      "preliminar": 664
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 188,
+       "promedio": 42.21,
+       "max_diario": 182.45,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 350,
+       "promedio": 31.27,
+       "max_diario": 181.54,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 126,
+       "promedio": 38.18,
+       "max_diario": 179.22,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2013-06-05",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 760,
+      "validado": 3716,
+      "no validado": 69
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 188,
+       "promedio": 40.06,
+       "max_diario": 176.9,
+       "dias_sobre_norma_diaria": 51,
+       "sobre_norma_anual": true
+      },
+      "2014": {
+       "dias": 350,
+       "promedio": 28.76,
+       "max_diario": 178.81,
+       "dias_sobre_norma_diaria": 58,
+       "sobre_norma_anual": true
+      },
+      "2015": {
+       "dias": 126,
+       "promedio": 30.88,
+       "max_diario": 154.48,
+       "dias_sobre_norma_diaria": 22,
+       "sobre_norma_anual": true
+      },
+      "2016": {
+       "dias": 318,
+       "promedio": 26.73,
+       "max_diario": 157.39,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 365,
+       "promedio": 30.15,
+       "max_diario": 294.0,
+       "dias_sobre_norma_diaria": 52,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 363,
+       "promedio": 22.96,
+       "max_diario": 233.0,
+       "dias_sobre_norma_diaria": 38,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 357,
+       "promedio": 28.24,
+       "max_diario": 197.0,
+       "dias_sobre_norma_diaria": 43,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 28.02,
+       "max_diario": 208.0,
+       "dias_sobre_norma_diaria": 50,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 362,
+       "promedio": 23.99,
+       "max_diario": 222.0,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 28.38,
+       "max_diario": 241.0,
+       "dias_sobre_norma_diaria": 56,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 358,
+       "promedio": 19.9,
+       "max_diario": 122.0,
+       "dias_sobre_norma_diaria": 32,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 20.04,
+       "max_diario": 139.0,
+       "dias_sobre_norma_diaria": 40,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 353,
+       "promedio": 18.12,
+       "max_diario": 139.0,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 319,
+       "promedio": 19.21,
+       "max_diario": 160.0,
+       "dias_sobre_norma_diaria": 29,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -41.479529,
+   "lon": -72.968828,
+   "certeza": "✔",
+   "distancia_km": 118.7
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

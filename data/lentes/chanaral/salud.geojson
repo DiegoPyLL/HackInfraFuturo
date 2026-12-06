@@ -1,0 +1,179 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Chañaral",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "104102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.05233,
+     -26.39246
+    ]
+   },
+   "properties": {
+    "codigo": "104102",
+    "nombre": "Hospital Dr. Florencio Vargas (Diego de Almagro)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Juan Martínez 2200",
+    "comuna": "Diego de Almagro",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.61731,
+     -26.34715
+    ]
+   },
+   "properties": {
+    "codigo": "104101",
+    "nombre": "Hospital Dr. Jerónimo Méndez Arancibia (Chañaral)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Arturo Prat 1000",
+    "comuna": "Chañaral",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.824877,
+     -27.073415
+    ]
+   },
+   "properties": {
+    "codigo": "200103",
+    "nombre": "SAR Rosario Corvalán-Caldera",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Copiapó",
+    "comuna": "Caldera",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104309",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.61511,
+     -26.33715
+    ]
+   },
+   "properties": {
+    "codigo": "104309",
+    "nombre": "Centro de Salud Familiar Dr. Luis Herrera",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Merino Jarpa",
+    "comuna": "Chañaral",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104401",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.3204,
+     -26.42438
+    ]
+   },
+   "properties": {
+    "codigo": "104401",
+    "nombre": "Posta de Salud Rural El Salado de Chañaral",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "General Bonilla",
+    "comuna": "Chañaral",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.905133,
+     -26.752451
+    ]
+   },
+   "properties": {
+    "codigo": "104402",
+    "nombre": "Posta de Salud Rural Inca de Oro",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Francisco San Román",
+    "comuna": "Diego de Almagro",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.631229,
+     -26.244865
+    ]
+   },
+   "properties": {
+    "codigo": "104200",
+    "nombre": "Clínica San Lorenzo",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales",
+    "comuna": "Diego de Almagro",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

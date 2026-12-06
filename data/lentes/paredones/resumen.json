@@ -1,0 +1,213 @@
+{
+ "lente": "paredones",
+ "comuna": "Paredones",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 24,
+  "por_estado": {
+   "No Admitido a Tramitación": 9,
+   "Aprobado": 8,
+   "Desistido": 5,
+   "Rechazado": 2
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 4,
+  "ubicados_≈": 20
+ },
+ "sma": {
+  "unidades": 4,
+  "sancionatorios": 0,
+  "fiscalizaciones": 0,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -34.6476895,
+  -71.92283499999999
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Curicó",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 72.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/709",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 32.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.65,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 7228,
+  "hombres": 3667,
+  "mujeres": 3561,
+  "viviendas": 5686,
+  "viviendas_desocupadas": 2718,
+  "hogares": 2857,
+  "personas_por_hogar": 2.5,
+  "mayores_de_65": 1584,
+  "pct_mayores_de_65": 21.9
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 416,
+  "caudal_total_l_s": 1992.03,
+  "por_tipo_l_s": {
+   "Consuntivo": 1992.03
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 1632.62,
+   "Subterranea": 358.16,
+   "Superficial y Detenida": 1.25
+  },
+  "por_uso_l_s": {
+   "Riego": 1294.2,
+   "sin informar": 666.35,
+   "Bebida/Uso Domestico/Saneamiento": 31.48
+  },
+  "titulares_l_s": [
+   {
+    "titular": "MONTE ROJO S.A.",
+    "caudal_l_s": 685.83
+   },
+   {
+    "titular": "GASTON  ALFONSO GOMEZ BERNALES Y OTROS",
+    "caudal_l_s": 333.33
+   },
+   {
+    "titular": "EDUARDO MOORE",
+    "caudal_l_s": 180.0
+   },
+   {
+    "titular": "RICARDO ANTONIO ARANEDA NUÑEZ",
+    "caudal_l_s": 177.46
+   },
+   {
+    "titular": "SOCIEDAD AGRICOLA LOS CARDOS S.A.",
+    "caudal_l_s": 105.83
+   },
+   {
+    "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS.",
+    "caudal_l_s": 63.5
+   },
+   {
+    "titular": "MARTA LILIANA CLEMENTINA URZUA ROJAS",
+    "caudal_l_s": 44.5
+   },
+   {
+    "titular": "AGRICOLA Y VIÑEDOS MARCHIGÜE LIMITADA",
+    "caudal_l_s": 40.83
+   }
+  ],
+  "sin_caudal_convertible": 24,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 278,
+  "totales": 304,
+  "residenciales_hace_un_ano": 205,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 40.1,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 25.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 17.9,
+    "tecnologias": [
+     "Cable (HFC)",
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 5.5,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "WOM",
+    "pct_region": 2.3,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ }
+}

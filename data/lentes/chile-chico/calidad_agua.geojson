@@ -1,0 +1,425 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "chile-chico",
+  "caja": [
+   -72.7563,
+   -46.9523,
+   -72.1264,
+   -46.4649
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 13,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.67539209,
+     -46.62214815
+    ]
+   },
+   "properties": {
+    "id": "dga:11022001",
+    "red": "DGA",
+    "cod_bna": "11022001",
+    "nombre": "Rio Tranquilo En Carretera Austral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Ibáñez",
+    "vigente": true,
+    "desde": "1997-05-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.62214815,
+    "lon": -72.67539209,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58239403,
+     -46.59650518
+    ]
+   },
+   "properties": {
+    "id": "dga:11513002",
+    "red": "DGA",
+    "cod_bna": "11513002",
+    "nombre": "Lago General Carrera Pto Sanchez Pto Sanchez",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Ibáñez",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.59650518,
+    "lon": -72.58239403,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.30837601,
+     -46.55684848
+    ]
+   },
+   "properties": {
+    "id": "dga:11513003",
+    "red": "DGA",
+    "cod_bna": "11513003",
+    "nombre": "Lago General Carrera Cristal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Ibáñez",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.55684848,
+    "lon": -72.30837601,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.69446166,
+     -46.47221849
+    ]
+   },
+   "properties": {
+    "id": "dga:11513004",
+    "red": "DGA",
+    "cod_bna": "11513004",
+    "nombre": "Lago General Carrera Murta",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Ibáñez",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.47221849,
+    "lon": -72.69446166,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51339458,
+     -46.62354589
+    ]
+   },
+   "properties": {
+    "id": "dga:11513005",
+    "red": "DGA",
+    "cod_bna": "11513005",
+    "nombre": "Lago General Carrera Pto Alarcon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Ibáñez",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.62354589,
+    "lon": -72.51339458,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.42364504,
+     -46.63666056
+    ]
+   },
+   "properties": {
+    "id": "dga:11513006",
+    "red": "DGA",
+    "cod_bna": "11513006",
+    "nombre": "Lago General Carrera Punto Medio",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.63666056,
+    "lon": -72.42364504,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.74715073,
+     -46.79074358
+    ]
+   },
+   "properties": {
+    "id": "dga:11515001",
+    "red": "DGA",
+    "cod_bna": "11515001",
+    "nombre": "Lago General Carrera Punto Medio Guadal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.79074358,
+    "lon": -72.74715073,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66990161,
+     -46.62164041
+    ]
+   },
+   "properties": {
+    "id": "dga:11515002",
+    "red": "DGA",
+    "cod_bna": "11515002",
+    "nombre": "Lago General Carrera Tranquilo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente N.  Lago J. Miguel Carrera (Exc.  R. Iba¤ez)",
+    "actualizado": "2022-07-01",
+    "lat": -46.62164041,
+    "lon": -72.66990161,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.22700831,
+     -46.5902646
+    ]
+   },
+   "properties": {
+    "id": "dga:11521004",
+    "red": "DGA",
+    "cod_bna": "11521004",
+    "nombre": "Rio Aviles En Carretera",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "Vertiente Sur Lago Jose Miguel Carrera",
+    "actualizado": "2022-07-01",
+    "lat": -46.5902646,
+    "lon": -72.22700831,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51854426,
+     -46.74934824
+    ]
+   },
+   "properties": {
+    "id": "dga:11522000",
+    "red": "DGA",
+    "cod_bna": "11522000",
+    "nombre": "Rio Maitenes En Carretera",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "Vertiente Sur Lago Jose Miguel Carrera",
+    "actualizado": "2022-07-01",
+    "lat": -46.74934824,
+    "lon": -72.51854426,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.69778277,
+     -46.83608117
+    ]
+   },
+   "properties": {
+    "id": "dga:11523003",
+    "red": "DGA",
+    "cod_bna": "11523003",
+    "nombre": "Lago General Carrera Guadal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente Sur Lago Jose Miguel Carrera",
+    "actualizado": "2022-07-01",
+    "lat": -46.83608117,
+    "lon": -72.69778277,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66636569,
+     -46.81599669
+    ]
+   },
+   "properties": {
+    "id": "dga:11523004",
+    "red": "DGA",
+    "cod_bna": "11523004",
+    "nombre": "Lago General Carrera Maqui",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2020-01-01",
+    "hasta": "",
+    "subcuenca": "Vertiente Sur Lago Jose Miguel Carrera",
+    "actualizado": "2022-07-01",
+    "lat": -46.81599669,
+    "lon": -72.66636569,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58843978,
+     -46.7732974
+    ]
+   },
+   "properties": {
+    "id": "dga:11535000",
+    "red": "DGA",
+    "cod_bna": "11535000",
+    "nombre": "Rio Duna En Carretera",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "Vertiente Sur Lago Jose Miguel Carrera",
+    "actualizado": "2022-07-01",
+    "lat": -46.7732974,
+    "lon": -72.58843978,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

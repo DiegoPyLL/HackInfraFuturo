@@ -1,0 +1,515 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "nancagua",
+  "caja": [
+   -71.38,
+   -34.8271,
+   -71.0617,
+   -34.555
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 16,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06918882,
+     -34.6140186
+    ]
+   },
+   "properties": {
+    "id": "dga:06030012",
+    "red": "DGA",
+    "cod_bna": "06030012",
+    "nombre": "Apr Villa Alegre San Luis Taulemu",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Placilla",
+    "vigente": true,
+    "desde": "2014-10-20",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.6140186,
+    "lon": -71.06918882,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16290485,
+     -34.62359895
+    ]
+   },
+   "properties": {
+    "id": "dga:06031006",
+    "red": "DGA",
+    "cod_bna": "06031006",
+    "nombre": "Apr Yaquil",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Nancagua",
+    "vigente": true,
+    "desde": "2014-10-23",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.62359895,
+    "lon": -71.16290485,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11985099,
+     -34.77223061
+    ]
+   },
+   "properties": {
+    "id": "dga:06033001",
+    "red": "DGA",
+    "cod_bna": "06033001",
+    "nombre": "Estero Chimbarongo En Convento Viejo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chimbarongo",
+    "vigente": false,
+    "desde": "1977-04-01",
+    "hasta": "2007-10-17",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.77223061,
+    "lon": -71.11985099,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10236474,
+     -34.78667948
+    ]
+   },
+   "properties": {
+    "id": "dga:06033003",
+    "red": "DGA",
+    "cod_bna": "06033003",
+    "nombre": "Estero Chimbarongo En Quinta (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chimbarongo",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.78667948,
+    "lon": -71.10236474,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06878158,
+     -34.8010401
+    ]
+   },
+   "properties": {
+    "id": "dga:06033012",
+    "red": "DGA",
+    "cod_bna": "06033012",
+    "nombre": "Apr Colonia De Quinta",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chimbarongo",
+    "vigente": false,
+    "desde": "2014-11-11",
+    "hasta": "2018-09-13",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.8010401,
+    "lon": -71.06878158,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3514834,
+     -34.62720282
+    ]
+   },
+   "properties": {
+    "id": "dga:06034001",
+    "red": "DGA",
+    "cod_bna": "06034001",
+    "nombre": "Estero Chimbarongo En Santa Cruz",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santa Cruz",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "1980-12-01",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.62720282,
+    "lon": -71.3514834,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.37611021,
+     -34.5637086
+    ]
+   },
+   "properties": {
+    "id": "dga:06034002",
+    "red": "DGA",
+    "cod_bna": "06034002",
+    "nombre": "Estero Chimbarongo En Pte. Maquis (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Palmilla",
+    "vigente": true,
+    "desde": "1996-03-01",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.5637086,
+    "lon": -71.37611021,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19742658,
+     -34.76326353
+    ]
+   },
+   "properties": {
+    "id": "dga:06034019",
+    "red": "DGA",
+    "cod_bna": "06034019",
+    "nombre": "Apr Cooperativa Pueblo Auquinco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chépica",
+    "vigente": true,
+    "desde": "1967-05-01",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.76326353,
+    "lon": -71.19742658,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2883204,
+     -34.65719097
+    ]
+   },
+   "properties": {
+    "id": "dga:06034020",
+    "red": "DGA",
+    "cod_bna": "06034020",
+    "nombre": "Isla Del Guindo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Nancagua",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.65719097,
+    "lon": -71.2883204,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16597973,
+     -34.77473603
+    ]
+   },
+   "properties": {
+    "id": "dga:06034024",
+    "red": "DGA",
+    "cod_bna": "06034024",
+    "nombre": "Apr Paredones De Auquinco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chépica",
+    "vigente": false,
+    "desde": "2014-10-21",
+    "hasta": "2017-09-25",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.77473603,
+    "lon": -71.16597973,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25014114,
+     -34.65341218
+    ]
+   },
+   "properties": {
+    "id": "dga:06034025",
+    "red": "DGA",
+    "cod_bna": "06034025",
+    "nombre": "Apr San Gregorio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Nancagua",
+    "vigente": true,
+    "desde": "2014-10-21",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.65341218,
+    "lon": -71.25014114,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26094849,
+     -34.76633722
+    ]
+   },
+   "properties": {
+    "id": "dga:06036003",
+    "red": "DGA",
+    "cod_bna": "06036003",
+    "nombre": "Apr Rinconada De Jauregui",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chépica",
+    "vigente": true,
+    "desde": "2014-10-21",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.76633722,
+    "lon": -71.26094849,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23685174,
+     -34.74986066
+    ]
+   },
+   "properties": {
+    "id": "dga:06036004",
+    "red": "DGA",
+    "cod_bna": "06036004",
+    "nombre": "Apr San Antonio El Cuadro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chépica",
+    "vigente": true,
+    "desde": "2014-10-21",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.74986066,
+    "lon": -71.23685174,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.37361367,
+     -34.61386412
+    ]
+   },
+   "properties": {
+    "id": "dga:06037011",
+    "red": "DGA",
+    "cod_bna": "06037011",
+    "nombre": "Apr Nenquen El Tambo La Puerta",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Santa Cruz",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.61386412,
+    "lon": -71.37361367,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28350873,
+     -34.69850853
+    ]
+   },
+   "properties": {
+    "id": "dga:06037013",
+    "red": "DGA",
+    "cod_bna": "06037013",
+    "nombre": "Apr La Mina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Santa Cruz",
+    "vigente": true,
+    "desde": "2004-01-21",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.69850853,
+    "lon": -71.28350873,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25038748,
+     -34.71573137
+    ]
+   },
+   "properties": {
+    "id": "dga:06037014",
+    "red": "DGA",
+    "cod_bna": "06037014",
+    "nombre": "Apr Las Arañas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chépica",
+    "vigente": true,
+    "desde": "2014-10-21",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.71573137,
+    "lon": -71.25038748,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

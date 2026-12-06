@@ -1,0 +1,485 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "las-cabras",
+  "caja": [
+   -71.5258,
+   -34.344,
+   -71.2491,
+   -33.9691
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 15,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33835159,
+     -34.2849466
+    ]
+   },
+   "properties": {
+    "id": "dga:06010023",
+    "red": "DGA",
+    "cod_bna": "06010023",
+    "nombre": "Apr Cabaña Blanca Santa Julia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Las Cabras",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.2849466,
+    "lon": -71.33835159,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25874164,
+     -34.06914481
+    ]
+   },
+   "properties": {
+    "id": "dga:06018019",
+    "red": "DGA",
+    "cod_bna": "06018019",
+    "nombre": "Pozo Nogales En Fundo San Vicente En Quilamuta",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Alhué",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2007-04-23",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.06914481,
+    "lon": -71.25874164,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36883239,
+     -34.27421819
+    ]
+   },
+   "properties": {
+    "id": "dga:06019003",
+    "red": "DGA",
+    "cod_bna": "06019003",
+    "nombre": "Rio Cachapoal En Puente Arqueado (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Las Cabras",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.27421819,
+    "lon": -71.36883239,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.39083198,
+     -34.26912066
+    ]
+   },
+   "properties": {
+    "id": "dga:06019004",
+    "red": "DGA",
+    "cod_bna": "06019004",
+    "nombre": "Rio Cachapoal En El Carmen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Las Cabras",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.26912066,
+    "lon": -71.39083198,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.39458144,
+     -34.29831207
+    ]
+   },
+   "properties": {
+    "id": "dga:06019018",
+    "red": "DGA",
+    "cod_bna": "06019018",
+    "nombre": "Apr El Patagual 1",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pichidegua",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.29831207,
+    "lon": -71.39458144,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36956803,
+     -34.30776023
+    ]
+   },
+   "properties": {
+    "id": "dga:06019019",
+    "red": "DGA",
+    "cod_bna": "06019019",
+    "nombre": "Apr El Patagual 2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pichidegua",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30776023,
+    "lon": -71.36956803,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27068003,
+     -34.30220512
+    ]
+   },
+   "properties": {
+    "id": "dga:06019020",
+    "red": "DGA",
+    "cod_bna": "06019020",
+    "nombre": "Apr La Esperanza",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Peumo",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30220512,
+    "lon": -71.27068003,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33707543,
+     -34.34118387
+    ]
+   },
+   "properties": {
+    "id": "dga:06019021",
+    "red": "DGA",
+    "cod_bna": "06019021",
+    "nombre": "Apr Los Romos La Pedrina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pichidegua",
+    "vigente": true,
+    "desde": "2017-10-22",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.34118387,
+    "lon": -71.33707543,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.34012801,
+     -34.30747901
+    ]
+   },
+   "properties": {
+    "id": "dga:06019022",
+    "red": "DGA",
+    "cod_bna": "06019022",
+    "nombre": "Apr Pataguas Orilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pichidegua",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30747901,
+    "lon": -71.34012801,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43554075,
+     -34.28719948
+    ]
+   },
+   "properties": {
+    "id": "dga:06038001",
+    "red": "DGA",
+    "cod_bna": "06038001",
+    "nombre": "Rio Tinguiririca En Desembocadura (Ca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pichidegua",
+    "vigente": false,
+    "desde": "1970-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -34.28719948,
+    "lon": -71.43554075,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25001378,
+     -34.06522064
+    ]
+   },
+   "properties": {
+    "id": "dga:06043001",
+    "red": "DGA",
+    "cod_bna": "06043001",
+    "nombre": "Estero Alhue En Quilamuta",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "1970-01-01",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.06522064,
+    "lon": -71.25001378,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36958376,
+     -34.09552886
+    ]
+   },
+   "properties": {
+    "id": "dga:06043004",
+    "red": "DGA",
+    "cod_bna": "06043004",
+    "nombre": "Apr Santa Inés Santa Clarisa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Las Cabras",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.09552886,
+    "lon": -71.36958376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.34596341,
+     -34.10081497
+    ]
+   },
+   "properties": {
+    "id": "dga:06043005",
+    "red": "DGA",
+    "cod_bna": "06043005",
+    "nombre": "Apr Valdebenito",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Las Cabras",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.10081497,
+    "lon": -71.34596341,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3131316,
+     -34.15957297
+    ]
+   },
+   "properties": {
+    "id": "dga:06044002",
+    "red": "DGA",
+    "cod_bna": "06044002",
+    "nombre": "Apr San Vicente-Llaveria",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Las Cabras",
+    "vigente": true,
+    "desde": "2019-03-11",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.15957297,
+    "lon": -71.3131316,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44874542,
+     -34.22154669
+    ]
+   },
+   "properties": {
+    "id": "dga:06053002",
+    "red": "DGA",
+    "cod_bna": "06053002",
+    "nombre": "Apr Llallanquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Las Cabras",
+    "vigente": true,
+    "desde": "2014-10-22",
+    "hasta": "",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -34.22154669,
+    "lon": -71.44874542,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,896 @@
+[
+ {
+  "pregunta": "Vivo en San Clemente. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "San Clemente tiene 47.380 habitantes (Censo 2024). En San Clemente el SEIA registra 138 proyectos desde 1993: 88 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 7. Lo que viene (en calificación): Estudio de Impacto Ambiental Baipás Talca (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 371 millones); Parque Fotovoltaico El Retiro (Austriaenergy Chile Once SpA, DIA, US$ 272 millones); Loteo Doña Amalia (Constructora Nuevos Aires S.A., DIA, US$ 89 millones).",
+  "en_calificacion": [
+   {
+    "id": "2163765634",
+    "nombre": "Estudio de Impacto Ambiental Baipás Talca",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 371.0,
+    "fecha_presentacion": "16/12/2024",
+    "tipologia_descripcion": "Autopistas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163765634&modo=ficha"
+   },
+   {
+    "id": "2166748862",
+    "nombre": "Parque Fotovoltaico El Retiro",
+    "titular": "Austriaenergy Chile Once SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 272.0,
+    "fecha_presentacion": "21/11/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166748862&modo=ficha"
+   },
+   {
+    "id": "2168378979",
+    "nombre": "Loteo Doña Amalia",
+    "titular": "Constructora Nuevos Aires S.A.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 88.8203,
+    "fecha_presentacion": "07/05/2026",
+    "tipologia_descripcion": "Que se emplacen en una superficie igual o superior a siete hectáreas (7 ha) o consulten la construcción de trescientas (300) o más viviendas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168378979&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 7,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 64 instalaciones en San Clemente: 149 fiscalizaciones y 5 procedimientos sancionatorios en 5 instalaciones. Abiertos hoy: Relleno Sanitariosan Roque (D-048-2018, en curso); Plantel Avícola Reinero (D-227-2025, en curso). Terminados: 2 con un programa de cumplimiento cumplido, sin multa; 1 con sanción. Multas registradas en SNIFA: 372,2 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 27 hechos (3 gravísimos, 11 graves y 13 leves); 22 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Los Condores (D-018-2017, gravísimo, incumple la RCA 150/2011): «Descarga de aproximadamente 2268 metros cúbicos de residuos líquidos sin tratar al Río Maule, entre el 13 y 15 de febrero de 2016, sin dar aviso previo a los organismos competentes, en el contexto de una emergencia ocurrida durante las faenas de construcción del túnel de aducción de la Central Hidroeléctrica Los…».\n• Alcantarillado Flor Del Llano (D-016-2023, gravísimo, multa de 90 UTA por este hecho (91 UTA en total)): «El titular no ha presentado antecedentes para la calificación como fuente emisora y obtención de Resolución de Programa de Monitoreo para la descarga de sus aguas tratadas».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-048-2018 (Res. Ex. N°1630 SMA 2021, 20-07-2021).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "RELLENO SANITARIOSAN ROQUE",
+    "id_sma": "2429",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -35.605925435,
+    "lon": -71.397715455,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2429",
+    "multa_total_uta": 281.2,
+    "fiscalizaciones": 5,
+    "rca": [
+     {
+      "descripcion": "RCA 5-2012-VII",
+      "id_seia": "4330315",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+     },
+     {
+      "descripcion": "RCA 5-2014-VII",
+      "id_seia": "7495302",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "plan de adecuacion del vertedero de residuos solidos domiciliarios y asimilables san  roque a relleno sanitario de residuos solidos domiciliarios y asimilables san roque .",
+      "id_seia": "4330315",
+      "estado": "Aprobado",
+      "titular": "sociedad arquitectura y paisajismo rio maule ltda",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4330315&modo=ficha"
+     },
+     {
+      "nombre": "PLAN DE CIERRE PROGRESIVO Y SELLADO DEL VERTEDERO SAN ROQUE, COMUNA DE SAN CLEMENTE\"",
+      "id_seia": "7495302",
+      "estado": "Aprobado",
+      "titular": "sociedad arquitectura y paisajismo rio maule ltda",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7495302&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-048-2018",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "31-05-2018",
+      "pdc": "No",
+      "multa_uta": 281.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1732",
+      "titular": "SOCIEDAD ARQUITECTURA Y PAISAJISMO RIO MAULE LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Construcción y operación de una celda en la zona del relleno sanitario, no autorizada en la resolución de calificación ambiental, lo que implica:\n(i) Emplazamiento y diseño de celdas diferente a lo aprobado;\n(ii) Disposición de residuos REAS no comprendidas en la evaluación ambiental;",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No habilitar la primera celda de residuos sólidos domiciliarios del relleno sanitario, no cumpliendo con el plan de cierre definitivo y sellado del vertedero, lo que implica:\n(i) No cesar la disposición de residuos sólidos en la zona del vertedero en la fecha establecida en la RCA (marzo de 2014);\n(ii) No concluir la implementación de la cobertura final; el sistema de control y monitoreo de biogás; y los canales interiores de escorrentías superficiales, en el vertedero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No implementar el sistema de captación y tratamiento de lixiviados en el área del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No remitir monitoreos de aguas subterráneas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No remitir monitoreo de aguas superficiales.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No remitir monitoreo de integridad de la cobertura final implementada en el área del vertedero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No implementar cortina vegetal en el perímetro del vertedero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No implementar canales perimetrales para la captación y evacuación de aguas lluvia en el área del proyecto",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Mantener taludes del vertedero con pendientes por sobre lo autorizado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No ejecutar el plan de acción para controlar la entrada de animales, pues se constató que\n(i) El cierre perimetral no tiene continuidad adecuada;\n(ii) Presencia de perros en el área del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No implementación del sistema de tratamiento de hidrocarburos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "5/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7495302"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No cumplir con el programa de control y registro de residuos del relleno sanitario, distinguiendo tipo, cantidad y origen.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "5/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4330315"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-05-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100023302"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°1630 SMA 2021",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-07-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800047942"
+      },
+      "ultimo_documento": {
+       "nombre": "Reclamación",
+       "tipo": "Notificación de reclamación",
+       "fecha": "2026-06-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2062600094932"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ALCANTARILLADO FLOR DEL LLANO",
+    "id_sma": "3119",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -35.48400263827553,
+    "lon": -71.5362084021942,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3119",
+    "multa_total_uta": 91.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 96-2003-VII",
+      "id_seia": "5851",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5851"
+     }
+    ],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-016-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "17-02-2023",
+      "pdc": "No",
+      "multa_uta": 91.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3202",
+      "titular": "ILUSTRE MUNICIPALIDAD DE SAN CLEMENTE",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El titular no ha incorporado la información asociada a la RCA N° 96/2003 en el Registro Público de Resoluciones de Calificación Ambiental del Sistema Nacional de Información de Fiscalización Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "El titular no ha presentado antecedentes para la calificación como fuente emisora y obtención de Resolución de Programa de Monitoreo para la descarga de sus aguas tratadas.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "gravísima",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 90.0
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-02-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100058370"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2081 SMA 2023 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-12-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800067928"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular",
+       "tipo": "Notificación Resolución Reposición",
+       "fecha": "2025-12-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063600090482"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LOS CONDORES",
+    "id_sma": "7644",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -35.948283,
+    "lon": -70.6039646666667,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7644",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 41,
+    "rca": [
+     {
+      "descripcion": "RCA 70-2008-VII",
+      "id_seia": "2265862",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2265862"
+     },
+     {
+      "descripcion": "RCA 150-2011-VII",
+      "id_seia": "5460202",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5460202"
+     },
+     {
+      "descripcion": "RCA 52-2012-VII",
+      "id_seia": "4845468",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4845468"
+     },
+     {
+      "descripcion": "RCA 90-2019-VII",
+      "id_seia": "2141836558",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2141836558"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "\"Central Hidroeléctrica Los Cóndores\"",
+      "id_seia": "2265862",
+      "estado": "Aprobado",
+      "titular": "Enel Generación Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2265862&modo=ficha"
+     },
+     {
+      "nombre": "LTE CH Los Cóndores - S/E Ancoa",
+      "id_seia": "4845468",
+      "estado": "Aprobado",
+      "titular": "Enel Generación Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4845468&modo=ficha"
+     },
+     {
+      "nombre": "OPTIMIZACION DE OBRAS DE LA CENTRAL HIDROELECTRICA LOS CONDORES",
+      "id_seia": "5460202",
+      "estado": "Aprobado",
+      "titular": "Enel Generación Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5460202&modo=ficha"
+     },
+     {
+      "nombre": "Actualización de Medidas de Flora y Fauna - CH Los Cóndores",
+      "id_seia": "2141836558",
+      "estado": "Aprobado",
+      "titular": "Enel Generación Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2141836558&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-018-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "11-04-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1522",
+      "titular": "ENEL GENERACION CHILE",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Descarga de aproximadamente 2268 metros cúbicos de residuos líquidos sin tratar al Río Maule, entre el 13 y 15 de febrero de 2016, sin dar aviso previo a los organismos competentes, en el contexto de una emergencia ocurrida durante las faenas de construcción del túnel de aducción de la Central Hidroeléctrica Los Cóndores.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "150/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5460202"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Al 23 de abril de 2015, existía acopio de material de excavación, que sobrepasaba el cerco perimetral del campamento, utilizando una zona no considerada en la evaluación ambiental para acopio o botadero de este tipo de material",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "70/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2265862"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Modificación de medidas de mitigación de impactos sobre flora y fauna, sin contar con autorización ambiental para ello. Lo anterior se refleja en las siguientes situaciones:\n-Inclusión de nuevas especies de fauna, y eliminación de otras contempladas en la línea de base evaluada ambientalmente, tal como se detalla en el anexo N° 1 de la presente resolución.\n-Se efectuó el rescate de fauna a partir de esa nueva línea de base no evaluada.\n-Eliminación de especies de flora contempladas en la línea de base evaluada ambientalmente, tal como se detalla en el anexo N° 2 de la presente resolución\n-Se efectuó el rescate de flora a partir de la nueva línea de base no evaluada.\n-Las labores de rescate de fauna se efectuaron en una superficie de 195,26 hectáreas, en circunstancias que la superficie de rescate autorizada ambientalmente corresponde a 238,31 hectáreas.\n-No presentación del estudio comprometido de la capacidad de carga de las áreas de relocalización.\n-Relocalización de fauna en dos sitios adicionales a los informados en anexo C del adenda 1 del proyecto “Optimización de Obras de la Central Hidroeléctrica Los Cóndores”.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "70/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2265862"
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-04-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100016778"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 953/2022 Resuelve ejecución de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700083794"
+      },
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N° 953/2022 Resuelve ejecución de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700083794"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTEL AVÍCOLA REINERO",
+    "id_sma": "13637",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de aves",
+    "lat": -35.53937711263663,
+    "lon": -71.48486389892571,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13637",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 310-2020-VII",
+      "id_seia": "2145633539",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2145633539"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Regularización Plantel Avícola Eduardo Reinero",
+      "id_seia": "2145633539",
+      "estado": "Aprobado",
+      "titular": "Avicola Eduardo Reinero Spa",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2145633539&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-227-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "03-09-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4248",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "El titular no ha implementado galpones de acopio de guano crudo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "310/2020",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2145633539"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no ha incorporado un sistema de renovación de aire tipo túnel de viento en los pabellones de postura.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "310/2020",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2145633539"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular ha incumplido el compromiso ambiental voluntario de monitoreo de olores, por cuanto no se ha dado cumplimiento a la frecuencia de medición establecida en la RCA, de una vez al año durante los primeros tres años.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "310/2020",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2145633539"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-09-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100086252"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "CARTA AVICOLA EDUARDO REINERO SPA 21 DE JULIO",
+       "tipo": "PDC Refundido",
+       "fecha": "2026-07-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300096482"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RILES VIÑA CASAS PATRONALES",
+    "id_sma": "9483",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -35.493086500000004,
+    "lon": -71.513757,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9483",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 081-2002-VII",
+      "id_seia": "4882",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4882"
+     },
+     {
+      "descripcion": "RCA 102-2014-VII",
+      "id_seia": "8192101",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8192101"
+     },
+     {
+      "descripcion": "RCA 447-2006-VII",
+      "id_seia": "1498619",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1498619"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Tratamiento de Residuos Industriales Líquidos Viña Casas Patronales 2",
+      "id_seia": "4882",
+      "estado": "Aprobado",
+      "titular": "Viña Casas Patronales S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4882&modo=ficha"
+     },
+     {
+      "nombre": "Modificación del Sistema de Tratamiento de RILes Viña Casas Patronales S.A.",
+      "id_seia": "1498619",
+      "estado": "Aprobado",
+      "titular": "Viña Casas Patronales S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1498619&modo=ficha"
+     },
+     {
+      "nombre": "Sistema de Tratamiento para aplicar  Riles al Suelo Mediante Micro Aspersores, en Viña Casas Patronales S.A.",
+      "id_seia": "8192101",
+      "estado": "Aprobado",
+      "titular": "Viña Casas Patronales S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8192101&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-028-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "08-02-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2466",
+      "titular": "VIÑA CASAS PATRONALES S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El titular mantiene el sistema de aireación del tranque de acumulación de Riles operando al 50% de la capacidad de oxigenación, manteniendo en operación 7 de los 14 difusores comprometidos en la RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "102/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8192101"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El sistema de disposición de Riles implementado difiere de lo evaluado ambientalmente, por cuanto realiza la disposición mediante riego en una superficie menor a la establecida, y esta no se encuentra plantada con manzanos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "102/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8192101"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular realiza descargas no autorizadas de Riles sin tratar, pues se constató que el sistema de canalización de aguas lluvia de la bodega de vinos es utilizada para recolectar y derivar estos residuos hacia un curso de agua superficial.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "102/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8192101"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular mantiene un acopio de residuos sólidos no autorizado, de aproximadamente 0,6 hectáreas de superficie, donde se acumulan orujos y escobajos, además de otro tipo de residuos como plásticos y vidrios.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "102/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8192101"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular realiza análisis de suelo mediante laboratorio que no se encuentra acreditado como Entidad Técnica de Fiscalización Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "986/2016",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2016/RESOL%20EXENTA%20N%20986%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no ha presentado al Sistema de Seguimiento de la SMA los informes asociados al programa de autocontrol descrito en la RCA N° 102/2014.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular, a la fecha, no ha actualizado la información asociada a las RCA N° 81/2002, 447/2006, y 102/2014, en el Registro Público de Resoluciones de Calificación Ambiental del Sistema Nacional de Información de Fiscalización Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041362"
+      },
+      "resolucion": {
+       "nombre": "Tiene por ejecutado satisfactoriamente PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-04-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700092930"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación RES 1024 2026 SMA Titular",
+       "tipo": "Otros",
+       "fecha": "2026-04-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092937"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en San Clemente. La más cercana es U.C. Maule, a 25.0 km. Promedio del último año con norma de referencia: MP10 27.31 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en U.C. Maule; MP2,5 18.33 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en U.C. Maule. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "U.C. Maule",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 25.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/710",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 27.31,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.33,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 573 derechos de agua concedidos en San Clemente, por 8.454.864,5 l/s en total (superficial y corriente: 8.424.972,7 l/s, superficial: 25.949,2 l/s, subterránea: 3.154,9 l/s, superficial y detenida: 700,0 l/s, superficial corrientes/detenidas: 87,7 l/s). Quienes más tienen: Camilo Vicente Monterrosa Martinez (2.347.225,0 l/s); Electro Austral Generacion S.A. (1.891.899,5 l/s); Pamela Andrea Gonzalez Poblete (1.658.921,3 l/s). Por uso: energia hidroeléctrica 4.710.721,1 l/s; riego 4.419,2 l/s; piscicultura 1.351,0 l/s.",
+  "agua": {
+   "derechos": 573,
+   "caudal_total_l_s": 8454864.53,
+   "por_tipo_l_s": {
+    "No Consuntivo": 8416312.95,
+    "Consuntivo": 38551.59
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 8424972.73,
+    "Superficial": 25949.25,
+    "Subterranea": 3154.9,
+    "Superficial y Detenida": 700.0,
+    "Superficial Corrientes/Detenidas": 87.65
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 4710721.06,
+    "sin informar": 3733600.36,
+    "Riego": 4419.21,
+    "Otros Usos": 2624.23,
+    "Piscicultura": 1351.0,
+    "Uso Industrial": 1313.74,
+    "Bebida/Uso Domestico/Saneamiento": 834.93
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CAMILO VICENTE MONTERROSA MARTINEZ",
+     "caudal_l_s": 2347225.0
+    },
+    {
+     "titular": "ELECTRO AUSTRAL GENERACION S.A.",
+     "caudal_l_s": 1891899.5
+    },
+    {
+     "titular": "PAMELA ANDREA GONZALEZ POBLETE",
+     "caudal_l_s": 1658921.3
+    },
+    {
+     "titular": "INVERSIONES Y ASESORIAS BOLDO SPA",
+     "caudal_l_s": 1234904.48
+    },
+    {
+     "titular": "CECILIA ALEJANDRA POBLETE MONARDES",
+     "caudal_l_s": 612939.7
+    },
+    {
+     "titular": "JUAN VERA MORIS",
+     "caudal_l_s": 269648.37
+    },
+    {
+     "titular": "EXPLORACIONES, INVERSIONES Y ASESORIAS HUTURI S.A.",
+     "caudal_l_s": 77591.6
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A.",
+     "caudal_l_s": 64909.82
+    }
+   ],
+   "sin_caudal_convertible": 26,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

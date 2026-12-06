@@ -1,0 +1,515 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "pica",
+  "caja": [
+   -69.5506,
+   -21.0947,
+   -68.6116,
+   -20.2313
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 16,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.3351333,
+     -20.50365353
+    ]
+   },
+   "properties": {
+    "id": "dga:01700001",
+    "red": "DGA",
+    "cod_bna": "01700001",
+    "nombre": "Vertiente Animas (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pica",
+    "vigente": false,
+    "desde": "1970-01-01",
+    "hasta": "2021-02-18",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.50365353,
+    "lon": -69.3351333,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50467658,
+     -20.72041872
+    ]
+   },
+   "properties": {
+    "id": "dga:01700094",
+    "red": "DGA",
+    "cod_bna": "01700094",
+    "nombre": "Pozo Jica F",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.72041872,
+    "lon": -69.50467658,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.33930347,
+     -20.64616083
+    ]
+   },
+   "properties": {
+    "id": "dga:01700096",
+    "red": "DGA",
+    "cod_bna": "01700096",
+    "nombre": "Pozo Quebrada De Chacarilla",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.64616083,
+    "lon": -69.33930347,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.5258395,
+     -20.40528537
+    ]
+   },
+   "properties": {
+    "id": "dga:01700111",
+    "red": "DGA",
+    "cod_bna": "01700111",
+    "nombre": "Canchones 7",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "2021-10-05",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.40528537,
+    "lon": -69.5258395,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.34750745,
+     -20.50472256
+    ]
+   },
+   "properties": {
+    "id": "dga:01700112",
+    "red": "DGA",
+    "cod_bna": "01700112",
+    "nombre": "Carlos Ossa",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2021-10-05",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.50472256,
+    "lon": -69.34750745,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.51417496,
+     -20.74888906
+    ]
+   },
+   "properties": {
+    "id": "dga:01700113",
+    "red": "DGA",
+    "cod_bna": "01700113",
+    "nombre": "Cpc-3",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "2021-10-04",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.74888906,
+    "lon": -69.51417496,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.50139066,
+     -20.74333374
+    ]
+   },
+   "properties": {
+    "id": "dga:01700114",
+    "red": "DGA",
+    "cod_bna": "01700114",
+    "nombre": "Cpc-4",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "2021-10-04",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.74333374,
+    "lon": -69.50139066,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.54528133,
+     -20.46111287
+    ]
+   },
+   "properties": {
+    "id": "dga:01700115",
+    "red": "DGA",
+    "cod_bna": "01700115",
+    "nombre": "Cuminalla 494",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "2021-10-05",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.46111287,
+    "lon": -69.54528133,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.30250032,
+     -20.47611724
+    ]
+   },
+   "properties": {
+    "id": "dga:01700118",
+    "red": "DGA",
+    "cod_bna": "01700118",
+    "nombre": "Hernan Leon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2021-10-05",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.47611724,
+    "lon": -69.30250032,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.30250326,
+     -20.48250576
+    ]
+   },
+   "properties": {
+    "id": "dga:01700119",
+    "red": "DGA",
+    "cod_bna": "01700119",
+    "nombre": "Miguel Santana",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2021-10-05",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.48250576,
+    "lon": -69.30250326,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.35417229,
+     -20.49611581
+    ]
+   },
+   "properties": {
+    "id": "dga:01700120",
+    "red": "DGA",
+    "cod_bna": "01700120",
+    "nombre": "Nicolas Baccelliere",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2021-10-06",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.49611581,
+    "lon": -69.35417229,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.52389542,
+     -20.8016728
+    ]
+   },
+   "properties": {
+    "id": "dga:01700125",
+    "red": "DGA",
+    "cod_bna": "01700125",
+    "nombre": "Pozo Cerro N°5",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "2021-10-06",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.8016728,
+    "lon": -69.52389542,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.35555904,
+     -20.50278158
+    ]
+   },
+   "properties": {
+    "id": "dga:01700126",
+    "red": "DGA",
+    "cod_bna": "01700126",
+    "nombre": "Pozo De Mario Araya",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2021-10-06",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.50278158,
+    "lon": -69.35555904,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.31945199,
+     -20.51250228
+    ]
+   },
+   "properties": {
+    "id": "dga:01700127",
+    "red": "DGA",
+    "cod_bna": "01700127",
+    "nombre": "Pozo Surgente N°304",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "2021-10-06",
+    "hasta": "",
+    "subcuenca": "Pampa del Tamarugal",
+    "actualizado": "2022-07-01",
+    "lat": -20.51250228,
+    "lon": -69.31945199,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.88754339,
+     -20.92907224
+    ]
+   },
+   "properties": {
+    "id": "dga:02113001",
+    "red": "DGA",
+    "cod_bna": "02113001",
+    "nombre": "Rio Huatacondo En Copaquire",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pica",
+    "vigente": true,
+    "desde": "1977-01-01",
+    "hasta": "",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -20.92907224,
+    "lon": -68.88754339,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.09997523,
+     -20.93213407
+    ]
+   },
+   "properties": {
+    "id": "dga:02113004",
+    "red": "DGA",
+    "cod_bna": "02113004",
+    "nombre": "Rio Guatacondo En Tiquina (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pozo Almonte",
+    "vigente": true,
+    "desde": "1980-01-01",
+    "hasta": "",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -20.93213407,
+    "lon": -69.09997523,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

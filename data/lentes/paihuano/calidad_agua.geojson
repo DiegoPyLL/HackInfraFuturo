@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "paihuano",
+  "caja": [
+   -70.6174,
+   -30.2772,
+   -70.3916,
+   -29.9327
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 12,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.53713121,
+     -29.94730658
+    ]
+   },
+   "properties": {
+    "id": "dga:04308001",
+    "red": "DGA",
+    "cod_bna": "04308001",
+    "nombre": "Rio Turbio En Varillar",
+    "medio": "cauce de agua superficial",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "1969-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Turbio",
+    "actualizado": "2022-07-01",
+    "lat": -29.94730658,
+    "lon": -70.53713121,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.53334824,
+     -29.94452644
+    ]
+   },
+   "properties": {
+    "id": "dga:04308008",
+    "red": "DGA",
+    "cod_bna": "04308008",
+    "nombre": "Apr Varillar",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "2016-10-11",
+    "hasta": "",
+    "subcuenca": "Rio Turbio",
+    "actualizado": "2022-07-01",
+    "lat": -29.94452644,
+    "lon": -70.53334824,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.56340904,
+     -29.97262264
+    ]
+   },
+   "properties": {
+    "id": "dga:04308009",
+    "red": "DGA",
+    "cod_bna": "04308009",
+    "nombre": "Apr Rivadavia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "2016-10-05",
+    "hasta": "",
+    "subcuenca": "Rio Turbio",
+    "actualizado": "2022-07-01",
+    "lat": -29.97262264,
+    "lon": -70.56340904,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.49664828,
+     -30.22408244
+    ]
+   },
+   "properties": {
+    "id": "dga:04311001",
+    "red": "DGA",
+    "cod_bna": "04311001",
+    "nombre": "Estero Derecho En Alcohuaz",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paiguano",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -30.22408244,
+    "lon": -70.49664828,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.49328604,
+     -30.10519053
+    ]
+   },
+   "properties": {
+    "id": "dga:04311002",
+    "red": "DGA",
+    "cod_bna": "04311002",
+    "nombre": "Rio Derecho Antes Rio Cochiguas (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paiguano",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2003-01-23",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -30.10519053,
+    "lon": -70.49328604,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.49496935,
+     -30.10188703
+    ]
+   },
+   "properties": {
+    "id": "dga:04311007",
+    "red": "DGA",
+    "cod_bna": "04311007",
+    "nombre": "Apr La Jarilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paiguano",
+    "vigente": true,
+    "desde": "2016-10-11",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -30.10188703,
+    "lon": -70.49496935,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.48784039,
+     -30.10259056
+    ]
+   },
+   "properties": {
+    "id": "dga:04313002",
+    "red": "DGA",
+    "cod_bna": "04313002",
+    "nombre": "Rio Cochiguas Antes Estero Derecho (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paiguano",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2003-01-23",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -30.10259056,
+    "lon": -70.48784039,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.49289508,
+     -30.08746489
+    ]
+   },
+   "properties": {
+    "id": "dga:04314001",
+    "red": "DGA",
+    "cod_bna": "04314001",
+    "nombre": "Rio Claro En Montegrande",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paiguano",
+    "vigente": false,
+    "desde": "1972-03-01",
+    "hasta": "1983-03-01",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -30.08746489,
+    "lon": -70.49289508,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.55559547,
+     -29.9826314
+    ]
+   },
+   "properties": {
+    "id": "dga:04314002",
+    "red": "DGA",
+    "cod_bna": "04314002",
+    "nombre": "Rio Claro En Rivadavia",
+    "medio": "cauce de agua superficial",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "1969-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -29.9826314,
+    "lon": -70.55559547,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.45696028,
+     -30.03622026
+    ]
+   },
+   "properties": {
+    "id": "dga:04314009",
+    "red": "DGA",
+    "cod_bna": "04314009",
+    "nombre": "Apr Quebrada De Paihuano",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paiguano",
+    "vigente": true,
+    "desde": "2016-10-11",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -30.03622026,
+    "lon": -70.45696028,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.58695208,
+     -30.00046537
+    ]
+   },
+   "properties": {
+    "id": "dga:04320001",
+    "red": "DGA",
+    "cod_bna": "04320001",
+    "nombre": "Rio Elqui En Algarrobal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "1972-03-01",
+    "hasta": "",
+    "subcuenca": "R. Elqui Medio",
+    "actualizado": "2022-07-01",
+    "lat": -30.00046537,
+    "lon": -70.58695208,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.56995169,
+     -29.98666569
+    ]
+   },
+   "properties": {
+    "id": "dga:04331003",
+    "red": "DGA",
+    "cod_bna": "04331003",
+    "nombre": "Rio Elqui En Puente Las Rojas (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -29.98666569,
+    "lon": -70.56995169,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

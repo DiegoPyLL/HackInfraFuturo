@@ -1,0 +1,275 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "putre",
+  "caja": [
+   -69.4278,
+   -18.3986,
+   -69.0477,
+   -18.1059
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 8,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.135093,
+     -18.28695606
+    ]
+   },
+   "properties": {
+    "id": "dga:01010002",
+    "red": "DGA",
+    "cod_bna": "01010002",
+    "nombre": "Rio Chungara En Desembocadura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "1961-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Chungara",
+    "actualizado": "2022-07-01",
+    "lat": -18.28695606,
+    "lon": -69.135093,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.15939608,
+     -18.24134784
+    ]
+   },
+   "properties": {
+    "id": "dga:01010011",
+    "red": "DGA",
+    "cod_bna": "01010011",
+    "nombre": "Lago Chungara-Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Chungara",
+    "actualizado": "2022-07-01",
+    "lat": -18.24134784,
+    "lon": -69.15939608,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.17889412,
+     -18.23483202
+    ]
+   },
+   "properties": {
+    "id": "dga:01010012",
+    "red": "DGA",
+    "cod_bna": "01010012",
+    "nombre": "Lago Chungara-Ajata",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Chungara",
+    "actualizado": "2022-07-01",
+    "lat": -18.23483202,
+    "lon": -69.17889412,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.12446603,
+     -18.23161224
+    ]
+   },
+   "properties": {
+    "id": "dga:01010013",
+    "red": "DGA",
+    "cod_bna": "01010013",
+    "nombre": "Lago Chungara-Sector Oeste",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Chungara",
+    "actualizado": "2022-07-01",
+    "lat": -18.23161224,
+    "lon": -69.12446603,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.15308806,
+     -18.26434661
+    ]
+   },
+   "properties": {
+    "id": "dga:01010014",
+    "red": "DGA",
+    "cod_bna": "01010014",
+    "nombre": "Lago Chungara-Sopocalane",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Chungara",
+    "actualizado": "2022-07-01",
+    "lat": -18.26434661,
+    "lon": -69.15308806,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.13510827,
+     -18.28223803
+    ]
+   },
+   "properties": {
+    "id": "dga:01010015",
+    "red": "DGA",
+    "cod_bna": "01010015",
+    "nombre": "Lago Chungara-Rio Chungara",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Chungara",
+    "actualizado": "2022-07-01",
+    "lat": -18.28223803,
+    "lon": -69.13510827,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.25743125,
+     -18.19055403
+    ]
+   },
+   "properties": {
+    "id": "dga:01020002",
+    "red": "DGA",
+    "cod_bna": "01020002",
+    "nombre": "Rio Desaguadero Cotacotani",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "1961-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lauca",
+    "actualizado": "2022-07-01",
+    "lat": -18.19055403,
+    "lon": -69.25743125,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.33293508,
+     -18.2328096
+    ]
+   },
+   "properties": {
+    "id": "dga:01020004",
+    "red": "DGA",
+    "cod_bna": "01020004",
+    "nombre": "Canal Lauca En Sifon N' 1 (Km. 3.3)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putre",
+    "vigente": true,
+    "desde": "1959-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lauca",
+    "actualizado": "2022-07-01",
+    "lat": -18.2328096,
+    "lon": -69.33293508,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

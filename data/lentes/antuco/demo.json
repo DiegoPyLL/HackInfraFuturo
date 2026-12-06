@@ -1,0 +1,134 @@
+[
+ {
+  "pregunta": "Vivo en Antuco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Antuco tiene 4.373 habitantes (Censo 2024). En Antuco el SEIA registra 49 proyectos desde 1993: 24 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 20 instalaciones en Antuco: 34 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Antuco. La más cercana es Los Ángeles Oriente, a 59.7 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 59.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 182 derechos de agua concedidos en Antuco, por 192.398.776,8 l/s en total (superficial y corriente: 192.355.410,3 l/s, superficial y detenida: 43.333,3 l/s, subterránea: 33,2 l/s). Quienes más tienen: Endesa (189.000.000,0 l/s); Catalan Y Cia Ltda (2.809.947,4 l/s); Jaime Caceres Collao (139.629,1 l/s). Por uso: energia hidroeléctrica 192.174.582,1 l/s; riego 43.763,7 l/s; piscicultura 150,0 l/s.",
+  "agua": {
+   "derechos": 182,
+   "caudal_total_l_s": 192398776.81,
+   "por_tipo_l_s": {
+    "No Consuntivo": 192350258.32,
+    "Consuntivo": 48518.49
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 192355410.27,
+    "Superficial y Detenida": 43333.3,
+    "Subterranea": 33.24
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 192174582.1,
+    "sin informar": 180155.95,
+    "Riego": 43763.7,
+    "Piscicultura": 150.0,
+    "Otros Usos": 95.24,
+    "Bebida/Uso Domestico/Saneamiento": 28.82,
+    "Uso Industrial": 1.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ENDESA",
+     "caudal_l_s": 189000000.0
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 2809947.4
+    },
+    {
+     "titular": "JAIME CACERES COLLAO",
+     "caudal_l_s": 139629.1
+    },
+    {
+     "titular": "COLBUN S.A.",
+     "caudal_l_s": 112925.0
+    },
+    {
+     "titular": "SOCIEDAD HIDROELECTRICA CONO SUR LIMITADA",
+     "caudal_l_s": 82292.01
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A.",
+     "caudal_l_s": 70000.0
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 43333.3
+    },
+    {
+     "titular": "MARCO ANTONIO CACERES ULE",
+     "caudal_l_s": 36611.2
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

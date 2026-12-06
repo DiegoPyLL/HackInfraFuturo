@@ -1,0 +1,344 @@
+[
+ {
+  "pregunta": "Vivo en Quillón. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Quillón tiene 19.165 habitantes (Censo 2024). En Quillón el SEIA registra 141 proyectos desde 1993: 50 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 0. Lo que viene (en calificación): Proyecto de Loteo Comercial y Unidades de Condominio Nueva Marina Avendaño; Comuna de Quillón (Inversiones e Inmobiliaria Quillón Limitada, DIA, US$ 6 millones); Construcción Puente Cerro Negro, Comunas de Quillón y Bulnes, Región del Ñuble (MINISTERIO DE OBRAS PÚBLICAS, DIA, US$ 4 millones).",
+  "en_calificacion": [
+   {
+    "id": "2164185628",
+    "nombre": "Proyecto de Loteo Comercial y Unidades de Condominio Nueva Marina Avendaño; Comuna de Quillón",
+    "titular": "Inversiones e Inmobiliaria Quillón Limitada",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.0241,
+    "fecha_presentacion": "16/01/2025",
+    "tipologia_descripcion": "Proyectos inmobiliarios",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2164185628&modo=ficha"
+   },
+   {
+    "id": "2168745620",
+    "nombre": "Construcción Puente Cerro Negro, Comunas de Quillón y Bulnes, Región del Ñuble",
+    "titular": "MINISTERIO DE OBRAS PÚBLICAS",
+    "presentacion": "DIA",
+    "inversion_mmusd": 4.3351,
+    "fecha_presentacion": "18/06/2026",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168745620&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 20 instalaciones en Quillón: 12 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Terminados: 2 con sanción. Multas registradas en SNIFA: 599,4 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (1 grave y 2 leves). Los casos más graves:\n• Planta De Aridos El Maiten (D-074-2018, grave, multa de 558 UTA por este hecho (598 UTA en total)): «La ejecución de un proyecto de extracción industrial de áridos que supera los diez mil metros cúbicos mensuales (10.000 m³/mes) y los cien mil metros cúbicos (100.000 m³) totales de material removido durante la vida útil del proyecto o actividad, y que abarca una superficie total mayor a cinco hectáreas (5 ha), sin…».\n• Aserradero Fuzam - Karen Fuentes (D-090-2020, leve, multa de 1,4 UTA, pagada): «La obtención, con fecha 27 de septiembre de 2017, de Niveles de Presión Sonora Corregidos (NPC) de 61 dB(A), 61 dB(A) y 58 dB(A) respectivamente, todas las mediciones efectuadas en horario diurno, en condición externa, en receptores sensibles ubicados en Zona Rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTA DE ARIDOS EL MAITEN",
+    "id_sma": "14057",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -36.822077,
+    "lon": -72.41313,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14057",
+    "multa_total_uta": 598.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-074-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "02-08-2018",
+      "pdc": "No",
+      "multa_uta": 598.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1765",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La ejecución de un proyecto de extracción industrial de áridos que supera los diez mil metros cúbicos mensuales (10.000 m³/mes) y los cien mil metros cúbicos (100.000 m³) totales de material removido durante la vida útil del proyecto o actividad, y que abarca una superficie total mayor a cinco hectáreas (5 ha), sin contar con una Resolución de Calificación Ambiental que lo autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 558.0
+       },
+       {
+        "hecho": "La obtención, con fecha 1 de marzo del 2017, de un Nivel de Presión Sonora Corregido (NPC) de 52 dB(A), en horario diurno, medido en receptor sensible, ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 40.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-08-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100024570"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-03-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800035098"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 1896 áridos Maitén",
+       "tipo": "Otros",
+       "fecha": "2021-08-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200045985"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ASERRADERO FUZAM - KAREN FUENTES",
+    "id_sma": "14744",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -36.732104907447706,
+    "lon": -72.4584243568001,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14744",
+    "multa_total_uta": 1.4,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-090-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "03-07-2020",
+      "pdc": "No",
+      "multa_uta": 1.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2259",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 27 de septiembre de 2017, de Niveles de Presión Sonora Corregidos (NPC) de 61 dB(A), 61 dB(A) y 58 dB(A) respectivamente, todas las mediciones efectuadas en horario diurno, en condición externa, en receptores sensibles ubicados en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.4
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-07-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100036742"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-03-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800042705"
+      },
+      "ultimo_documento": {
+       "nombre": "Acredita pago de multa",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2026-07-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700097240"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "2 estaciones de SINCA en Quillón; hoy se mide nada. Se dejaron de medir: CO, NO₂, O₃, SO₂: no hay datos públicos actuales para compararlos con la norma. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Quillón",
+    "propietario": "Celulosa Arauco y Constitución",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 2.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/254",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2014-12-20",
+      "hasta": "2017-12-01",
+      "ultimo_anio": "2017",
+      "promedio_ultimo_anio": 3.76,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2014-12-20",
+      "hasta": "2017-12-01",
+      "ultimo_anio": "2017",
+      "promedio_ultimo_anio": 4.56,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2014-12-20",
+      "hasta": "2017-12-01",
+      "ultimo_anio": "2017",
+      "promedio_ultimo_anio": 0.53,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2014-12-20",
+      "hasta": "2017-12-01",
+      "ultimo_anio": "2017",
+      "promedio_ultimo_anio": 16.32,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     }
+    ]
+   },
+   {
+    "nombre": "Cayumanqui",
+    "propietario": "Celulosa Arauco y Constitución",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 6.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/231",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2014-12-21",
+      "hasta": "2017-12-01",
+      "ultimo_anio": "2017",
+      "promedio_ultimo_anio": 2.77,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 499 derechos de agua concedidos en Quillón, por 39.847,4 l/s en total (superficial y corriente: 39.332,6 l/s, subterránea: 514,0 l/s, superficial: 0,7 l/s). Quienes más tienen: Direccion De Obras Hidraulicas Viii Region (38.566,7 l/s); Gonzalo Ovalle Vial (543,3 l/s); Essbio S.A. (171,0 l/s). Por uso: riego 488,1 l/s; energia hidroeléctrica 333,5 l/s; bebida/uso domestico/saneamiento 256,1 l/s.",
+  "agua": {
+   "derechos": 499,
+   "caudal_total_l_s": 39847.38,
+   "por_tipo_l_s": {
+    "No Consuntivo": 38900.17,
+    "Consuntivo": 947.21
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 39332.63,
+    "Subterranea": 514.05,
+    "Superficial": 0.7
+   },
+   "por_uso_l_s": {
+    "sin informar": 38760.57,
+    "Riego": 488.07,
+    "Energia Hidroeléctrica": 333.48,
+    "Bebida/Uso Domestico/Saneamiento": 256.07,
+    "Otros Usos": 9.0,
+    "SilvoAgropecuario": 0.2
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS VIII REGION",
+     "caudal_l_s": 38566.7
+    },
+    {
+     "titular": "GONZALO OVALLE VIAL",
+     "caudal_l_s": 543.3
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 171.0
+    },
+    {
+     "titular": "ESSBIO SA",
+     "caudal_l_s": 84.0
+    },
+    {
+     "titular": "COMITÉ DE AGUA POTABLE RURAL EL CASINO",
+     "caudal_l_s": 30.7
+    },
+    {
+     "titular": "AFREDO HAUSSMANN EGGER",
+     "caudal_l_s": 25.6
+    },
+    {
+     "titular": "OMAR ALBERTO ABUFARHUE BUSTOS",
+     "caudal_l_s": 23.33
+    },
+    {
+     "titular": "GABRIEL GUILLERMO MERINO CORIA",
+     "caudal_l_s": 20.6
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,66 @@
+{
+ "comuna": "Cunco",
+ "region_sinca": "IX",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Villarrica",
+   "en_comuna": false,
+   "key": "906",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -39.289509,
+   "lon_utm": -72.222433,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/906",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2024-03-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 24,
+      "preliminar": 977
+     },
+     "por_anio": {
+      "2024": {
+       "dias": 302,
+       "promedio": 31.12,
+       "max_diario": 143.0,
+       "dias_sobre_norma_diaria": 60,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 362,
+       "promedio": 26.46,
+       "max_diario": 205.0,
+       "dias_sobre_norma_diaria": 61,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 337,
+       "promedio": 21.87,
+       "max_diario": 129.0,
+       "dias_sobre_norma_diaria": 32,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -39.289509,
+   "lon": -72.222433,
+   "certeza": "✔",
+   "distancia_km": 39.7
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

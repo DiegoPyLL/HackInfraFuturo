@@ -1,0 +1,936 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Río Negro",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "123100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.127785,
+     -40.5883
+    ]
+   },
+   "properties": {
+    "codigo": "123100",
+    "nombre": "Hospital Base San José de Osorno",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Guillermo Buhler 1765",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.88318,
+     -40.97256
+    ]
+   },
+   "properties": {
+    "codigo": "123103",
+    "nombre": "Hospital de Puerto Octay",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Pedro Montt 601",
+    "comuna": "Puerto Octay",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.153883,
+     -40.913644
+    ]
+   },
+   "properties": {
+    "codigo": "123101",
+    "nombre": "Hospital de Purranque Dr. Juan Hepp Dubiau",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "21 de mayo 468",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.21653,
+     -40.80243
+    ]
+   },
+   "properties": {
+    "codigo": "123102",
+    "nombre": "Hospital de Río Negro",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Arturo Prat 791",
+    "comuna": "Río Negro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200085",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.125175,
+     -40.572135
+    ]
+   },
+   "properties": {
+    "codigo": "200085",
+    "nombre": "SAPU Dr. Marcelo Lopetegui Adams",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Los Carrera 1400",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123800",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.15809,
+     -40.572862
+    ]
+   },
+   "properties": {
+    "codigo": "123800",
+    "nombre": "SAPU Dr. Pedro Jáuregui",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Victoria 370",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123801",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.169948,
+     -40.591723
+    ]
+   },
+   "properties": {
+    "codigo": "123801",
+    "nombre": "SAPU Rahue Alto",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Real 2160",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200749",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.73336,
+     -40.5867
+    ]
+   },
+   "properties": {
+    "codigo": "200749",
+    "nombre": "SUR Bahía Mansa",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Bahía Mansa",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200750",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.468176,
+     -40.605089
+    ]
+   },
+   "properties": {
+    "codigo": "200750",
+    "nombre": "SUR Puaucho",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Norte Sur",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200455",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.17209,
+     -40.91027
+    ]
+   },
+   "properties": {
+    "codigo": "200455",
+    "nombre": "Centro Comunitario de Salud Familiar Barrio Estación",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Crucero",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123411",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.161536,
+     -40.954439
+    ]
+   },
+   "properties": {
+    "codigo": "123411",
+    "nombre": "Centro Comunitario de Salud Familiar Corte Alto",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Vicuña Mackena 326",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123701",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.11421,
+     -40.58204
+    ]
+   },
+   "properties": {
+    "codigo": "123701",
+    "nombre": "Centro Comunitario de Salud Familiar Manuel Rodríguez",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "La Serena 1001",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123700",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.18242,
+     -40.58792
+    ]
+   },
+   "properties": {
+    "codigo": "123700",
+    "nombre": "Centro Comunitario de Salud Familiar Murrinumo",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camarico, Sector Murrinumo Rahue Alto 2390",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123709",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.3362,
+     -40.82118
+    ]
+   },
+   "properties": {
+    "codigo": "123709",
+    "nombre": "Centro Comunitario de Salud Familiar Riachuelo",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Barros Arana 295",
+    "comuna": "Río Negro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.73336,
+     -40.5867
+    ]
+   },
+   "properties": {
+    "codigo": "123311",
+    "nombre": "Centro de Salud Familiar Bahía Mansa",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bahía Mansa",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123301",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.12492,
+     -40.57215
+    ]
+   },
+   "properties": {
+    "codigo": "123301",
+    "nombre": "Centro de Salud Familiar Dr. Marcelo Lopetegui Adams",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Carrera 1400",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.15832,
+     -40.57302
+    ]
+   },
+   "properties": {
+    "codigo": "123300",
+    "nombre": "Centro de Salud Familiar Dr. Pedro Jáuregui",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Victoria 370",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123302",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.14987,
+     -40.58552
+    ]
+   },
+   "properties": {
+    "codigo": "123302",
+    "nombre": "Centro de Salud Familiar Ovejería",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Martín Ruiz de Gamboa 602",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123306",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.15344,
+     -40.56378
+    ]
+   },
+   "properties": {
+    "codigo": "123306",
+    "nombre": "Centro de Salud Familiar Pampa Alegre",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Héroes de La Concepción 769",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123309",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.21565,
+     -40.79306
+    ]
+   },
+   "properties": {
+    "codigo": "123309",
+    "nombre": "Centro de Salud Familiar Practicante Pablo Araya (Ex Río Negro)",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Buschmann",
+    "comuna": "Río Negro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123312",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46802,
+     -40.60509
+    ]
+   },
+   "properties": {
+    "codigo": "123312",
+    "nombre": "Centro de Salud Familiar Puaucho",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Norte Sur",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.15482,
+     -40.91304
+    ]
+   },
+   "properties": {
+    "codigo": "123307",
+    "nombre": "Centro de Salud Familiar Purranque",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "21 de Mayo 415",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123310",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.17099,
+     -40.56792
+    ]
+   },
+   "properties": {
+    "codigo": "123310",
+    "nombre": "Centro de Salud Familiar Quinto Centenario",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sevilla 1620",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123303",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.16979,
+     -40.5914
+    ]
+   },
+   "properties": {
+    "codigo": "123303",
+    "nombre": "Centro de Salud Familiar Rahue Alto",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Real 2160",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201667",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.991242,
+     -40.813011
+    ]
+   },
+   "properties": {
+    "codigo": "201667",
+    "nombre": "PSR Chan Chan Río Negro",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chan – Chan s/n",
+    "comuna": "Río Negro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "202043",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.718667,
+     -40.545323
+    ]
+   },
+   "properties": {
+    "codigo": "202043",
+    "nombre": "Posta Pucatrihue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pucatrihue s/n. (Caleta Pucatrihue)",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123425",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96472,
+     -40.75995
+    ]
+   },
+   "properties": {
+    "codigo": "123425",
+    "nombre": "Posta de Salud Rural Cancura",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Cancura",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.47159,
+     -40.93519
+    ]
+   },
+   "properties": {
+    "codigo": "123413",
+    "nombre": "Posta de Salud Rural Coligual",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Coligual",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123416",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.053042,
+     -40.991508
+    ]
+   },
+   "properties": {
+    "codigo": "123416",
+    "nombre": "Posta de Salud Rural Colonia Ponce",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Colonia Ponce",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.3485,
+     -40.92093
+    ]
+   },
+   "properties": {
+    "codigo": "123412",
+    "nombre": "Posta de Salud Rural Crucero ( Purranque)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Crucero",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.459478,
+     -40.648506
+    ]
+   },
+   "properties": {
+    "codigo": "123402",
+    "nombre": "Posta de Salud Rural Cuinco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Cuinco",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.54169,
+     -40.93138
+    ]
+   },
+   "properties": {
+    "codigo": "123414",
+    "nombre": "Posta de Salud Rural Hueyusca",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Calle principal",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123434",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.27102,
+     -40.70951
+    ]
+   },
+   "properties": {
+    "codigo": "123434",
+    "nombre": "Posta de Salud Rural Huilma",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huilma",
+    "comuna": "Río Negro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.888152,
+     -40.711748
+    ]
+   },
+   "properties": {
+    "codigo": "123404",
+    "nombre": "Posta de Salud Rural Pichi Damas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pichi Damas",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123430",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.439822,
+     -40.563754
+    ]
+   },
+   "properties": {
+    "codigo": "123430",
+    "nombre": "Posta de Salud Rural Purrehuín",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Purrehuín",
+    "comuna": "San Juan de la Costa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123422",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.89012,
+     -40.83015
+    ]
+   },
+   "properties": {
+    "codigo": "123422",
+    "nombre": "Posta de Salud Rural Rupanco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Rupanco",
+    "comuna": "Puerto Octay",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.866683,
+     -40.942171
+    ]
+   },
+   "properties": {
+    "codigo": "123419",
+    "nombre": "Posta de Salud Rural San Pedro de Purranque",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector San Pedro de Purranque",
+    "comuna": "Purranque",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.29243,
+     -40.77142
+    ]
+   },
+   "properties": {
+    "codigo": "123410",
+    "nombre": "Posta de Salud Rural Tres Esteros",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Tras Esteros",
+    "comuna": "Río Negro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123203",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.121051,
+     -40.583676
+    ]
+   },
+   "properties": {
+    "codigo": "123203",
+    "nombre": "Clínica Alemana de Osorno",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Zenteno 1530",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "123209",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.122179,
+     -40.584097
+    ]
+   },
+   "properties": {
+    "codigo": "123209",
+    "nombre": "Clínica de la AChS Osorno",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Zenteno 1529",
+    "comuna": "Osorno",
+    "en_comuna": false
+   }
+  }
+ ]
+}

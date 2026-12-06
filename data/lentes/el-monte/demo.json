@@ -1,0 +1,599 @@
+[
+ {
+  "pregunta": "Vivo en El Monte. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "El Monte tiene 37.497 habitantes (Censo 2024). En El Monte el SEIA registra 215 proyectos desde 1993: 88 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 5. Lo que viene (en calificación): Ruta 78 Fase 2: Tramo Santiago San Antonio (Sociedad Concesionaria Autopista San Antonio-Santiago S.A., EIA, US$ 915 millones); Nueva Subestación El Lazo, Nueva Subestación Monte Blanco, Nueva Línea 1x110 kV El Pimiento - Monte Blanco, Nueva Línea 1x110 kV Monte Blanco - El Lazo y Nueva Línea 1x110 kV El Lazo-El Pimiento (Transmisora de Energía de Santiago S.A, EIA, US$ 22 millones).",
+  "en_calificacion": [
+   {
+    "id": "2166001674",
+    "nombre": "Ruta 78 Fase 2: Tramo Santiago San Antonio",
+    "titular": "Sociedad Concesionaria Autopista San Antonio-Santiago S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 915.0,
+    "fecha_presentacion": "20/08/2025",
+    "tipologia_descripcion": "Ejecución de obras, programas o actividades en parques nacionales, reservas nacionales, monumentos naturales, reservas de zonas vírgenes, santuarios de la naturaleza, parques marinos, reservas marinas o en cualesquiera otra área colocada bajo protección oficial, en los casos en que la legislación respectiva lo permita",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166001674&modo=ficha"
+   },
+   {
+    "id": "2168473910",
+    "nombre": "Nueva Subestación El Lazo, Nueva Subestación Monte Blanco, Nueva Línea 1x110 kV El Pimiento - Monte Blanco, Nueva Línea 1x110 kV Monte Blanco - El Lazo y Nueva Línea 1x110 kV El Lazo-El Pimiento",
+    "titular": "Transmisora de Energía de Santiago S.A",
+    "presentacion": "EIA",
+    "inversion_mmusd": 22.0,
+    "fecha_presentacion": "26/05/2026",
+    "tipologia_descripcion": "Subestaciones",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168473910&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 5,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 25 instalaciones en El Monte: 74 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Club Deportivo San Francisco (D-054-2017, con un programa de cumplimiento en ejecución). Terminados: 2 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 18 hechos (16 graves y 2 leves); 16 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Cerdos La Isla - Agricola El Monte S.A. (D-033-2015, grave, incumple la RCA 597/2006): «Sistema de tratamiento operativo parcialmente (homogenización y separación de solidos), faltando implementar en operación etapas de degradación biológica (lodos activados y laguna anaeróbica), deshidratado de lodos, laguna de estabilización y almacenaje».\n• Club Deportivo San Francisco (D-054-2017, leve): «La obtención, con fecha 18 de febrero de 2017, de Nivel de Presión Sonora Corregido (NPC) de 61 dB(A) en el Receptor N° 1, en horario nocturno, medido en un receptor sensible ubicado en Zona III».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CERDOS LA ISLA - AGRICOLA EL MONTE S.A.",
+    "id_sma": "4493",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -33.663619,
+    "lon": -70.948324,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/4493",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [
+     {
+      "descripcion": "RCA 597-2006-XIII",
+      "id_seia": "1057087",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Mejoramiento Tecnológico del Sistema de Tratamiento para Plantel de Cerdos La Isla",
+      "id_seia": "1057087",
+      "estado": "Aprobado",
+      "titular": "Agrícola El Monte S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1057087&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-033-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "10-08-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1249",
+      "titular": "AGRICOLA EL MONTE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Sistema de tratamiento operativo parcialmente (homogenización y separación de solidos), faltando implementar en operación etapas de degradación biológica (lodos activados y laguna anaeróbica), deshidratado de lodos, laguna de estabilización y almacenaje.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Sistema de tratamiento operativo parcialmente (homogenización y separación de solidos), faltando implementar en operación etapas de degradación biológica (lodos activados y laguna anaeróbica), deshidratado de lodos, laguna de estabilización y almacenaje.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Aplicación de purines en zonas no autorizadas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Aplicación de purines en época de lluvias y apozamiento de RILes.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento en periodicidad de Plan de Monitoreo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Superación de ciertos parámetros de Plan de Monitoreo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de Plan de Mitigación de Contingencias por olores molestos y vectores.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de Plan de Mitigación de Olores para Contingencias por malos olores y vectores.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "597/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057087"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Sistema de tratamiento operativo parcialmente (homogenización y separación de solidos), faltando implementar en operación etapas de degradación biológica (lodos activados y laguna anaeróbica), deshidratado de lodos, laguna de estabilización y almacenaje.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Sistema de tratamiento operativo parcialmente (homogenización y separación de solidos), faltando implementar en operación etapas de degradación biológica (lodos activados y laguna anaeróbica), deshidratado de lodos, laguna de estabilización y almacenaje.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Aplicación de purines en zonas no autorizadas y/o en predios sin cultivos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Aplicación de purines en época de lluvias y apozamiento de RILes.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Infiltración de purín en aguas subterráneas por falta de revestimiento de acequia de conducción de purines crudos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de Plan de Mitigación de Olores para Contingencias por derrame de purín crudo por falla de bomba impulsora.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de Plan de Mitigación de Olores para Contingencias por malos olores y vectores.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de Plan de Mitigación de Olores para Contingencias por malos olores y vectores.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "594/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1057270"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-08-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100009939"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 933 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-08-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700029098"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 933",
+       "tipo": "Otros",
+       "fecha": "2018-08-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200029100"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CLUB DEPORTIVO SAN FRANCISCO",
+    "id_sma": "13839",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.680022907678946,
+    "lon": -70.97715748385315,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13839",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-054-2017",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "04-08-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1592",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 18 de febrero de 2017, de Nivel de Presión Sonora Corregido (NPC) de 61 dB(A) en el Receptor N° 1, en horario nocturno, medido en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-08-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100018426"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "PdC Refundido con correcciones",
+       "tipo": "PDC Refundido",
+       "fecha": "2018-02-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300021502"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ESCUELA DE LENGUAJE Y PÁRVULOS AMARAL",
+    "id_sma": "15958",
+    "categoria": "Equipamiento",
+    "subcategoria": "Establecimiento educacional",
+    "lat": -33.6870002,
+    "lon": -71.02541889999998,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15958",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-214-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "31-12-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2116",
+      "titular": "CORPORACION EDUCACIONAL ESCUELA AMARAL DE PENAFLOR",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 9 de octubre de 2018, de un Nivel de Presión Sonora Corregido (NPC) de 68 dB(A), medición efectuada en horario diurno (07:00 a 21:00 horas), en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-12-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100033046"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1576 SMA 2022 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-09-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700054343"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular e interesados de desistimiento",
+       "tipo": "Otros",
+       "fecha": "2024-09-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200074508"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en El Monte. La más cercana es Talagante, a 3.4 km. Promedio del último año con norma de referencia: MP10 44.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Talagante; MP2,5 19.26 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Talagante. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Talagante",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 3.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D28",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2019-12-31",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 2.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 15.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-27",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 9.85,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2019-09-20",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 0.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2020-01-23",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 16.87,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 25.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.26,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 189 derechos de agua concedidos en El Monte, por 7.274,1 l/s en total (superficial y corriente: 6.120,5 l/s, subterránea: 1.090,9 l/s, superficial: 62,6 l/s). Quienes más tienen: Antonio Ferrer (4.250,0 l/s); Inversiones Arlequin Limitada (1.050,0 l/s); Agricola Persea Limitada (362,1 l/s). Por uso: uso industrial 3.250,0 l/s; riego 2.130,9 l/s; bebida/uso domestico/saneamiento 108,0 l/s.",
+  "agua": {
+   "derechos": 189,
+   "caudal_total_l_s": 7274.09,
+   "por_tipo_l_s": {
+    "Consuntivo": 4024.09,
+    "No Consuntivo": 3250.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 6120.52,
+    "Subterranea": 1090.92,
+    "Superficial": 62.64
+   },
+   "por_uso_l_s": {
+    "Uso Industrial": 3250.0,
+    "Riego": 2130.86,
+    "sin informar": 1480.74,
+    "Otros Usos": 304.49,
+    "Bebida/Uso Domestico/Saneamiento": 108.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ANTONIO FERRER",
+     "caudal_l_s": 4250.0
+    },
+    {
+     "titular": "INVERSIONES ARLEQUIN LIMITADA",
+     "caudal_l_s": 1050.0
+    },
+    {
+     "titular": "AGRICOLA PERSEA LIMITADA",
+     "caudal_l_s": 362.07
+    },
+    {
+     "titular": "AGUAS ANDINAS S.A.",
+     "caudal_l_s": 201.5
+    },
+    {
+     "titular": "EDUARDO WALSEN VILLALON",
+     "caudal_l_s": 150.0
+    },
+    {
+     "titular": "AGRICOLA EL MONTE S.A.",
+     "caudal_l_s": 108.46
+    },
+    {
+     "titular": "EMPRESA METROPOLITANA DE OBRAS SANITARIAS S.A.",
+     "caudal_l_s": 100.0
+    },
+    {
+     "titular": "AGROINDUSTRIAL EL PAICO LIMITADA",
+     "caudal_l_s": 92.0
+    }
+   ],
+   "sin_caudal_convertible": 3,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

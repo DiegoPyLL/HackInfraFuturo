@@ -1,0 +1,184 @@
+[
+ {
+  "pregunta": "Vivo en San Fabián. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "San Fabián tiene 5.245 habitantes (Censo 2024). En San Fabián el SEIA registra 34 proyectos desde 1993: 13 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 9 instalaciones en San Fabián: 2 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con sanción. Multas registradas en SNIFA: 5,8 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Aserradero San Fabián (D-083-2022, leve, multa de 5,8 UTA): «La obtención, con fecha 18 de febrero del 2021, de un Nivel de Presión Sonora Corregido (NPC) de 73 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ASERRADERO SAN FABIÁN",
+    "id_sma": "18510",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -36.543604,
+    "lon": -71.558612,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18510",
+    "multa_total_uta": 5.8,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-083-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "17-05-2022",
+      "pdc": "No",
+      "multa_uta": 5.8,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2900",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 18 de febrero del 2021, de un Nivel de Presión Sonora Corregido (NPC) de 73 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.8
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-05-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100051906"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-03-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800059708"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación a interesado",
+       "tipo": "Otros",
+       "fecha": "2023-04-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200059712"
+      },
+      "estado_pago": "Pendiente con Convenio de Pago",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en San Fabián. La más cercana es San Carlos, a 45.8 km. Promedio del último año con norma de referencia: MP2,5 20.77 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Carlos.",
+  "estaciones": [
+   {
+    "nombre": "San Carlos",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 45.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/884",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.77,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 36
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 197 derechos de agua concedidos en San Fabián, por 143.746.656,0 l/s en total (superficial y corriente: 143.746.162,9 l/s, subterránea: 493,1 l/s). Quienes más tienen: Carlos Armin Diaz Astudillo (102.272.858,4 l/s); Direccion Nacional De Obras Hidraulicas (13.616.687,6 l/s); Hidroelectrica Trekan S.A (12.069.073,2 l/s). Por uso: energia hidroeléctrica 128.477.082,5 l/s; riego 44.639,4 l/s; bebida/uso domestico/saneamiento 38,7 l/s.",
+  "agua": {
+   "derechos": 197,
+   "caudal_total_l_s": 143746656.03,
+   "por_tipo_l_s": {
+    "No Consuntivo": 143638605.17,
+    "Consuntivo": 108050.85
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 143746162.91,
+    "Subterranea": 493.12
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 128477082.54,
+    "sin informar": 12466116.87,
+    "Otros Usos": 2758778.47,
+    "Riego": 44639.45,
+    "Bebida/Uso Domestico/Saneamiento": 38.7
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CARLOS ARMIN DIAZ ASTUDILLO",
+     "caudal_l_s": 102272858.4
+    },
+    {
+     "titular": "DIRECCION NACIONAL DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 13616687.6
+    },
+    {
+     "titular": "HIDROELECTRICA TREKAN S.A",
+     "caudal_l_s": 12069073.2
+    },
+    {
+     "titular": "BORIS BRÜNING PACHECO",
+     "caudal_l_s": 11321580.4
+    },
+    {
+     "titular": "DOÑA BEA, AGRICOLA Y FORESTAL LIMITADA",
+     "caudal_l_s": 2758738.0
+    },
+    {
+     "titular": "WASSERKRAFT INVERSIONES E.I.R.L.",
+     "caudal_l_s": 927013.4
+    },
+    {
+     "titular": "MARCO ANTONIO CACERES ULE",
+     "caudal_l_s": 176789.9
+    },
+    {
+     "titular": "ASTRID BEATRIZ DIAZ ASTUDILLO",
+     "caudal_l_s": 111345.9
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

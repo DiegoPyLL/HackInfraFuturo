@@ -1,0 +1,443 @@
+[
+ {
+  "pregunta": "Vivo en Máfil. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Máfil tiene 8.074 habitantes (Censo 2024). En Máfil el SEIA registra 100 proyectos desde 1993: 36 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 8 instalaciones en Máfil: 3 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Lácteos Runca (F-001-2023, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 grave). Los casos más graves:\n• Lácteos Runca (F-001-2023, grave): «Construcción y operación de una Planta de Tratamiento de Residuos Líquidos Industriales, cuyos efluentes se disponen en riego, sin contar con Resolución de Calificación Ambiental previa que lo autorice».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "LÁCTEOS RUNCA",
+    "id_sma": "19428",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Elaboración de productos lácteos",
+    "lat": -39.679665,
+    "lon": -72.903996,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19428",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-001-2023",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "09-02-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3194",
+      "titular": "ALIMENTOS RUNCA VALDIVIA LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Construcción y operación de una Planta de Tratamiento de Residuos Líquidos Industriales, cuyos efluentes se disponen en riego, sin contar con Resolución de Calificación Ambiental previa que lo autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-02-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100057977"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación correo electrónico Res. Ex. 8. Rol F 001 2023",
+       "tipo": "Otros",
+       "fecha": "2026-11-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100451"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "3 estaciones de SINCA en Máfil; hoy se mide nada. Se dejaron de medir: CO, MP10, NO, NOx, NO₂, O₃, SO₂: no hay datos públicos actuales para compararlos con la norma.",
+  "estaciones": [
+   {
+    "nombre": "Consultorio Máfil",
+    "propietario": "Celulosa Arauco y Constitución",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 472.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/126",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 4.33,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 3.09,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.14,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 10.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 3.7,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 19.93,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     }
+    ]
+   },
+   {
+    "nombre": "Vivero Los Castaños",
+    "propietario": "Celulosa Arauco y Constitución",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 498.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/94",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-04",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.51,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2008-04-04",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.23,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.7,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.11,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2008-01-03",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 12.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2008-01-03",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.47,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-02",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 14.3,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Fundo La Ribera",
+    "propietario": "Celulosa Arauco y Constitución",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 516.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/49",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-28",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.37,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.39,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.12,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-28",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.13,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-28",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 12.21,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.19,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 21.71,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 445 derechos de agua concedidos en Máfil, por 13.636,9 l/s en total (superficial y corriente: 12.943,2 l/s, subterránea: 656,7 l/s, superficial: 37,0 l/s). Quienes más tienen: Pedro Andres Matamala Monforte (3.052,0 l/s); Elizabeth Sanchez Matus (2.357,2 l/s); Hidroelectrica Agua Viva S.A. (1.500,0 l/s). Por uso: piscicultura 4.226,6 l/s; riego 4.197,6 l/s; energia hidroeléctrica 1.514,1 l/s.",
+  "agua": {
+   "derechos": 445,
+   "caudal_total_l_s": 13636.92,
+   "por_tipo_l_s": {
+    "Consuntivo": 7686.52,
+    "No Consuntivo": 5950.39
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 12943.22,
+    "Subterranea": 656.7,
+    "Superficial": 37.0
+   },
+   "por_uso_l_s": {
+    "Piscicultura": 4226.6,
+    "Riego": 4197.57,
+    "sin informar": 2673.89,
+    "Energia Hidroeléctrica": 1514.08,
+    "Bebida/Uso Domestico/Saneamiento": 584.75,
+    "Otros Usos": 432.06,
+    "SilvoAgropecuario": 7.96
+   },
+   "titulares_l_s": [
+    {
+     "titular": "PEDRO ANDRES MATAMALA MONFORTE",
+     "caudal_l_s": 3051.99
+    },
+    {
+     "titular": "ELIZABETH SANCHEZ MATUS",
+     "caudal_l_s": 2357.23
+    },
+    {
+     "titular": "HIDROELECTRICA AGUA VIVA S.A.",
+     "caudal_l_s": 1500.0
+    },
+    {
+     "titular": "DRAKE AGRIBUSINESS CHILE SPA",
+     "caudal_l_s": 1444.31
+    },
+    {
+     "titular": "AGR. CRAN CHILE LIMITADA",
+     "caudal_l_s": 798.0
+    },
+    {
+     "titular": "SURALIS S.A",
+     "caudal_l_s": 293.0
+    },
+    {
+     "titular": "AGRICOLA RIO IÑAQUE LIMITADA",
+     "caudal_l_s": 255.0
+    },
+    {
+     "titular": "SOCIEDAD RECUPERADORA DE FIBRA S.A",
+     "caudal_l_s": 201.42
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

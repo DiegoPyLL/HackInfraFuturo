@@ -1,0 +1,987 @@
+[
+ {
+  "pregunta": "Vivo en Talcahuano. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Talcahuano tiene 147.322 habitantes (Censo 2024). En Talcahuano el SEIA registra 356 proyectos desde 1993: 216 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 9. Lo que viene (en calificación): Optimización y Dragado en Terminal Marítimo San Vicente, Enap Refinerías S.A. Modificación RCA 325/2001 (ENAP REFINERIAS S.A, EIA, US$ 60 millones).",
+  "en_calificacion": [
+   {
+    "id": "2162845640",
+    "nombre": "Optimización y Dragado en Terminal Marítimo San Vicente, Enap Refinerías S.A. Modificación RCA 325/2001",
+    "titular": "ENAP REFINERIAS S.A",
+    "presentacion": "EIA",
+    "inversion_mmusd": 60.0,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Dragado",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162845640&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 9,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 129 instalaciones en Talcahuano: 197 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Cantera Fundo Lo Alfaro (D-061-2022, con un programa de cumplimiento en ejecución). Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 3,7 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (1 grave y 2 leves); 1 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Cantera Fundo Lo Alfaro (D-061-2022, grave, incumple la RCA 326/2006): «La empresa no da cumplimiento a las medidas de extracción de áridos dispuestas en la RCA 326/2006, lo que se manifiesta en».\n• Restobar Scarlet -Thno (D-047-2025, leve, multa de 3,7 UTA): «La obtención, con fecha 17 de octubre de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 62 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona III».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Restobar Scarlet -Thno",
+    "id_sma": "23116",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -36.72337,
+    "lon": -73.10994,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23116",
+    "multa_total_uta": 3.7,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-047-2025",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "26-02-2025",
+      "pdc": "No",
+      "multa_uta": 3.7,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4032",
+      "titular": "RESTAURANT SCARLETT SPA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 17 de octubre de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 62 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.7
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-02-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100080638"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2311/2026 resuelve procedimiento sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800097394"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por correo electrónico Res. Ex. N° 2311/2026 a interesado",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2026-08-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400097396"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CANTERA FUNDO LO ALFARO",
+    "id_sma": "3728",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -36.658792,
+    "lon": -73.098166,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3728",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 326-2006-VIII",
+      "id_seia": "1337421",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1337421"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Extracción de áridos Fundo Lo Alfaro",
+      "id_seia": "1337421",
+      "estado": "Aprobado",
+      "titular": "Sociedad Extractora y Comercializadora de Aridos Santa Fe Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1337421&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-061-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "07-04-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2859",
+      "titular": "SOCIEDAD EXTRACTORA Y COMERCIALIZADORA DE ARIDOS SANTA FE LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La empresa no da cumplimiento a las medidas de extracción de áridos dispuestas en la RCA 326/2006, lo que se manifiesta en:\n-No utilizar el método extractivo de terraza.\n-Falta de obras y canalizaciones que contempla el manejo de aguas lluvias.\n- Inexistencia de medidas para evitar el arrastre de sedimentos al mar.\n-Construcción y operación de plataformas con escarpe y de estacionamientos.\n-Realización de intervenciones en la zona de playa.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "326/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1337421"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-04-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100051072"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "RESUELVE PRESENTACIÓN DE SOCIEDAD LO ALFARO LTDA.",
+       "tipo": "Otros",
+       "fecha": "2024-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200071754"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "UNIMARC TALCAHUANO",
+    "id_sma": "20350",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -36.724416,
+    "lon": -73.116385,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/20350",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-082-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-04-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3649",
+      "titular": "RENDIC HERMANOS S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 24 de junio de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 57 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-04-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100070727"
+      },
+      "resolucion": {
+       "nombre": "RES 2814 Resolución de ejecución satisfactoria del PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-10-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700099598"
+      },
+      "ultimo_documento": {
+       "nombre": "RES 2814 Resolución de ejecución satisfactoria del PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-10-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700099598"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "6 estaciones de SINCA en Talcahuano; hoy se mide CO, MP10, MP2,5, NO, NOx, NO₂, O₃, SO₂. Promedio del último año con norma de referencia: SO₂ 0.57 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Inpesca; MP10 29.91 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Inpesca; MP2,5 19.41 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Inpesca; SO₂ 1.15 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Indura; NO₂ 7.48 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Indura; MP10 30.61 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Indura; MP2,5 14.72 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Indura; SO₂ 1.27 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Consultorio - San Vicente; NO₂ 6.85 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Consultorio - San Vicente; MP10 28.91 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Consultorio - San Vicente; MP2,5 17.3 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Consultorio - San Vicente; MP10 43.43 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Nueva Libertad; MP2,5 20.19 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Nueva Libertad; SO₂ 3.24 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en JUNJI; NO₂ 7.12 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en JUNJI; MP10 38.74 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en JUNJI; MP2,5 29.15 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en JUNJI; SO₂ 2.24 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en ENAP Price; NO₂ 6.59 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en ENAP Price; MP10 26.8 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en ENAP Price; MP2,5 13.88 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en ENAP Price; SO₂ 0.86 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Bocatoma; MP10 18.45 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Bocatoma; MP2,5 13.16 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Bocatoma; SO₂ 1.98 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Kingston College; NO₂ 3.16 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Kingston College; MP10 21.41 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Kingston College; MP2,5 11.43 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Kingston College. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Inpesca",
+    "propietario": "ENAP",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 1.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/209",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2006-11-09",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.57,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-03-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-10-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.41,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 31
+     }
+    ]
+   },
+   {
+    "nombre": "Indura",
+    "propietario": "ENAP",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 2.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/104",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.15,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.48,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.32,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.57,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 30.61,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2017-02-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 14.72,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 6
+     }
+    ]
+   },
+   {
+    "nombre": "Consultorio - San Vicente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 3.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/241",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-20",
+      "hasta": "2026-11-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.27,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2016-10-22",
+      "hasta": "2026-11-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.46,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2016-10-22",
+      "hasta": "2026-11-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.85,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2016-10-22",
+      "hasta": "2026-11-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.23,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2010-09-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-09-29",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.3,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 17
+     }
+    ]
+   },
+   {
+    "nombre": "San Vicente, Bomberos",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 3.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/91",
+    "parametros": []
+   },
+   {
+    "nombre": "Libertad",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 3.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/127",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-06-02",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 61.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-06-02",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 20.99,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 6
+     }
+    ]
+   },
+   {
+    "nombre": "Nueva Libertad",
+    "propietario": "Compañía Siderurgica Huachipato",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 533.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/240",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-10-23",
+      "hasta": "2020-07-19",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 5.97,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-10-23",
+      "hasta": "2020-07-19",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 6.14,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2014-01-21",
+      "hasta": "2020-07-19",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 1.94,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-10-23",
+      "hasta": "2020-07-07",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 1.54,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2015-07-29",
+      "hasta": "2020-06-29",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 13.41,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-10-23",
+      "hasta": "2020-07-19",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 8.06,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2009-10-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 43.43,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 13
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-10-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.19,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 40
+     }
+    ]
+   },
+   {
+    "nombre": "JUNJI",
+    "propietario": "ENAP",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 3.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/804",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2000-04-14",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.24,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.12,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.56,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.43,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-03-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.74,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2011-12-29",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.15,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 48
+     }
+    ]
+   },
+   {
+    "nombre": "ENAP Price",
+    "propietario": "ENAP",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 4.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/838",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-07-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.24,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.59,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.63,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.04,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2010-10-03",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.8,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-12-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.88,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     }
+    ]
+   },
+   {
+    "nombre": "Bocatoma",
+    "propietario": "ENAP",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 5.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/805",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2016-05-06",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.86,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2005-06-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.45,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-05-06",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.16,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 5
+     }
+    ]
+   },
+   {
+    "nombre": "Kingston College",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 6.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/827",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2016-12-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.98,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-08-12",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.84,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-08-12",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.16,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-08-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-08-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.82,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-08-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.95,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.43,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 38 derechos de agua concedidos en Talcahuano, por 3.534,3 l/s en total (superficial y corriente: 3.298,3 l/s, subterránea: 236,0 l/s). Quienes más tienen: Cap S.A. (3.200,0 l/s); Moly-Cop Chile S.A. (84,0 l/s); Cristian Arturo Gantes Young (45,6 l/s). Por uso: uso industrial 3.362,4 l/s; bebida/uso domestico/saneamiento 52,6 l/s; riego 6,2 l/s.",
+  "agua": {
+   "derechos": 38,
+   "caudal_total_l_s": 3534.34,
+   "por_tipo_l_s": {
+    "No Consuntivo": 3200.0,
+    "Consuntivo": 334.34
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 3298.35,
+    "Subterranea": 235.98
+   },
+   "por_uso_l_s": {
+    "Uso Industrial": 3362.43,
+    "sin informar": 113.12,
+    "Bebida/Uso Domestico/Saneamiento": 52.56,
+    "Riego": 6.22
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CAP S.A.",
+     "caudal_l_s": 3200.0
+    },
+    {
+     "titular": "MOLY-COP CHILE S.A.",
+     "caudal_l_s": 84.0
+    },
+    {
+     "titular": "CRISTIAN ARTURO GANTES YOUNG",
+     "caudal_l_s": 45.56
+    },
+    {
+     "titular": "MARIO ROJAS SEPULVEDA",
+     "caudal_l_s": 40.5
+    },
+    {
+     "titular": "SALMONES BLUMAR S.A.",
+     "caudal_l_s": 30.0
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ENERGIA  ENEX S.A",
+     "caudal_l_s": 25.0
+    },
+    {
+     "titular": "ESMAX DISTRIBUCION SPA",
+     "caudal_l_s": 22.0
+    },
+    {
+     "titular": "CEMENTOS BIO BIO DEL SUR S.A.",
+     "caudal_l_s": 20.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

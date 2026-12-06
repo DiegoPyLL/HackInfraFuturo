@@ -1,0 +1,128 @@
+[
+ {
+  "pregunta": "Vivo en Colchane. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Colchane tiene 790 habitantes (Censo 2024). En Colchane el SEIA registra 41 proyectos desde 1993: 15 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 0. Lo que viene (en calificación): Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 14 instalaciones en Colchane: 4 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Colchane. La más cercana es Alto Hospicio, a 177.0 km. Promedio del último año con norma de referencia: MP2,5 5.39 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Alto Hospicio. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Alto Hospicio",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 177.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/117",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-09",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.39,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 67 derechos de agua concedidos en Colchane, por 441,9 l/s en total (superficial y corriente: 353,2 l/s, superficial: 88,7 l/s). Quienes más tienen: Claudio Challapa Chamaca Y Otros (90,0 l/s); Tiburcio Vilches Gomez Y Otros (66,0 l/s); Sixto Francisco Mamani Choque Y Otros (56,0 l/s). Por uso: riego 5,9 l/s; bebida/uso domestico/saneamiento 0,2 l/s.",
+  "agua": {
+   "derechos": 67,
+   "caudal_total_l_s": 441.88,
+   "por_tipo_l_s": {
+    "Consuntivo": 441.88
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 353.23,
+    "Superficial": 88.65
+   },
+   "por_uso_l_s": {
+    "sin informar": 399.22,
+    "Otros Usos": 36.51,
+    "Riego": 5.9,
+    "Bebida/Uso Domestico/Saneamiento": 0.25
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CLAUDIO CHALLAPA CHAMACA Y OTROS",
+     "caudal_l_s": 90.0
+    },
+    {
+     "titular": "TIBURCIO VILCHES GOMEZ Y OTROS",
+     "caudal_l_s": 66.0
+    },
+    {
+     "titular": "SIXTO FRANCISCO MAMANI CHOQUE Y OTROS",
+     "caudal_l_s": 56.0
+    },
+    {
+     "titular": "COMUNEROS DEL PUEBLO DE ESCAPIÑA",
+     "caudal_l_s": 50.0
+    },
+    {
+     "titular": "COMUNIDAD INDIGENA AYMARA DE ANCUYO",
+     "caudal_l_s": 35.23
+    },
+    {
+     "titular": "COMUNIDAD INDIGENA DE BERENGUELA",
+     "caudal_l_s": 33.0
+    },
+    {
+     "titular": "ANDRES AVELINO MAMANI GARCIA",
+     "caudal_l_s": 32.0
+    },
+    {
+     "titular": "HUGO RICARDO VILCHES CONDORI Y OTROS",
+     "caudal_l_s": 30.0
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

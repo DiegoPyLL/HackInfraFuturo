@@ -1,0 +1,212 @@
+[
+ {
+  "pregunta": "Vivo en Las Cabras. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Las Cabras tiene 27.554 habitantes (Censo 2024). En Las Cabras el SEIA registra 144 proyectos desde 1993: 68 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 6. Lo que viene (en calificación): Variantes de la Concesión Ruta 66 Camino de la Fruta (Dirección General de Concesiones de Obras Públicas del Ministerio de Obras Públicas, EIA, US$ 400 millones).",
+  "en_calificacion": [
+   {
+    "id": "2161883211",
+    "nombre": "Variantes de la Concesión Ruta 66 Camino de la Fruta",
+    "titular": "Dirección General de Concesiones de Obras Públicas del Ministerio de Obras Públicas",
+    "presentacion": "EIA",
+    "inversion_mmusd": 400.5,
+    "fecha_presentacion": "05/06/2024",
+    "tipologia_descripcion": "Proyectos de extracción de áridos y greda",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161883211&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 18 instalaciones en Las Cabras: 5 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Empresa Agrofarming S.A - Las Cabras (D-133-2024, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Empresa Agrofarming S.A - Las Cabras (D-133-2024, leve): «La obtención, con fecha 13 de septiembre de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 57 dB(A); y, la obtención, con fecha 14 de septiembre de 2022, de NPC de 57 y 55 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona Rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "EMPRESA AGROFARMING S.A - LAS CABRAS",
+    "id_sma": "22703",
+    "categoria": "Otras categorías",
+    "subcategoria": "Otros",
+    "lat": -34.230091,
+    "lon": -71.365968,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22703",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-133-2024",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "27-06-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3705",
+      "titular": "AGROFARMING S.A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de septiembre de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 57 dB(A); y, la obtención, con fecha 14 de septiembre de 2022, de NPC de 57 y 55 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-06-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100072253"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación denunciante RE N° 4",
+       "tipo": "Otros",
+       "fecha": "2025-03-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200080811"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Las Cabras. La más cercana es Rengo, a 51.4 km. Promedio del último año con norma de referencia: MP10 41.28 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Rengo; MP2,5 19.55 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Rengo. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Rengo",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 51.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/611",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.18,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.28,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.55,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 33
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 368 derechos de agua concedidos en Las Cabras, por 4.354,8 l/s en total (subterránea: 3.582,5 l/s, superficial y corriente: 692,3 l/s, superficial: 80,0 l/s). Quienes más tienen: Agrícola Ballerina Chile Limitada (635,0 l/s); Sociedad Agricola  El Porvenir S.A. (341,0 l/s); Agricola Ballerina Chile Ltda. (232,0 l/s). Por uso: riego 3.019,2 l/s; bebida/uso domestico/saneamiento 203,1 l/s; uso industrial 35,0 l/s.",
+  "agua": {
+   "derechos": 368,
+   "caudal_total_l_s": 4354.83,
+   "por_tipo_l_s": {
+    "Consuntivo": 4354.83
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 3582.52,
+    "Superficial y Corriente": 692.31,
+    "Superficial": 80.0
+   },
+   "por_uso_l_s": {
+    "Riego": 3019.15,
+    "sin informar": 1079.09,
+    "Bebida/Uso Domestico/Saneamiento": 203.08,
+    "Uso Industrial": 35.0,
+    "Otros Usos": 18.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRÍCOLA BALLERINA CHILE LIMITADA",
+     "caudal_l_s": 635.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA  EL PORVENIR S.A.",
+     "caudal_l_s": 341.0
+    },
+    {
+     "titular": "AGRICOLA BALLERINA CHILE LTDA.",
+     "caudal_l_s": 232.0
+    },
+    {
+     "titular": "AGRICOLA E INMOBILIARIA LOS QUILLAYES SEGUNDA LIMITADA",
+     "caudal_l_s": 150.0
+    },
+    {
+     "titular": "ROBERTO SIVORI VERGARA Y OTROS",
+     "caudal_l_s": 150.0
+    },
+    {
+     "titular": "SERGIO ANTONIO CASIMIRO HOCES COPELLI",
+     "caudal_l_s": 150.0
+    },
+    {
+     "titular": "AGRICOLA BALLERINA LIMITADA",
+     "caudal_l_s": 115.0
+    },
+    {
+     "titular": "LABORATORIO BALLERINA LIMITADA",
+     "caudal_l_s": 107.0
+    }
+   ],
+   "sin_caudal_convertible": 21,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

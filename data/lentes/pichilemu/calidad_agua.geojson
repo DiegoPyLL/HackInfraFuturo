@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "pichilemu",
+  "caja": [
+   -72.1038,
+   -34.5815,
+   -71.8909,
+   -34.2929
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.95586009,
+     -34.39940846
+    ]
+   },
+   "properties": {
+    "id": "dga:06120003",
+    "red": "DGA",
+    "cod_bna": "06120003",
+    "nombre": "Pozo El Puesto O San Antonio De Petrel",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Pichilemu",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre E. Topocalma y E. Nilahue",
+    "actualizado": "2022-07-01",
+    "lat": -34.39940846,
+    "lon": -71.95586009,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.9918165,
+     -34.37971276
+    ]
+   },
+   "properties": {
+    "id": "dga:06120004",
+    "red": "DGA",
+    "cod_bna": "06120004",
+    "nombre": "Laguna El Petrel-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pichilemu",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre E. Topocalma y E. Nilahue",
+    "actualizado": "2022-07-01",
+    "lat": -34.37971276,
+    "lon": -71.9918165,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.98706804,
+     -34.39752311
+    ]
+   },
+   "properties": {
+    "id": "dga:06120005",
+    "red": "DGA",
+    "cod_bna": "06120005",
+    "nombre": "Laguna El Ancho-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pichilemu",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre E. Topocalma y E. Nilahue",
+    "actualizado": "2022-07-01",
+    "lat": -34.39752311,
+    "lon": -71.98706804,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.02796053,
+     -34.44849338
+    ]
+   },
+   "properties": {
+    "id": "dga:06120006",
+    "red": "DGA",
+    "cod_bna": "06120006",
+    "nombre": "Laguna Los Perros-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pichilemu",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre E. Topocalma y E. Nilahue",
+    "actualizado": "2022-07-01",
+    "lat": -34.44849338,
+    "lon": -72.02796053,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.97321958,
+     -34.47776866
+    ]
+   },
+   "properties": {
+    "id": "dga:06132005",
+    "red": "DGA",
+    "cod_bna": "06132005",
+    "nombre": "Apr Ciruelos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pichilemu",
+    "vigente": true,
+    "desde": "2015-11-03",
+    "hasta": "",
+    "subcuenca": "Estero Nilahue",
+    "actualizado": "2022-07-01",
+    "lat": -34.47776866,
+    "lon": -71.97321958,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "comuna": "Palena",
+ "region_sinca": "X",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Vialidad",
+   "en_comuna": false,
+   "key": "B05",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Ministerio del Medio Ambiente",
+   "lat_utm": -45.404183,
+   "lon_utm": -72.687459,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/B05",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2017-10-24",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 100,
+      "preliminar": 97,
+      "validado": 3009
+     },
+     "por_anio": {
+      "2017": {
+       "dias": 57,
+       "promedio": 10.23,
+       "max_diario": 24.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 274,
+       "promedio": 33.16,
+       "max_diario": 114.0,
+       "dias_sobre_norma_diaria": 61,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 357,
+       "promedio": 22.67,
+       "max_diario": 114.0,
+       "dias_sobre_norma_diaria": 36,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 22.89,
+       "max_diario": 170.0,
+       "dias_sobre_norma_diaria": 36,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 364,
+       "promedio": 22.98,
+       "max_diario": 84.0,
+       "dias_sobre_norma_diaria": 38,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 365,
+       "promedio": 24.28,
+       "max_diario": 102.0,
+       "dias_sobre_norma_diaria": 41,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 364,
+       "promedio": 18.65,
+       "max_diario": 90.0,
+       "dias_sobre_norma_diaria": 17,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 365,
+       "promedio": 20.35,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 357,
+       "promedio": 17.87,
+       "max_diario": 110.0,
+       "dias_sobre_norma_diaria": 22,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 337,
+       "promedio": 18.36,
+       "max_diario": 110.0,
+       "dias_sobre_norma_diaria": 16,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -45.404183,
+   "lon": -72.687459,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 746 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 209.8
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

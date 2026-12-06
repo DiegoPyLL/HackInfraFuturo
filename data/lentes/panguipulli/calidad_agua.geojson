@@ -1,0 +1,1145 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "panguipulli",
+  "caja": [
+   -72.4977,
+   -39.8445,
+   -72.0598,
+   -39.4253
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 37,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08681012,
+     -39.82283343
+    ]
+   },
+   "properties": {
+    "id": "dga:10104001",
+    "red": "DGA",
+    "cod_bna": "10104001",
+    "nombre": "Rio Llanquihue Antes Lago Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.82283343,
+    "lon": -72.08681012,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.07560354,
+     -39.83612624
+    ]
+   },
+   "properties": {
+    "id": "dga:10104002",
+    "red": "DGA",
+    "cod_bna": "10104002",
+    "nombre": "Apr Choshuenco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.83612624,
+    "lon": -72.07560354,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.1584183,
+     -39.49734978
+    ]
+   },
+   "properties": {
+    "id": "dga:10106004",
+    "red": "DGA",
+    "cod_bna": "10106004",
+    "nombre": "Lago Calafquen En Bahia Licanray",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "1997-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.49734978,
+    "lon": -72.1584183,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.18686667,
+     -39.52079753
+    ]
+   },
+   "properties": {
+    "id": "dga:10106005",
+    "red": "DGA",
+    "cod_bna": "10106005",
+    "nombre": "Lago Calafquen En Centro Del Lago",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "1997-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.52079753,
+    "lon": -72.18686667,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15574742,
+     -39.48329429
+    ]
+   },
+   "properties": {
+    "id": "dga:10106007",
+    "red": "DGA",
+    "cod_bna": "10106007",
+    "nombre": "Rio Melilahuen En Lago Calafquen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "1997-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.48329429,
+    "lon": -72.15574742,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.06806352,
+     -39.51471566
+    ]
+   },
+   "properties": {
+    "id": "dga:10106010",
+    "red": "DGA",
+    "cod_bna": "10106010",
+    "nombre": "Estero Colico En Lago Calafquen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.51471566,
+    "lon": -72.06806352,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.0744077,
+     -39.51707365
+    ]
+   },
+   "properties": {
+    "id": "dga:10106011",
+    "red": "DGA",
+    "cod_bna": "10106011",
+    "nombre": "Estero Nilfe En Lago Calafquen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": false,
+    "desde": "2011-06-01",
+    "hasta": "2020-12-11",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.51707365,
+    "lon": -72.0744077,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.13000475,
+     -39.49611983
+    ]
+   },
+   "properties": {
+    "id": "dga:10106016",
+    "red": "DGA",
+    "cod_bna": "10106016",
+    "nombre": "Lago Calafquen En Bahia Licanray",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.49611983,
+    "lon": -72.13000475,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.18389709,
+     -39.51944638
+    ]
+   },
+   "properties": {
+    "id": "dga:10106017",
+    "red": "DGA",
+    "cod_bna": "10106017",
+    "nombre": "Lago Calafquen Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.51944638,
+    "lon": -72.18389709,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.07363411,
+     -39.51389225
+    ]
+   },
+   "properties": {
+    "id": "dga:10106020",
+    "red": "DGA",
+    "cod_bna": "10106020",
+    "nombre": "Estero Nilfe En Lago Calafquen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.51389225,
+    "lon": -72.07363411,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.1027879,
+     -39.54500815
+    ]
+   },
+   "properties": {
+    "id": "dga:10106022",
+    "red": "DGA",
+    "cod_bna": "10106022",
+    "nombre": "Canal Hueinica En Lago Calafquen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.54500815,
+    "lon": -72.1027879,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2354481,
+     -39.61577819
+    ]
+   },
+   "properties": {
+    "id": "dga:10107001",
+    "red": "DGA",
+    "cod_bna": "10107001",
+    "nombre": "Rio Huanehue Antes Lago Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.61577819,
+    "lon": -72.2354481,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23890514,
+     -39.62022955
+    ]
+   },
+   "properties": {
+    "id": "dga:10107004",
+    "red": "DGA",
+    "cod_bna": "10107004",
+    "nombre": "Apr Coz-Coz",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.62022955,
+    "lon": -72.23890514,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31280989,
+     -39.65252966
+    ]
+   },
+   "properties": {
+    "id": "dga:10108002",
+    "red": "DGA",
+    "cod_bna": "10108002",
+    "nombre": "Lago Panguipulli En Bahia Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "1997-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.65252966,
+    "lon": -72.31280989,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.24718574,
+     -39.70278704
+    ]
+   },
+   "properties": {
+    "id": "dga:10108003",
+    "red": "DGA",
+    "cod_bna": "10108003",
+    "nombre": "Lago Panguipulli En Centro Del Lago",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "1997-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.70278704,
+    "lon": -72.24718574,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.10720956,
+     -39.83224415
+    ]
+   },
+   "properties": {
+    "id": "dga:10108004",
+    "red": "DGA",
+    "cod_bna": "10108004",
+    "nombre": "Lago Panguipulli En Bahia Choshuenco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "1997-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.83224415,
+    "lon": -72.10720956,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.243743,
+     -39.68317804
+    ]
+   },
+   "properties": {
+    "id": "dga:10108006",
+    "red": "DGA",
+    "cod_bna": "10108006",
+    "nombre": "Lago Panguipulli En Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.68317804,
+    "lon": -72.243743,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23538787,
+     -39.62401946
+    ]
+   },
+   "properties": {
+    "id": "dga:10108007",
+    "red": "DGA",
+    "cod_bna": "10108007",
+    "nombre": "Rio Los Ñadis En Lago Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.62401946,
+    "lon": -72.23538787,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.10250173,
+     -39.82500126
+    ]
+   },
+   "properties": {
+    "id": "dga:10108009",
+    "red": "DGA",
+    "cod_bna": "10108009",
+    "nombre": "Lago Panguipulli En Bahia Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.82500126,
+    "lon": -72.10250173,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.24167503,
+     -39.67889498
+    ]
+   },
+   "properties": {
+    "id": "dga:10108010",
+    "red": "DGA",
+    "cod_bna": "10108010",
+    "nombre": "Lago Panguipulli Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.67889498,
+    "lon": -72.24167503,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.3080566,
+     -39.64528479
+    ]
+   },
+   "properties": {
+    "id": "dga:10108011",
+    "red": "DGA",
+    "cod_bna": "10108011",
+    "nombre": "Lago Panguipulli En Bahia Choshuenco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.64528479,
+    "lon": -72.3080566,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08750166,
+     -39.82195001
+    ]
+   },
+   "properties": {
+    "id": "dga:10108012",
+    "red": "DGA",
+    "cod_bna": "10108012",
+    "nombre": "Rio Llanquihue En Lago Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.82195001,
+    "lon": -72.08750166,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2241758,
+     -39.61833785
+    ]
+   },
+   "properties": {
+    "id": "dga:10108013",
+    "red": "DGA",
+    "cod_bna": "10108013",
+    "nombre": "Rio Huanehue En Lago Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.61833785,
+    "lon": -72.2241758,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.20818881,
+     -39.71167708
+    ]
+   },
+   "properties": {
+    "id": "dga:10108014",
+    "red": "DGA",
+    "cod_bna": "10108014",
+    "nombre": "Rio Niltre En Lago Panguipulli",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.71167708,
+    "lon": -72.20818881,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.3170149,
+     -39.60767443
+    ]
+   },
+   "properties": {
+    "id": "dga:10108016",
+    "red": "DGA",
+    "cod_bna": "10108016",
+    "nombre": "Apr Anca-Comoe",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.60767443,
+    "lon": -72.3170149,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.32888233,
+     -39.65672026
+    ]
+   },
+   "properties": {
+    "id": "dga:10108017",
+    "red": "DGA",
+    "cod_bna": "10108017",
+    "nombre": "Apr Vista Hermosa - Pelupulli",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.65672026,
+    "lon": -72.32888233,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31584407,
+     -39.68342686
+    ]
+   },
+   "properties": {
+    "id": "dga:10108018",
+    "red": "DGA",
+    "cod_bna": "10108018",
+    "nombre": "Apr Chauquen Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Valdivia Alto (hasta desague Lago Panguipulli)",
+    "actualizado": "2022-07-01",
+    "lat": -39.68342686,
+    "lon": -72.31584407,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45716359,
+     -39.77550619
+    ]
+   },
+   "properties": {
+    "id": "dga:10111001",
+    "red": "DGA",
+    "cod_bna": "10111001",
+    "nombre": "Rio San Pedro En Desague Lago Rinihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.77550619,
+    "lon": -72.45716359,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.43592138,
+     -39.79043404
+    ]
+   },
+   "properties": {
+    "id": "dga:10111003",
+    "red": "DGA",
+    "cod_bna": "10111003",
+    "nombre": "Lago Riñihue En Desagüe",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "1987-06-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.79043404,
+    "lon": -72.43592138,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.42311932,
+     -39.8199232
+    ]
+   },
+   "properties": {
+    "id": "dga:10111004",
+    "red": "DGA",
+    "cod_bna": "10111004",
+    "nombre": "Lago Riñihue En Riñihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "1987-06-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.8199232,
+    "lon": -72.42311932,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.30827855,
+     -39.83469101
+    ]
+   },
+   "properties": {
+    "id": "dga:10111008",
+    "red": "DGA",
+    "cod_bna": "10111008",
+    "nombre": "Lago Riñihue En Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.83469101,
+    "lon": -72.30827855,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31306467,
+     -39.82611806
+    ]
+   },
+   "properties": {
+    "id": "dga:10111010",
+    "red": "DGA",
+    "cod_bna": "10111010",
+    "nombre": "Lago Rinihue Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.82611806,
+    "lon": -72.31306467,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.42584443,
+     -39.81389403
+    ]
+   },
+   "properties": {
+    "id": "dga:10111011",
+    "red": "DGA",
+    "cod_bna": "10111011",
+    "nombre": "Lago Rinihue En Bahia Rinihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.81389403,
+    "lon": -72.42584443,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40667782,
+     -39.79083778
+    ]
+   },
+   "properties": {
+    "id": "dga:10111012",
+    "red": "DGA",
+    "cod_bna": "10111012",
+    "nombre": "Lago Rinihue En Bahia Rinihue Desague",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.79083778,
+    "lon": -72.40667782,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45445762,
+     -39.77195152
+    ]
+   },
+   "properties": {
+    "id": "dga:10111014",
+    "red": "DGA",
+    "cod_bna": "10111014",
+    "nombre": "Rio San Pedro En Lago Rinihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.77195152,
+    "lon": -72.45445762,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38518169,
+     -39.66270474
+    ]
+   },
+   "properties": {
+    "id": "dga:10132000",
+    "red": "DGA",
+    "cod_bna": "10132000",
+    "nombre": "Apr Puyehue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "2021-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Cruces",
+    "actualizado": "2022-07-01",
+    "lat": -39.66270474,
+    "lon": -72.38518169,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.25249175,
+     -39.80402458
+    ]
+   },
+   "properties": {
+    "id": "dga:10144001",
+    "red": "DGA",
+    "cod_bna": "10144001",
+    "nombre": "Rio Valdivia En Transbordador (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panguipulli",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.80402458,
+    "lon": -72.25249175,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1130 @@
+[
+ {
+  "pregunta": "Vivo en Caldera. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Caldera tiene 18.805 habitantes (Censo 2024). En Caldera el SEIA registra 462 proyectos desde 1993: 232 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 6. Lo que viene (en calificación): Central de Almacenamiento de Energía Renovable por Bombeo Atacama (Central Bombeo Atacama SpA, EIA, US$ 900 millones).",
+  "en_calificacion": [
+   {
+    "id": "2168909552",
+    "nombre": "Central de Almacenamiento de Energía Renovable por Bombeo Atacama",
+    "titular": "Central Bombeo Atacama SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 900.0,
+    "fecha_presentacion": "17/07/2026",
+    "tipologia_descripcion": "Presas cuyo muro tenga una altura superior a cinco metros (5 m) y embalses con una capacidad superior a cincuenta mil metros cúbicos (50.000 m3)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168909552&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 78 instalaciones en Caldera: 97 fiscalizaciones y 9 procedimientos sancionatorios en 8 instalaciones. Abiertos hoy: Muelle Punta Caleta (D-118-2021, en curso); Cultivos Don Jorge (F-036-2022, con un programa de cumplimiento en ejecución); Pesquera Bahia Caldera - Sistema De Tratamiento Y Disposicion De Riles (F-053-2025, en curso). Terminados: 5 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 2.944,2 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 14 hechos (1 gravísimo, 5 graves y 8 leves); 5 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Cultivos Don Jorge (F-036-2022, gravísimo): «No efectuar el procedimiento de calificación de fuente emisora, en circunstancia que se ha constatado una descarga de efluentes líquidos, proveniente del centro de cultivos, a una distancia aproximada de 15 metros de la costa, entrando en contacto directo con el mar».\n• Pesquera Bahia Caldera - Sistema De Tratamiento Y Disposicion De Riles (F-053-2025, grave, incumple la RCA 110/2006): «El emisario submarino no realiza la dilución y dispersión del Ril tratado. En su lugar, se realiza la salida directa de gran parte del Ril mediante una apertura en el extremo de la tubería».\nLos otros 7 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-118-2021 (Resolución Sancionatoria, 01-10-2025).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "MUELLE PUNTA CALETA",
+    "id_sma": "17848",
+    "categoria": "Infraestructura Portuaria",
+    "subcategoria": "Muelle (embarcaciones menores)",
+    "lat": -27.055668,
+    "lon": -70.837618,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17848",
+    "multa_total_uta": 2927.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 121-2019-III",
+      "id_seia": "2142220242",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2142220242"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Acopio y embarque de concentrado de cobre en Muelle Punta Caleta de Puerto Caldera S.A.",
+      "id_seia": "2142220242",
+      "estado": "Renuncia RCA",
+      "titular": "Puerto Caldera S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2142220242&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-118-2021",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "11-05-2021",
+      "pdc": "No",
+      "multa_uta": 2927.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2585",
+      "titular": "PUERTO CALDERA S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Fraccionamiento del proyecto indicado en el acápite III del presente acto, el cual contempla, a lo menos, actividades de acopio y embarque de concentrado de cobre; acopio, transporte y embarque de hierro, por parte de Puerto Caldera S.A. y SERVIPORT, sociedades relacionadas, con generación de emisiones atmosféricas.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento de la medida provisional pre procedimental decretada por la SMA en la Resolución Exenta Nº 241, de 2 de febrero de 2021, en los términos indicados en la tabla Nº 3 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-05-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100043710"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-10-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800087250"
+      },
+      "ultimo_documento": {
+       "nombre": "Escrito tercero",
+       "tipo": "Otros",
+       "fecha": "2026-04-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094511"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PUB ENTRE JOTES",
+    "id_sma": "15759",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -27.0668382,
+    "lon": -70.8257858,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15759",
+    "multa_total_uta": 11.5,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-094-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "25-10-2018",
+      "pdc": "No",
+      "multa_uta": 9.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1804",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 02 de septiembre de 2018, de Nivel de Presión Sonora Corregido (NPC) de 80 dB(A), en horario nocturno, en condición interna y con ventana cerrada en receptor sensible, ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 9.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-10-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100025974"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1001 de 2019 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2019-07-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800030306"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 1001 de 2019",
+       "tipo": "Otros",
+       "fecha": "2019-07-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200030573"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-103-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "27-05-2024",
+      "pdc": "No",
+      "multa_uta": 2.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3673",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de marzo de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 58 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.5
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-05-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100071378"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-03-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800080983"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2026-11-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700100901"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RESTAURANT DOMO",
+    "id_sma": "16199",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -27.1030354,
+    "lon": -70.8570206,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16199",
+    "multa_total_uta": 3.7,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-065-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "23-02-2021",
+      "pdc": "No",
+      "multa_uta": 3.7,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2514",
+      "titular": "DOMO LOUNGE SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Corregidos (NPC) de 64 dB(A) y 62 dB(A), mediciones efectuadas en horario nocturno, en condición externa la primera y en condición interna, con ventana cerrada la segunda, y la obtención, con fecha 08 y 09 de febrero de 2020, de NPC de 78 dB(A) y 66 dB(A), mediciones efectuadas en horario nocturno, en condición externa la primera y en condición interna, con ventana abierta la segunda, todas efectuadas en receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.7
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100042084"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-12-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800049783"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Resolución Sancionatoria al Titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2023-12-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500067205"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ANTENA ENTEL-CALDERA",
+    "id_sma": "14851",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -27.0672943,
+    "lon": -70.82064539999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14851",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-045-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "30-05-2018",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1741",
+      "titular": "ENTEL PCS TELECOMUNICACIONES S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 08 y 09 de enero de 2018, de Nivel de Presión Sonora Corregido (NPC) de 46 dB(A), efectuada en horario nocturno, en condición externa, y medido en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-05-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100023447"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2019-02-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800029223"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2019-06-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700029624"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PUB COSTA NATIVA",
+    "id_sma": "13984",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -27.06486,
+    "lon": -70.8231629,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13984",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-134-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "14-10-2019",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2024",
+      "titular": "SERVICIOS P&P LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 24 de febrero de 2017 de un Nivel de Presión Sonora Corregidos (NPC) de 70dB(A), medición efectuada en horario nocturno, en condición interna, con ventana cerrada, en un receptor sensible ubicado en Zona II",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-10-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100031974"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-06-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800040662"
+      },
+      "ultimo_documento": {
+       "nombre": "RESOL 796 SMA 2022",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2022-05-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700055053"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CAMANCHACA",
+    "id_sma": "1066",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de moluscos / crustáceos",
+    "lat": -27.07318294117647,
+    "lon": -70.86036194117648,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1066",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 15,
+    "rca": [
+     {
+      "descripcion": "RCA 41-2002-III",
+      "id_seia": "5198",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5198"
+     },
+     {
+      "descripcion": "RCA 38-2003-III",
+      "id_seia": "5880",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5880"
+     },
+     {
+      "descripcion": "RCA 7-2004-III",
+      "id_seia": "145773",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=145773"
+     },
+     {
+      "descripcion": "RCA 148-2006-III",
+      "id_seia": "1327987",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1327987"
+     },
+     {
+      "descripcion": "RCA 193-2006-III",
+      "id_seia": "1610674",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1610674"
+     },
+     {
+      "descripcion": "RCA 192-2006-III",
+      "id_seia": "1610957",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1610957"
+     },
+     {
+      "descripcion": "RCA 90-2007-III",
+      "id_seia": "1907707",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1907707"
+     },
+     {
+      "descripcion": "RCA 130-2007-III",
+      "id_seia": "1958715",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1958715"
+     },
+     {
+      "descripcion": "RCA 185-2007-III",
+      "id_seia": "2172334",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2172334"
+     },
+     {
+      "descripcion": "RCA 187-2007-III",
+      "id_seia": "2195555",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2195555"
+     },
+     {
+      "descripcion": "RCA 261-2007-III",
+      "id_seia": "2253255",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2253255"
+     },
+     {
+      "descripcion": "RCA 370-2008-III",
+      "id_seia": "2311758",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2311758"
+     },
+     {
+      "descripcion": "RCA 83-2008-III",
+      "id_seia": "2633310",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2633310"
+     },
+     {
+      "descripcion": "RCA 303-2009-III",
+      "id_seia": "4013890",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4013890"
+     },
+     {
+      "descripcion": "RCA 29-2010-III",
+      "id_seia": "4868903",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4868903"
+     },
+     {
+      "descripcion": "RCA 161-2011-III",
+      "id_seia": "5366979",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5366979"
+     },
+     {
+      "descripcion": "RCA 142-2013-III",
+      "id_seia": "7763846",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7763846"
+     },
+     {
+      "descripcion": "RCA 08-2017-III",
+      "id_seia": "2131303244",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131303244"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Centro de producción de ostiones y abalones verde y rojo situado en Punta Caldereta Bahía Calderilla III Región",
+      "id_seia": "5198",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5198&modo=ficha"
+     },
+     {
+      "nombre": "Cultivo de Ostiones Camanchaca S.A.",
+      "id_seia": "5880",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5880&modo=ficha"
+     },
+     {
+      "nombre": "Cultivo de Ostiones; Cía Pesquera Camanchaca S.A. Nº 202031037",
+      "id_seia": "145773",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=145773&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Sistema de descarga de residuos líquidos",
+      "id_seia": "1327987",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1327987&modo=ficha"
+     },
+     {
+      "nombre": "Mejoramiento Sistema de Descarga de Residuos Industriales Líquidos",
+      "id_seia": "1610674",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1610674&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Sistema de Descarga de Residuos Industriales Líquidos",
+      "id_seia": "1610957",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1610957&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Cultivo Abalón y su Disposición de RILES",
+      "id_seia": "1907707",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1907707&modo=ficha"
+     },
+     {
+      "nombre": "Cultivo de Ostiones y Macroalgas en Bahía Inglesa y Caleta Mora",
+      "id_seia": "1958715",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1958715&modo=ficha"
+     },
+     {
+      "nombre": "Cultivos de Abalón Rojo en Caleta Mora",
+      "id_seia": "2172334",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2172334&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación Cultivo Marino de Abalón Rojo Autorizado en Bahía Inglesa",
+      "id_seia": "2195555",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2195555&modo=ficha"
+     },
+     {
+      "nombre": "Cultivos de Macroalgas en Bahía Inglesa",
+      "id_seia": "2253255",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2253255&modo=ficha"
+     },
+     {
+      "nombre": "Cultivo de Ostiones en Caleta Obispito",
+      "id_seia": "2311758",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2311758&modo=ficha"
+     },
+     {
+      "nombre": "Optimización Operacional de Descarga de Residuos industriales Líquidos",
+      "id_seia": "2633310",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2633310&modo=ficha"
+     },
+     {
+      "nombre": "Optimización descarga de riles centro de cultivo de abalón Tres Quebradas",
+      "id_seia": "4013890",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4013890&modo=ficha"
+     },
+     {
+      "nombre": "Modificación sistema de tratamiento de riles Centro Tres Quebradas",
+      "id_seia": "4868903",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4868903&modo=ficha"
+     },
+     {
+      "nombre": "Modificación sistema de tratamiento de riles Centro Caldereta",
+      "id_seia": "5366979",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5366979&modo=ficha"
+     },
+     {
+      "nombre": "Cultivo de Macroalgas Islotes Copiapinos, PERT 207031002",
+      "id_seia": "7763846",
+      "estado": "Aprobado",
+      "titular": "Cia. Pesquera Camanchaca S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7763846&modo=ficha"
+     },
+     {
+      "nombre": "Modificación emisario de descarga de riles Tres Quebradas",
+      "id_seia": "2131303244",
+      "estado": "Aprobado",
+      "titular": "Scallop Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131303244&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-010-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "08-02-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1353",
+      "titular": "CAMANCHACA S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Realizar limpieza de las playas ubicadas desde Bahía Inglesa al Morro, con una frecuencia inferior a diaria, durante el periodo comprendido entre los meses de abril y noviembre de 2013, y enero y marzo de 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "185/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2172334"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No ejecutar la limpieza de playa Ramada.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "185/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2172334"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Realizar el monitoreo de la columna de agua marina, sedimentos e índices de comunidades acuáticas en tres, en vez de cinco, estaciones",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "192/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1610957"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El emisario de descarga de la planta Tres Quebradas se encuentra en una zona distinta a la autorizada, descargando directamente al borde costero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1907707"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-02-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100011832"
+      },
+      "resolucion": {
+       "nombre": "RESOL 365 SMA 2018 Compañía Pesquera Camanchaca",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-03-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700022856"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 365",
+       "tipo": "Otros",
+       "fecha": "2018-04-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200022858"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CULTIVOS DON JORGE",
+    "id_sma": "10330",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de moluscos / crustáceos",
+    "lat": -27.039853,
+    "lon": -70.8182635,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/10330",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 39-2004-III",
+      "id_seia": "361862",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=361862"
+     },
+     {
+      "descripcion": "RCA -2001-III",
+      "id_seia": "3522",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3522"
+     },
+     {
+      "descripcion": "RCA -2001-III",
+      "id_seia": "3832",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3832"
+     },
+     {
+      "descripcion": "RCA -2002-III",
+      "id_seia": "5680",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5680"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Cultivo de Abalón Japonés en Sistema Semi-Cerrado (Estanque en Tierra) en Punta Totoralillo Caldera - III Región",
+      "id_seia": "3522",
+      "estado": "Aprobado",
+      "titular": "Cultivos Vinycon Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3522&modo=ficha"
+     },
+     {
+      "nombre": "Cultivo de Abalón Japonés en Sistema Semi-Cerrado en Punta Fuerte Caldera",
+      "id_seia": "3832",
+      "estado": "Aprobado",
+      "titular": "Industrial Vinycon Chilena Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3832&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación proyecto para Instalación y operación de hatchery",
+      "id_seia": "5680",
+      "estado": "Aprobado",
+      "titular": "Cultivos Vinycon Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5680&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación de Especie (Abalón Rojo), en Cultivo de Abalón en Estanques",
+      "id_seia": "361862",
+      "estado": "Aprobado",
+      "titular": "Cultivos Vinycon Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=361862&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-036-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "22-06-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2933",
+      "titular": "CULTIVOS VINYCON LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Modificar el diseño de disposición de efluentes considerado en la RCA Nº 57/2011, a través de la construcción y operación de un ducto de descarga al mar, sin contar con una resolución de calificación ambiental que lo autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No efectuar el procedimiento de calificación de fuente emisora, en circunstancia que se ha constatado una descarga de efluentes líquidos, proveniente del centro de cultivos, a una distancia aproximada de 15 metros de la costa, entrando en contacto directo con el mar.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         },
+         {
+          "sigla": "RSMA",
+          "numero": "117/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%20117%20SMA.PDF"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100052445"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 8 a titular",
+       "tipo": "Otros",
+       "fecha": "2026-11-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100371"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PESQUERA BAHIA CALDERA - SISTEMA DE TRATAMIENTO Y DISPOSICION DE RILES",
+    "id_sma": "2842",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Elaboración y procesado de recursos hidrobiológicos",
+    "lat": -27.0519,
+    "lon": -70.8067,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2842",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 12,
+    "rca": [
+     {
+      "descripcion": "RCA 110-2006-III",
+      "id_seia": "1245334",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1245334"
+     },
+     {
+      "descripcion": "RCA 125-2015-III",
+      "id_seia": "2128887240",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128887240"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de Tratamiento y Disposición de los Residuos Industriales Líquidos de Pesquera Bahía Caldera S.A., Caldera, III Región",
+      "id_seia": "1245334",
+      "estado": "Aprobado",
+      "titular": "Pesquera Bahía Caldera S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1245334&modo=ficha"
+     },
+     {
+      "nombre": "Planta Desaladora Bahía Caldera",
+      "id_seia": "2128887240",
+      "estado": "Aprobado",
+      "titular": "Seven Seas Water Chile SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128887240&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-053-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "27-10-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4330",
+      "titular": "PESQUERA BAHIA CALDERA S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "El emisario submarino no realiza la dilución y dispersión del Ril tratado. En su lugar, se realiza la salida directa de gran parte del Ril mediante una apertura en el extremo de la tubería",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "110/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1245334"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-10-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100088178"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PDC Ref Bahia Caldera F 053 2025",
+       "tipo": "Otros",
+       "fecha": "2026-05-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094335"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Caldera. La más cercana es Copiapo Sivica, a 60.2 km. Promedio del último año con norma de referencia: SO₂ 1.28 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Copiapo Sivica; MP10 39.25 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Copiapo Sivica; MP2,5 11.28 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Copiapo Sivica. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Copiapo Sivica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 60.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/332",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2021-07-20",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.28,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-10-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 39.25,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-10-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.28,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 8 derechos de agua concedidos en Caldera, por 225,8 l/s en total (superficial y corriente: 190,0 l/s, subterránea: 35,8 l/s). Quienes más tienen: Sociedad Agricola Puerto Viejo Limitada (190,0 l/s); Sociedad Punta Del Cobre S.A. (20,0 l/s); Nelson Alberto Bravo Caballero (10,0 l/s). El agua de mar no requiere derechos de la DGA: en el SEIA hay 8 proyectos de desalación (5 aprobados); los más recientes: Cambio Planta Desalinizadora; Planta Desalinizadora de Agua de Mar para la Región de Atacama, Provincias de Copiapó y Chañaral; Planta Desaladora Bahía Caldera.",
+  "agua": {
+   "derechos": 8,
+   "caudal_total_l_s": 225.75,
+   "por_tipo_l_s": {
+    "Consuntivo": 225.75
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 190.0,
+    "Subterranea": 35.75
+   },
+   "por_uso_l_s": {
+    "sin informar": 225.75
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SOCIEDAD AGRICOLA PUERTO VIEJO LIMITADA",
+     "caudal_l_s": 190.0
+    },
+    {
+     "titular": "SOCIEDAD PUNTA DEL COBRE S.A.",
+     "caudal_l_s": 20.0
+    },
+    {
+     "titular": "NELSON ALBERTO BRAVO CABALLERO",
+     "caudal_l_s": 10.0
+    },
+    {
+     "titular": "TURNER MINERALS S.A.",
+     "caudal_l_s": 2.62
+    },
+    {
+     "titular": "TOTORAL DEVELOPMENT SPA.",
+     "caudal_l_s": 2.02
+    },
+    {
+     "titular": "CHRISTIAAN ARNALDO BUGUEÑO ZEPEDA",
+     "caudal_l_s": 0.6
+    },
+    {
+     "titular": "COMUNIDAD INDÍGENA DIAGUITA CUENCA DE TOTORAL-PERALES",
+     "caudal_l_s": 0.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [
+    {
+     "id": "4621156",
+     "nombre": "Planta Desaladora para el Valle de Copiapó",
+     "titular": "AGBAR Chile S.A.",
+     "estado": "Rechazado",
+     "fecha_presentacion": "31/05/2010",
+     "inversion_mmusd": 254.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4621156&modo=ficha"
+    },
+    {
+     "id": "4786504",
+     "nombre": "LTE Suministro Cerro Negro Norte y Desalinizadora Pta. Totoralillo",
+     "titular": "Tecnocap S.A.",
+     "estado": "Aprobado",
+     "fecha_presentacion": "26/07/2010",
+     "inversion_mmusd": 33.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4786504&modo=ficha"
+    },
+    {
+     "id": "4790049",
+     "nombre": "Planta Desalinizadora Minera Candelaria",
+     "titular": "Compañía Contractual Minera Candelaria",
+     "estado": "Aprobado",
+     "fecha_presentacion": "29/07/2010",
+     "inversion_mmusd": 270.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4790049&modo=ficha"
+    },
+    {
+     "id": "8065792",
+     "nombre": "PLANTA DE TRATAMIENTO DE AGUA POTABLE POR OSMOSIS INVERSA, CALDERA, AGUAS CHAÑAR S.A.",
+     "titular": "Nueva Atacama S.A",
+     "estado": "Desistido",
+     "fecha_presentacion": "19/04/2013",
+     "inversion_mmusd": 4.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8065792&modo=ficha"
+    },
+    {
+     "id": "2128833036",
+     "nombre": "Planta Desaladora Bahía Caldera",
+     "titular": "Seven Seas Water Chile SpA",
+     "estado": "No Admitido a Tramitación",
+     "fecha_presentacion": "28/11/2013",
+     "inversion_mmusd": 12.5,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128833036&modo=ficha"
+    },
+    {
+     "id": "2128887240",
+     "nombre": "Planta Desaladora Bahía Caldera",
+     "titular": "Seven Seas Water Chile SpA",
+     "estado": "Aprobado",
+     "fecha_presentacion": "09/12/2013",
+     "inversion_mmusd": 12.5,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128887240&modo=ficha"
+    },
+    {
+     "id": "2130018787",
+     "nombre": "Planta Desalinizadora de Agua de Mar para la Región de Atacama, Provincias de Copiapó y Chañaral",
+     "titular": "Nueva Atacama S.A",
+     "estado": "Aprobado",
+     "fecha_presentacion": "09/12/2014",
+     "inversion_mmusd": 250.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130018787&modo=ficha"
+    },
+    {
+     "id": "2144259985",
+     "nombre": "Cambio Planta Desalinizadora",
+     "titular": "Minera Santo Domingo SCM",
+     "estado": "Aprobado",
+     "fecha_presentacion": "23/09/2019",
+     "inversion_mmusd": 50.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2144259985&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

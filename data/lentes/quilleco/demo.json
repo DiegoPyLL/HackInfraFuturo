@@ -1,0 +1,165 @@
+[
+ {
+  "pregunta": "Vivo en Quilleco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Quilleco tiene 9.700 habitantes (Censo 2024). En Quilleco el SEIA registra 54 proyectos desde 1993: 25 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): Parque Eólico Tulipanes (Parque Eolico Tulipanes SpA, EIA, US$ 625 millones); Parque Eólico Las Lilas (Parque Eólico Las Lilas SpA, DIA, US$ 510 millones); Optimización Piscicultura Pichicoreo (Piscicultura Pichi Coreo Limitada, DIA, inversión no informada).",
+  "en_calificacion": [
+   {
+    "id": "2167271570",
+    "nombre": "Parque Eólico Tulipanes",
+    "titular": "Parque Eolico Tulipanes SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 625.0,
+    "fecha_presentacion": "06/01/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167271570&modo=ficha"
+   },
+   {
+    "id": "2168195565",
+    "nombre": "Parque Eólico Las Lilas",
+    "titular": "Parque Eólico Las Lilas SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 510.0,
+    "fecha_presentacion": "10/04/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168195565&modo=ficha"
+   },
+   {
+    "id": "2166987135",
+    "nombre": "Optimización Piscicultura Pichicoreo",
+    "titular": "Piscicultura Pichi Coreo Limitada",
+    "presentacion": "DIA",
+    "inversion_mmusd": 0.4,
+    "fecha_presentacion": "08/01/2026",
+    "tipologia_descripcion": "Producción anual de engorda de peces 8 ton o cultivo de microalgas y/o juveniles de otros recursos hidrobiológicos que requieran el suministro y/o evacuación de aguas de origen continental, marina o estuarina, cualquiera sea su producción anual",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166987135&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 11 instalaciones en Quilleco: 21 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Quilleco. La más cercana es Los Ángeles Oriente, a 30.2 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 30.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 360 derechos de agua concedidos en Quilleco, por 1.648.023,7 l/s en total (superficial y corriente: 1.644.136,2 l/s, superficial: 2.006,5 l/s, subterránea: 1.881,0 l/s). Quienes más tienen: Juan Vera Moris (1.291.879,4 l/s); Sociedad Hidroelectrica Cono Sur Limitada (105.924,4 l/s); Fisco De Chile (34.130,6 l/s). Por uso: energia hidroeléctrica 1.439.014,0 l/s; riego 140.849,6 l/s; piscicultura 209,0 l/s.",
+  "agua": {
+   "derechos": 360,
+   "caudal_total_l_s": 1648023.67,
+   "por_tipo_l_s": {
+    "No Consuntivo": 1503039.63,
+    "Consuntivo": 144984.04
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 1644136.17,
+    "Superficial": 2006.48,
+    "Subterranea": 1881.02
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 1439014.0,
+    "Riego": 140849.64,
+    "sin informar": 47692.51,
+    "Otros Usos": 20080.48,
+    "Piscicultura": 209.0,
+    "Bebida/Uso Domestico/Saneamiento": 161.05,
+    "Uso Industrial": 17.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "JUAN VERA MORIS",
+     "caudal_l_s": 1291879.38
+    },
+    {
+     "titular": "SOCIEDAD HIDROELECTRICA CONO SUR LIMITADA",
+     "caudal_l_s": 105924.4
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 34130.6
+    },
+    {
+     "titular": "MARIO MOISES RUMINOT BASCUR",
+     "caudal_l_s": 25972.53
+    },
+    {
+     "titular": "HACIENDA SAN LORENZO S.A.",
+     "caudal_l_s": 21325.68
+    },
+    {
+     "titular": "ROBERTO ARTURO TRUFFY REYES",
+     "caudal_l_s": 13000.0
+    },
+    {
+     "titular": "PATRICIO DEL ROSARIO SAEZ JIMENEZ",
+     "caudal_l_s": 13000.0
+    },
+    {
+     "titular": "FILIA EUGENIA VALDIVIESO GARCÍA Y OTROS",
+     "caudal_l_s": 13000.0
+    }
+   ],
+   "sin_caudal_convertible": 13,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

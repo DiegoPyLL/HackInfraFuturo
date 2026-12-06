@@ -1,0 +1,779 @@
+[
+ {
+  "pregunta": "Vivo en Chile Chico. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Chile Chico tiene 4.905 habitantes (Censo 2024). En Chile Chico el SEIA registra 92 proyectos desde 1993: 40 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 30 instalaciones en Chile Chico: 25 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Central Hidroeléctrica Los Maquis (F-002-2024, en curso); Minera Cerro Bayo (D-029-2024, con un programa de cumplimiento en ejecución); Proyecto Humedal Jeinimeni (D-248-2025, en curso); Ptas Puerto Guadal (D-090-2025, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 12 hechos (3 gravísimos, 6 graves y 3 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Minera Cerro Bayo (D-029-2024, gravísimo, incumple las RCA 1/1994 y 188/2010): «Incumplimiento de las medidas de seguimiento de la calidad de las aguas subterráneas, al no haber efectuado el reemplazo de los pozos de control S-5 y S-13, previo acuerdo con los organismos competentes, frente a la imposibilidad de continuar con las mediciones en dichos puntos de muestreo».\n• Proyecto Humedal Jeinimeni (D-248-2025, gravísimo): «Ejecutar, sin contar con una Resolución de Calificación Ambiental, un proyecto de drenaje o desecación de humedales, cuya superficie de terreno a recuperar y/o afectar es superior a 30 hectáreas, al interior del Sitio Prioritario para la Conservación de la Biodiversidad “Estepa Jeinimeni – Lagunas Bahía Jara” y de la…».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CENTRAL HIDROELÉCTRICA LOS MAQUIS",
+    "id_sma": "17306",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de represa",
+    "lat": -46.82228,
+    "lon": -72.6632424,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17306",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 20251100133-2025-XI",
+      "id_seia": "2163336919",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2163336919"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Rehabilitación y Ampliación de Mini central Hidroeléctrica de Pasada Los Maquis de 1 MW, dentro de la Zona de Interés Turístico Chelenko, en la Localidad de Puerto Guadal",
+      "id_seia": "2163336919",
+      "estado": "Aprobado",
+      "titular": "Empresa Eléctrica de Aisén S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163336919&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-002-2024",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "14-03-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3613",
+      "titular": "EMPRESA ELECTRICA DE AISEN S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecución del proyecto Central Hidroeléctrica Los Maquis, al interior de la Zona de Interés Turístico Chelenko, sin contar con Resolución de Calificación Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento al requerimiento de ingreso (REQ-05-2022) al Sistema de Evaluación de Impacto Ambiental efectuado con fecha 6 de junio de 2022, mediante Resolución Exenta N°850, sobre la base del cronograma aprobado mediante Resolución Exenta N°502/2022.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100069559"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Reclamación judicial",
+       "tipo": "Otros",
+       "fecha": "2025-06-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200090171"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINERA CERRO BAYO",
+    "id_sma": "2508",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -46.561959,
+    "lon": -72.002264,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2508",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 13,
+    "rca": [
+     {
+      "descripcion": "RCA 236-2014-XI",
+      "id_seia": "2128901390",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128901390"
+     },
+     {
+      "descripcion": "RCA 336-2003-XI",
+      "id_seia": "6079",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6079"
+     },
+     {
+      "descripcion": "RCA 341-2003-XI",
+      "id_seia": "52736",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=52736"
+     },
+     {
+      "descripcion": "RCA 2-2005-XI",
+      "id_seia": "135966",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=135966"
+     },
+     {
+      "descripcion": "RCA 255-2004-XI",
+      "id_seia": "214842",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=214842"
+     },
+     {
+      "descripcion": "RCA 363-2005-XI",
+      "id_seia": "625454",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=625454"
+     },
+     {
+      "descripcion": "RCA 613-2006-XI",
+      "id_seia": "1286418",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1286418"
+     },
+     {
+      "descripcion": "RCA 201-2007-XI",
+      "id_seia": "1815996",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1815996"
+     },
+     {
+      "descripcion": "RCA 129-2009-XI",
+      "id_seia": "3043135",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3043135"
+     },
+     {
+      "descripcion": "RCA 188-2010-XI",
+      "id_seia": "3997888",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3997888"
+     },
+     {
+      "descripcion": "RCA 93-2010-XI",
+      "id_seia": "4081416",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4081416"
+     },
+     {
+      "descripcion": "RCA 165-2012-XI",
+      "id_seia": "6446361",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6446361"
+     },
+     {
+      "descripcion": "RCA 335-2003-XI",
+      "id_seia": "5958",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5958"
+     },
+     {
+      "descripcion": "RCA 703-2002-XI",
+      "id_seia": "4993",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4993"
+     },
+     {
+      "descripcion": "RCA 135-2001-XI",
+      "id_seia": "3789",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3789"
+     },
+     {
+      "descripcion": "RCA 62-1998-XI",
+      "id_seia": "1409",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1409"
+     },
+     {
+      "descripcion": "RCA -1999-XI",
+      "id_seia": "1029",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1029"
+     },
+     {
+      "descripcion": "RCA 2-2000-XI",
+      "id_seia": "2330",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2330"
+     },
+     {
+      "descripcion": "RCA 43-2000-XI",
+      "id_seia": "3136",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3136"
+     },
+     {
+      "descripcion": "RCA 36-2001-XI",
+      "id_seia": "3604",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3604"
+     },
+     {
+      "descripcion": "RCA 1-1994-XI",
+      "id_seia": "139",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=139"
+     },
+     {
+      "descripcion": "RCA 12-1997-XI",
+      "id_seia": "32",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=32"
+     },
+     {
+      "descripcion": "RCA 056-2016-XI",
+      "id_seia": "2130904708",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130904708"
+     },
+     {
+      "descripcion": "RCA 20221100146-2022-XI",
+      "id_seia": "2132179429",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132179429"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Minero FACHINAL",
+      "id_seia": "139",
+      "estado": "Aprobado",
+      "titular": "CDE Chilean Mining Corporation",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=139&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Plan de Explotación de Minerales Proyecto Fachinal",
+      "id_seia": "1409",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera CDE Fachinal Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1409&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Plan Minero 1999",
+      "id_seia": "2330",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera CDE Fachinal Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2330&modo=ficha"
+     },
+     {
+      "nombre": "Modificación del Medio de Transporte de Mineral Proyecto Furioso",
+      "id_seia": "3136",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera CDE Fachinal Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3136&modo=ficha"
+     },
+     {
+      "nombre": "Acopio Temporal de Mineral Proyecto Furioso",
+      "id_seia": "3604",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera CDE Fachinal Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3604&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Plan Minero 2001 Vetas Bayo",
+      "id_seia": "3789",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera CDE Fachinal Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3789&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Procesamiento Concentrado Final",
+      "id_seia": "4993",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera CDE Fachinal Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4993&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Fachinal Explotación Veta Raúl.",
+      "id_seia": "6079",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6079&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Fachinal, Explotación Veta Javiera",
+      "id_seia": "52736",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=52736&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Fachinal, Transprte de Concentrado",
+      "id_seia": "135966",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=135966&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Fachinal, Explotación Veta Guanaco 2 Sur",
+      "id_seia": "214842",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=214842&modo=ficha"
+     },
+     {
+      "nombre": "INFORME DE MODIFICACIÓN PROYECTO FACHINAL, PISCINAS DE SEDIMENTACIÓN VETA JAVIERA",
+      "id_seia": "625454",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=625454&modo=ficha"
+     },
+     {
+      "nombre": "Declaracion de Impacto Ambiental Plan Minero 2006-2011",
+      "id_seia": "1286418",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1286418&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Cascada",
+      "id_seia": "1815996",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1815996&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Dagny",
+      "id_seia": "3043135",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3043135&modo=ficha"
+     },
+     {
+      "nombre": "DIA PERALTAMIENTO DEL MURO TRANQUE RELAVES FACHINAL",
+      "id_seia": "3997888",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3997888&modo=ficha"
+     },
+     {
+      "nombre": "AMPLIACION PROYECTO DAGNY",
+      "id_seia": "4081416",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4081416&modo=ficha"
+     },
+     {
+      "nombre": "DECLARACIÓN DE IMPACTO AMBIENTAL PROYECTO DELIA SUR",
+      "id_seia": "6446361",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6446361&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación Tranque de Relaves Fachinal",
+      "id_seia": "2128901390",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128901390&modo=ficha"
+     },
+     {
+      "nombre": "Declaración de Impacto Ambiental Botadero de Estériles Coyita",
+      "id_seia": "2130904708",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130904708&modo=ficha"
+     },
+     {
+      "nombre": "DECLARACIÓN DE IMPACTO AMBIENTAL ALMACENAMIENTO DE AGUA DE INTERIOR MINA JAVIERA EN LAGUNA SALITROSA",
+      "id_seia": "2132179429",
+      "estado": "Rechazado",
+      "titular": "Compañía Minera Cerro Bayo Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2132179429&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-029-2024",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "20-03-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3615",
+      "titular": "COMPAÑÍA MINERA CERRO BAYO SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de las medidas de control de emisiones de material particulado, al constatarse que:\na) El sistema de supresión de polvo instalado en la cubeta del tranque de relaves no cubre la totalidad del área no inundada de la cubeta, advirtiéndose zonas en que no se logra la humectación.\nb) El sistema implementado por la empresa no opera de forma continua, incumpliéndose el deber de mantener, de forma permanente y bajo cualquier eventualidad, la humectación de la cubeta del tranque de relaves.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "188/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3997888"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "236/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128901390"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento de las medidas destinadas a la revegetación de las áreas intervenidas por el proyecto, en cuanto:\na) Se mantiene una cantidad de plantas viverizadas inferior a la comprometida durante la evaluación ambiental.\nb) Las especies viverizadas se encuentran en mal estado de conservación o sin vida.\nc) No se efectuó la construcción del segundo vivero comprometido.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "129/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3043135"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "613/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1286418"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento de las medidas de seguimiento de la calidad de las aguas subterráneas, al no haber efectuado el reemplazo de los pozos de control S-5 y S-13, previo acuerdo con los organismos competentes, frente a la imposibilidad de continuar con las mediciones en dichos puntos de muestreo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "1/1994",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=139"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "188/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3997888"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "No haber reportado en el Sistema de Seguimiento Ambiental de esta Superintendencia, los informes de monitoreo de la calidad química del suelo en los tres sitios comprometidos y de la vegetación presente en el área cercana a la planta y en el sector Bahía Jara, correspondientes a los periodos 2021, 2022 y 2023.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "1/1994",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=139"
+         },
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100069661"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°6/ Rol D_029_2024 Municipalidad Chile Chico",
+       "tipo": "Otros",
+       "fecha": "2025-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200088985"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PROYECTO HUMEDAL JEINIMENI",
+    "id_sma": "17450",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Conjunto habitacional",
+    "lat": -46.526888,
+    "lon": -71.678614,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17450",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-248-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "30-09-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4278",
+      "titular": "PATAGONIA RIDGE SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecutar, sin contar con una Resolución de Calificación Ambiental, un proyecto de drenaje o desecación de humedales, cuya superficie de terreno a recuperar y/o afectar es superior a 30 hectáreas, al interior del Sitio Prioritario para la Conservación de la Biodiversidad “Estepa Jeinimeni – Lagunas Bahía Jara” y de la Zona de Interés Turístico “Chelenko”.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Incumplimiento del requerimiento de ingreso al Sistema de Evaluación de Impacto Ambiental efectuado con fecha 20 de octubre de 2021, mediante la Resolución Exenta N° 2.302/2021, sobre la base del cronograma aprobado.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100087130"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PDC Refundido",
+       "tipo": "Otros",
+       "fecha": "2026-03-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092534"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PTAS PUERTO GUADAL",
+    "id_sma": "3113",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -46.54847,
+    "lon": -71.719831,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3113",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA -1999-XI",
+      "id_seia": "1535",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1535"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Instalación Sistema de Alcantarillado de Puerto Guadal Comuna de Chile Chico",
+      "id_seia": "1535",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Chile chico",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1535&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-090-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "25-04-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4089",
+      "titular": "ILUSTRE MUNICIPALIDAD DE CHILE CHICO",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No responder el requerimiento de información efectuado mediante Resolución Exenta N° 1326 de fecha 5 de agosto de 2024 de la Superintendencia del Medio Ambiente",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No efectuar la caracterización de fuente\nemisora, en circunstancias que se encuentra operando una planta de tratamiento de aguas servidas desde noviembre del año 2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "No construir una zanja de infiltración, para disponer los efluentes tratados de la planta durante el periodo estival, cuando el cuerpo receptor - estero, que desemboca al lago General Carrera- se seca.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/1999",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1535"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No contar con un operador de la planta que cuente con:\ni)\nNivel profesional de técnico, con conocimientos de química bacteriológica o electromecánica.\nii)\nEntrenamiento y asistencia técnica en operación de plantas de tratamiento de aguas servidas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/1999",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1535"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N°1 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-04-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100083228"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Programa de Cumplimiento Refundido",
+       "tipo": "PDC Refundido",
+       "fecha": "2025-10-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300089213"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Chile Chico. La más cercana es Coyhaique, a 114.5 km. Promedio del último año con norma de referencia: MP10 62.94 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Coyhaique; MP2,5 49.59 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Coyhaique.",
+  "estaciones": [
+   {
+    "nombre": "Coyhaique",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 114.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/B03",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 62.94,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 49.59,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 102
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 657 derechos de agua concedidos en Chile Chico, por 126.964,8 l/s en total (superficial y corriente: 117.402,1 l/s, superficial: 8.082,6 l/s, superficial y detenida: 1.438,0 l/s, subterránea: 42,1 l/s). Quienes más tienen: Raul German Ortega Rubke (46.215,6 l/s); Inversiones Y Servicios Erre Cuatro S.A. (19.841,2 l/s); Norma Del Carmen Urrutia Catalan (12.501,8 l/s). Por uso: energia hidroeléctrica 87.622,1 l/s; bebida/uso domestico/saneamiento 15.003,4 l/s; riego 9.193,5 l/s.",
+  "agua": {
+   "derechos": 657,
+   "caudal_total_l_s": 126964.81,
+   "por_tipo_l_s": {
+    "No Consuntivo": 99853.75,
+    "Consuntivo": 27111.06
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 117402.11,
+    "Superficial": 8082.58,
+    "Superficial y Detenida": 1437.98,
+    "Subterranea": 42.14
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 87622.08,
+    "Bebida/Uso Domestico/Saneamiento": 15003.41,
+    "sin informar": 14286.59,
+    "Riego": 9193.52,
+    "Otros Usos": 530.1,
+    "Uso Minero": 280.0,
+    "SilvoAgropecuario": 49.1
+   },
+   "titulares_l_s": [
+    {
+     "titular": "RAUL GERMAN ORTEGA RUBKE",
+     "caudal_l_s": 46215.63
+    },
+    {
+     "titular": "INVERSIONES Y SERVICIOS ERRE CUATRO S.A.",
+     "caudal_l_s": 19841.15
+    },
+    {
+     "titular": "NORMA DEL CARMEN URRUTIA CATALAN",
+     "caudal_l_s": 12501.83
+    },
+    {
+     "titular": "COMERCIAL MAÑIHUALES LIMITADA",
+     "caudal_l_s": 10933.5
+    },
+    {
+     "titular": "AGRICOLA ANTARES LIMITADA",
+     "caudal_l_s": 8854.67
+    },
+    {
+     "titular": "SERGIO DEL CARMEN JIMENEZ TORRES",
+     "caudal_l_s": 6001.25
+    },
+    {
+     "titular": "CHRISTIAN BLANC PARGA",
+     "caudal_l_s": 4901.0
+    },
+    {
+     "titular": "SUR ELECTRICIDAD Y ENERGIA S.A.",
+     "caudal_l_s": 4039.2
+    }
+   ],
+   "sin_caudal_convertible": 58,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

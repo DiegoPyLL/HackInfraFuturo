@@ -1,0 +1,844 @@
+[
+ {
+  "pregunta": "Vivo en Ancud. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Ancud tiene 40.949 habitantes (Censo 2024). En Ancud el SEIA registra 227 proyectos desde 1993: 140 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 5.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 5,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 125 instalaciones en Ancud: 278 fiscalizaciones y 10 procedimientos sancionatorios en 10 instalaciones. Abiertos hoy: Extracción Áridos Movitex  Ruta W160 Ancud (D-074-2025, en curso); Chinchel Bar Ancud (D-243-2026, en curso); La Cueva Restobar Ancud (D-274-2023, en curso); Panaderia Panpool (D-094-2026, en curso); Pesquera Cataluña (F-058-2022, con un programa de cumplimiento en ejecución); Pub Barrio La Arena (D-023-2025, con un programa de cumplimiento en ejecución); Supermercado Ohiggins Ancud (D-315-2025, con un programa de cumplimiento en ejecución). Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa; 1 terminado - archivado. Multas registradas en SNIFA: 1.538,2 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 16 hechos (7 graves y 9 leves); 4 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Essal Ancud (D-205-2019, grave, incumple la RCA 1706/2002): «Depósito permeable: se constató la existencia de un depósito que no había sido impermeabilizado».\n• Relleno Sanitario Puntra (D-122-2021, grave, multa de 225 UTA por este hecho (242,2 UTA en total)): «Operación del Relleno Sanitario Puntra para atender a una población que excede las 5.000 personas generando vectores sanitarios y malos olores, sin contar con la respectiva Resolución de Calificación Ambiental favorable».\nLos otros 8 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Extracción áridos Movitex  Ruta W160 Ancud",
+    "id_sma": "21622",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -41.834463,
+    "lon": -73.709587,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21622",
+    "multa_total_uta": 1296.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-074-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "03-04-2025",
+      "pdc": "No",
+      "multa_uta": 1296.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4067",
+      "titular": "CONSTRUCTORA MOVITEX CONSTRUCCIÓN SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto de extracción de áridos en pozos, de dimensiones industriales, sin contar con Resolución de Calificación Ambiental, lo que se evidencia en:\n(i) extracción de áridos superior a diez mil metros cúbicos mensuales (10.000 m³/mes), al menos durante los meses de enero, febrero y marzo de 2023;\n(ii) extracción de áridos superior a cien mil metros cúbicos (100.000 m³) totales de material removido durante la vida útil del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-04-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100081830"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 4 a interesado. Correo electrónico.",
+       "tipo": "Otros",
+       "fecha": "2026-11-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100139"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RELLENO SANITARIO PUNTRA",
+    "id_sma": "17162",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -42.093331,
+    "lon": -73.872342,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17162",
+    "multa_total_uta": 242.2,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-122-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-05-2021",
+      "pdc": "No",
+      "multa_uta": 242.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2591",
+      "titular": "ILUSTRE MUNICIPALIDAD DE ANCUD",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de las medidas provisionales pre - procedimentales ordenadas por la Resolución Exenta SMA N°1064/2020 en lo relativo a: no efectuar el retiro de las aguas mezcladas con residuos para disponerlas en lugar autorizado, recirculando los líquidos lixiviados hacia la zanja de residuos; y a no elaborar un diseño hidráulico del canal perimetral e implementar el canal de forma tardía.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 4.2
+       },
+       {
+        "hecho": "Operación del Relleno Sanitario Puntra para atender a una población que excede las 5.000 personas generando vectores sanitarios y malos olores, sin contar con la respectiva Resolución de Calificación Ambiental favorable.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 225.0
+       },
+       {
+        "hecho": "Incumplimiento al requerimiento de ingreso (REQ-14-2020) al Sistema de Evaluación de Impacto Ambiental efectuado con fecha 23 de junio de 2020, sobre la base del cronograma aprobado mediante Resolución Exenta N°1301 de 2021.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 13.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-05-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100043912"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-04-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800059692"
+      },
+      "ultimo_documento": {
+       "nombre": "Cumplase Sentencia Tribunal Ambiental",
+       "tipo": "Cúmplase Sentencia Tribunal Ambiental",
+       "fecha": "2024-05-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2066800071251"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CHINCHEL BAR ANCUD",
+    "id_sma": "25320",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -41.869629,
+    "lon": -73.826323,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/25320",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-243-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "06-11-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4722",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 31 de mayo de 2026, de Niveles de Presión Sonora Corregidos (NPC) de 56 y 53 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa, en receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-11-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100100247"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación titular FDC",
+       "tipo": "Notificación Formulación de Cargos",
+       "fecha": "2026-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063400101020"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ESSAL ANCUD",
+    "id_sma": "6522",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -41.879782,
+    "lon": -73.839274,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6522",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [
+     {
+      "descripcion": "RCA 1706-2002-X",
+      "id_seia": "5257",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5257"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Tratamiento y Disposición Final de las Aguas Servidas de Ancud ( Cuarta Presentación)",
+      "id_seia": "5257",
+      "estado": "Aprobado",
+      "titular": "Suralis S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5257&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-205-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "05-12-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2102",
+      "titular": "SURALIS S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Depósito permeable: se constató la existencia de un depósito que no había sido impermeabilizado",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "1706/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5257"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Deficiente aplicación de lodos al suelo: se estableció que los biosólidos no se adhieren al suelo, generando zonas de pozas",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "1706/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5257"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Deficiente estado del emisario submarino: presenta dos roturas considerables, signos de corrosión y no se encuentra sumergido en su totalidad",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "1706/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5257"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Omisión de entrega Programa de Vigilancia Ambiental (PVA): entrega incompleta de información y omisión absoluta de entrega con posterioridad a julio de 2017",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "1706/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5257"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-12-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032731"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecución satisfactoria de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-08-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700064221"
+      },
+      "ultimo_documento": {
+       "nombre": "Declara ejecución satisfactoria de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-08-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700064221"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "La Cueva Restobar Ancud",
+    "id_sma": "20320",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -41.8670372120239,
+    "lon": -73.8297144048905,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/20320",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-274-2023",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "30-11-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3533",
+      "titular": "MILLENNIUM SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 30 de julio de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 62 dB(A); y, la obtención, con fecha 17 de diciembre de 2023, de NPC de 53 dB(A) y 62 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa la primera y la tercera, y en condición interna con ventana abierta la segunda, en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066757"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Reformulación de Cargos",
+       "tipo": "Reformulación de Cargos",
+       "fecha": "2024-04-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060900070558"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PANADERIA PANPOOL",
+    "id_sma": "23159",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -41.869114,
+    "lon": -73.822851,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23159",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-094-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "09-06-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4530",
+      "titular": "SOCIEDAD COMERCIAL POOL Y CIA LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 20 de abril de 2024, y 10 de diciembre de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 52 y 57 dB(A)\nrespectivamente, todas las mediciones efectuadas en horario nocturno, en condición externa, y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-06-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100095166"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesado correo electrónico",
+       "tipo": "Otros",
+       "fecha": "2026-06-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098492"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PESQUERA CATALUÑA",
+    "id_sma": "8221",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Elaboración y procesado de recursos hidrobiológicos",
+    "lat": -41.870024,
+    "lon": -73.776393,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8221",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 8,
+    "rca": [
+     {
+      "descripcion": "RCA 685-2006-X",
+      "id_seia": "1341699",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1341699"
+     },
+     {
+      "descripcion": "RCA -2002-X",
+      "id_seia": "4173",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4173"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Pesquera Cataluña",
+      "id_seia": "4173",
+      "estado": "Aprobado",
+      "titular": "Pesquera Cataluña S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4173&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Del Proyecto Pesquera Cataluña S.A. Comuna de Ancud, X Región",
+      "id_seia": "1341699",
+      "estado": "Aprobado",
+      "titular": "Inmuebles Cataluña Limitada.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1341699&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-058-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "28-10-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3077",
+      "titular": "INMUEBLES CATALUNA LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en la Resolución Exenta N° 1617, de fecha 21 de noviembre del año 2019, de la SMA, para todos los puntos de descarga señalados en la Tabla N° 1.1 del anexo de la presente Resolución, correspondiente a su Programa de Monitoreo mensual asociado al D.S. N° 90/2000, en los meses de enero, marzo, abril, mayo, junio, julio, agosto, septiembre y diciembre del año 2020; y, en los meses de febrero, abril, mayo, agosto y diciembre del año 2021.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en la Resolución Exenta N° 1617, de fecha 21 de noviembre del año 2019, de la SMA, en el mes de mayo de 2020; según se detalla en la Tabla N° 1.2 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-10-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100055427"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Aprueba PDC",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2026-10-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000099041"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PUB BARRIO LA ARENA",
+    "id_sma": "21482",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -41.866826,
+    "lon": -73.829634,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21482",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-023-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "10-02-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4013",
+      "titular": "LA ARENA SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 22 de octubre de 2023 y 21 de abril de 2024, de Niveles de Presión Sonora Corregidos (NPC) de 52 dB(A) y 63 y 69 dB(A)\nrespectivamente. Todas las mediciones realizadas en horario nocturno, en condición externa, en receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-02-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100080095"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res.Ex.2 D_023_2025 Interesado",
+       "tipo": "Otros",
+       "fecha": "2025-06-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200086210"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SUPERMERCADO OHIGGINS ANCUD",
+    "id_sma": "24600",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -41.868622,
+    "lon": -73.818329,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24600",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-315-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "26-11-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4373",
+      "titular": "SOCIEDAD COMERCIAL TENAUN SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 30 de septiembre de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 49 dB(A), 48 dB(A) y 57 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100089036"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Interesados",
+       "tipo": "Otros",
+       "fecha": "2026-03-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092706"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TALLER DE LAVADO Y REPARACION DE REDES DURAN",
+    "id_sma": "9806",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de redes",
+    "lat": -41.837605,
+    "lon": -73.537752,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9806",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 773-2004-X",
+      "id_seia": "369680",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=369680"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "\"Taller de Lavado y Reparación de Redes Durán, Sector Chacao, Comuna de Ancud, X Región\"",
+      "id_seia": "369680",
+      "estado": "Aprobado",
+      "titular": "Durán y Compañía Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=369680&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-055-2023",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Archivado",
+      "inicio": "30-10-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3483",
+      "titular": "DURAN Y COMPAÑIA LIMITADA",
+      "estado_snifa": "Terminado - Archivado",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo (Resolución exenta SISS N°1333, de 17 de mayo de 2010) correspondiente a los períodos que a continuación se indican y que se detallan en la Tabla N° 1.1 del Anexo 1 de la presente Resolución:\n•2020: diciembre\n•2021: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre.\n•2022: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100065819"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Res. Ex.N°4_Archiva procedimiento sancionatorio",
+       "tipo": "Resolución Final Archivado",
+       "fecha": "2024-04-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063300070038"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Ancud. La más cercana es Mirasol, a 79.3 km. Promedio del último año con norma de referencia: MP2,5 19.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Mirasol.",
+  "estaciones": [
+   {
+    "nombre": "Mirasol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 79.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A07",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2015-05-07",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 38.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 29
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 746 derechos de agua concedidos en Ancud, por 39.262,3 l/s en total (superficial y corriente: 38.953,4 l/s, subterránea: 273,4 l/s, superficial: 32,0 l/s, superficial y detenida: 3,5 l/s). Quienes más tienen: Exploenergias Ltda. (18.140,0 l/s); Fisco De Chile (10.200,0 l/s); Rural Spa (2.125,2 l/s). Por uso: energia hidroeléctrica 20.088,0 l/s; piscicultura 10.841,6 l/s; bebida/uso domestico/saneamiento 5.753,0 l/s.",
+  "agua": {
+   "derechos": 746,
+   "caudal_total_l_s": 39262.29,
+   "por_tipo_l_s": {
+    "No Consuntivo": 32377.43,
+    "Consuntivo": 6884.86
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 38953.41,
+    "Subterranea": 273.38,
+    "Superficial": 32.0,
+    "Superficial y Detenida": 3.5
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 20088.0,
+    "Piscicultura": 10841.58,
+    "Bebida/Uso Domestico/Saneamiento": 5752.97,
+    "Riego": 1499.71,
+    "Otros Usos": 675.17,
+    "sin informar": 367.56,
+    "Uso Industrial": 32.0,
+    "SilvoAgropecuario": 5.3
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EXPLOENERGIAS LTDA.",
+     "caudal_l_s": 18140.0
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 10200.0
+    },
+    {
+     "titular": "RURAL SPA",
+     "caudal_l_s": 2125.23
+    },
+    {
+     "titular": "ANA MARIA RAMIREZ RAMIREZ",
+     "caudal_l_s": 967.92
+    },
+    {
+     "titular": "HOTELERA E INMOBILIARIA AMSTERDAM SPA",
+     "caudal_l_s": 798.39
+    },
+    {
+     "titular": "HIDROELECTRICA AGUA VIVA S.A.",
+     "caudal_l_s": 640.08
+    },
+    {
+     "titular": "PUDUHUE SPA",
+     "caudal_l_s": 550.0
+    },
+    {
+     "titular": "MAITE FRANCISCA PALOMINOS ROCO",
+     "caudal_l_s": 490.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

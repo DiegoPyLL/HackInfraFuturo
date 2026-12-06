@@ -1,0 +1,293 @@
+[
+ {
+  "pregunta": "Vivo en Peralillo. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Peralillo tiene 12.493 habitantes (Censo 2024). En Peralillo el SEIA registra 65 proyectos desde 1993: 27 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 3.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 13 instalaciones en Peralillo: 4 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Planta Preslex (F-091-2021, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 6 hechos (1 grave y 5 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Planta Preslex (F-091-2021, grave, incumple la RCA 8/2017): «No presentar el plan de monitoreo de emisiones atmosféricas del horno incinerador ante esta Superintendencia, de acuerdo con lo establecido en el D.S. N°29/2013 MMA, ni realizar los correspondientes monitoreos de emisiones atmosféricas, desde el 1 de marzo de 2017 a la fecha».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTA PRESLEX",
+    "id_sma": "11796",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de tratamiento de residuos peligrosos",
+    "lat": -34.47812689,
+    "lon": -71.37512792,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11796",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 237-2014-VI",
+      "id_seia": "2129573582",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129573582"
+     },
+     {
+      "descripcion": "RCA 8-2017-VI",
+      "id_seia": "2131373881",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131373881"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Tratamiento por Autoclavado de Residuos Especiales provenientes de Establecimientos de Salud",
+      "id_seia": "2129573582",
+      "estado": "Aprobado",
+      "titular": "Sociedad Preslex Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129573582&modo=ficha"
+     },
+     {
+      "nombre": "AUMENTO DE CAPACIDAD DE TRATAMIENTO DE RESIDUOS ESPECIALES PROVENIENTES DE ESTABLECIMIENTOS DE SALUD",
+      "id_seia": "2131373881",
+      "estado": "Aprobado",
+      "titular": "Sociedad Preslex Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131373881&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-091-2021",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "25-10-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2731",
+      "titular": "SOCIEDAD PRESLEX LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No presentar el plan de monitoreo de emisiones atmosféricas del horno incinerador ante esta Superintendencia, de acuerdo con lo establecido en el D.S. N°29/2013 MMA, ni realizar los correspondientes monitoreos de emisiones atmosféricas, desde el 1 de marzo de 2017 a la fecha.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "8/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131373881"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No entregar el análisis de caracterización de las cenizas provenientes del horno incinerador luego del inicio de su operación, efectuada con fecha 1 de marzo de 2017.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "8/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131373881"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No realizar el análisis del efluente del equipo de autoclave luego de su instalación, efectuada con fecha 1 de marzo de 2015, y antes de la finalización de los 60 días de marcha blanca del mismo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "237/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129573582"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No presentar el Plan de Abandono del antiguo incinerador ante la autoridad Sanitaria, desde el 30 de abril de 2015 hasta la fecha.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "237/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129573582"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Mantener registros de la operación de la Planta Preslex con infracción a lo dispuesto en la RCA N° 237/2014 y en la RCA N° 8/2017, lo que se expresa en:\n5.1. No reportar a esta Superintendencia el registro que especifica los kilos de residuos tratados mensualmente, durante el segundo trimestre de 2021.\n5.2. No mantener disponibles en el recinto para su revisión por esta SMA los registros correspondientes a: Registro de Autoclavado, Registro de Incineración y Registro de Residuos Inertes, constatado con fecha 29 de octubre de 2018.\n5.3. Registrar cantidades de residuos peligrosos incineradas que no se condicen con los residuos constatados en terreno, constatado con fecha 29 de octubre de 2018.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "237/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129573582"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "8/2017",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131373881"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No certificar la realización de la capacitación relativa a “Procedimientos para el manejo de contingencias” durante el año 2020.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "237/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129573582"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-10-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100047402"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación PDC",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2024-06-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000072080"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Peralillo. La más cercana es San Fernando, a 45.7 km. Promedio del último año con norma de referencia: MP10 35.01 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en San Fernando; MP2,5 18.76 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Fernando.",
+  "estaciones": [
+   {
+    "nombre": "San Fernando",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 45.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/612",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.3,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 35.01,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.76,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 611 derechos de agua concedidos en Peralillo, por 15.442,8 l/s en total (superficial y corriente: 7.823,5 l/s, subterránea: 6.005,0 l/s, superficial: 1.614,4 l/s). Quienes más tienen: Agricola Santa Clotilde (1.286,2 l/s); Agricola Santa Clotilde Limitada (1.227,9 l/s); Viña Los Vascos S.A. (1.036,5 l/s). Por uso: riego 7.033,8 l/s; uso industrial 1.031,0 l/s; bebida/uso domestico/saneamiento 332,2 l/s.",
+  "agua": {
+   "derechos": 611,
+   "caudal_total_l_s": 15442.83,
+   "por_tipo_l_s": {
+    "Consuntivo": 14442.83,
+    "No Consuntivo": 1000.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 7823.47,
+    "Subterranea": 6005.0,
+    "Superficial": 1614.36
+   },
+   "por_uso_l_s": {
+    "Riego": 7033.84,
+    "sin informar": 7033.74,
+    "Uso Industrial": 1031.0,
+    "Bebida/Uso Domestico/Saneamiento": 332.25,
+    "Otros Usos": 12.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRICOLA SANTA CLOTILDE",
+     "caudal_l_s": 1286.25
+    },
+    {
+     "titular": "AGRICOLA SANTA CLOTILDE LIMITADA",
+     "caudal_l_s": 1227.92
+    },
+    {
+     "titular": "VIÑA LOS VASCOS S.A.",
+     "caudal_l_s": 1036.54
+    },
+    {
+     "titular": "EMILIO JACKEL",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "SOC. ACUÑA CABELLO, VERA Y CIA O AGRICOLA SANTA CLOTILDE",
+     "caudal_l_s": 943.23
+    },
+    {
+     "titular": "FRUTICOLA TANTEHUE LIMITADA",
+     "caudal_l_s": 895.77
+    },
+    {
+     "titular": "OLIVOS DEL SUR S.A.",
+     "caudal_l_s": 506.42
+    },
+    {
+     "titular": "AGRICOLA SANTA CLOTILDE.",
+     "caudal_l_s": 371.11
+    }
+   ],
+   "sin_caudal_convertible": 6,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

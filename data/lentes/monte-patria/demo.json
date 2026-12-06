@@ -1,0 +1,273 @@
+[
+ {
+  "pregunta": "Vivo en Monte Patria. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Monte Patria tiene 29.997 habitantes (Censo 2024). En Monte Patria el SEIA registra 76 proyectos desde 1993: 25 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 15 instalaciones en Monte Patria: 62 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 5 hechos (5 leves). Los casos más graves:\n• Cpch Monte Patria (F-012-2017, leve): «El establecimiento industrial no reportó el informe de autocontrol correspondiente al mes de julio de 2015».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CPCH MONTE PATRIA",
+    "id_sma": "1271",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -30.697049526666664,
+    "lon": -70.95291015,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1271",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 16-2005-IV",
+      "id_seia": "496913",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=496913"
+     },
+     {
+      "descripcion": "RCA 115-2007-IV",
+      "id_seia": "2084212",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2084212"
+     },
+     {
+      "descripcion": "RCA 9-2015-IV",
+      "id_seia": "2129813739",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129813739"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de tratamiento de residuos industriales Planta Monte Patria",
+      "id_seia": "496913",
+      "estado": "Aprobado",
+      "titular": "Compañía Pisquera de Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=496913&modo=ficha"
+     },
+     {
+      "nombre": "\"Implementación de una planta de tratamiento de riles para Planta Montepatria.\",",
+      "id_seia": "2084212",
+      "estado": "Aprobado",
+      "titular": "Compañía Pisquera de Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2084212&modo=ficha"
+     },
+     {
+      "nombre": "Implementación de Caldera - Planta Destiladora Monte Patria",
+      "id_seia": "2129813739",
+      "estado": "Caducado",
+      "titular": "Compañía Pisquera de Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129813739&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-012-2017",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "10-04-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1521",
+      "titular": "COMPAÑIA PISQUERA DE CHILE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no reportó el informe de autocontrol correspondiente al mes de julio de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó con la frecuencia exigida en la Resolución Exenta SISS N° 640/2010, para determinados parámetros señalados en su Programa de Monitoreo, indicados en la Tabla N° 3 de la presente Resolución, en los meses de abril, mayo, junio, julio, agosto, septiembre, octubre y noviembre de 2014; abril, mayo, junio, agosto, septiembre, octubre, noviembre y diciembre de 2015; y enero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2016; consignándose además que en mayo de 2014 no monitoreó los parámetros correspondientes al “Control Normativo de Contaminantes no incluidos en el Programa de Monitoreo”.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial excedió el límite del volumen de descarga establecido en su Programa de Monitoreo, para los meses de junio de 2014; noviembre y diciembre de 2015; y junio y agosto de 2016.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación del límite máximo permitido para determinados parámetros, establecidos en la Tabla N° 1 del D.S. N° 90/2000, durante los meses de mayo de 2014; mayo y junio de 2015; y agosto de 2016, no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó información asociada a los remuestreos requeridos para los meses de abril de 2014; mayo y junio de 2015; y agosto de 2016.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-04-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100016757"
+      },
+      "resolucion": {
+       "nombre": "Res Ex PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-03-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700051418"
+      },
+      "ultimo_documento": {
+       "nombre": "Res Ex PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-03-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700051418"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Monte Patria. La más cercana es Chepiquilla, a 50.9 km. Promedio del último año con norma de referencia: MP10 30.58 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Chepiquilla.",
+  "estaciones": [
+   {
+    "nombre": "Chepiquilla",
+    "propietario": "Compañía Minera Teck Carmen de Andacollo",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 50.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/411",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2005-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 30.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1725 derechos de agua concedidos en Monte Patria, por 14.891,5 l/s en total (superficial y corriente: 13.650,1 l/s, subterránea: 1.120,4 l/s, superficial: 119,0 l/s, superficial y detenida: 2,0 l/s, superficial corrientes/detenidas: 0,0 l/s). Quienes más tienen: Manuel Enrique Madrid Aris (4.980,8 l/s); Miguel Nenadovich Del Rio (2.374,1 l/s); Humberto Pedro Bermudez Ramirez (1.219,2 l/s). Por uso: energia hidroeléctrica 9.774,1 l/s; piscicultura 1.900,0 l/s; riego 1.665,3 l/s.",
+  "agua": {
+   "derechos": 1725,
+   "caudal_total_l_s": 14891.5,
+   "por_tipo_l_s": {
+    "No Consuntivo": 11924.13,
+    "Consuntivo": 2967.37
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 13650.1,
+    "Subterranea": 1120.39,
+    "Superficial": 118.99,
+    "Superficial y Detenida": 2.01,
+    "Superficial Corrientes/Detenidas": 0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 9774.13,
+    "Piscicultura": 1900.0,
+    "Riego": 1665.35,
+    "sin informar": 1257.08,
+    "Uso Industrial": 200.0,
+    "Bebida/Uso Domestico/Saneamiento": 80.57,
+    "Otros Usos": 14.36
+   },
+   "titulares_l_s": [
+    {
+     "titular": "MANUEL ENRIQUE MADRID ARIS",
+     "caudal_l_s": 4980.83
+    },
+    {
+     "titular": "MIGUEL NENADOVICH DEL RIO",
+     "caudal_l_s": 2374.1
+    },
+    {
+     "titular": "HUMBERTO PEDRO BERMUDEZ RAMIREZ",
+     "caudal_l_s": 1219.2
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A.",
+     "caudal_l_s": 1200.0
+    },
+    {
+     "titular": "PESQUERA PEJERREY LTDA.",
+     "caudal_l_s": 950.0
+    },
+    {
+     "titular": "PESQUERA PEJERREY LTDA",
+     "caudal_l_s": 950.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA CERRO CAMPANARIO SPA",
+     "caudal_l_s": 428.08
+    },
+    {
+     "titular": "OSCAR ALBERTO ALVAREZ AGUIRRE Y OTROS",
+     "caudal_l_s": 278.0
+    }
+   ],
+   "sin_caudal_convertible": 1314,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,538 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Pencahue",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.653162,
+     -35.40485
+    ]
+   },
+   "properties": {
+    "nombre": "4ta. Comisaría Cancha Rayada",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.666756,
+     -35.421251
+    ]
+   },
+   "properties": {
+    "nombre": "3ra. Comisaría Talca",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.485731,
+     -35.536062
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría San Clemente",
+    "tipo_unidad": "Comisaría",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.666683,
+     -35.421267
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría I.A.T. Talca",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.774711,
+     -35.282124
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Botalcura",
+    "tipo_unidad": "Retén",
+    "comuna": "Pencahue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.659344,
+     -35.442778
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Abate Molina",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.616243,
+     -35.097605
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Villa Prat",
+    "tipo_unidad": "Retén",
+    "comuna": "Sagrada Familia",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.521478,
+     -35.308382
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Rafael",
+    "tipo_unidad": "Retén",
+    "comuna": "San Rafael",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.588905,
+     -35.557369
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Jose De Duao",
+    "tipo_unidad": "Retén",
+    "comuna": "Maule",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.632403,
+     -35.440199
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carlos Trupp",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.67979,
+     -35.433828
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia La Florida",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.691876,
+     -35.524236
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Maule",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Maule",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.79787,
+     -35.398284
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Pencahue",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Pencahue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.646123,
+     -35.432151
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Talca Oriente",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.5347,
+     -35.315804
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Talca",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "San Rafael",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.020282,
+     -35.09131
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Curepto",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Curepto",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.552424,
+     -35.47907
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Sauce",
+    "tipo_unidad": "Retén",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.869378,
+     -35.443094
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Corinto",
+    "tipo_unidad": "Retén",
+    "comuna": "Pencahue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.746618,
+     -35.471221
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Colin",
+    "tipo_unidad": "Retén",
+    "comuna": "Maule",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.982228,
+     -35.247084
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Gualleco",
+    "tipo_unidad": "Retén",
+    "comuna": "Curepto",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.690345,
+     -35.117627
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Huaquen",
+    "tipo_unidad": "Retén",
+    "comuna": "Curepto",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 21,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09448,
+     -35.54334
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Nirivilo",
+    "tipo_unidad": "Retén",
+    "comuna": "San Javier",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 22,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.657373,
+     -35.090338
+    ]
+   },
+   "properties": {
+    "nombre": "Retén La Huerta",
+    "tipo_unidad": "Retén",
+    "comuna": "Hualañé",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 23,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.65437,
+     -35.42948
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · 2 Sur 1628, Talca",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "2 Sur 1628, Talca",
+    "unidades": [
+     "Brigada Investigadora de Delitos Económicos Talca",
+     "Brigada de Delitos Sexuales y Menores Talca",
+     "Brigada de Homicidios Talca",
+     "Brigada de Investigación Criminal Talca",
+     "Brigada de Investigadora de Robos Talca"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 24,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.66309,
+     -35.42536
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · 3 Oriente 1282, Talca",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "3 Oriente 1282, Talca",
+    "unidades": [
+     "Brigada Antinarcóticos Talca",
+     "Departamento de Extranjería y Polcía Internacional Talca"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

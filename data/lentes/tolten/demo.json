@@ -1,0 +1,132 @@
+[
+ {
+  "pregunta": "Vivo en Toltén. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Toltén tiene 10.041 habitantes (Censo 2024). En Toltén el SEIA registra 20 proyectos desde 1993: 5 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 6 instalaciones en Toltén: 3 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Toltén. La más cercana es Valdivia 2, a 66.9 km. Promedio del último año con norma de referencia: MP10 29.33 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Valdivia 2; MP2,5 21.73 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Valdivia 2.",
+  "estaciones": [
+   {
+    "nombre": "Valdivia 2",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 66.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/E08",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2018-09-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.33,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2018-09-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.73,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 40
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 543 derechos de agua concedidos en Toltén, por 51.150,6 l/s en total (superficial y corriente: 50.587,7 l/s, superficial: 435,1 l/s, subterránea: 126,2 l/s, superficial y detenida: 1,6 l/s). Quienes más tienen: Asociacion De Agric. Y Regantes Canal Tolten Sur Y Otros (30.000,0 l/s); Fisco De Chile, Direccion De Riego (7.395,0 l/s); Ana Contreras Alvarez Y Otros (1.074,7 l/s). Por uso: riego 1.169,3 l/s; bebida/uso domestico/saneamiento 191,7 l/s.",
+  "agua": {
+   "derechos": 543,
+   "caudal_total_l_s": 51150.58,
+   "por_tipo_l_s": {
+    "Consuntivo": 48536.16,
+    "No Consuntivo": 2614.42
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 50587.72,
+    "Superficial": 435.1,
+    "Subterranea": 126.18,
+    "Superficial y Detenida": 1.58
+   },
+   "por_uso_l_s": {
+    "sin informar": 48979.08,
+    "Riego": 1169.31,
+    "Otros Usos": 810.5,
+    "Bebida/Uso Domestico/Saneamiento": 191.69
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ASOCIACION DE AGRIC. Y REGANTES CANAL TOLTEN SUR Y OTROS",
+     "caudal_l_s": 30000.0
+    },
+    {
+     "titular": "FISCO DE CHILE, DIRECCION DE RIEGO",
+     "caudal_l_s": 7395.0
+    },
+    {
+     "titular": "ANA CONTRERAS ALVAREZ Y OTROS",
+     "caudal_l_s": 1074.67
+    },
+    {
+     "titular": "MAXIMO ALBERTI TECER",
+     "caudal_l_s": 650.0
+    },
+    {
+     "titular": "JOSE ELIZARDO MELLADO HENRIQUEZ",
+     "caudal_l_s": 541.5
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 509.5
+    },
+    {
+     "titular": "LIDIA SAUTEREL SARAVIA",
+     "caudal_l_s": 467.0
+    },
+    {
+     "titular": "NELSON JAVIER ALBERTI ARIAS",
+     "caudal_l_s": 386.0
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

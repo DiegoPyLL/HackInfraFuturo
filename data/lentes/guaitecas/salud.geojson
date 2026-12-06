@@ -1,0 +1,111 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Guaitecas",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "133165",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.61706,
+     -43.11509
+    ]
+   },
+   "properties": {
+    "codigo": "133165",
+    "nombre": "Hospital de Quellón",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Dr. Ahues 305",
+    "comuna": "Quellón",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200733",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.777951,
+     -42.622752
+    ]
+   },
+   "properties": {
+    "codigo": "200733",
+    "nombre": "SUR Chonchi",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Chonchi",
+    "comuna": "Chonchi",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125401",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.745897,
+     -43.896661
+    ]
+   },
+   "properties": {
+    "codigo": "125401",
+    "nombre": "Posta de Salud Rural Melinka",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Melinka",
+    "comuna": "Guaitecas",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.684468,
+     -45.407546
+    ]
+   },
+   "properties": {
+    "codigo": "125204",
+    "nombre": "Clínica de Trabajador AChS",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Circunvalación",
+    "comuna": "Aisén",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

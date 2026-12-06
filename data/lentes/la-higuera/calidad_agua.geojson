@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "la-higuera",
+  "caja": [
+   -71.4214,
+   -29.6102,
+   -70.5515,
+   -29.2426
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.30208744,
+     -29.2932256
+    ]
+   },
+   "properties": {
+    "id": "dga:04120018",
+    "red": "DGA",
+    "cod_bna": "04120018",
+    "nombre": "Pozo Los Choros Nº1 C-3",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Higuera",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Q. Los Choros entre Q. del Pelicano y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -29.2932256,
+    "lon": -71.30208744,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06096446,
+     -29.3635075
+    ]
+   },
+   "properties": {
+    "id": "dga:04120019",
+    "red": "DGA",
+    "cod_bna": "04120019",
+    "nombre": "Pozo Los Choros Nº4 B-2",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Higuera",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Q. Los Choros entre Q. del Pelicano y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -29.3635075,
+    "lon": -71.06096446,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.30345197,
+     -29.28936782
+    ]
+   },
+   "properties": {
+    "id": "dga:04120020",
+    "red": "DGA",
+    "cod_bna": "04120020",
+    "nombre": "Apr Los Choros",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Higuera",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": "Q. Los Choros entre Q. del Pelicano y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -29.28936782,
+    "lon": -71.30345197,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01408501,
+     -29.3538299
+    ]
+   },
+   "properties": {
+    "id": "dga:04120021",
+    "red": "DGA",
+    "cod_bna": "04120021",
+    "nombre": "Apr Punta Colorada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Higuera",
+    "vigente": true,
+    "desde": "2016-10-12",
+    "hasta": "",
+    "subcuenca": "Q. Los Choros entre Q. del Pelicano y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -29.3538299,
+    "lon": -71.01408501,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12321451,
+     -29.36942372
+    ]
+   },
+   "properties": {
+    "id": "dga:04120022",
+    "red": "DGA",
+    "cod_bna": "04120022",
+    "nombre": "Apr El Trapiche La Higuera",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Higuera",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": "Q. Los Choros entre Q. del Pelicano y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -29.36942372,
+    "lon": -71.12321451,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

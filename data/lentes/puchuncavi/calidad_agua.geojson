@@ -1,0 +1,245 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "puchuncavi",
+  "caja": [
+   -71.5902,
+   -32.8784,
+   -71.2891,
+   -32.5406
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 7,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4118926,
+     -32.62716071
+    ]
+   },
+   "properties": {
+    "id": "dga:05310002",
+    "red": "DGA",
+    "cod_bna": "05310002",
+    "nombre": "Pozo Riego Bernal",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Zapallar",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Estero Catapilco",
+    "actualizado": "2022-07-01",
+    "lat": -32.62716071,
+    "lon": -71.4118926,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.48345958,
+     -32.73383705
+    ]
+   },
+   "properties": {
+    "id": "dga:05320002",
+    "red": "DGA",
+    "cod_bna": "05320002",
+    "nombre": "Estero Puchuncavi En Desembocadura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puchuncaví",
+    "vigente": false,
+    "desde": "1975-11-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.73383705,
+    "lon": -71.48345958,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46680582,
+     -32.73384144
+    ]
+   },
+   "properties": {
+    "id": "dga:05320003",
+    "red": "DGA",
+    "cod_bna": "05320003",
+    "nombre": "Estero Pucuncavi En Puente Camino A Ventanas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puchuncaví",
+    "vigente": true,
+    "desde": "1975-11-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.73384144,
+    "lon": -71.46680582,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44288561,
+     -32.72834065
+    ]
+   },
+   "properties": {
+    "id": "dga:05320005",
+    "red": "DGA",
+    "cod_bna": "05320005",
+    "nombre": "Apr Campiche",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puchuncaví",
+    "vigente": true,
+    "desde": "2015-11-17",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.72834065,
+    "lon": -71.44288561,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.47124628,
+     -32.85966983
+    ]
+   },
+   "properties": {
+    "id": "dga:05320006",
+    "red": "DGA",
+    "cod_bna": "05320006",
+    "nombre": "Apr Mantagua",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quintero",
+    "vigente": true,
+    "desde": "2015-11-17",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.85966983,
+    "lon": -71.47124628,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31672742,
+     -32.76072048
+    ]
+   },
+   "properties": {
+    "id": "dga:05320007",
+    "red": "DGA",
+    "cod_bna": "05320007",
+    "nombre": "Apr Pucalan Los Maquis",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puchuncaví",
+    "vigente": true,
+    "desde": "2015-11-17",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.76072048,
+    "lon": -71.31672742,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31152329,
+     -32.75633486
+    ]
+   },
+   "properties": {
+    "id": "dga:05427021",
+    "red": "DGA",
+    "cod_bna": "05427021",
+    "nombre": "Apr Los Laureles-Limache",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puchuncaví",
+    "vigente": true,
+    "desde": "2015-11-12",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.75633486,
+    "lon": -71.31152329,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

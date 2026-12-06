@@ -1,0 +1,522 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Calama",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "103101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.918257,
+     -22.445201
+    ]
+   },
+   "properties": {
+    "codigo": "103101",
+    "nombre": "Hospital Dr. Carlos Cisternas (Calama)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Almirante Grau 1490",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103219",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.907985,
+     -22.453692
+    ]
+   },
+   "properties": {
+    "codigo": "103219",
+    "nombre": "Hospital del Cobre Salvador Allende",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Chorrillos 689",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103806",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.927351,
+     -22.442565
+    ]
+   },
+   "properties": {
+    "codigo": "103806",
+    "nombre": "SAPU Norponiente",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Luis Emilio Recabarren 3825",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103807",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.9288,
+     -22.47696
+    ]
+   },
+   "properties": {
+    "codigo": "103807",
+    "nombre": "SAPU SUR",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Bernardo O'Higgins 538",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200348",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.939439,
+     -22.454188
+    ]
+   },
+   "properties": {
+    "codigo": "200348",
+    "nombre": "SAR Alemania",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Frei Bonn 2624",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200910",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.199265,
+     -22.910658
+    ]
+   },
+   "properties": {
+    "codigo": "200910",
+    "nombre": "SUR San Pedro Atacama",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Atacama",
+    "comuna": "San Pedro de Atacama",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103707",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.93973,
+     -22.45794
+    ]
+   },
+   "properties": {
+    "codigo": "103707",
+    "nombre": "Centro Comunitario de Salud Familiar Alemania",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chacabuco 3076",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200241",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.94971,
+     -22.45494
+    ]
+   },
+   "properties": {
+    "codigo": "200241",
+    "nombre": "Centro Comunitario de Salud Familiar Oasis",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Vasco de Gama, Población Nueva Alemania 3780",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103705",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.92902,
+     -22.47741
+    ]
+   },
+   "properties": {
+    "codigo": "103705",
+    "nombre": "Centro Comunitario de Salud Familiar Sur",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.93982,
+     -22.45451
+    ]
+   },
+   "properties": {
+    "codigo": "103307",
+    "nombre": "Centro de Salud Familiar Alemania de Calama",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Colonia 2611",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103305",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.93024,
+     -22.45922
+    ]
+   },
+   "properties": {
+    "codigo": "103305",
+    "nombre": "Centro de Salud Familiar Central de Calama",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Félix Hoyos",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103306",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.92742,
+     -22.44255
+    ]
+   },
+   "properties": {
+    "codigo": "103306",
+    "nombre": "Centro de Salud Familiar Montt",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Granaderos 3968",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103312",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.9356,
+     -22.43891
+    ]
+   },
+   "properties": {
+    "codigo": "103312",
+    "nombre": "Centro de Salud Familiar Norponiente",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Luis Emilio Recabarren 3825",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.19927,
+     -22.91066
+    ]
+   },
+   "properties": {
+    "codigo": "103311",
+    "nombre": "Centro de Salud Familiar San Pedro Atacama",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Gustavo Le Paige",
+    "comuna": "San Pedro de Atacama",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.16641,
+     -22.65204
+    ]
+   },
+   "properties": {
+    "codigo": "103414",
+    "nombre": "PSR Río Grande",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Río Grande",
+    "comuna": "San Pedro de Atacama",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103409",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.32189,
+     -22.27864
+    ]
+   },
+   "properties": {
+    "codigo": "103409",
+    "nombre": "Posta de Salud Rural Ayquina",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Roque 321",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.21267,
+     -22.33517
+    ]
+   },
+   "properties": {
+    "codigo": "103406",
+    "nombre": "Posta de Salud Rural Caspana",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector de Caspana",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.6497,
+     -22.34247
+    ]
+   },
+   "properties": {
+    "codigo": "103410",
+    "nombre": "Posta de Salud Rural Chiu-Chiu",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Esmeralda",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.25563,
+     -21.22489
+    ]
+   },
+   "properties": {
+    "codigo": "103407",
+    "nombre": "Posta de Salud Rural Ollagüe",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Héroes de la Concepción",
+    "comuna": "Ollagüe",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.005229,
+     -23.189834
+    ]
+   },
+   "properties": {
+    "codigo": "103403",
+    "nombre": "Posta de Salud Rural Toconao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Toconao",
+    "comuna": "San Pedro de Atacama",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103218",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.929121,
+     -22.451638
+    ]
+   },
+   "properties": {
+    "codigo": "103218",
+    "nombre": "Clínica Andes Salud El Loa",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Granaderos 2924",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103211",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.921118,
+     -22.439451
+    ]
+   },
+   "properties": {
+    "codigo": "103211",
+    "nombre": "Clínica Mutual de Seguridad CChC de Calama",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Central Sur 1813",
+    "comuna": "Calama",
+    "en_comuna": true
+   }
+  }
+ ]
+}

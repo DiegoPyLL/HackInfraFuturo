@@ -1,0 +1,635 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "curacavi",
+  "caja": [
+   -71.3482,
+   -33.5456,
+   -70.9209,
+   -33.2314
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 20,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32456219,
+     -33.30801526
+    ]
+   },
+   "properties": {
+    "id": "dga:05520034",
+    "red": "DGA",
+    "cod_bna": "05520034",
+    "nombre": "Apr Tipahue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Casablanca",
+    "vigente": true,
+    "desde": "2015-11-16",
+    "hasta": "",
+    "subcuenca": "E. Casablanca y E.  San Jeronimo (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -33.30801526,
+    "lon": -71.32456219,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15220977,
+     -33.25503329
+    ]
+   },
+   "properties": {
+    "id": "dga:05741003",
+    "red": "DGA",
+    "cod_bna": "05741003",
+    "nombre": "Estero Puangue Antes De Junta Q.Las Lajas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2015-10-27",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.25503329,
+    "lon": -71.15220977,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15511533,
+     -33.39274115
+    ]
+   },
+   "properties": {
+    "id": "dga:05742001",
+    "red": "DGA",
+    "cod_bna": "05742001",
+    "nombre": "Estero Puangue En Curacavi (Ca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Curacaví",
+    "vigente": false,
+    "desde": "1972-11-01",
+    "hasta": "2018-07-06",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.39274115,
+    "lon": -71.15511533,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15511533,
+     -33.39274115
+    ]
+   },
+   "properties": {
+    "id": "dga:05742002",
+    "red": "DGA",
+    "cod_bna": "05742002",
+    "nombre": "Estero Puangue Antes Pte Curacavi Nueva",
+    "medio": "cauce de agua superficial",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2018-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.39274115,
+    "lon": -71.15511533,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12649547,
+     -33.40801449
+    ]
+   },
+   "properties": {
+    "id": "dga:05743000",
+    "red": "DGA",
+    "cod_bna": "05743000",
+    "nombre": "Apr Las Rosas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2015-10-22",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.40801449,
+    "lon": -71.12649547,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12504557,
+     -33.51165668
+    ]
+   },
+   "properties": {
+    "id": "dga:05744001",
+    "red": "DGA",
+    "cod_bna": "05744001",
+    "nombre": "Estero Puangue En Maria Pinto (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "María Pinto",
+    "vigente": false,
+    "desde": "1980-06-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.51165668,
+    "lon": -71.12504557,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.02539672,
+     -33.44552438
+    ]
+   },
+   "properties": {
+    "id": "dga:05744009",
+    "red": "DGA",
+    "cod_bna": "05744009",
+    "nombre": "Apr Cerrillos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.44552438,
+    "lon": -71.02539672,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23790638,
+     -33.49773898
+    ]
+   },
+   "properties": {
+    "id": "dga:05744010",
+    "red": "DGA",
+    "cod_bna": "05744010",
+    "nombre": "Apr Chorombo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49773898,
+    "lon": -71.23790638,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14627331,
+     -33.50948713
+    ]
+   },
+   "properties": {
+    "id": "dga:05744011",
+    "red": "DGA",
+    "cod_bna": "05744011",
+    "nombre": "Apr El Rosario",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50948713,
+    "lon": -71.14627331,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26844809,
+     -33.48817547
+    ]
+   },
+   "properties": {
+    "id": "dga:05744012",
+    "red": "DGA",
+    "cod_bna": "05744012",
+    "nombre": "Apr Ibacache",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.48817547,
+    "lon": -71.26844809,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28484847,
+     -33.45746015
+    ]
+   },
+   "properties": {
+    "id": "dga:05744013",
+    "red": "DGA",
+    "cod_bna": "05744013",
+    "nombre": "Apr La Palma",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.45746015,
+    "lon": -71.28484847,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18523657,
+     -33.49139372
+    ]
+   },
+   "properties": {
+    "id": "dga:05744014",
+    "red": "DGA",
+    "cod_bna": "05744014",
+    "nombre": "Apr Las Mercedes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49139372,
+    "lon": -71.18523657,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06986655,
+     -33.46780215
+    ]
+   },
+   "properties": {
+    "id": "dga:05744015",
+    "red": "DGA",
+    "cod_bna": "05744015",
+    "nombre": "Apr Lo Alvarado",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2015-11-04",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.46780215,
+    "lon": -71.06986655,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07121508,
+     -33.49191007
+    ]
+   },
+   "properties": {
+    "id": "dga:05744016",
+    "red": "DGA",
+    "cod_bna": "05744016",
+    "nombre": "Apr Lo Ovalle",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49191007,
+    "lon": -71.07121508,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08234064,
+     -33.46303037
+    ]
+   },
+   "properties": {
+    "id": "dga:05744017",
+    "red": "DGA",
+    "cod_bna": "05744017",
+    "nombre": "Apr Los Rulos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.46303037,
+    "lon": -71.08234064,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12151376,
+     -33.50940883
+    ]
+   },
+   "properties": {
+    "id": "dga:05744018",
+    "red": "DGA",
+    "cod_bna": "05744018",
+    "nombre": "Apr Maria Pinto Pozo 3",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50940883,
+    "lon": -71.12151376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05039267,
+     -33.42302967
+    ]
+   },
+   "properties": {
+    "id": "dga:05744019",
+    "red": "DGA",
+    "cod_bna": "05744019",
+    "nombre": "Apr Miraflores",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2015-10-22",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.42302967,
+    "lon": -71.05039267,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98399229,
+     -33.50913652
+    ]
+   },
+   "properties": {
+    "id": "dga:05744020",
+    "red": "DGA",
+    "cod_bna": "05744020",
+    "nombre": "Apr Santa Ines De Pataguillas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curacaví",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50913652,
+    "lon": -70.98399229,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12151376,
+     -33.50940883
+    ]
+   },
+   "properties": {
+    "id": "dga:05744021",
+    "red": "DGA",
+    "cod_bna": "05744021",
+    "nombre": "Apr Maria Pinto Pozo 4",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2018-03-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50940883,
+    "lon": -71.12151376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18586569,
+     -33.49159001
+    ]
+   },
+   "properties": {
+    "id": "dga:06011030",
+    "red": "DGA",
+    "cod_bna": "06011030",
+    "nombre": "Apr Las Mercedes-El Arrozal",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2018-10-10",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49159001,
+    "lon": -71.18586569,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

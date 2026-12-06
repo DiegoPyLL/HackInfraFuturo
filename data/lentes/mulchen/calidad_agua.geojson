@@ -1,0 +1,275 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "mulchen",
+  "caja": [
+   -72.4769,
+   -37.8788,
+   -72.0098,
+   -37.5106
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 8,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.12153284,
+     -37.68327304
+    ]
+   },
+   "properties": {
+    "id": "dga:08318004",
+    "red": "DGA",
+    "cod_bna": "08318004",
+    "nombre": "Apr Campamento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quilaco",
+    "vigente": true,
+    "desde": "2018-10-04",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Ranquil y Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.68327304,
+    "lon": -72.12153284,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31207694,
+     -37.54238189
+    ]
+   },
+   "properties": {
+    "id": "dga:08323001",
+    "red": "DGA",
+    "cod_bna": "08323001",
+    "nombre": "Rio Duqueco En Cerrillos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Ranquil y Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.54238189,
+    "lon": -72.31207694,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.03342421,
+     -37.5549334
+    ]
+   },
+   "properties": {
+    "id": "dga:08323002",
+    "red": "DGA",
+    "cod_bna": "08323002",
+    "nombre": "Rio Duqueco En Villucura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santa Bárbara",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.5549334,
+    "lon": -72.03342421,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23547249,
+     -37.72062928
+    ]
+   },
+   "properties": {
+    "id": "dga:08330003",
+    "red": "DGA",
+    "cod_bna": "08330003",
+    "nombre": "Pozo Mulchen O Sondaje Nº 773 Essbio S.A.",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Mulchén",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.72062928,
+    "lon": -72.23547249,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.26205482,
+     -37.71959212
+    ]
+   },
+   "properties": {
+    "id": "dga:08333001",
+    "red": "DGA",
+    "cod_bna": "08333001",
+    "nombre": "Rio Bureo En Longitudinal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Mulchén",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.71959212,
+    "lon": -72.26205482,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.3890358,
+     -37.84569855
+    ]
+   },
+   "properties": {
+    "id": "dga:08342002",
+    "red": "DGA",
+    "cod_bna": "08342002",
+    "nombre": "Rio Renaico En Ruta 5 Sur",
+    "medio": "cauce de agua superficial",
+    "comuna": "Mulchén",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Rio Renaico",
+    "actualizado": "2022-07-01",
+    "lat": -37.84569855,
+    "lon": -72.3890358,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.39246391,
+     -37.86321046
+    ]
+   },
+   "properties": {
+    "id": "dga:08343001",
+    "red": "DGA",
+    "cod_bna": "08343001",
+    "nombre": "Rio Mininco En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Collipulli",
+    "vigente": true,
+    "desde": "1899-12-31",
+    "hasta": "",
+    "subcuenca": "Rio Renaico",
+    "actualizado": "2022-07-01",
+    "lat": -37.86321046,
+    "lon": -72.39246391,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.46637603,
+     -37.75759447
+    ]
+   },
+   "properties": {
+    "id": "dga:08344002",
+    "red": "DGA",
+    "cod_bna": "08344002",
+    "nombre": "Rio Renaico En Ruta 5 Q-860",
+    "medio": "cauce de agua superficial",
+    "comuna": "Mulchén",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Rio Renaico",
+    "actualizado": "2022-07-01",
+    "lat": -37.75759447,
+    "lon": -72.46637603,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

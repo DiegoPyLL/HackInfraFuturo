@@ -1,0 +1,130 @@
+[
+ {
+  "pregunta": "Vivo en Empedrado. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Empedrado tiene 3.990 habitantes (Censo 2024). En Empedrado el SEIA registra 34 proyectos desde 1993: 12 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 4.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 4 instalaciones en Empedrado: 2 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Empedrado. La más cercana es Cauquenes Sivica, a 41.9 km. Promedio del último año con norma de referencia: MP10 26.04 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cauquenes Sivica; MP2,5 15.82 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cauquenes Sivica.",
+  "estaciones": [
+   {
+    "nombre": "Cauquenes Sivica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 41.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/714",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.04,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.82,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 15
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 71 derechos de agua concedidos en Empedrado, por 704,2 l/s en total (superficial y corriente: 600,4 l/s, subterránea: 103,8 l/s). Quienes más tienen: Suc.Letelier Y Silva Ltda. (200,0 l/s); Ana Luisa Vasquez Garrido (94,5 l/s); Forestal Arauco S.A. (88,7 l/s). Por uso: riego 385,5 l/s; bebida/uso domestico/saneamiento 44,3 l/s.",
+  "agua": {
+   "derechos": 71,
+   "caudal_total_l_s": 704.18,
+   "por_tipo_l_s": {
+    "Consuntivo": 626.49,
+    "No Consuntivo": 77.69
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 600.38,
+    "Subterranea": 103.81
+   },
+   "por_uso_l_s": {
+    "Riego": 385.51,
+    "sin informar": 195.35,
+    "Otros Usos": 79.04,
+    "Bebida/Uso Domestico/Saneamiento": 44.27
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SUC.LETELIER Y SILVA LTDA.",
+     "caudal_l_s": 200.0
+    },
+    {
+     "titular": "ANA LUISA VASQUEZ GARRIDO",
+     "caudal_l_s": 94.49
+    },
+    {
+     "titular": "FORESTAL ARAUCO S.A.",
+     "caudal_l_s": 88.72
+    },
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 77.69
+    },
+    {
+     "titular": "FORESTAL Y AGRICOLA YUKON LIMITADA",
+     "caudal_l_s": 45.4
+    },
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS, REGION DEL MAULE",
+     "caudal_l_s": 34.07
+    },
+    {
+     "titular": "SOCIEDAD VINICOLA MIGUEL TORRES S.A.",
+     "caudal_l_s": 33.5
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA Y FORESTAL LOS COIGUES LIMITADA",
+     "caudal_l_s": 30.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

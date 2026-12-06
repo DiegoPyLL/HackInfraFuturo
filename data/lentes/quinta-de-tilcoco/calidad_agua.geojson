@@ -1,0 +1,845 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "quinta-de-tilcoco",
+  "caja": [
+   -71.1324,
+   -34.5485,
+   -70.8688,
+   -34.249
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 27,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96621246,
+     -34.53081713
+    ]
+   },
+   "properties": {
+    "id": "dga:06010022",
+    "red": "DGA",
+    "cod_bna": "06010022",
+    "nombre": "Apr Angostura",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Fernando",
+    "vigente": true,
+    "desde": "2014-10-20",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.53081713,
+    "lon": -70.96621246,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.00561323,
+     -34.26217506
+    ]
+   },
+   "properties": {
+    "id": "dga:06012022",
+    "red": "DGA",
+    "cod_bna": "06012022",
+    "nombre": "Apr El Molino - El Álamo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.26217506,
+    "lon": -71.00561323,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05178525,
+     -34.30896291
+    ]
+   },
+   "properties": {
+    "id": "dga:06012023",
+    "red": "DGA",
+    "cod_bna": "06012023",
+    "nombre": "Apr El Rulo Millahue De Coico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coinco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30896291,
+    "lon": -71.05178525,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01677031,
+     -34.30053724
+    ]
+   },
+   "properties": {
+    "id": "dga:06012024",
+    "red": "DGA",
+    "cod_bna": "06012024",
+    "nombre": "Apr El Rulo Millahue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coinco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30053724,
+    "lon": -71.01677031,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10372026,
+     -34.29276304
+    ]
+   },
+   "properties": {
+    "id": "dga:06012025",
+    "red": "DGA",
+    "cod_bna": "06012025",
+    "nombre": "Apr Idahuillo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.29276304,
+    "lon": -71.10372026,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01869626,
+     -34.27659392
+    ]
+   },
+   "properties": {
+    "id": "dga:06012027",
+    "red": "DGA",
+    "cod_bna": "06012027",
+    "nombre": "Apr Monte Grande",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.27659392,
+    "lon": -71.01869626,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10194345,
+     -34.38571447
+    ]
+   },
+   "properties": {
+    "id": "dga:06015001",
+    "red": "DGA",
+    "cod_bna": "06015001",
+    "nombre": "Rio Claro En Tunca",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.38571447,
+    "lon": -71.10194345,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9640734,
+     -34.35726894
+    ]
+   },
+   "properties": {
+    "id": "dga:06015013",
+    "red": "DGA",
+    "cod_bna": "06015013",
+    "nombre": "A.P. Quinta De Tilcoco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Quinta de Tilcoco",
+    "vigente": true,
+    "desde": "1969-02-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.35726894,
+    "lon": -70.9640734,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.90473665,
+     -34.34683701
+    ]
+   },
+   "properties": {
+    "id": "dga:06015021",
+    "red": "DGA",
+    "cod_bna": "06015021",
+    "nombre": "Apr Colonia Esmeralda",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rengo",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.34683701,
+    "lon": -70.90473665,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.02678874,
+     -34.35887001
+    ]
+   },
+   "properties": {
+    "id": "dga:06015022",
+    "red": "DGA",
+    "cod_bna": "06015022",
+    "nombre": "Apr La Estacada Alto Del Río Planta N1",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quinta de Tilcoco",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.35887001,
+    "lon": -71.02678874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9398201,
+     -34.38942989
+    ]
+   },
+   "properties": {
+    "id": "dga:06015023",
+    "red": "DGA",
+    "cod_bna": "06015023",
+    "nombre": "Apr Las Vegas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rengo",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.38942989,
+    "lon": -70.9398201,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92130169,
+     -34.41053221
+    ]
+   },
+   "properties": {
+    "id": "dga:06015024",
+    "red": "DGA",
+    "cod_bna": "06015024",
+    "nombre": "Apr Panquehue De Malloa Ltda.Pozo 2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Malloa",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.41053221,
+    "lon": -70.92130169,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87951105,
+     -34.37921793
+    ]
+   },
+   "properties": {
+    "id": "dga:06015025",
+    "red": "DGA",
+    "cod_bna": "06015025",
+    "nombre": "Apr Pueblo Hundido",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rengo",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.37921793,
+    "lon": -70.87951105,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9513658,
+     -34.41029959
+    ]
+   },
+   "properties": {
+    "id": "dga:06015026",
+    "red": "DGA",
+    "cod_bna": "06015026",
+    "nombre": "Apr San Pedro La Puntilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Malloa",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.41029959,
+    "lon": -70.9513658,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.09650441,
+     -34.38609633
+    ]
+   },
+   "properties": {
+    "id": "dga:06015027",
+    "red": "DGA",
+    "cod_bna": "06015027",
+    "nombre": "Apr Tunca",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.38609633,
+    "lon": -71.09650441,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01223642,
+     -34.34818235
+    ]
+   },
+   "properties": {
+    "id": "dga:06015028",
+    "red": "DGA",
+    "cod_bna": "06015028",
+    "nombre": "Apr Guacarhue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quinta de Tilcoco",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.34818235,
+    "lon": -71.01223642,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96901972,
+     -34.52002454
+    ]
+   },
+   "properties": {
+    "id": "dga:06016002",
+    "red": "DGA",
+    "cod_bna": "06016002",
+    "nombre": "Estero Antivero Despues Estero Charquican",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Fernando",
+    "vigente": false,
+    "desde": "1974-08-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.52002454,
+    "lon": -70.96901972,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98344091,
+     -34.5172125
+    ]
+   },
+   "properties": {
+    "id": "dga:06016003",
+    "red": "DGA",
+    "cod_bna": "06016003",
+    "nombre": "Estero Antivero En El Tambo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Fernando",
+    "vigente": false,
+    "desde": "1995-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.5172125,
+    "lon": -70.98344091,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9552136,
+     -34.501186
+    ]
+   },
+   "properties": {
+    "id": "dga:06016017",
+    "red": "DGA",
+    "cod_bna": "06016017",
+    "nombre": "Apr La Ensenada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Malloa",
+    "vigente": true,
+    "desde": "2014-10-20",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.501186,
+    "lon": -70.9552136,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.90216568,
+     -34.47054742
+    ]
+   },
+   "properties": {
+    "id": "dga:06017001",
+    "red": "DGA",
+    "cod_bna": "06017001",
+    "nombre": "Estero Maqui En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Malloa",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.47054742,
+    "lon": -70.90216568,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.90500627,
+     -34.48056549
+    ]
+   },
+   "properties": {
+    "id": "dga:06017005",
+    "red": "DGA",
+    "cod_bna": "06017005",
+    "nombre": "Apr Rigolemu-Cuenca-Los Maquis",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Fernando",
+    "vigente": true,
+    "desde": "2017-09-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.48056549,
+    "lon": -70.90500627,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07274802,
+     -34.44542182
+    ]
+   },
+   "properties": {
+    "id": "dga:06018005",
+    "red": "DGA",
+    "cod_bna": "06018005",
+    "nombre": "Estero Zamorano En San Vicente De T-T (C",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Vicente",
+    "vigente": false,
+    "desde": "1974-08-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.44542182,
+    "lon": -71.07274802,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10771079,
+     -34.45432678
+    ]
+   },
+   "properties": {
+    "id": "dga:06018022",
+    "red": "DGA",
+    "cod_bna": "06018022",
+    "nombre": "Apr Los Maitenes De Tagua Tagua El Inca",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.45432678,
+    "lon": -71.10771079,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12919274,
+     -34.44175573
+    ]
+   },
+   "properties": {
+    "id": "dga:06018024",
+    "red": "DGA",
+    "cod_bna": "06018024",
+    "nombre": "Apr Juan Nuñez Valenzuela Planta 2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.44175573,
+    "lon": -71.12919274,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05604744,
+     -34.43852704
+    ]
+   },
+   "properties": {
+    "id": "dga:06018026",
+    "red": "DGA",
+    "cod_bna": "06018026",
+    "nombre": "Apr La Puntilla Pueblo De Indios",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "2014-10-15",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.43852704,
+    "lon": -71.05604744,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01951376,
+     -34.46512987
+    ]
+   },
+   "properties": {
+    "id": "dga:06018027",
+    "red": "DGA",
+    "cod_bna": "06018027",
+    "nombre": "Apr Rastrojos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "2014-10-15",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.46512987,
+    "lon": -71.01951376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.99107525,
+     -34.44522882
+    ]
+   },
+   "properties": {
+    "id": "dga:06018028",
+    "red": "DGA",
+    "cod_bna": "06018028",
+    "nombre": "Apr Requegua",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Vicente",
+    "vigente": true,
+    "desde": "2014-10-15",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.44522882,
+    "lon": -70.99107525,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

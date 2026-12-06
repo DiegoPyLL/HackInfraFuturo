@@ -1,0 +1,155 @@
+[
+ {
+  "pregunta": "Vivo en Llaillay. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Llaillay tiene 25.484 habitantes (Censo 2024). En Llaillay el SEIA registra 316 proyectos desde 1993: 127 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 10. Lo que viene (en calificación): Concesión Ruta 5 Santiago - Los Vilos: Tramo 1 Santiago - Tunel El Melón (Sociedad Concesionaria Nueva Aconcagua S.A., EIA, US$ 456 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2170028940",
+    "nombre": "Concesión Ruta 5 Santiago - Los Vilos: Tramo 1 Santiago - Tunel El Melón",
+    "titular": "Sociedad Concesionaria Nueva Aconcagua S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 456.1864,
+    "fecha_presentacion": "27/11/2026",
+    "tipologia_descripcion": "Caminos públicos que pueden afectar áreas protegidas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2170028940&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 10,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 0 instalaciones en Llaillay: 0 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Llaillay. La más cercana es Los Andes, a 28.3 km. Promedio del último año con norma de referencia: NO₂ 7.02 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Los Andes. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Los Andes",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 28.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/532",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.28,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.02,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2017-06-17",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2010-11-06",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 52.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-08-01",
+      "hasta": "2009-01-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 23.32,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 0 derechos de agua concedidos en Llaillay.",
+  "agua": {
+   "derechos": 0,
+   "caudal_total_l_s": 0,
+   "por_tipo_l_s": {},
+   "por_naturaleza_l_s": {},
+   "por_uso_l_s": {},
+   "titulares_l_s": [],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

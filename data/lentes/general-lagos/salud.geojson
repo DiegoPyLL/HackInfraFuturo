@@ -1,0 +1,133 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "General Lagos",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "201559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.310259,
+     -18.483883
+    ]
+   },
+   "properties": {
+    "codigo": "201559",
+    "nombre": "Hospital de Día Infanto Adolescente (Arica)",
+    "tipo": "Hospital de Día Infanto Adolescente",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "18 de Sepriembre 1210",
+    "comuna": "Arica",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200849",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.557384,
+     -18.197592
+    ]
+   },
+   "properties": {
+    "codigo": "200849",
+    "nombre": "SUR Putre",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Baquedano 121",
+    "comuna": "Putre",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.55734,
+     -18.19761
+    ]
+   },
+   "properties": {
+    "codigo": "101304",
+    "nombre": "Centro de Salud Familiar Putre",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Baquedano 261",
+    "comuna": "Putre",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.48047,
+     -17.59487
+    ]
+   },
+   "properties": {
+    "codigo": "101404",
+    "nombre": "Posta de Salud Rural Visviri",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Visviri",
+    "comuna": "General Lagos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.301056,
+     -18.469418
+    ]
+   },
+   "properties": {
+    "codigo": "200559",
+    "nombre": "Clínica Fleming Arica",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Argentina 2249",
+    "comuna": "Arica",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

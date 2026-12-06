@@ -1,0 +1,227 @@
+{
+ "lente": "chanco",
+ "comuna": "Chanco",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 46,
+  "por_estado": {
+   "Aprobado": 20,
+   "No Admitido a Tramitación": 16,
+   "Desistido": 8,
+   "Rechazado": 1,
+   "En Calificación": 1
+  },
+  "en_calificacion": 1,
+  "ubicados_✔": 7,
+  "ubicados_≈": 39
+ },
+ "sma": {
+  "unidades": 11,
+  "sancionatorios": 0,
+  "fiscalizaciones": 4,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -35.740171,
+  -72.521658
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Cauquenes Sivica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 31.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/714",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.04,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.82,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 15
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 9446,
+  "hombres": 4698,
+  "mujeres": 4748,
+  "viviendas": 4442,
+  "viviendas_desocupadas": 951,
+  "hogares": 3485,
+  "personas_por_hogar": 2.7,
+  "mayores_de_65": 1747,
+  "pct_mayores_de_65": 18.5
+ },
+ "relaves": {
+  "en_comuna": 1,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {
+   "ACTIVO": 1
+  },
+  "depositos": [
+   {
+    "instalacion": "LOANCO 9",
+    "empresa": "MINERA FARO CARRANZA",
+    "tipo_deposito": "TRANQUE DE RELAVE",
+    "estado": "ACTIVO",
+    "comuna": "Chanco",
+    "en_comuna": true,
+    "tonelaje_autorizado_t": 283500
+   }
+  ]
+ },
+ "agua": {
+  "derechos": 115,
+  "caudal_total_l_s": 693.3,
+  "por_tipo_l_s": {
+   "Consuntivo": 693.3
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 356.99,
+   "Subterranea": 336.31
+  },
+  "por_uso_l_s": {
+   "Riego": 320.12,
+   "Bebida/Uso Domestico/Saneamiento": 152.05,
+   "sin informar": 132.99,
+   "Otros Usos": 88.14
+  },
+  "titulares_l_s": [
+   {
+    "titular": "YURI SAÚL GONZÁLEZ LETELIER",
+    "caudal_l_s": 100.0
+   },
+   {
+    "titular": "ILUSTRE MUNICIPALIDAD DE CHANCO.",
+    "caudal_l_s": 90.0
+   },
+   {
+    "titular": "INVERSIONES RPM LIMITADA",
+    "caudal_l_s": 50.0
+   },
+   {
+    "titular": "AGRICOLA COSTAFRUT LIMITADA",
+    "caudal_l_s": 46.66
+   },
+   {
+    "titular": "ALEJANDRO EMILIO NAJLE CACERES",
+    "caudal_l_s": 45.5
+   },
+   {
+    "titular": "SOCIEDAD DE SERVICIOS NÓMADE SPA",
+    "caudal_l_s": 35.7
+   },
+   {
+    "titular": "AGUAS DEL ELQUI S.A",
+    "caudal_l_s": 30.0
+   },
+   {
+    "titular": "TRIANTAFILOS MOULAS BATUYOS",
+    "caudal_l_s": 30.0
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 441,
+  "totales": 459,
+  "residenciales_hace_un_ano": 365,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 36.2,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 24.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 21.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 5.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Intersur Ltda.",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ }
+}

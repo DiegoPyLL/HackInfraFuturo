@@ -1,0 +1,769 @@
+[
+ {
+  "pregunta": "Vivo en Colbún. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Colbún tiene 22.637 habitantes (Censo 2024). En Colbún el SEIA registra 87 proyectos desde 1993: 49 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 2. Lo que viene (en calificación): Planta de revalorización de residuos sólidos (TECNOLOGIA Y ECOMATERIALES SPA, DIA, US$ 9 millones).",
+  "en_calificacion": [
+   {
+    "id": "2169317887",
+    "nombre": "Planta de revalorización de residuos sólidos",
+    "titular": "TECNOLOGIA Y ECOMATERIALES SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 9.0,
+    "fecha_presentacion": "20/08/2026",
+    "tipologia_descripcion": "Sistemas o plantas de tratamiento de residuos industriales sólidos, incluidas las plantas de compostaje y las de biodigestión, con una tasa de ingreso igual o mayor a cincuenta toneladas día (50 t/día)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169317887&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 27 instalaciones en Colbún: 142 fiscalizaciones y 6 procedimientos sancionatorios en 6 instalaciones. Abiertos hoy: Embotelladora Metropolitana (D-207-2019, en curso); Subestacion Ancoa (D-094-2020, con un programa de cumplimiento en ejecución). Terminados: 2 con sanción; 1 terminado - archivado; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 2.911,0 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 17 hechos (2 gravísimos, 5 graves y 10 leves); 10 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Generadora Electrica Robleria (D-109-2018, gravísimo, multa de 1.055 UTA por este hecho (1.174 UTA en total), pagada): «Modificación del proyecto “Generadora Eléctrica Roblería”, sin contar con resolución de calificación ambiental que lo autorice, consistente en».\n• Embotelladora Metropolitana (D-207-2019, gravísimo): «Incumplimiento de condiciones establecidas en la Res. Ex. N° 1269/2007 y por consiguiente en el D.S. 90/2000, lo que se verifica por la siguiente circunstancia».\nLos otros 4 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-207-2019 (Res. Ex. N°2298 SMA 2022 resuelve procedimiento administrativo sancionatorio, 26-12-2022).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "EMBOTELLADORA METROPOLITANA",
+    "id_sma": "6433",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Embotelladora",
+    "lat": -35.796657,
+    "lon": -71.430521,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6433",
+    "multa_total_uta": 1487.0,
+    "fiscalizaciones": 59,
+    "rca": [
+     {
+      "descripcion": "RCA 67-2008-VII",
+      "id_seia": "2411078",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2411078"
+     },
+     {
+      "descripcion": "RCA 20210700136-2021-VII",
+      "id_seia": "2149714276",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2149714276"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de Tratamiento de RILes para Embotelladora Latinoamericana Embotelladora Latinoamericana",
+      "id_seia": "2411078",
+      "estado": "Aprobado",
+      "titular": "Embotelladora Metropolitana S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2411078&modo=ficha"
+     },
+     {
+      "nombre": "Modificación a Sistema de Tratamiento de Riles Embotelladora Metropolitana S.A.",
+      "id_seia": "2149714276",
+      "estado": "Aprobado",
+      "titular": "Embotelladora Metropolitana S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2149714276&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-207-2019",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "27-12-2019",
+      "pdc": "No",
+      "multa_uta": 1487.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2115",
+      "titular": "EMBOTELLADORA METROPOLITANA S.A",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Modificación de la Planta de tratamiento de Residuos Industriales Líquidos, sin contar con resolución de calificación ambiental que la autorice, consistente en:\n(i) Construcción y operación 3 nuevas piscinas o estanques (ecualización y decantación), un nuevo sistema de aireación y filtro de arena para retener sólidos;\n(ii) Disposición de efluentes de descarga de la Planta para riego;",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Fabricación de bebida adicional a la señalada por RCA, específicamente cerveza, cuyos RILes no fueron evaluados ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "67/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2411078"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Cámara de decantación colapsada con derrame de RILes.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "67/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2411078"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Uso de aguas subterráneas al margen de lo evaluado ambientalmente, en cuanto a su captación en punto diverso, y al caudal autorizado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "67/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2411078"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento límites máximos permitidos por RCA N° 67/2008 en muestras tomadas por la SMA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "67/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2411078"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento de condiciones establecidas en la Res. Ex. N° 1269/2007 y por consiguiente en el D.S. 90/2000, lo que se verifica por la siguiente circunstancia:\n(i) Inconsistencias en declaraciones del titular a través de RETC",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Incumplimiento D.S. 90/2000, lo que se verifica en las siguientes circunstancias:\n(i) Superación de límites máximos permitidos en muestra realizada por titular.\n(ii) No toma muestra de Cromo Hexavalente.\n(iii) No realiza remuestreo en muestras tomadas por titular, aun cuando en las mediciones existía superación de parámetros.\n(iv) Realiza descarga de RILes en un lugar no autorizado por Res. Ex. N° 1269/2007\n(v) No reporta autocontrol de enero de 2017",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-12-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100033044"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°2298 SMA 2022 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-12-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800057146"
+      },
+      "ultimo_documento": {
+       "nombre": "Casación en el fondo",
+       "tipo": "Otros",
+       "fecha": "2026-07-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098270"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "GENERADORA ELECTRICA ROBLERIA",
+    "id_sma": "6957",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -35.855524,
+    "lon": -71.272223,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6957",
+    "multa_total_uta": 1174.0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 187-2010-VII",
+      "id_seia": "4172636",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4172636"
+     }
+    ],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-109-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "23-11-2018",
+      "pdc": "No",
+      "multa_uta": 1174.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1821",
+      "titular": "HIDROELECTRICA ROBLERIA SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El titular no acredita la ejecución de la reforestación conforme a lo establecido en su plan de manejo forestal.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "187/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4172636"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 118.0
+       },
+       {
+        "hecho": "Modificación del proyecto “Generadora Eléctrica Roblería”, sin contar con resolución de calificación ambiental que lo autorice, consistente en:\ni) Construcción de una bocatoma de captación de aguas en el estero Nacimiento;\nii) Construcción de un acueducto de 2,36 metros cúbicos por segundo de capacidad máxima, y de 2,7 kilómetros de longitud, que envía las aguas al canal Roblería, lugar desde donde se obtiene el agua para generación eléctrica del proyecto;\niii) Aumento del período de generación de energía del proyecto;\niv) Aumento de la superficie del proyecto, incluyendo el área de intervención de bosque nativo.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1055.0
+       },
+       {
+        "hecho": "No responder en forma solicitada el requerimiento de información efectuado en acta de inspección de fecha 19 de junio de 2018, particularmente en los aspectos indicados en el considerando N° 86 de esta resolución.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-11-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100026425"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-12-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800057050"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N° 2864/2026",
+       "tipo": "Otros",
+       "fecha": "2026-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099970"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "EMBALSE ANCOA MOP",
+    "id_sma": "2419",
+    "categoria": "Infraestructura Hidráulica",
+    "subcategoria": "Embalse / presa / tranque",
+    "lat": -35.8519,
+    "lon": -71.188,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2419",
+    "multa_total_uta": 250.0,
+    "fiscalizaciones": 3,
+    "rca": [
+     {
+      "descripcion": "RCA 263-2009-VII",
+      "id_seia": "4036404",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4036404"
+     },
+     {
+      "descripcion": "RCA 83-2010-VII",
+      "id_seia": "4245401",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4245401"
+     },
+     {
+      "descripcion": "RCA 55-2011-VII",
+      "id_seia": "5399017",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5399017"
+     },
+     {
+      "descripcion": "RCA 375-2006-VII",
+      "id_seia": "1234487",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1234487"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Embalse Ancoa",
+      "id_seia": "1234487",
+      "estado": "Aprobado",
+      "titular": "MINISTERIO DE OBRAS PÚBLICAS",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1234487&modo=ficha"
+     },
+     {
+      "nombre": "Modificación de Trazado Variante Ruta L-39. Sector Embalse Ancoa, Linares.",
+      "id_seia": "4036404",
+      "estado": "Aprobado",
+      "titular": "MINISTERIO DE OBRAS PÚBLICAS",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4036404&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-027-2015",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "26-10-2015",
+      "pdc": "No",
+      "multa_uta": 250.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1286",
+      "titular": "MINISTERIO DE OBRAS PUBLICAS",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Entrega de caudal del río Ancoa por debajo del límite establecido como caudal ecológico durante los meses de febrero de 2013 y agosto, septiembre y octubre de 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "375/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1234487"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 147.0
+       },
+       {
+        "hecho": "Residuos peligrosos se encuentran almacenados a la intemperie, sin contar con cierre perimetral ni techumbre.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "375/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1234487"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 31.0
+       },
+       {
+        "hecho": "Los taludes de derrame no se encuentran revegetados con Retamilla ephedra.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "375/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1234487"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 72.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-10-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010595"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-06-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800013112"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2019-11-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700032349"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "AGRICOLA E INDUSTRIAL TOP BERRIES S.A.",
+    "id_sma": "11360",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -35.6063,
+    "lon": -71.5648,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11360",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 9,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-007-2014",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Archivado",
+      "inicio": "26-02-2014",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1091",
+      "titular": "AGRICOLA E INDUSTRIAL TOP BERRIES S.A.",
+      "estado_snifa": "Terminado - Archivado",
+      "hechos": [
+       {
+        "hecho": "No informar el cumplimiento del D.S. N° 90/2000 correspondiente a los meses de enero, febrero, marzo, abril, mayo, junio, julio, agosto y septiembre de 2013.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-02-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100003741"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Res. Ex. 3 Archiva procedimiento",
+       "tipo": "Resolución Final Archivado",
+       "fecha": "2022-12-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063300056730"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LOS HIERROS",
+    "id_sma": "2636",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -35.857793,
+    "lon": -71.06418933333333,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2636",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 190-2010-VII",
+      "id_seia": "4138666",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4138666"
+     },
+     {
+      "descripcion": "RCA 151-2011-VII",
+      "id_seia": "5170730",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5170730"
+     },
+     {
+      "descripcion": "RCA 7-2013-VII",
+      "id_seia": "6553739",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6553739"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Central Hidroeléctrica Los Hierros",
+      "id_seia": "4138666",
+      "estado": "Aprobado",
+      "titular": ".Empresa Eléctrica Aguas del Melado Spa",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4138666&modo=ficha"
+     },
+     {
+      "nombre": "Línea de Transmisión Eléctrica  Los Hierros- Canal Melado; y Subestaciones Los Hierros y Canal Melado",
+      "id_seia": "5170730",
+      "estado": "Aprobado",
+      "titular": "Transmisión del Melado SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5170730&modo=ficha"
+     },
+     {
+      "nombre": "Central Hidroeléctrica Los Hierros II, Obras de Generación y Transmisión",
+      "id_seia": "6553739",
+      "estado": "Aprobado",
+      "titular": "Empresa Eléctrica Portezuelo SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6553739&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-123-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "04-09-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2295",
+      "titular": "EMPRESA ELECTRICA PORTEZUELO SPA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No implementar oportunamente la medida de compensación correspondiente al enriquecimiento de 9,25 há con una totalidad de 3.700 ejemplares de la especie Citronella mucronata (Naranjillo).",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6553739"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No contar con un tramo abovedado para permitir el atravieso de animales por el canal de aducción.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6553739"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-09-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100038031"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 293 SMA 2026 declara la ejecución satisfactoria del PDC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-02-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700091387"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 293 SMA 2026 Titular",
+       "tipo": "Otros",
+       "fecha": "2026-02-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094710"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SUBESTACION ANCOA",
+    "id_sma": "9777",
+    "categoria": "Energía",
+    "subcategoria": "Subestación",
+    "lat": -35.682944469999995,
+    "lon": -71.37956901999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9777",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 121-2011-VII",
+      "id_seia": "5500503",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5500503"
+     },
+     {
+      "descripcion": "RCA 103-2014-VII",
+      "id_seia": "2129151537",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129151537"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Ampliación de la Subestación Ancoa",
+      "id_seia": "5500503",
+      "estado": "Aprobado",
+      "titular": "TRANSELEC S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5500503&modo=ficha"
+     },
+     {
+      "nombre": "Restitución Banco de Autotransformadores en S/E Ancoa",
+      "id_seia": "2129151537",
+      "estado": "Aprobado",
+      "titular": "TRANSELEC S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129151537&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-094-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "09-07-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2261",
+      "titular": "ALTO JAHUEL TRANSMISORA DE ENERGIA S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de diciembre de 2019, de un Nivel de Presión Sonora Corregido (NPC) de 50 dB(A), efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en zona rural; y la obtención, con fecha 3 de marzo de 2020 de Niveles de Presión Sonora Corregidos (NPC) de 50, 53, 42 y 47 dB(A); con fecha 4 de marzo de 2020 de Niveles de Presión Sonora Corregidos (NPC) de 50, 53 y 44 dB(A); y con fecha 5 de marzo de 2020, de Niveles de Presión Sonora Corregidos (NPC) de, 50, 55, 41 y 47 dB(A), efectuadas en horario nocturno, en condición externa, en cuatro receptores sensibles, ubicados en zona rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. 1 Rol D 094 2020 Formulación de Cargos Subestación Ancoa",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-07-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100036788"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación denunciantes RE13",
+       "tipo": "Otros",
+       "fecha": "2026-10-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099572"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Colbún. La más cercana es Linares, a 20.0 km. Promedio del último año con norma de referencia: MP2,5 24.11 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Linares. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Linares",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 20.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/713",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2015-05-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.11,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 50
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 401 derechos de agua concedidos en Colbún, por 22.876.460,0 l/s en total (superficial y corriente: 22.767.682,4 l/s, superficial y detenida: 80.000,0 l/s, superficial: 27.222,1 l/s, subterránea: 1.555,5 l/s). Quienes más tienen: Manuel Enrique Madrid Aris (8.250.417,2 l/s); Hydrochile S.A. (7.147.110,0 l/s); Paula Alejandra Elias Auad (3.127.991,3 l/s). Por uso: energia hidroeléctrica 14.751.738,4 l/s; riego 1.538,3 l/s; bebida/uso domestico/saneamiento 254,4 l/s.",
+  "agua": {
+   "derechos": 401,
+   "caudal_total_l_s": 22876460.01,
+   "por_tipo_l_s": {
+    "No Consuntivo": 22868302.73,
+    "Consuntivo": 8157.28
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 22767682.44,
+    "Superficial y Detenida": 80000.0,
+    "Superficial": 27222.06,
+    "Subterranea": 1555.51
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 14751738.43,
+    "sin informar": 8095409.99,
+    "Otros Usos": 27518.93,
+    "Riego": 1538.27,
+    "Bebida/Uso Domestico/Saneamiento": 254.39
+   },
+   "titulares_l_s": [
+    {
+     "titular": "MANUEL ENRIQUE MADRID ARIS",
+     "caudal_l_s": 8250417.2
+    },
+    {
+     "titular": "HYDROCHILE S.A.",
+     "caudal_l_s": 7147110.0
+    },
+    {
+     "titular": "PAULA ALEJANDRA ELIAS AUAD",
+     "caudal_l_s": 3127991.3
+    },
+    {
+     "titular": "MANUEL ENRIQUE MADRID ARIS Y OTROS",
+     "caudal_l_s": 1806249.39
+    },
+    {
+     "titular": "MARCO ANTONIO CORREA MIRANDA",
+     "caudal_l_s": 1778630.7
+    },
+    {
+     "titular": "RP EL ARROYO ENERGIAS RENOVABLES S.A.",
+     "caudal_l_s": 240765.4
+    },
+    {
+     "titular": "MANUEL MADRID ARIS",
+     "caudal_l_s": 125886.7
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 98000.0
+    }
+   ],
+   "sin_caudal_convertible": 5,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

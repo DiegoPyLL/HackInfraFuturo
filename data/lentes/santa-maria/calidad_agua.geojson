@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "santa-maria",
+  "caja": [
+   -70.8247,
+   -32.8821,
+   -70.4971,
+   -32.5914
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 12,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.5094312,
+     -32.85041915
+    ]
+   },
+   "properties": {
+    "id": "dga:05410002",
+    "red": "DGA",
+    "cod_bna": "05410002",
+    "nombre": "Rio Aconcagua En Chacabuquito",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "1966-05-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.85041915,
+    "lon": -70.5094312,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.5854272,
+     -32.82052758
+    ]
+   },
+   "properties": {
+    "id": "dga:05410004",
+    "red": "DGA",
+    "cod_bna": "05410004",
+    "nombre": "Rio Aconcagua En Los Andes (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Esteban",
+    "vigente": false,
+    "desde": "1969-03-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.82052758,
+    "lon": -70.5854272,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73645603,
+     -32.75760028
+    ]
+   },
+   "properties": {
+    "id": "dga:05410005",
+    "red": "DGA",
+    "cod_bna": "05410005",
+    "nombre": "Rio Aconcagua En San Felipe",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Felipe",
+    "vigente": false,
+    "desde": "1969-12-01",
+    "hasta": "2022-03-08",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.75760028,
+    "lon": -70.73645603,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76073256,
+     -32.73885374
+    ]
+   },
+   "properties": {
+    "id": "dga:05410022",
+    "red": "DGA",
+    "cod_bna": "05410022",
+    "nombre": "Rio Aconcagua En Las Tinajas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panquehue",
+    "vigente": true,
+    "desde": "2002-01-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.73885374,
+    "lon": -70.76073256,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.72728721,
+     -32.76698955
+    ]
+   },
+   "properties": {
+    "id": "dga:05411002",
+    "red": "DGA",
+    "cod_bna": "05411002",
+    "nombre": "Estero Pocuro Antes Junta Rio Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Felipe",
+    "vigente": false,
+    "desde": "1969-12-01",
+    "hasta": "2002-05-15",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.76698955,
+    "lon": -70.72728721,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.58898058,
+     -32.87966622
+    ]
+   },
+   "properties": {
+    "id": "dga:05411004",
+    "red": "DGA",
+    "cod_bna": "05411004",
+    "nombre": "Apr El Pimiento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Calle Larga",
+    "vigente": true,
+    "desde": "2015-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.87966622,
+    "lon": -70.58898058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71876614,
+     -32.62051004
+    ]
+   },
+   "properties": {
+    "id": "dga:05414002",
+    "red": "DGA",
+    "cod_bna": "05414002",
+    "nombre": "Rio Putaendo En Putaendo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putaendo",
+    "vigente": false,
+    "desde": "1972-11-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.62051004,
+    "lon": -70.71876614,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71630419,
+     -32.59481184
+    ]
+   },
+   "properties": {
+    "id": "dga:05414003",
+    "red": "DGA",
+    "cod_bna": "05414003",
+    "nombre": "Rio Putaendo En El Baden (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Putaendo",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.59481184,
+    "lon": -70.71630419,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74039302,
+     -32.64818952
+    ]
+   },
+   "properties": {
+    "id": "dga:05414010",
+    "red": "DGA",
+    "cod_bna": "05414010",
+    "nombre": "Apr Quebrada De Herrera",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Putaendo",
+    "vigente": true,
+    "desde": "2019-05-14",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.64818952,
+    "lon": -70.74039302,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74876257,
+     -32.73301469
+    ]
+   },
+   "properties": {
+    "id": "dga:05415001",
+    "red": "DGA",
+    "cod_bna": "05415001",
+    "nombre": "Estero Quilpue Antes Junta Rio Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Felipe",
+    "vigente": true,
+    "desde": "1970-01-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.73301469,
+    "lon": -70.74876257,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.6354397,
+     -32.73718734
+    ]
+   },
+   "properties": {
+    "id": "dga:05415003",
+    "red": "DGA",
+    "cod_bna": "05415003",
+    "nombre": "Estero San Francisco Antes Estero Jahuel",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santa María",
+    "vigente": false,
+    "desde": "1980-08-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.73718734,
+    "lon": -70.6354397,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.55671944,
+     -32.76746668
+    ]
+   },
+   "properties": {
+    "id": "dga:05415010",
+    "red": "DGA",
+    "cod_bna": "05415010",
+    "nombre": "Apr Higueral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Esteban",
+    "vigente": true,
+    "desde": "2015-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.76746668,
+    "lon": -70.55671944,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

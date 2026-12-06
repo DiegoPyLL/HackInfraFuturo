@@ -1,0 +1,179 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Camiña",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "102100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.138931,
+     -20.214354
+    ]
+   },
+   "properties": {
+    "codigo": "102100",
+    "nombre": "Hospital Dr. Ernesto Torres Galdames (Iquique)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Héroes de la Concepción 502",
+    "comuna": "Iquique",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200756",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.426272,
+     -19.312365
+    ]
+   },
+   "properties": {
+    "codigo": "200756",
+    "nombre": "SUR Camiña",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Caserío de Camiña",
+    "comuna": "Camiña",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "102309",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.42739,
+     -19.31296
+    ]
+   },
+   "properties": {
+    "codigo": "102309",
+    "nombre": "Centro de Salud Familiar Camiña",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Camiña",
+    "comuna": "Camiña",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "102407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.20615,
+     -19.53669
+    ]
+   },
+   "properties": {
+    "codigo": "102407",
+    "nombre": "Posta de Salud Rural Chiapa",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Chiapa",
+    "comuna": "Huara",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "102408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.5144,
+     -19.35076
+    ]
+   },
+   "properties": {
+    "codigo": "102408",
+    "nombre": "Posta de Salud Rural Moquella",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Moquella",
+    "comuna": "Camiña",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "102410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.17311,
+     -19.78278
+    ]
+   },
+   "properties": {
+    "codigo": "102410",
+    "nombre": "Posta de Salud Rural Sibaya",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Sibaya",
+    "comuna": "Huara",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "102221",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.054424,
+     -20.240813
+    ]
+   },
+   "properties": {
+    "codigo": "102221",
+    "nombre": "Clínica Establecimiento Penitenciario Alto Hospicio",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Fuerzas Armadas y de Orden",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ruta A16 Km. 6",
+    "comuna": "Alto Hospicio",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

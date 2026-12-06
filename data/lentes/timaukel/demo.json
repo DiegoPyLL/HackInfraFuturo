@@ -1,0 +1,122 @@
+[
+ {
+  "pregunta": "Vivo en Timaukel. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Timaukel tiene 157 habitantes (Censo 2024). En Timaukel el SEIA registra 37 proyectos desde 1993: 15 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 7 instalaciones en Timaukel: 1 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Timaukel. La más cercana es Punta Arenas, a 152.0 km. Promedio del último año con norma de referencia: MP2,5 5.42 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Punta Arenas.",
+  "estaciones": [
+   {
+    "nombre": "Punta Arenas",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 152.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/C05",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-12-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.42,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 74 derechos de agua concedidos en Timaukel, por 4.710,5 l/s en total (superficial y corriente: 4.654,0 l/s, superficial: 52,6 l/s, subterránea: 3,9 l/s). Quienes más tienen: Agricola Cameron Limitada (1.253,8 l/s); Salmones De Los Andes S.A. (1.000,0 l/s); Agricola California Ltda. (663,3 l/s). Por uso: bebida/uso domestico/saneamiento 1.994,3 l/s; piscicultura 1.480,8 l/s; riego 472,8 l/s.",
+  "agua": {
+   "derechos": 74,
+   "caudal_total_l_s": 4710.47,
+   "por_tipo_l_s": {
+    "Consuntivo": 4134.64,
+    "No Consuntivo": 575.83
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 4653.97,
+    "Superficial": 52.56,
+    "Subterranea": 3.94
+   },
+   "por_uso_l_s": {
+    "Bebida/Uso Domestico/Saneamiento": 1994.31,
+    "Piscicultura": 1480.83,
+    "sin informar": 665.92,
+    "Riego": 472.81,
+    "Energia Hidroeléctrica": 95.0,
+    "Uso Industrial": 0.98,
+    "Otros Usos": 0.61
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRICOLA CAMERON LIMITADA",
+     "caudal_l_s": 1253.75
+    },
+    {
+     "titular": "SALMONES DE LOS ANDES S.A.",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "AGRICOLA CALIFORNIA LTDA.",
+     "caudal_l_s": 663.27
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA RIO CHICO LTDA.",
+     "caudal_l_s": 465.58
+    },
+    {
+     "titular": "JORGE FRANCISCO CANEPA FAJARDO",
+     "caudal_l_s": 281.0
+    },
+    {
+     "titular": "ALFONSO MIHOVILOVIC MIHOVILOVIC",
+     "caudal_l_s": 265.33
+    },
+    {
+     "titular": "AGRICOLA CAMERON LTDA",
+     "caudal_l_s": 163.5
+    },
+    {
+     "titular": "SOC. AGRICOLA Y GANADERA CAMERON LTDA.",
+     "caudal_l_s": 163.5
+    }
+   ],
+   "sin_caudal_convertible": 3,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

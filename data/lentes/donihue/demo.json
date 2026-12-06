@@ -1,0 +1,569 @@
+[
+ {
+  "pregunta": "Vivo en Doñihue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Doñihue tiene 21.925 habitantes (Censo 2024). En Doñihue el SEIA registra 77 proyectos desde 1993: 31 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 22 instalaciones en Doñihue: 137 fiscalizaciones y 6 procedimientos sancionatorios en 6 instalaciones. Abiertos hoy: Agrosuper - Planta Lo Miranda (D-260-2025, en curso). Terminados: 2 con sanción; 2 con un programa de cumplimiento cumplido, sin multa; 1 terminado - archivado. Multas registradas en SNIFA: 1,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 8 hechos (1 grave y 7 leves); 2 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Agrosuper - Planta Lo Miranda (D-260-2025, grave, incumple la RCA 14/2018): «Incumplimiento del Plan de Gestión de Olores, en tanto, no se efectuó informe de análisis de causas ni se entregó respuesta a los vecinos respecto de reclamos recibidos en materia de generación de olores y ruidos».\n• Panadería Los Grandes (F-050-2019, leve, multa de 1 UTA): «No haber realizado la medición de sus emisiones de MP, mediante una medición anual discreta para el horno tipo chileno, a leña, para el periodo comprendido entre los años 2018-2019».\nLos otros 4 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PANADERÍA LOS GRANDES",
+    "id_sma": "16673",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -34.2248826,
+    "lon": -70.96460619999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16673",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-050-2019",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "21-10-2019",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2034",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No haber realizado la medición de sus emisiones de MP, mediante una medición anual discreta para el horno tipo chileno, a leña, para el periodo comprendido entre los años 2018-2019.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "15/2013",
+          "link": "http://bcn.cl/1ewvl"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-10-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032048"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1716 de 2020 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-08-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800038800"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 1716 de 2020",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2020-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500045807"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "AGROSUPER -  INCUBADORA LO MIRANDA",
+    "id_sma": "2177",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de aves",
+    "lat": -34.19849614263786,
+    "lon": -70.86356412062378,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2177",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 133-2004-VI",
+      "id_seia": "408495",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=408495"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "SISTEMA DE TRATAMIENTO DE EFLUENTES INCUBADORA LO MIRANDA",
+      "id_seia": "408495",
+      "estado": "Aprobado",
+      "titular": "Agrícola Super Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=408495&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-037-2015",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "12-11-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1298",
+      "titular": "AGRICOLA SUPER LIMITADA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial, no informó en los autocontroles correspondientes a los meses de Enero, Febrero, Marzo, Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre y Diciembre del año 2013 y los meses de Enero, Febrero, Marzo, Abril, Mayo, Junio, Julio, Agosto y Septiembre del año 2014, con la frecuencia requerida en su programa de monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-11-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010759"
+      },
+      "resolucion": {
+       "nombre": "RESOL 467 SMA 2018 Agrícola Súper Ltda",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-04-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700022853"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 467",
+       "tipo": "Otros",
+       "fecha": "2018-05-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200022914"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "AGROSUPER - PLANTA LO MIRANDA",
+    "id_sma": "2061",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Matadero / frigorífico",
+    "lat": -34.2035666666667,
+    "lon": -70.886057,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2061",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 66,
+    "rca": [
+     {
+      "descripcion": "RCA 62-2005-VI",
+      "id_seia": "503148",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=503148"
+     },
+     {
+      "descripcion": "RCA 20-2007-VI",
+      "id_seia": "1661083",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1661083"
+     },
+     {
+      "descripcion": "RCA 14-2018-VI",
+      "id_seia": "2132518610",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132518610"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "SISTEMA DE TRATAMIENTO DE EFLUENTES FAENADORA LO MIRANDA",
+      "id_seia": "503148",
+      "estado": "Aprobado",
+      "titular": "Faenadora lo Miranda Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=503148&modo=ficha"
+     },
+     {
+      "nombre": "Sistema de Respaldo de Energía Eléctrica Faenadora Lo Miranda Ltda.",
+      "id_seia": "1661083",
+      "estado": "Aprobado",
+      "titular": "Faenadora Lo Miranda Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1661083&modo=ficha"
+     },
+     {
+      "nombre": "Actualización y Desarrollo Planta Faenadora de Aves Lo Miranda",
+      "id_seia": "2132518610",
+      "estado": "Aprobado",
+      "titular": "Faenadora Lo Miranda Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2132518610&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-260-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "20-10-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4312",
+      "titular": "FAENADORA LO MIRANDA LTDA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento del Plan de Gestión de Olores, en tanto, no se efectuó informe de análisis de causas ni se entregó respuesta a los vecinos respecto de reclamos recibidos en materia de generación de olores y ruidos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "14/2018",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132518610"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento del compromiso ambiental voluntario consistente en la actualización y mejora de la señalética al exterior de la planta faenadora.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "14/2018",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132518610"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La obtención, con fecha 18 de enero de 2023, de Nivel de Presión Sonora Corregido (NPC) de 47 y 52 dB(A), ambos efectuados en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona Rural y Zona II respectivamente.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-10-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100087865"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PdC refundido",
+       "tipo": "Otros",
+       "fecha": "2026-03-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092060"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LEÑERIA CARRETERA H-30/DOÑIHUE",
+    "id_sma": "14127",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de comercialización de leña",
+    "lat": -34.2069392,
+    "lon": -70.89058929999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14127",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-022-2017",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Archivado",
+      "inicio": "22-05-2017",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1553",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Archivado",
+      "hechos": [
+       {
+        "hecho": "El establecimiento comercial no dispone de equipo xilohigrómetro, para la medición del contenido de humedad de la leña.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "15/2013",
+          "link": "http://bcn.cl/1ewvl"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-05-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100017360"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-05-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100017360"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PANADERÍA MARSIPAN",
+    "id_sma": "16674",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -34.228986,
+    "lon": -70.95792879999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16674",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-051-2019",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "21-10-2019",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2035",
+      "titular": "COMERCIAL MIGUEL ANGEL ROJAS VARGAS EIRL",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No haber realizado la medición de sus emisiones de MP, mediante una medición anual discreta para el horno a petróleo, para el periodo comprendido entre los años 2018-2019.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "15/2013",
+          "link": "http://bcn.cl/1ewvl"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-10-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032049"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-05-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800094059"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N° 1315/2026",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2026-05-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500094526"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PANADERÍA NUEVA",
+    "id_sma": "14497",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -34.19304888136156,
+    "lon": -70.89118740981445,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/14497",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-172-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "28-10-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2048",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No haber realizado la medición de sus emisiones de MP, mediante una medición anual discreta para el horno a leña, para el periodo comprendido entre los años 2016-2017.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "15/2013",
+          "link": "http://bcn.cl/1ewvl"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-10-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100032095"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1499 SMA 2023",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-08-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700067070"
+      },
+      "ultimo_documento": {
+       "nombre": "Not RESOL 1499 SMA 2023",
+       "tipo": "Notificación Resolución Final Autodenuncia",
+       "fecha": "2023-08-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065200067071"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Doñihue. La más cercana es Rancagua II, a 15.9 km. Promedio del último año con norma de referencia: MP10 47.35 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Rancagua II; MP2,5 20.81 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Rancagua II.",
+  "estaciones": [
+   {
+    "nombre": "Rancagua II",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 15.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/615",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-06-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 47.35,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-06-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.81,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 33
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 104 derechos de agua concedidos en Doñihue, por 81.971,9 l/s en total (superficial: 81.006,6 l/s, subterránea: 652,6 l/s, superficial y corriente: 312,6 l/s). Quienes más tienen: Sur Electricidad Y Energia S.A. (80.906,6 l/s); Agricola Super Limitada (139,0 l/s); Faenadora Lo Miranda Limitada (117,0 l/s). Por uso: riego 657,5 l/s; uso industrial 133,0 l/s; bebida/uso domestico/saneamiento 121,2 l/s.",
+  "agua": {
+   "derechos": 104,
+   "caudal_total_l_s": 81971.85,
+   "por_tipo_l_s": {
+    "No Consuntivo": 80906.6,
+    "Consuntivo": 1065.25
+   },
+   "por_naturaleza_l_s": {
+    "Superficial": 81006.6,
+    "Subterranea": 652.63,
+    "Superficial y Corriente": 312.61
+   },
+   "por_uso_l_s": {
+    "sin informar": 81060.14,
+    "Riego": 657.54,
+    "Uso Industrial": 133.0,
+    "Bebida/Uso Domestico/Saneamiento": 121.17
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SUR ELECTRICIDAD Y ENERGIA S.A.",
+     "caudal_l_s": 80906.6
+    },
+    {
+     "titular": "AGRICOLA SUPER LIMITADA",
+     "caudal_l_s": 139.0
+    },
+    {
+     "titular": "FAENADORA LO MIRANDA LIMITADA",
+     "caudal_l_s": 117.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 114.0
+    },
+    {
+     "titular": "AGRÍCOLA LAS VERTIENTES S.A.",
+     "caudal_l_s": 63.0
+    },
+    {
+     "titular": "SOC.  AGR., FORESTAL Y GANADERA LA INVERNADA LTDA.",
+     "caudal_l_s": 60.0
+    },
+    {
+     "titular": "BERNARDITA DEBESA BULNES",
+     "caudal_l_s": 58.91
+    },
+    {
+     "titular": "SOCIEDAD RAMON ACHURRA Y CIA. LTDA.",
+     "caudal_l_s": 50.08
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

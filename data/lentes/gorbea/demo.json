@@ -1,0 +1,537 @@
+[
+ {
+  "pregunta": "Vivo en Gorbea. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Gorbea tiene 14.148 habitantes (Censo 2024). En Gorbea el SEIA registra 113 proyectos desde 1993: 41 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 11 instalaciones en Gorbea: 116 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Terminados: 3 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 26,8 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 10 hechos (4 graves y 6 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Cierre Vertedero Gorbea (D-171-2020, grave, incumple la RCA 46/2010, multa de 3,4 UTA por este hecho (11,5 UTA en total), pagada): «Operación del vertedero por sobre la vida útil aprobada mediante la RCA Nº 46/2010, superando su capacidad de diseño».\n• Incinerador Ingemedical (D-052-2015, grave, multa de 14 UTA): «Ejecución de proyecto de sistema de tratamiento de residuos especiales provenientes de establecimientos de salud, con capacidad mayor o igual a doscientos cincuenta kilogramos diarios (250 kg/día), sin contar con una Resolución de Calificación Ambiental que la autorice a efectuar dichas labores».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "INCINERADOR INGEMEDICAL",
+    "id_sma": "11600",
+    "categoria": "Transportes y almacenajes",
+    "subcategoria": "Transporte de sustancias peligrosas",
+    "lat": -39.2628718139725,
+    "lon": -72.5609687301636,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11600",
+    "multa_total_uta": 14.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-052-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "25-09-2015",
+      "pdc": "No",
+      "multa_uta": 14.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1272",
+      "titular": "INGEMEDICAL LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Ejecución de proyecto de sistema de tratamiento de residuos especiales provenientes de establecimientos de salud, con capacidad mayor o igual a doscientos cincuenta kilogramos diarios (250 kg/día), sin contar con una Resolución de Calificación Ambiental que la autorice a efectuar dichas labores.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 14.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-09-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010335"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800014857"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por carta certificada",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2016-12-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500014994"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CIERRE VERTEDERO GORBEA",
+    "id_sma": "5494",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Vertedero",
+    "lat": -39.036838,
+    "lon": -72.747422,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/5494",
+    "multa_total_uta": 11.5,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 46-2010-IX",
+      "id_seia": "3990117",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+     }
+    ],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-171-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "31-12-2020",
+      "pdc": "No",
+      "multa_uta": 11.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2403",
+      "titular": "ILUSTRE MUNICIPALIDAD DE GORBEA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Operación del vertedero por sobre la vida útil aprobada mediante la RCA Nº 46/2010, superando su capacidad de diseño",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.4
+       },
+       {
+        "hecho": "Cerco perimetral en mal estado",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "No ejecución de obras para el manejo de escorrentías",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.0
+       },
+       {
+        "hecho": "No implementación de medidas de control de lixiviados",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.1
+       },
+       {
+        "hecho": "Implementación de chimeneas de biogás en menor número del exigido, para la etapa de cierre progresivo",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "No haber reportado en el Sistema de Seguimiento Ambiental de esta Superintendencia los informes de monitoreo de aguas superficiales y subterráneas y de caracterización del biogás, conforme al Plan de Monitoreo y Control",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3990117"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-12-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040488"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-05-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800060784"
+      },
+      "ultimo_documento": {
+       "nombre": "Acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2023-08-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700063942"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "FÁBRICA DE VIBRADOS GORBEA",
+    "id_sma": "16266",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Otras",
+    "lat": -39.088356878568575,
+    "lon": -72.69611178718566,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16266",
+    "multa_total_uta": 1.3,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-016-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "13-01-2022",
+      "pdc": "No",
+      "multa_uta": 1.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2786",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 03 de abril de 2019, un Nivel de Presión Sonora Corregidos (NPC) de 57 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.3
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-01-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100049346"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-09-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800054580"
+      },
+      "ultimo_documento": {
+       "nombre": "RESOL 1364 SMA 2023",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2023-08-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700065538"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA CHARLEO",
+    "id_sma": "11409",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -39.111877,
+    "lon": -72.621222,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11409",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 59,
+    "rca": [
+     {
+      "descripcion": "RCA 342-2014-IX",
+      "id_seia": "2128520052",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128520052"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Regularizacion y Aumento de Produccion Piscicultura Charleo",
+      "id_seia": "2128520052",
+      "estado": "Aprobado",
+      "titular": "COMPAÑIA SALMONIFERA DALCAHUE LIMITADA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128520052&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-091-2020",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "30-11-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2389",
+      "titular": "CIA SALMONIFERA DALCAHUE LIMITADA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo Res. Ex. SISS N° 2943, para el parámetro de Caudal durante el mes de mayo del año 2019, según se detalla en la Tabla Nº 3 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo Res. Ex. SISS N° 2943, en los meses de diciembre del 2017; marzo, abril, mayo, julio, agosto, septiembre, octubre y noviembre del 2018; marzo, mayo, junio y diciembre del 2019M; y, junio y julio del 2020; según se detalla en la Tabla N° 4 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040408"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-07-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700073782"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 1209",
+       "tipo": "Otros",
+       "fecha": "2024-08-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200073924"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Gorbea. La más cercana es Padre Las Casas II, a 39.2 km. Promedio del último año con norma de referencia: NO₂ 8.93 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Padre Las Casas II; MP10 33.36 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Padre Las Casas II; MP2,5 23.17 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Padre Las Casas II.",
+  "estaciones": [
+   {
+    "nombre": "Padre Las Casas II",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 39.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/902",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2012-04-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.17,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2012-03-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 8.93,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2012-03-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.39,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2012-04-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 14.07,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 33.36,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.17,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 525 derechos de agua concedidos en Gorbea, por 43.464,1 l/s en total (superficial y corriente: 41.951,0 l/s, subterránea: 1.427,0 l/s, superficial: 83,5 l/s, superficial y detenida: 2,7 l/s). Quienes más tienen: Donguil Energia S.A. (9.028,6 l/s); Ivan Beltrand Gonzalez (8.166,7 l/s); Erico Seiffert Frenz (5.786,7 l/s). Por uso: energia hidroeléctrica 9.046,2 l/s; piscicultura 5.092,5 l/s; riego 1.462,6 l/s.",
+  "agua": {
+   "derechos": 525,
+   "caudal_total_l_s": 43464.13,
+   "por_tipo_l_s": {
+    "No Consuntivo": 31263.13,
+    "Consuntivo": 12200.99
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 41951.0,
+    "Subterranea": 1426.98,
+    "Superficial": 83.45,
+    "Superficial y Detenida": 2.7
+   },
+   "por_uso_l_s": {
+    "sin informar": 27483.59,
+    "Energia Hidroeléctrica": 9046.19,
+    "Piscicultura": 5092.5,
+    "Riego": 1462.58,
+    "Bebida/Uso Domestico/Saneamiento": 247.44,
+    "Otros Usos": 131.82
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DONGUIL ENERGIA S.A.",
+     "caudal_l_s": 9028.6
+    },
+    {
+     "titular": "IVAN BELTRAND GONZALEZ",
+     "caudal_l_s": 8166.7
+    },
+    {
+     "titular": "ERICO SEIFFERT FRENZ",
+     "caudal_l_s": 5786.67
+    },
+    {
+     "titular": "INMOBILIARIA E INVERSIONES SANTA SARA LIMITADA",
+     "caudal_l_s": 5103.0
+    },
+    {
+     "titular": "AGROPECUARIA Y FORESTAL GORBEA LTDA.",
+     "caudal_l_s": 1421.67
+    },
+    {
+     "titular": "PABLO AQUILES ALISTER CONTRERAS Y OTROS",
+     "caudal_l_s": 1050.3
+    },
+    {
+     "titular": "INVERSIONES TATAJUAN LIMITADA",
+     "caudal_l_s": 950.0
+    },
+    {
+     "titular": "AGRICOLA Y GANADERA ANDINOS LIMITADA",
+     "caudal_l_s": 758.34
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

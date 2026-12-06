@@ -1,0 +1,152 @@
+{
+ "comuna": "Camarones",
+ "region_sinca": "XV",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Arica",
+   "en_comuna": false,
+   "key": "F01",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -18.483527,
+   "lon_utm": -70.290549,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/F01",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2000-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 4366,
+      "no validado": 101,
+      "preliminar": 137
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 1,
+       "promedio": 12.62,
+       "max_diario": 12.62,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 34,
+       "promedio": 15.7,
+       "max_diario": 20.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 348,
+       "promedio": 15.14,
+       "max_diario": 40.12,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 355,
+       "promedio": 13.33,
+       "max_diario": 29.32,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 11.65,
+       "max_diario": 125.23,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 364,
+       "promedio": 11.84,
+       "max_diario": 27.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 353,
+       "promedio": 12.98,
+       "max_diario": 27.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 338,
+       "promedio": 11.14,
+       "max_diario": 22.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 360,
+       "promedio": 11.83,
+       "max_diario": 52.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 11.4,
+       "max_diario": 51.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 338,
+       "promedio": 11.64,
+       "max_diario": 47.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 341,
+       "promedio": 10.65,
+       "max_diario": 20.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 9.89,
+       "max_diario": 20.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 12.07,
+       "max_diario": 35.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 331,
+       "promedio": 12.24,
+       "max_diario": 35.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -18.483527,
+   "lon": -70.290549,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 794 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 66.1
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

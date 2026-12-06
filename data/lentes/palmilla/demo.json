@@ -1,0 +1,518 @@
+[
+ {
+  "pregunta": "Vivo en Palmilla. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Palmilla tiene 13.060 habitantes (Censo 2024). En Palmilla el SEIA registra 66 proyectos desde 1993: 28 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 3.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 17 instalaciones en Palmilla: 65 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Agricola Santa Lucia-Plantel Palmilla (D-166-2025, con un programa de cumplimiento en ejecución); Viña Montgras (D-032-2021, con un programa de cumplimiento en ejecución). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 15 hechos (3 graves y 12 leves); 13 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Agricola Santa Lucia-Plantel Palmilla (D-166-2025, grave, incumple la RCA 12/2008): «Incumplimiento de valores de la caracterización fisicoquímica y microbiológica establecidos para el efluente aplicado en riego (digestato), ocurrido desde el 23 de noviembre de 2022, respecto los siguientes parámetros».\n• Viña Montgras (D-032-2021, grave): «Modificación del proyecto evaluado ambientalmente mediante la RCA Nº 55/2008, en los siguientes aspectos».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "AGRICOLA SANTA LUCIA-PLANTEL PALMILLA",
+    "id_sma": "10789",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -34.5135135,
+    "lon": -71.32507799999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/10789",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 12-2008-VI",
+      "id_seia": "2194499",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2194499"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Modificación al proyecto de construcción de biodigestores. Plantel de Cerdos Unidad Santa Matilde, VI Región",
+      "id_seia": "2194499",
+      "estado": "Aprobado",
+      "titular": "Agrícola Santa Lucía Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2194499&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-166-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "01-07-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4179",
+      "titular": "AGRICOLA SANTA LUCIA LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de valores de la caracterización fisicoquímica y microbiológica establecidos para el efluente aplicado en riego (digestato), ocurrido desde el 23 de noviembre de 2022, respecto los siguientes parámetros:\n(i) Sólidos suspendi-dos totales;\n(ii) DBO5.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "12/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2194499"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento del Programa de Contingencias y Emergencias para el control del derrame de digestato ocurrido con fecha 20 de agosto de 2022, en tanto:\n(i) No se utilizaron equipos de generación eléctrica portátiles;\n(ii) No se utilizaron bombas hidráulicas portátiles para encauzar derrame;\n(iii) No se dispuso el líquido derramado mediante su incorporación al suelo, alcanzando un canal de regadío externo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "12/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2194499"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-07-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100084409"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°4 a I. Municipalidad de Palmilla",
+       "tipo": "Otros",
+       "fecha": "2026-05-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094312"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "VIÑA MONTGRAS",
+    "id_sma": "2226",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -34.565198,
+    "lon": -71.40031,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2226",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 55-2008-VI",
+      "id_seia": "2143336",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+     },
+     {
+      "descripcion": "RCA 202406001225-2024-VI",
+      "id_seia": "2159859806",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2159859806"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de tratamiento de riles Viña Montgras",
+      "id_seia": "2143336",
+      "estado": "Aprobado",
+      "titular": "AGRICOLA SAN JOSE DE PERALILLO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2143336&modo=ficha"
+     },
+     {
+      "nombre": "Aumento productivo de bodega y Modificación de Planta de Tratamiento de RILes de Viña MontGras",
+      "id_seia": "2159859806",
+      "estado": "Aprobado",
+      "titular": "AGRICOLA SAN JOSE DE PERALILLO S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2159859806&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-032-2021",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "08-02-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2468",
+      "titular": "AGRICOLA SAN JOSE DE PERALILLO S A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Superación de parámetros establecidos en la RCA para calidad del agua, conforme a los límites establecidos en la NCh 1.333 Of78 y en la Guía “Condiciones Básicas para la Aplicación de RILes Vitivinícolas en Riego”, del Servicio Agrícola y Ganadero, en los siguientes períodos:\na) Ph: en los meses de abril, junio, julio, agosto, septiembre, octubre, noviembre y diciembre del 2018. En febrero de 2019 y en marzo y noviembre de 2020.\nb) Nitrógeno total: julio, agosto, septiembre y noviembre de 2018, enero, marzo, julio, y desde septiembre a diciembre de 2019; en enero a junio, y agosto a diciembre de 2020.\nc) Fósforo total: mayo, julio, agosto, septiembre, octubre, noviembre y diciembre de 2018; enero, febrero, marzo, mayo, junio, julio, y de septiembre a diciembre de 2019; en enero a junio, y septiembre a diciembre de 2020.\nd) DBO5: enero a diciembre 2018; marzo, mayo, junio, julio, y septiembre a diciembre de 2019, y en enero, marzo a diciembre de 2020.\ne) Sólidos suspendidos totales: enero de 2018 a enero de 2019 y en marzo a julio, y de septiembre a diciembre de 2019; en enero a diciembre de 2020.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "55/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Omisión de reportar sus monitoreos de calidad del agua los siguientes términos\na) No reportó los autocontroles correspondientes a los meses de febrero de 2018 y abril de 2019.\nb) No reportó en sus autocontroles mensuales todos los parámetros asociados a su plan de monitoreo, para los siguientes parámetros y meses:\n- Nitrógeno Total: enero a mayo 2018, y en febrero de 2019.\n- Temperatura y pH: en mayo de 2019.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "55/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento de medidas establecidas para la aplicación de RILes al suelo:\na) No realiza monitoreo de suelo al inicio y término de temporada de riego, durante el año 2018.\nb) No se informan los resultados de monitoreos de calidad de suelo al SAG.\nc) Plan de aplicación de RILes (I-MA-07-01), no cumple con los requisitos básicos exigidos en la Guía de aplicación de efluentes al suelo del SAG, tales como:\ni) Balance hídrico, ii) Estimación de hectáreas necesarias, iii) Sectorización de hectáreas de aplicación, iv) Definición de sistema de aplicación, v) Estacionalidad de aplicación, vi) Estimación de capacidad de embalsamiento para caudal generado, vii) control de escurrimiento superficial; viii) Características del sitio de aplicación que permitan evitar riesgos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "55/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Omisión de reportar en sus monitoreos de calidad del lodo, los siguientes parámetros:\na) Temperatura, materia sólida seca, materia volátil seca, carbono orgánico total, DQO y Coliformes fecales: para el período 2018.\nb) Materia sólida seca y DQO, para el 2019.\nc) Temperatura y Materia sólida seca para el período 2020.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "55/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superación de los límites máximos establecidos por la RCA Nº 55/2008, para la caracterización del lodo, en los siguientes parámetros :\na) Materia Volátil seca y carbono orgánico en el informe de fecha 23 de abril de 2020.\nb) Materia volátil seca, carbono orgánico, y DQO en el informe de fecha 27 de octubre de 2020.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "55/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimientos al Plan de Contingencias, lo que ocasionó derrame de RILes en suelo y canal La Máquina.\na) Omisión de efectuar medidas de mantención de tuberías de PVC que transportan el RIL.\nb) Reporta en forma extemporánea el incidente de vertimiento de RILes al canal La Máquina.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "55/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Modificación del proyecto evaluado ambientalmente mediante la RCA Nº 55/2008, en los siguientes aspectos:\na) Aumento de la generación de RILes durante la etapa de vendimia en un porcentaje adicional aproximado de 164% desde el año 2018 en adelante.\nb) Construcción y operación de una piscina de emergencia de aproximadamente 700 m3 no evaluada.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de actualización de la información de la RCA 55/2008 en conformidad a lo dispuesto en la Resolución N° 574/2012 de la SMA, modificada por Resolución Exenta N° 1.518/2013.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041368"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación denunciante RE N° 7",
+       "tipo": "Otros",
+       "fecha": "2025-01-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200079078"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "VIÑA SIEGEL",
+    "id_sma": "2245",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -34.5656785541507,
+    "lon": -71.3814299953424,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2245",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 400-2007-VI",
+      "id_seia": "2379611",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2379611"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "IMPLEMENTACIÓN PLANTA DE TRATAMIENTO PARA RILES CON DISPOSICIÓN EN SUELO EN VIÑA SIEGEL",
+      "id_seia": "2379611",
+      "estado": "Aprobado",
+      "titular": "VIÑA SIEGEL S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2379611&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-017-2014",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "24-09-2014",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1155",
+      "titular": "VINA SIEGEL S A",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La calidad del efluente de la planta de tratamiento de la Viña Siegel S.A. no cumple con los límites máximos establecidos para los parámetros Sólidos Suspendidos Totales y DBO5.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "400/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2379611"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No disponer el ril en el predio de Alfalfa por aspersión, produciendo saturación del suelo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "400/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2379611"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No cumple con frecuencia en monitoreo de riles en los años 2013 y 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "400/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2379611"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La toma de muestras de aguas subterráneas no se efectúa en los meses de preferencia indicados.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "400/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2379611"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No efectúa muestreo y análisis de suelo el año 2013.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "400/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2379611"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-09-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100005601"
+      },
+      "resolucion": {
+       "nombre": "Res Ex N1416 Declara ejecucion satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2017-11-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700021890"
+      },
+      "ultimo_documento": {
+       "nombre": "Memorandum N241 Informa cumplimiento PDC",
+       "tipo": "Informa ejecución satisfactoria de PDC",
+       "fecha": "2018-03-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061000021889"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Palmilla. La más cercana es San Fernando, a 35.2 km. Promedio del último año con norma de referencia: MP10 35.01 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en San Fernando; MP2,5 18.76 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Fernando.",
+  "estaciones": [
+   {
+    "nombre": "San Fernando",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 35.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/612",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.3,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 35.01,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.76,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 327 derechos de agua concedidos en Palmilla, por 4.794,6 l/s en total (subterránea: 3.787,9 l/s, superficial y corriente: 975,6 l/s, superficial y detenida: 26,3 l/s, superficial: 4,8 l/s). Quienes más tienen: Vicuña Garcia Huidobro Y Compañia Ltda. (310,0 l/s); S.A. Viña Santa Rita (239,7 l/s); Viña San Pedro Tarapaca S.A. (221,3 l/s). Por uso: riego 3.561,6 l/s; bebida/uso domestico/saneamiento 168,1 l/s; energia hidroeléctrica 0,0 l/s.",
+  "agua": {
+   "derechos": 327,
+   "caudal_total_l_s": 4794.64,
+   "por_tipo_l_s": {
+    "Consuntivo": 4794.64
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 3787.88,
+    "Superficial y Corriente": 975.61,
+    "Superficial y Detenida": 26.3,
+    "Superficial": 4.85
+   },
+   "por_uso_l_s": {
+    "Riego": 3561.57,
+    "sin informar": 1038.98,
+    "Bebida/Uso Domestico/Saneamiento": 168.1,
+    "Otros Usos": 26.0,
+    "Energia Hidroeléctrica": 0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "VICUÑA GARCIA HUIDOBRO Y COMPAÑIA LTDA.",
+     "caudal_l_s": 310.0
+    },
+    {
+     "titular": "S.A. VIÑA SANTA RITA",
+     "caudal_l_s": 239.72
+    },
+    {
+     "titular": "VIÑA SAN PEDRO TARAPACA S.A.",
+     "caudal_l_s": 221.29
+    },
+    {
+     "titular": "BANCO DEL ESTADO DE CHILE",
+     "caudal_l_s": 220.0
+    },
+    {
+     "titular": "VIÑA CALITERRA S.A.",
+     "caudal_l_s": 180.0
+    },
+    {
+     "titular": "AGRICOLA SANTA ANA DEL HUIQUE LIMITADA",
+     "caudal_l_s": 170.86
+    },
+    {
+     "titular": "INVERSIONES EL MANZANO LIMITADA",
+     "caudal_l_s": 165.0
+    },
+    {
+     "titular": "AGRICOLA EL HUIQUE LTDA.",
+     "caudal_l_s": 150.0
+    }
+   ],
+   "sin_caudal_convertible": 18,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,365 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "yungay",
+  "caja": [
+   -72.2529,
+   -37.2944,
+   -71.8272,
+   -36.96
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 11,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.83288106,
+     -37.27844968
+    ]
+   },
+   "properties": {
+    "id": "dga:08122004",
+    "red": "DGA",
+    "cod_bna": "08122004",
+    "nombre": "Apr Trupan",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tucapel",
+    "vigente": true,
+    "desde": "2018-09-11",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.27844968,
+    "lon": -71.83288106,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.06830425,
+     -37.15742213
+    ]
+   },
+   "properties": {
+    "id": "dga:08123001",
+    "red": "DGA",
+    "cod_bna": "08123001",
+    "nombre": "Rio Itata En Cholguan",
+    "medio": "cauce de agua superficial",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "1985-11-01",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.15742213,
+    "lon": -72.06830425,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.07319545,
+     -37.16049873
+    ]
+   },
+   "properties": {
+    "id": "dga:08123005",
+    "red": "DGA",
+    "cod_bna": "08123005",
+    "nombre": "Apr Cholguan Norte Pedregal",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "2018-09-11",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.16049873,
+    "lon": -72.07319545,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.1265058,
+     -37.10161008
+    ]
+   },
+   "properties": {
+    "id": "dga:08124002",
+    "red": "DGA",
+    "cod_bna": "08124002",
+    "nombre": "Rio Itata En Trilaleo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.10161008,
+    "lon": -72.1265058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84484999,
+     -37.02274081
+    ]
+   },
+   "properties": {
+    "id": "dga:08132003",
+    "red": "DGA",
+    "cod_bna": "08132003",
+    "nombre": "Apr Cartago",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pemuco",
+    "vigente": true,
+    "desde": "2018-08-29",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -37.02274081,
+    "lon": -71.84484999,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.9814647,
+     -37.28575467
+    ]
+   },
+   "properties": {
+    "id": "dga:08380001",
+    "red": "DGA",
+    "cod_bna": "08380001",
+    "nombre": "Rio Laja En Tucapel",
+    "medio": "cauce de agua superficial",
+    "comuna": "Quilleco",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.28575467,
+    "lon": -71.9814647,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15356374,
+     -37.17301901
+    ]
+   },
+   "properties": {
+    "id": "dga:08380007",
+    "red": "DGA",
+    "cod_bna": "08380007",
+    "nombre": "Apr El Roble",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "2018-09-11",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.17301901,
+    "lon": -72.15356374,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.07474327,
+     -37.16532181
+    ]
+   },
+   "properties": {
+    "id": "dga:08380009",
+    "red": "DGA",
+    "cod_bna": "08380009",
+    "nombre": "Apr La Esperanza-Cholguan Estacion",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "2019-07-30",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.16532181,
+    "lon": -72.07474327,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.17899365,
+     -37.13690694
+    ]
+   },
+   "properties": {
+    "id": "dga:08381015",
+    "red": "DGA",
+    "cod_bna": "08381015",
+    "nombre": "Apr Campanario",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yungay",
+    "vigente": true,
+    "desde": "2018-08-31",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.13690694,
+    "lon": -72.17899365,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2346118,
+     -37.20347846
+    ]
+   },
+   "properties": {
+    "id": "dga:08381017",
+    "red": "DGA",
+    "cod_bna": "08381017",
+    "nombre": "Apr Paraguay",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-09-06",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20347846,
+    "lon": -72.2346118,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.19780949,
+     -37.28829097
+    ]
+   },
+   "properties": {
+    "id": "dga:08382008",
+    "red": "DGA",
+    "cod_bna": "08382008",
+    "nombre": "Rio Caliboro En Ruta Q-15",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.28829097,
+    "lon": -72.19780949,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

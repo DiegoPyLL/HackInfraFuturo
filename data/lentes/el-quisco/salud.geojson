@@ -1,0 +1,478 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "El Quisco",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "106103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.608623,
+     -33.588809
+    ]
+   },
+   "properties": {
+    "codigo": "106103",
+    "nombre": "Hospital Claudio Vicuña ( San Antonio)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Carmen Guerrero 945",
+    "comuna": "San Antonio",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106827",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.668614,
+     -33.365479
+    ]
+   },
+   "properties": {
+    "codigo": "106827",
+    "nombre": "SAPU Algarrobo",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "El Retamo 2249",
+    "comuna": "Algarrobo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106826",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.598547,
+     -33.546833
+    ]
+   },
+   "properties": {
+    "codigo": "106826",
+    "nombre": "SAPU Cartagena",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Crescente Errázuriz 665",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200695",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.694379,
+     -33.397442
+    ]
+   },
+   "properties": {
+    "codigo": "200695",
+    "nombre": "SAPU El Quisco",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Isidoro Dubournais 250",
+    "comuna": "El Quisco",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200611",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.663341,
+     -33.456697
+    ]
+   },
+   "properties": {
+    "codigo": "200611",
+    "nombre": "SAPU El Tabo",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "San Marcos 729",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200925",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.694278,
+     -33.397509
+    ]
+   },
+   "properties": {
+    "codigo": "200925",
+    "nombre": "SUR El Quisco",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Isidoro Dubornais 250",
+    "comuna": "El Quisco",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200926",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.663179,
+     -33.456737
+    ]
+   },
+   "properties": {
+    "codigo": "200926",
+    "nombre": "SUR El Tabo",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "San Marcos 729",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106728",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.68409,
+     -33.43842
+    ]
+   },
+   "properties": {
+    "codigo": "106728",
+    "nombre": "Centro Comunitario de Salud Familiar Isla Negra",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Isidoro Dubournais 4100",
+    "comuna": "El Quisco",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106416",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.626162,
+     -33.498534
+    ]
+   },
+   "properties": {
+    "codigo": "106416",
+    "nombre": "Centro Comunitario de Salud Familiar Las Cruces (El Tabo)",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Lincoln 174",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106409",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.59618,
+     -33.52637
+    ]
+   },
+   "properties": {
+    "codigo": "106409",
+    "nombre": "Centro Comunitario de Salud Familiar San Sebastian",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Central, San Sebastian 124",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106327",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.66858,
+     -33.365996
+    ]
+   },
+   "properties": {
+    "codigo": "106327",
+    "nombre": "Centro de Salud Familiar Algarrobo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "El Retamo 2249",
+    "comuna": "Algarrobo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106326",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.59871,
+     -33.54679
+    ]
+   },
+   "properties": {
+    "codigo": "106326",
+    "nombre": "Centro de Salud Familiar Cartagena",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Crescente Errázuriz 665",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106328",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.69428,
+     -33.39751
+    ]
+   },
+   "properties": {
+    "codigo": "106328",
+    "nombre": "Centro de Salud Familiar El Quisco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Isidoro Dubornais 250",
+    "comuna": "El Quisco",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106338",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.66318,
+     -33.45674
+    ]
+   },
+   "properties": {
+    "codigo": "106338",
+    "nombre": "Centro de Salud Familiar El Tabo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Marcos 729",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.64341,
+     -33.30806
+    ]
+   },
+   "properties": {
+    "codigo": "106410",
+    "nombre": "Posta de Salud Rural El Yeco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Manuel Rodríguez 170",
+    "comuna": "Algarrobo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.50131,
+     -33.29053
+    ]
+   },
+   "properties": {
+    "codigo": "106403",
+    "nombre": "Posta de Salud Rural Las Dichas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Almirante Latorre",
+    "comuna": "Casablanca",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54215,
+     -33.52184
+    ]
+   },
+   "properties": {
+    "codigo": "106408",
+    "nombre": "Posta de Salud Rural Lo Abarca",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Lo Abarca",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.52763,
+     -33.53304
+    ]
+   },
+   "properties": {
+    "codigo": "106406",
+    "nombre": "Posta de Salud Rural Lo Zárate",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Lo Zárate",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106411",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.55914,
+     -33.30198
+    ]
+   },
+   "properties": {
+    "codigo": "106411",
+    "nombre": "Posta de Salud Rural San José (Algarrobo)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Camino a San José",
+    "comuna": "Algarrobo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106205",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.608864,
+     -33.58032
+    ]
+   },
+   "properties": {
+    "codigo": "106205",
+    "nombre": "Clínica San Antonio",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Lauro Barros 163",
+    "comuna": "San Antonio",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

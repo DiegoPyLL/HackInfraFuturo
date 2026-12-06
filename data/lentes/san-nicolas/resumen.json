@@ -1,0 +1,232 @@
+{
+ "lente": "san-nicolas",
+ "comuna": "San Nicolás",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 110,
+  "por_estado": {
+   "No Admitido a Tramitación": 44,
+   "Aprobado": 38,
+   "Desistido": 17,
+   "Rechazado": 5,
+   "En Calificación": 3,
+   "Renuncia RCA": 2,
+   "Caducado": 1
+  },
+  "en_calificacion": 3,
+  "ubicados_✔": 13,
+  "ubicados_≈": 97
+ },
+ "sma": {
+  "unidades": 18,
+  "sancionatorios": 0,
+  "fiscalizaciones": 3,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -36.505542015227896,
+  -72.2142675
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "INIA, Chillán",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 14.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/810",
+    "parametros": [
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-07",
+      "hasta": "2009-08-27",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.22,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-09-13",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.36,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 19
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 15099,
+  "hombres": 7516,
+  "mujeres": 7583,
+  "viviendas": 6328,
+  "viviendas_desocupadas": 865,
+  "hogares": 5442,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 2581,
+  "pct_mayores_de_65": 17.1
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 403,
+  "caudal_total_l_s": 27070.05,
+  "por_tipo_l_s": {
+   "Consuntivo": 27010.05,
+   "No Consuntivo": 60.0
+  },
+  "por_naturaleza_l_s": {
+   "Subterranea": 24958.48,
+   "Superficial y Corriente": 2104.87,
+   "Superficial y Detenida": 6.6,
+   "Superficial Corrientes/Detenidas": 0.1,
+   "Superficial": 0
+  },
+  "por_uso_l_s": {
+   "Otros Usos": 19921.45,
+   "Riego": 4702.78,
+   "sin informar": 1805.71,
+   "Bebida/Uso Domestico/Saneamiento": 640.11
+  },
+  "titulares_l_s": [
+   {
+    "titular": "COMITE DE AGUA POTABLE RURAL PUYAMAVIDA",
+    "caudal_l_s": 19908.0
+   },
+   {
+    "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+    "caudal_l_s": 924.87
+   },
+   {
+    "titular": "AGRICOLA CRUZ DEL SUR LIMITADA",
+    "caudal_l_s": 494.0
+   },
+   {
+    "titular": "AGRICOLA Y FORESTAL SIETE LAGOS SPA",
+    "caudal_l_s": 426.0
+   },
+   {
+    "titular": "AGRICOLA FRESNO SPA",
+    "caudal_l_s": 405.0
+   },
+   {
+    "titular": "EDELMIRA DEL C.   HURTADO SAN MARTIN",
+    "caudal_l_s": 400.0
+   },
+   {
+    "titular": "AGRICOLA ALBA SPA",
+    "caudal_l_s": 393.6
+   },
+   {
+    "titular": "RAMON HERNAN DAZA HURTADO",
+    "caudal_l_s": 360.0
+   }
+  ],
+  "sin_caudal_convertible": 2,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2018-12",
+  "residenciales": 24,
+  "totales": 37,
+  "residenciales_hace_un_ano": null,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 42.1,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 22.9,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 18.6,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 6.1,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 5.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

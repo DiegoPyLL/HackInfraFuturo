@@ -1,0 +1,130 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Galvarino",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.84542,
+     -38.600912
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Chol Chol",
+    "tipo_unidad": "Retén",
+    "comuna": "Cholchol",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.664208,
+     -38.243541
+    ]
+   },
+   "properties": {
+    "nombre": "3ra. Comisaría Traiguen",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Traiguén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.000162,
+     -38.325002
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pichi-Pellahuen",
+    "tipo_unidad": "Retén",
+    "comuna": "Lumaco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.782939,
+     -38.410902
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Galvarino",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Galvarino",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.6833,
+     -38.25
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Traiguén",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Errázuriz 245, Traiguén",
+    "unidades": [
+     "Brigada de Investigación Criminal Traiguén"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

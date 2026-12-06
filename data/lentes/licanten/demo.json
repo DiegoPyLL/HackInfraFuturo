@@ -1,0 +1,396 @@
+[
+ {
+  "pregunta": "Vivo en Licantén. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Licantén tiene 6.892 habitantes (Censo 2024). En Licantén el SEIA registra 85 proyectos desde 1993: 35 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 8 instalaciones en Licantén: 97 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Áridos Placilla (D-200-2026, en curso). Terminados: 2 con sanción. Multas registradas en SNIFA: 183,5 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 6 hechos (2 graves y 4 leves); 4 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Licancel (F-020-2016, grave, incumple la RCA 75/2004, multa de 177 UTA por este hecho (182 UTA en total), pagada): «A la fechas de las inspecciones ambientales, mayo del año 2013 y febrero del año 2015, la empresa no había efectuado el abandono de la laguna de tratamientos conforme a la RCA N° 308/2006».\n• Áridos Placilla (D-200-2026, grave): «Ejecución de un proyecto de extracción de áridos desde el cauce del Río Mataquito, sin contar con Resolución de Calificación Ambiental, lo que se evidencia en la extracción de áridos superior a cincuenta mil metros cúbicos (50.000m3) totales de material removido durante la vida útil del proyecto».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "LICANCEL",
+    "id_sma": "2415",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta de papeles y cartones",
+    "lat": -34.97896299999999,
+    "lon": -72.042294,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2415",
+    "multa_total_uta": 182.0,
+    "fiscalizaciones": 94,
+    "rca": [
+     {
+      "descripcion": "RCA 75-2004-VII",
+      "id_seia": "339597",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=339597"
+     },
+     {
+      "descripcion": "RCA 308-2006-VII",
+      "id_seia": "1437784",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1437784"
+     },
+     {
+      "descripcion": "RCA 126-2019-VII",
+      "id_seia": "2138451145",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2138451145"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "DEPOSITO RESIDUOS INDUSTRIALES SOLIDOS PLANTA LICANCEL",
+      "id_seia": "339597",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A..",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=339597&modo=ficha"
+     },
+     {
+      "nombre": "Mejoramiento del Sistema de Tratamiento de los Efluentes de Planta Licancel",
+      "id_seia": "1437784",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A..",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1437784&modo=ficha"
+     },
+     {
+      "nombre": "Nuevo Depósito de Residuos Industriales Sólidos No Peligrosos Planta Licancel",
+      "id_seia": "2138451145",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A..",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2138451145&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-020-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "06-05-2016",
+      "pdc": "No",
+      "multa_uta": 182.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1374",
+      "titular": "CELULOSA ARAUCO Y CONSTITUCION S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Disposición de residuos industriales sólidos, lodos y cenizas, por sobre lo autorizado en la RCA N° 75/2004, tal como lo indica la tabla N° 2 de esta resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "75/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=339597"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.0
+       },
+       {
+        "hecho": "A la fechas de las inspecciones ambientales, mayo del año 2013 y febrero del año 2015, la empresa no había efectuado el abandono de la laguna de tratamientos conforme a la RCA N° 308/2006.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "75/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=339597"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 177.0
+       },
+       {
+        "hecho": "Superación de porcentajes de humedad con que deben disponerse los lodos en el depósito de residuos sólidos, en los periodos señalados en la tabla N° 1 de esta resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "75/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=339597"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.0
+       },
+       {
+        "hecho": "4) Punto de descarga de efluente no fue construido en la ubicación regulada.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "75/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=339597"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-05-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012677"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-02-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800015788"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación resolución que acredita pago",
+       "tipo": "Otros",
+       "fecha": "2017-09-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200019162"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PANADERÍA DUAO, LICANTÉN",
+    "id_sma": "21254",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -34.884288,
+    "lon": -72.160434,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21254",
+    "multa_total_uta": 1.5,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-030-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "29-02-2024",
+      "pdc": "No",
+      "multa_uta": 1.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3601",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 14 de enero de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), cuya medición fue efectuada en horario nocturno, en condición interna, con ventana cerrada y en un receptor sensible ubicado en Zona III",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.5
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-02-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100069187"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-03-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800080852"
+      },
+      "ultimo_documento": {
+       "nombre": "Presentación titular",
+       "tipo": "Otros",
+       "fecha": "2025-05-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200082779"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "Áridos Placilla",
+    "id_sma": "22575",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22575",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-200-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "14-09-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4639",
+      "titular": "ÁRIDOS PLACILLA SPA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto de extracción de áridos desde el cauce del Río Mataquito, sin contar con Resolución de Calificación Ambiental, lo que se evidencia en la extracción de áridos superior a cincuenta mil metros cúbicos (50.000m3) totales de material removido durante la vida útil del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-09-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100098463"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°1 Interesados",
+       "tipo": "Otros",
+       "fecha": "2026-10-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099692"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Licantén. La más cercana es Universidad de Talca, a 60.5 km. Promedio del último año con norma de referencia: MP10 38.99 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Universidad de Talca; MP2,5 18.04 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Universidad de Talca.",
+  "estaciones": [
+   {
+    "nombre": "Universidad de Talca",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 60.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/711",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.99,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.04,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 60 derechos de agua concedidos en Licantén, por 6.961,8 l/s en total (superficial y corriente: 6.651,1 l/s, subterránea: 310,6 l/s). Quienes más tienen: Direccion Obras Hidraulicas (5.017,2 l/s); Celulosa  Arauco Y Constitucion  S.A. (1.056,5 l/s); Econssa Chile S.A. (137,6 l/s). Por uso: uso industrial 855,0 l/s; riego 489,5 l/s; bebida/uso domestico/saneamiento 209,5 l/s.",
+  "agua": {
+   "derechos": 60,
+   "caudal_total_l_s": 6961.75,
+   "por_tipo_l_s": {
+    "Consuntivo": 6711.75,
+    "No Consuntivo": 250.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 6651.13,
+    "Subterranea": 310.62
+   },
+   "por_uso_l_s": {
+    "sin informar": 5407.7,
+    "Uso Industrial": 855.0,
+    "Riego": 489.52,
+    "Bebida/Uso Domestico/Saneamiento": 209.53,
+    "Otros Usos": 0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DIRECCION OBRAS HIDRAULICAS",
+     "caudal_l_s": 5017.25
+    },
+    {
+     "titular": "CELULOSA  ARAUCO Y CONSTITUCION  S.A.",
+     "caudal_l_s": 1056.5
+    },
+    {
+     "titular": "ECONSSA CHILE S.A.",
+     "caudal_l_s": 137.63
+    },
+    {
+     "titular": "BENJAMIN DEL CARMEN GUERRA DEVIA",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "MARIA ROSA AREVALO ANDRIOLA Y OTROS",
+     "caudal_l_s": 73.0
+    },
+    {
+     "titular": "CELULOSA ARAUCO Y CONSTITUCION S.A.",
+     "caudal_l_s": 73.0
+    },
+    {
+     "titular": "DOSITEO DEL C. MORENO MILLACURA Y OTROS",
+     "caudal_l_s": 67.0
+    },
+    {
+     "titular": "ECONSSA S.A.",
+     "caudal_l_s": 63.0
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

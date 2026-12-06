@@ -1,0 +1,177 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "San Juan de la Costa",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.295731,
+     -40.268197
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cunco Mashue",
+    "tipo_unidad": "Retén",
+    "comuna": "La Unión",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.732645,
+     -40.581753
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Bahia Mansa",
+    "tipo_unidad": "Retén",
+    "comuna": "San Juan de la Costa",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.216418,
+     -40.796269
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Rio Negro",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Río Negro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.265805,
+     -40.376504
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Quilacahuin",
+    "tipo_unidad": "Retén",
+    "comuna": "San Pablo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33964,
+     -40.820344
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Riachuelo",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Negro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.396466,
+     -40.499161
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Juan De La Costa",
+    "tipo_unidad": "Retén",
+    "comuna": "San Juan de la Costa",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.12824,
+     -40.57872
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Amthauer 1301, Osorno",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Amthauer 1301, Osorno",
+    "unidades": [
+     "Brigada Antinarcóticos Osorno",
+     "Brigada Investigadora de Robos Osorno",
+     "Brigada de Delitos Económicos Osorno",
+     "Brigada de Delitos Sexuales y Menores Osorno",
+     "Brigada de Homicidios Osorno",
+     "Brigada de Investigación Criminal Osorno",
+     "Departamento Extranjería y Policía Internacional Osorno"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

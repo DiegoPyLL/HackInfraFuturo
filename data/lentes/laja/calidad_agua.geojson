@@ -1,0 +1,335 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "laja",
+  "caja": [
+   -72.8095,
+   -37.3793,
+   -72.4814,
+   -37.1445
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 10,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.64231383,
+     -37.36511603
+    ]
+   },
+   "properties": {
+    "id": "dga:08366001",
+    "red": "DGA",
+    "cod_bna": "08366001",
+    "nombre": "Rio Huaqui En Diuquin",
+    "medio": "cauce de agua superficial",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "1985-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.36511603,
+    "lon": -72.64231383,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.71666264,
+     -37.28425064
+    ]
+   },
+   "properties": {
+    "id": "dga:08367002",
+    "red": "DGA",
+    "cod_bna": "08367002",
+    "nombre": "Rio Biobio Antes Junta Rio Laja",
+    "medio": "cauce de agua superficial",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.28425064,
+    "lon": -72.71666264,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.49261188,
+     -37.24528949
+    ]
+   },
+   "properties": {
+    "id": "dga:08382009",
+    "red": "DGA",
+    "cod_bna": "08382009",
+    "nombre": "Rio Caliboro Antes Junta Rio Laja",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.24528949,
+    "lon": -72.49261188,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.53923458,
+     -37.23697695
+    ]
+   },
+   "properties": {
+    "id": "dga:08383001",
+    "red": "DGA",
+    "cod_bna": "08383001",
+    "nombre": "Rio Laja En Puente Perales",
+    "medio": "cauce de agua superficial",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "1988-08-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.23697695,
+    "lon": -72.53923458,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51454244,
+     -37.2862599
+    ]
+   },
+   "properties": {
+    "id": "dga:08383003",
+    "red": "DGA",
+    "cod_bna": "08383003",
+    "nombre": "Apr Cerro Parra",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "2018-08-20",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.2862599,
+    "lon": -72.51454244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61811715,
+     -37.20276812
+    ]
+   },
+   "properties": {
+    "id": "dga:08385004",
+    "red": "DGA",
+    "cod_bna": "08385004",
+    "nombre": "Rio Claro En Puente Ferroviario (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "1996-05-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20276812,
+    "lon": -72.61811715,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60643847,
+     -37.15803126
+    ]
+   },
+   "properties": {
+    "id": "dga:08385006",
+    "red": "DGA",
+    "cod_bna": "08385006",
+    "nombre": "Apr Tomeco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-08-20",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.15803126,
+    "lon": -72.60643847,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.62137105,
+     -37.19099174
+    ]
+   },
+   "properties": {
+    "id": "dga:08385009",
+    "red": "DGA",
+    "cod_bna": "08385009",
+    "nombre": "Apr Rio Claro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-11-08",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.19099174,
+    "lon": -72.62137105,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72006436,
+     -37.26608478
+    ]
+   },
+   "properties": {
+    "id": "dga:08386001",
+    "red": "DGA",
+    "cod_bna": "08386001",
+    "nombre": "Rio Laja En San Rosendo",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Rosendo",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-05-20",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.26608478,
+    "lon": -72.72006436,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.71271834,
+     -37.26588894
+    ]
+   },
+   "properties": {
+    "id": "dga:08386003",
+    "red": "DGA",
+    "cod_bna": "08386003",
+    "nombre": "Río Laja En Puente Laja",
+    "medio": "cauce de agua superficial",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.26588894,
+    "lon": -72.71271834,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

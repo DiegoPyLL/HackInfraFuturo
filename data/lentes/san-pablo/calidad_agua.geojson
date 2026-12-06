@@ -1,0 +1,635 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "san-pablo",
+  "caja": [
+   -73.2741,
+   -40.6331,
+   -72.7897,
+   -40.3012
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 20,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.9332265,
+     -40.31736189
+    ]
+   },
+   "properties": {
+    "id": "dga:10311002",
+    "red": "DGA",
+    "cod_bna": "10311002",
+    "nombre": "Rio Bueno 5 Km. Al Norte Pueblo Rio Buen",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Unión",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.31736189,
+    "lon": -72.9332265,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.99989546,
+     -40.31736315
+    ]
+   },
+   "properties": {
+    "id": "dga:10311003",
+    "red": "DGA",
+    "cod_bna": "10311003",
+    "nombre": "Rio Bueno En Longitudinal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Unión",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.31736315,
+    "lon": -72.99989546,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.97646178,
+     -40.32374778
+    ]
+   },
+   "properties": {
+    "id": "dga:10311004",
+    "red": "DGA",
+    "cod_bna": "10311004",
+    "nombre": "Pozo Fundo Las Vertientes En Rio Bueno",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.32374778,
+    "lon": -72.97646178,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90392106,
+     -40.3398596
+    ]
+   },
+   "properties": {
+    "id": "dga:10311007",
+    "red": "DGA",
+    "cod_bna": "10311007",
+    "nombre": "Apr Curaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.3398596,
+    "lon": -72.90392106,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96764229,
+     -40.31681881
+    ]
+   },
+   "properties": {
+    "id": "dga:10311015",
+    "red": "DGA",
+    "cod_bna": "10311015",
+    "nombre": "Apr Pampa Negron",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2010-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.31681881,
+    "lon": -72.96764229,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.10893739,
+     -40.32603515
+    ]
+   },
+   "properties": {
+    "id": "dga:10313002",
+    "red": "DGA",
+    "cod_bna": "10313002",
+    "nombre": "Rio Llollelhue Ante Rio Bueno",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "1995-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.32603515,
+    "lon": -73.10893739,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.88731727,
+     -40.47374322
+    ]
+   },
+   "properties": {
+    "id": "dga:10324002",
+    "red": "DGA",
+    "cod_bna": "10324002",
+    "nombre": "Apr Curra-Luma",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.47374322,
+    "lon": -72.88731727,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.79286574,
+     -40.43817931
+    ]
+   },
+   "properties": {
+    "id": "dga:10327002",
+    "red": "DGA",
+    "cod_bna": "10327002",
+    "nombre": "Apr Cuncun",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-08",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.43817931,
+    "lon": -72.79286574,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.82801568,
+     -40.41969415
+    ]
+   },
+   "properties": {
+    "id": "dga:10327003",
+    "red": "DGA",
+    "cod_bna": "10327003",
+    "nombre": "Apr Litran",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-13",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.41969415,
+    "lon": -72.82801568,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.83604584,
+     -40.45890386
+    ]
+   },
+   "properties": {
+    "id": "dga:10327004",
+    "red": "DGA",
+    "cod_bna": "10327004",
+    "nombre": "Apr Marriamo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-08",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.45890386,
+    "lon": -72.83604584,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.99807222,
+     -40.38340789
+    ]
+   },
+   "properties": {
+    "id": "dga:10328001",
+    "red": "DGA",
+    "cod_bna": "10328001",
+    "nombre": "Rio Pilmaiquen En San Pablo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.38340789,
+    "lon": -72.99807222,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.14573138,
+     -40.35397179
+    ]
+   },
+   "properties": {
+    "id": "dga:10330001",
+    "red": "DGA",
+    "cod_bna": "10330001",
+    "nombre": "Rio Bueno En Trumao",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Rio Pilmaiquen y Rio Rahue",
+    "actualizado": "2022-07-01",
+    "lat": -40.35397179,
+    "lon": -73.14573138,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.16340282,
+     -40.36146063
+    ]
+   },
+   "properties": {
+    "id": "dga:10330002",
+    "red": "DGA",
+    "cod_bna": "10330002",
+    "nombre": "Apr Trumao",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Pablo",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Rio Pilmaiquen y Rio Rahue",
+    "actualizado": "2022-07-01",
+    "lat": -40.36146063,
+    "lon": -73.16340282,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.252076,
+     -40.35797057
+    ]
+   },
+   "properties": {
+    "id": "dga:10330003",
+    "red": "DGA",
+    "cod_bna": "10330003",
+    "nombre": "Apr Quilacahuin",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Pablo",
+    "vigente": true,
+    "desde": "2020-08-24",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Rio Pilmaiquen y Rio Rahue",
+    "actualizado": "2022-07-01",
+    "lat": -40.35797057,
+    "lon": -73.252076,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.04955939,
+     -40.62951792
+    ]
+   },
+   "properties": {
+    "id": "dga:10362001",
+    "red": "DGA",
+    "cod_bna": "10362001",
+    "nombre": "Rio Damas En Tacamo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "1986-12-01",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.62951792,
+    "lon": -73.04955939,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.1457479,
+     -40.57204562
+    ]
+   },
+   "properties": {
+    "id": "dga:10362002",
+    "red": "DGA",
+    "cod_bna": "10362002",
+    "nombre": "Rio Damas En Ruta 5 (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "1997-05-01",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.57204562,
+    "lon": -73.1457479,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.11821918,
+     -40.56796103
+    ]
+   },
+   "properties": {
+    "id": "dga:10362003",
+    "red": "DGA",
+    "cod_bna": "10362003",
+    "nombre": "Pozo Poblacion Kolbe En Osorno",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Osorno",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2016-02-08",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.56796103,
+    "lon": -73.11821918,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01705342,
+     -40.58206839
+    ]
+   },
+   "properties": {
+    "id": "dga:10362005",
+    "red": "DGA",
+    "cod_bna": "10362005",
+    "nombre": "Pozo Polloico",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.58206839,
+    "lon": -73.01705342,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94863307,
+     -40.59096211
+    ]
+   },
+   "properties": {
+    "id": "dga:10362006",
+    "red": "DGA",
+    "cod_bna": "10362006",
+    "nombre": "Apr Las Lumas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "2020-08-25",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.59096211,
+    "lon": -72.94863307,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26938802,
+     -40.52935551
+    ]
+   },
+   "properties": {
+    "id": "dga:10364001",
+    "red": "DGA",
+    "cod_bna": "10364001",
+    "nombre": "Rio Rahue En Forrahue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.52935551,
+    "lon": -73.26938802,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

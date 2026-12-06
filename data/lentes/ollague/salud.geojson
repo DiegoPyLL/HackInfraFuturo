@@ -1,0 +1,111 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Ollagüe",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "103101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.918257,
+     -22.445201
+    ]
+   },
+   "properties": {
+    "codigo": "103101",
+    "nombre": "Hospital Dr. Carlos Cisternas (Calama)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Almirante Grau 1490",
+    "comuna": "Calama",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103806",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.927351,
+     -22.442565
+    ]
+   },
+   "properties": {
+    "codigo": "103806",
+    "nombre": "SAPU Norponiente",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Luis Emilio Recabarren 3825",
+    "comuna": "Calama",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.25563,
+     -21.22489
+    ]
+   },
+   "properties": {
+    "codigo": "103407",
+    "nombre": "Posta de Salud Rural Ollagüe",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Héroes de la Concepción",
+    "comuna": "Ollagüe",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "102220",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.657633,
+     -20.826793
+    ]
+   },
+   "properties": {
+    "codigo": "102220",
+    "nombre": "Clínica Coposa Cía. Minera Doña Inés de Collahuasi",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Coposa Hostal Pabellón del Inca",
+    "comuna": "Pica",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

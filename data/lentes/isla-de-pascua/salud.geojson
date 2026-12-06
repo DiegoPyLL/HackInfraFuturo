@@ -1,0 +1,111 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Isla de Pascua",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "112107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.421036,
+     -27.150381
+    ]
+   },
+   "properties": {
+    "codigo": "112107",
+    "nombre": "Hospital Hanga Roa (Isla De Pascua)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Simón Paoa",
+    "comuna": "Isla de Pascua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200729",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.831374,
+     -33.640893
+    ]
+   },
+   "properties": {
+    "codigo": "200729",
+    "nombre": "SUR Juan Fernández",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Vicente González 225",
+    "comuna": "Juan Fernández",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.831448,
+     -33.640915
+    ]
+   },
+   "properties": {
+    "codigo": "106400",
+    "nombre": "Centro de Salud Familiar Juan Fernández",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Vicente González 225",
+    "comuna": "Juan Fernández",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "119208",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.07189,
+     -36.800503
+    ]
+   },
+   "properties": {
+    "codigo": "119208",
+    "nombre": "Clínica Andes Salud Concepción",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Presidente Jorge Alesandri Rodríguez 2047",
+    "comuna": "Hualpén",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

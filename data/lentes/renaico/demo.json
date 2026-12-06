@@ -1,0 +1,439 @@
+[
+ {
+  "pregunta": "Vivo en Renaico. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Renaico tiene 10.686 habitantes (Censo 2024). En Renaico el SEIA registra 104 proyectos desde 1993: 53 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 6.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 26 instalaciones en Renaico: 20 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 11,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 11 hechos (1 grave y 10 leves); 8 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Parque Eolico Renaico (D-076-2018, grave, incumple la RCA 149/2012): «La obtención con fecha 17 de Julio de 2015, de nivel de presión sonora de 75 dB(A) en el Receptor N° 2, en horario diurno, en condición externa; y la obtención con fecha 18 de Julio de 2015, de nivel de presión sonora de 67 dB(A) en el Receptor N° 8, en horario diurno, en condición externa; ambas mediciones efectuadas…».\n• Fundo El Almendro De Chisa (D-149-2020, leve, multa de 11 UTA, pagada): «La obtención, con fecha 13 de noviembre de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 13 dB(A), 11 dB(A), 14 dB(A), 14 dB(A) y 16 dB(A), respectivamente; y, la obtención, con fecha 14 de octubre de 2020, de Niveles de Presión Sonora Corregidos (NPC) de 11 dB(A), 13 dB(A), 14 dB(A) y 7 dB(A), todas las…».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "FUNDO EL ALMENDRO DE CHISA",
+    "id_sma": "17096",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Producción agrícola / cultivos",
+    "lat": -37.72639,
+    "lon": -72.626534,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17096",
+    "multa_total_uta": 11.0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-149-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "13-11-2020",
+      "pdc": "No",
+      "multa_uta": 11.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2349",
+      "titular": "EL ALMENDRO SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de noviembre de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 13 dB(A), 11 dB(A), 14 dB(A), 14 dB(A) y 16 dB(A), respectivamente; y, la obtención, con fecha 14 de octubre de 2020, de Niveles de Presión Sonora Corregidos (NPC) de 11 dB(A), 13 dB(A), 14 dB(A) y 7 dB(A), todas las mediciones efectuadas en horario nocturno, la última en condición interna con ventana abierta y todas las demás en condición externa, en receptores sensibles ubicados",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 11.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-11-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100039691"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1303 SMA 2022 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-08-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800053527"
+      },
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N°1165 SMA 2023 acredita pago de multa",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2023-07-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700062469"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PARQUE EOLICO RENAICO",
+    "id_sma": "8180",
+    "categoria": "Energía",
+    "subcategoria": "Parque eólico",
+    "lat": -37.726363,
+    "lon": -72.577364,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8180",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 149-2012-IX",
+      "id_seia": "5616201",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Parque Eólico Renaico",
+      "id_seia": "5616201",
+      "estado": "Aprobado",
+      "titular": "Enel Green Power Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5616201&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-076-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "06-08-2018",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1767",
+      "titular": "ENEL GREEN POWER CHILE SA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención con fecha 17 de Julio de 2015, de nivel de presión sonora de 75 dB(A) en el Receptor N° 2, en horario diurno, en condición externa; y la obtención con fecha 18 de Julio de 2015, de nivel de presión sonora de 67 dB(A) en el Receptor N° 8, en horario diurno, en condición externa; ambas mediciones efectuadas en Zona Rural y contenidas en la Tabla N° 8 del Informe SSA código 40265.\nLa obtención con fecha 5 de Noviembre de 2015, de nivel de presión sonora de 68 dB(A) en el Receptor N° 2, en horario diurno, en condición externa; y la obtención con fecha 6 de Noviembre de 2015, de nivel de presión sonora de 69 dB(A) en el Receptor N° 8, en horario diurno, en condición externa; ambas mediciones efectuadas en Zona Rural y contenidas en la Tabla N° 8 del Informe SSA código 43443.\nLa obtención con fecha 1 de Febrero de 2016, de nivel de presión sonora de 65 dB(A) en el Receptor N° 2, en horario diurno, en condición externa; y la obtención con fecha 1 de Febrero de 2016, de nivel de presión sonora de 67 dB(A) en el Receptor N° 8, en horario diurno, en condición externa; ambas mediciones efectuadas en Zona Rural y contenidas en la Tabla N° 8 del Informe SSA código 49169.\nLa obtención, con fecha 1 de diciembre de 2016, de Nivel de Presión Sonora Corregido (NPC) de 49 dB(A) para el Receptor N° 1; 57 dB(A) para el Receptor N° 2; 52 dB(A) para el Receptor N° 3; y 54 dB(A) para el Receptor N° 4; todos receptores sensibles ubicados en zona rural, medidos en condición externa, en horario nocturno.\nLa obtención, con fecha 2 de diciembre de 2016, de Nivel de Presión Sonora Corregido (NPC) de 52 dB(A) para el Receptor N° 4, receptor sensible ubicado en zona rural, medido en condición externa, en horario diurno.\nAsí mismo, detectadas las superaciones, no haber implementado de inmediato medidas adicionales que permitieran minimizar el impacto acústico en el entorno del proyecto o en los receptores y dar cumplimiento a la normativa.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No dar cumplimiento a la metodología comprometida en la RCA en materia de medición de nivel de presión sonora.\nEspecíficamente, sobreestimar el ruido de fondo y no haber realizado la proyección de ruido sin acreditar la condición de menor ruido de fondo, para las mediciones contenidas en los informes de seguimiento ambiental código SSA N°s 40265, 43443, 49169, 49666, 56274, 64355 y 69458; y haber realizado una incorrecta modelación en los informes SSA N°s 40265, 43443, 49169, 49666.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber dado cumplimiento a la frecuencia del monitoreo de ruidos en la fase de construcción del proyecto en el mes de julio de 2016 y durante la fase de operación en el segundo semestre 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Desarrollo de obras de modificación de cauce sin contar con la autorización correspondiente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber acompañado los informes de prospección arqueológica asociados a los sitios Instalación de Faena N°2, Aerogeneradores B1 y E4, Sitio de Acopio N°1, Botaderos 1, 5, 6 y 7, como parte de la nueva inspección arqueológica comprometida en la RCA, asociada a dichos sitios.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber dado cumplimiento a las condiciones y medidas establecidas en la RCA N° 149/2012 en materia de patrimonio cultural, al haber realizado operaciones de salvataje sin autorización, ni haber paralizado las obras asociadas al descubrimiento de las siguientes entidades arqueológicas: a) ID CA17 a CA44 asociadas a las obras las obras TR8a, TR8b y TR8c; b) Ha8, Ha9, Ha10, Ha11, Ha12 y Ha13; c) Ha16, Ha17, Ha18 y Ha19; y d) Ha14, Ha15 y Ha20.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber remitido al CMN antecedentes sobre la destinación definitiva de los hallazgos identificados como HA5 y HA6, descritos en el Informe N° 4 de junio de 2015, asociados a la plataforma del aerogenerador E5.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Haber realizado obras sin haber obtenido la liberación por parte del Consejo de Monumentos Nacionales del sitio arqueológico denominado Aerogenerador F5, ubicado en las coordenadas 5821191 N y 713278 E.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "149/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5616201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber remitido al SSA el Informe de Seguimiento Ambiental de abril de 2015 asociado al patrimonio cultural, código SSA 40101.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber dado cumplimiento a las normas sobre contenido de los informes de seguimiento ambiental códigos SSA 64355 y 69458 y 56274, específicamente no dar cuenta de la georreferenciación de los puntos de medición, ni los puntos donde se realizó la medición de ruido de fondo, sin indicar la fecha de medición ni horarios y no dando cuenta de la descripción de los equipos de medición utilizados. No haber dado cuenta de la evolución en el tiempo de la variable ambiental, cómo ha sido el comportamiento histórico del proyecto y no dando cuenta de la implementación de medidas adicionales en materia de ruido.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-08-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100024618"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2392 SMA 2024 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-12-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700079333"
+      },
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N° 2392 SMA 2024 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-12-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700079333"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Renaico. La más cercana es Lautaro, a 21.3 km. Promedio del último año con norma de referencia: SO₂ 1.52 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Lautaro; NO₂ 20.41 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Lautaro; MP10 51.2 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Lautaro; MP2,5 34.93 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Lautaro.",
+  "estaciones": [
+   {
+    "nombre": "Lautaro",
+    "propietario": "CMPC PULP SpA",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 21.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/870",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.52,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.41,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-02",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.58,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.52,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 51.2,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-04-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 34.93,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 77
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 181 derechos de agua concedidos en Renaico, por 12.202,1 l/s en total (superficial y corriente: 11.569,3 l/s, subterránea: 417,8 l/s, superficial: 215,0 l/s). Quienes más tienen: Cmpc Pulp Spa. (3.300,0 l/s); Compañia Manufactura De Papeles Y Cartones S.A (1.800,0 l/s); Fisco De Chile (1.666,7 l/s). Por uso: riego 1.557,8 l/s; bebida/uso domestico/saneamiento 82,8 l/s.",
+  "agua": {
+   "derechos": 181,
+   "caudal_total_l_s": 12202.09,
+   "por_tipo_l_s": {
+    "Consuntivo": 8602.09,
+    "No Consuntivo": 3600.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 11569.31,
+    "Subterranea": 417.78,
+    "Superficial": 215.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 10560.71,
+    "Riego": 1557.79,
+    "Bebida/Uso Domestico/Saneamiento": 82.79,
+    "Otros Usos": 0.8
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CMPC PULP SPA.",
+     "caudal_l_s": 3300.0
+    },
+    {
+     "titular": "COMPAÑIA MANUFACTURA DE PAPELES Y CARTONES S.A",
+     "caudal_l_s": 1800.0
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 1666.67
+    },
+    {
+     "titular": "CIA. MANUFACTURERA DE PAPELES Y CARTONES S.A.",
+     "caudal_l_s": 1666.67
+    },
+    {
+     "titular": "OLIVIA DEL CARMEN FAUNDEZ ESPINOZA",
+     "caudal_l_s": 501.82
+    },
+    {
+     "titular": "AGRICOLA SAN CLEMENTE LIMITADA",
+     "caudal_l_s": 399.18
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA PARANT SPA",
+     "caudal_l_s": 338.0
+    },
+    {
+     "titular": "SOCIEDAD INVERSIONES AGRICOLAS BUENOS AIRES S.A.",
+     "caudal_l_s": 300.0
+    }
+   ],
+   "sin_caudal_convertible": 4,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

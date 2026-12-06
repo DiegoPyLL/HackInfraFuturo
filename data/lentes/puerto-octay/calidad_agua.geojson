@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "puerto-octay",
+  "caja": [
+   -72.9965,
+   -41.1169,
+   -72.4985,
+   -40.7929
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.57388643,
+     -40.80664908
+    ]
+   },
+   "properties": {
+    "id": "dga:10340004",
+    "red": "DGA",
+    "cod_bna": "10340004",
+    "nombre": "Lago Rupanco En Sector Desague",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Octay",
+    "vigente": true,
+    "desde": "2012-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.80664908,
+    "lon": -72.57388643,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68435854,
+     -40.93595126
+    ]
+   },
+   "properties": {
+    "id": "dga:10343001",
+    "red": "DGA",
+    "cod_bna": "10343001",
+    "nombre": "Rio Coihueco Antes Junta Pichicope",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Octay",
+    "vigente": true,
+    "desde": "1909-08-01",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.93595126,
+    "lon": -72.68435854,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.98945933,
+     -40.81444472
+    ]
+   },
+   "properties": {
+    "id": "dga:10344008",
+    "red": "DGA",
+    "cod_bna": "10344008",
+    "nombre": "Apr Chan-Chan",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Negro",
+    "vigente": true,
+    "desde": "2020-08-26",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.81444472,
+    "lon": -72.98945933,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66243606,
+     -41.09757453
+    ]
+   },
+   "properties": {
+    "id": "dga:10410011",
+    "red": "DGA",
+    "cod_bna": "10410011",
+    "nombre": "Lago Llanquihue En Z Max",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Octay",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.09757453,
+    "lon": -72.66243606,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.85087399,
+     -41.01710843
+    ]
+   },
+   "properties": {
+    "id": "dga:10410012",
+    "red": "DGA",
+    "cod_bna": "10410012",
+    "nombre": "Lago Llanquihue En Puerto Octay 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Octay",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.01710843,
+    "lon": -72.85087399,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.87037527,
+     -40.98542236
+    ]
+   },
+   "properties": {
+    "id": "dga:10410017",
+    "red": "DGA",
+    "cod_bna": "10410017",
+    "nombre": "Lago Llanquihue Puerto Octay 2 Litoral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Octay",
+    "vigente": true,
+    "desde": "2018-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -40.98542236,
+    "lon": -72.87037527,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

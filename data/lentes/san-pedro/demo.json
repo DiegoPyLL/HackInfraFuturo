@@ -1,0 +1,618 @@
+[
+ {
+  "pregunta": "Vivo en San Pedro. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "San Pedro tiene 11.108 habitantes (Censo 2024). En San Pedro el SEIA registra 213 proyectos desde 1993: 124 aprobados y 4 en calificación hoy. En los últimos 5 años se aprobaron 7. Lo que viene (en calificación): Parque Híbrido Eólico, Solar y Almacenamiento de Energía Las Quintas (PHLQ) (PLAN 8 Energía Infinita Ltda, EIA, US$ 200 millones); Reforzamiento y Optimización Tecnológica al Sistema de Tratamiento del Efluente para Planteles de Cerdos Longovilo (Agrícola Super Limitada, DIA, US$ 9 millones); Actualización y ampliación Plantel aves de postura San Ramiro (Sociedad Agrícola Lomas Altas, DIA, US$ 2 millones); Regularización Tranques Fundo El Remanso (Sociedad Agrícola El Remanso Limitada, DIA, US$ 2 millones).",
+  "en_calificacion": [
+   {
+    "id": "2168724535",
+    "nombre": "Parque Híbrido Eólico, Solar y Almacenamiento de Energía Las Quintas (PHLQ)",
+    "titular": "PLAN 8 Energía Infinita Ltda",
+    "presentacion": "EIA",
+    "inversion_mmusd": 200.0,
+    "fecha_presentacion": "20/07/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168724535&modo=ficha"
+   },
+   {
+    "id": "2168593884",
+    "nombre": "Reforzamiento y Optimización Tecnológica al Sistema de Tratamiento del Efluente para Planteles de Cerdos Longovilo",
+    "titular": "Agrícola Super Limitada",
+    "presentacion": "DIA",
+    "inversion_mmusd": 8.8187,
+    "fecha_presentacion": "16/06/2026",
+    "tipologia_descripcion": "Traten un caudal de efluentes líquidos igual o superior a ciento sesenta metros cúbicos día (160 m3/día)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168593884&modo=ficha"
+   },
+   {
+    "id": "2169226736",
+    "nombre": "Actualización y ampliación Plantel aves de postura San Ramiro",
+    "titular": "Sociedad Agrícola Lomas Altas",
+    "presentacion": "DIA",
+    "inversion_mmusd": 2.5,
+    "fecha_presentacion": "27/08/2026",
+    "tipologia_descripcion": "Sesenta mil (60.000) gallinas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169226736&modo=ficha"
+   },
+   {
+    "id": "2168890655",
+    "nombre": "Regularización Tranques Fundo El Remanso",
+    "titular": "Sociedad Agrícola El Remanso Limitada",
+    "presentacion": "DIA",
+    "inversion_mmusd": 1.77,
+    "fecha_presentacion": "31/07/2026",
+    "tipologia_descripcion": "Presas cuyo muro tenga una altura superior a cinco metros (5 m) y embalses con una capacidad superior a cincuenta mil metros cúbicos (50.000 m3)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168890655&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 7,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 46 instalaciones en San Pedro: 85 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Cerdos Longovilo - Agrosuper (D-103-2022, con un programa de cumplimiento en ejecución); Planta Agroindustrialagroreservas De Chile, Spa (F-030-2024, con un programa de cumplimiento en ejecución). Terminados: 2 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 8 hechos (5 graves y 3 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Cerdos Longovilo - Agrosuper (D-103-2022, grave, incumple la RCA 410/1998): «Operar un sistema de tratamiento de Riles distinto del autorizado, por medio de las siguientes instalaciones y procesos».\n• Aves Tancor - Agricola Ariztia Ltda. (F-014-2016, grave, incumple la RCA 198/2007): «Incumplimiento de las medidas asociadas a emisiones atmosféricas, consistentes en».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "AVES TANCOR - AGRICOLA ARIZTIA LTDA.",
+    "id_sma": "3565",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de aves",
+    "lat": -33.788166,
+    "lon": -71.550584,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3565",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 198-2007-XIII",
+      "id_seia": "1122161",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1122161"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Plantel de Aves Tancor",
+      "id_seia": "1122161",
+      "estado": "Aprobado",
+      "titular": "Agricola Ariztia Ltda",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1122161&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-014-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "24-02-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1358",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de las medidas asociadas a emisiones atmosféricas, consistentes en:\n-No haber aplicado supresor de polvo en los caminos interiores del plantel en 2014 y 2015, por lo que al circular por ellos se levantaba material particulado.\n-No haber acreditado la efectividad del producto supresor de polvo, a través del correspondiente monitoreo, mediante un Programa de Verificación, con el objeto de haber podido determinar el comportamiento del producto a lo largo de un año.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "198/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1122161"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Efectuar un mal manejo de la mortandad, manteniendo las tapas de las fosas de aves muertas en mal estado y disponiendo de aves muertas a la intemperie, exponiéndolas a la acción de vectores sanitarios",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "198/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1122161"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No haber presentado el Plan de Manejo Forestal para la superficie de 16, 3 hectáreas restante al plan de manejo ya aprobado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "198/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1122161"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Presentar un porcentaje de prendimiento de un 26% y de un 22% de la reforestación comprometida, en los sectores Parcela 2 y Parcela 5, respectivamente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "198/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1122161"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-02-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012030"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 09 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-01-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700027533"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 09 de 2019",
+       "tipo": "Otros",
+       "fecha": "2019-01-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200028339"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CERDOS LONGOVILO - AGROSUPER",
+    "id_sma": "4496",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -33.907761,
+    "lon": -71.394288,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/4496",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 248-1998-XIII",
+      "id_seia": "826",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=826"
+     },
+     {
+      "descripcion": "RCA 410-1998-XIII",
+      "id_seia": "1729",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1729"
+     },
+     {
+      "descripcion": "RCA 13-2003-XIII",
+      "id_seia": "5343",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5343"
+     },
+     {
+      "descripcion": "RCA 178-2011-XIII",
+      "id_seia": "4758289",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4758289"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Ampliación Fábrica de Alimentos Nº2",
+      "id_seia": "826",
+      "estado": "Aprobado",
+      "titular": "Agrícola Super Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=826&modo=ficha"
+     },
+     {
+      "nombre": "Grupo Nº22 Sector Longovilo",
+      "id_seia": "1729",
+      "estado": "Aprobado",
+      "titular": "Agrícola Super Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1729&modo=ficha"
+     },
+     {
+      "nombre": "Planta de Alimentos Longovilo III etapa",
+      "id_seia": "5343",
+      "estado": "Aprobado",
+      "titular": "Agrícola Super Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5343&modo=ficha"
+     },
+     {
+      "nombre": "Instalación de un Grupo de Generación de Energía Eléctrica en Alimentos Agrosuper Ltda, Planta de Alimentos Longovilo",
+      "id_seia": "4758289",
+      "estado": "Aprobado",
+      "titular": "Agrícola Súper Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4758289&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-103-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "09-06-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2914",
+      "titular": "AGRICOLA SUPER LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Operar un sistema de tratamiento de Riles distinto del autorizado, por medio de las siguientes instalaciones y procesos:\na) Laguna facultativa de 50.000 m3.\nb) Acumulación de Riles post-tratamiento en una laguna no autorizada para ello.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "410/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1729"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No realizar el control de efluente del sistema de tratamiento de Riles, para todos los parámetros de la NCh 1333.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "410/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1729"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-06-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100052253"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Seguimiento carta certificado interesado Res. Ex. N°12",
+       "tipo": "Otros",
+       "fecha": "2026-06-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200096426"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA AGROINDUSTRIALAGRORESERVAS DE CHILE, SPA",
+    "id_sma": "13525",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -33.9418535784874,
+    "lon": -71.3937006813079,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13525",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 368-2015-XIII",
+      "id_seia": "2129895745",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129895745"
+     },
+     {
+      "descripcion": "RCA 202213001350-2022-XIII",
+      "id_seia": "2148725281",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2148725281"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Aceite de Oliva Agroreservas de Chile",
+      "id_seia": "2129895745",
+      "estado": "Aprobado",
+      "titular": "Agroreservas de Chile SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129895745&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Planta de aceite de oliva AgroReservas de Chile",
+      "id_seia": "2148725281",
+      "estado": "Aprobado",
+      "titular": "Agroreservas de Chile SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2148725281&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-030-2024",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "14-08-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3777",
+      "titular": "AGRORESERVAS DE CHILE SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Haber superado el límite máximo de emisión de MP respecto de la caldera del establecimiento, en el muestreo isocinético de fecha 10 de junio de 2022.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "31/2016",
+          "link": "http://bcn.cl/22tx3"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-08-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100073825"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Aprueba PDC Agroreservas",
+       "tipo": "PDC Aprobación",
+       "fecha": "2026-10-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060300099160"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA EXTRACCIÓN DE ÁRIDOS",
+    "id_sma": "13912",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -33.7873779431112,
+    "lon": -71.4582073690689,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13912",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-093-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "17-10-2018",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1798",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 22 de septiembre de 2016, de nivel de presión sonora de 61 dB(A), en horario diurno, condición externa, medido en receptor sensible, ubicado en Zona Rural, conforme a lo indicado en Tabla 2 de la Formulación de Cargos",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-10-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100025794"
+      },
+      "resolucion": {
+       "nombre": "Resolución de ejecución satisfactoria PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-03-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700050885"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución de ejecución satisfactoria PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-03-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700050885"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en San Pedro. La más cercana es Talagante, a 54.2 km. Promedio del último año con norma de referencia: MP10 44.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Talagante; MP2,5 19.26 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Talagante. Con lo que viene (4 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Talagante",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 54.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D28",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2019-12-31",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 2.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 15.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-27",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 9.85,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2019-09-20",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 0.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2020-01-23",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 16.87,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 25.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.26,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 933 derechos de agua concedidos en San Pedro, por 208.340.246,2 l/s en total (superficial y corriente: 208.333.782,1 l/s, subterránea: 6.214,1 l/s, superficial: 250,0 l/s). Quienes más tienen: Viña Ventisquero Limitada (208.333.700,9 l/s); Agroreservas De Chile Spa (1.049,2 l/s); Agricola Super Limitada (486,3 l/s). Por uso: riego 2.553,3 l/s; bebida/uso domestico/saneamiento 99,7 l/s; para observacion y analisis 3,5 l/s.",
+  "agua": {
+   "derechos": 933,
+   "caudal_total_l_s": 208340246.21,
+   "por_tipo_l_s": {
+    "Consuntivo": 208340246.21
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 208333782.06,
+    "Subterranea": 6214.15,
+    "Superficial": 250.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 208335952.46,
+    "Riego": 2553.32,
+    "Otros Usos": 1637.23,
+    "Bebida/Uso Domestico/Saneamiento": 99.7,
+    "Para Observacion y Analisis": 3.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "VIÑA VENTISQUERO LIMITADA",
+     "caudal_l_s": 208333700.91
+    },
+    {
+     "titular": "AGRORESERVAS DE CHILE SPA",
+     "caudal_l_s": 1049.23
+    },
+    {
+     "titular": "AGRICOLA SUPER LIMITADA",
+     "caudal_l_s": 486.3
+    },
+    {
+     "titular": "AGRICOLA  FORESTAL E INVERSORA SANTA BEATRIZ LTDA.",
+     "caudal_l_s": 286.8
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA  EL PORVENIR S.A.",
+     "caudal_l_s": 260.0
+    },
+    {
+     "titular": "AGRICOLA EL VOLCAN S.A.",
+     "caudal_l_s": 243.1
+    },
+    {
+     "titular": "AGRICOLA LAS ARAÑAS LIMITADA",
+     "caudal_l_s": 240.0
+    },
+    {
+     "titular": "TERRASUR AGRO SPA.",
+     "caudal_l_s": 212.5
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

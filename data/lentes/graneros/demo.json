@@ -1,0 +1,878 @@
+[
+ {
+  "pregunta": "Vivo en Graneros. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Graneros tiene 35.938 habitantes (Censo 2024). En Graneros el SEIA registra 264 proyectos desde 1993: 115 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 5. Lo que viene (en calificación): Proyecto Inmobiliario D.S. N°19 Graneros Lote 2A (Inmobiliaria PY S.A., DIA, US$ 19 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2170114699",
+    "nombre": "Proyecto Inmobiliario D.S. N°19 Graneros Lote 2A",
+    "titular": "Inmobiliaria PY S.A.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 18.6516,
+    "fecha_presentacion": "20/11/2026",
+    "tipologia_descripcion": "Que se emplacen en una superficie igual o superior a siete hectáreas (7 ha) o consulten la construcción de trescientas (300) o más viviendas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2170114699&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 5,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 27 instalaciones en Graneros: 201 fiscalizaciones y 10 procedimientos sancionatorios en 8 instalaciones. Abiertos hoy: Geoservice Ltda. (Graneros) (F-062-2025, en curso); Comercial Rio Blanco (Planta Graneros) (F-022-2024, con un programa de cumplimiento en ejecución); Faenagro - Graneros (F-056-2025, en curso). Terminados: 6 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 267,8 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 17 hechos (2 graves y 15 leves). Los casos más graves:\n• Proyectos Ogmsociedad Nunhems (A-006-2015, grave): «Construcción de una Planta de Lavado y Secado de Semillas, entre cuyas instalaciones y procesos considera la operación una planta de tratamiento de residuos industriales líquidos a fin de tratar aquellos efluentes generados por la planta de proceso productivo, y la posterior disposición de los efluentes tratados en…».\n• Planta Procesadora De Semillas Tuniche (A-003-2016, grave): «Ejecución de un proyecto agroindustrial, que cuenta con una capacidad instalada de 33.655 KVA (sin considerar capacidades de generadores eléctricos), sin contar con una Resolución de Calificación Ambiental favorable que la autorice».\nLos otros 8 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PROYECTOS OGMSOCIEDAD NUNHEMS",
+    "id_sma": "13321",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.0632130780969,
+    "lon": -70.6963415443897,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13321",
+    "multa_total_uta": 189.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 265-2015-VI",
+      "id_seia": "2130683653",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130683653"
+     },
+     {
+      "descripcion": "RCA 266-2015-VI",
+      "id_seia": "2130782615",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130782615"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "PLANTA DE LAVADO Y SECADO DE SEMILLAS NUNHEMS  CHILE S. A.",
+      "id_seia": "2130683653",
+      "estado": "Aprobado",
+      "titular": "Nunhems Chile SpA.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130683653&modo=ficha"
+     },
+     {
+      "nombre": "Declaración de Impacto Ambiental \"Proyecto de Investigación y Desarrollo de Semillas (R&D) NUNHEMS CHILE S.A.",
+      "id_seia": "2130782615",
+      "estado": "Aprobado",
+      "titular": "Nunhems Chile SpA.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130782615&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "A-006-2015",
+      "tipo": "Autodenuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "23-09-2015",
+      "pdc": "Sí",
+      "multa_uta": 189.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1270",
+      "titular": "NUNHEMS CHILE S A",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Construcción de una Planta de Lavado y Secado de Semillas, entre cuyas instalaciones y procesos considera la operación una planta de tratamiento de residuos industriales líquidos a fin de tratar aquellos efluentes generados por la planta de proceso productivo, y la posterior disposición de los efluentes tratados en suelo dentro del área de emplazamiento del proyecto, sin contar con una Resolución de Calificación Ambiental favorable previa que la autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-09-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010307"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 294 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-03-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700022405"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Autodenuncia",
+       "tipo": "Resolución Final Autodenuncia",
+       "fecha": "2018-06-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063700023902"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "DISCOTHEQUE MOKA",
+    "id_sma": "13961",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -34.067449577393454,
+    "lon": -70.73169708251953,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13961",
+    "multa_total_uta": 40.4,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-028-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "23-05-2017",
+      "pdc": "No",
+      "multa_uta": 33.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1552",
+      "titular": "Inversiones Los Lirios Limitada",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 29 de enero de 2017, en tres ocasiones distintas, de un Nivel de Presión Sonora Corregido (NPC) de 59 dB(A), en horario nocturno, medido en dos receptores sensibles, ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 33.2
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-05-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100017320"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-03-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800022357"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación resolución sancionatoria tercero 2",
+       "tipo": "Otros",
+       "fecha": "2018-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200024051"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-037-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "08-02-2021",
+      "pdc": "No",
+      "multa_uta": 7.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2474",
+      "titular": "Inversiones Los Lirios Limitada",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 10 de marzo de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 59 dB(A) y 68 dB(A),mediciones efectuadas en horario nocturno, en condición interna, con ventana cerrada, en receptores sensibles ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 7.2
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041427"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°2438 SMA 2021",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-11-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800050364"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N° 2440/2025",
+       "tipo": "Notificación Resolución Reposición",
+       "fecha": "2026-01-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063600090294"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ESTADIO COVIGRA",
+    "id_sma": "17010",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -34.070826,
+    "lon": -70.722218,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17010",
+    "multa_total_uta": 16.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-179-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "31-12-2020",
+      "pdc": "No",
+      "multa_uta": 16.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2408",
+      "titular": "ILUSTRE MUNICIPALIDAD DE GRANEROS",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de enero de 2019, de Niveles de Presión Sonora Corregidos (NPC) de 68 dB(A), 74 dB(A) y 73 dB(A), respectivamente, todas las mediciones efectuadas en horario nocturno, en condición externa, en receptores sensibles ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 16.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-12-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040608"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2125 de 2021 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800049071"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 2125 de 2021 SMA",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2022-01-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400049834"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PANADERIA TRIGUEÑA",
+    "id_sma": "17755",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -34.0669437,
+    "lon": -70.7324812,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17755",
+    "multa_total_uta": 14.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-020-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "28-01-2021",
+      "pdc": "No",
+      "multa_uta": 14.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2456",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No haber realizado la medición de sus emisiones de MP, mediante una medición anual discreta para su horno tipo chileno a leña.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "15/2013",
+          "link": "http://bcn.cl/1ewvl"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 14.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-01-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041193"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°2348 SMA 2021",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-10-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800048828"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por carta certificada Res. Ex. N° 2002/2026 a titular",
+       "tipo": "Otros",
+       "fecha": "2026-07-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097567"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "GEOSERVICE LTDA. (GRANEROS)",
+    "id_sma": "11352",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.105536,
+    "lon": -70.724396,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11352",
+    "multa_total_uta": 8.4,
+    "fiscalizaciones": 57,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-059-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "16-06-2021",
+      "pdc": "No",
+      "multa_uta": 8.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2588",
+      "titular": "GEOSERVICE LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no reportó los monitoreos de autocontrol de su programa de monitoreo correspondiente al mes de noviembre de 2020; según se detalla en la Tabla N° 1.1 del Anexo Nº 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó en los reportes de autocontrol de su Programa de Monitoreo (Res. Ex. SISS N°2437, de fecha 17 de junio del año 2008, de la SISS), el parámetro Temperatura, durante el mes de junio y julio del año 2019; y el parámetro de Triclorometano el mes de junio del año 2019, según se detalla en la Tabla N°1.2 del Anexo Nº 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó información asociada a los remuestreos del parámetro Sólidos Suspendidos Totales en el mes de julio del año 2019, conforme se detalla en la Tabla N° 1.3 del Anexo Nº 1 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000, para los parámetros:\n- Coliformes Fecales o Termotolerantes en el mes de noviembre del año 2018; y, abril del año 2019 y marzo del año 2020.\n- DBO5: en los meses de agosto del año 2018; marzo del año 2019 y marzo del año 2020.\n- pH: en el mes de abril del año 2019.\n- Sólidos Suspendidos Totales en los meses de agosto del año 2018; y, abril y julio del año 2019 y marzo del año 2020.\n-Triclorometano en los meses de noviembre, diciembre del año 2018; marzo, mayo del año 2019; y, enero del año 2020.\nEstas superaciones se detallan en la Tabla N° 1.4 del Anexo Nº 1 de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 4.0
+       },
+       {
+        "hecho": "El establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo (Res. Ex. SISS N° 2437, de fecha 17 de junio del año 2008), en los meses de julio del año 2018; y, febrero y marzo del año 2020; según se detalla en la Tabla N° 1.5 del Anexo Nº 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.4
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-06-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100044971"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-09-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800054252"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Correo Electrónico Titular RESOL 324.2023",
+       "tipo": "Otros",
+       "fecha": "2023-02-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200062657"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-062-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "14-11-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4359",
+      "titular": "GEOSERVICE LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO: El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000, para los parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.1. del Anexo I de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000:\na) Coliformes Fecales o Termotolerantes: en octubre de 2024).\nb) DBO5: en diciembre 2024.\nc) Sólidos Suspendidos Totales: en diciembre de 2024.\nd) Triclorometano: en diciembre de 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LÍMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO: El establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo, RPM SISS N°2437/2008, en los meses de febrero y diciembre del año 2024, según se detalla en la Tabla N° 1.2 del Anexo I de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100093924"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PdC Refundido Geoservice",
+       "tipo": "Otros",
+       "fecha": "2026-06-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200095256"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "COMERCIAL RIO BLANCO (PLANTA GRANEROS)",
+    "id_sma": "11341",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.087015,
+    "lon": -70.717301,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11341",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 57,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-022-2024",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "05-08-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3767",
+      "titular": "COMERCIAL RIO BLANCO SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU\nPROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo N° 447/2016correspondiente al período diciembre de 2022.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los siguientes parámetros de su Programa de Monitoreo N° 447/2016 durante el periodo enero de 2023:\na) fósforo,\nb) nitrógeno total,\nc) poder espumógeno; y\nd) sólidos suspendidos totales.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido\nen su Programa de Monitoreo N° 447/2016, en los períodos diciembre de\n2021 y febrero de 2022.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N° 1 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-08-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100073468"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 3 Titular",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2026-04-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000094033"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "FAENAGRO - GRANEROS",
+    "id_sma": "2299",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Matadero / frigorífico",
+    "lat": -34.073968,
+    "lon": -70.727329,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2299",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 57,
+    "rca": [
+     {
+      "descripcion": "RCA -2001-VI",
+      "id_seia": "3540",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3540"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Tratamiento de Riles Faenagro Ltda.",
+      "id_seia": "3540",
+      "estado": "Aprobado",
+      "titular": "Sociedad González Mañes y Cía. Ltda",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3540&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-056-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "07-11-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4343",
+      "titular": "SOCIEDAD GONZALEZ MAÑEZ Y CIA LTDA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000, respecto de los parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.1 del Anexo I de la Formulación de Cargos; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000:\na) DBO5: en mayo y julio de 2024 2024.\nb) Fósforo: en mayo y julio de 2024 2024.\nc) Nitrógeno Total Kjeldahl: en mayo y julio de 2024 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100088523"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "PDC Refundido F 056 2025",
+       "tipo": "PDC Refundido",
+       "fecha": "2026-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300095278"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA PROCESADORA DE SEMILLAS TUNICHE",
+    "id_sma": "13279",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.0983933751872,
+    "lon": -70.77880523281249,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13279",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 15,
+    "rca": [
+     {
+      "descripcion": "RCA 3-2018-VI",
+      "id_seia": "2132230974",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132230974"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Procesamiento de Semillas Tuniche Limitada",
+      "id_seia": "2132230974",
+      "estado": "Aprobado",
+      "titular": "Semillas Tuniche Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2132230974&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "A-003-2016",
+      "tipo": "Autodenuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "27-09-2016",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1431",
+      "titular": "Semillas Tuniche Limitada",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto agroindustrial, que cuenta con una capacidad instalada de 33.655 KVA (sin considerar capacidades de generadores eléctricos), sin contar con una Resolución de Calificación Ambiental favorable que la autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Primera Autodenuncia con PDC Cumplido",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-09-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100014278"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1734 SMA 2020 Tuniche",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-08-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800038879"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res. Ex. 1734",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2020-09-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500039518"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Graneros. La más cercana es Rancagua II, a 8.6 km. Promedio del último año con norma de referencia: MP10 47.35 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Rancagua II; MP2,5 20.81 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Rancagua II. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Rancagua II",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 8.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/615",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-06-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 47.35,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-06-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.81,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 33
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 119 derechos de agua concedidos en Graneros, por 2.751,9 l/s en total (subterránea: 2.528,2 l/s, superficial y corriente: 223,7 l/s). Quienes más tienen: Essbio S.A. (314,0 l/s); Miguel Vial Y Compañia Limitada (245,8 l/s); Agricola Prima Limitada (98,0 l/s). Por uso: riego 1.863,1 l/s; bebida/uso domestico/saneamiento 263,6 l/s; uso industrial 41,0 l/s.",
+  "agua": {
+   "derechos": 119,
+   "caudal_total_l_s": 2751.89,
+   "por_tipo_l_s": {
+    "Consuntivo": 2751.89
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 2528.17,
+    "Superficial y Corriente": 223.72
+   },
+   "por_uso_l_s": {
+    "Riego": 1863.14,
+    "sin informar": 534.14,
+    "Bebida/Uso Domestico/Saneamiento": 263.6,
+    "Otros Usos": 50.0,
+    "Uso Industrial": 41.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 314.0
+    },
+    {
+     "titular": "MIGUEL VIAL Y COMPAÑIA LIMITADA",
+     "caudal_l_s": 245.82
+    },
+    {
+     "titular": "AGRICOLA PRIMA LIMITADA",
+     "caudal_l_s": 98.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA KAULEN WESTERMEYER LIMITADA",
+     "caudal_l_s": 98.0
+    },
+    {
+     "titular": "AGROBOSQUES SAN ISIDRO S.A.",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "EL CERRILLO DE APALTA LIMITADA",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "MARIA DEL RIO FERNANDEZ",
+     "caudal_l_s": 79.0
+    },
+    {
+     "titular": "SYNGENTA S.A.",
+     "caudal_l_s": 74.1
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

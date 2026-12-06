@@ -1,0 +1,935 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "san-pedro",
+  "caja": [
+   -72.05,
+   -34.0656,
+   -70.95,
+   -33.7374
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 30,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26301638,
+     -33.73764188
+    ]
+   },
+   "properties": {
+    "id": "dga:05740010",
+    "red": "DGA",
+    "cod_bna": "05740010",
+    "nombre": "Rio Maipo Despues De Junta E.Cholqui",
+    "medio": "cauce de agua superficial",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2016-12-12",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.73764188,
+    "lon": -71.26301638,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.13483745,
+     -33.77608327
+    ]
+   },
+   "properties": {
+    "id": "dga:05740012",
+    "red": "DGA",
+    "cod_bna": "05740012",
+    "nombre": "Apr Cholqui Manantiales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.77608327,
+    "lon": -71.13483745,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32595244,
+     -33.74748085
+    ]
+   },
+   "properties": {
+    "id": "dga:05740013",
+    "red": "DGA",
+    "cod_bna": "05740013",
+    "nombre": "Apr Codigua El Esfuerzo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.74748085,
+    "lon": -71.32595244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0790134,
+     -33.77024699
+    ]
+   },
+   "properties": {
+    "id": "dga:05740015",
+    "red": "DGA",
+    "cod_bna": "05740015",
+    "nombre": "Apr La Viluma",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.77024699,
+    "lon": -71.0790134,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24734634,
+     -33.79635572
+    ]
+   },
+   "properties": {
+    "id": "dga:05746008",
+    "red": "DGA",
+    "cod_bna": "05746008",
+    "nombre": "Apr Rumay-Campo Lindo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.79635572,
+    "lon": -71.24734634,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23346461,
+     -33.78913318
+    ]
+   },
+   "properties": {
+    "id": "dga:05747008",
+    "red": "DGA",
+    "cod_bna": "05747008",
+    "nombre": "Apr Culipran",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.78913318,
+    "lon": -71.23346461,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27040362,
+     -33.7885849
+    ]
+   },
+   "properties": {
+    "id": "dga:05747009",
+    "red": "DGA",
+    "cod_bna": "05747009",
+    "nombre": "Apr Las Lomas De Culipran",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.7885849,
+    "lon": -71.27040362,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.29983837,
+     -33.79858871
+    ]
+   },
+   "properties": {
+    "id": "dga:05747010",
+    "red": "DGA",
+    "cod_bna": "05747010",
+    "nombre": "Apr Los Maitenes De Ulmen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.79858871,
+    "lon": -71.29983837,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27178537,
+     -33.82941312
+    ]
+   },
+   "properties": {
+    "id": "dga:05747011",
+    "red": "DGA",
+    "cod_bna": "05747011",
+    "nombre": "Apr Popeta",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.82941312,
+    "lon": -71.27178537,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27955836,
+     -33.76608215
+    ]
+   },
+   "properties": {
+    "id": "dga:05747012",
+    "red": "DGA",
+    "cod_bna": "05747012",
+    "nombre": "Apr San Manuel",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.76608215,
+    "lon": -71.27955836,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.35347002,
+     -33.77136631
+    ]
+   },
+   "properties": {
+    "id": "dga:05747013",
+    "red": "DGA",
+    "cod_bna": "05747013",
+    "nombre": "Apr San Valentin-La Union",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.77136631,
+    "lon": -71.35347002,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.53048814,
+     -33.76756426
+    ]
+   },
+   "properties": {
+    "id": "dga:05748001",
+    "red": "DGA",
+    "cod_bna": "05748001",
+    "nombre": "Rio Maipo En Cabimbao",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Antonio",
+    "vigente": true,
+    "desde": "1989-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.76756426,
+    "lon": -71.53048814,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.65222772,
+     -33.82052414
+    ]
+   },
+   "properties": {
+    "id": "dga:05800001",
+    "red": "DGA",
+    "cod_bna": "05800001",
+    "nombre": "Estero Yali En Bucalemu (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santo Domingo",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-24",
+    "subcuenca": "Estero Yali",
+    "actualizado": "2022-07-01",
+    "lat": -33.82052414,
+    "lon": -71.65222772,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61986856,
+     -33.76746525
+    ]
+   },
+   "properties": {
+    "id": "dga:05800004",
+    "red": "DGA",
+    "cod_bna": "05800004",
+    "nombre": "Apr El Convento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Santo Domingo",
+    "vigente": true,
+    "desde": "2015-11-16",
+    "hasta": "",
+    "subcuenca": "Estero Yali",
+    "actualizado": "2022-07-01",
+    "lat": -33.76746525,
+    "lon": -71.61986856,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.50791347,
+     -33.91609257
+    ]
+   },
+   "properties": {
+    "id": "dga:05800005",
+    "red": "DGA",
+    "cod_bna": "05800005",
+    "nombre": "Apr El Prado",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Pedro",
+    "vigente": true,
+    "desde": "2015-10-15",
+    "hasta": "",
+    "subcuenca": "Estero Yali",
+    "actualizado": "2022-07-01",
+    "lat": -33.91609257,
+    "lon": -71.50791347,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.47930001,
+     -33.96496991
+    ]
+   },
+   "properties": {
+    "id": "dga:05800006",
+    "red": "DGA",
+    "cod_bna": "05800006",
+    "nombre": "Apr Loica",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Pedro",
+    "vigente": true,
+    "desde": "2015-10-15",
+    "hasta": "",
+    "subcuenca": "Estero Yali",
+    "actualizado": "2022-07-01",
+    "lat": -33.96496991,
+    "lon": -71.47930001,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46540165,
+     -33.91303853
+    ]
+   },
+   "properties": {
+    "id": "dga:05800007",
+    "red": "DGA",
+    "cod_bna": "05800007",
+    "nombre": "Apr San Pedro-El Yali",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Pedro",
+    "vigente": true,
+    "desde": "2015-10-15",
+    "hasta": "",
+    "subcuenca": "Estero Yali",
+    "actualizado": "2022-07-01",
+    "lat": -33.91303853,
+    "lon": -71.46540165,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.99593547,
+     -34.02331019
+    ]
+   },
+   "properties": {
+    "id": "dga:06040002",
+    "red": "DGA",
+    "cod_bna": "06040002",
+    "nombre": "Apr El Asiento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-16",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.02331019,
+    "lon": -70.99593547,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22560058,
+     -34.05841628
+    ]
+   },
+   "properties": {
+    "id": "dga:06041001",
+    "red": "DGA",
+    "cod_bna": "06041001",
+    "nombre": "Estero Alhue Antes Caren (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "1996-02-01",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.05841628,
+    "lon": -71.22560058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06067336,
+     -33.97274926
+    ]
+   },
+   "properties": {
+    "id": "dga:06041006",
+    "red": "DGA",
+    "cod_bna": "06041006",
+    "nombre": "Apr Barrancas E Pichi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-16",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -33.97274926,
+    "lon": -71.06067336,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21714369,
+     -34.03193499
+    ]
+   },
+   "properties": {
+    "id": "dga:06041007",
+    "red": "DGA",
+    "cod_bna": "06041007",
+    "nombre": "Apr La Linea",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-17",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.03193499,
+    "lon": -71.21714369,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23384368,
+     -34.0455898
+    ]
+   },
+   "properties": {
+    "id": "dga:06041008",
+    "red": "DGA",
+    "cod_bna": "06041008",
+    "nombre": "Apr Las Hijuelas De Loncha",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-16",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.0455898,
+    "lon": -71.23384368,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23028277,
+     -34.0622264
+    ]
+   },
+   "properties": {
+    "id": "dga:06042001",
+    "red": "DGA",
+    "cod_bna": "06042001",
+    "nombre": "Estero Caren Antes Alhue (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": false,
+    "desde": "1996-03-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.0622264,
+    "lon": -71.23028277,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25001378,
+     -34.06522064
+    ]
+   },
+   "properties": {
+    "id": "dga:06043001",
+    "red": "DGA",
+    "cod_bna": "06043001",
+    "nombre": "Estero Alhue En Quilamuta",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "1970-01-01",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.06522064,
+    "lon": -71.25001378,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.58832964,
+     -34.03719153
+    ]
+   },
+   "properties": {
+    "id": "dga:06055001",
+    "red": "DGA",
+    "cod_bna": "06055001",
+    "nombre": "Rio Rapel Despues Del Muro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Litueche",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -34.03719153,
+    "lon": -71.58832964,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.6855524,
+     -33.97051128
+    ]
+   },
+   "properties": {
+    "id": "dga:06055002",
+    "red": "DGA",
+    "cod_bna": "06055002",
+    "nombre": "Rio Rapel En Corneche (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Pedro",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -33.97051128,
+    "lon": -71.6855524,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54043303,
+     -34.02561446
+    ]
+   },
+   "properties": {
+    "id": "dga:06055007",
+    "red": "DGA",
+    "cod_bna": "06055007",
+    "nombre": "Apr Quelentaro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Litueche",
+    "vigente": true,
+    "desde": "2015-10-29",
+    "hasta": "",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -34.02561446,
+    "lon": -71.54043303,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.75230269,
+     -33.94029555
+    ]
+   },
+   "properties": {
+    "id": "dga:06056001",
+    "red": "DGA",
+    "cod_bna": "06056001",
+    "nombre": "Rio Rapel En Rapel",
+    "medio": "cauce de agua superficial",
+    "comuna": "Navidad",
+    "vigente": false,
+    "desde": "1973-02-01",
+    "hasta": "1966-08-01",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -33.94029555,
+    "lon": -71.75230269,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.80745394,
+     -33.90733489
+    ]
+   },
+   "properties": {
+    "id": "dga:06056002",
+    "red": "DGA",
+    "cod_bna": "06056002",
+    "nombre": "Rio Rapel En Navidad (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santo Domingo",
+    "vigente": true,
+    "desde": "1997-03-01",
+    "hasta": "",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -33.90733489,
+    "lon": -71.80745394,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84987054,
+     -33.99914001
+    ]
+   },
+   "properties": {
+    "id": "dga:06100000",
+    "red": "DGA",
+    "cod_bna": "06100000",
+    "nombre": "Apr Pupuya",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Navidad",
+    "vigente": true,
+    "desde": "2015-10-29",
+    "hasta": "",
+    "subcuenca": "Costeras entre Rio Rapel Y Estero Topocalma",
+    "actualizado": "2022-07-01",
+    "lat": -33.99914001,
+    "lon": -71.84987054,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

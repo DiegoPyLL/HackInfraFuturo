@@ -1,0 +1,132 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Torres del Paine",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.086575,
+     -50.817536
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Lago Dickson (T.F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Torres del Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.333778,
+     -51.604325
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Dorotea (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Natales",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.457021,
+     -50.941404
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cerro Guido (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Torres del Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.345809,
+     -51.259341
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Torres Del Paine (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Torres del Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.50726,
+     -51.7261
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Bories 480, Puerto Natales",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Bories 480, Puerto Natales",
+    "unidades": [
+     "Brigada de Investigación Criminal Puerto Natales",
+     "Departamento de Extranjería Y Policía Internacional Puerto Natales"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

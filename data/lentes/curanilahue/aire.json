@@ -1,0 +1,212 @@
+{
+ "comuna": "Curanilahue",
+ "region_sinca": "VIII",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Balneario Curanilahue",
+   "en_comuna": true,
+   "key": "832",
+   "propietario": "Sub Secretaría del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -37.485123,
+   "lon_utm": -73.331608,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/189",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2009-08-14",
+     "ultimo_dato": "2013-10-14",
+     "registros": {
+      "no validado": 456
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 66,
+       "promedio": 16.0,
+       "max_diario": 22.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 104,
+       "promedio": 1.52,
+       "max_diario": 3.59,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 111,
+       "promedio": 1.49,
+       "max_diario": 4.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 175,
+       "promedio": 80.35,
+       "max_diario": 499.92,
+       "dias_sobre_norma_diaria": 26,
+       "sobre_norma_anual": true
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2013-01-09",
+     "ultimo_dato": "2015-09-30",
+     "registros": {
+      "preliminar": 450,
+      "validado": 246
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 256,
+       "promedio": 38.73,
+       "max_diario": 165.15,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 194,
+       "promedio": 37.91,
+       "max_diario": 108.49,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 246,
+       "promedio": 56.14,
+       "max_diario": 168.61,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": true
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2016-10-21",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 79,
+      "preliminar": 61,
+      "validado": 3488
+     },
+     "por_anio": {
+      "2016": {
+       "dias": 55,
+       "promedio": 25.0,
+       "max_diario": 58.77,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 353,
+       "promedio": 36.19,
+       "max_diario": 286.36,
+       "dias_sobre_norma_diaria": 64,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 26.17,
+       "max_diario": 164.0,
+       "dias_sobre_norma_diaria": 45,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 358,
+       "promedio": 22.11,
+       "max_diario": 104.0,
+       "dias_sobre_norma_diaria": 28,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 17.55,
+       "max_diario": 192.0,
+       "dias_sobre_norma_diaria": 12,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 20.88,
+       "max_diario": 209.0,
+       "dias_sobre_norma_diaria": 27,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 20.24,
+       "max_diario": 133.0,
+       "dias_sobre_norma_diaria": 26,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 362,
+       "promedio": 20.86,
+       "max_diario": 166.0,
+       "dias_sobre_norma_diaria": 31,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 23.91,
+       "max_diario": 166.0,
+       "dias_sobre_norma_diaria": 47,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 353,
+       "promedio": 21.98,
+       "max_diario": 186.0,
+       "dias_sobre_norma_diaria": 35,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 339,
+       "promedio": 25.23,
+       "max_diario": 158.0,
+       "dias_sobre_norma_diaria": 46,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -37.485123,
+   "lon": -73.331608,
+   "certeza": "✔",
+   "distancia_km": 1.4
+  }
+ ],
+ "estaciones_en_comuna": 1,
+ "parametros_medidos_hoy_en_comuna": [
+  "MP2,5"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "MP10",
+  "SO₂"
+ ]
+}

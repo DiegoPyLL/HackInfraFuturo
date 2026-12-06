@@ -1,0 +1,364 @@
+[
+ {
+  "pregunta": "Vivo en Corral. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Corral tiene 5.501 habitantes (Censo 2024). En Corral el SEIA registra 53 proyectos desde 1993: 24 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 17 instalaciones en Corral: 88 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 355,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 5 hechos (3 graves y 2 leves); 4 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Fuerte Corral 2 (D-067-2017, grave, incumple la RCA 66/2012, multa de 203 UTA por este hecho (355 UTA en total), pagada): «Hallazgo y recolección de elementos arqueológicos indicados en la tabla N°2 de la presente resolución, sin haber notificado al Consejo de Monumentos Nacionales, manteniendo éstos en condiciones inadecuadas y/o no autorizadas, según se constató por un lado en las inspecciones de 6 de abril y 19 de julio de 2017, y por…».\n• Chipiadora Corral (D-054-2015, leve): «La obtención, con fecha 02 de septiembre de 2015, de niveles de presión sonora corregido de: 46, 57 y 58 dBA, todos en horario nocturno, medidos desde tres receptores ubicados en Zona II».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "FUERTE CORRAL 2",
+    "id_sma": "6923",
+    "categoria": "Otras categorías",
+    "subcategoria": "Actividades y/o proyectos en sitios protegidos",
+    "lat": -39.886817,
+    "lon": -73.427845,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6923",
+    "multa_total_uta": 355.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 66-2012-XIV",
+      "id_seia": "5480956",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5480956"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Obras de Protección Costera para el Fuerte Corral y Plaza de Armas Costanera Fuerte Corral y Plaza Armas",
+      "id_seia": "5480956",
+      "estado": "Aprobado",
+      "titular": "SICOMAQ",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5480956&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-067-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "29-08-2017",
+      "pdc": "No",
+      "multa_uta": 355.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1608",
+      "titular": "SOC INGENIERIA CONSTRUCCION Y MAQUINARIA LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No aplicar medidas de resguardo del Monumento Histórico Fuerte San Sebastián de la Cruz, que se expresa en las siguientes acciones u omisiones:\na) Alteración del muro del MH producto de la instalación de los pilotes para la construcción de la pasarela N°1, según se constata, por un lado, en las inspecciones de 6 de abril y 19 de julio, ambos de 2017 y, por otro, según se indicó en el informe de junio de 2017, anexo 3, cargado al sistema de seguimiento SMA por la empresa.\nb) Omisión de remoción de las cuñas TNJC y TEJC, previo al inicio de las obras de excavación y relleno, según se constata en las inspecciones de 6 de abril y 19 de julio de 2017.\nc) No contar con supervisión permanente de arqueólogo, según se constata en la inspección de 6 de abril de 2017.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "66/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5480956"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 113.0
+       },
+       {
+        "hecho": "Hallazgo y recolección de elementos arqueológicos indicados en la tabla N°2 de la presente resolución, sin haber notificado al Consejo de Monumentos Nacionales, manteniendo éstos en condiciones inadecuadas y/o no autorizadas, según se constató por un lado en las inspecciones de 6 de abril y 19 de julio de 2017, y por otro, en los informes cargados por la empresa al sistema de seguimiento SMA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "66/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5480956"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 203.0
+       },
+       {
+        "hecho": "Incumplimiento de medidas de carácter patrimonial, que debían realizarse de manera previa al inicio de la ejecución del proyecto, establecidas en la evaluación ambiental de la RCA N° 66/2012, en particular las siguientes:\na) Traslado del rasgo 4 previo a la construcción del enrocado de la pasarela 2, Tramo 4 del Proyecto.\nb) Recuperación selectiva del Componente 3, según se indicó en el anexo C de la Declaración de Impacto Ambiental.\nc) Excavación estratigráfica en sector de construcción de gradas en Playa La Argolla.\nd) Cubrir con geotextil los restos del Muelle Francés.\ne) Documentación exhaustiva de los rasgos 1, 2, 3, 4, 5 y 6.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "66/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5480956"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 34.0
+       },
+       {
+        "hecho": "Inicio de obras en el MH y ZT sin haber tramitado previamente los PAS sectoriales correspondientes a los artículos 75, 76, 77 del D.S. N°95/2001 MINSEGPRES (actuales 131, 132 y 133 del D.S. N°40/2012 MMA) según se constató, por un lado, en las inspecciones de 6 de abril y 19 de julio, ambas de 2017, y por otro, en los informes cargados por la empresa al sistema de seguimiento SMA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "66/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5480956"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.1
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-08-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100018769"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. 1605",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2019-11-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800032655"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación acredita pago de multa",
+       "tipo": "Otros",
+       "fecha": "2020-12-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200042987"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CHIPIADORA CORRAL",
+    "id_sma": "13135",
+    "categoria": "Forestal",
+    "subcategoria": "Planta de astillado",
+    "lat": -39.8765,
+    "lon": -73.4266,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13135",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-054-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "29-09-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1278",
+      "titular": "PORTUARIA CORRAL S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 02 de septiembre de 2015, de niveles de presión sonora corregido de: 46, 57 y 58 dBA, todos en horario nocturno, medidos desde tres receptores ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-09-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010415"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1255 SMA 2023",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-07-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700062884"
+      },
+      "ultimo_documento": {
+       "nombre": "Not RESOL 1255 SMA2023",
+       "tipo": "Otros",
+       "fecha": "2023-07-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200062885"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Corral. La más cercana es Valdivia, a 17.9 km. Promedio del último año con norma de referencia: SO₂ 1.49 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Valdivia; MP10 30.15 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Valdivia; MP2,5 23.41 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Valdivia.",
+  "estaciones": [
+   {
+    "nombre": "Valdivia",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 17.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/E03",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2015-05-16",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.49,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2015-07-16",
+      "hasta": "2020-07-20",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 8.59,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2015-05-16",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.58,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2015-07-22",
+      "hasta": "2017-09-07",
+      "ultimo_anio": "2017",
+      "promedio_ultimo_anio": 7.96,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-17",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 30.15,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-08-09",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.41,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 388 derechos de agua concedidos en Corral, por 90.083,9 l/s en total (superficial y corriente: 90.062,6 l/s, subterránea: 16,0 l/s, superficial y detenida: 4,7 l/s, superficial: 0,6 l/s). Quienes más tienen: Catalan Y Cia Ltda (34.639,2 l/s); Patricio Hector Sandoval Vera (26.381,0 l/s); Bosques S.A. (6.139,5 l/s). Por uso: energia hidroeléctrica 56.545,7 l/s; piscicultura 29.056,8 l/s; riego 2.972,8 l/s.",
+  "agua": {
+   "derechos": 388,
+   "caudal_total_l_s": 90083.86,
+   "por_tipo_l_s": {
+    "No Consuntivo": 86026.83,
+    "Consuntivo": 4057.03
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 90062.6,
+    "Subterranea": 16.0,
+    "Superficial y Detenida": 4.67,
+    "Superficial": 0.58
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 56545.66,
+    "Piscicultura": 29056.83,
+    "Riego": 2972.84,
+    "sin informar": 972.06,
+    "Bebida/Uso Domestico/Saneamiento": 508.52,
+    "Otros Usos": 27.95
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 34639.16
+    },
+    {
+     "titular": "PATRICIO HECTOR SANDOVAL VERA",
+     "caudal_l_s": 26381.0
+    },
+    {
+     "titular": "BOSQUES S.A.",
+     "caudal_l_s": 6139.5
+    },
+    {
+     "titular": "SALMONES AYSEN S.A.",
+     "caudal_l_s": 5927.75
+    },
+    {
+     "titular": "SOCIEDAD DE INVERSIONES CORDILLERA LIMITADA",
+     "caudal_l_s": 3202.08
+    },
+    {
+     "titular": "XIMENA PATRICIA MANZUR SAFFIE Y OTROS",
+     "caudal_l_s": 3060.92
+    },
+    {
+     "titular": "GRANJA MARINA TORNAGALEONES S.A.",
+     "caudal_l_s": 3001.6
+    },
+    {
+     "titular": "EPSILON S.A.",
+     "caudal_l_s": 2205.5
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

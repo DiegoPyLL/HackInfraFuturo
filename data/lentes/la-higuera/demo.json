@@ -1,0 +1,338 @@
+[
+ {
+  "pregunta": "Vivo en La Higuera. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "La Higuera tiene 4.335 habitantes (Censo 2024). En La Higuera el SEIA registra 319 proyectos desde 1993: 131 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 5. Lo que viene (en calificación): Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 5,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 34 instalaciones en La Higuera: 66 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 10 hechos (10 leves); 10 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Central Termica Y Parque Eolico Punta Colorada (F-027-2013, leve, incumple la RCA 111/2007): «A1: La ausencia de impermeabilización en las uniones del hormigón del pretil de contención de los estanques de manejo de combustibles».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CENTRAL TERMICA Y PARQUE EOLICO PUNTA COLORADA",
+    "id_sma": "1281",
+    "categoria": "Energía",
+    "subcategoria": "Central termoeléctrica",
+    "lat": -29.3666398,
+    "lon": -71.0560154,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1281",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 59,
+    "rca": [
+     {
+      "descripcion": "RCA 186-2007-IV",
+      "id_seia": "2253615",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2253615"
+     },
+     {
+      "descripcion": "RCA 303-2008-IV",
+      "id_seia": "2982429",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2982429"
+     },
+     {
+      "descripcion": "RCA 111-2007-IV",
+      "id_seia": "2046726",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Central Termoeléctrica Punta Colorada, IV Región",
+      "id_seia": "2046726",
+      "estado": "Aprobado",
+      "titular": "Compañía Barrick Chile Generación Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2046726&modo=ficha"
+     },
+     {
+      "nombre": "Parque eolico Punta Colorada",
+      "id_seia": "2253615",
+      "estado": "Aprobado",
+      "titular": "Compañía Barrick Chile Generación Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2253615&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Ampliación y Modificación Parque Eólico Punta Colorada",
+      "id_seia": "2982429",
+      "estado": "Aprobado",
+      "titular": "Compañía Barrick Chile Generación Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2982429&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-027-2013",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "22-11-2013",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/67",
+      "titular": "COMPAÑIA BARRICK CHILE GENERACION",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "A1: La ausencia de impermeabilización en las uniones del hormigón del pretil de contención de los estanques de manejo de combustibles.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "A2: La acumulación de residuos metálicos dentro del pretil de contención de los estanques de manejo de combustibles.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "A3: La inexistencia de extintor, señaletica, arena y procedimiento de descarga de combustible.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "A4. La inexistencia de una conexión antiexplosiva en el tablero de distribución en el sector de descarga de combustible.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B1. La rotulación ilegible, incompleta y sin fecha de ingreso de los contenedores a la bodega de RESPEL.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B2: El registro de movimiento de RESPEL se encontraba desactualizado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B3: El almacenamiento de tambores de aceite usado sobre superficie de madera sin impermeabilización y en un lugar que no constituye bodega de RESPEL, especificamente en el sector contiguo al sistema separador de aceites.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B4: La existencia de tubos fluorescentes, los que constituyen RESPEL depositados en el patio de salvataje de sitio de residuos industriales no peligrosos, asimilables a domésticos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "C1. La inexistencia de canal perimetral de desvío de aguas lluvias en el patio de salvataje de sitio de residuos industriales no peligrosos, asimilables a domésticos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "C2: La inexistencia de caminos internos de circulación en el patio de salvataje de sitio de reisiduos industriales no peligrosos, asimilables a domésticos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "111/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2046726"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-11-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100001085"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecucición satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2016-11-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700014938"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex 1079",
+       "tipo": "Otros",
+       "fecha": "2016-11-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200014753"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en La Higuera. La más cercana es La Serena, a 53.1 km. Promedio del último año con norma de referencia: MP2,5 10.49 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en La Serena. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "La Serena",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 53.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/425",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-12-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.49,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 284 derechos de agua concedidos en La Higuera, por 4.219,2 l/s en total (subterránea: 3.755,2 l/s, superficial y corriente: 464,0 l/s). Quienes más tienen: Andes Iron Spa (1.007,0 l/s); Agricola Y Exportadora Tierra Pura Limitada (705,5 l/s); Juan Pablo Pesenti Rojas (322,0 l/s). Por uso: riego 1.546,5 l/s; bebida/uso domestico/saneamiento 101,2 l/s; uso minero 45,1 l/s.",
+  "agua": {
+   "derechos": 284,
+   "caudal_total_l_s": 4219.16,
+   "por_tipo_l_s": {
+    "Consuntivo": 4219.16
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 3755.16,
+    "Superficial y Corriente": 464.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 2430.31,
+    "Riego": 1546.55,
+    "Bebida/Uso Domestico/Saneamiento": 101.2,
+    "Otros Usos": 96.0,
+    "Uso Minero": 45.1
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ANDES IRON SPA",
+     "caudal_l_s": 1007.0
+    },
+    {
+     "titular": "AGRICOLA Y EXPORTADORA TIERRA PURA LIMITADA",
+     "caudal_l_s": 705.5
+    },
+    {
+     "titular": "JUAN PABLO PESENTI ROJAS",
+     "caudal_l_s": 322.0
+    },
+    {
+     "titular": "AGRICOLA SAN AGUSTIN LIMITADA",
+     "caudal_l_s": 290.77
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA SANTA FLORA",
+     "caudal_l_s": 169.4
+    },
+    {
+     "titular": "JOSE IGNACIO MARTINEZ MERY",
+     "caudal_l_s": 145.6
+    },
+    {
+     "titular": "ASESORIAS E INVERSIONES ENSENADA S.A.",
+     "caudal_l_s": 138.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA TRES CRUCES LIMITADA",
+     "caudal_l_s": 115.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,132 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "San Pedro de Atacama",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.441444,
+     -23.825255
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Laco",
+    "tipo_unidad": "Retén",
+    "comuna": "San Pedro de Atacama",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.005556,
+     -23.186023
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Toconao (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "San Pedro de Atacama",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.058373,
+     -22.497451
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Tocorpuri (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "San Pedro de Atacama",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.200506,
+     -22.910611
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría San Pedro Atacama (F)",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "San Pedro de Atacama",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.92857,
+     -22.45897
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Granaderos 2197, Calama",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Granaderos 2197, Calama",
+    "unidades": [
+     "Brigada Antinarcóticos Calama",
+     "Brigada de Investigación Criminal Calama"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

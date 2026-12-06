@@ -1,0 +1,499 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Caldera",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "104100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.322127,
+     -27.373352
+    ]
+   },
+   "properties": {
+    "codigo": "104100",
+    "nombre": "Hospital San José del Carmen (Copiapó)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Los Carrera 1320",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.312004,
+     -27.368832
+    ]
+   },
+   "properties": {
+    "codigo": "200100",
+    "nombre": "SAPU Dr. Bernardo Mellibovsky",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Los Loros",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.335219,
+     -27.383312
+    ]
+   },
+   "properties": {
+    "codigo": "200104",
+    "nombre": "SAPU El Palomar",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Vicuña",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.271001,
+     -27.414011
+    ]
+   },
+   "properties": {
+    "codigo": "200102",
+    "nombre": "SAR Paipote",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Arturo Prat 6930",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.824877,
+     -27.073415
+    ]
+   },
+   "properties": {
+    "codigo": "200103",
+    "nombre": "SAR Rosario Corvalán-Caldera",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Copiapó",
+    "comuna": "Caldera",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200952",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.266738,
+     -27.468757
+    ]
+   },
+   "properties": {
+    "codigo": "200952",
+    "nombre": "SUR Tierra Amarilla",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Lorenzo Jofré",
+    "comuna": "Tierra Amarilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104701",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.80882,
+     -27.07382
+    ]
+   },
+   "properties": {
+    "codigo": "104701",
+    "nombre": "Centro Comunitario de Salud Familiar Orfelia Lavín",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "La Piña",
+    "comuna": "Caldera",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201521",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.329839,
+     -27.369298
+    ]
+   },
+   "properties": {
+    "codigo": "201521",
+    "nombre": "Centro Integral de Salud de la Persona Mayor (CISPEM)",
+    "tipo": "Centro de Salud Público",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "O´Higgins 940",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104305",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.33865,
+     -27.37772
+    ]
+   },
+   "properties": {
+    "codigo": "104305",
+    "nombre": "Centro de Salud Familiar Candelaria Rosario",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Vallenar",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104321",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.31212,
+     -27.36883
+    ]
+   },
+   "properties": {
+    "codigo": "104321",
+    "nombre": "Centro de Salud Familiar Dr. Bernardo Mellibovsky",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Loros",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.26674,
+     -27.46876
+    ]
+   },
+   "properties": {
+    "codigo": "104308",
+    "nombre": "Centro de Salud Familiar Dr. Salvador Allende Gossens",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Lorenzo Jofré",
+    "comuna": "Tierra Amarilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104302",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.34532,
+     -27.36075
+    ]
+   },
+   "properties": {
+    "codigo": "104302",
+    "nombre": "Centro de Salud Familiar Juan Martínez",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Batallón",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104306",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.3158,
+     -27.37562
+    ]
+   },
+   "properties": {
+    "codigo": "104306",
+    "nombre": "Centro de Salud Familiar Manuel Rodríguez",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Luis Flores",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.27118,
+     -27.4142
+    ]
+   },
+   "properties": {
+    "codigo": "104307",
+    "nombre": "Centro de Salud Familiar Paipote",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Delicias",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104303",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.32636,
+     -27.3596
+    ]
+   },
+   "properties": {
+    "codigo": "104303",
+    "nombre": "Centro de Salud Familiar Pedro León Gallo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Flora Normilla 1007",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104301",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.82495,
+     -27.07367
+    ]
+   },
+   "properties": {
+    "codigo": "104301",
+    "nombre": "Centro de Salud Familiar Rosario Corvalán",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Canal de Beagle",
+    "comuna": "Caldera",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.33549,
+     -27.38332
+    ]
+   },
+   "properties": {
+    "codigo": "104304",
+    "nombre": "Centro de Salud Familiar Rosario-Palomar",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chacabuco 671",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.32242,
+     -27.37934
+    ]
+   },
+   "properties": {
+    "codigo": "104300",
+    "nombre": "Centro de Salud Familiar Santa Elvira",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Aromos",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104252",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.335886,
+     -27.365862
+    ]
+   },
+   "properties": {
+    "codigo": "104252",
+    "nombre": "Clínica Dial Vida",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Maratón 425",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104238",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.329926,
+     -27.368912
+    ]
+   },
+   "properties": {
+    "codigo": "104238",
+    "nombre": "Clínica Indire",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "O'Higgins 901",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104249",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.327758,
+     -27.365449
+    ]
+   },
+   "properties": {
+    "codigo": "104249",
+    "nombre": "Clínica RCR de Atacama",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Infante 861",
+    "comuna": "Copiapó",
+    "en_comuna": false
+   }
+  }
+ ]
+}

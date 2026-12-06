@@ -1,0 +1,707 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Quemchi",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "133160",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.4946,
+     -42.46956
+    ]
+   },
+   "properties": {
+    "codigo": "133160",
+    "nombre": "Hospital Comunitario de Achao",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Riquelme 16",
+    "comuna": "Quinchao",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "202211",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.65206,
+     -42.37922
+    ]
+   },
+   "properties": {
+    "codigo": "202211",
+    "nombre": "SAPU Dalcahue",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Ramón Freire 315 315",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200983",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.600279,
+     -42.43967
+    ]
+   },
+   "properties": {
+    "codigo": "200983",
+    "nombre": "SUR Curaco de Vélez",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Gabriela Mistral 6",
+    "comuna": "Curaco de Vélez",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200732",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.478935,
+     -42.145307
+    ]
+   },
+   "properties": {
+    "codigo": "200732",
+    "nombre": "SUR Quemchi",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Johnstone",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133506",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.299654,
+     -42.416416
+    ]
+   },
+   "properties": {
+    "codigo": "133506",
+    "nombre": "Centro Comunitario de Salud Familiar Isla Meulín",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Isla Meulín, Sector San Francisco",
+    "comuna": "Quinchao",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133740",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.127329,
+     -42.299393
+    ]
+   },
+   "properties": {
+    "codigo": "133740",
+    "nombre": "Centro Comunitario de Salud Familiar Metahue",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Isla Butachauques, sector Metahue",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133360",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.60028,
+     -42.43967
+    ]
+   },
+   "properties": {
+    "codigo": "133360",
+    "nombre": "Centro de Salud Familiar Curaco de Vélez",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Gabriela Mistral 6",
+    "comuna": "Curaco de Vélez",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133350",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.65206,
+     -42.37922
+    ]
+   },
+   "properties": {
+    "codigo": "133350",
+    "nombre": "Centro de Salud Familiar Dalcahue",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ramón Freire 315",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133340",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.474504,
+     -42.137291
+    ]
+   },
+   "properties": {
+    "codigo": "133340",
+    "nombre": "Centro de Salud Familiar Quemchi",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Johnstone",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133474",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.4599,
+     -42.32826
+    ]
+   },
+   "properties": {
+    "codigo": "133474",
+    "nombre": "Posta de Salud Rural Calén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Calén",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133512",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.56671,
+     -42.40249
+    ]
+   },
+   "properties": {
+    "codigo": "133512",
+    "nombre": "Posta de Salud Rural Huyar Alto",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huyar Alto",
+    "comuna": "Curaco de Vélez",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133504",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.43407,
+     -42.3883
+    ]
+   },
+   "properties": {
+    "codigo": "133504",
+    "nombre": "Posta de Salud Rural Isla Lin-Lin",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Isla Lin-Lin",
+    "comuna": "Quinchao",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133505",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.45283,
+     -42.432643
+    ]
+   },
+   "properties": {
+    "codigo": "133505",
+    "nombre": "Posta de Salud Rural Isla Llingua",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Isla Llingua",
+    "comuna": "Quinchao",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133507",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.331314,
+     -42.458186
+    ]
+   },
+   "properties": {
+    "codigo": "133507",
+    "nombre": "Posta de Salud Rural Isla Quenac",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Isla Quenac",
+    "comuna": "Quinchao",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133485",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.55729,
+     -41.96799
+    ]
+   },
+   "properties": {
+    "codigo": "133485",
+    "nombre": "Posta de Salud Rural Linao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Linao",
+    "comuna": "Ancud",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133492",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.47273,
+     -42.03023
+    ]
+   },
+   "properties": {
+    "codigo": "133492",
+    "nombre": "Posta de Salud Rural Lliuco (Quemchi)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Lliuco",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133489",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.52349,
+     -41.88341
+    ]
+   },
+   "properties": {
+    "codigo": "133489",
+    "nombre": "Posta de Salud Rural Manao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Manano",
+    "comuna": "Ancud",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133514",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26871,
+     -42.315142
+    ]
+   },
+   "properties": {
+    "codigo": "133514",
+    "nombre": "Posta de Salud Rural Mechuque",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Mechuque",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133495",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.42806,
+     -42.25959
+    ]
+   },
+   "properties": {
+    "codigo": "133495",
+    "nombre": "Posta de Salud Rural Montemar",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Montemar Bajo",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133493",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.389938,
+     -42.126726
+    ]
+   },
+   "properties": {
+    "codigo": "133493",
+    "nombre": "Posta de Salud Rural Morrolobos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Morrolobos",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133513",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.52866,
+     -42.40884
+    ]
+   },
+   "properties": {
+    "codigo": "133513",
+    "nombre": "Posta de Salud Rural Palqui",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Palqui",
+    "comuna": "Curaco de Vélez",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133546",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5208,
+     -42.27252
+    ]
+   },
+   "properties": {
+    "codigo": "133546",
+    "nombre": "Posta de Salud Rural Puchaurán",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Puchaurán",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133473",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5562,
+     -42.31899
+    ]
+   },
+   "properties": {
+    "codigo": "133473",
+    "nombre": "Posta de Salud Rural Quetalco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quetalco",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133497",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.35307,
+     -42.26747
+    ]
+   },
+   "properties": {
+    "codigo": "133497",
+    "nombre": "Posta de Salud Rural Quicaví",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quicaví",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133494",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.39694,
+     -42.16837
+    ]
+   },
+   "properties": {
+    "codigo": "133494",
+    "nombre": "Posta de Salud Rural Quinterquén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quinterquén",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124454",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.10675,
+     -41.90305
+    ]
+   },
+   "properties": {
+    "codigo": "124454",
+    "nombre": "Posta de Salud Rural Tabón",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Tabón",
+    "comuna": "Calbuco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133515",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.13622,
+     -42.38676
+    ]
+   },
+   "properties": {
+    "codigo": "133515",
+    "nombre": "Posta de Salud Rural Tac",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Isla Tac",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133496",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.3866,
+     -42.31577
+    ]
+   },
+   "properties": {
+    "codigo": "133496",
+    "nombre": "Posta de Salud Rural Tenaún",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Tenaún",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133517",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.218194,
+     -42.301222
+    ]
+   },
+   "properties": {
+    "codigo": "133517",
+    "nombre": "Posta de Salud Rural Voigue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Voigue",
+    "comuna": "Quemchi",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "202206",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.002823,
+     -41.511479
+    ]
+   },
+   "properties": {
+    "codigo": "202206",
+    "nombre": "Clínica Chinquihue",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chinquihue Kilometro 9.",
+    "comuna": "Puerto Montt",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

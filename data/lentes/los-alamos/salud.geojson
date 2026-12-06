@@ -1,0 +1,592 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Los Álamos",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "128111",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.385975,
+     -37.782196
+    ]
+   },
+   "properties": {
+    "codigo": "128111",
+    "nombre": "Hospital Intercultural Kallvu Llanka (Cañete)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Ruta P-60-R, Esquina Ruta P-520. Entrada Norte",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128109",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.348238,
+     -37.473676
+    ]
+   },
+   "properties": {
+    "codigo": "128109",
+    "nombre": "Hospital Provincial Dr. Rafael Avaría (Curanilahue)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bernardo O'Higgins 111",
+    "comuna": "Curanilahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.65973,
+     -37.61034
+    ]
+   },
+   "properties": {
+    "codigo": "128110",
+    "nombre": "Hospital de Lebu",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Dr. Octavio Orellana Fuentes 54",
+    "comuna": "Lebu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200172",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.333769,
+     -37.480796
+    ]
+   },
+   "properties": {
+    "codigo": "200172",
+    "nombre": "SAPU Eleuterio Ramírez",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Cuatro",
+    "comuna": "Curanilahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200173",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.461324,
+     -37.625578
+    ]
+   },
+   "properties": {
+    "codigo": "200173",
+    "nombre": "SAR Los Álamos",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Pedro Eyheramendy 600",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201359",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.642175,
+     -37.59832
+    ]
+   },
+   "properties": {
+    "codigo": "201359",
+    "nombre": "SUR LEBU NORTE",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "IGNACIO CARRERA PINTO 1441",
+    "comuna": "Lebu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.348429,
+     -37.473468
+    ]
+   },
+   "properties": {
+    "codigo": "201307",
+    "nombre": "APS 2",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo Ohiggins 111",
+    "comuna": "Curanilahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128426",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.226365,
+     -37.956531
+    ]
+   },
+   "properties": {
+    "codigo": "128426",
+    "nombre": "Centro Comunitario de Salud Familiar Elicura",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Peumos, Sector Calebu",
+    "comuna": "Contulmo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128728",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.41248,
+     -37.61349
+    ]
+   },
+   "properties": {
+    "codigo": "128728",
+    "nombre": "Centro Comunitario de Salud Familiar Los Álamos",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales 823",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128327",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33389,
+     -37.48088
+    ]
+   },
+   "properties": {
+    "codigo": "128327",
+    "nombre": "Centro de Salud Familiar Eleuterio Ramírez",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cuatro",
+    "comuna": "Curanilahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.64476,
+     -37.60216
+    ]
+   },
+   "properties": {
+    "codigo": "128311",
+    "nombre": "Centro de Salud Familiar Lebu Norte",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ignacio Carrera Pinto",
+    "comuna": "Lebu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128328",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46162,
+     -37.62563
+    ]
+   },
+   "properties": {
+    "codigo": "128328",
+    "nombre": "Centro de Salud Familiar Los Álamos",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pedro Eyheramendy 835",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.38982,
+     -37.67028
+    ]
+   },
+   "properties": {
+    "codigo": "128417",
+    "nombre": "Posta de Salud Rural Antihuala",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Antihuala",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128415",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.25892,
+     -37.81283
+    ]
+   },
+   "properties": {
+    "codigo": "128415",
+    "nombre": "Posta de Salud Rural Cayucupil",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Cayucupil",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "129405",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.055413,
+     -37.938568
+    ]
+   },
+   "properties": {
+    "codigo": "129405",
+    "nombre": "Posta de Salud Rural Coyancahuín",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Coyancahuín",
+    "comuna": "Purén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128418",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40366,
+     -37.95894
+    ]
+   },
+   "properties": {
+    "codigo": "128418",
+    "nombre": "Posta de Salud Rural Huentelolén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huentelolén",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128423",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.43879,
+     -37.74947
+    ]
+   },
+   "properties": {
+    "codigo": "128423",
+    "nombre": "Posta de Salud Rural Llenquehue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Llenquehue",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128424",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.44038,
+     -37.89812
+    ]
+   },
+   "properties": {
+    "codigo": "128424",
+    "nombre": "Posta de Salud Rural Lloncao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Lloncao",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.49433,
+     -37.80914
+    ]
+   },
+   "properties": {
+    "codigo": "128408",
+    "nombre": "Posta de Salud Rural Pangue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pague",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128446",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.44191,
+     -37.80996
+    ]
+   },
+   "properties": {
+    "codigo": "128446",
+    "nombre": "Posta de Salud Rural Pangueco (Cañete)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pangueco",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.529026,
+     -37.670839
+    ]
+   },
+   "properties": {
+    "codigo": "128406",
+    "nombre": "Posta de Salud Rural Pehuén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Pehuén",
+    "comuna": "Lebu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128445",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.519898,
+     -37.767055
+    ]
+   },
+   "properties": {
+    "codigo": "128445",
+    "nombre": "Posta de Salud Rural Ranquilco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Ranquilco",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128443",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.62463,
+     -37.64623
+    ]
+   },
+   "properties": {
+    "codigo": "128443",
+    "nombre": "Posta de Salud Rural Santa Rosa (Lebu)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Santa Rosa",
+    "comuna": "Lebu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40755,
+     -37.63022
+    ]
+   },
+   "properties": {
+    "codigo": "128407",
+    "nombre": "Posta de Salud Rural Tres Pinos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Tres Pinos",
+    "comuna": "Los Alamos",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "129233",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.706191,
+     -37.794126
+    ]
+   },
+   "properties": {
+    "codigo": "129233",
+    "nombre": "Clínica de la Asociación Chilena de Seguridad AChS Angol",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ilabaca 811",
+    "comuna": "Angol",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

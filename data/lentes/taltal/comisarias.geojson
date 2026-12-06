@@ -1,0 +1,97 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Taltal",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.484475,
+     -25.410553
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría Taltal",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Taltal",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.974453,
+     -25.407592
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Alemania (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Taltal",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.39742,
+     -23.64433
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Pje. Abaroa 2768, Antofagasta",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Pje. Abaroa 2768, Antofagasta",
+    "unidades": [
+     "Brigada Antinarcóticos Antofagasta",
+     "Brigada Investigadora de Delitos Económicos Antofagasta",
+     "Brigada Investigadora de Delitos Sexuales Antofagasta",
+     "Brigada Investigadora de Robos Antofagasta",
+     "Brigada de Homicidios Antofagasta",
+     "Brigada de Investigación Criminal Antofagasta",
+     "Laboratorio de Criminalística Regional Antofagasta"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

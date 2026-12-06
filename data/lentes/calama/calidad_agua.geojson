@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "calama",
+  "caja": [
+   -69.105,
+   -22.714,
+   -68.4833,
+   -22.1511
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 12,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.65178204,
+     -22.36423485
+    ]
+   },
+   "properties": {
+    "id": "dga:02104005",
+    "red": "DGA",
+    "cod_bna": "02104005",
+    "nombre": "Rio Loa Antes Junta Rio Salado",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": true,
+    "desde": "1988-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Loa Alto (bajo junta Rio Salado)",
+    "actualizado": "2022-07-01",
+    "lat": -22.36423485,
+    "lon": -68.65178204,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.59900535,
+     -22.33951309
+    ]
+   },
+   "properties": {
+    "id": "dga:02104012",
+    "red": "DGA",
+    "cod_bna": "02104012",
+    "nombre": "Pozo Chiu-Chiu",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Calama",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Loa Alto (bajo junta Rio Salado)",
+    "actualizado": "2022-07-01",
+    "lat": -22.33951309,
+    "lon": -68.59900535,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.58332003,
+     -22.3336285
+    ]
+   },
+   "properties": {
+    "id": "dga:02105013",
+    "red": "DGA",
+    "cod_bna": "02105013",
+    "nombre": "Laguna Chiu-Chiu (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Loa Alto (bajo junta Rio Salado)",
+    "actualizado": "2022-07-01",
+    "lat": -22.3336285,
+    "lon": -68.58332003,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.89054912,
+     -22.44537339
+    ]
+   },
+   "properties": {
+    "id": "dga:02110001",
+    "red": "DGA",
+    "cod_bna": "02110001",
+    "nombre": "Rio Loa En Escorial",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.44537339,
+    "lon": -68.89054912,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.87929046,
+     -22.45061415
+    ]
+   },
+   "properties": {
+    "id": "dga:02110002",
+    "red": "DGA",
+    "cod_bna": "02110002",
+    "nombre": "Rio Loa En Yalquincha",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": true,
+    "desde": "1964-01-01",
+    "hasta": "",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.45061415,
+    "lon": -68.87929046,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.97924171,
+     -22.50626244
+    ]
+   },
+   "properties": {
+    "id": "dga:02110003",
+    "red": "DGA",
+    "cod_bna": "02110003",
+    "nombre": "Rio Loa En Chintoraste",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": false,
+    "desde": "1966-01-01",
+    "hasta": "1982-12-01",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.50626244,
+    "lon": -68.97924171,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.99100615,
+     -22.5094977
+    ]
+   },
+   "properties": {
+    "id": "dga:02110004",
+    "red": "DGA",
+    "cod_bna": "02110004",
+    "nombre": "Rio Loa En Finca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": true,
+    "desde": "1971-01-01",
+    "hasta": "",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.5094977,
+    "lon": -68.99100615,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.91666952,
+     -22.46696231
+    ]
+   },
+   "properties": {
+    "id": "dga:02110006",
+    "red": "DGA",
+    "cod_bna": "02110006",
+    "nombre": "Rio Loa En Terraza Municipalidad Calama",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": false,
+    "desde": "1959-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.46696231,
+    "lon": -68.91666952,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.65900643,
+     -22.37700629
+    ]
+   },
+   "properties": {
+    "id": "dga:02110008",
+    "red": "DGA",
+    "cod_bna": "02110008",
+    "nombre": "Rio Loa Despues Junta Rio Salado (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": false,
+    "desde": "1961-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.37700629,
+    "lon": -68.65900643,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.72510244,
+     -22.44922367
+    ]
+   },
+   "properties": {
+    "id": "dga:02110011",
+    "red": "DGA",
+    "cod_bna": "02110011",
+    "nombre": "Rio Loa En Angostura (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": false,
+    "desde": "1964-01-01",
+    "hasta": "2003-01-23",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.44922367,
+    "lon": -68.72510244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.93874752,
+     -22.45867894
+    ]
+   },
+   "properties": {
+    "id": "dga:02110012",
+    "red": "DGA",
+    "cod_bna": "02110012",
+    "nombre": "Agua Potable Calama (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": true,
+    "desde": "1997-03-01",
+    "hasta": "",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.45867894,
+    "lon": -68.93874752,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.01666999,
+     -22.4669649
+    ]
+   },
+   "properties": {
+    "id": "dga:02111003",
+    "red": "DGA",
+    "cod_bna": "02111003",
+    "nombre": "Rio Quetena Antes Rio Opache (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calama",
+    "vigente": false,
+    "desde": "1967-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Loa Medio (entre R.  Salado y Q. de Barrera)",
+    "actualizado": "2022-07-01",
+    "lat": -22.4669649,
+    "lon": -69.01666999,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

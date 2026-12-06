@@ -1,0 +1,191 @@
+[
+ {
+  "pregunta": "Vivo en Los Sauces. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Los Sauces tiene 7.348 habitantes (Censo 2024). En Los Sauces el SEIA registra 40 proyectos desde 1993: 15 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 13 instalaciones en Los Sauces: 5 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Los Sauces. La más cercana es Lautaro, a 55.1 km. Promedio del último año con norma de referencia: SO₂ 1.52 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Lautaro; NO₂ 20.41 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Lautaro; MP10 51.2 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Lautaro; MP2,5 34.93 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Lautaro.",
+  "estaciones": [
+   {
+    "nombre": "Lautaro",
+    "propietario": "CMPC PULP SpA",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 55.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/870",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.52,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.41,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-02",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.58,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.52,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 51.2,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-04-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 34.93,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 77
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 193 derechos de agua concedidos en Los Sauces, por 1.535,8 l/s en total (superficial y corriente: 1.258,9 l/s, subterránea: 166,5 l/s, superficial: 110,3 l/s). Quienes más tienen: Sociedad Agricola Cavallieri Ltda. (449,0 l/s); Ignacio Domingo Gallegos Pereira (94,4 l/s); Juan Jose Naveillan Fernandez (82,5 l/s). Por uso: riego 323,4 l/s; bebida/uso domestico/saneamiento 50,7 l/s.",
+  "agua": {
+   "derechos": 193,
+   "caudal_total_l_s": 1535.76,
+   "por_tipo_l_s": {
+    "Consuntivo": 1086.76,
+    "No Consuntivo": 449.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 1258.92,
+    "Subterranea": 166.5,
+    "Superficial": 110.33
+   },
+   "por_uso_l_s": {
+    "sin informar": 1160.88,
+    "Riego": 323.36,
+    "Bebida/Uso Domestico/Saneamiento": 50.67,
+    "Otros Usos": 0.85
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SOCIEDAD AGRICOLA CAVALLIERI LTDA.",
+     "caudal_l_s": 449.0
+    },
+    {
+     "titular": "IGNACIO DOMINGO GALLEGOS PEREIRA",
+     "caudal_l_s": 94.4
+    },
+    {
+     "titular": "JUAN JOSE NAVEILLAN FERNANDEZ",
+     "caudal_l_s": 82.45
+    },
+    {
+     "titular": "GERARDO AUGUSTO SMITMANS LAVANDERO",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA E INVERSIONES SG SPA",
+     "caudal_l_s": 78.5
+    },
+    {
+     "titular": "COMUNIDAD INDIGENA MANUEL QUILAPI",
+     "caudal_l_s": 60.0
+    },
+    {
+     "titular": "ALFONSO ZANETTI BALLOTA",
+     "caudal_l_s": 52.83
+    },
+    {
+     "titular": "JUAN CLAUDIO DE LA CRUZ RODRIGUEZ",
+     "caudal_l_s": 50.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

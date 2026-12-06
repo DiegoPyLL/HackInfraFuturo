@@ -1,0 +1,215 @@
+{
+ "lente": "rauco",
+ "comuna": "Rauco",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 99,
+  "por_estado": {
+   "Aprobado": 50,
+   "No Admitido a Tramitación": 32,
+   "Desistido": 12,
+   "Rechazado": 5
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 16,
+  "ubicados_≈": 83
+ },
+ "sma": {
+  "unidades": 23,
+  "sancionatorios": 0,
+  "fiscalizaciones": 4,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -34.927082,
+  -71.316174
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Curicó",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 9.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/709",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 32.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.65,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 11266,
+  "hombres": 5613,
+  "mujeres": 5653,
+  "viviendas": 4784,
+  "viviendas_desocupadas": 619,
+  "hogares": 4072,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 1886,
+  "pct_mayores_de_65": 16.7
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 145,
+  "caudal_total_l_s": 3211.27,
+  "por_tipo_l_s": {
+   "Consuntivo": 3211.27
+  },
+  "por_naturaleza_l_s": {
+   "Subterranea": 2029.85,
+   "Superficial y Corriente": 750.06,
+   "Superficial": 431.36
+  },
+  "por_uso_l_s": {
+   "Riego": 2330.49,
+   "sin informar": 792.84,
+   "Bebida/Uso Domestico/Saneamiento": 68.5,
+   "Otros Usos": 19.45
+  },
+  "titulares_l_s": [
+   {
+    "titular": "COOPERATIVA CAMPESINA EL CORAZON LIMITADA",
+    "caudal_l_s": 364.59
+   },
+   {
+    "titular": "AGRICOLA LOS MONTECILLOS LIMITADA",
+    "caudal_l_s": 320.0
+   },
+   {
+    "titular": "CARLOS JULIO AZOCAR BUSTAMANTE",
+    "caudal_l_s": 131.8
+   },
+   {
+    "titular": "ANDRES LUCIANO LOZANO RUDNICK",
+    "caudal_l_s": 113.6
+   },
+   {
+    "titular": "AGRICOLA PROVIDENCIA LIMITADA",
+    "caudal_l_s": 103.56
+   },
+   {
+    "titular": "MARIA INES GAMBOA MARCHANT",
+    "caudal_l_s": 90.0
+   },
+   {
+    "titular": "FEDERICO SULZER IMHOOF",
+    "caudal_l_s": 90.0
+   },
+   {
+    "titular": "AGRICOLA EL TEJAR LIMITADA",
+    "caudal_l_s": 78.0
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 1342,
+  "totales": 1358,
+  "residenciales_hace_un_ano": 1280,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 36.2,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 24.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 21.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 5.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Intersur Ltda.",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

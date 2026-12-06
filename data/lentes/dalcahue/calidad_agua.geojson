@@ -1,0 +1,95 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "dalcahue",
+  "caja": [
+   -73.8249,
+   -42.4476,
+   -73.3926,
+   -42.2485
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 2,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.73695512,
+     -42.38333976
+    ]
+   },
+   "properties": {
+    "id": "dga:10901006",
+    "red": "DGA",
+    "cod_bna": "10901006",
+    "nombre": "Pozo Municipalidad Castro",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Dalcahue",
+    "vigente": true,
+    "desde": "2021-10-27",
+    "hasta": "",
+    "subcuenca": "Isla Chiloe",
+    "actualizado": "2022-07-01",
+    "lat": -42.38333976,
+    "lon": -73.73695512,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.79608789,
+     -42.38153546
+    ]
+   },
+   "properties": {
+    "id": "dga:10904006",
+    "red": "DGA",
+    "cod_bna": "10904006",
+    "nombre": "Pozo Piruquina",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Castro",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "Isla Chiloe",
+    "actualizado": "2022-07-01",
+    "lat": -42.38153546,
+    "lon": -73.79608789,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

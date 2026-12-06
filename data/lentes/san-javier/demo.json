@@ -1,0 +1,603 @@
+[
+ {
+  "pregunta": "Vivo en San Javier. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "San Javier tiene 49.559 habitantes (Censo 2024). En San Javier el SEIA registra 246 proyectos desde 1993: 117 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 16. Lo que viene (en calificación): Estudio de Impacto Ambiental Baipás Talca (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 371 millones); Megaproyecto DS49 de vivienda social Los Aromos (Constructora FAI SUR V SpA., DIA, US$ 21 millones); EXTRACCIÓN DE ÁRIDOS EN RÍO MAULE, ISLA N°2 (CIVILPRO SPA, DIA, inversión no informada).",
+  "en_calificacion": [
+   {
+    "id": "2163765634",
+    "nombre": "Estudio de Impacto Ambiental Baipás Talca",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 371.0,
+    "fecha_presentacion": "16/12/2024",
+    "tipologia_descripcion": "Autopistas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163765634&modo=ficha"
+   },
+   {
+    "id": "2168108103",
+    "nombre": "Megaproyecto DS49 de vivienda social Los Aromos",
+    "titular": "Constructora FAI SUR V SpA.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 20.5576,
+    "fecha_presentacion": "02/04/2026",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168108103&modo=ficha"
+   },
+   {
+    "id": "2168772908",
+    "nombre": "EXTRACCIÓN DE ÁRIDOS EN RÍO MAULE, ISLA N°2",
+    "titular": "CIVILPRO SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 0.815,
+    "fecha_presentacion": "19/06/2026",
+    "tipologia_descripcion": "Tratándose de extracciones en un cuerpo o curso de agua, el volumen total de material a remover durante la vida útil del proyecto o actividad sea igual o superior a veinte mil metros cúbicos (20.000 m³) tratándose de las Regiones de Arica y Parinacota a Coquimbo, o a cincuenta mil metros cúbicos (50.000 m³), tratándose de las Regiones de Valparaíso a Magallanes y Antártica Chilena, incluida la Región Metropolitana de Santiago",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168772908&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 16,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 50 instalaciones en San Javier: 226 fiscalizaciones y 4 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Plantel Porcino10 Mil Madres San Agustin Del Arbolito (D-099-2024, en curso); Jucosa Linares (D-272-2023, con un programa de cumplimiento en ejecución). Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 1,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 13 hechos (4 graves y 9 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Plantel Porcino10 Mil Madres San Agustin Del Arbolito (D-099-2024, grave, incumple la RCA 20240700187/2024): «El sistema de biodigestión anaeróbica opera en forma inadecuada, en tanto genera un biogás que no alcanza una proporción de metano que permita su gestión como combustible ni su quema controlada».\n• Plantel Porcino10 Mil Madres San Agustin Del Arbolito (D-126-2019, grave, incumple la RCA 165/2008): «El titular operó el plantel porcino, al menos entre julio de 2018 y mayo de 2019, sin realizar el tratamiento de purines conforme a lo establecido, esto es, tratamiento primario (homogenización, separación y sedimentación de sólidos, y aplicación como fertilizantes), secundario (laguna anaeróbica con ingreso y…».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PUB DISCOTHEQUE VERDE AMARELA",
+    "id_sma": "11603",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -35.596066,
+    "lon": -71.728374,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11603",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-045-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "01-09-2015",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1263",
+      "titular": "SOCIEDAD COMERCIAL E INVERSIONES DA SILVA Y CASTRO LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Superación del límite de NPC establecido para Zona III, en horario nocturno.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-09-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010160"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-04-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800012541"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-04-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800012541"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTEL PORCINO10 MIL MADRES SAN AGUSTIN DEL ARBOLITO",
+    "id_sma": "2971",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -35.755175,
+    "lon": -72.011971,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2971",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 12,
+    "rca": [
+     {
+      "descripcion": "RCA 165-2008-VII",
+      "id_seia": "2698048",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2698048"
+     },
+     {
+      "descripcion": "RCA 20240700187-2024-VII",
+      "id_seia": "2132141655",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132141655"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Plantel Porcino de 10 mil Madres San Agustin del Arbolito",
+      "id_seia": "2698048",
+      "estado": "Aprobado",
+      "titular": "AGRÍCOLA COEXCA S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2698048&modo=ficha"
+     },
+     {
+      "nombre": "Optimización del Sistema de Manejo de Purines del Primer Grupo de 24 Pabellones del Plantel Porcino de 10 mil madres, San Agustín del Arbolito",
+      "id_seia": "2132141655",
+      "estado": "Aprobado",
+      "titular": "AGRÍCOLA COEXCA S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2132141655&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-126-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "30-09-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2010",
+      "titular": "AGRICOLA COEXCA S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El titular no dio cumplimiento al monitoreo biológico de anfibios y micromamíferos comprometido para la etapa de pre construcción, construcción y operación en el área de intervención.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "165/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2698048"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no implementó una cortina vegetal, consistente en franjas de eucaliptus en límites del predio y rutas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "165/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2698048"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular construyó una obra de modificación de cauce y una laguna para acumulación de digestato líquido, sin haber presentado dichos proyectos ante la DGA en forma previa a su ejecución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "165/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2698048"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular operó el plantel porcino, al menos entre julio de 2018 y mayo de 2019, sin realizar el tratamiento de purines conforme a lo establecido, esto es, tratamiento primario (homogenización, separación y sedimentación de sólidos, y aplicación como fertilizantes), secundario (laguna anaeróbica con ingreso y evacuación continua de efluente) y terciario (regadío con efluente diluido y depuración de efluente almacenado), realizando en cambio la acumulación de estos en las instalaciones construidas, enviando los residuos sólidos a distintos sitios externos de disposición final, uno de los cuales no cuenta con autorización para recepcionar este tipo de residuos, y realizando riego de residuos líquidos sin tratar.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "165/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2698048"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Construcción y operación de proyecto, sin contar previamente con resolución de calificación ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100031645"
+      },
+      "resolucion": {
+       "nombre": "RES. EX. 2604",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2025-11-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700088974"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a titular",
+       "tipo": "Otros",
+       "fecha": "2025-11-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200089161"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-099-2024",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "16-05-2024",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3669",
+      "titular": "AGRICOLA COEXCA S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "El sistema de biodigestión anaeróbica opera en forma inadecuada, en tanto genera un biogás que no alcanza una proporción de metano que permita su gestión como combustible ni su quema controlada",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "20240700187/2024",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132141655"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No cumplir con las condiciones dispuestas para el riego con digestato líquido, por cuanto:\na) El digestato no cuenta con las características para ser aplicado directamente en riego y emite olores molestos; y\nb) El riego se realiza a baja presión, provocando la caída directa (no atomizada) del líquido al suelo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "20240700187/2024",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2132141655"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-05-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100071190"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PDC",
+       "tipo": "Otros",
+       "fecha": "2026-04-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200093216"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "JUCOSA LINARES",
+    "id_sma": "7480",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -35.626795,
+    "lon": -71.661049,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7480",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 54,
+    "rca": [
+     {
+      "descripcion": "RCA 295-2007-VII",
+      "id_seia": "2041173",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2041173"
+     },
+     {
+      "descripcion": "RCA 295-2007-VII",
+      "id_seia": "2041173",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2041173"
+     }
+    ],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-272-2023",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "30-11-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3529",
+      "titular": "CHILE BOTANICS S.A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No reportar los monitoreos de autocontrol de su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar todos los parámetros de su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar la frecuencia de monitoreo exigida en su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar los remuestreos según lo establecido en su Programa de Monitoreo y/o Norma de Emisión",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superar los límites máximos permitidos en su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066735"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N° 4 Rectifica de oficio resolución que indica y realiza aclaraciones",
+       "tipo": "Otros",
+       "fecha": "2025-07-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200084694"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en San Javier. La más cercana es La Florida, a 19.1 km. Promedio del último año con norma de referencia: SO₂ 2.11 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en La Florida; NO₂ 9.68 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en La Florida; MP10 38.96 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en La Florida; MP2,5 23.75 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en La Florida. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "La Florida",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 19.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/703",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.11,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2013-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.16,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "1999-12-31",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 9.68,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.66,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2013-04-01",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.89,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2004-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.75,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 57
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 316 derechos de agua concedidos en San Javier, por 28.605,1 l/s en total (superficial y corriente: 24.967,9 l/s, subterránea: 2.299,2 l/s, superficial: 1.338,0 l/s). Quienes más tienen: Fisco, Direccion De Obras Hidraulicas (21.008,5 l/s); Sociedad Agricola Chicureo Limitada (809,2 l/s); Sociedad Agricola Chicureo Ltda. (681,1 l/s). Por uso: riego 17.590,4 l/s; bebida/uso domestico/saneamiento 217,3 l/s; uso industrial 23,2 l/s.",
+  "agua": {
+   "derechos": 316,
+   "caudal_total_l_s": 28605.1,
+   "por_tipo_l_s": {
+    "Consuntivo": 28605.1
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 24967.9,
+    "Subterranea": 2299.2,
+    "Superficial": 1338.0
+   },
+   "por_uso_l_s": {
+    "Riego": 17590.42,
+    "sin informar": 10589.14,
+    "Bebida/Uso Domestico/Saneamiento": 217.33,
+    "Otros Usos": 185.01,
+    "Uso Industrial": 23.2
+   },
+   "titulares_l_s": [
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 21008.53
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA CHICUREO LIMITADA",
+     "caudal_l_s": 809.25
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA CHICUREO LTDA.",
+     "caudal_l_s": 681.1
+    },
+    {
+     "titular": "VIÑA SAN PEDRO TARAPACA S.A.",
+     "caudal_l_s": 614.0
+    },
+    {
+     "titular": "SOL DEL MAULE S.A.",
+     "caudal_l_s": 449.2
+    },
+    {
+     "titular": "FRANCISCO EDUARDO GILLMORE ESCODA",
+     "caudal_l_s": 400.0
+    },
+    {
+     "titular": "CARLOS RUIZ DE GAMBOA LOPEZ",
+     "caudal_l_s": 350.0
+    },
+    {
+     "titular": "JOSE ARIZTIA BASCUDAN",
+     "caudal_l_s": 350.0
+    }
+   ],
+   "sin_caudal_convertible": 24,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,171 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Teodoro Schmidt",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.180656,
+     -39.087871
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Hualpin",
+    "tipo_unidad": "Retén",
+    "comuna": "Teodoro Schmidt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.966714,
+     -39.023872
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Comuy",
+    "tipo_unidad": "Retén",
+    "comuna": "Pitrufquén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.924718,
+     -38.986789
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Barros Arana",
+    "tipo_unidad": "Retén",
+    "comuna": "Teodoro Schmidt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.169083,
+     -39.177051
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Tolten",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Toltén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.255726,
+     -38.898596
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Puerto Dominguez",
+    "tipo_unidad": "Retén",
+    "comuna": "Saavedra",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.085568,
+     -38.994225
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Teodoro Schmidt",
+    "tipo_unidad": "Retén",
+    "comuna": "Teodoro Schmidt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.64173,
+     -38.9833
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Pitrufquén",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Vicuña Mackenna 481, Pitrufquén",
+    "unidades": [
+     "Brigada de Investigación Criminal Pitrufquén"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

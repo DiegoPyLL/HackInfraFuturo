@@ -1,0 +1,238 @@
+[
+ {
+  "pregunta": "Vivo en Nancagua. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Nancagua tiene 18.723 habitantes (Censo 2024). En Nancagua el SEIA registra 80 proyectos desde 1993: 34 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 6. Lo que viene (en calificación): Modificación Bodega de Vinos - Luis Felipe Edwards (Viña Luis Felipe Edwards Limitada., DIA, US$ 4 millones).",
+  "en_calificacion": [
+   {
+    "id": "2170179278",
+    "nombre": "Modificación Bodega de Vinos - Luis Felipe Edwards",
+    "titular": "Viña Luis Felipe Edwards Limitada.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 3.5,
+    "fecha_presentacion": "24/11/2026",
+    "tipologia_descripcion": "Agroindustria, donde se realicen labores u operaciones de limpieza, clasificación de productos según tamaño y calidad, tratamiento de deshidratación, congelamiento, empacamiento o transformación biológica, física o química",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2170179278&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 16 instalaciones en Nancagua: 118 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Plantel Leñadura - Nancagua (D-030-2025, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 2 hechos (1 grave y 1 leve); 1 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Plantel Leñadura - Nancagua (D-030-2025, grave): «Modificación sustantiva al sistema de tratamiento de purines y aumento de la superficie de riego sin contar con Resolución de calificación ambiental».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTEL LEÑADURA - NANCAGUA",
+    "id_sma": "2132",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -34.737106,
+    "lon": -71.151733,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2132",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 361-2007-VI",
+      "id_seia": "2133061",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2133061"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "AMPLIACIÓN PLANTEL DE CERDOS LEÑADURA",
+      "id_seia": "2133061",
+      "estado": "Aprobado",
+      "titular": "Agrícola AASA S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2133061&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-030-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "19-02-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4025",
+      "titular": "AGRICOLA AASA LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No se ha realizado la extracción de lodos desde la laguna anaeróbica según la frecuencia dispuesta en la evaluación ambiental",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "361/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2133061"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Modificación sustantiva al sistema de tratamiento de purines y aumento de la superficie de riego sin contar con Resolución de calificación ambiental",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-02-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100080433"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación aprueba PDC interesados",
+       "tipo": "Otros",
+       "fecha": "2026-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097307"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Nancagua. La más cercana es San Fernando, a 22.0 km. Promedio del último año con norma de referencia: MP10 35.01 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en San Fernando; MP2,5 18.76 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Fernando. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "San Fernando",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 22.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/612",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.3,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 35.01,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.76,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 281 derechos de agua concedidos en Nancagua, por 2.177,2 l/s en total (subterránea: 1.916,9 l/s, superficial y corriente: 260,3 l/s, superficial: 0,0 l/s). Quienes más tienen: Agricola Pacifico Sociedad Anonima (183,0 l/s); Viña Luis Felipe Edwards Limitada (142,0 l/s); Essbio S.A. (130,0 l/s). Por uso: riego 1.482,7 l/s; bebida/uso domestico/saneamiento 151,8 l/s; uso industrial 0,7 l/s.",
+  "agua": {
+   "derechos": 281,
+   "caudal_total_l_s": 2177.23,
+   "por_tipo_l_s": {
+    "Consuntivo": 2177.23
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 1916.94,
+    "Superficial y Corriente": 260.29,
+    "Superficial": 0
+   },
+   "por_uso_l_s": {
+    "Riego": 1482.7,
+    "sin informar": 542.02,
+    "Bebida/Uso Domestico/Saneamiento": 151.81,
+    "Uso Industrial": 0.7
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRICOLA PACIFICO SOCIEDAD ANONIMA",
+     "caudal_l_s": 183.0
+    },
+    {
+     "titular": "VIÑA LUIS FELIPE EDWARDS LIMITADA",
+     "caudal_l_s": 142.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 130.0
+    },
+    {
+     "titular": "INMOBILIARIA COLCHAGUA DEL NORTE S.A.",
+     "caudal_l_s": 110.0
+    },
+    {
+     "titular": "INVERSIONES E INMOBILIARIA RENPRI LIMITADA",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "AGRICOLA COPENHAGUE LTDA",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA CASAGRANDE LTDA.",
+     "caudal_l_s": 67.5
+    },
+    {
+     "titular": "JOSE RABAT GORCHS",
+     "caudal_l_s": 61.78
+    }
+   ],
+   "sin_caudal_convertible": 27,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

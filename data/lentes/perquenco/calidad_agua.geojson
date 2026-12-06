@@ -1,0 +1,125 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "perquenco",
+  "caja": [
+   -72.5585,
+   -38.5623,
+   -72.2322,
+   -38.2849
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 3,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.36138331,
+     -38.30683261
+    ]
+   },
+   "properties": {
+    "id": "dga:09106001",
+    "red": "DGA",
+    "cod_bna": "09106001",
+    "nombre": "Rio Quino En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Victoria",
+    "vigente": true,
+    "desde": "1969-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lumaco",
+    "actualizado": "2022-07-01",
+    "lat": -38.30683261,
+    "lon": -72.36138331,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.42486286,
+     -38.46769785
+    ]
+   },
+   "properties": {
+    "id": "dga:09111001",
+    "red": "DGA",
+    "cod_bna": "09111001",
+    "nombre": "Rio Quillen En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lautaro",
+    "vigente": false,
+    "desde": "",
+    "hasta": "1983-04-01",
+    "subcuenca": "R.  Chol Chol",
+    "actualizado": "2022-07-01",
+    "lat": -38.46769785,
+    "lon": -72.42486286,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.25833392,
+     -38.45167195
+    ]
+   },
+   "properties": {
+    "id": "dga:09122004",
+    "red": "DGA",
+    "cod_bna": "09122004",
+    "nombre": "Apr Corretue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Lautaro",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Cautin Alto (hasta antes junta R. Quepe)",
+    "actualizado": "2022-07-01",
+    "lat": -38.45167195,
+    "lon": -72.25833392,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

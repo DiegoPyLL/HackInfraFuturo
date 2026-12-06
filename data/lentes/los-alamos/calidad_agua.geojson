@@ -1,0 +1,1145 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "los-alamos",
+  "caja": [
+   -73.5411,
+   -37.7363,
+   -72.5732,
+   -36.938
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 37,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58900989,
+     -37.55973748
+    ]
+   },
+   "properties": {
+    "id": "dga:08334001",
+    "red": "DGA",
+    "cod_bna": "08334001",
+    "nombre": "Rio Biobio En Coihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Negrete",
+    "vigente": true,
+    "desde": "1978-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.55973748,
+    "lon": -72.58900989,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58066192,
+     -37.4667296
+    ]
+   },
+   "properties": {
+    "id": "dga:08334003",
+    "red": "DGA",
+    "cod_bna": "08334003",
+    "nombre": "Apr La Aguada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.4667296,
+    "lon": -72.58066192,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.5878247,
+     -37.6686345
+    ]
+   },
+   "properties": {
+    "id": "dga:08344001",
+    "red": "DGA",
+    "cod_bna": "08344001",
+    "nombre": "Rio Renaico En Renaico (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Renaico",
+    "vigente": true,
+    "desde": "1978-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Renaico",
+    "actualizado": "2022-07-01",
+    "lat": -37.6686345,
+    "lon": -72.5878247,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61859917,
+     -37.73183523
+    ]
+   },
+   "properties": {
+    "id": "dga:08358001",
+    "red": "DGA",
+    "cod_bna": "08358001",
+    "nombre": "Rio Vergara En Tijeral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Renaico",
+    "vigente": true,
+    "desde": "1985-03-01",
+    "hasta": "",
+    "subcuenca": "Rios Malleco y Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.73183523,
+    "lon": -72.61859917,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66689273,
+     -37.50923367
+    ]
+   },
+   "properties": {
+    "id": "dga:08359002",
+    "red": "DGA",
+    "cod_bna": "08359002",
+    "nombre": "Rio Vergara En Nacimiento",
+    "medio": "cauce de agua superficial",
+    "comuna": "Nacimiento",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Rios Malleco y Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.50923367,
+    "lon": -72.66689273,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.63721042,
+     -37.62703747
+    ]
+   },
+   "properties": {
+    "id": "dga:08359003",
+    "red": "DGA",
+    "cod_bna": "08359003",
+    "nombre": "Apr Rihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Negrete",
+    "vigente": true,
+    "desde": "2018-09-10",
+    "hasta": "",
+    "subcuenca": "Rios Malleco y Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.62703747,
+    "lon": -72.63721042,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96088746,
+     -37.38269316
+    ]
+   },
+   "properties": {
+    "id": "dga:08361000",
+    "red": "DGA",
+    "cod_bna": "08361000",
+    "nombre": "Apr La Generala",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Santa Juana",
+    "vigente": true,
+    "desde": "2018-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.38269316,
+    "lon": -72.96088746,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68063245,
+     -37.46222873
+    ]
+   },
+   "properties": {
+    "id": "dga:08363001",
+    "red": "DGA",
+    "cod_bna": "08363001",
+    "nombre": "Rio Biobio Bajo Junta Rio Vergara (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": false,
+    "desde": "1996-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.46222873,
+    "lon": -72.68063245,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.64527988,
+     -37.47090139
+    ]
+   },
+   "properties": {
+    "id": "dga:08363002",
+    "red": "DGA",
+    "cod_bna": "08363002",
+    "nombre": "Apr Tres Esquinas De Bulnes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-08-22",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.47090139,
+    "lon": -72.64527988,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.64231383,
+     -37.36511603
+    ]
+   },
+   "properties": {
+    "id": "dga:08366001",
+    "red": "DGA",
+    "cod_bna": "08366001",
+    "nombre": "Rio Huaqui En Diuquin",
+    "medio": "cauce de agua superficial",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "1985-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.36511603,
+    "lon": -72.64231383,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.62532784,
+     -37.39569551
+    ]
+   },
+   "properties": {
+    "id": "dga:08366005",
+    "red": "DGA",
+    "cod_bna": "08366005",
+    "nombre": "Apr Rere",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-08-20",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.39569551,
+    "lon": -72.62532784,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.71666264,
+     -37.28425064
+    ]
+   },
+   "properties": {
+    "id": "dga:08367002",
+    "red": "DGA",
+    "cod_bna": "08367002",
+    "nombre": "Rio Biobio Antes Junta Rio Laja",
+    "medio": "cauce de agua superficial",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.28425064,
+    "lon": -72.71666264,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.62611897,
+     -36.9871417
+    ]
+   },
+   "properties": {
+    "id": "dga:08384001",
+    "red": "DGA",
+    "cod_bna": "08384001",
+    "nombre": "Apr Millantu",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.9871417,
+    "lon": -72.62611897,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61811715,
+     -37.20276812
+    ]
+   },
+   "properties": {
+    "id": "dga:08385004",
+    "red": "DGA",
+    "cod_bna": "08385004",
+    "nombre": "Rio Claro En Puente Ferroviario (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "1996-05-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20276812,
+    "lon": -72.61811715,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60643847,
+     -37.15803126
+    ]
+   },
+   "properties": {
+    "id": "dga:08385006",
+    "red": "DGA",
+    "cod_bna": "08385006",
+    "nombre": "Apr Tomeco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-08-20",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.15803126,
+    "lon": -72.60643847,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.62137105,
+     -37.19099174
+    ]
+   },
+   "properties": {
+    "id": "dga:08385009",
+    "red": "DGA",
+    "cod_bna": "08385009",
+    "nombre": "Apr Rio Claro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-11-08",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.19099174,
+    "lon": -72.62137105,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72006436,
+     -37.26608478
+    ]
+   },
+   "properties": {
+    "id": "dga:08386001",
+    "red": "DGA",
+    "cod_bna": "08386001",
+    "nombre": "Rio Laja En San Rosendo",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Rosendo",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-05-20",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.26608478,
+    "lon": -72.72006436,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.71271834,
+     -37.26588894
+    ]
+   },
+   "properties": {
+    "id": "dga:08386003",
+    "red": "DGA",
+    "cod_bna": "08386003",
+    "nombre": "Río Laja En Puente Laja",
+    "medio": "cauce de agua superficial",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.26588894,
+    "lon": -72.71271834,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.81329234,
+     -37.20337936
+    ]
+   },
+   "properties": {
+    "id": "dga:08390000",
+    "red": "DGA",
+    "cod_bna": "08390000",
+    "nombre": "Rio Biobio Ante Junta Rio Gomero",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Rosendo",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20337936,
+    "lon": -72.81329234,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72788158,
+     -37.1348733
+    ]
+   },
+   "properties": {
+    "id": "dga:08390001",
+    "red": "DGA",
+    "cod_bna": "08390001",
+    "nombre": "Apr Santa Fe",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.1348733,
+    "lon": -72.72788158,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.9358116,
+     -37.1706099
+    ]
+   },
+   "properties": {
+    "id": "dga:08391001",
+    "red": "DGA",
+    "cod_bna": "08391001",
+    "nombre": "Rio Bio Bio En Santa Juana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Santa Juana",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.1706099,
+    "lon": -72.9358116,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90329646,
+     -37.16413559
+    ]
+   },
+   "properties": {
+    "id": "dga:08391002",
+    "red": "DGA",
+    "cod_bna": "08391002",
+    "nombre": "Apr Talcamavida",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Hualqui",
+    "vigente": true,
+    "desde": "2018-08-06",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.16413559,
+    "lon": -72.90329646,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96144487,
+     -37.05267209
+    ]
+   },
+   "properties": {
+    "id": "dga:08392000",
+    "red": "DGA",
+    "cod_bna": "08392000",
+    "nombre": "Apr Quilacoya",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Hualqui",
+    "vigente": true,
+    "desde": "2018-08-06",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.05267209,
+    "lon": -72.96144487,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94965867,
+     -37.05565941
+    ]
+   },
+   "properties": {
+    "id": "dga:08392001",
+    "red": "DGA",
+    "cod_bna": "08392001",
+    "nombre": "Apr Unihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Hualqui",
+    "vigente": true,
+    "desde": "2018-08-06",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.05565941,
+    "lon": -72.94965867,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.23139002,
+     -37.22587348
+    ]
+   },
+   "properties": {
+    "id": "dga:08430003",
+    "red": "DGA",
+    "cod_bna": "08430003",
+    "nombre": "Pozo Captacion Puntera Horcones 1 Arauco",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Arauco",
+    "vigente": true,
+    "desde": "2010-07-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Laraquete (incl.) y R. Carampangue",
+    "actualizado": "2022-07-01",
+    "lat": -37.22587348,
+    "lon": -73.23139002,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.16595214,
+     -37.16297745
+    ]
+   },
+   "properties": {
+    "id": "dga:08430004",
+    "red": "DGA",
+    "cod_bna": "08430004",
+    "nombre": "Apr Laraquete-El Pinar",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Arauco",
+    "vigente": true,
+    "desde": "2018-11-13",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Laraquete (incl.) y R. Carampangue",
+    "actualizado": "2022-07-01",
+    "lat": -37.16297745,
+    "lon": -73.16595214,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26096884,
+     -37.31051918
+    ]
+   },
+   "properties": {
+    "id": "dga:08510001",
+    "red": "DGA",
+    "cod_bna": "08510001",
+    "nombre": "Rio Carampangue En Ramadilla (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arauco",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.31051918,
+    "lon": -73.26096884,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.00294044,
+     -37.19092163
+    ]
+   },
+   "properties": {
+    "id": "dga:08520001",
+    "red": "DGA",
+    "cod_bna": "08520001",
+    "nombre": "Apr Huallerehue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Santa Juana",
+    "vigente": true,
+    "desde": "2018-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Lia",
+    "actualizado": "2022-07-01",
+    "lat": -37.19092163,
+    "lon": -73.00294044,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.25412091,
+     -37.26263208
+    ]
+   },
+   "properties": {
+    "id": "dga:08530001",
+    "red": "DGA",
+    "cod_bna": "08530001",
+    "nombre": "Rio Carampangue En Carampangue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arauco",
+    "vigente": false,
+    "desde": "",
+    "hasta": "1983-12-01",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.26263208,
+    "lon": -73.25412091,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26921399,
+     -37.30327658
+    ]
+   },
+   "properties": {
+    "id": "dga:08530002",
+    "red": "DGA",
+    "cod_bna": "08530002",
+    "nombre": "Rio Carampangue Antes Estero Los Patos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arauco",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.30327658,
+    "lon": -73.26921399,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26916915,
+     -37.23726536
+    ]
+   },
+   "properties": {
+    "id": "dga:08530003",
+    "red": "DGA",
+    "cod_bna": "08530003",
+    "nombre": "Rio Carampangue En Camino A Arauco (Ca(",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arauco",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.23726536,
+    "lon": -73.26916915,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33480825,
+     -37.37803355
+    ]
+   },
+   "properties": {
+    "id": "dga:08530004",
+    "red": "DGA",
+    "cod_bna": "08530004",
+    "nombre": "Apr San Jose De Colico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curanilahue",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.37803355,
+    "lon": -73.33480825,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.42954719,
+     -37.26390897
+    ]
+   },
+   "properties": {
+    "id": "dga:08600000",
+    "red": "DGA",
+    "cod_bna": "08600000",
+    "nombre": "Apr Caleta Las Penas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Arauco",
+    "vigente": true,
+    "desde": "2018-11-13",
+    "hasta": "",
+    "subcuenca": "Costeras entre Rio Carampangue y Punta Lavapie",
+    "actualizado": "2022-07-01",
+    "lat": -37.26390897,
+    "lon": -73.42954719,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.34361552,
+     -37.5190807
+    ]
+   },
+   "properties": {
+    "id": "dga:08700004",
+    "red": "DGA",
+    "cod_bna": "08700004",
+    "nombre": "Apr Plegarias",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curanilahue",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "Rio Curanilahue",
+    "actualizado": "2022-07-01",
+    "lat": -37.5190807,
+    "lon": -73.34361552,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.48780872,
+     -37.60181472
+    ]
+   },
+   "properties": {
+    "id": "dga:08720001",
+    "red": "DGA",
+    "cod_bna": "08720001",
+    "nombre": "Rio Lebu En Las Corrientes (En Los Alamos)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Alamos",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "R. Lebu entre junta rios Curanilahue y Pilpilco y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.60181472,
+    "lon": -73.48780872,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.483255,
+     -37.58395617
+    ]
+   },
+   "properties": {
+    "id": "dga:08720002",
+    "red": "DGA",
+    "cod_bna": "08720002",
+    "nombre": "Rio Lebu En Los Alamos (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lebu",
+    "vigente": false,
+    "desde": "1994-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "R. Lebu entre junta rios Curanilahue y Pilpilco y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.58395617,
+    "lon": -73.483255,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.39338703,
+     -37.66359164
+    ]
+   },
+   "properties": {
+    "id": "dga:08810005",
+    "red": "DGA",
+    "cod_bna": "08810005",
+    "nombre": "Apr Antiguala-Temuco-La Araucana",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Alamos",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Pangue (incl.) y R. Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.66359164,
+    "lon": -73.39338703,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

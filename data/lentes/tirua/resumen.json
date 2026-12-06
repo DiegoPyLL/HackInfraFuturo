@@ -1,0 +1,231 @@
+{
+ "lente": "tirua",
+ "comuna": "Tirúa",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 33,
+  "por_estado": {
+   "Aprobado": 16,
+   "No Admitido a Tramitación": 10,
+   "Desistido": 3,
+   "Rechazado": 3,
+   "No calificado": 1
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 4,
+  "ubicados_≈": 29
+ },
+ "sma": {
+  "unidades": 14,
+  "sancionatorios": 0,
+  "fiscalizaciones": 1,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -38.19584475,
+  -73.3836285
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Balneario Curanilahue",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 79.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/832",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2013-10-14",
+      "ultimo_anio": "2013",
+      "promedio_ultimo_anio": 80.35,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-01-09",
+      "hasta": "2015-09-30",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 56.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.23,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 10208,
+  "hombres": 5023,
+  "mujeres": 5185,
+  "viviendas": 4896,
+  "viviendas_desocupadas": 1277,
+  "hogares": 3607,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 1243,
+  "pct_mayores_de_65": 12.2
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 392,
+  "caudal_total_l_s": 6667.45,
+  "por_tipo_l_s": {
+   "No Consuntivo": 4258.15,
+   "Consuntivo": 2409.3
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 6088.34,
+   "Superficial y Detenida": 542.27,
+   "Subterranea": 36.83
+  },
+  "por_uso_l_s": {
+   "Energia Hidroeléctrica": 3406.61,
+   "sin informar": 2955.82,
+   "Riego": 218.44,
+   "Bebida/Uso Domestico/Saneamiento": 66.25,
+   "Otros Usos": 20.33
+  },
+  "titulares_l_s": [
+   {
+    "titular": "EXPLOENERGIAS LTDA.",
+    "caudal_l_s": 3406.61
+   },
+   {
+    "titular": "USUARIOS CANAL ANTUCO MISAEL CORES CORES",
+    "caudal_l_s": 700.0
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA MIGUEL YEVILAO",
+    "caudal_l_s": 384.83
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA MARIA COLIPI VIUDA DE MARIL.",
+    "caudal_l_s": 227.5
+   },
+   {
+    "titular": "RODRIGO FERNANDEZ CID",
+    "caudal_l_s": 226.71
+   },
+   {
+    "titular": "SOC.AGRICOLA AUSTRAL LTDA.",
+    "caudal_l_s": 200.0
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA ESTEBAN YEVILAO",
+    "caudal_l_s": 160.0
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA \"LORENZO PILQUIMAN -MIQUIHUE\"",
+    "caudal_l_s": 150.0
+   }
+  ],
+  "sin_caudal_convertible": 1,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 1076,
+  "totales": 1120,
+  "residenciales_hace_un_ano": 1076,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 39.6,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 23.4,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 22.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 6.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 3.4,
+    "tecnologias": [
+     "Satelital"
+    ]
+   }
+  ]
+ }
+}

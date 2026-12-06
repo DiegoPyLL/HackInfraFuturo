@@ -1,0 +1,365 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "freire",
+  "caja": [
+   -72.7355,
+   -39.0795,
+   -72.4023,
+   -38.7864
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 11,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.50247324,
+     -38.82064326
+    ]
+   },
+   "properties": {
+    "id": "dga:09132001",
+    "red": "DGA",
+    "cod_bna": "09132001",
+    "nombre": "Rio Quepe Despues Estero Puelo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Padre Las Casas",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.82064326,
+    "lon": -72.50247324,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.42973211,
+     -38.84944516
+    ]
+   },
+   "properties": {
+    "id": "dga:09134002",
+    "red": "DGA",
+    "cod_bna": "09134002",
+    "nombre": "Apr Prado Huichahue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Padre Las Casas",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.84944516,
+    "lon": -72.42973211,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44334256,
+     -38.94639005
+    ]
+   },
+   "properties": {
+    "id": "dga:09134004",
+    "red": "DGA",
+    "cod_bna": "09134004",
+    "nombre": "Apr Hacienda Allipen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Freire",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.94639005,
+    "lon": -72.44334256,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61708233,
+     -38.85407773
+    ]
+   },
+   "properties": {
+    "id": "dga:09135001",
+    "red": "DGA",
+    "cod_bna": "09135001",
+    "nombre": "Rio Quepe En Quepe",
+    "medio": "cauce de agua superficial",
+    "comuna": "Padre Las Casas",
+    "vigente": true,
+    "desde": "1985-03-01",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.85407773,
+    "lon": -72.61708233,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.65611938,
+     -38.87833898
+    ]
+   },
+   "properties": {
+    "id": "dga:09135005",
+    "red": "DGA",
+    "cod_bna": "09135005",
+    "nombre": "Apr Dollinco Quepe",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Freire",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.87833898,
+    "lon": -72.65611938,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61889755,
+     -38.82556231
+    ]
+   },
+   "properties": {
+    "id": "dga:09135006",
+    "red": "DGA",
+    "cod_bna": "09135006",
+    "nombre": "Apr Metrenco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Padre Las Casas",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.82556231,
+    "lon": -72.61889755,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61888884,
+     -38.7905584
+    ]
+   },
+   "properties": {
+    "id": "dga:09135007",
+    "red": "DGA",
+    "cod_bna": "09135007",
+    "nombre": "Apr Licanco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Padre Las Casas",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Quepe",
+    "actualizado": "2022-07-01",
+    "lat": -38.7905584,
+    "lon": -72.61888884,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.4972291,
+     -38.98945329
+    ]
+   },
+   "properties": {
+    "id": "dga:09406002",
+    "red": "DGA",
+    "cod_bna": "09406002",
+    "nombre": "Apr Allipen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Freire",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Allipen",
+    "actualizado": "2022-07-01",
+    "lat": -38.98945329,
+    "lon": -72.4972291,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.63387625,
+     -38.97575503
+    ]
+   },
+   "properties": {
+    "id": "dga:09430002",
+    "red": "DGA",
+    "cod_bna": "09430002",
+    "nombre": "Rio Tolten En Longitudinal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pitrufquén",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Tolten Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -38.97575503,
+    "lon": -72.63387625,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.54361211,
+     -39.01555836
+    ]
+   },
+   "properties": {
+    "id": "dga:09430004",
+    "red": "DGA",
+    "cod_bna": "09430004",
+    "nombre": "Apr Carilafquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pitrufquén",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Tolten Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -39.01555836,
+    "lon": -72.54361211,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60500657,
+     -39.02750312
+    ]
+   },
+   "properties": {
+    "id": "dga:09434002",
+    "red": "DGA",
+    "cod_bna": "09434002",
+    "nombre": "Apr Loica-Pulon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pitrufquén",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Tolten Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -39.02750312,
+    "lon": -72.60500657,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

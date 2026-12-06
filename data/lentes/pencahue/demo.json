@@ -1,0 +1,429 @@
+[
+ {
+  "pregunta": "Vivo en Pencahue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Pencahue tiene 9.181 habitantes (Censo 2024). En Pencahue el SEIA registra 71 proyectos desde 1993: 32 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 3.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 19 instalaciones en Pencahue: 96 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Olivares De Quepu (F-065-2017, en curso). Terminados: 1 con sanción. Multas registradas en SNIFA: 1.629,7 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 6 hechos (1 grave y 5 leves). Los casos más graves:\n• Olivares De Quepu (F-065-2017, grave): «Modificación de proyecto “Planta de Aceite Olivares de Quepu S.A.”, en el sector de Quepo, comuna de Pencahue, sin contar con resolución de calificación ambiental, lo que se expresa en».\n• Riles Viña Y Bodega Botalcura (F-006-2016, leve, multa de 42,7 UTA por este hecho (129,7 UTA en total)): «El establecimiento industrial no presentó información para los períodos de control de los meses de febrero de 2013, marzo y octubre del año 2014 y mayo, junio y julio de 2015, tal como lo indica la Tabla N° 2 de la presente resolución».\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: F-065-2017 (Res. Ex. N° 860 SMA 2024 Dicta nueva resolución sancionatoria en cumplimiento de sentencia, 04-06-2024).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "OLIVARES DE QUEPU",
+    "id_sma": "8141",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -35.395199,
+    "lon": -71.736588,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8141",
+    "multa_total_uta": 1500.0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 196-2003-VII",
+      "id_seia": "149099",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=149099"
+     },
+     {
+      "descripcion": "RCA 60-2019-VII",
+      "id_seia": "2138978025",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2138978025"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Aceite de Olivas Olivares de Quepu S.A.",
+      "id_seia": "149099",
+      "estado": "Aprobado",
+      "titular": "OLIVARES DE QUEPU S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=149099&modo=ficha"
+     },
+     {
+      "nombre": "Regularización Planta de Aceite de Olivas, producción de hueso y orujo deshidratado",
+      "id_seia": "2138978025",
+      "estado": "Aprobado",
+      "titular": "Olivares de Quepu SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2138978025&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-065-2017",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "27-12-2017",
+      "pdc": "No",
+      "multa_uta": 1500.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1661",
+      "titular": "OLIVARES DE QUEPU SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Modificación de proyecto “Planta de Aceite Olivares de Quepu S.A.”, en el sector de Quepo, comuna de Pencahue, sin contar con resolución de calificación ambiental, lo que se expresa en:\n(i) Sobreproducción de aceite y materia prima procesada, y aumento de la superficie construida asociada a las instalaciones del proyecto, incrementando sustantivamente emisiones, descargas y residuos producidos;\n(ii) Operación de un nuevo sistema de disposición de residuos industriales líquidos, cuyos efluentes se utilizan para riego;\n(iii) Operación de un nuevo sistema de tratamiento y disposición de alperujo.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-12-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100020595"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 860 SMA 2024 Dicta nueva resolución sancionatoria en cumplimiento de sentencia",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-06-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800071843"
+      },
+      "ultimo_documento": {
+       "nombre": "Reclamación R 470 2024 2TA",
+       "tipo": "Notificación de reclamación",
+       "fecha": "2024-06-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2062600073426"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RILES VIÑA Y BODEGA BOTALCURA",
+    "id_sma": "9524",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -35.282886,
+    "lon": -71.773597,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9524",
+    "multa_total_uta": 129.7,
+    "fiscalizaciones": 31,
+    "rca": [
+     {
+      "descripcion": "RCA 1-2004-VII",
+      "id_seia": "190988",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=190988"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de Neutralización y Depuración de Residuos Industriales Líquidos Viña y Bodega Botalcura S.A.",
+      "id_seia": "190988",
+      "estado": "Aprobado",
+      "titular": "Viña y Bodega Botalcura S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=190988&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-006-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "21-01-2016",
+      "pdc": "No",
+      "multa_uta": 129.70000000000002,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1347",
+      "titular": "VIÑA Y BODEGA BOTALCURA S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no presentó información para los períodos de control de los meses de febrero de 2013, marzo y octubre del año 2014 y mayo, junio y julio de 2015, tal como lo indica la Tabla N° 2 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 42.7
+       },
+       {
+        "hecho": "El establecimiento industrial, no informó en los autocontroles correspondientes a los meses de marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre del año 2013, enero, febrero, abril, mayo, junio, septiembre, noviembre y diciembre del año 2014 y enero y febrero de 2015, con la frecuencia requerida en su programa de monitoreo, los parámetros que se indican en la Tabla N°3 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 40.6
+       },
+       {
+        "hecho": "El establecimiento industrial excedió el volumen de descarga límite indicado en su programa de monitoreo durante los períodos controlado de julio, agosto, septiembre, octubre, noviembre y diciembre del año 2013, enero, febrero, mayo, junio, septiembre, noviembre y diciembre del año 2014 y enero y febrero de 2015, tal como lo indica la tabla N°4 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.8
+       },
+       {
+        "hecho": "El establecimiento industrial no informó los remuestreos del período de control de los meses de marzo, abril, mayo, junio, julio, agosto, septiembre, noviembre y diciembre del año 2013, enero, febrero, abril, mayo junio, septiembre, noviembre y diciembre del año 2014 y enero y febrero de 2015, tal como se indica en la Tabla N°5 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 25.1
+       },
+       {
+        "hecho": "El establecimiento industrial superación en los niveles máximos permitidos de ciertos contaminantes establecidos en la norma de emisión antes citada, durante el período controlado durante el mes de marzo, abril, mayo, junio, julio, agosto, septiembre, noviembre y diciembre del año 2013, enero, febrero, abril, mayo, junio, septiembre y noviembre del año 2014 y enero y febrero de 2015; tal como se presenta en la TablaN°6 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 17.5
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-01-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100011611"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-12-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800015245"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Resolución Sancionatoria",
+       "tipo": "Otros",
+       "fecha": "2017-01-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200023864"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Pencahue. La más cercana es La Florida, a 11.8 km. Promedio del último año con norma de referencia: SO₂ 2.11 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en La Florida; NO₂ 9.68 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en La Florida; MP10 38.96 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en La Florida; MP2,5 23.75 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en La Florida.",
+  "estaciones": [
+   {
+    "nombre": "La Florida",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 11.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/703",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.11,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2013-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.16,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "1999-12-31",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 9.68,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.66,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2013-04-01",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.89,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2004-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.75,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 57
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 163 derechos de agua concedidos en Pencahue, por 4.882,3 l/s en total (superficial y corriente: 3.756,6 l/s, subterránea: 835,7 l/s, superficial: 268,0 l/s, superficial y detenida: 22,0 l/s). Quienes más tienen: Soc.Agricola Hda.Tonlemu Ltda. (1.200,0 l/s); Agricola Mercedario Spa. (435,0 l/s); Inmobiliaria Yelcho Limitada (400,0 l/s). Por uso: riego 3.276,5 l/s; uso industrial 150,0 l/s; bebida/uso domestico/saneamiento 41,7 l/s.",
+  "agua": {
+   "derechos": 163,
+   "caudal_total_l_s": 4882.3,
+   "por_tipo_l_s": {
+    "Consuntivo": 4732.3,
+    "No Consuntivo": 150.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 3756.63,
+    "Subterranea": 835.67,
+    "Superficial": 268.0,
+    "Superficial y Detenida": 22.0
+   },
+   "por_uso_l_s": {
+    "Riego": 3276.49,
+    "sin informar": 1329.21,
+    "Uso Industrial": 150.0,
+    "Otros Usos": 76.9,
+    "Bebida/Uso Domestico/Saneamiento": 41.7,
+    "Uso Minero": 8.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SOC.AGRICOLA HDA.TONLEMU LTDA.",
+     "caudal_l_s": 1200.0
+    },
+    {
+     "titular": "AGRICOLA MERCEDARIO SPA.",
+     "caudal_l_s": 435.0
+    },
+    {
+     "titular": "INMOBILIARIA YELCHO LIMITADA",
+     "caudal_l_s": 400.0
+    },
+    {
+     "titular": "VIÑA CONCHA Y TORO S.A.",
+     "caudal_l_s": 310.0
+    },
+    {
+     "titular": "VINA CONCHA Y TORO S.A.",
+     "caudal_l_s": 300.0
+    },
+    {
+     "titular": "AGRICOLA LA HACIENDA LIMITADA",
+     "caudal_l_s": 299.95
+    },
+    {
+     "titular": "MARIA INES GAMBOA VALENZUELA",
+     "caudal_l_s": 268.0
+    },
+    {
+     "titular": "GANADERA Y FORESTAL NACIONAL LTDA.",
+     "caudal_l_s": 167.61
+    }
+   ],
+   "sin_caudal_convertible": 4,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

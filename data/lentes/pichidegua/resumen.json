@@ -1,0 +1,240 @@
+{
+ "lente": "pichidegua",
+ "comuna": "Pichidegua",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 77,
+  "por_estado": {
+   "No Admitido a Tramitación": 30,
+   "Aprobado": 26,
+   "Desistido": 16,
+   "Rechazado": 2,
+   "No calificado": 2,
+   "En Calificación": 1
+  },
+  "en_calificacion": 1,
+  "ubicados_✔": 15,
+  "ubicados_≈": 62
+ },
+ "sma": {
+  "unidades": 23,
+  "sancionatorios": 0,
+  "fiscalizaciones": 8,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -34.347354,
+  -71.372805
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "San Fernando",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 43.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/612",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.3,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 35.01,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.76,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 20363,
+  "hombres": 10152,
+  "mujeres": 10211,
+  "viviendas": 7991,
+  "viviendas_desocupadas": 688,
+  "hogares": 7248,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 3714,
+  "pct_mayores_de_65": 18.2
+ },
+ "relaves": {
+  "en_comuna": 1,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {
+   "INACTIVO": 1
+  },
+  "depositos": [
+   {
+    "instalacion": "LA HIGUERA",
+    "empresa": "TRANSPORTE JORGE ALBORNOZ HIJO LTDA. (EX SLM FLOR DE TE)",
+    "tipo_deposito": "EMBALSE",
+    "estado": "INACTIVO",
+    "comuna": "Pichidegua",
+    "en_comuna": true,
+    "tonelaje_autorizado_t": 5329
+   }
+  ]
+ },
+ "agua": {
+  "derechos": 248,
+  "caudal_total_l_s": 2724.7,
+  "por_tipo_l_s": {
+   "Consuntivo": 2724.7
+  },
+  "por_naturaleza_l_s": {
+   "Subterranea": 2073.47,
+   "Superficial y Corriente": 576.7,
+   "Superficial": 74.53
+  },
+  "por_uso_l_s": {
+   "Riego": 1635.51,
+   "sin informar": 718.27,
+   "Bebida/Uso Domestico/Saneamiento": 290.89,
+   "Otros Usos": 80.03
+  },
+  "titulares_l_s": [
+   {
+    "titular": "OSVALDO ANTONIO BARRIENTOS VALENZUELA",
+    "caudal_l_s": 175.5
+   },
+   {
+    "titular": "AGRICOLA FORESTAL LOS OLIVOS LTDA.",
+    "caudal_l_s": 135.0
+   },
+   {
+    "titular": "MARIE ROLIN NIEUWENHUYS",
+    "caudal_l_s": 113.0
+   },
+   {
+    "titular": "RUDECINDO QUIROZ RAVANALES Y OTROS",
+    "caudal_l_s": 110.7
+   },
+   {
+    "titular": "AGRO COMERCIAL Y SERVICIOS ALMAHUE LIMITADA.",
+    "caudal_l_s": 101.0
+   },
+   {
+    "titular": "AGRICOLA SAN CLEMENTE LIMITADA",
+    "caudal_l_s": 96.55
+   },
+   {
+    "titular": "COMPAÑIA AGRICOLA FUNDO LA PROVIDENCIA LIMITADA.",
+    "caudal_l_s": 81.0
+   },
+   {
+    "titular": "JOSE VICTOR LYON KERVYN",
+    "caudal_l_s": 78.0
+   }
+  ],
+  "sin_caudal_convertible": 4,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 1814,
+  "totales": 1851,
+  "residenciales_hace_un_ano": 1754,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 40.1,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 25.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 17.9,
+    "tecnologias": [
+     "Cable (HFC)",
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 5.5,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "WOM",
+    "pct_region": 2.3,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

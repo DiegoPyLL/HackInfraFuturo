@@ -1,0 +1,419 @@
+[
+ {
+  "pregunta": "Vivo en Putaendo. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Putaendo tiene 17.336 habitantes (Censo 2024). En Putaendo el SEIA registra 58 proyectos desde 1993: 20 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 1. Lo que viene (en calificación): Declaración de Impacto Ambiental: Modificación Proyecto Fotovoltaico de 3MW, SLK CB Nueve SpA (SLK CB NUEVE SPA, DIA, inversión no informada).",
+  "en_calificacion": [
+   {
+    "id": "2166738182",
+    "nombre": "Declaración de Impacto Ambiental: Modificación Proyecto Fotovoltaico de 3MW, SLK CB Nueve SpA",
+    "titular": "SLK CB NUEVE SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 0.4296,
+    "fecha_presentacion": "04/11/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166738182&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 9 instalaciones en Putaendo: 72 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Planta Agroindustrial Carter Fruits Agroindustrial S.A (D-054-2022, con un programa de cumplimiento en ejecución). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (2 gravísimos y 5 leves); 5 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Planta Agroindustrial Carter Fruits Agroindustrial S.A (D-054-2022, gravísimo, incumple la RCA 7/2014): «4. Deficiente monitoreo de aguas subterráneas, por los siguientes hechos».\n• Minera Vizcachitas (D-012-2017, gravísimo): «Modificación de proyecto de prospección minera en el sector de Las Tejas, en la comuna de Putaendo, sin contar con resolución de calificación ambiental, produciéndose intervención del hábitat de especies de flora y fauna nativa, así como la alteración de cursos de agua, como consecuencia de las obras asociadas al…».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "MINERA VIZCACHITAS",
+    "id_sma": "13181",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -32.415426,
+    "lon": -70.426616,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13181",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 012-2019-V",
+      "id_seia": "2139242144",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2139242144"
+     },
+     {
+      "descripcion": "RCA 14-2021-V",
+      "id_seia": "2143396497",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2143396497"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "\"Regularización plataformas de sondajes mineros, sector Las Tejas\"",
+      "id_seia": "2139242144",
+      "estado": "Aprobado",
+      "titular": "Cia Minera Vizcachitas Holding",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2139242144&modo=ficha"
+     },
+     {
+      "nombre": "Sondajes Mineros de Prefactibilidad Las Tejas",
+      "id_seia": "2143396497",
+      "estado": "Aprobado",
+      "titular": "Cia Minera Vizcachitas Holding",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2143396497&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-012-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "17-04-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1528",
+      "titular": "CIA MINERA VIZCACHITAS HOLDING",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Modificación de proyecto de prospección minera en el sector de Las Tejas, en la comuna de Putaendo, sin contar con resolución de calificación ambiental, produciéndose intervención del hábitat de especies de flora y fauna nativa, así como la alteración de cursos de agua, como consecuencia de las obras asociadas al desarrollo de la actividad de prospección minera",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-04-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100016936"
+      },
+      "resolucion": {
+       "nombre": "Res Ex N°2669 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2021-12-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700049672"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 2669",
+       "tipo": "Otros",
+       "fecha": "2022-01-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200049725"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA AGROINDUSTRIAL CARTER FRUITS AGROINDUSTRIAL S.A",
+    "id_sma": "1765",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -32.5354111,
+    "lon": -70.6653221,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1765",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 18,
+    "rca": [
+     {
+      "descripcion": "RCA 104-2007-V",
+      "id_seia": "1677397",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1677397"
+     },
+     {
+      "descripcion": "RCA 7-2014-V",
+      "id_seia": "7072163",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7072163"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "IMPLEMENTACIÓN DE UNA PLANTA DE TRATAMIENTO DE RILES",
+      "id_seia": "1677397",
+      "estado": "Aprobado",
+      "titular": "CARTER FRUITS AGROINDUSTRIAL S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1677397&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-054-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "24-03-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2846",
+      "titular": "CARTER FRUITS AGROINDUSTRIAL S A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "1. Deficiente sistema de medición de caudal de Riles, por los siguientes hechos:\n1.1 Ausencia de caudalímetro a la salida del ducto que conduce los Riles.\n1.2 Falta de monitoreo diario del caudal de Riles.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7072163"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "2. Deficiente manejo de lodos, por los siguientes hechos:\n2.1 Acopio de lodos en suelo natural.\n2.2 Mantener lodos con un pH de 6,8, según análisis efectuado en abril de 2019.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7072163"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "3. Disposición de Riles con disconformidades de parámetros de calidad (Sólidos suspendidos totales y pH).",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7072163"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "4. Deficiente monitoreo de aguas subterráneas, por los siguientes hechos:\n4.1 No implementar sondas para el monitoreo de humedad de suelo en el sector del tranque de acumulación.\n4.2 No efectuar monitoreos de aguas subterráneas en los pozos ubicados aguas arriba y aguas abajo del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7072163"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "5. No obtener permiso ambiental sectorial para la construcción, modificación y ampliación de cualquier planta de tratamiento de basuras y desperdicios de cualquier clase; o para instalación de todo lugar destinado a la acumulación, selección, industrialización, comercio o disposición final de basuras y desperdicios de cualquier clase.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "7/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7072163"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "6. No realizar análisis de lodos con una Entidad Técnica de Fiscalización Ambiental (“ETFA”).",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-03-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100050811"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex 10 interesada",
+       "tipo": "Otros",
+       "fecha": "2026-05-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094144"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Putaendo. La más cercana es Los Andes, a 26.6 km. Promedio del último año con norma de referencia: NO₂ 7.02 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Los Andes. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Los Andes",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 26.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/532",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.28,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.02,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2017-06-17",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2010-11-06",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 52.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-08-01",
+      "hasta": "2009-01-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 23.32,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 644 derechos de agua concedidos en Putaendo, por 111.513,4 l/s en total (superficial y corriente: 108.187,8 l/s, superficial: 2.652,5 l/s, subterránea: 665,0 l/s, superficial y detenida: 8,1 l/s, sin informar: 0,0 l/s). Quienes más tienen: Direccion De Obras Hidraulicas Region De Valparaiso (93.184,1 l/s); Renato Sepulveda Nebel (7.144,1 l/s); Fisco, Direccion De Obras Hidraulicas (3.805,2 l/s). Por uso: energia hidroeléctrica 93.184,1 l/s; riego 2.399,2 l/s; bebida/uso domestico/saneamiento 20,8 l/s.",
+  "agua": {
+   "derechos": 644,
+   "caudal_total_l_s": 111513.35,
+   "por_tipo_l_s": {
+    "No Consuntivo": 104164.0,
+    "Consuntivo": 7349.35,
+    "sin informar": 0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 108187.77,
+    "Superficial": 2652.53,
+    "Subterranea": 664.95,
+    "Superficial y Detenida": 8.1,
+    "sin informar": 0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 93184.1,
+    "sin informar": 15909.35,
+    "Riego": 2399.15,
+    "Bebida/Uso Domestico/Saneamiento": 20.75
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS REGION DE VALPARAISO",
+     "caudal_l_s": 93184.1
+    },
+    {
+     "titular": "RENATO SEPULVEDA NEBEL",
+     "caudal_l_s": 7144.1
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 3805.18
+    },
+    {
+     "titular": "JUNTA DE VIGILANCIA DEL RIO PUTAENDO",
+     "caudal_l_s": 2039.0
+    },
+    {
+     "titular": "JORGE WENKE HARNECKER",
+     "caudal_l_s": 1950.0
+    },
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS - REGION DE ARICA Y PARINACOTA",
+     "caudal_l_s": 1268.39
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA MARIA DEL TRANSITO LIMITADA",
+     "caudal_l_s": 160.0
+    },
+    {
+     "titular": "EMPRESA DE SERVICIOS SANITARIOS LAGO PEÑUELAS S.A.",
+     "caudal_l_s": 153.0
+    }
+   ],
+   "sin_caudal_convertible": 68,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

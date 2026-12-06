@@ -1,0 +1,280 @@
+{
+ "lente": "san-esteban",
+ "comuna": "San Esteban",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 127,
+  "por_estado": {
+   "Aprobado": 54,
+   "No Admitido a Tramitación": 45,
+   "Desistido": 20,
+   "Rechazado": 5,
+   "Caducado": 1,
+   "En Calificación": 1,
+   "En Admisión": 1
+  },
+  "en_calificacion": 2,
+  "ubicados_✔": 15,
+  "ubicados_≈": 112
+ },
+ "sma": {
+  "unidades": 17,
+  "sancionatorios": 0,
+  "fiscalizaciones": 37,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -32.79277934,
+  -70.575144
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Los Andes",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 6.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/532",
+    "parametros": [
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.28,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.02,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2017-06-17",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-08-28",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2010-11-06",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 52.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-08-01",
+      "hasta": "2009-01-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 23.32,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 20112,
+  "hombres": 9835,
+  "mujeres": 10277,
+  "viviendas": 8216,
+  "viviendas_desocupadas": 1026,
+  "hogares": 7127,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 2884,
+  "pct_mayores_de_65": 14.3
+ },
+ "relaves": {
+  "en_comuna": 1,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {
+   "INACTIVO": 1
+  },
+  "depositos": [
+   {
+    "instalacion": "EMBALSE DE RELAVES",
+    "empresa": "CIA. MINERA PIMENTON",
+    "tipo_deposito": "EMBALSE",
+    "estado": "INACTIVO",
+    "comuna": "San Esteban",
+    "en_comuna": true,
+    "tonelaje_autorizado_t": 1019520
+   }
+  ]
+ },
+ "agua": {
+  "derechos": 101,
+  "caudal_total_l_s": 41091.31,
+  "por_tipo_l_s": {
+   "No Consuntivo": 28158.82,
+   "Consuntivo": 12932.5
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 40096.71,
+   "Subterranea": 979.3,
+   "Superficial": 15.3
+  },
+  "por_uso_l_s": {
+   "sin informar": 38690.6,
+   "Riego": 2004.89,
+   "Energia Hidroeléctrica": 361.32,
+   "Bebida/Uso Domestico/Saneamiento": 24.5,
+   "Otros Usos": 10.0
+  },
+  "titulares_l_s": [
+   {
+    "titular": "COLBUN S.A.",
+    "caudal_l_s": 23630.22
+   },
+   {
+    "titular": "MINERA VALPARAISO S.A.",
+    "caudal_l_s": 9000.0
+   },
+   {
+    "titular": "COLBUN S.A",
+    "caudal_l_s": 4000.0
+   },
+   {
+    "titular": "ASOCIACION DE AGRICULTORES DE PETORCA A.G.",
+    "caudal_l_s": 1290.17
+   },
+   {
+    "titular": "JUNTA DE VIGILANCIA DE LA PRIMERA SECCION DEL RIO ACONCAGUA",
+    "caudal_l_s": 1126.25
+   },
+   {
+    "titular": "FISCO DE CHILE",
+    "caudal_l_s": 539.69
+   },
+   {
+    "titular": "ESVAL S.A.",
+    "caudal_l_s": 200.0
+   },
+   {
+    "titular": "AGRICOLA Y GANADERA EL TRAPICHE LDTA.",
+    "caudal_l_s": 141.94
+   }
+  ],
+  "sin_caudal_convertible": 11,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 4123,
+  "totales": 4266,
+  "residenciales_hace_un_ano": 3887,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 33.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 29.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 22.7,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 8.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 3.3,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "WOM",
+    "pct_region": 1.5,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

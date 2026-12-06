@@ -1,0 +1,120 @@
+[
+ {
+  "pregunta": "Vivo en Lago Verde. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Lago Verde tiene 779 habitantes (Censo 2024). En Lago Verde el SEIA registra 20 proyectos desde 1993: 9 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 12 instalaciones en Lago Verde: 2 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Lago Verde. La más cercana es Vialidad, a 111.7 km. Promedio del último año con norma de referencia: MP2,5 18.36 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Vialidad.",
+  "estaciones": [
+   {
+    "nombre": "Vialidad",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 111.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/B05",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2017-10-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.36,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 194 derechos de agua concedidos en Lago Verde, por 29.414,0 l/s en total (superficial y corriente: 29.399,0 l/s, superficial: 15,0 l/s). Quienes más tienen: Jorge Pedro Aubel Casarotto (8.400,0 l/s); Juan Luis Galvez Espinoza (8.178,8 l/s); Eduardo Enrique Hofmann Nanning (6.000,0 l/s). Por uso: piscicultura 10.000,0 l/s; energia hidroeléctrica 5.294,7 l/s; riego 1.652,7 l/s.",
+  "agua": {
+   "derechos": 194,
+   "caudal_total_l_s": 29414.02,
+   "por_tipo_l_s": {
+    "No Consuntivo": 26127.48,
+    "Consuntivo": 3286.54
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 29399.02,
+    "Superficial": 15.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 11090.62,
+    "Piscicultura": 10000.0,
+    "Energia Hidroeléctrica": 5294.72,
+    "Riego": 1652.72,
+    "Bebida/Uso Domestico/Saneamiento": 1370.96,
+    "Uso Minero": 5.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "JORGE PEDRO AUBEL CASAROTTO",
+     "caudal_l_s": 8400.0
+    },
+    {
+     "titular": "JUAN LUIS GALVEZ ESPINOZA",
+     "caudal_l_s": 8178.83
+    },
+    {
+     "titular": "EDUARDO ENRIQUE HOFMANN NANNING",
+     "caudal_l_s": 6000.0
+    },
+    {
+     "titular": "LA TAPERA S.A.",
+     "caudal_l_s": 2685.42
+    },
+    {
+     "titular": "CARLOS ASI CASAS",
+     "caudal_l_s": 2380.17
+    },
+    {
+     "titular": "ILUSTRE MUNICIPALIDAD DE LAGO VERDE",
+     "caudal_l_s": 800.0
+    },
+    {
+     "titular": "LORENZO SOLIS FIGUEROA",
+     "caudal_l_s": 98.0
+    },
+    {
+     "titular": "THOMAS SCHWINGELER REUTTER",
+     "caudal_l_s": 80.0
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

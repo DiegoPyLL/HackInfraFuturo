@@ -1,0 +1,455 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "cabildo",
+  "caja": [
+   -71.1957,
+   -32.6915,
+   -70.7881,
+   -32.3088
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 14,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06879447,
+     -32.37051042
+    ]
+   },
+   "properties": {
+    "id": "dga:05120002",
+    "red": "DGA",
+    "cod_bna": "05120002",
+    "nombre": "Rio Petorca Antes Pueblo Pedegua (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Petorca Bajo (Entre Las Palmas y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.37051042,
+    "lon": -71.06879447,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.09066732,
+     -32.39137952
+    ]
+   },
+   "properties": {
+    "id": "dga:05120019",
+    "red": "DGA",
+    "cod_bna": "05120019",
+    "nombre": "Apr Artificio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Bajo (Entre Las Palmas y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.39137952,
+    "lon": -71.09066732,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15988449,
+     -32.36946942
+    ]
+   },
+   "properties": {
+    "id": "dga:05120021",
+    "red": "DGA",
+    "cod_bna": "05120021",
+    "nombre": "Apr La Canela",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Ligua",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Bajo (Entre Las Palmas y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.36946942,
+    "lon": -71.15988449,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8812084,
+     -32.40414192
+    ]
+   },
+   "properties": {
+    "id": "dga:05210010",
+    "red": "DGA",
+    "cod_bna": "05210010",
+    "nombre": "Apr La Vina-La Vega",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "2018-08-02",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Medio (entre Quebrada La Cerrada y Los Angeles)",
+    "actualizado": "2022-07-01",
+    "lat": -32.40414192,
+    "lon": -70.8812084,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.00559855,
+     -32.43986776
+    ]
+   },
+   "properties": {
+    "id": "dga:05211001",
+    "red": "DGA",
+    "cod_bna": "05211001",
+    "nombre": "Estero Los Angeles Antes Rio Alicahue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "1972-11-01",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Medio (entre Quebrada La Cerrada y Los Angeles)",
+    "actualizado": "2022-07-01",
+    "lat": -32.43986776,
+    "lon": -71.00559855,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95930753,
+     -32.49558483
+    ]
+   },
+   "properties": {
+    "id": "dga:05211005",
+    "red": "DGA",
+    "cod_bna": "05211005",
+    "nombre": "Apr La Mora",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "2018-08-02",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Medio (entre Quebrada La Cerrada y Los Angeles)",
+    "actualizado": "2022-07-01",
+    "lat": -32.49558483,
+    "lon": -70.95930753,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08295618,
+     -32.42910607
+    ]
+   },
+   "properties": {
+    "id": "dga:05220002",
+    "red": "DGA",
+    "cod_bna": "05220002",
+    "nombre": "Rio Ligua En Cabildo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "1973-04-01",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Bajo (Entre Estero Los Angeles y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.42910607,
+    "lon": -71.08295618,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0854696,
+     -32.42049676
+    ]
+   },
+   "properties": {
+    "id": "dga:05220003",
+    "red": "DGA",
+    "cod_bna": "05220003",
+    "nombre": "Rio Ligua Antes Filtracion (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Bajo (Entre Estero Los Angeles y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.42049676,
+    "lon": -71.0854696,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10213546,
+     -32.43717466
+    ]
+   },
+   "properties": {
+    "id": "dga:05220004",
+    "red": "DGA",
+    "cod_bna": "05220004",
+    "nombre": "Rio Ligua Despues Filtracion (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Bajo (Entre Estero Los Angeles y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.43717466,
+    "lon": -71.10213546,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18344632,
+     -32.48383162
+    ]
+   },
+   "properties": {
+    "id": "dga:05220005",
+    "red": "DGA",
+    "cod_bna": "05220005",
+    "nombre": "Estero Las Pataguas Antes Rio La Ligua (",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Ligua",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Bajo (Entre Estero Los Angeles y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.48383162,
+    "lon": -71.18344632,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18816944,
+     -32.47939371
+    ]
+   },
+   "properties": {
+    "id": "dga:05220014",
+    "red": "DGA",
+    "cod_bna": "05220014",
+    "nombre": "Apr El Carmen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Ligua",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Bajo (Entre Estero Los Angeles y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.47939371,
+    "lon": -71.18816944,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07385936,
+     -32.41356372
+    ]
+   },
+   "properties": {
+    "id": "dga:05220015",
+    "red": "DGA",
+    "cod_bna": "05220015",
+    "nombre": "Apr San Jose",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Bajo (Entre Estero Los Angeles y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.41356372,
+    "lon": -71.07385936,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15213637,
+     -32.65383408
+    ]
+   },
+   "properties": {
+    "id": "dga:05424003",
+    "red": "DGA",
+    "cod_bna": "05424003",
+    "nombre": "Estero El Cobre En Puente Mina (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Nogales",
+    "vigente": false,
+    "desde": "1976-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.65383408,
+    "lon": -71.15213637,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15010562,
+     -32.65049609
+    ]
+   },
+   "properties": {
+    "id": "dga:05424004",
+    "red": "DGA",
+    "cod_bna": "05424004",
+    "nombre": "Estero El Cobre Despues Relave Mina El Soldado",
+    "medio": "cauce de agua superficial",
+    "comuna": "Nogales",
+    "vigente": false,
+    "desde": "1975-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.65049609,
+    "lon": -71.15010562,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

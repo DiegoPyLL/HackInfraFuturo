@@ -1,0 +1,155 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "gorbea",
+  "caja": [
+   -72.8,
+   -39.3833,
+   -72.511,
+   -38.9868
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 4,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.54361211,
+     -39.01555836
+    ]
+   },
+   "properties": {
+    "id": "dga:09430004",
+    "red": "DGA",
+    "cod_bna": "09430004",
+    "nombre": "Apr Carilafquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pitrufquén",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Tolten Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -39.01555836,
+    "lon": -72.54361211,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.67915336,
+     -39.11773935
+    ]
+   },
+   "properties": {
+    "id": "dga:09434001",
+    "red": "DGA",
+    "cod_bna": "09434001",
+    "nombre": "Rio Donguil En Gorbea",
+    "medio": "cauce de agua superficial",
+    "comuna": "Gorbea",
+    "vigente": true,
+    "desde": "1985-03-01",
+    "hasta": "",
+    "subcuenca": "Tolten Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -39.11773935,
+    "lon": -72.67915336,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60500657,
+     -39.02750312
+    ]
+   },
+   "properties": {
+    "id": "dga:09434002",
+    "red": "DGA",
+    "cod_bna": "09434002",
+    "nombre": "Apr Loica-Pulon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pitrufquén",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Tolten Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -39.02750312,
+    "lon": -72.60500657,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.62029415,
+     -39.37205895
+    ]
+   },
+   "properties": {
+    "id": "dga:10130002",
+    "red": "DGA",
+    "cod_bna": "10130002",
+    "nombre": "Rio Cruces Ante Loncoche",
+    "medio": "cauce de agua superficial",
+    "comuna": "Loncoche",
+    "vigente": true,
+    "desde": "2005-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Cruces",
+    "actualizado": "2022-07-01",
+    "lat": -39.37205895,
+    "lon": -72.62029415,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

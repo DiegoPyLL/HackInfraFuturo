@@ -1,0 +1,464 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Lautaro",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.147597,
+     -38.48491
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Dollinco",
+    "tipo_unidad": "Retén",
+    "comuna": "Lautaro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.451358,
+     -38.634385
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pillanelbun",
+    "tipo_unidad": "Retén",
+    "comuna": "Lautaro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.002814,
+     -38.685896
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cherquenco",
+    "tipo_unidad": "Retén",
+    "comuna": "Vilcún",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.375719,
+     -38.336529
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pua",
+    "tipo_unidad": "Retén",
+    "comuna": "Victoria",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.505171,
+     -38.677615
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cajón",
+    "tipo_unidad": "Retén",
+    "comuna": "Vilcún",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.377359,
+     -38.419818
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Perquenco",
+    "tipo_unidad": "Retén",
+    "comuna": "Perquenco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.439809,
+     -38.533131
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría Lautaro",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Lautaro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58463,
+     -38.74043
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Temuco",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Temuco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59288,
+     -38.75825
+    ]
+   },
+   "properties": {
+    "nombre": "3ra. Comisaría Padre Las Casas",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Padre Las Casas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.64039,
+     -38.73249
+    ]
+   },
+   "properties": {
+    "nombre": "8va. Comisaría Temuco",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Temuco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.883186,
+     -38.438866
+    ]
+   },
+   "properties": {
+    "nombre": "5ta. Comisaría Curacautin",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Curacautín",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.224861,
+     -38.671361
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Vilcun",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Vilcún",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.455074,
+     -38.625106
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carreteras Cautin Norte",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Lautaro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60985,
+     -38.75039
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Poniente Los Avellanos",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Temuco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.571678,
+     -38.734311
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría I.A.T. Temuco",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Temuco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.121978,
+     -38.660994
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Patricio",
+    "tipo_unidad": "Retén",
+    "comuna": "Vilcún",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.165471,
+     -38.368158
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Selva Oscura",
+    "tipo_unidad": "Retén",
+    "comuna": "Victoria",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59546,
+     -38.73971
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada Antinarcóticos Temuco",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Antonio Varas 459, Temuco",
+    "unidades": [
+     "Brigada Antinarcóticos Temuco"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58981,
+     -38.73425
+    ]
+   },
+   "properties": {
+    "nombre": "Departamento de Extranjería y Policía Internacional Temuco",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Miraflores 724, Temuco",
+    "unidades": [
+     "Departamento de Extranjería y Policía Internacional Temuco"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58516,
+     -38.73253
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Francisco Bilbao, 1025, Temuco",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Francisco Bilbao, 1025, Temuco",
+    "unidades": [
+     "Brigada Investigadora de Delitos Económicos Temuco",
+     "Brigada Investigadora de Delitos Sexuales y Menores Temuco",
+     "Brigada Investigadora de Robos Temuco",
+     "Brigada de Homicidios Temuco",
+     "Brigada de Investigación Criminal Temuco",
+     "Laboratorio de Criminalística Regional Temuco"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45413,
+     -38.50843
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Lautaro",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Manuel Montt 310, Lautaro",
+    "unidades": [
+     "Brigada de Investigación Criminal Lautaro"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": true
+   }
+  }
+ ]
+}

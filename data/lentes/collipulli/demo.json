@@ -1,0 +1,380 @@
+[
+ {
+  "pregunta": "Vivo en Collipulli. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Collipulli tiene 24.303 habitantes (Censo 2024). En Collipulli el SEIA registra 163 proyectos desde 1993: 73 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 29 instalaciones en Collipulli: 169 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Planta Molinera El Globo De Collipulli. (D-106-2024, en curso). Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 53,2 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (3 leves). Los casos más graves:\n• Taller Lubricentro Lynch (D-218-2022, leve, multa de 1,2 UTA, pagada): «La obtención, con».\n• Planta Molinera El Globo De Collipulli. (D-106-2024, leve): «La obtención, con fecha 11 de abril de 2023, de unos Niveles de Presión Sonora Corregidos (NPC) de 60 dB(A), de 63 dB(A), y de 59 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa y en receptores sensibles ubicados en Zona III».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-106-2024 (Resolución Sancionatoria, 05-03-2025).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTA MOLINERA EL GLOBO DE COLLIPULLI.",
+    "id_sma": "21514",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -37.95411,
+    "lon": -72.44426,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21514",
+    "multa_total_uta": 52.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-106-2024",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "29-05-2024",
+      "pdc": "No",
+      "multa_uta": 52.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3677",
+      "titular": "Alimentos El Globo S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 11 de abril de 2023, de unos Niveles de Presión Sonora Corregidos (NPC) de 60 dB(A), de 63 dB(A), y de 59 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa y en receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-05-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100071491"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-03-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800081183"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación tercero Res. Ex.2655/2026",
+       "tipo": "Otros",
+       "fecha": "2026-10-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100313"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TALLER LUBRICENTRO LYNCH",
+    "id_sma": "16207",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Otras",
+    "lat": -37.953582127687106,
+    "lon": -72.43914608761901,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16207",
+    "multa_total_uta": 1.2,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-218-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "13-09-2022",
+      "pdc": "No",
+      "multa_uta": 1.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3047",
+      "titular": "COMERCIAL BENITO SANHUEZA E.I.R.L.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con\nfecha 30 de diciembre\nde 2019, de un Nivel de\nPresión Sonora\nCorregido (NPC) de 66\ndB(A), medición\nefectuada en horario\ndiurno, en condición\nexterna y en un\nreceptor sensible\nubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.2
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-09-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100054971"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-05-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800060764"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación interesado Res. Ex. N° 2175/2026",
+       "tipo": "Otros",
+       "fecha": "2026-08-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097189"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "QUIMETAL INDUSTRIAL",
+    "id_sma": "11246",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta procesadora de productos químicos",
+    "lat": -37.794479,
+    "lon": -72.48472,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11246",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 56,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-042-2015",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "20-11-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1301",
+      "titular": "QUIMETAL INDUSTRIAL S A",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no presentó información para el período de control de los meses de Julio y Octubre del año 2013, y Enero, Febrero y Junio del año 2014, tal como lo indica la Tabla N° 2 de la presente formulación de cargos",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010964"
+      },
+      "resolucion": {
+       "nombre": "Resolución Exenta N° 619",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-05-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700029527"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Exenta N° 619",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-05-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700029527"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Collipulli. La más cercana es Lautaro, a 53.4 km. Promedio del último año con norma de referencia: SO₂ 1.52 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Lautaro; NO₂ 20.41 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Lautaro; MP10 51.2 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Lautaro; MP2,5 34.93 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Lautaro.",
+  "estaciones": [
+   {
+    "nombre": "Lautaro",
+    "propietario": "CMPC PULP SpA",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 53.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/870",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.52,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.41,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-02",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.58,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.52,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 51.2,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-04-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 34.93,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 77
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 354 derechos de agua concedidos en Collipulli, por 499.477,4 l/s en total (superficial y corriente: 498.711,5 l/s, superficial: 500,0 l/s, subterránea: 263,9 l/s, superficial y detenida: 2,0 l/s). Quienes más tienen: Compañia Hidroelectrica Cuarto Quinto Limitada (279.354,2 l/s); Sur Electricidad Y Energia S.A. (112.617,5 l/s); Hidroelectrica Agua Viva S.A. (33.248,2 l/s). Por uso: energia hidroeléctrica 235.831,4 l/s; riego 1.469,8 l/s; uso industrial 351,0 l/s.",
+  "agua": {
+   "derechos": 354,
+   "caudal_total_l_s": 499477.4,
+   "por_tipo_l_s": {
+    "No Consuntivo": 494678.12,
+    "Consuntivo": 4799.28
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 498711.5,
+    "Superficial": 500.0,
+    "Subterranea": 263.91,
+    "Superficial y Detenida": 2.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 261666.53,
+    "Energia Hidroeléctrica": 235831.35,
+    "Riego": 1469.84,
+    "Uso Industrial": 351.0,
+    "Bebida/Uso Domestico/Saneamiento": 158.69
+   },
+   "titulares_l_s": [
+    {
+     "titular": "COMPAÑIA HIDROELECTRICA CUARTO QUINTO LIMITADA",
+     "caudal_l_s": 279354.17
+    },
+    {
+     "titular": "SUR ELECTRICIDAD Y ENERGIA S.A.",
+     "caudal_l_s": 112617.5
+    },
+    {
+     "titular": "HIDROELECTRICA AGUA VIVA S.A.",
+     "caudal_l_s": 33248.25
+    },
+    {
+     "titular": "EXPLORACIONES, INVERSIONES Y ASESORIAS HUTURI S.A.",
+     "caudal_l_s": 12988.33
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 10506.35
+    },
+    {
+     "titular": "GESTION DE AGUAS Y GENERACION S.A.",
+     "caudal_l_s": 10003.0
+    },
+    {
+     "titular": "GONZALO GUAJARDO PIZARRO",
+     "caudal_l_s": 6612.5
+    },
+    {
+     "titular": "SOCIEDAD ENERGIAS RENOVABLES LAGUNA GRANDE LTDA.",
+     "caudal_l_s": 5003.92
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

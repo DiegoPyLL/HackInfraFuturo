@@ -1,0 +1,913 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "San Antonio",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "106103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.608623,
+     -33.588809
+    ]
+   },
+   "properties": {
+    "codigo": "106103",
+    "nombre": "Hospital Claudio Vicuña ( San Antonio)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Carmen Guerrero 945",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.614047,
+     -33.601628
+    ]
+   },
+   "properties": {
+    "codigo": "200106",
+    "nombre": "SAPU Barrancas",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Barros Luco 2347",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106826",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.598547,
+     -33.546833
+    ]
+   },
+   "properties": {
+    "codigo": "106826",
+    "nombre": "SAPU Cartagena",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Crescente Errázuriz 665",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.606125,
+     -33.567502
+    ]
+   },
+   "properties": {
+    "codigo": "200107",
+    "nombre": "SAPU Diputado Manuel Bustos Huerta",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Alcalde Reinaldo Barahona 1150",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200611",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.663341,
+     -33.456697
+    ]
+   },
+   "properties": {
+    "codigo": "200611",
+    "nombre": "SAPU El Tabo",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "San Marcos 729",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106829",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.601307,
+     -33.609329
+    ]
+   },
+   "properties": {
+    "codigo": "106829",
+    "nombre": "SAR Nestor Fernández Thomas",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "José Miguel Carrera",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200926",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.663179,
+     -33.456737
+    ]
+   },
+   "properties": {
+    "codigo": "200926",
+    "nombre": "SUR El Tabo",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "San Marcos 729",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200730",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.612435,
+     -33.64399
+    ]
+   },
+   "properties": {
+    "codigo": "200730",
+    "nombre": "SUR Rocas de Santo Domingo",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Las Hortensias 146",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106736",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61739,
+     -33.57843
+    ]
+   },
+   "properties": {
+    "codigo": "106736",
+    "nombre": "Centro Comunitario de Salud Familiar Cerro Alegre",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Agustín Kropp 583",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110783",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32788,
+     -33.76008
+    ]
+   },
+   "properties": {
+    "codigo": "110783",
+    "nombre": "Centro Comunitario de Salud Familiar Codigua",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ruta G. Km. 8 688",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106416",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.626162,
+     -33.498534
+    ]
+   },
+   "properties": {
+    "codigo": "106416",
+    "nombre": "Centro Comunitario de Salud Familiar Las Cruces (El Tabo)",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Lincoln 174",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106422",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.59579,
+     -33.63094
+    ]
+   },
+   "properties": {
+    "codigo": "106422",
+    "nombre": "Centro Comunitario de Salud Familiar Lo Gallardo",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Juan 2698",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110781",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23202,
+     -33.67893
+    ]
+   },
+   "properties": {
+    "codigo": "110781",
+    "nombre": "Centro Comunitario de Salud Familiar Obispo Pablo Lizama",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Guillermo Vera 2091",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106409",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.59618,
+     -33.52637
+    ]
+   },
+   "properties": {
+    "codigo": "106409",
+    "nombre": "Centro Comunitario de Salud Familiar San Sebastian",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Central, San Sebastian 124",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106729",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.6193,
+     -33.61735
+    ]
+   },
+   "properties": {
+    "codigo": "106729",
+    "nombre": "Centro Comunitario de Salud Familiar Tejas Verdes",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Claveles 347",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106333",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.60551,
+     -33.59751
+    ]
+   },
+   "properties": {
+    "codigo": "106333",
+    "nombre": "Centro de Salud Familiar 30 de Marzo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Brockman 1700",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106319",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61341,
+     -33.60212
+    ]
+   },
+   "properties": {
+    "codigo": "106319",
+    "nombre": "Centro de Salud Familiar Barrancas",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Barros Luco 2370",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106326",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.59871,
+     -33.54679
+    ]
+   },
+   "properties": {
+    "codigo": "106326",
+    "nombre": "Centro de Salud Familiar Cartagena",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Crescente Errázuriz 665",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106336",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.60578,
+     -33.56746
+    ]
+   },
+   "properties": {
+    "codigo": "106336",
+    "nombre": "Centro de Salud Familiar Diputado Manuel Bustos Huerta",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Reinaldo Barahona 1150",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106338",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.66318,
+     -33.45674
+    ]
+   },
+   "properties": {
+    "codigo": "106338",
+    "nombre": "Centro de Salud Familiar El Tabo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Marcos 729",
+    "comuna": "El Tabo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106337",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61244,
+     -33.64399
+    ]
+   },
+   "properties": {
+    "codigo": "106337",
+    "nombre": "Centro de Salud Familiar Fernando Rodriguez Vicuña",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Hortensias 146",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200965",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.234276,
+     -33.682339
+    ]
+   },
+   "properties": {
+    "codigo": "200965",
+    "nombre": "Centro de Salud Familiar Florencia",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Libertad 1923",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106329",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.60113,
+     -33.609665
+    ]
+   },
+   "properties": {
+    "codigo": "106329",
+    "nombre": "Centro de Salud Familiar Néstor Fernández Thomas",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "José Miguel Carrera 1015",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106314",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.60989,
+     -33.58948
+    ]
+   },
+   "properties": {
+    "codigo": "106314",
+    "nombre": "Centro de Salud Familiar San Antonio",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Lucía Subercaseux 116",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110380",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25757,
+     -33.7735
+    ]
+   },
+   "properties": {
+    "codigo": "110380",
+    "nombre": "Centro de Salud Familiar San Manuel",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino San Manuel S/N Ruta G-668",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.657738,
+     -33.861645
+    ]
+   },
+   "properties": {
+    "codigo": "106407",
+    "nombre": "Posta de Salud Rural Bucalemu (Santo Domingo)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Bucalemu",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110475",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.256737,
+     -33.503619
+    ]
+   },
+   "properties": {
+    "codigo": "110475",
+    "nombre": "Posta de Salud Rural Chorombo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Chorombo Alto",
+    "comuna": "María Pinto",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106418",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.424172,
+     -33.735169
+    ]
+   },
+   "properties": {
+    "codigo": "106418",
+    "nombre": "Posta de Salud Rural Cuncumén (San Antonio)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Councumén",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.363168,
+     -33.752633
+    ]
+   },
+   "properties": {
+    "codigo": "106417",
+    "nombre": "Posta de Salud Rural El Asilo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío El Asilo",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61981,
+     -33.77087
+    ]
+   },
+   "properties": {
+    "codigo": "106413",
+    "nombre": "Posta de Salud Rural El Convento",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Convento",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106421",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.47756,
+     -33.54581
+    ]
+   },
+   "properties": {
+    "codigo": "106421",
+    "nombre": "Posta de Salud Rural El Turco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío El Turco",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106420",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44412,
+     -33.613063
+    ]
+   },
+   "properties": {
+    "codigo": "106420",
+    "nombre": "Posta de Salud Rural Leyda",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Leyda",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54215,
+     -33.52184
+    ]
+   },
+   "properties": {
+    "codigo": "106408",
+    "nombre": "Posta de Salud Rural Lo Abarca",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Lo Abarca",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.52763,
+     -33.53304
+    ]
+   },
+   "properties": {
+    "codigo": "106406",
+    "nombre": "Posta de Salud Rural Lo Zárate",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Lo Zárate",
+    "comuna": "Cartagena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54312,
+     -33.63487
+    ]
+   },
+   "properties": {
+    "codigo": "106419",
+    "nombre": "Posta de Salud Rural San Juan de San Antonio",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector San Juan de San Antonio",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200716",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.608888,
+     -33.588121
+    ]
+   },
+   "properties": {
+    "codigo": "200716",
+    "nombre": "Clínica Intermedical",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Luis Reuss, piso 1 246",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106205",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.608864,
+     -33.58032
+    ]
+   },
+   "properties": {
+    "codigo": "106205",
+    "nombre": "Clínica San Antonio",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Lauro Barros 163",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.611996,
+     -33.584329
+    ]
+   },
+   "properties": {
+    "codigo": "106204",
+    "nombre": "Clínica San Julián",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "21 de Mayo 460",
+    "comuna": "San Antonio",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110268",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23301,
+     -33.6801
+    ]
+   },
+   "properties": {
+    "codigo": "110268",
+    "nombre": "Clínica del Trabajador AChS",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Merced 710",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  }
+ ]
+}

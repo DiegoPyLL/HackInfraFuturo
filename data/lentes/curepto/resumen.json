@@ -1,0 +1,215 @@
+{
+ "lente": "curepto",
+ "comuna": "Curepto",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 47,
+  "por_estado": {
+   "Aprobado": 19,
+   "No Admitido a Tramitación": 14,
+   "Desistido": 11,
+   "Rechazado": 3
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 4,
+  "ubicados_≈": 43
+ },
+ "sma": {
+  "unidades": 6,
+  "sancionatorios": 0,
+  "fiscalizaciones": 1,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -35.102788000000004,
+  -71.88419999999999
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Universidad de Talca",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 40.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/711",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.99,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.04,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 9519,
+  "hombres": 4876,
+  "mujeres": 4643,
+  "viviendas": 5199,
+  "viviendas_desocupadas": 1384,
+  "hogares": 3788,
+  "personas_por_hogar": 2.5,
+  "mayores_de_65": 2281,
+  "pct_mayores_de_65": 24.0
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 155,
+  "caudal_total_l_s": 5758.82,
+  "por_tipo_l_s": {
+   "Consuntivo": 5758.82
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 4142.75,
+   "Superficial": 1505.3,
+   "Subterranea": 110.77
+  },
+  "por_uso_l_s": {
+   "Riego": 3242.59,
+   "sin informar": 2482.55,
+   "Bebida/Uso Domestico/Saneamiento": 33.35,
+   "Otros Usos": 0.33
+  },
+  "titulares_l_s": [
+   {
+    "titular": "AGRICOLA SAN FRANCISCO DE PAULA LIMITADA",
+    "caudal_l_s": 794.85
+   },
+   {
+    "titular": "JORGE DIAZ PIZARRO",
+    "caudal_l_s": 500.0
+   },
+   {
+    "titular": "SOC.AGRICOLA HACIENDA TONLEMO LTDA.",
+    "caudal_l_s": 500.0
+   },
+   {
+    "titular": "FISCO DE CHILE",
+    "caudal_l_s": 347.39
+   },
+   {
+    "titular": "EDWARD J. TUTUNJIAN",
+    "caudal_l_s": 260.0
+   },
+   {
+    "titular": "GONZALO GABRIEL SEGOVIA GONZALEZ",
+    "caudal_l_s": 232.0
+   },
+   {
+    "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS, REGION DEL MAULE",
+    "caudal_l_s": 228.7
+   },
+   {
+    "titular": "AGRICOLA CAIQUENES LIMITADA.",
+    "caudal_l_s": 218.83
+   }
+  ],
+  "sin_caudal_convertible": 6,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 401,
+  "totales": 422,
+  "residenciales_hace_un_ano": 361,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 36.2,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 24.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 21.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 5.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Intersur Ltda.",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ }
+}

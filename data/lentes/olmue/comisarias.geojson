@@ -1,0 +1,193 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Olmué",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.921799,
+     -33.08709
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Tiltil",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Tiltil",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.187728,
+     -32.998334
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Olmue",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Olmué",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.248999,
+     -32.87839
+    ]
+   },
+   "properties": {
+    "nombre": "4ta. Comisaría Quillota",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Quillota",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.278589,
+     -32.986172
+    ]
+   },
+   "properties": {
+    "nombre": "3ra. Comisaría Limache",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Limache",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.275217,
+     -32.937309
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Las Cruzadas",
+    "tipo_unidad": "Retén",
+    "comuna": "Quillota",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.993459,
+     -33.005249
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Caleu",
+    "tipo_unidad": "Retén",
+    "comuna": "Tiltil",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25446,
+     -33.00675
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Limache",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "República 430, Limache",
+    "unidades": [
+     "Brigada de Investigación Criminal Limache"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25293,
+     -32.88037
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Quillota",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Concepción 161, Quillota",
+    "unidades": [
+     "Brigada de Investigación Criminal Quillota"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

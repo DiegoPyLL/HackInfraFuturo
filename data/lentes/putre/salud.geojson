@@ -1,0 +1,179 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Putre",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "201017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.248665,
+     -18.548566
+    ]
+   },
+   "properties": {
+    "codigo": "201017",
+    "nombre": "Complejo Penitenciario Femenino de Arica",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Fuerzas Armadas y de Orden",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cuesta de Ancha Ruta A 5KM",
+    "comuna": "Arica",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200849",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.557384,
+     -18.197592
+    ]
+   },
+   "properties": {
+    "codigo": "200849",
+    "nombre": "SUR Putre",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Baquedano 121",
+    "comuna": "Putre",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.55734,
+     -18.19761
+    ]
+   },
+   "properties": {
+    "codigo": "101304",
+    "nombre": "Centro de Salud Familiar Putre",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Baquedano 261",
+    "comuna": "Putre",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.51474,
+     -18.4681
+    ]
+   },
+   "properties": {
+    "codigo": "101402",
+    "nombre": "Posta de Salud Rural Belén (Putre)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Belén",
+    "comuna": "Putre",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.74486,
+     -18.83323
+    ]
+   },
+   "properties": {
+    "codigo": "101406",
+    "nombre": "Posta de Salud Rural Codpa",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Codpa",
+    "comuna": "Camarones",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4944,
+     -18.58171
+    ]
+   },
+   "properties": {
+    "codigo": "101407",
+    "nombre": "Posta de Salud Rural Ticnamar",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Tignamar",
+    "comuna": "Putre",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.301056,
+     -18.469418
+    ]
+   },
+   "properties": {
+    "codigo": "200559",
+    "nombre": "Clínica Fleming Arica",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Argentina 2249",
+    "comuna": "Arica",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

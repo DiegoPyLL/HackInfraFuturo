@@ -1,0 +1,569 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Pucón",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "121200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.97429,
+     -39.27883
+    ]
+   },
+   "properties": {
+    "codigo": "121200",
+    "nombre": "Hospital San Francisco de Pucón (D)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Pendiente",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Uruguay 325",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201161",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.008145,
+     -39.568231
+    ]
+   },
+   "properties": {
+    "codigo": "201161",
+    "nombre": "SAPU Coñaripe",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Las Tepas",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200153",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.960497,
+     -39.280151
+    ]
+   },
+   "properties": {
+    "codigo": "200153",
+    "nombre": "SAPU Pucón",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Adolfo Kachele",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201486",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.824522,
+     -39.234574
+    ]
+   },
+   "properties": {
+    "codigo": "201486",
+    "nombre": "SUR CABURGA",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "Caburga Km. 17,5",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200929",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.582775,
+     -39.366187
+    ]
+   },
+   "properties": {
+    "codigo": "200929",
+    "nombre": "SUR Curarrehue",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Cacique Catriqui 888",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200940",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.154832,
+     -39.489177
+    ]
+   },
+   "properties": {
+    "codigo": "200940",
+    "nombre": "SUR Lican Ray",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Cacique Marichanquín",
+    "comuna": "Villarrica",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201472",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.824486,
+     -39.234533
+    ]
+   },
+   "properties": {
+    "codigo": "201472",
+    "nombre": "CECOSF Caburga \"Kume Felen\"",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caburga Km. 17,5",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200509",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.94065,
+     -39.28244
+    ]
+   },
+   "properties": {
+    "codigo": "200509",
+    "nombre": "Centro Comunitario de Salud Familiar Pucón Oriente",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Río Claro",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.00839,
+     -39.56825
+    ]
+   },
+   "properties": {
+    "codigo": "122308",
+    "nombre": "Centro de Salud Familiar Coñaripe",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Tepas",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121348",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15444,
+     -39.489277
+    ]
+   },
+   "properties": {
+    "codigo": "121348",
+    "nombre": "Centro de Salud Familiar Lican Ray",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cacique Marichanquín",
+    "comuna": "Villarrica",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121355",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.96077,
+     -39.28072
+    ]
+   },
+   "properties": {
+    "codigo": "121355",
+    "nombre": "Centro de Salud Familiar Rural Pucón",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ansorena 662",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121313",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.58278,
+     -39.36619
+    ]
+   },
+   "properties": {
+    "codigo": "121313",
+    "nombre": "Consultorio Curarrehue",
+    "tipo": "Consultorio General Rural (CGR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O’higgins",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121598",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.55406,
+     -39.439687
+    ]
+   },
+   "properties": {
+    "codigo": "121598",
+    "nombre": "Posta de Salud Rural Caren",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino Internacional",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121581",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.70723,
+     -39.350452
+    ]
+   },
+   "properties": {
+    "codigo": "121581",
+    "nombre": "Posta de Salud Rural Catripulli ( Curarrehue )",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Catripulli",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121587",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.47427,
+     -39.18122
+    ]
+   },
+   "properties": {
+    "codigo": "121587",
+    "nombre": "Posta de Salud Rural Epeukura",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino a Reilgolil",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121596",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08632,
+     -39.07479
+    ]
+   },
+   "properties": {
+    "codigo": "121596",
+    "nombre": "Posta de Salud Rural La Esperanza",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío La Esperanza",
+    "comuna": "Cunco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121582",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4545,
+     -39.31083
+    ]
+   },
+   "properties": {
+    "codigo": "121582",
+    "nombre": "Posta de Salud Rural Maite",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Maite",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.76048,
+     -39.19671
+    ]
+   },
+   "properties": {
+    "codigo": "121559",
+    "nombre": "Posta de Salud Rural Paillaco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Paillaco",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121494",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.04485,
+     -38.99723
+    ]
+   },
+   "properties": {
+    "codigo": "121494",
+    "nombre": "Posta de Salud Rural Quecheregue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quecheregue",
+    "comuna": "Cunco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121560",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.91999,
+     -39.26109
+    ]
+   },
+   "properties": {
+    "codigo": "121560",
+    "nombre": "Posta de Salud Rural Quelhue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quelhue",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121586",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4353,
+     -39.21826
+    ]
+   },
+   "properties": {
+    "codigo": "121586",
+    "nombre": "Posta de Salud Rural Quiñenahuín",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "PUCON",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121583",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.47434,
+     -39.11739
+    ]
+   },
+   "properties": {
+    "codigo": "121583",
+    "nombre": "Posta de Salud Rural Reigolil",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Reigolil",
+    "comuna": "Curarrehue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121573",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.77723,
+     -39.26434
+    ]
+   },
+   "properties": {
+    "codigo": "121573",
+    "nombre": "Posta de Salud Rural San Pedro de Pucón",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ejercito 1424",
+    "comuna": "Pucón",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121202",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.610699,
+     -38.736587
+    ]
+   },
+   "properties": {
+    "codigo": "121202",
+    "nombre": "Clínica Alemana de Temuco",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Senador Estebanez 645",
+    "comuna": "Temuco",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

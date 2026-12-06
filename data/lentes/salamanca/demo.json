@@ -1,0 +1,889 @@
+[
+ {
+  "pregunta": "Vivo en Salamanca. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Salamanca tiene 27.823 habitantes (Censo 2024). En Salamanca el SEIA registra 259 proyectos desde 1993: 107 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 6. Lo que viene (en calificación): Extensión de Vida Útil de Minera Los Pelambres (Minera Los Pelambres, EIA, US$ 2.000 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2163620991",
+    "nombre": "Extensión de Vida Útil de Minera Los Pelambres",
+    "titular": "Minera Los Pelambres",
+    "presentacion": "EIA",
+    "inversion_mmusd": 2000.0,
+    "fecha_presentacion": "26/12/2024",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163620991&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 22 instalaciones en Salamanca: 128 fiscalizaciones y 5 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Tres Valles (D-320-2025, en curso); Vidriería Aluzam (D-134-2023, en curso). Terminados: 3 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 31 hechos (1 gravísimo, 5 graves y 24 leves); 18 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Tres Valles (D-320-2025, gravísimo, incumple la RCA 265/2009): «Incumplimiento del Plan de Seguimiento al no reportar en la plataforma SSA los monitoreos correspondientes a la calidad del aire en los años 2023, 2024 y primer semestre de 2025».\n• Tres Valles (D-215-2019, grave, incumple la RCA 265/2009): «No programar las tronaduras del Rajo Abierto Don Gabriel para que la predicción de vibración se sitúe bajo el criterio de 3,00 mm/s».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "TRES VALLES",
+    "id_sma": "1361",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -31.7422,
+    "lon": -71.0209,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1361",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 65,
+    "rca": [
+     {
+      "descripcion": "RCA 12-2007-IV",
+      "id_seia": "1739480",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1739480"
+     },
+     {
+      "descripcion": "RCA 283-2008-IV",
+      "id_seia": "2733408",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2733408"
+     },
+     {
+      "descripcion": "RCA 265-2009-IV",
+      "id_seia": "3318986",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+     },
+     {
+      "descripcion": "RCA 148-2019-IV",
+      "id_seia": "2142643974",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2142643974"
+     },
+     {
+      "descripcion": "RCA 2026040015-2026-IV",
+      "id_seia": "2162358670",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2162358670"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Túnel de Prospección Sector Manquehua",
+      "id_seia": "1739480",
+      "estado": "Aprobado",
+      "titular": "COMPAÑÍA MINERA TRES VALLES SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1739480&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Túnel de Prospección Sector Manquehua",
+      "id_seia": "2733408",
+      "estado": "Aprobado",
+      "titular": "COMPAÑÍA MINERA TRES VALLES SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2733408&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Minero Tres Valles",
+      "id_seia": "3318986",
+      "estado": "Aprobado",
+      "titular": "COMPAÑÍA MINERA TRES VALLES SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3318986&modo=ficha"
+     },
+     {
+      "nombre": "Aprovechamiento de ripios para mejoramiento de caminos de MTV",
+      "id_seia": "2142643974",
+      "estado": "Aprobado",
+      "titular": "COMPAÑÍA MINERA TRES VALLES SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2142643974&modo=ficha"
+     },
+     {
+      "nombre": "Continuidad Operacional Minera Tres Valles",
+      "id_seia": "2162358670",
+      "estado": "Aprobado",
+      "titular": "COMPAÑÍA MINERA TRES VALLES SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162358670&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-012-2013",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "01-07-2013",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/25",
+      "titular": "MINERA TRES VALLES SPA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "A. No se acredita la obtención de los PAS correspondientes a los articulos 90 y 92 de DS 95/01 que dispone el RSEIA",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2596244"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B. No se acredita la obtención de los PAS correspondientes a los articulos 88 y 93 de DS 95/01 que dispone el RSEIA",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "C1. Ausencia de canales perimetrales del botadero de la mina Don Gabriel , encontrandose este ya en operación",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2596244"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "C2. Ausencia de zanja perimetral en el deposito de marinas del portal norte",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "C3. Ausencia de canales perimetrales de desvío de aguas lluvias en la Planta de Chancado y Aglomeración.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2596244"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "D1. Existencia de sólo 6 supresores operativos, conectados a los tubos de agua, de los 24 comprometidos en la RCA 265/2009",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "D2. Ausencia de pantallas acusticas en el sector de chancado y en el sector de la pila de lixiviación",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2596244"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "E1: Ausencia de canaletas impermeabilizadas con HDPE en las tuberías instaladas para conducir las soluciones hacia las piscinas de emergencia.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "E2: Ausencia de lisimetros instalados en la zona no saturada del acuífero, en el sector de la pila de lixiviación.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2596244"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "F1: Ausencia de bilbos de geófitas transplantados.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "F2: Ausencia de convenio con la comunidad Agrícola de Chalinga para la implemetnación del programa de valorización ambiental del sector de la Raja de Manquehua",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2596244"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "G. No se acredita la obtención de los permisos ambientales sectoriales correspondientes a los articulos 94, 101, 102 ..",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "H. Incumplimiento de R.E. 574",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "574/2012",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_574_SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": ""
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-07-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100000336"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecución satisfactoria de PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2015-04-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700006947"
+      },
+      "ultimo_documento": {
+       "nombre": "Declara ejecución satisfactoria de PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2015-04-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700006947"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-215-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-12-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2106",
+      "titular": "MINERA TRES VALLES SPA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No programar las tronaduras del Rajo Abierto Don Gabriel para que la predicción de vibración se sitúe bajo el criterio de 3,00 mm/s.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No entregar la información requerida por esta Superintendencia, consistente en la medición de parámetros de lisímetro N° 1 para el período comprendido entre el el 03-09-2017 y el 15-01-2019 y del lisímetro N° 11 para el período comprendido entre el 14-10-2017 y el 15-01-2019; ni las mediciones del sistema de medición de fugas de las piscinas de proceso.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El Titular no reportó parámetros según la frecuencia exigida en la Res. Ex. SISS N° 2070/2011, respecto de los parámetros señalados en la Tabla N° 2 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No informar en los reportes de autocontrol la información asociada al punto de descarga “Punto N° 1 Quebrada Cárcamo”, durante los períodos de abril, junio y octubre del año 2016.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar la información asociada al remuestreo de los parámetros incluidos en la Tabla N° 4 de la presente resolución durante los períodos de julio 2016, julio 2017, agosto 2017 y abril 2018.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no informó el reporte de autocontrol de su programa de monitoreo correspondiente a los períodos de mayo 2018 y mayo 2019.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no informó en los reportes de autocontrol los parámetros pH y temperatura durante los períodos septiembre 2017 y abril 2018.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superar el límite máximo permitido para el contaminante Sulfato en el período abril 2018.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-12-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100033003"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-05-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700071407"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación tercero Res. Ex. 738/2024",
+       "tipo": "Otros",
+       "fecha": "2024-12-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200079366"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-320-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "28-11-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4383",
+      "titular": "MINERA TRES VALLES SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Modificación del método de lixiviación de riego por goteo considerado en la RCA N°265/2009 por un sistema de riego por inundación.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Utilización de piscinas de emergencia colmatadas para fines no previstos durante la operación del proyecto",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento del Plan de Seguimiento al no reportar en la plataforma SSA los monitoreos correspondientes a la calidad del aire en los años 2023, 2024 y primer semestre de 2025.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Incumplimiento del Plan de Seguimiento de MPS en la estación Chuhiñí al no realizar una investigación de la causa y adoptar medidas frente a las superaciones de MPS en la estación de Chuchiñí.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No incorporar en el área de aglomerado una cámara con sistema de bombeo para la colección y manejo de posibles derrames.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3318986"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar los monitoreos de autocontrol de su Programa de Monitoreo:\nEl establecimiento no reportó los monitoreos de autocontrol de su Resolución de Programa de Monitoreo SISS 2070/2011, asociado al punto de descarga “Punto N° 1 Quebrada Cárcamo”, en el período de diciembre del 2024, conforme se detalla en la Tabla N° 6 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar la frecuencia de monitoreo exigida en su programa de monitoreo:\nEl establecimiento no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo N° 2070/2011 respecto de los parámetros pH y Caudal, durante los meses de abril, mayo, junio, julio, septiembre, octubre y noviembre de 2024, enero, febrero, marzo, abril, mayo, junio y julio de 2025, conforme se detalla en la Tabla N° 7 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superar los límites máximos permitidos para los parámetros de su programa de monitoreo:\nEl establecimiento presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000, respecto de los parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 8 de la presente Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000:\na) Cobre: en julio de 2024.\nb) Manganeso: en julio de 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100089188"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos PDC refundido",
+       "tipo": "Otros",
+       "fecha": "2026-04-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200093825"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SUPERMERCADO ACUENTA SALAMANCA",
+    "id_sma": "15681",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -31.7823884,
+    "lon": -70.9620089,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15681",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-159-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "07-07-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2639",
+      "titular": "WALMART CHILE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 08 de agosto de 2018, de un Nivel de Presión Sonora Corregidos (NPC) de 71 dB(A). Medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-07-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100045020"
+      },
+      "resolucion": {
+       "nombre": "Resolucion de ejecucion satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-09-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700098150"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res 2492 interesado",
+       "tipo": "Otros",
+       "fecha": "2026-09-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100620"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "VIDRIERÍA ALUZAM",
+    "id_sma": "18656",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Otras",
+    "lat": -31.778885540398722,
+    "lon": -70.96378293049663,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18656",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-134-2023",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "19-06-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3346",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 29 de julio de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 70 dB(A), medición efectuada en horario diurno, en condición interna con ventana cerrada y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-06-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100061566"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Responde Requerimiento de Información",
+       "tipo": "Otros",
+       "fecha": "2023-07-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200062955"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "5 estaciones de SINCA en Salamanca; hoy se mide MP10, MP2,5. Promedio del último año con norma de referencia: MP10 17.67 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cuncumen; MP2,5 4.29 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cuncumen. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Camisas",
+    "propietario": "Minera Los Pelambres",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 11.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/8",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2006-01-09",
+      "hasta": "2010-05-29",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 40.5,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Quelen Alto",
+    "propietario": "Minera Los Pelambres",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 17.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/17",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2006-01-03",
+      "hasta": "2010-05-31",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 45.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Cuncumen",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 33.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/257",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.67,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-13",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.29,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Hotel Mina",
+    "propietario": "Minera Los Pelambres",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 40.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/16",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2006-01-02",
+      "hasta": "2010-05-31",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 47.07,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Coiron",
+    "propietario": "Minera Los Pelambres",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 2926.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/137",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2006-01-02",
+      "hasta": "2010-05-31",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 38.27,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 938 derechos de agua concedidos en Salamanca, por 15.897.157,2 l/s en total (superficial y corriente: 15.895.523,0 l/s, subterránea: 1.322,6 l/s, superficial: 311,7 l/s). Quienes más tienen: Fisco, Direccion De Obras Hidraulicas (15.859.652,5 l/s); Junta De Vigilancia Del Rio Choapa Y Sus Afluentes (15.615,9 l/s); Antofagasta Minerals S.A. (7.944,1 l/s). Por uso: energia hidroeléctrica 28.045,4 l/s; riego 5.444,7 l/s; bebida/uso domestico/saneamiento 2.261,6 l/s.",
+  "agua": {
+   "derechos": 938,
+   "caudal_total_l_s": 15897157.23,
+   "por_tipo_l_s": {
+    "Consuntivo": 15867145.94,
+    "No Consuntivo": 30011.28
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 15895522.97,
+    "Subterranea": 1322.57,
+    "Superficial": 311.69
+   },
+   "por_uso_l_s": {
+    "sin informar": 15860376.44,
+    "Energia Hidroeléctrica": 28045.38,
+    "Riego": 5444.73,
+    "Bebida/Uso Domestico/Saneamiento": 2261.62,
+    "Uso Minero": 1018.62,
+    "Uso Industrial": 10.0,
+    "Otros Usos": 0.44
+   },
+   "titulares_l_s": [
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 15859652.46
+    },
+    {
+     "titular": "JUNTA DE VIGILANCIA DEL RIO CHOAPA Y SUS AFLUENTES",
+     "caudal_l_s": 15615.9
+    },
+    {
+     "titular": "ANTOFAGASTA MINERALS S.A.",
+     "caudal_l_s": 7944.1
+    },
+    {
+     "titular": "LUIS GONZALO OLCAY MONTTI",
+     "caudal_l_s": 2642.09
+    },
+    {
+     "titular": "MINERA LOS PELAMBRES",
+     "caudal_l_s": 2301.55
+    },
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS - REGION DE ARICA Y PARINACOTA",
+     "caudal_l_s": 2218.95
+    },
+    {
+     "titular": "ROLANDO DEL CARMEN VASQUEZ ACEVEDO",
+     "caudal_l_s": 2006.24
+    },
+    {
+     "titular": "MINI HIDRO NATURA SPA",
+     "caudal_l_s": 1875.9
+    }
+   ],
+   "sin_caudal_convertible": 603,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

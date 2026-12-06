@@ -1,0 +1,559 @@
+[
+ {
+  "pregunta": "Vivo en Olivar. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Olivar tiene 13.901 habitantes (Censo 2024). En Olivar el SEIA registra 179 proyectos desde 1993: 83 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 14 instalaciones en Olivar: 176 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Aridos Cachapoal - Olivar (D-019-2018, en curso). Terminados: 2 con sanción. Multas registradas en SNIFA: 5.843,0 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 11 hechos (2 gravísimos, 3 graves y 6 leves); 9 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Viña Urcelay (D-070-2017, gravísimo, incumple la RCA 218/2009, multa de 296 UTA por este hecho (3.433 UTA en total), pagada): «Efectuar la descarga de RILes al Canal Olivar, sin informar a la autoridad los reportes de autocontrol exigidos al efecto, desde agosto del año 2014 a agosto del año 2017, según lo indicado en la Tabla N° 4 de la presente resolución, en circunstancias que se constataron descargas en la inspección del año 2015, además…».\n• Aridos Cachapoal - Olivar (D-019-2018, gravísimo): «Realizar la extracción de un volumen de áridos, entre 1.064.770,8 y 1.540.017,9 m3, en una superficie aproximada de 41,4 ha, desde los cuerpos o cursos de agua identificados en la presente resolución sin la correspondiente autorización ambiental».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-019-2018 (Resolución sancionatoria, 06-05-2020).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "VIÑA URCELAY",
+    "id_sma": "2164",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -34.230012,
+    "lon": -70.885232,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2164",
+    "multa_total_uta": 3433.0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 218-2009-VI",
+      "id_seia": "3137467",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3137467"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de Tratamiento de RILes para Urcelay Hnos. Ltda.",
+      "id_seia": "3137467",
+      "estado": "Aprobado",
+      "titular": "Urcelay Hermanos S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3137467&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-070-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "12-09-2017",
+      "pdc": "No",
+      "multa_uta": 3433.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1615",
+      "titular": "SOC. AGRICOLA COMERCIAL E INDUSTRIAL URCELAY HNOS LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Efectuar la descarga de RILes al Canal Olivar, sin informar a la autoridad los reportes de autocontrol exigidos al efecto, desde agosto del año 2014 a agosto del año 2017, según lo indicado en la Tabla N° 4 de la presente resolución, en circunstancias que se constataron descargas en la inspección del año 2015, además de las denuncias presentadas a esta Superintendencia, desde abril de 2013 a julio de 2017",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "218/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3137467"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 296.0
+       },
+       {
+        "hecho": "Aumentar la producción de mosto proyectada por la RCA, para los periodos de 2014, 2015, 2016 y 2017, según lo indicado en la Tabla N° 1 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "218/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3137467"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2500.0
+       },
+       {
+        "hecho": "No realizar el manejo de lodos establecido en la RCA, en cuanto a:\ni) No realizar el tratamiento de deshidratación desde enero de 2015.\nii) No reportar los monitoreos anuales de parámetros para lodos clase A, con el objeto de caracterizarlos química, física y bactereológicamente, desde el año 2014 a la fecha.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "218/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3137467"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 12.0
+       },
+       {
+        "hecho": "Modificación de la Planta de tratamiento de Residuos Industriales Líquidos, sin contar con resolución de calificación ambiental que la autorice, consistente en:\n(i) Construcción y operación de una línea de tratamiento de RILes nueva;\n(ii) Sistema de descarga de efluentes de la Planta para riego;",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "218/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3137467"
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 625.0
+       },
+       {
+        "hecho": "No actualizar la información asociada a la RCA del proyecto en el Registro Público de Resoluciones de Calificación Ambiental del Sistema Nacional de Información de Fiscalización Ambiental destinado al efecto, a la fecha.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "218/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3137467"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-09-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100019010"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-10-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800026037"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N° 2863/2026",
+       "tipo": "Otros",
+       "fecha": "2026-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100048"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ARIDOS CACHAPOAL - OLIVAR",
+    "id_sma": "2237",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -34.191842,
+    "lon": -70.774467,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2237",
+    "multa_total_uta": 2379.0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 182-2012-VI",
+      "id_seia": "6221601",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6221601"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Extracción de Áridos - Áridos Cachapoal Ltda.",
+      "id_seia": "6221601",
+      "estado": "Aprobado",
+      "titular": "Áridos Cachapoal Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6221601&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-019-2018",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "27-03-2018",
+      "pdc": "No",
+      "multa_uta": 2379.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1691",
+      "titular": "ARIDOS CACHAPOAL LIMITADA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No ejecutar las obligaciones de la RCA N° 182/2012, relativas al manejo y disposición y acopio del material de rechazo en la operación del proyecto, en cuanto a mantener extensiones de bolones a lo largo de la ribera izquierda del río Cachapoal, que al avanzar hacia el interior de la caja del río, modificando y eliminando con ello brazos de escurrimiento de este",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "182/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6221601"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Realizar faenas de extracción en los sectores evaluados en la RCA N° 182/2012, sin contar con los permisos ambientales sectoriales 89, 95 y 96, contemplados en el D. S. N° 95/01 del Ministerio Secretaría General de la Presidencia y por ende, sin contar con ningún criterio técnico y análisis y/o estudios respecto de las faenas desarrolladas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "182/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6221601"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No ejecutar las obligaciones asociadas al proceso de molienda en cuanto a que el agua del proceso no es recirculada mediante piscinas decantadoras sino que es devuelta al Río Cachapoal directamente a través de un canal",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "182/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6221601"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Realizar faenas de extracción fuera de los horarios establecidos por RCA, en cuanto a operar el proyecto desde las 7:00 a las 23:00 hrs",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "182/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6221601"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Realizar la extracción de un volumen de áridos, entre 1.064.770,8 y 1.540.017,9 m3, en una superficie aproximada de 41,4 ha, desde los cuerpos o cursos de agua identificados en la presente resolución sin la correspondiente autorización ambiental",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-03-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100022150"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-05-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800038774"
+      },
+      "ultimo_documento": {
+       "nombre": "Sentencia. Rechaza casación en el fondo",
+       "tipo": "Otros",
+       "fecha": "2026-05-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200094691"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ALCALDE S.A.",
+    "id_sma": "11339",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Producción agrícola / cultivos",
+    "lat": -34.208037,
+    "lon": -70.818408,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11339",
+    "multa_total_uta": 31.0,
+    "fiscalizaciones": 55,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-040-2024",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "30-09-2024",
+      "pdc": "No",
+      "multa_uta": 31.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3832",
+      "titular": "AGRICOLA SAN MANUEL LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo (RPM N° 1896/2011) correspondiente a los períodos de noviembre de 2021 a diciembre del 2023, conforme se detalla en la Tabla N° 1 del Anexo I de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 31.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N°1 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100075943"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800084552"
+      },
+      "ultimo_documento": {
+       "nombre": "Acta notificación Agrícola San Manuel",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2025-07-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500084951"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Olivar. La más cercana es Rancagua II, a 9.6 km. Promedio del último año con norma de referencia: MP10 47.35 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Rancagua II; MP2,5 20.81 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Rancagua II; SO₂ 1.24 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Rancagua I; MP10 54.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Rancagua I; MP2,5 20.79 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Rancagua I.",
+  "estaciones": [
+   {
+    "nombre": "Rancagua II",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 9.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/615",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-06-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 47.35,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-06-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.81,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 33
+     }
+    ]
+   },
+   {
+    "nombre": "Rancagua I",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 9.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/609",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.24,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2010-03-11",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 4.15,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2010-03-11",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 7.67,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1999-12-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.24,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2010-03-11",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 22.83,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2010-03-11",
+      "ultimo_anio": "2010",
+      "promedio_ultimo_anio": 11.82,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 54.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-07-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.79,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 25
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 227 derechos de agua concedidos en Olivar, por 4.177,2 l/s en total (subterránea: 4.130,5 l/s, superficial y corriente: 46,7 l/s). Quienes más tienen: Sociedad Vinos De Chile S.A. Vinex (2.894,0 l/s); Valentin Ricardo Diaz De Valdes Rosales (167,2 l/s); Sendos Sexta Region (100,0 l/s). Por uso: bebida/uso domestico/saneamiento 3.082,0 l/s; riego 899,2 l/s; uso industrial 73,0 l/s.",
+  "agua": {
+   "derechos": 227,
+   "caudal_total_l_s": 4177.2,
+   "por_tipo_l_s": {
+    "Consuntivo": 4177.2
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 4130.48,
+    "Superficial y Corriente": 46.72
+   },
+   "por_uso_l_s": {
+    "Bebida/Uso Domestico/Saneamiento": 3082.0,
+    "Riego": 899.2,
+    "sin informar": 73.0,
+    "Uso Industrial": 73.0,
+    "Otros Usos": 50.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SOCIEDAD VINOS DE CHILE S.A. VINEX",
+     "caudal_l_s": 2894.0
+    },
+    {
+     "titular": "VALENTIN RICARDO DIAZ DE VALDES ROSALES",
+     "caudal_l_s": 167.2
+    },
+    {
+     "titular": "SENDOS SEXTA REGION",
+     "caudal_l_s": 100.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 94.0
+    },
+    {
+     "titular": "MARIA VERONICA BIGGS HENNING",
+     "caudal_l_s": 83.0
+    },
+    {
+     "titular": "PATRICIO GUILLERMO BUTRON GOMEZ Y OTROS",
+     "caudal_l_s": 80.0
+    },
+    {
+     "titular": "PATAGONIA CHILE S.A.",
+     "caudal_l_s": 73.0
+    },
+    {
+     "titular": "VALENTIN RICARDO DIAZ DE VALDES ROSALES AGRICOLA E.I.R.L.",
+     "caudal_l_s": 51.6
+    }
+   ],
+   "sin_caudal_convertible": 176,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

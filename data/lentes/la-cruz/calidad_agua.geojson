@@ -1,0 +1,305 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "la-cruz",
+  "caja": [
+   -71.3214,
+   -32.9245,
+   -71.1088,
+   -32.7087
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 9,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31672742,
+     -32.76072048
+    ]
+   },
+   "properties": {
+    "id": "dga:05320007",
+    "red": "DGA",
+    "cod_bna": "05320007",
+    "nombre": "Apr Pucalan Los Maquis",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puchuncaví",
+    "vigente": true,
+    "desde": "2015-11-17",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.76072048,
+    "lon": -71.31672742,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11798667,
+     -32.86947102
+    ]
+   },
+   "properties": {
+    "id": "dga:05423006",
+    "red": "DGA",
+    "cod_bna": "05423006",
+    "nombre": "Estero Rabuco En Fundo Rabuco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Hijuelas",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "2002-05-15",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.86947102,
+    "lon": -71.11798667,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11882252,
+     -32.85384666
+    ]
+   },
+   "properties": {
+    "id": "dga:05423007",
+    "red": "DGA",
+    "cod_bna": "05423007",
+    "nombre": "Estero Rabuco Antes Rio Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "Hijuelas",
+    "vigente": false,
+    "desde": "1971-07-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.85384666,
+    "lon": -71.11882252,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20308605,
+     -32.7711487
+    ]
+   },
+   "properties": {
+    "id": "dga:05424002",
+    "red": "DGA",
+    "cod_bna": "05424002",
+    "nombre": "Estero El Litre Antes Rio Aconcagua (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Calera",
+    "vigente": true,
+    "desde": "1972-11-01",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.7711487,
+    "lon": -71.20308605,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16127148,
+     -32.75155067
+    ]
+   },
+   "properties": {
+    "id": "dga:05424014",
+    "red": "DGA",
+    "cod_bna": "05424014",
+    "nombre": "Apr La Peña",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Nogales",
+    "vigente": true,
+    "desde": "2015-11-11",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.75155067,
+    "lon": -71.16127148,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22123542,
+     -32.83994983
+    ]
+   },
+   "properties": {
+    "id": "dga:05425007",
+    "red": "DGA",
+    "cod_bna": "05425007",
+    "nombre": "Apr Pocochay",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Cruz",
+    "vigente": true,
+    "desde": "2015-11-12",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.83994983,
+    "lon": -71.22123542,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2865051,
+     -32.89578305
+    ]
+   },
+   "properties": {
+    "id": "dga:05426024",
+    "red": "DGA",
+    "cod_bna": "05426024",
+    "nombre": "Apr Casas Viejas De Rauten",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quillota",
+    "vigente": true,
+    "desde": "2015-11-12",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.89578305,
+    "lon": -71.2865051,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22095736,
+     -32.89606329
+    ]
+   },
+   "properties": {
+    "id": "dga:05426026",
+    "red": "DGA",
+    "cod_bna": "05426026",
+    "nombre": "Apr Pueblo Los Indios",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quillota",
+    "vigente": true,
+    "desde": "2015-11-12",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.89606329,
+    "lon": -71.22095736,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31152329,
+     -32.75633486
+    ]
+   },
+   "properties": {
+    "id": "dga:05427021",
+    "red": "DGA",
+    "cod_bna": "05427021",
+    "nombre": "Apr Los Laureles-Limache",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puchuncaví",
+    "vigente": true,
+    "desde": "2015-11-12",
+    "hasta": "",
+    "subcuenca": "Costeras entre Estero Catapilco y Rio Aconcagua",
+    "actualizado": "2022-07-01",
+    "lat": -32.75633486,
+    "lon": -71.31152329,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

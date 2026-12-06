@@ -1,0 +1,66 @@
+{
+ "comuna": "San Juan de la Costa",
+ "region_sinca": "X",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Universidad de Los Lagos",
+   "en_comuna": false,
+   "key": "AA2",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -40.581777,
+   "lon_utm": -73.173044,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/AA2",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2024-03-02",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 981,
+      "no validado": 12
+     },
+     "por_anio": {
+      "2024": {
+       "dias": 294,
+       "promedio": 42.67,
+       "max_diario": 282.0,
+       "dias_sobre_norma_diaria": 88,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 360,
+       "promedio": 31.03,
+       "max_diario": 233.0,
+       "dias_sobre_norma_diaria": 65,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 339,
+       "promedio": 34.08,
+       "max_diario": 370.0,
+       "dias_sobre_norma_diaria": 71,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -40.581777,
+   "lon": -73.173044,
+   "certeza": "✔",
+   "distancia_km": 30.6
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

@@ -1,0 +1,209 @@
+{
+ "lente": "paihuano",
+ "comuna": "Paihuano",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 50,
+  "por_estado": {
+   "No Admitido a Tramitación": 20,
+   "Aprobado": 19,
+   "Desistido": 10,
+   "Rechazado": 1
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 8,
+  "ubicados_≈": 42
+ },
+ "sma": {
+  "unidades": 10,
+  "sancionatorios": 0,
+  "fiscalizaciones": 1,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -30.078847500000002,
+  -70.491051
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Andacollo",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 59.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/420",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2009-07-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.35,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 4649,
+  "hombres": 2310,
+  "mujeres": 2339,
+  "viviendas": 2890,
+  "viviendas_desocupadas": 812,
+  "hogares": 1862,
+  "personas_por_hogar": 2.5,
+  "mayores_de_65": 810,
+  "pct_mayores_de_65": 17.4
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 631,
+  "caudal_total_l_s": 12903.76,
+  "por_tipo_l_s": {
+   "No Consuntivo": 11854.7,
+   "Consuntivo": 1049.06
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 11993.15,
+   "Superficial": 553.68,
+   "Subterranea": 356.93,
+   "Superficial Corrientes/Detenidas": 0
+  },
+  "por_uso_l_s": {
+   "sin informar": 9233.66,
+   "Energia Hidroeléctrica": 2494.7,
+   "Otros Usos": 600.0,
+   "Riego": 210.67,
+   "Bebida/Uso Domestico/Saneamiento": 158.73,
+   "Uso Industrial": 130.0,
+   "Uso Minero": 76.0
+  },
+  "titulares_l_s": [
+   {
+    "titular": "INVERSIONES KROKIS SPA",
+    "caudal_l_s": 6200.0
+   },
+   {
+    "titular": "MIGUEL ROJAS GALVEZ",
+    "caudal_l_s": 2201.7
+   },
+   {
+    "titular": "COMPAÑÍA MINERA ZALDÍVAR LIMITADA",
+    "caudal_l_s": 2000.0
+   },
+   {
+    "titular": "HECTOR ARCE CERDA",
+    "caudal_l_s": 600.0
+   },
+   {
+    "titular": "JUNTA DE VECINOS DEL RIO COCHIGUAZ",
+    "caudal_l_s": 430.0
+   },
+   {
+    "titular": "CARLOS HERRERA TOLEDO",
+    "caudal_l_s": 293.0
+   },
+   {
+    "titular": "SILVIA ROSA MILES URBINA Y OTROS",
+    "caudal_l_s": 134.67
+   },
+   {
+    "titular": "HECTOR HERNANDEZ",
+    "caudal_l_s": 130.0
+   }
+  ],
+  "sin_caudal_convertible": 523,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 325,
+  "totales": 354,
+  "residenciales_hace_un_ano": 124,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Movistar",
+    "pct_region": 32.3,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 28.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 19.8,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 9.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 5.6,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "GTD Manquehue",
+    "pct_region": 1.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ }
+}

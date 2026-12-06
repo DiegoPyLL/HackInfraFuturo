@@ -1,0 +1,266 @@
+[
+ {
+  "pregunta": "Vivo en El Carmen. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "El Carmen tiene 13.186 habitantes (Censo 2024). En El Carmen el SEIA registra 44 proyectos desde 1993: 18 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 16 instalaciones en El Carmen: 4 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Planta De Áridos Promir (D-192-2025, en curso). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 2 hechos (2 leves). Los casos más graves:\n• Planta De Áridos Promir (D-192-2025, leve): «La obtención, con fechas 23 de enero de 2025 y 29 de abril de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 60 y 59 dB(A) respectivamente, todas las mediciones efectuadas en horario diurno, ambas en condición externa y en un receptor sensible ubicado en Zona Rural».\n• Antena Wom San Vicente Alto - El Carmen (D-215-2024, leve): «La obtención, con fecha 27 de abril de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 58 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Antena WOM San Vicente Alto - El Carmen",
+    "id_sma": "21548",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -36.862,
+    "lon": -71.820536,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21548",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-215-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "30-09-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3829",
+      "titular": "WOM S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 27 de abril de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 58 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100075107"
+      },
+      "resolucion": {
+       "nombre": "RES EX 1545",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-05-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700094949"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación al titular",
+       "tipo": "Otros",
+       "fecha": "2026-06-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099424"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "Planta de Áridos Promir",
+    "id_sma": "23881",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -36.858462,
+    "lon": -71.932016,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23881",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 20251600165-2025-XVI",
+      "id_seia": "2162861252",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2162861252"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Ampliación del volumen de extracción y procesamiento de áridos Planta el Carmen",
+      "id_seia": "2162861252",
+      "estado": "Aprobado",
+      "titular": "Misael Sáez Rivas",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162861252&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-192-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "30-07-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4205",
+      "titular": "PROMIR SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 23 de enero de 2025 y 29 de abril de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 60 y 59 dB(A) respectivamente, todas las mediciones efectuadas en horario diurno, ambas en condición externa y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-07-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100085251"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "anexos recurso de reposición",
+       "tipo": "Otros",
+       "fecha": "2026-05-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097285"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en El Carmen. La más cercana es Puren, a 32.1 km. Promedio del último año con norma de referencia: MP10 41.02 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puren; MP2,5 25.96 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puren.",
+  "estaciones": [
+   {
+    "nombre": "Puren",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 32.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/873",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 12
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.96,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 47
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 431 derechos de agua concedidos en El Carmen, por 137.923,9 l/s en total (superficial corrientes/detenidas: 85.000,0 l/s, superficial y corriente: 50.344,4 l/s, subterránea: 1.965,0 l/s, superficial: 614,5 l/s). Quienes más tienen: Empresa Nacional De Electricidad S.A., Endesa (85.000,0 l/s); Catalan Y Cia Ltda (25.487,3 l/s); Sociedad Inmobiliaria Denecan Limitada. (7.617,6 l/s). Por uso: energia hidroeléctrica 132.155,6 l/s; riego 2.074,1 l/s; bebida/uso domestico/saneamiento 108,2 l/s.",
+  "agua": {
+   "derechos": 431,
+   "caudal_total_l_s": 137923.88,
+   "por_tipo_l_s": {
+    "No Consuntivo": 134332.18,
+    "Consuntivo": 3591.7
+   },
+   "por_naturaleza_l_s": {
+    "Superficial Corrientes/Detenidas": 85000.0,
+    "Superficial y Corriente": 50344.4,
+    "Subterranea": 1964.98,
+    "Superficial": 614.5
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 132155.6,
+    "sin informar": 3528.26,
+    "Riego": 2074.12,
+    "Bebida/Uso Domestico/Saneamiento": 108.2,
+    "Otros Usos": 57.71
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A., ENDESA",
+     "caudal_l_s": 85000.0
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 25487.3
+    },
+    {
+     "titular": "SOCIEDAD INMOBILIARIA DENECAN LIMITADA.",
+     "caudal_l_s": 7617.6
+    },
+    {
+     "titular": "COMPAÑIA HIDROELECTRICA CUARTO QUINTO LIMITADA",
+     "caudal_l_s": 6527.8
+    },
+    {
+     "titular": "SOCIEDAD DE INVERSIONES EMILUX LIMITADA",
+     "caudal_l_s": 6208.4
+    },
+    {
+     "titular": "JUAN ERNEST SIELFELD GUNDLACH",
+     "caudal_l_s": 2176.58
+    },
+    {
+     "titular": "JAVIER ALEJANDRO VERNIER FIERRO",
+     "caudal_l_s": 1314.5
+    },
+    {
+     "titular": "AGRICOLA Y FORESTAL LOS ALPES LIMITADA.",
+     "caudal_l_s": 270.0
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

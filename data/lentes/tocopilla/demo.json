@@ -1,0 +1,1283 @@
+[
+ {
+  "pregunta": "Vivo en Tocopilla. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Tocopilla tiene 25.400 habitantes (Censo 2024). En Tocopilla el SEIA registra 362 proyectos desde 1993: 179 aprobados y 4 en calificación hoy. En los últimos 5 años se aprobaron 7. Lo que viene (en calificación): Continuidad Operacional Minera El Abra y Desarrollo de Planta Concentradora con Transición Hídrica a Agua Desalada (Sociedad Contractual Minera El Abra, EIA, US$ 7.500 millones); Modificación Proyecto Distrito Norte (COMPAÑIA MINERA MANTOS DE LA LUNA S.A., DIA, US$ 8 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones); Reactivación Faena Minera Capacho Viejo (Minera Capacho Viejo Ltda., DIA, US$ 5 millones).",
+  "en_calificacion": [
+   {
+    "id": "2167925893",
+    "nombre": "Continuidad Operacional Minera El Abra y Desarrollo de Planta Concentradora con Transición Hídrica a Agua Desalada",
+    "titular": "Sociedad Contractual Minera El Abra",
+    "presentacion": "EIA",
+    "inversion_mmusd": 7500.0003,
+    "fecha_presentacion": "26/03/2026",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167925893&modo=ficha"
+   },
+   {
+    "id": "2169798391",
+    "nombre": "Modificación Proyecto Distrito Norte",
+    "titular": "COMPAÑIA MINERA MANTOS DE LA LUNA S.A.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 8.0,
+    "fecha_presentacion": "16/10/2026",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169798391&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   },
+   {
+    "id": "2169021922",
+    "nombre": "Reactivación Faena Minera Capacho Viejo",
+    "titular": "Minera Capacho Viejo Ltda.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 4.6,
+    "fecha_presentacion": "31/07/2026",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169021922&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 7,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 55 instalaciones en Tocopilla: 225 fiscalizaciones y 8 procedimientos sancionatorios en 8 instalaciones. Abiertos hoy: Mayerding Ríos Compra Venta De Áridos (D-178-2024, en curso); Mina Mantos Del Pacifico (F-001-2026, en curso); Planta Lipesed (F-023-2020, en curso). Terminados: 3 con un programa de cumplimiento cumplido, sin multa; 2 con sanción. Multas registradas en SNIFA: 88,4 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 13 hechos (5 graves y 8 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Relleno Sanitario Quebrada Ancha (F-039-2021, grave, incumple la RCA 342/2009, multa de 21 UTA por este hecho (27 UTA en total), pagada): «Disposición de residuos sólidos en el relleno sanitario, contrario a lo dispuesto en la RCA N° 342/2009, toda vez que».\n• Planta Lipesed (F-023-2020, grave, incumple la RCA 13/2004): «No haber desarrollado las obras de mejoramiento de sectores propensos a sufrir los embates de las mareas, conforme a lo señalado en la RCA Nº 13/2004, toda vez que».\nLos otros 6 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-178-2024 (Resolución Sancionatoria, 14-08-2025).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Mayerding Ríos Compra Venta de Áridos",
+    "id_sma": "22433",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Otras",
+    "lat": -22.071326,
+    "lon": -70.188831,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22433",
+    "multa_total_uta": 58.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-178-2024",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "13-08-2024",
+      "pdc": "No",
+      "multa_uta": 58.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3775",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No realizar acciones para reducir las emisiones generadas en su establecimiento industrial, consistente en que:\n- Los caminos de acceso e internos no se encuentran estabilizados ni humectados.\n- Los caminos de acceso e internos no cuentan con señalética respecto de la velocidad de circulación de los vehículos.\n- No existe sistema de lavado de ruedas dentro del área operacional.\n- Las correas transportadoras y los puntos de traspaso no se encuentran encapsulados ni cuentan con sistema de supresión de polvo.\n- Los acopios de materia prima y producto no cuentan con sistema cortaviento.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "70/2010",
+          "link": "http://bcn.cl/h6zb"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100073756"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-08-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800086021"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación interesado Res. Ex. N° 3293/2026",
+       "tipo": "Otros",
+       "fecha": "2026-12-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200101220"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RELLENO SANITARIO QUEBRADA ANCHA",
+    "id_sma": "748",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -22.102297,
+    "lon": -70.064973,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/748",
+    "multa_total_uta": 27.0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 342-2009-II",
+      "id_seia": "3437977",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3437977"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Relleno Sanitario Quebrada Ancha",
+      "id_seia": "3437977",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Tocopilla",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3437977&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-039-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "05-04-2021",
+      "pdc": "No",
+      "multa_uta": 27.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2542",
+      "titular": "ILUSTRE MUNICIPALIDAD DE TOCOPILLA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Manejo deficiente de residuos sólidos en el relleno sanitario puesto que no se efectuó la cobertura y compactación de los residuos domiciliarios y asimilables, observándose presencia de vectores sanitarios; y no se implementó malla móvil para la captura de la fracción de residuos livianos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "342/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3437977"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.0
+       },
+       {
+        "hecho": "Disposición de residuos sólidos en el relleno sanitario, contrario a lo dispuesto en la RCA N° 342/2009, toda vez que:\na. Residuos industriales no peligrosos dispuestos en sector denominado “área no intervenida”.\nb. Disposición de residuos industriales, cenizas y escorias dispuestos en el sector denominado “área de protección”, y sin medidas de control para evitar la solubilización en agua de los acopios de cenizas y escorias.\nc. Disposición de residuos peligrosos en un sitio no autorizado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "342/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3437977"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 21.0
+       },
+       {
+        "hecho": "No haber realizado los monitoreos asociados al control topográfico y de asentamientos diferenciales.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "342/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3437977"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.8
+       },
+       {
+        "hecho": "No haber dado respuesta a los siguientes requerimientos de información:\na) No entregar la información solicitada en el Acta de Fiscalización Ambiental de fecha 16 de abril de 2018.\nb) No haber dado respuesta a la información requerida mediante Res. Ex. MZN N° 34/2017 y 44/2018, de fecha 20 de junio y 23 de julio de 2018.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.3
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-04-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100042844"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 69 SMA 2022 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-01-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800050213"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2026-11-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700100746"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "Gimnasio Entrigym",
+    "id_sma": "22070",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -22.08726,
+    "lon": -70.18997,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22070",
+    "multa_total_uta": 3.4,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-301-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "23-12-2024",
+      "pdc": "No",
+      "multa_uta": 3.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3983",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 8 de agosto de\n2023, de un Nivel de Presión Sonora\nCorregido (NPC) de 61 dB(A), medición\nefectuada en horario nocturno, en\ncondición externa y en un receptor\nsensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.4
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-12-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100078488"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-09-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800087037"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación resolución sancionatoria al titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2025-10-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500087427"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ALUMBRADO PÚBLICO COMUNA DE TOCOPILLA - CALLE ARTURO PRAT",
+    "id_sma": "15997",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Obras de urbanización",
+    "lat": -22.093409036667936,
+    "lon": -70.20084500312805,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15997",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-019-2019",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "18-06-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1908",
+      "titular": "ILUSTRE MUNICIPALIDAD DE TOCOPILLA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Las lámparas de haluro metálico que forman parte del alumbrado público de Calle Arturo Prat, no cuentan con certificación de cumplimiento de los límites de emisión conjunta.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "43/2013",
+          "link": "http://www.leychile.cl/Navegar?idNorma=1050704"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Las lámparas de haluro metálico de los proyectores y las lámparas LED de las luminarias correspondientes a Calle Arturo Prat, se encuentran instaladas con un ángulo de inclinación que implica una distribución de intensidad luminosa que excede a la permitida para un ángulo gama mayor a 90°.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "43/2013",
+          "link": "http://www.leychile.cl/Navegar?idNorma=1050704"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N° 1 / Rol D_019_2019 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-06-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100029808"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1106/2025 Tiene por ejecutado satisfactoriamente PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2025-06-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700083663"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por DocDigital Res.Ex. N° 1106/2025",
+       "tipo": "Otros",
+       "fecha": "2025-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200083687"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRAL TOCOPILLA",
+    "id_sma": "814",
+    "categoria": "Energía",
+    "subcategoria": "Central termoeléctrica",
+    "lat": -22.1019166516864,
+    "lon": -70.2143131571211,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/814",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 92,
+    "rca": [
+     {
+      "descripcion": "RCA 75-1998-II",
+      "id_seia": "1100",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1100"
+     },
+     {
+      "descripcion": "RCA 77-2002-II",
+      "id_seia": "2442",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2442"
+     },
+     {
+      "descripcion": "RCA 118-2014-II",
+      "id_seia": "2128452638",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128452638"
+     },
+     {
+      "descripcion": "RCA 427-2014-II",
+      "id_seia": "2128493807",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128493807"
+     },
+     {
+      "descripcion": "RCA 7-2015-II",
+      "id_seia": "2128958787",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128958787"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Central Termoeléctrica de Ciclo Combinado Tocopilla",
+      "id_seia": "1100",
+      "estado": "Aprobado",
+      "titular": "Engie Energía Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1100&modo=ficha"
+     },
+     {
+      "nombre": "Uso de Mezclas de Carbón y Coque de Petróleo como Combustible Central Tocopilla (segunda presentación)",
+      "id_seia": "2442",
+      "estado": "Aprobado",
+      "titular": "Engie Energía Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2442&modo=ficha"
+     },
+     {
+      "nombre": "Línea 2x110 kV Tocopilla - Tamaya, Circuitos N°2 y N°3",
+      "id_seia": "2128452638",
+      "estado": "Aprobado",
+      "titular": "Engie Energía Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128452638&modo=ficha"
+     },
+     {
+      "nombre": "Habilitación Depósito Barriles y Cierre Depósito Punta Paraguas de la Central Termoeléctrica Tocopilla",
+      "id_seia": "2128493807",
+      "estado": "Aprobado",
+      "titular": "Engie Energía Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128493807&modo=ficha"
+     },
+     {
+      "nombre": "Uso de Cal Hidratada, Central Termoeléctrica Tocopilla para Cumplimiento de Norma de Emisión para Centrales Termoeléctricas",
+      "id_seia": "2128958787",
+      "estado": "Aprobado",
+      "titular": "Engie Energía Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128958787&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-050-2014",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "23-05-2014",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1134",
+      "titular": "NORGENER S. A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La no obtención de la certificación del CEMS instalado en Unidad Generadora de Electricidad N° 1 de Central Termoeléctrica Nueva Tocopilla habiendo vencido el plazo otorgado para obtenerla y persistiendo tal situación en la actualidad",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "13/2011",
+          "link": "http://bcn.cl/5hwn"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La no obtención de la certificación del CEMS instalado en Unidad Generadora de Electricidad N° 2 de Central Termoeléctrica Nueva Tocopilla habiendo vencido el plazo otorgado para obtenerla y persistiendo tal situación en la actualidad",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "13/2011",
+          "link": "http://bcn.cl/5hwn"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-05-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100005029"
+      },
+      "resolucion": {
+       "nombre": "Resolución Exenta 1112 SMA 2015 Declara ejecución satisfactoria del programa de cumplimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2015-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700010912"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Exenta 1112 SMA 2015 Declara ejecución satisfactoria del programa de cumplimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2015-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700010912"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINA MANTOS DEL PACIFICO",
+    "id_sma": "11671",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -22.537266,
+    "lon": -70.185235,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11671",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 0221-2015-II",
+      "id_seia": "2129883489",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129883489"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Mina Mantos del Pacifico",
+      "id_seia": "2129883489",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Gatico S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129883489&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-001-2026",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "23-01-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4415",
+      "titular": "COMPANIA MINERA GATICO S A",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Área de acopio de minerales marginales (stock de minerales) excede el área evaluada ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "0221/2015",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129883489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-01-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100090769"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Respuesta Requerimiento de Información",
+       "tipo": "Otros",
+       "fecha": "2026-10-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100527"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA LIPESED",
+    "id_sma": "731",
+    "categoria": "Minería",
+    "subcategoria": "Metalurgia",
+    "lat": -22.121732,
+    "lon": -70.213179,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/731",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 12,
+    "rca": [
+     {
+      "descripcion": "",
+      "id_seia": "134740",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=134740"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Mejora Ambiental Planta Lipesed",
+      "id_seia": "134740",
+      "estado": "Aprobado",
+      "titular": "Lipesed S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=134740&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-023-2020",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "11-05-2020",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2191",
+      "titular": "LIPESED S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No haber desarrollado las obras de mejoramiento de sectores propensos a sufrir los embates de las mareas, conforme a lo señalado en la RCA Nº 13/2004, toda vez que:\na) En el sector de las Pilas de Lixiviación, ubicadas en el norte de la planta, el enrocado no es continuo y presenta cortes.\nb) En el sector del Botadero Nº 1, el enrocado no se encontraba construido.\nc) En el sector del Botadero Nº 2, no se encontraba construido el enrocado ni el sistema de detección de fugas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "13/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=134740"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-05-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100035547"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "17. CARTA LIPESED S.A 24 DE ABRIL C",
+       "tipo": "Otros",
+       "fecha": "2023-04-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200060056"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TERMOELECTRICA NUEVA TOCOPILLA",
+    "id_sma": "661",
+    "categoria": "Energía",
+    "subcategoria": "Central termoeléctrica",
+    "lat": -22.0981,
+    "lon": -70.208398,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/661",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 61,
+    "rca": [
+     {
+      "descripcion": "RCA 485-1994-II",
+      "id_seia": "890",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=890"
+     },
+     {
+      "descripcion": "RCA 45-1997-II",
+      "id_seia": "908",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=908"
+     },
+     {
+      "descripcion": "RCA 46-1997-II",
+      "id_seia": "909",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=909"
+     },
+     {
+      "descripcion": "RCA 180-2000-II",
+      "id_seia": "1996",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1996"
+     },
+     {
+      "descripcion": "RCA 209-2011-II",
+      "id_seia": "5365904",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5365904"
+     },
+     {
+      "descripcion": "RCA 108-2013-II",
+      "id_seia": "7477387",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7477387"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Central Termoeléctrica Nueva Tocopilla",
+      "id_seia": "890",
+      "estado": "Aprobado",
+      "titular": "AES ANDES S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=890&modo=ficha"
+     },
+     {
+      "nombre": "Central Térmoeléctrica Nueva Tocopilla Unidad 2",
+      "id_seia": "908",
+      "estado": "Aprobado",
+      "titular": "AES ANDES S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=908&modo=ficha"
+     },
+     {
+      "nombre": "Sistema de Transmisión Central Termoeléctrica  Nueva Tocopilla",
+      "id_seia": "909",
+      "estado": "Aprobado",
+      "titular": "AES ANDES S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=909&modo=ficha"
+     },
+     {
+      "nombre": "Aumento de Potencia  de Generación y Uso de Mezclas de Petcoke y Carbón en la  Central Termoeléctrica Nueva Tocopilla",
+      "id_seia": "1996",
+      "estado": "Aprobado",
+      "titular": "AES ANDES S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1996&modo=ficha"
+     },
+     {
+      "nombre": "DISPOSICIÓN DE RISES DE COMBUSTIÓN DE CENTRAL TERMOELÉCTRICA NUEVA TOCOPILLA",
+      "id_seia": "5365904",
+      "estado": "Aprobado",
+      "titular": "AES ANDES S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5365904&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Central Termoeléctrica Nueva Tocopilla para el Cumplimiento de Norma de Emisiones Centrales Termoeléctricas",
+      "id_seia": "7477387",
+      "estado": "Aprobado",
+      "titular": "AES ANDES S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7477387&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-018-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "27-04-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1369",
+      "titular": "AES ANDES S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Descargar al mar aguas provenientes del sistema de refrigeración de la Unidad Generadora N° 1, de la Central Termoeléctrica Nueva Tocopilla, con una temperatura mayor a 10° C por sobre la temperatura de las aguas de entrada, durante el mes de abril de 2013 y en el periodo comprendido entre enero y julio de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "485/1994",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=890"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-04-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012585"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 980 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-08-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700025299"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 980",
+       "tipo": "Otros",
+       "fecha": "2018-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200025300"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "9 estaciones de SINCA en Tocopilla; hoy se mide CO, MP10, MP2,5, NO, NOx, NO₂, O₃, SO₂. Promedio del último año con norma de referencia: SO₂ 2.85 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Gobernación; MP10 38.31 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Gobernación; SO₂ 1.63 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Super Site; NO₂ 6.77 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Super Site; MP10 31.45 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Super Site; MP2,5 11.08 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Super Site; MP2,5 15.28 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Bomberos; MP10 22.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Tres Marias; MP2,5 9.8 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Tres Marias. Con lo que viene (4 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Centro",
+    "propietario": "Electroandina S.A.",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 0.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/128",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-03-01",
+      "hasta": "2007-04-04",
+      "ultimo_anio": "2007",
+      "promedio_ultimo_anio": 3.82,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Escuela Gabriela Mistral",
+    "propietario": "Norgener S.A",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 0.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/130",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-06-12",
+      "hasta": "2006-02-13",
+      "ultimo_anio": "2006",
+      "promedio_ultimo_anio": 8.62,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Escuela E-12",
+    "propietario": "Norgener S.A",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 0.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/39",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-06-12",
+      "hasta": "2006-02-13",
+      "ultimo_anio": "2006",
+      "promedio_ultimo_anio": 3.91,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-06-13",
+      "hasta": "2006-02-13",
+      "ultimo_anio": "2006",
+      "promedio_ultimo_anio": 86.33,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     }
+    ]
+   },
+   {
+    "nombre": "Gobernación",
+    "propietario": "Norgener S.A",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 0.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/270",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.85,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.31,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Super Site",
+    "propietario": "ENGIE Energia Chile S.A.",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 1.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/172",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.63,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.02,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.77,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.96,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.76,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.45,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-08-03",
+      "hasta": "2026-11-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.08,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 6
+     }
+    ]
+   },
+   {
+    "nombre": "Escuela E-10",
+    "propietario": "Electroandina S.A.",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 1.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/274",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 10.83,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2004-03-01",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 24.38,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 12.46,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2012-03-31",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 0.75,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2011-12-15",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 7.71,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2004-03-01",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 12.97,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-03",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 40.36,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2011-12-06",
+      "hasta": "2019-07-16",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 10.36,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Bomberos",
+    "propietario": "Norgener S.A",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 2.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/178",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-03-01",
+      "hasta": "2026-12-02",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.28,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 7
+     }
+    ]
+   },
+   {
+    "nombre": "Sur",
+    "propietario": "Electroandina S.A.",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 2.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/51",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2004-03-01",
+      "hasta": "2007-04-04",
+      "ultimo_anio": "2007",
+      "promedio_ultimo_anio": 0.74,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2004-03-02",
+      "hasta": "2007-04-03",
+      "ultimo_anio": "2007",
+      "promedio_ultimo_anio": 55.61,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Tres Marias",
+    "propietario": "Norgener S.A",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 3.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/169",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2011-07-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2011-07-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 9.8,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1 derechos de agua concedidos en Tocopilla, por 37,5 l/s en total (superficial y corriente: 37,5 l/s). Quienes más tienen: Ricardo Gomez Morales (37,5 l/s). El agua de mar no requiere derechos de la DGA: en el SEIA hay 3 proyectos de desalación (2 aprobados); los más recientes: Adecuación Planta Desaladora RT Súlfuros; Planta Desaladora Tocopilla.",
+  "agua": {
+   "derechos": 1,
+   "caudal_total_l_s": 37.5,
+   "por_tipo_l_s": {
+    "Consuntivo": 37.5
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 37.5
+   },
+   "por_uso_l_s": {
+    "Otros Usos": 37.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "RICARDO GOMEZ MORALES",
+     "caudal_l_s": 37.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [
+    {
+     "id": "2130243154",
+     "nombre": "Planta Desaladora Tocopilla",
+     "titular": "Aguas de Antofagasta S.A",
+     "estado": "Aprobado",
+     "fecha_presentacion": "19/02/2015",
+     "inversion_mmusd": 26.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130243154&modo=ficha"
+    },
+    {
+     "id": "2132655856",
+     "nombre": "Adecuación Planta Desaladora RT Súlfuros",
+     "titular": "CODELCO Chile, División Radomiro Tomic",
+     "estado": "Aprobado",
+     "fecha_presentacion": "23/08/2017",
+     "inversion_mmusd": 1000.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2132655856&modo=ficha"
+    },
+    {
+     "id": "2167925893",
+     "nombre": "Continuidad Operacional Minera El Abra y Desarrollo de Planta Concentradora con Transición Hídrica a Agua Desalada",
+     "titular": "Sociedad Contractual Minera El Abra",
+     "estado": "En Calificación",
+     "fecha_presentacion": "26/03/2026",
+     "inversion_mmusd": 7500.0003,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167925893&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

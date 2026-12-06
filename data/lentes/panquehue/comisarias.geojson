@@ -1,0 +1,230 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Panquehue",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.748427,
+     -32.691722
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Quebrada Herrera",
+    "tipo_unidad": "Retén",
+    "comuna": "Putaendo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.688029,
+     -32.784125
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Curimon",
+    "tipo_unidad": "Retén",
+    "comuna": "San Felipe",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.833897,
+     -32.769539
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Panquehue",
+    "tipo_unidad": "Retén",
+    "comuna": "Panquehue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.962051,
+     -32.778901
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Catemu",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Catemu",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.955269,
+     -32.842367
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Llay Llay",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Llaillay",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65778,
+     -32.74869
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Santa Maria",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Santa María",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.688712,
+     -32.832811
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Rinconada",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Rinconada",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.726789,
+     -32.75518
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría San Felipe",
+    "tipo_unidad": "Comisaría",
+    "comuna": "San Felipe",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.940773,
+     -32.851729
+    ]
+   },
+   "properties": {
+    "nombre": "Subcom I.A.T. San Felipe",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Llaillay",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73267,
+     -32.751
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal San Felipe",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Freire911, San Felipe",
+    "unidades": [
+     "Brigada de Investigación Criminal San Felipe"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

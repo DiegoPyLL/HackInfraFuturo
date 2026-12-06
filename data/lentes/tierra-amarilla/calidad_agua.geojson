@@ -1,0 +1,245 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "tierra-amarilla",
+  "caja": [
+   -70.1047,
+   -28.2796,
+   -69.4635,
+   -27.917
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 7,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.95751235,
+     -28.04540613
+    ]
+   },
+   "properties": {
+    "id": "dga:03404001",
+    "red": "DGA",
+    "cod_bna": "03404001",
+    "nombre": "Rio Jorquera En Vertedero",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Jorquera",
+    "actualizado": "2022-07-01",
+    "lat": -28.04540613,
+    "lon": -69.95751235,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.94284485,
+     -28.08894323
+    ]
+   },
+   "properties": {
+    "id": "dga:03414001",
+    "red": "DGA",
+    "cod_bna": "03414001",
+    "nombre": "Rio Pulido En Vertedero",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pulido",
+    "actualizado": "2022-07-01",
+    "lat": -28.08894323,
+    "lon": -69.94284485,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.90555986,
+     -28.13111355
+    ]
+   },
+   "properties": {
+    "id": "dga:03414006",
+    "red": "DGA",
+    "cod_bna": "03414006",
+    "nombre": "Cch-3",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "2021-09-24",
+    "hasta": "",
+    "subcuenca": "Rio Pulido",
+    "actualizado": "2022-07-01",
+    "lat": -28.13111355,
+    "lon": -69.90555986,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.99402308,
+     -28.15101746
+    ]
+   },
+   "properties": {
+    "id": "dga:03421001",
+    "red": "DGA",
+    "cod_bna": "03421001",
+    "nombre": "Rio Manflas En Vertedero",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "1969-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Manflas",
+    "actualizado": "2022-07-01",
+    "lat": -28.15101746,
+    "lon": -69.99402308,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.99983245,
+     -27.97780291
+    ]
+   },
+   "properties": {
+    "id": "dga:03430001",
+    "red": "DGA",
+    "cod_bna": "03430001",
+    "nombre": "Rio Copiapo En Lautaro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "1969-01-01",
+    "hasta": "",
+    "subcuenca": "R.  Copiapo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -27.97780291,
+    "lon": -69.99983245,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.99973061,
+     -27.9777856
+    ]
+   },
+   "properties": {
+    "id": "dga:03430005",
+    "red": "DGA",
+    "cod_bna": "03430005",
+    "nombre": "Rio Copiapo En By-Pass Lautaro (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "1997-04-01",
+    "hasta": "",
+    "subcuenca": "R.  Copiapo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -27.9777856,
+    "lon": -69.99973061,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.01056481,
+     -27.93473097
+    ]
+   },
+   "properties": {
+    "id": "dga:03430027",
+    "red": "DGA",
+    "cod_bna": "03430027",
+    "nombre": "Pel-2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tierra Amarilla",
+    "vigente": true,
+    "desde": "2021-09-24",
+    "hasta": "",
+    "subcuenca": "R.  Copiapo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -27.93473097,
+    "lon": -70.01056481,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

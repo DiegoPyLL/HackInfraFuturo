@@ -1,0 +1,156 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Futaleufú",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "124145",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.86907,
+     -43.18339
+    ]
+   },
+   "properties": {
+    "codigo": "124145",
+    "nombre": "Hospital de Futaleufú",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Balmaceda 382",
+    "comuna": "Futaleufú",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200735",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.676567,
+     -42.598831
+    ]
+   },
+   "properties": {
+    "codigo": "200735",
+    "nombre": "SUR Puqueldón",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Puqueldón",
+    "comuna": "Puqueldón",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124535",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.00914,
+     -43.3231
+    ]
+   },
+   "properties": {
+    "codigo": "124535",
+    "nombre": "Posta de Salud Rural El Azul",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Azul",
+    "comuna": "Futaleufú",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124540",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.02093,
+     -43.09361
+    ]
+   },
+   "properties": {
+    "codigo": "124540",
+    "nombre": "Posta de Salud Rural El Espolón",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Espolón",
+    "comuna": "Futaleufú",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124534",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.128405,
+     -43.481403
+    ]
+   },
+   "properties": {
+    "codigo": "124534",
+    "nombre": "Posta de Salud Rural Puerto Ramírez",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Puerto Ramírez",
+    "comuna": "Palena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124260",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90296,
+     -41.48308
+    ]
+   },
+   "properties": {
+    "codigo": "124260",
+    "nombre": "Clínica Andes Salud Puerto Montt",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bellavista 123",
+    "comuna": "Puerto Montt",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

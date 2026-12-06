@@ -1,0 +1,1546 @@
+[
+ {
+  "pregunta": "Vivo en Puerto Varas. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Puerto Varas tiene 52.942 habitantes (Censo 2024). En Puerto Varas el SEIA registra 299 proyectos desde 1993: 189 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 11. Lo que viene (en calificación): Parque Eólico Alto Los Muermos (Alto Los Muermos, EIA, US$ 1.000 millones); Ampliación Planta Novox SpA., Puerto Varas (Santa Sofia SpA, DIA, US$ 10 millones); Proyecto Equipamiento Comercial Parque Gramado (Parque Gramado SPA, DIA, US$ 7 millones).",
+  "en_calificacion": [
+   {
+    "id": "2165536998",
+    "nombre": "Parque Eólico Alto Los Muermos",
+    "titular": "Alto Los Muermos",
+    "presentacion": "EIA",
+    "inversion_mmusd": 1000.0,
+    "fecha_presentacion": "26/06/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165536998&modo=ficha"
+   },
+   {
+    "id": "2169052908",
+    "nombre": "Ampliación Planta Novox SpA., Puerto Varas",
+    "titular": "Santa Sofia SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 10.0,
+    "fecha_presentacion": "22/07/2026",
+    "tipologia_descripcion": "Instalaciones fabriles sobre 2.000 KVA",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169052908&modo=ficha"
+   },
+   {
+    "id": "2168105623",
+    "nombre": "Proyecto Equipamiento Comercial Parque Gramado",
+    "titular": "Parque Gramado SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.8,
+    "fecha_presentacion": "30/03/2026",
+    "tipologia_descripcion": "Ejecución de obras, programas o actividades en parques nacionales, reservas nacionales, monumentos naturales, reservas de zonas vírgenes, santuarios de la naturaleza, parques marinos, reservas marinas o en cualesquiera otra área colocada bajo protección oficial, en los casos en que la legislación respectiva lo permita",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168105623&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 11,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 171 instalaciones en Puerto Varas: 870 fiscalizaciones y 14 procedimientos sancionatorios en 13 instalaciones. Abiertos hoy: Relleno Sanitario La Laja (D-257-2023, en curso); Pesquera San Fernando Ltda. (F-071-2025, en curso); Bar Babilonia - Puerto Varas (D-211-2026, en curso); Gimnasio Portal Los Arrayanes (D-258-2026, en curso); La Cantina Nacional - Puerto Varas (D-175-2025, en curso); Piscicultura Copihue (100356) (F-083-2020, con un programa de cumplimiento en ejecución); Piscicultura Ensenada Pesquera Antares S.A (F-075-2025, con un programa de cumplimiento en ejecución); Supermercado Jumbo - Puerto Varas (D-227-2026, en curso). Terminados: 3 con sanción; 3 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 301,9 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 45 hechos (6 graves y 34 leves); 22 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Salmon Libre De Enfermedades (F-036-2016, grave, incumple la RCA 390/2009, multa de 125 UTA por este hecho (150,9 UTA en total), pagada): «Descarga de RILes en un punto no autorizado, de coordenadas 41°14’08.5 LatS; 72°28’49.1 LatW (datum WGS-84), fuera del sistema de tratamiento a través de un by-pas constituido por tuberías enterradas de 95 pulgadas de diámetro aprox., que desembocan en tres zanjas de tierra desnuda de 30 metros de largo y 1.5 metros…».\n• Relleno Sanitario La Laja (D-257-2023, grave, incumple la RCA 214/2009): «Deficiente operación del sistema de captación y drenaje de lixiviados, por cuanto se constató lo siguiente».\nLos otros 12 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: F-071-2025 (Resolución Sancionatoria, 10-09-2026).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "SALMON LIBRE DE ENFERMEDADES",
+    "id_sma": "2484",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -41.235534,
+    "lon": -72.47752675,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2484",
+    "multa_total_uta": 150.9,
+    "fiscalizaciones": 60,
+    "rca": [
+     {
+      "descripcion": "RCA 376-2001-X",
+      "id_seia": "3583",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3583"
+     },
+     {
+      "descripcion": "RCA 444-2005-X",
+      "id_seia": "652463",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=652463"
+     },
+     {
+      "descripcion": "RCA 493-2006-X",
+      "id_seia": "1229225",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1229225"
+     },
+     {
+      "descripcion": "RCA 472-2007-X",
+      "id_seia": "1759307",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1759307"
+     },
+     {
+      "descripcion": "RCA 390-2009-X",
+      "id_seia": "3597473",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+     },
+     {
+      "descripcion": "RCA 301-2018-X",
+      "id_seia": "2140991504",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2140991504"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Salmón Libre de Enfermedades",
+      "id_seia": "3583",
+      "estado": "Aprobado",
+      "titular": "SALMONES CAMANCHACA S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3583&modo=ficha"
+     },
+     {
+      "nombre": "\"Ampliación y Modificación Proyecto Salmón Libre de Enfermedades\"",
+      "id_seia": "1229225",
+      "estado": "Aprobado",
+      "titular": "SALMONES CAMANCHACA S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1229225&modo=ficha"
+     },
+     {
+      "nombre": "MODIFICACIÓN DE TRATAMIENTO DE RILES Y AMPLIACIÓN DE UNIDADES PRODUCTIVAS DE  PROYECTO SALMÓN LIBRE DE ENFERMEDADES",
+      "id_seia": "1759307",
+      "estado": "Aprobado",
+      "titular": "SALMONES CAMANCHACA S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1759307&modo=ficha"
+     },
+     {
+      "nombre": "Refundición de RCAS, Ampliación y Cambio Operacional en el Proyecto Salmón Libre de Enfermedades",
+      "id_seia": "3597473",
+      "estado": "Aprobado",
+      "titular": "SALMONES CAMANCHACA S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3597473&modo=ficha"
+     },
+     {
+      "nombre": "Modificacion potencia instalada Piscicultura Rio Petrohue",
+      "id_seia": "2140991504",
+      "estado": "Aprobado",
+      "titular": "SALMONES CAMANCHACA S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2140991504&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-036-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "12-10-2016",
+      "pdc": "No",
+      "multa_uta": 150.9,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1436",
+      "titular": "SALMONES CAMANCHACA S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Descarga de RILes en un punto no autorizado, de coordenadas 41°14’08.5 LatS; 72°28’49.1 LatW (datum WGS-84), fuera del sistema de tratamiento a través de un by-pas constituido por tuberías enterradas de 95 pulgadas de diámetro aprox., que desembocan en tres zanjas de tierra desnuda de 30 metros de largo y 1.5 metros de ancho cada una aprox.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "390/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 125.0
+       },
+       {
+        "hecho": "Presencia y manejo inadecuado de productos o sustancias peligrosas no contempladas en la respectiva evaluación ambiental, en particular de ácido clorhídrico",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "390/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 13.9
+       },
+       {
+        "hecho": "El establecimiento industrial no informó los autocontroles correspondientes a los meses de octubre, noviembre y diciembre del año 2013, y enero del año 2014, con la frecuencia exigida, los parámetros indicados en su programa de monitoreo, tal como se presenta en la Tabla N°2 de la presente Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "390/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 12.0
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó información asociada a los remuestreos comprometidos en los meses de enero y abril de 2014, tal como se presenta en la Tabla N°3 de la presente Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "390/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación de los niveles de máximos permitidos respecto para el parámetro Fósforo establecido en la norma de emisión antes citada, durante abril de 2014; tal como se puede observar en la Tabla N°4 de la presente Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "390/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación de caudal, durante los meses de octubre, noviembre y diciembre del año 2013, enero, marzo abril, mayo y octubre de 2014 y enero, febrero y marzo de 2015, tal como se presenta en la Tabla N°4 de esta Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "390/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3597473"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-10-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100014421"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-07-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800017930"
+      },
+      "ultimo_documento": {
+       "nombre": "Acredita pago de multa",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2018-02-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700021442"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RELLENO SANITARIO LA LAJA",
+    "id_sma": "9354",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -41.384822,
+    "lon": -73.047875,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9354",
+    "multa_total_uta": 101.7,
+    "fiscalizaciones": 16,
+    "rca": [
+     {
+      "descripcion": "RCA 214-2009-X",
+      "id_seia": "3160942",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "EIA Relleno Sanitario La Laja",
+      "id_seia": "3160942",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Puerto Varas",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3160942&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-080-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "16-10-2017",
+      "pdc": "No",
+      "multa_uta": 101.7,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1626",
+      "titular": "ILUSTRE MUNICIPALIDAD DE PUERTO VARAS",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Construcción en el alvéolo n° 1 de un sistema de captación y drenaje de lixiviados con disposición paralela, distinto al aprobado ambientalmente",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "Intervención del cauce natural de la quebrada sin nombre al interior del proyecto, reemplazándolo por un cauce artificial subterráneo, y eliminación del área de protección de dicho cauce natural mediante la corta de la vegetación nativa boscosa y arbustiva aledaña en ambos lados del mismo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 45.0
+       },
+       {
+        "hecho": "No haber informado en el sistema de seguimiento ambiental el monitoreo a la calidad de las aguas del río Maullín.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.7
+       },
+       {
+        "hecho": "El cerco perimetral tipo 2 no se ha construido de acuerdo a lo establecido en la RCA N° 214/2009, habiendo una distancias entre el suelo y las rejas, que varía entre los 20 y los 118 centímetros, en distintos sectores, permitiendo el paso de personas ajenas a la faena y macro fauna.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 54.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-10-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100019389"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-07-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800024482"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 182/2025",
+       "tipo": "Otros",
+       "fecha": "2025-02-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200080836"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-257-2023",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "22-11-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3515",
+      "titular": "ILUSTRE MUNICIPALIDAD DE PUERTO VARAS",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Deficiente operación del sistema de captación y drenaje de lixiviados, por cuanto se constató lo siguiente:\na)El sistema de captación y drenaje de lixiviados no capta la totalidad de los líquidos lixiviados generados por el proyecto.\nb)El titular no ejecutó el procedimiento de inspección y evacuación de líquidos lixiviados aflorados en los taludes del relleno.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular utilizó material de cobertura de residuos distinto al autorizado, para la cobertura diaria, toda vez que utilizó corteza de eucaliptus, en vez del material proveniente de la excavación, en parte del alvéolo 1.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Operación deficiente del sistema de captación y tratamiento del biogás, por cuanto se constató que:\na) El biofiltro no se encontraba conectado al sistema de captación y tratamiento de biogás;\nb) Las chimeneas que existían en el talud del lado oeste no se encontraban unidas a la red central; y\nc) Emisión descontrolada de biogás en el alvéolo 2A y 2B.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El frente de trabajo del Relleno Sanitario supera las dimensiones autorizadas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no remite los informes de seguimiento ambiental en forma semestral durante los años 2022 y primer semestre 2023.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "5 taludes del alvéolo N°1 no cumplen con la inclinación evaluada ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no cumple con el reporte de monitoreo del Plan de Seguimiento de Prevención y Verificación Ambiental (PSPA), por cuanto no reportó formación de niveles de puntos de monitoreo de aguas subterráneas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "214/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3160942"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No cumplir con la totalidad de las medidas provisionales pre procedimentales, establecidas en el artículo 48, letras a) y f), de la LOSMA, decretadas mediante las siguientes resoluciones:\na) Res. Ex. N°1435/2021, por cuanto el titular no consideró la realización de un monitoreo de biogás 2 veces al año, de conformidad a lo solicitado en la letra D de la resolución.\nb) Res. Ex. N°1127/2022, por cuanto el titular i) No cumplió con el recambio de la totalidad de las capas de cobertura saturadas por afloramiento de líquidos lixiviados y mantención de zonas erosionadas del Relleno; ii) Presentó información cualitativa y no cuantitativa de todas las chimeneas no conectadas y de la antorcha central, debido a que el caudalímetro no estaba en funcionamiento; iii) No indicó si los afloramientos eran puntuales o de flujo continuo; y iv) Los valores de evacuación de líquidos presentados no permiten concluir que corresponden a los líquidos que ordenó la Res. Ex. N°1.127/2022.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no se encuentra reportando en línea los valores horarios de cantidad y calidad de biogás captado, según lo establecido en la tabla IV de la Res. Ex. N°431/2021.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "431/2021",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2021/RESOL%20EXENTA%20N%20431%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066526"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesados",
+       "tipo": "Otros",
+       "fecha": "2026-11-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100892"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CLUB ORQUIDEA",
+    "id_sma": "22714",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22714",
+    "multa_total_uta": 46.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-071-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "26-03-2024",
+      "pdc": "No",
+      "multa_uta": 46.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3638",
+      "titular": "SOCIEDAD COMERCIAL TEUBER Y SANDOVAL LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 4 de noviembre de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 69 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 46.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100070069"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-12-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800079525"
+      },
+      "ultimo_documento": {
+       "nombre": "Certifica sentencia firme TA",
+       "tipo": "Cúmplase Sentencia Tribunal Ambiental",
+       "fecha": "2025-09-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2066800091513"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PESQUERA SAN FERNANDO LTDA.",
+    "id_sma": "8233",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Elaboración y procesado de recursos hidrobiológicos",
+    "lat": -41.35061,
+    "lon": -73.0108,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8233",
+    "multa_total_uta": 3.3,
+    "fiscalizaciones": 57,
+    "rca": [
+     {
+      "descripcion": "RCA 618-2007-X",
+      "id_seia": "1651105",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1651105"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Tratamiento de Riles para Planta Procesadora de Productos del mar, Pesquera san Fernando Ltda.",
+      "id_seia": "1651105",
+      "estado": "Aprobado",
+      "titular": "Sociedad Pesquera san Fernando Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1651105&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-071-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "02-12-2025",
+      "pdc": "No",
+      "multa_uta": 3.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4388",
+      "titular": "SOCIEDAD PESQUERA SAN FERNANDO LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo (990/2009) correspondiente al periodo de octubre de 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo (990/2009), para los parámetros Temperatura y pH en el mes de septiembre de 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 10 del D.S. N° 46/2002, para los parámetros Cloruros y N-Nitrato + N-Nitrito, en el mes de septiembre de 2024, no configurándose los supuestos señalados en el artículo N° 25 del D.S. N° 46/2002.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LÍMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo (990/2009), en el periodo de septiembre de 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-12-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100089304"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-09-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800098442"
+      },
+      "ultimo_documento": {
+       "nombre": "Escrito tiutular Acredita pago de multa",
+       "tipo": "Otros",
+       "fecha": "2026-09-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098851"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ARIDOS PETROMIN (PLANTA LAJA)",
+    "id_sma": "12079",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -41.369273,
+    "lon": -72.991214,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/12079",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 10,
+    "rca": [
+     {
+      "descripcion": "RCA 264-2009-X",
+      "id_seia": "3076391",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3076391"
+     },
+     {
+      "descripcion": "RCA 345-2014-X",
+      "id_seia": "8362949",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8362949"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Extracción y Procesamiento de  Áridos en Pozo  La Laja",
+      "id_seia": "3076391",
+      "estado": "Aprobado",
+      "titular": "Áridos Petromin S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3076391&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación de extracción y procesamiento de áridos en pozo la Laja",
+      "id_seia": "8362949",
+      "estado": "Aprobado",
+      "titular": "Áridos Petromin S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8362949&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-061-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "16-06-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2600",
+      "titular": "ARIDOS PETROMIN S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo correspondiente a los meses de abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2018; según se detalla en la Tabla N° 1.1 del Anexo N°1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó en los reportes de autocontrol de su Programa de Monitoreo del mes de julio de 2020, los paramentos correspondientes a su control normativo anual de la Tabla 1 del D.S. Nº 90/00, conforme a lo establecido en al numeral 1.7 de la Resolución que establece su Programa de Monitoreo (Res. Ex. N° 441, de fecha 9 de marzo del año 2020, de la SMA); y según se detalla en la Tabla N° 1.2 del Anexo Nº 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en la Resolución Exenta N° 260, de fecha 3 de junio del año 2014, de la SMA; y en la Resolución Exenta N° 441, de fecha 9 de Marzo del año 2020, de la SMA, para todos los puntos de descarga señalados en la Tabla N° 1.3 del Anexo N°1 de la presente Resolución, correspondiente a su Programa de Monitoreo mensual asociado al D.S. N° 90/2000, en los meses de enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2019; y de enero, febrero y marzo de 2020.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN:\nEl establecimiento industrial no reportó información asociada a los remuestreos de los parámetros incluidos en la Tabla N° 1.4 del Anexo N°1 de la presente resolución, durante los meses de enero, febrero, marzo, abril, mayo, junio, julio y agosto de 2019.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000 en relación con su Programa de Monitoreo (Res. Ex. N° 260, de fecha 3 de junio del año 2014, de la SMA y Res. Ex. N° 441, de fecha 9 de marzo del año 2020, de la SMA) para los parámetros que indica la Tabla N° 1.5 del Anexo N°1 de esta Resolución, durante los meses de enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre y octubre de 2019; y durante el mes de mayo de 2020; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-06-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100044922"
+      },
+      "resolucion": {
+       "nombre": "Resolución final PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-07-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700073790"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular",
+       "tipo": "Otros",
+       "fecha": "2024-08-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200076444"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "BAR BABILONIA - PUERTO VARAS",
+    "id_sma": "22710",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -41.316226,
+    "lon": -72.986046,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22710",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-211-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "25-09-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4652",
+      "titular": "INVERSIONES GREAL",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 4 de noviembre de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 50 dB(A), medición efectuada en horario nocturno, en condición interna con ventana abierta, y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-09-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100098795"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Antecedentes",
+       "tipo": "Otros",
+       "fecha": "2026-10-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100213"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "Gimnasio Portal Los Arrayanes",
+    "id_sma": "24895",
+    "categoria": "",
+    "subcategoria": "",
+    "lat": -41.308603,
+    "lon": -72.994099,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24895",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-258-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "30-10-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4712",
+      "titular": "DMOOU ZONA SUR SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 17 de noviembre de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 52 dB(A), medición efectuada en horario nocturno, en condición externa, y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100100026"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Solicitud que indica_Dmoov",
+       "tipo": "Otros",
+       "fecha": "2026-11-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100306"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "HOTEL CABAÑAS DEL LAGO",
+    "id_sma": "21573",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -41.312791,
+    "lon": -72.979561,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21573",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-161-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "27-07-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3379",
+      "titular": "CABAÑAS DEL LAGO LIMITADA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de junio de 2023, de Niveles de Presión Sonora Corregidos (NPC) de 68 dB(A), 63 dB(A) y 66 dB(A), todas las mediciones efectuadas en horario nocturno, en condición externa Y desde receptores sensibles ubicados en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-07-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100062857"
+      },
+      "resolucion": {
+       "nombre": "Resolución final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2025-10-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700088621"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a denunciantes",
+       "tipo": "Otros",
+       "fecha": "2025-11-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200088624"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LA CANTINA NACIONAL - PUERTO VARAS",
+    "id_sma": "22814",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -41.32684,
+    "lon": -72.96757,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22814",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-175-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "10-07-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4186",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de abril de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 52 dB(A), efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-07-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100084688"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación R.E. N°2 denunciante",
+       "tipo": "Otros",
+       "fecha": "2025-11-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200088361"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA COPIHUE (100356)",
+    "id_sma": "9691",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -41.24522,
+    "lon": -72.589708,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9691",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 50-2013-X",
+      "id_seia": "6538034",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6538034"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Modificación al Manejo de Mortalidad mediante un Sistema de Ensilaje. Piscicultura Copihue",
+      "id_seia": "6538034",
+      "estado": "Aprobado",
+      "titular": "Mowi Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6538034&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-083-2020",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "03-11-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2370",
+      "titular": "MOWI CHILE S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-11-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040259"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memórándum N°555/2026_Reasigna fiscales instructoras",
+       "tipo": "Otros",
+       "fecha": "2026-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099966"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA ENSENADA PESQUERA ANTARES S.A",
+    "id_sma": "8317",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -41.135141,
+    "lon": -72.595841,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8317",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 10,
+    "rca": [
+     {
+      "descripcion": "RCA 278-2011-X",
+      "id_seia": "5176256",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5176256"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "\"Modificación al Sistema de Tratamiento de Mortalidad mediante un Sistema de Ensilaje en Piscicultura Ensenada\"",
+      "id_seia": "5176256",
+      "estado": "Aprobado",
+      "titular": "BENCHMARK GENETICS CHILE SpA.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5176256&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-075-2025",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "11-12-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4394",
+      "titular": "BENCHMARK GENETICS CHILE SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA\nLOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del D.S. N°90/2000, para\nlos parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.2 del Anexo I de la Formulación de\nCargos; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000: a) Cobre: en enero, febrero, marzo, abril, mayo y junio de 2024. Hierro Disuelto:\nen abril del 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-12-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100089544"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notifica Res. Ex. N°2_Aprueba PDC_Titular",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2026-04-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000093599"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PROYECTO HIDROELECTRICO RIO BLANCO - ENSENADA",
+    "id_sma": "2483",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -41.22825223,
+    "lon": -72.51561275,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2483",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [
+     {
+      "descripcion": "RCA 136-2009-X",
+      "id_seia": "3378374",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3378374"
+     },
+     {
+      "descripcion": "RCA 745-2007-X",
+      "id_seia": "2089972",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2089972"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Hidroeléctrico Río Blanco - Ensenada",
+      "id_seia": "2089972",
+      "estado": "Aprobado",
+      "titular": "Alex Jurgen Ziller  Bustamante",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2089972&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Hidroeléctrico Ensenada-Río Blanco. Parte Nº 2",
+      "id_seia": "3378374",
+      "estado": "Aprobado",
+      "titular": "HIDROELÉCTRICA ENSENADA S. A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3378374&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-023-2013",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-09-2013",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/49",
+      "titular": "HIDROELECTRICA ENSENADA S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "A1: El titular ha omitido ejecutar la obligación de reforestar el 100% de las especies arbóreas conforme al Plan de Manejo Forestal de Obras Civiles, autorizado mediante Resolucion N° 10031800/LL4982, de 30 de octubre de 2009, de CONAF. Este compromiso de reforestación se encuentra asociado a la construcción de obras civiles, caminos , tuberías y chimenea de equilibrio en la etapa de construcción, cuya área de emplazamiento asciende a 41.321,2 m2.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3378374"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "A2. El titular ha intervenido en su etapa de construcción un área mayor a la autorizada en la RCA 136/2009, para el emplazamiento de obras individualizadas en la letra A1 anterior, razón por la cual la diferencia entre lo autorizado e intervenido por el titular, calculada en base al Informe de Fiscalización DFZ-2013-04-X-RCA-IA, asciende a 56.151,9m2 por sobre lo proyectado, para las cuales no ha acreditado tener un Plan de Manejo Forestal de Obras Civiles.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3378374"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "A3: El titular ha construido dos obras de defensa de cauces naturales en el sector de la bocatoma y otra en el sector de sala de máquinas/restitución, las cuales no cuentan con el permiso para las obras de regularización y defensa de cauces naturales, a que se refiere el inciso segundo del artículo 171 del DFL N°1122 de 1981, del Ministerio de Justicia, Código de Aguas (PAS 106).",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3378374"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B1. El titular no dio cumplimiento al requerimiento de información, formulado con ocasión de la actividad de fiscalización, en la cual se solicitó acreditar el cumplimiento de la obligación de realizar el seguimiento ambiental permanente en relacion con el estudio de sedimentos a las aguas del río Blanco, en forma previa al inicio de las obras, durante y despues de terminada, lo que a su vez, debía ser informado, trimestralmente a la autoridad competente, por el periodo comprendido entre enero a septiembre de 2013, la cual conforme a la Res 844/2013 debía ser remitida a esta Superintendencia.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3378374"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B2. El titular no dio cumplimiento al requerimiento de información, formulado con ocasión de la actividad de fiscalización, en la cual se le solicitó al titular , acreditar el cumplimiento de la obligación de reporte trimestral de avances del proyecto para la etapa de construcción por el periodo enero a septiembre de 2013, la cual conforme a la RE 844/2013 de la SMA , debía ser remitida a esta Superintendencia.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3378374"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "C. No haber remitido a esta Superintendencia la información so.licitada a traves de la RE N°574/2012.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "574/2012",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_574_SMA.PDF"
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": ""
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos Ord. UIPS 707",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-09-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100000763"
+      },
+      "resolucion": {
+       "nombre": "Res Ex PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2021-06-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700044359"
+      },
+      "ultimo_documento": {
+       "nombre": "Notifica Rex. N°2513",
+       "tipo": "Otros",
+       "fecha": "2021-06-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200044399"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SUPERMERCADO JUMBO - PUERTO VARAS",
+    "id_sma": "22708",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -41.323391,
+    "lon": -72.949265,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22708",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-227-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "08-10-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4673",
+      "titular": "CENCOSUD RETAIL S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 6 de noviembre de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 47 dB(A). Medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-10-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100099233"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Complemento al Programada de Cumplimiento",
+       "tipo": "Otros",
+       "fecha": "2026-11-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100790"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Puerto Varas; hoy se mide MP10, MP2,5. Promedio del último año con norma de referencia: MP10 36.48 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puerto Varas; MP2,5 31.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puerto Varas. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Puerto Varas",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 11.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/281",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-02-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.48,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 14
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2020-05-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 60
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1696 derechos de agua concedidos en Puerto Varas, por 321.138,5 l/s en total (superficial y corriente: 302.145,2 l/s, subterránea: 12.737,1 l/s, superficial y detenida: 4.570,9 l/s, superficial: 1.684,2 l/s, superficial corrientes/detenidas: 1,0 l/s). Quienes más tienen: Manuel Enrique Madrid Aris (59.966,7 l/s); Aguas Del Sur S. A. (57.883,3 l/s); Fisco De Chile (20.121,8 l/s). Por uso: energia hidroeléctrica 169.868,8 l/s; piscicultura 60.104,1 l/s; bebida/uso domestico/saneamiento 18.803,3 l/s.",
+  "agua": {
+   "derechos": 1696,
+   "caudal_total_l_s": 321138.47,
+   "por_tipo_l_s": {
+    "No Consuntivo": 296644.33,
+    "Consuntivo": 24494.14
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 302145.21,
+    "Subterranea": 12737.14,
+    "Superficial y Detenida": 4570.91,
+    "Superficial": 1684.2,
+    "Superficial Corrientes/Detenidas": 1.0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 169868.75,
+    "Piscicultura": 60104.13,
+    "sin informar": 49092.16,
+    "Bebida/Uso Domestico/Saneamiento": 18803.26,
+    "Riego": 11095.58,
+    "Otros Usos": 9867.65,
+    "Uso Industrial": 2219.34,
+    "Para Observacion y Analisis": 36.5,
+    "Uso Minero": 30.75,
+    "SilvoAgropecuario": 20.33
+   },
+   "titulares_l_s": [
+    {
+     "titular": "MANUEL ENRIQUE MADRID ARIS",
+     "caudal_l_s": 59966.7
+    },
+    {
+     "titular": "AGUAS DEL SUR S. A.",
+     "caudal_l_s": 57883.3
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 20121.79
+    },
+    {
+     "titular": "INVERSIONES FUTADUAO LIMITADA",
+     "caudal_l_s": 12133.3
+    },
+    {
+     "titular": "PESQUERA BEST SALMON LIMITADA",
+     "caudal_l_s": 12000.0
+    },
+    {
+     "titular": "ENERTRON ENERGIA Y GENERACION LIMITADA",
+     "caudal_l_s": 11861.61
+    },
+    {
+     "titular": "HIDROELECTRICA AGUA VIVA S.A.",
+     "caudal_l_s": 10000.0
+    },
+    {
+     "titular": "HUGO ALBERTO SCHEEL SCHOBITZ",
+     "caudal_l_s": 7000.0
+    }
+   ],
+   "sin_caudal_convertible": 3,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

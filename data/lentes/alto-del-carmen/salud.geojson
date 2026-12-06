@@ -1,0 +1,202 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Alto del Carmen",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "104103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.782512,
+     -28.574949
+    ]
+   },
+   "properties": {
+    "codigo": "104103",
+    "nombre": "Hospital Provincial del Huasco Monseñor Fernando Ariztía Ruiz (Vallenar)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Huasco 392",
+    "comuna": "Vallenar",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200949",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.487116,
+     -28.758503
+    ]
+   },
+   "properties": {
+    "codigo": "200949",
+    "nombre": "SUR Alto del Carmen",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Jerónimo Godoy 6",
+    "comuna": "Alto del Carmen",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104322",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.48712,
+     -28.7585
+    ]
+   },
+   "properties": {
+    "codigo": "104322",
+    "nombre": "Centro de Salud Familiar Alto del Carmen",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Jerónimo Godoy 6",
+    "comuna": "Alto del Carmen",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.15487,
+     -28.9734
+    ]
+   },
+   "properties": {
+    "codigo": "104407",
+    "nombre": "Posta de Salud Rural Conay",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Conay",
+    "comuna": "Alto del Carmen",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28055,
+     -28.87648
+    ]
+   },
+   "properties": {
+    "codigo": "104404",
+    "nombre": "Posta de Salud Rural El Tránsito",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de El Transito",
+    "comuna": "Alto del Carmen",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.46084,
+     -29.09879
+    ]
+   },
+   "properties": {
+    "codigo": "104414",
+    "nombre": "Posta de Salud Rural Las Breas (Alto del Carmen)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Canto Las Breas",
+    "comuna": "Alto del Carmen",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.46238,
+     -28.93266
+    ]
+   },
+   "properties": {
+    "codigo": "104403",
+    "nombre": "Posta de Salud Rural San Félix",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de San Félix",
+    "comuna": "Alto del Carmen",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104214",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.756118,
+     -28.576361
+    ]
+   },
+   "properties": {
+    "codigo": "104214",
+    "nombre": "Clínica del Trabajador AChS Vallenar",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Merced 1150",
+    "comuna": "Vallenar",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

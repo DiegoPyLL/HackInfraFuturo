@@ -1,0 +1,171 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Lolol",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.647504,
+     -34.72809
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Lolol",
+    "tipo_unidad": "Retén",
+    "comuna": "Lolol",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.805676,
+     -34.9736
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Hualane",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Hualañé",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.378726,
+     -34.999356
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Sagrada Familia",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Sagrada Familia",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.652971,
+     -34.599463
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pumanque",
+    "tipo_unidad": "Retén",
+    "comuna": "Pumanque",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.837177,
+     -34.769573
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pedro Alcantara",
+    "tipo_unidad": "Retén",
+    "comuna": "Paredones",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.899438,
+     -34.648608
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Paredones",
+    "tipo_unidad": "Retén",
+    "comuna": "Paredones",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36805,
+     -34.64006
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Santa Cruz",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Calle 21 Mayo 566, Santa Cruz",
+    "unidades": [
+     "Brigada de Investigación Criminal Santa Cruz"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,911 @@
+[
+ {
+  "pregunta": "Vivo en Taltal. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Taltal tiene 12.097 habitantes (Censo 2024). En Taltal el SEIA registra 501 proyectos desde 1993: 248 aprobados y 5 en calificación hoy. En los últimos 5 años se aprobaron 27. Lo que viene (en calificación): Proyecto Híbrido Solar, Eólico y de Almacenamiento de Energía Llanura Solar (CI GMF II Llanura Solar ProjectCo SpA, EIA, US$ 1.300 millones); Parque Híbrido Eólico y Solar Vientos de Taltal (Vientos de Taltal SpA, EIA, US$ 750 millones); Ampliación y Mejoras en Planta de  Procesamiento de Minerales Las Luces (Minera Las Cenizas S.A., EIA, US$ 100 millones); Continuidad Operacional Mina Las Luces y Modificación Método de Explotación (Minera Las Cenizas S.A., EIA, US$ 12 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2166050386",
+    "nombre": "Proyecto Híbrido Solar, Eólico y de Almacenamiento de Energía Llanura Solar",
+    "titular": "CI GMF II Llanura Solar ProjectCo SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 1300.0,
+    "fecha_presentacion": "21/08/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166050386&modo=ficha"
+   },
+   {
+    "id": "2164484061",
+    "nombre": "Parque Híbrido Eólico y Solar Vientos de Taltal",
+    "titular": "Vientos de Taltal SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 750.0,
+    "fecha_presentacion": "17/03/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2164484061&modo=ficha"
+   },
+   {
+    "id": "2165983838",
+    "nombre": "Ampliación y Mejoras en Planta de  Procesamiento de Minerales Las Luces",
+    "titular": "Minera Las Cenizas S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 100.0,
+    "fecha_presentacion": "25/09/2025",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165983838&modo=ficha"
+   },
+   {
+    "id": "2163855776",
+    "nombre": "Continuidad Operacional Mina Las Luces y Modificación Método de Explotación",
+    "titular": "Minera Las Cenizas S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 12.5,
+    "fecha_presentacion": "20/12/2024",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163855776&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 27,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 54 instalaciones en Taltal: 70 fiscalizaciones y 5 procedimientos sancionatorios en 5 instalaciones. Abiertos hoy: Continuacion Operacion Mina Montecristo Y Planta Santo Domingo (F-057-2021, con un programa de cumplimiento en ejecución); Las Luces (F-036-2021, con un programa de cumplimiento en ejecución); Suministro Electrico Complejo Astronomico Paranal - Armazones (F-026-2020, con un programa de cumplimiento en ejecución); Vertedero Municipal De Taltal (F-044-2020, en curso). Terminados: 1 con absolución.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 18 hechos (1 gravísimo, 9 graves y 8 leves); 15 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Suministro Electrico Complejo Astronomico Paranal - Armazones (F-026-2020, gravísimo, incumple la RCA 0062/2016): «En cuanto a la implementación de medidas vinculadas a la alteración/pérdida de fauna silvestre, el titular».\n• Continuacion Operacion Mina Montecristo Y Planta Santo Domingo (F-057-2021, grave, incumple la RCA 181/2003): «Implementación deficiente de las obras de contención para el muro oeste del tranque de relaves N° 1, permitiendo el contacto de los relaves con el mar».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CONTINUACION OPERACION MINA MONTECRISTO Y PLANTA SANTO DOMINGO",
+    "id_sma": "846",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -25.101104499999998,
+    "lon": -70.49327600000001,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/846",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 181-2003-II",
+      "id_seia": "140070",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=140070"
+     },
+     {
+      "descripcion": "RCA 212-2012-II",
+      "id_seia": "5117490",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5117490"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Continuación Operación Mina Montecristo y Planta Santo Domingo",
+      "id_seia": "140070",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Lux Mining",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=140070&modo=ficha"
+     },
+     {
+      "nombre": "Solución Pasivos Ambientales y Reactivación Mina Montecristo y Planta Santo Domingo",
+      "id_seia": "5117490",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera Lux Mining",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5117490&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-057-2021",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "30-04-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2576",
+      "titular": "COMPAÑIA MINERA NOVA VENTURA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Implementación deficiente de las obras de contención para el muro oeste del tranque de relaves N° 1, permitiendo el contacto de los relaves con el mar.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "181/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=140070"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de medidas de prevención y monitoreo de infiltraciones de los tranques de relaves N° 1 y N° 2, lo que se expresa en: - No haber presentado ni implementado un plan de monitoreo sobre el tranque N° 1 que permita determinar posibles infiltraciones. - No haber implementado calicatas para monitoreo de aguas desde el tranque de relaves N° 2, tomando muestras para monitoreo desde las sentinas. - Inexistencia de zanja de recolección de filtraciones desde el tranque de relaves N° 2. - No haber implementado canales interceptores ubicados aguas abajo de los pretiles de protección del tranque de relaves N° 2.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "181/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=140070"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de implementación de programa de monitoreo del medio marino, lo que se expresa en: - No haber ejecutado ni presentado a la Superintendencia los monitoreos trimestrales de columna de agua y sedimento marino desde diciembre de 2008 a la fecha. - No haber implementado planes de contingencia o medidas de mitigación correspondientes a los resultados de los monitoreos realizados.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "181/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=140070"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No mantener actualizado el Sistema de RCA de la Superintendencia del Medio Ambiente, al no haber cargado la información relativa a las pertinencias realizadas a la RCA N° 181/2003 o a la RCA N° 212/2012.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-04-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100043470"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "30. RE 9 Resuelve recurso de reposicion y jerarquico Censurado",
+       "tipo": "Otros",
+       "fecha": "2026-10-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099054"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LAS LUCES",
+    "id_sma": "2625",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -25.686592333333333,
+    "lon": -70.526627,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2625",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 27-2003-II",
+      "id_seia": "5936",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5936"
+     },
+     {
+      "descripcion": "RCA 673-1993-II",
+      "id_seia": "888",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=888"
+     },
+     {
+      "descripcion": "RCA 0404-2013-II",
+      "id_seia": "7871014",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7871014"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Las Luces",
+      "id_seia": "888",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=888&modo=ficha"
+     },
+     {
+      "nombre": "Tranque de Relaves Las Luces II",
+      "id_seia": "5936",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5936&modo=ficha"
+     },
+     {
+      "nombre": "Actualización y Modificación Proyecto Las Luces",
+      "id_seia": "7871014",
+      "estado": "Aprobado",
+      "titular": "Minera Las Cenizas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7871014&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-036-2021",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "23-03-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2534",
+      "titular": "MINERA LAS CENIZAS S.A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Falta de presentación ante la DGA, para su visación previa, de la solución integral para el control de infiltraciones detectadas en el Tranque de Relaves Las Luces II, al menos desde el año 2012.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "27/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5936"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Construcción de Pozo N°2 del Depósito de Relaves Espesados sin consultar a la DGA respecto a su ubicación y características.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "0404/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7871014"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Presentación de informes de seguimiento ambiental incompletos. Monitoreos de parámetros en el tranque de relaves Las Luces II no contemplan parámetros extractantes, colectores y espumantes, en el periodo 2018 a marzo de 2021.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "27/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5936"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-03-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100042571"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "15.1. Notificación RE 10 Censurado",
+       "tipo": "Otros",
+       "fecha": "2025-01-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200079623"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RESTOBAR PUB ENTRE AMIGOS",
+    "id_sma": "15510",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -25.4079219,
+    "lon": -70.4869544,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15510",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-133-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Absolución",
+      "inicio": "03-06-2021",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2618",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 23\nde junio del año 2018, de\nunos Niveles de Presión\nSonora Corregidos (NPC) de\n60 dB(A), 49 dB(A), 53 dB(A)\ny 50 dB(A),\nrespectivamente, todas las\nmediciones efectuadas en\nhorario nocturno, en\ncondición externa la\nprimera y tercera medición,\ny en condición interna con\nventana cerrada la segunda\ny cuarta, todas las\nmediciones efectuadas en\nun receptor sensible\nubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-06-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100044410"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°283 SMA 2022",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-02-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800050577"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°283 SMA 2022",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2023-10-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500065879"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SUMINISTRO ELECTRICO COMPLEJO ASTRONOMICO PARANAL - ARMAZONES",
+    "id_sma": "13664",
+    "categoria": "Energía",
+    "subcategoria": "Línea de transmisión",
+    "lat": -24.810368,
+    "lon": -70.380681,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13664",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 0062-2016-II",
+      "id_seia": "2130391693",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130391693"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Suministro Eléctrico Complejo Astronómico Paranal - Armazones",
+      "id_seia": "2130391693",
+      "estado": "Aprobado",
+      "titular": "Sistema de Transmisión del Sur S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130391693&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-026-2020",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "19-05-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2204",
+      "titular": "SISTEMA DE TRANSMISION DEL SUR S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Titular no da cumplimiento a las obligaciones de rescate, manejo biológico, delimitación de ejemplares remanentes y relocalización de especies de flora y cactáceas en categoría de conservación, en cuanto:\n1.1 Procede a la intervención de un número considerablemente mayor de ejemplares de especies en categoría de conservación, en comparación a los individuos catastrados en la evaluación ambiental.\n1.2 Ejecuta un manejo biológico inadecuado de ejemplares rescatados y reubicados en viveros y sombreadores: (1.2.1) No realiza registro adecuado de individuos rescatados, y, (1.2.2) Se constata material de excavación sobre sombreaderos, hongos en ejemplares, unidades depositadas sobre el suelo desnudo, disposición desordenada de especies (apiladas) e individuos sin protección adecuada en sombreaderos.\n1.3 Deficiente delimitación de ejemplares remanentes durante la etapa de construcción.\n1.4 No logra el prendimiento del 75% de todos los ejemplares de especies en categoría de conservación y posteriormente no acredita el inicio del plan de acción para la reposición de ejemplares por germoplasma local.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "0062/2016",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130391693"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "En cuanto a la implementación de medidas vinculadas a la alteración/pérdida de fauna silvestre, el titular:\n2.1 No realiza la perturbación controlada en reptiles y micromamíferos en la etapa de construcción, en la forma indicada en el Plan de Monitoreo Biológico.\n2.2 No realiza seguimiento de micromamíferos y reptiles.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "0062/2016",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130391693"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-05-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100035787"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notifica Res. Ex 6 Rol F 026 2020 Censurado",
+       "tipo": "Otros",
+       "fecha": "2021-12-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200085306"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "VERTEDERO MUNICIPAL DE TALTAL",
+    "id_sma": "650",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Vertedero",
+    "lat": -25.446601,
+    "lon": -70.444902,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/650",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 120-2004-II",
+      "id_seia": "240001",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Ejecución del Vertedero Municipal de Taltal",
+      "id_seia": "240001",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Taltal",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=240001&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-044-2020",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "01-06-2020",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2215",
+      "titular": "ILUSTRE MUNICIPALIDAD DE TALTAL",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Haber operado un vertedero sin contar con una Resolución de Calificación Ambiental favorable, toda vez que expiró la vida útil del proyecto “Ejecución del vertedero municipal de Taltal”, aprobado mediante RCA N° 120/2004.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Haber realizado un defectuoso control y manejo de residuos en el vertedero, de acuerdo a lo siguiente:\na) Báscula de pesaje de camiones no se encontraba operativa.\nb) Acumulación de residuos no asimilables a domésticos al interior del recinto.\nc) No realizar cubrimiento de los residuos dispuestos en las celdas.\nd) Acumulación de residuos alrededor del vertedero por acción del viento.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber realizado el control de acceso, permanencia y mantención de animales dentro del recinto del vertedero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No contar con las obras para el manejo de aguas lluvias y la protección del vertedero frente a aluviones, consistentes en vía aluvional perimetral y el canal de rodeo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Haber instalado, en todo el recinto del vertedero, dos chimeneas para la evacuación de gases, de las cuales solo una se encontraba operativa.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Haber realizado el regadío de caminos en una frecuencia distinta a la exigida en la RCA N° 120/2004.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber efectuado el monitoreo de la calidad del agua subterránea y los percolados del sistema de drenaje.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "120/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=240001"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No haber dado respuesta a los siguientes requerimientos de información:\na) No haber informado el estado o fase de ejecución del proyecto, mediante la forma y medios instruidos en la Res. Ex. N° 1518, de fecha 26 de diciembre de 2013.\nb) No entregar la información solicitada en el Acta de Fiscalización Ambiental de fecha 28 de junio de 2017.\nc) No haber dado respuesta a la información requerida mediante Res. Ex. MZN N° 42/2017.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-06-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100035975"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "35.1. IT 080 2022",
+       "tipo": "Otros",
+       "fecha": "2022-05-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200051581"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "2 estaciones de SINCA en Taltal; hoy se mide nada. Se dejaron de medir: CO, MP10, NO, NOx, NO₂, O₃, SO₂: no hay datos públicos actuales para compararlos con la norma. Con lo que viene (5 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Paposo",
+    "propietario": "Empresa Nacional de Electricidad S.A. Central Taltal",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 46.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/71",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2007-06-14",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.2,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2000-04-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.19,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2000-04-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.84,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2007-10-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.07,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-10-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 6.29,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2000-04-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.59,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-02-29",
+      "hasta": "2009-12-24",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 34.87,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Punto de Máximo Impacto",
+    "propietario": "Empresa Nacional de Electricidad S.A. Central Taltal",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 48.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/72",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2007-07-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.37,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2000-04-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 10.25,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2000-04-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 6.04,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.04,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2008-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 12.31,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2000-04-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 12.55,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-02-29",
+      "hasta": "2009-12-24",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 31.5,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 64 derechos de agua concedidos en Taltal, por 179,5 l/s en total (subterránea: 179,0 l/s, superficial y corriente: 0,6 l/s, sin informar: 0,0 l/s). Quienes más tienen: Econssa S.A. (63,0 l/s); Guanaco Compañia Minera Spa. (20,7 l/s); Cia. Salitrera Taltal (17,9 l/s). Por uso: bebida/uso domestico/saneamiento 70,0 l/s; uso minero 15,4 l/s; uso industrial 1,1 l/s. El agua de mar no requiere derechos de la DGA: en el SEIA hay 4 proyectos de desalación (1 aprobados); los más recientes: Abastecimiento Agua de Mar Minera Franke.",
+  "agua": {
+   "derechos": 64,
+   "caudal_total_l_s": 179.54,
+   "por_tipo_l_s": {
+    "Consuntivo": 178.41,
+    "No Consuntivo": 1.13
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 178.98,
+    "Superficial y Corriente": 0.56,
+    "sin informar": 0
+   },
+   "por_uso_l_s": {
+    "Bebida/Uso Domestico/Saneamiento": 69.95,
+    "sin informar": 58.96,
+    "Otros Usos": 34.05,
+    "Uso Minero": 15.45,
+    "Uso Industrial": 1.13
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ECONSSA S.A.",
+     "caudal_l_s": 63.0
+    },
+    {
+     "titular": "GUANACO COMPAÑIA MINERA SPA.",
+     "caudal_l_s": 20.67
+    },
+    {
+     "titular": "CIA. SALITRERA TALTAL",
+     "caudal_l_s": 17.87
+    },
+    {
+     "titular": "MINERA MERIDIAN LIMITADA",
+     "caudal_l_s": 14.8
+    },
+    {
+     "titular": "OSCAR ENRIQUE REYES DURAN",
+     "caudal_l_s": 14.0
+    },
+    {
+     "titular": "S.Q.M. INDUSTRIAL S.A.",
+     "caudal_l_s": 12.1
+    },
+    {
+     "titular": "THE LAUTARO NITRATE CO. LTDA.",
+     "caudal_l_s": 6.94
+    },
+    {
+     "titular": "PRODUCCION Y DISTRIBUCION DE AGUAS PERUCCI&FINGER LTDA.",
+     "caudal_l_s": 6.0
+    }
+   ],
+   "sin_caudal_convertible": 5,
+   "desaladoras_seia": [
+    {
+     "id": "2154485080",
+     "nombre": "Abastecimiento de Agua de Mar Distrito Minero Altamira",
+     "titular": "BIOS SPA",
+     "estado": "Desistido",
+     "fecha_presentacion": "10/01/2022",
+     "inversion_mmusd": 34.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2154485080&modo=ficha"
+    },
+    {
+     "id": "2154485075",
+     "nombre": "Abastecimiento de Agua de Mar Distrito Minero Altamira",
+     "titular": "BIOS SPA",
+     "estado": "No Admitido a Tramitación",
+     "fecha_presentacion": "23/03/2022",
+     "inversion_mmusd": 34.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2154485075&modo=ficha"
+    },
+    {
+     "id": "2158816222",
+     "nombre": "Abastecimiento Agua de Mar Minera Franke",
+     "titular": "Sociedad Contractual Minera Franke",
+     "estado": "Desistido",
+     "fecha_presentacion": "30/03/2023",
+     "inversion_mmusd": 28.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2158816222&modo=ficha"
+    },
+    {
+     "id": "2159534351",
+     "nombre": "Abastecimiento Agua de Mar Minera Franke",
+     "titular": "Sociedad Contractual Minera Franke",
+     "estado": "Aprobado",
+     "fecha_presentacion": "01/08/2023",
+     "inversion_mmusd": 28.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2159534351&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,132 @@
+[
+ {
+  "pregunta": "Vivo en Ñiquén. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Ñiquén tiene 12.797 habitantes (Censo 2024). En Ñiquén el SEIA registra 140 proyectos desde 1993: 56 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 30 millones).",
+  "en_calificacion": [
+   {
+    "id": "2162859212",
+    "nombre": "Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 29.8784,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162859212&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 10 instalaciones en Ñiquén: 2 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Ñiquén. La más cercana es San Carlos, a 29.5 km. Promedio del último año con norma de referencia: MP2,5 20.77 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Carlos. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "San Carlos",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 29.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/884",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.77,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 36
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 276 derechos de agua concedidos en Ñiquén, por 7.302,8 l/s en total (subterránea: 4.391,0 l/s, superficial y corriente: 2.911,8 l/s, superficial: 0,0 l/s). Quienes más tienen: Argimiro Rueda Blazquez (1.500,0 l/s); Jorge Wenke Harnecker (492,9 l/s); Santiago De Jesus Izquierdo Menendez (443,6 l/s). Por uso: riego 3.038,9 l/s; bebida/uso domestico/saneamiento 732,3 l/s; energia hidroeléctrica 492,9 l/s.",
+  "agua": {
+   "derechos": 276,
+   "caudal_total_l_s": 7302.83,
+   "por_tipo_l_s": {
+    "Consuntivo": 6781.41,
+    "No Consuntivo": 521.42
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 4391.02,
+    "Superficial y Corriente": 2911.8,
+    "Superficial": 0
+   },
+   "por_uso_l_s": {
+    "Riego": 3038.92,
+    "sin informar": 2679.42,
+    "Bebida/Uso Domestico/Saneamiento": 732.34,
+    "Energia Hidroeléctrica": 492.92,
+    "Otros Usos": 345.53,
+    "Uso Industrial": 13.7
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ARGIMIRO RUEDA BLAZQUEZ",
+     "caudal_l_s": 1500.0
+    },
+    {
+     "titular": "JORGE WENKE HARNECKER",
+     "caudal_l_s": 492.92
+    },
+    {
+     "titular": "SANTIAGO DE JESUS IZQUIERDO MENENDEZ",
+     "caudal_l_s": 443.6
+    },
+    {
+     "titular": "NUTLAND SPA",
+     "caudal_l_s": 336.1
+    },
+    {
+     "titular": "SOCIEDAD COLECTIVA INVERSIONES LOS SAUCES",
+     "caudal_l_s": 311.5
+    },
+    {
+     "titular": "AGRÍCOLA EL PAQUE SPA",
+     "caudal_l_s": 296.0
+    },
+    {
+     "titular": "NUTLAND SPA.",
+     "caudal_l_s": 245.0
+    },
+    {
+     "titular": "ELLIMAR WITTWER NIKLITSCHEK Y OTROS",
+     "caudal_l_s": 232.0
+    }
+   ],
+   "sin_caudal_convertible": 55,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

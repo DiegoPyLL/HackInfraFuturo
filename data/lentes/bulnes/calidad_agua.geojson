@@ -1,0 +1,965 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "bulnes",
+  "caja": [
+   -72.5146,
+   -36.9734,
+   -72.0412,
+   -36.6229
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 31,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.21209962,
+     -36.64170177
+    ]
+   },
+   "properties": {
+    "id": "dga:08117001",
+    "red": "DGA",
+    "cod_bna": "08117001",
+    "nombre": "Rio Chillan En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chillán Viejo",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.64170177,
+    "lon": -72.21209962,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15231413,
+     -36.67059298
+    ]
+   },
+   "properties": {
+    "id": "dga:08117008",
+    "red": "DGA",
+    "cod_bna": "08117008",
+    "nombre": "Rio Quilmo En Camino A Yungay (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chillán Viejo",
+    "vigente": false,
+    "desde": "1957-12-01",
+    "hasta": "2021-03-01",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.67059298,
+    "lon": -72.15231413,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.4134558,
+     -36.62754665
+    ]
+   },
+   "properties": {
+    "id": "dga:08119001",
+    "red": "DGA",
+    "cod_bna": "08119001",
+    "nombre": "Rio Gnuble En Cucha Cox",
+    "medio": "cauce de agua superficial",
+    "comuna": "Portezuelo",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-05-17",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.62754665,
+    "lon": -72.4134558,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44648147,
+     -36.64121931
+    ]
+   },
+   "properties": {
+    "id": "dga:08119002",
+    "red": "DGA",
+    "cod_bna": "08119002",
+    "nombre": "Rio Ñuble En Confluencia",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "1996-12-01",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.64121931,
+    "lon": -72.44648147,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40860105,
+     -36.64762865
+    ]
+   },
+   "properties": {
+    "id": "dga:08119003",
+    "red": "DGA",
+    "cod_bna": "08119003",
+    "nombre": "Apr Quinchamali",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2018-08-08",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.64762865,
+    "lon": -72.40860105,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44546397,
+     -36.64561354
+    ]
+   },
+   "properties": {
+    "id": "dga:08119004",
+    "red": "DGA",
+    "cod_bna": "08119004",
+    "nombre": "Apr Confluencia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2018-11-07",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.64561354,
+    "lon": -72.44546397,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.29825302,
+     -36.94811885
+    ]
+   },
+   "properties": {
+    "id": "dga:08124006",
+    "red": "DGA",
+    "cod_bna": "08124006",
+    "nombre": "Apr General Cruz San Pedro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pemuco",
+    "vigente": true,
+    "desde": "2018-08-29",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -36.94811885,
+    "lon": -72.29825302,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.3859699,
+     -36.90759227
+    ]
+   },
+   "properties": {
+    "id": "dga:08124007",
+    "red": "DGA",
+    "cod_bna": "08124007",
+    "nombre": "Apr Liucura Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2018-08-27",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -36.90759227,
+    "lon": -72.3859699,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31517071,
+     -36.89925348
+    ]
+   },
+   "properties": {
+    "id": "dga:08124008",
+    "red": "DGA",
+    "cod_bna": "08124008",
+    "nombre": "Apr San Miguel Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pemuco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -36.89925348,
+    "lon": -72.31517071,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.04631402,
+     -36.8755406
+    ]
+   },
+   "properties": {
+    "id": "dga:08131004",
+    "red": "DGA",
+    "cod_bna": "08131004",
+    "nombre": "Apr Las Quilas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-30",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.8755406,
+    "lon": -72.04631402,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09289751,
+     -36.88083544
+    ]
+   },
+   "properties": {
+    "id": "dga:08131005",
+    "red": "DGA",
+    "cod_bna": "08131005",
+    "nombre": "Apr Pueblo Seco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.88083544,
+    "lon": -72.09289751,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.32435233,
+     -36.86800042
+    ]
+   },
+   "properties": {
+    "id": "dga:08132001",
+    "red": "DGA",
+    "cod_bna": "08132001",
+    "nombre": "Rio Diguillin En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pemuco",
+    "vigente": true,
+    "desde": "1985-06-01",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.86800042,
+    "lon": -72.32435233,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.3303859,
+     -36.86963216
+    ]
+   },
+   "properties": {
+    "id": "dga:08132004",
+    "red": "DGA",
+    "cod_bna": "08132004",
+    "nombre": "Apr Caserio Diguillin",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pemuco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.86963216,
+    "lon": -72.3303859,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38578035,
+     -36.853291
+    ]
+   },
+   "properties": {
+    "id": "dga:08133001",
+    "red": "DGA",
+    "cod_bna": "08133001",
+    "nombre": "Rio Itata En Cerro Negro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Bulnes",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-05-20",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.853291,
+    "lon": -72.38578035,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.43514835,
+     -36.77228455
+    ]
+   },
+   "properties": {
+    "id": "dga:08133004",
+    "red": "DGA",
+    "cod_bna": "08133004",
+    "nombre": "Apr Chillancito De Quillon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2018-08-27",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.77228455,
+    "lon": -72.43514835,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.43950109,
+     -36.82929022
+    ]
+   },
+   "properties": {
+    "id": "dga:08133005",
+    "red": "DGA",
+    "cod_bna": "08133005",
+    "nombre": "Apr El Casino",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2018-08-30",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.82929022,
+    "lon": -72.43950109,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.10112482,
+     -36.84065658
+    ]
+   },
+   "properties": {
+    "id": "dga:08133006",
+    "red": "DGA",
+    "cod_bna": "08133006",
+    "nombre": "Apr Quiriquina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.84065658,
+    "lon": -72.10112482,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45567289,
+     -36.7400381
+    ]
+   },
+   "properties": {
+    "id": "dga:08133007",
+    "red": "DGA",
+    "cod_bna": "08133007",
+    "nombre": "Apr Villa Tenesse",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.7400381,
+    "lon": -72.45567289,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44944768,
+     -36.74305905
+    ]
+   },
+   "properties": {
+    "id": "dga:08133010",
+    "red": "DGA",
+    "cod_bna": "08133010",
+    "nombre": "Laguna Avedano Litoral Balneario Municipal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2021-04-26",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.74305905,
+    "lon": -72.44944768,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44806264,
+     -36.74667029
+    ]
+   },
+   "properties": {
+    "id": "dga:08133011",
+    "red": "DGA",
+    "cod_bna": "08133011",
+    "nombre": "Laguna Avedano Centro Norte",
+    "medio": "cauce de agua superficial",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2021-04-26",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.74667029,
+    "lon": -72.44806264,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44334198,
+     -36.75528373
+    ]
+   },
+   "properties": {
+    "id": "dga:08133012",
+    "red": "DGA",
+    "cod_bna": "08133012",
+    "nombre": "Laguna Avedano Centro Sur",
+    "medio": "cauce de agua superficial",
+    "comuna": "Quillón",
+    "vigente": true,
+    "desde": "2021-04-26",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.75528373,
+    "lon": -72.44334198,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.19304345,
+     -36.79542694
+    ]
+   },
+   "properties": {
+    "id": "dga:08134007",
+    "red": "DGA",
+    "cod_bna": "08134007",
+    "nombre": "Apr Peaje Chaimavida",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Bulnes",
+    "vigente": true,
+    "desde": "2018-08-24",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.79542694,
+    "lon": -72.19304345,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2798966,
+     -36.66441248
+    ]
+   },
+   "properties": {
+    "id": "dga:08134008",
+    "red": "DGA",
+    "cod_bna": "08134008",
+    "nombre": "Apr Bellavista",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán Viejo",
+    "vigente": true,
+    "desde": "2018-11-07",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.66441248,
+    "lon": -72.2798966,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.14309816,
+     -36.81422441
+    ]
+   },
+   "properties": {
+    "id": "dga:08134009",
+    "red": "DGA",
+    "cod_bna": "08134009",
+    "nombre": "Apr Cantarrana",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.81422441,
+    "lon": -72.14309816,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15766165,
+     -36.7789509
+    ]
+   },
+   "properties": {
+    "id": "dga:08134010",
+    "red": "DGA",
+    "cod_bna": "08134010",
+    "nombre": "Apr Colton Quillay",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Bulnes",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.7789509,
+    "lon": -72.15766165,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.28105912,
+     -36.67206319
+    ]
+   },
+   "properties": {
+    "id": "dga:08134011",
+    "red": "DGA",
+    "cod_bna": "08134011",
+    "nombre": "Apr Rucapequen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán Viejo",
+    "vigente": true,
+    "desde": "2018-11-07",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.67206319,
+    "lon": -72.28105912,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45018314,
+     -36.65579956
+    ]
+   },
+   "properties": {
+    "id": "dga:08135002",
+    "red": "DGA",
+    "cod_bna": "08135002",
+    "nombre": "Rio Itata En Balsa Nueva Aldea",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "1956-12-01",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.65579956,
+    "lon": -72.45018314,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45606855,
+     -36.65336597
+    ]
+   },
+   "properties": {
+    "id": "dga:08135005",
+    "red": "DGA",
+    "cod_bna": "08135005",
+    "nombre": "Apr Nueva Aldea",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ranquil",
+    "vigente": true,
+    "desde": "2018-11-16",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.65336597,
+    "lon": -72.45606855,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.47491179,
+     -36.63670664
+    ]
+   },
+   "properties": {
+    "id": "dga:08140003",
+    "red": "DGA",
+    "cod_bna": "08140003",
+    "nombre": "Rio Itata A. Arriba Descarga Celulosa Nueva Aldea",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ranquil",
+    "vigente": true,
+    "desde": "2006-09-01",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.63670664,
+    "lon": -72.47491179,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.49213787,
+     -36.62587723
+    ]
+   },
+   "properties": {
+    "id": "dga:08140004",
+    "red": "DGA",
+    "cod_bna": "08140004",
+    "nombre": "Rio Itata A. Abajo Descarga Celulosa Nueva Aldea",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ranquil",
+    "vigente": true,
+    "desde": "2006-09-01",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.62587723,
+    "lon": -72.49213787,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51240719,
+     -36.64090269
+    ]
+   },
+   "properties": {
+    "id": "dga:08140009",
+    "red": "DGA",
+    "cod_bna": "08140009",
+    "nombre": "Apr Paso Hondo Nuble",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ranquil",
+    "vigente": true,
+    "desde": "2018-08-22",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.64090269,
+    "lon": -72.51240719,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

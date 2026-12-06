@@ -1,0 +1,197 @@
+[
+ {
+  "pregunta": "Vivo en Alto Biobío. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Alto Biobío tiene 6.016 habitantes (Censo 2024). En Alto Biobío el SEIA registra 11 proyectos desde 1993: 3 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 10 instalaciones en Alto Biobío: 95 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 2 hechos (2 graves); 2 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Endesa - Central Ralco (F-005-2019, grave, incumple 3 RCA (10/1997, 73/1999 y 77/2001)): «No efectuar satisfactoriamente la reforestación comprometida como».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ENDESA - CENTRAL RALCO",
+    "id_sma": "214",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de represa",
+    "lat": -38.016670999999995,
+    "lon": -71.4901434,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/214",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 73-1999-INTER",
+      "id_seia": "1953",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1953"
+     },
+     {
+      "descripcion": "RCA 148-2000-INTER",
+      "id_seia": "3265",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3265"
+     },
+     {
+      "descripcion": "RCA 77-2001-INTER",
+      "id_seia": "3777",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3777"
+     },
+     {
+      "descripcion": "RCA 275-2004-INTER",
+      "id_seia": "458960",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=458960"
+     },
+     {
+      "descripcion": "RCA 10-1997-INTER",
+      "id_seia": "56",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=56"
+     }
+    ],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-005-2019",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "09-04-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1870",
+      "titular": "ENEL GENERACION CHILE",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No efectuar satisfactoriamente la reforestación comprometida como\nmedida de compensación asociada\na la afectación de 1.895 Ha de bosque nativo de tipo forestal Roble- Raulí-Coihue, provocada por la construcción y operación de las partes y obras de la Central Hidroeléctrica Ralco.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/1997",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=56"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "73/1999",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1953"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "77/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3777"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No informar a esta Superintendencia el\nCaudal Ecológico restituido por la Central Hidroeléctrica Ralco, durante los años 2017 y 2018.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/1997",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=56"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-04-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100028714"
+      },
+      "resolucion": {
+       "nombre": "Resolución final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-10-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700075652"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a titular",
+       "tipo": "Otros",
+       "fecha": "2024-10-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200075874"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Alto Biobío. La más cercana es Los Ángeles Oriente, a 20.5 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 20.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 0 derechos de agua concedidos en Alto Biobío.",
+  "agua": {
+   "derechos": 0,
+   "caudal_total_l_s": 0,
+   "por_tipo_l_s": {},
+   "por_naturaleza_l_s": {},
+   "por_uso_l_s": {},
+   "titulares_l_s": [],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

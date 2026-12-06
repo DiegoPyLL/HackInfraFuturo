@@ -1,0 +1,302 @@
+[
+ {
+  "pregunta": "Vivo en Laja. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Laja tiene 23.706 habitantes (Censo 2024). En Laja el SEIA registra 115 proyectos desde 1993: 61 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 4.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 20 instalaciones en Laja: 110 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Ptas Poblacion Villa Laja-Comuna De Laja (F-051-2025, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 4 hechos (4 leves). Los casos más graves:\n• Ptas Poblacion Villa Laja-Comuna De Laja (F-051-2025, leve): «NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PTAS POBLACION VILLA LAJA-COMUNA DE LAJA",
+    "id_sma": "11048",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -37.243672,
+    "lon": -72.636814,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11048",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 9,
+    "rca": [
+     {
+      "descripcion": "RCA 300-2002-VIII",
+      "id_seia": "5650",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5650"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Saneamiento Básico Población Villa Laja Comuna de Laja",
+      "id_seia": "5650",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Laja",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5650&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-051-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "17-10-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4306",
+      "titular": "ILUSTRE MUNICIPALIDAD DE LAJA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó el parámetro fósforo de su Programa de Monitoreo (RPM N°40/2018) durante los periodos agosto y septiembre del 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo [RPM N° 40/2018], para los siguientes parámetros y períodos que a continuación se indican:\na) Caudal: en septiembre del 2024.\nb) Temperatura: en abril del 2024.\nc) pH: en abril del 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN:\nEl establecimiento industrial no reportó información asociada a los remuestreos de parámetro pH en los períodos junio, agosto y diciembre del 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000, para los parámetros y períodos que a continuación se indican, no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000:\na) Coliformes Fecales o Termotolerantes: en octubre del 2023.\nb) pH en agosto, septiembre y diciembre del 2024.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-10-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100087796"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos presentacion complementaria 2 julio 2026",
+       "tipo": "Otros",
+       "fecha": "2026-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200096066"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Laja; hoy se mide CO, MP10, MP2,5, NO, NO₂, O₃, SO₂. Promedio del último año con norma de referencia: SO₂ 1.49 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Laja; NO₂ 3.54 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Laja; MP10 38.15 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Laja; MP2,5 25.18 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Laja.",
+  "estaciones": [
+   {
+    "nombre": "Laja",
+    "propietario": "CMPC PULP SpA",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 530.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/119",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.49,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.38,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.54,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.62,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.9,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.15,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 5
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.18,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 52
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 151 derechos de agua concedidos en Laja, por 12.729,0 l/s en total (superficial y corriente: 10.768,9 l/s, subterránea: 1.628,0 l/s, superficial: 300,0 l/s, superficial y detenida: 32,0 l/s). Quienes más tienen: Empresa Nacional De Electricidad S.A., Endesa (3.080,0 l/s); Ramon Laig Y Otros (3.000,0 l/s); Viviana Rebeca Diaz Barroso Y Otros (1.800,0 l/s). Por uso: energia hidroeléctrica 3.080,0 l/s; uso industrial 3.000,0 l/s; riego 576,7 l/s.",
+  "agua": {
+   "derechos": 151,
+   "caudal_total_l_s": 12728.97,
+   "por_tipo_l_s": {
+    "Consuntivo": 6648.97,
+    "No Consuntivo": 6080.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 10768.94,
+    "Subterranea": 1628.03,
+    "Superficial": 300.0,
+    "Superficial y Detenida": 32.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 5920.98,
+    "Energia Hidroeléctrica": 3080.0,
+    "Uso Industrial": 3000.0,
+    "Riego": 576.67,
+    "Bebida/Uso Domestico/Saneamiento": 128.22,
+    "Otros Usos": 23.1
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A., ENDESA",
+     "caudal_l_s": 3080.0
+    },
+    {
+     "titular": "RAMON LAIG Y OTROS",
+     "caudal_l_s": 3000.0
+    },
+    {
+     "titular": "VIVIANA REBECA DIAZ BARROSO Y OTROS",
+     "caudal_l_s": 1800.0
+    },
+    {
+     "titular": "FERNANDO DINO PIFFAUT GIRARDI",
+     "caudal_l_s": 1395.0
+    },
+    {
+     "titular": "CMPC PULP SPA",
+     "caudal_l_s": 1200.0
+    },
+    {
+     "titular": "ANA LUZ RAMONA SCHMIDT VIVANCO Y OTROS",
+     "caudal_l_s": 290.0
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 260.0
+    },
+    {
+     "titular": "SOCIEDAD AGROPLUS LIMITADA",
+     "caudal_l_s": 260.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

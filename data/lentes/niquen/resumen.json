@@ -1,0 +1,208 @@
+{
+ "lente": "niquen",
+ "comuna": "Ñiquén",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 140,
+  "por_estado": {
+   "Aprobado": 56,
+   "No Admitido a Tramitación": 54,
+   "Desistido": 20,
+   "Rechazado": 7,
+   "Renuncia RCA": 1,
+   "No calificado": 1,
+   "En Calificación": 1
+  },
+  "en_calificacion": 1,
+  "ubicados_✔": 7,
+  "ubicados_≈": 133
+ },
+ "sma": {
+  "unidades": 10,
+  "sancionatorios": 0,
+  "fiscalizaciones": 2,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -36.330515500000004,
+  -71.848798
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "San Carlos",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 29.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/884",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.77,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 36
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 12797,
+  "hombres": 6416,
+  "mujeres": 6381,
+  "viviendas": 6008,
+  "viviendas_desocupadas": 984,
+  "hogares": 4920,
+  "personas_por_hogar": 2.6,
+  "mayores_de_65": 2781,
+  "pct_mayores_de_65": 21.7
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 276,
+  "caudal_total_l_s": 7302.83,
+  "por_tipo_l_s": {
+   "Consuntivo": 6781.41,
+   "No Consuntivo": 521.42
+  },
+  "por_naturaleza_l_s": {
+   "Subterranea": 4391.02,
+   "Superficial y Corriente": 2911.8,
+   "Superficial": 0
+  },
+  "por_uso_l_s": {
+   "Riego": 3038.92,
+   "sin informar": 2679.42,
+   "Bebida/Uso Domestico/Saneamiento": 732.34,
+   "Energia Hidroeléctrica": 492.92,
+   "Otros Usos": 345.53,
+   "Uso Industrial": 13.7
+  },
+  "titulares_l_s": [
+   {
+    "titular": "ARGIMIRO RUEDA BLAZQUEZ",
+    "caudal_l_s": 1500.0
+   },
+   {
+    "titular": "JORGE WENKE HARNECKER",
+    "caudal_l_s": 492.92
+   },
+   {
+    "titular": "SANTIAGO DE JESUS IZQUIERDO MENENDEZ",
+    "caudal_l_s": 443.6
+   },
+   {
+    "titular": "NUTLAND SPA",
+    "caudal_l_s": 336.1
+   },
+   {
+    "titular": "SOCIEDAD COLECTIVA INVERSIONES LOS SAUCES",
+    "caudal_l_s": 311.5
+   },
+   {
+    "titular": "AGRÍCOLA EL PAQUE SPA",
+    "caudal_l_s": 296.0
+   },
+   {
+    "titular": "NUTLAND SPA.",
+    "caudal_l_s": 245.0
+   },
+   {
+    "titular": "ELLIMAR WITTWER NIKLITSCHEK Y OTROS",
+    "caudal_l_s": 232.0
+   }
+  ],
+  "sin_caudal_convertible": 55,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2018-12",
+  "residenciales": 30,
+  "totales": 46,
+  "residenciales_hace_un_ano": null,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 42.1,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 22.9,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 18.6,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 6.1,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 5.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

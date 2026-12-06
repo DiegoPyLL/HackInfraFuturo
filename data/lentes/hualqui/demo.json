@@ -1,0 +1,260 @@
+[
+ {
+  "pregunta": "Vivo en Hualqui. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Hualqui tiene 25.795 habitantes (Censo 2024). En Hualqui el SEIA registra 92 proyectos desde 1993: 42 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 0. Lo que viene (en calificación): Construcción Puente Amdel y sus accesos, comunas de  Santa Juana y Hualqui (MINISTERIO DE OBRAS PÚBLICAS, EIA, US$ 107 millones).",
+  "en_calificacion": [
+   {
+    "id": "2169173008",
+    "nombre": "Construcción Puente Amdel y sus accesos, comunas de  Santa Juana y Hualqui",
+    "titular": "MINISTERIO DE OBRAS PÚBLICAS",
+    "presentacion": "EIA",
+    "inversion_mmusd": 107.0,
+    "fecha_presentacion": "18/08/2026",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169173008&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 32 instalaciones en Hualqui: 7 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Corporación Cristiana Iglesia Del Evangelio De Cristo-Hualqui (D-089-2026, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Corporación Cristiana Iglesia Del Evangelio De Cristo-Hualqui (D-089-2026, leve): «La obtención, con fecha 13 de enero de 2026, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), la medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CORPORACIÓN CRISTIANA IGLESIA DEL EVANGELIO DE CRISTO-HUALQUI",
+    "id_sma": "23897",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -36.970659,
+    "lon": -72.933635,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23897",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-089-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "27-05-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4512",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 13 de enero de 2026, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), la medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-05-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100094536"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Descargos",
+       "tipo": "Descargos",
+       "fecha": "2026-10-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060500099601"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Hualqui; hoy se mide MP10, MP2,5, NO, NOx, NO₂, O₃, SO₂. Promedio del último año con norma de referencia: SO₂ 1.08 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Hualqui; NO₂ 2.38 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Hualqui; MP10 29.64 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Hualqui; MP2,5 20.56 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Hualqui. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Hualqui",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 0.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/242",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.08,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.38,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2013-04-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 8.5,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.98,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.64,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.56,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 28
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 156 derechos de agua concedidos en Hualqui, por 6.191,3 l/s en total (superficial y corriente: 5.959,0 l/s, subterránea: 193,3 l/s, superficial: 39,0 l/s). Quienes más tienen: Cristian Adolfo Matthei Salvo (5.550,8 l/s); Rafael Luis Calderon Sagner (350,0 l/s); Essbio S.A. (79,0 l/s). Por uso: riego 28,5 l/s; bebida/uso domestico/saneamiento 16,4 l/s.",
+  "agua": {
+   "derechos": 156,
+   "caudal_total_l_s": 6191.31,
+   "por_tipo_l_s": {
+    "No Consuntivo": 5550.8,
+    "Consuntivo": 640.51
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 5959.0,
+    "Subterranea": 193.31,
+    "Superficial": 39.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 6105.77,
+    "Otros Usos": 40.62,
+    "Riego": 28.47,
+    "Bebida/Uso Domestico/Saneamiento": 16.45
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CRISTIAN ADOLFO MATTHEI SALVO",
+     "caudal_l_s": 5550.8
+    },
+    {
+     "titular": "RAFAEL LUIS CALDERON SAGNER",
+     "caudal_l_s": 350.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 79.0
+    },
+    {
+     "titular": "COMITE DE AGUA POTABLE RURAL DE UNIHUE",
+     "caudal_l_s": 25.0
+    },
+    {
+     "titular": "COMITE DE AGUA POTABLE RURAL DE QUILACOYA",
+     "caudal_l_s": 10.7
+    },
+    {
+     "titular": "COMITE DE AGUA POTABLE RURAL DE TALCAMAVIDA",
+     "caudal_l_s": 10.0
+    },
+    {
+     "titular": "MARIO ARNALDO HERRERA ARANDA",
+     "caudal_l_s": 10.0
+    },
+    {
+     "titular": "JUNTA DE VECINOS N°7 DIUCALEMU",
+     "caudal_l_s": 9.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

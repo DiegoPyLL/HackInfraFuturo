@@ -37,7 +37,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.stdout.reconfigure(encoding="utf-8")
 
-from hif.lentes.capitales import GRAN_SANTIAGO, GRUPOS, PRECARGAS  # noqa: E402
+from hif.lentes.capitales import GRAN_SANTIAGO, GRUPOS, PRECARGAS, RESTO  # noqa: E402
 
 PY = ["uv", "run", "python"]
 PY_SHAPELY = ["uv", "run", "--with", "shapely", "python"]
@@ -61,7 +61,9 @@ def lente_base(slug: str) -> list[Paso]:
     max_km = 10 if slug in GRAN_SANTIAGO else MAX_KM  # comunas contiguas: una unidad SMA a 15 km es de otra comuna
     return [paso(PY + ["scripts/precargar_lente.py", slug, "--comuna", c["comuna"], "--seia-comuna", str(c["seia"]),
                        "--max-km", str(max_km), "--sinca-region", c["sinca"], "--dga-region", c["dga"],
-                       "--radio-aire", str(RADIO_AIRE_KM)])]
+                       "--radio-aire", str(RADIO_AIRE_KM)]
+                      # comuna chica sin unidades SMA ubicables: sin esto no hay centro y el paso falla
+                      + (["--centro", f"{c['lat']},{c['lon']}"] if slug in RESTO else []))]
 
 
 def snifa(slug: str) -> list[Paso]:

@@ -1,0 +1,211 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Lumaco",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.892718,
+     -38.163997
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Lumaco",
+    "tipo_unidad": "Retén",
+    "comuna": "Lumaco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.000162,
+     -38.325002
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pichi-Pellahuen",
+    "tipo_unidad": "Retén",
+    "comuna": "Lumaco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.07023,
+     -38.033636
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Puren",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Purén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.991234,
+     -38.189467
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Capitan Pastene",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Lumaco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.782939,
+     -38.410902
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Galvarino",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Galvarino",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.835046,
+     -37.981154
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Los Sauces",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Los Sauces",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.228649,
+     -38.006115
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Contulmo",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Contulmo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.708731,
+     -38.109743
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Quilquen",
+    "tipo_unidad": "Retén",
+    "comuna": "Traiguén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.6833,
+     -38.25
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Traiguén",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Errázuriz 245, Traiguén",
+    "unidades": [
+     "Brigada de Investigación Criminal Traiguén"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

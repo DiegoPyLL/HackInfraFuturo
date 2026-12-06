@@ -1,0 +1,151 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Curanilahue",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.322678,
+     -37.247371
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría Arauco",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Arauco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.390734,
+     -37.672
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Antihuala",
+    "tipo_unidad": "Retén",
+    "comuna": "Los Alamos",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.243112,
+     -37.257349
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Carampangue",
+    "tipo_unidad": "Retén",
+    "comuna": "Arauco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.456425,
+     -37.621684
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Los Alamos",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Los Alamos",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.34817,
+     -37.472066
+    ]
+   },
+   "properties": {
+    "nombre": "4ta. Comisaría Curanilahue",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Curanilahue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.64833,
+     -37.60971
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Lebu",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Freire 615, Lebu",
+    "unidades": [
+     "Brigada de Investigación Criminal Lebu"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

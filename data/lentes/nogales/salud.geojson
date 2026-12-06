@@ -1,0 +1,936 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Nogales",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "107101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.257745,
+     -32.87993
+    ]
+   },
+   "properties": {
+    "codigo": "107101",
+    "nombre": "Hospital Biprovincial Quillota Petorca",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "O´HIGGINS",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20454,
+     -32.7926
+    ]
+   },
+   "properties": {
+    "codigo": "107103",
+    "nombre": "Hospital Dr. Mario Sánchez Vergara (La Calera)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Carrera 1603",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "108102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95495,
+     -32.84277
+    ]
+   },
+   "properties": {
+    "codigo": "108102",
+    "nombre": "Hospital San Francisco (Llaillay)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "San Francisco 76",
+    "comuna": "Llaillay",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107821",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.188956,
+     -32.775443
+    ]
+   },
+   "properties": {
+    "codigo": "107821",
+    "nombre": "SAPU Artificio",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Camilo Henríquez 88",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200991",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.416118,
+     -32.567915
+    ]
+   },
+   "properties": {
+    "codigo": "200991",
+    "nombre": "SAPU CATAPILCO",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Pueblo Catapilco S/N",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200992",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.274429,
+     -32.554423
+    ]
+   },
+   "properties": {
+    "codigo": "200992",
+    "nombre": "SAPU Dr. Johow (Zapallar)",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Pueblo Zapallar S/N",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200993",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.416042,
+     -32.725757
+    ]
+   },
+   "properties": {
+    "codigo": "200993",
+    "nombre": "SAPU PUCHUNCAVÍ",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Bernardo O'Higgins S/N",
+    "comuna": "Puchuncaví",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201070",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.252848,
+     -32.887134
+    ]
+   },
+   "properties": {
+    "codigo": "201070",
+    "nombre": "SAR Quillota",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Bulnes 900",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201169",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.961801,
+     -32.778537
+    ]
+   },
+   "properties": {
+    "codigo": "201169",
+    "nombre": "SUR Catemu",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Prat",
+    "comuna": "Catemu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201004",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.149183,
+     -32.789967
+    ]
+   },
+   "properties": {
+    "codigo": "201004",
+    "nombre": "SUR HIJUELAS",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Manuel Rodríguez 465",
+    "comuna": "Hijuelas",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201527",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.227984,
+     -32.828776
+    ]
+   },
+   "properties": {
+    "codigo": "201527",
+    "nombre": "SUR La Cruz",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "21 de Mayo 5010",
+    "comuna": "La Cruz",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201002",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.204376,
+     -32.735431
+    ]
+   },
+   "properties": {
+    "codigo": "201002",
+    "nombre": "SUR NOGALES",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Manuel Aldunate",
+    "comuna": "Nogales",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200999",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.416118,
+     -32.725809
+    ]
+   },
+   "properties": {
+    "codigo": "200999",
+    "nombre": "SUR PUCHUNCAVÍ",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Bernardo O'Higgins",
+    "comuna": "Puchuncaví",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107712",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.249507,
+     -32.872443
+    ]
+   },
+   "properties": {
+    "codigo": "107712",
+    "nombre": "Centro Comunitario de Salud Familiar Cardenal Raúl Silva Henríquez \"Cerro Macaya\"",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aconcagua 13",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200355",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21474,
+     -32.73765
+    ]
+   },
+   "properties": {
+    "codigo": "200355",
+    "nombre": "Centro Comunitario de Salud Familiar El Polígono",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Codornices con calle Los Chincholes",
+    "comuna": "Nogales",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107713",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19842,
+     -32.69424
+    ]
+   },
+   "properties": {
+    "codigo": "107713",
+    "nombre": "Centro Comunitario de Salud Familiar Ex Asentamiento El Melón",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ex Asentamiento El Melón",
+    "comuna": "Nogales",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107721",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21715,
+     -32.79333
+    ]
+   },
+   "properties": {
+    "codigo": "107721",
+    "nombre": "Centro Comunitario de Salud Familiar Patricia Guerra",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bolognesi",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200293",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.233465,
+     -32.859596
+    ]
+   },
+   "properties": {
+    "codigo": "200293",
+    "nombre": "Centro Comunitario de Salud Familiar Ruta Norte",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Teniente Riquelme, Villa La Escuela 230",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107758",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23866,
+     -32.88415
+    ]
+   },
+   "properties": {
+    "codigo": "107758",
+    "nombre": "Centro Comunitario de Salud Familiar Santa Teresita",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Vicuña Mackenna 525",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200471",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19495,
+     -32.78255
+    ]
+   },
+   "properties": {
+    "codigo": "200471",
+    "nombre": "Centro Comunitario de Salud Familiar Susana Guerra Guajardo.",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aconcagua, Sector El Trigal 926",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107321",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18897,
+     -32.77523
+    ]
+   },
+   "properties": {
+    "codigo": "107321",
+    "nombre": "Centro de Salud Familiar Artificio",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camilo Henríquez 88",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107318",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26566,
+     -32.86934
+    ]
+   },
+   "properties": {
+    "codigo": "107318",
+    "nombre": "Centro de Salud Familiar Boco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Colón",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107312",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26188,
+     -32.89197
+    ]
+   },
+   "properties": {
+    "codigo": "107312",
+    "nombre": "Centro de Salud Familiar Cardenal Raúl Silva Henríquez",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Industrias",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27441,
+     -32.56792
+    ]
+   },
+   "properties": {
+    "codigo": "107414",
+    "nombre": "Centro de Salud Familiar Catapilco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "SAN ALFONSO 316",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "108303",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95961,
+     -32.78241
+    ]
+   },
+   "properties": {
+    "codigo": "108303",
+    "nombre": "Centro de Salud Familiar Dr. Eduardo Raggio Lanata",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Prat",
+    "comuna": "Catemu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25568,
+     -32.87877
+    ]
+   },
+   "properties": {
+    "codigo": "107311",
+    "nombre": "Centro de Salud Familiar Dr. Miguel Concha",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Maipú 902",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107322",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14913,
+     -32.79018
+    ]
+   },
+   "properties": {
+    "codigo": "107322",
+    "nombre": "Centro de Salud Familiar Dr. Orlando Orrego Torres",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Manuel Rodríguez 465",
+    "comuna": "Hijuelas",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107324",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2228,
+     -32.67774
+    ]
+   },
+   "properties": {
+    "codigo": "107324",
+    "nombre": "Centro de Salud Familiar EU Rosa Sanchez G. El Melón",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Gustavo Filippi Murato 601",
+    "comuna": "Nogales",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200595",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22,
+     -32.79211
+    ]
+   },
+   "properties": {
+    "codigo": "200595",
+    "nombre": "Centro de Salud Familiar La Calera",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Nueva 33 1934",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107313",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22798,
+     -32.82879
+    ]
+   },
+   "properties": {
+    "codigo": "107313",
+    "nombre": "Centro de Salud Familiar La Cruz",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "21 de Mayo 5010",
+    "comuna": "La Cruz",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107320",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20739,
+     -32.88484
+    ]
+   },
+   "properties": {
+    "codigo": "107320",
+    "nombre": "Centro de Salud Familiar La Palma",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Francisco",
+    "comuna": "Quillota",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "108300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9527,
+     -32.84259
+    ]
+   },
+   "properties": {
+    "codigo": "108300",
+    "nombre": "Centro de Salud Familiar Llay Llay",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Francisco 76",
+    "comuna": "Llaillay",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107323",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20428,
+     -32.73541
+    ]
+   },
+   "properties": {
+    "codigo": "107323",
+    "nombre": "Centro de Salud Familiar Nogales",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Manuel Aldunate",
+    "comuna": "Nogales",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201072",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.120538,
+     -32.853834
+    ]
+   },
+   "properties": {
+    "codigo": "201072",
+    "nombre": "Centro de Salud Familiar OCOA",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Plazoleta N°3, Reserva Cooperativa N°11 Sector Trabuco 3",
+    "comuna": "Hijuelas",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107316",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.41611,
+     -32.72584
+    ]
+   },
+   "properties": {
+    "codigo": "107316",
+    "nombre": "Centro de Salud Familiar Puchuncaví",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins",
+    "comuna": "Puchuncaví",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107435",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.193637,
+     -32.795267
+    ]
+   },
+   "properties": {
+    "codigo": "107435",
+    "nombre": "Posta de Salud Rural Manuel Rodríguez",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Alessandri",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107433",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14945,
+     -32.84027
+    ]
+   },
+   "properties": {
+    "codigo": "107433",
+    "nombre": "Posta de Salud Rural Pachacama",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Libertad",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107428",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.175361,
+     -32.818544
+    ]
+   },
+   "properties": {
+    "codigo": "107428",
+    "nombre": "Posta de Salud Rural Pachacamita",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino Principal Pachacamita 48",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.042393,
+     -32.828303
+    ]
+   },
+   "properties": {
+    "codigo": "107402",
+    "nombre": "Posta de Salud Rural Romeral",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Hidráulica",
+    "comuna": "Hijuelas",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107222",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.183588,
+     -32.790085
+    ]
+   },
+   "properties": {
+    "codigo": "107222",
+    "nombre": "Clínica Los Leones",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Latorre 54",
+    "comuna": "Calera",
+    "en_comuna": false
+   }
+  }
+ ]
+}

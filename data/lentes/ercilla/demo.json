@@ -1,0 +1,132 @@
+[
+ {
+  "pregunta": "Vivo en Ercilla. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Ercilla tiene 7.730 habitantes (Censo 2024). En Ercilla el SEIA registra 118 proyectos desde 1993: 43 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 14 instalaciones en Ercilla: 0 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Ercilla. La más cercana es Ñielol, a 67.6 km. Promedio del último año con norma de referencia: MP10 24.99 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Ñielol; MP2,5 15.67 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Ñielol.",
+  "estaciones": [
+   {
+    "nombre": "Ñielol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 67.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/905",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2017-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.99,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2017-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.67,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 169 derechos de agua concedidos en Ercilla, por 119.304,9 l/s en total (superficial y corriente: 118.861,0 l/s, subterránea: 414,0 l/s, superficial: 30,0 l/s). Quienes más tienen: Sur Electricidad Y Energia S.A. (87.680,1 l/s); Leonardo Alfonzo Cabezas Cares (16.029,2 l/s); Catalan Y Cia Ltda (8.289,2 l/s). Por uso: energia hidroeléctrica 37.752,6 l/s; riego 1.629,8 l/s; bebida/uso domestico/saneamiento 121,8 l/s.",
+  "agua": {
+   "derechos": 169,
+   "caudal_total_l_s": 119304.92,
+   "por_tipo_l_s": {
+    "No Consuntivo": 116998.43,
+    "Consuntivo": 2306.48
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 118860.96,
+    "Subterranea": 413.96,
+    "Superficial": 30.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 79791.31,
+    "Energia Hidroeléctrica": 37752.6,
+    "Riego": 1629.8,
+    "Bebida/Uso Domestico/Saneamiento": 121.8,
+    "Otros Usos": 9.41
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SUR ELECTRICIDAD Y ENERGIA S.A.",
+     "caudal_l_s": 87680.07
+    },
+    {
+     "titular": "LEONARDO ALFONZO CABEZAS CARES",
+     "caudal_l_s": 16029.17
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 8289.2
+    },
+    {
+     "titular": "MARTIN GRANT STONE",
+     "caudal_l_s": 5000.0
+    },
+    {
+     "titular": "MARIA CORREA DE SILVA",
+     "caudal_l_s": 1600.0
+    },
+    {
+     "titular": "FORESTAL MAREN S.A.",
+     "caudal_l_s": 117.0
+    },
+    {
+     "titular": "AGRICOLA Y FORESTAL LORELEY LTDA.",
+     "caudal_l_s": 93.0
+    },
+    {
+     "titular": "AGRICOLA LA SELVA LIMITADA",
+     "caudal_l_s": 83.33
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,775 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "San Pedro",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "110150",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.214668,
+     -33.69526
+    ]
+   },
+   "properties": {
+    "codigo": "110150",
+    "nombre": "Hospital San José (Melipilla)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "O'Higgins 551",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115114",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.7294,
+     -34.11551
+    ]
+   },
+   "properties": {
+    "codigo": "115114",
+    "nombre": "Hospital de Litueche",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Cardenal Caro 728",
+    "comuna": "Litueche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200135",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.225757,
+     -33.681495
+    ]
+   },
+   "properties": {
+    "codigo": "200135",
+    "nombre": "SAPU Dr. Edelberto Elgueta",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Arza 1576",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200123",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.217991,
+     -33.700169
+    ]
+   },
+   "properties": {
+    "codigo": "200123",
+    "nombre": "SAPU Dr. Francisco Boris Soler",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Silva Chávez 1650",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201712",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.223385,
+     -33.691873
+    ]
+   },
+   "properties": {
+    "codigo": "201712",
+    "nombre": "SAR ELSA ROMO ARAVENA",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "REAL AUDIENCIA 980",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200877",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.45561,
+     -33.89474
+    ]
+   },
+   "properties": {
+    "codigo": "200877",
+    "nombre": "SUR San Pedro",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Hermosilla 11",
+    "comuna": "San Pedro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110783",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32788,
+     -33.76008
+    ]
+   },
+   "properties": {
+    "codigo": "110783",
+    "nombre": "Centro Comunitario de Salud Familiar Codigua",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ruta G. Km. 8 688",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110503",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21683,
+     -34.03091
+    ]
+   },
+   "properties": {
+    "codigo": "110503",
+    "nombre": "Centro Comunitario de Salud Familiar Hacienda Alhué",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino público a Villa Alhué - Hacienda Alhué",
+    "comuna": "Alhué",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110781",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23202,
+     -33.67893
+    ]
+   },
+   "properties": {
+    "codigo": "110781",
+    "nombre": "Centro Comunitario de Salud Familiar Obispo Pablo Lizama",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Guillermo Vera 2091",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110778",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20689,
+     -33.67872
+    ]
+   },
+   "properties": {
+    "codigo": "110778",
+    "nombre": "Centro Comunitario de Salud Familiar Padre Demetrio Bravo",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ignacio Carrera Pinto 60",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110378",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22595,
+     -33.6815
+    ]
+   },
+   "properties": {
+    "codigo": "110378",
+    "nombre": "Centro de Salud Familiar Dr. Edelberto Elgueta",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Arza 1576",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110379",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21813,
+     -33.70024
+    ]
+   },
+   "properties": {
+    "codigo": "110379",
+    "nombre": "Centro de Salud Familiar Dr. Francisco Boris Soler",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Silvia Chávez 1650",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200965",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.234276,
+     -33.682339
+    ]
+   },
+   "properties": {
+    "codigo": "200965",
+    "nombre": "Centro de Salud Familiar Florencia",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Libertad 1923",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110380",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25757,
+     -33.7735
+    ]
+   },
+   "properties": {
+    "codigo": "110380",
+    "nombre": "Centro de Salud Familiar San Manuel",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino San Manuel S/N Ruta G-668",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110387",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.45561,
+     -33.89474
+    ]
+   },
+   "properties": {
+    "codigo": "110387",
+    "nombre": "Centro de Salud Familiar San Pedro",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Hermosilla 11",
+    "comuna": "San Pedro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.657738,
+     -33.861645
+    ]
+   },
+   "properties": {
+    "codigo": "106407",
+    "nombre": "Posta de Salud Rural Bucalemu (Santo Domingo)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Bucalemu",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106418",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.424172,
+     -33.735169
+    ]
+   },
+   "properties": {
+    "codigo": "106418",
+    "nombre": "Posta de Salud Rural Cuncumén (San Antonio)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Councumén",
+    "comuna": "San Antonio",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.363168,
+     -33.752633
+    ]
+   },
+   "properties": {
+    "codigo": "106417",
+    "nombre": "Posta de Salud Rural El Asilo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío El Asilo",
+    "comuna": "San Antonio",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61981,
+     -33.77087
+    ]
+   },
+   "properties": {
+    "codigo": "106413",
+    "nombre": "Posta de Salud Rural El Convento",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Convento",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115433",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32545,
+     -34.16932
+    ]
+   },
+   "properties": {
+    "codigo": "115433",
+    "nombre": "Posta de Salud Rural El Durazno (Las Cabras)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Durazno",
+    "comuna": "Las Cabras",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110495",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.51013,
+     -33.91865
+    ]
+   },
+   "properties": {
+    "codigo": "110495",
+    "nombre": "Posta de Salud Rural El Prado",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea El Prado",
+    "comuna": "San Pedro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110490",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.608008,
+     -33.910708
+    ]
+   },
+   "properties": {
+    "codigo": "110490",
+    "nombre": "Posta de Salud Rural La Manga",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector La Manga",
+    "comuna": "San Pedro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110485",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.468749,
+     -33.976637
+    ]
+   },
+   "properties": {
+    "codigo": "110485",
+    "nombre": "Posta de Salud Rural Loica",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Loica",
+    "comuna": "San Pedro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110492",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.560175,
+     -33.947638
+    ]
+   },
+   "properties": {
+    "codigo": "110492",
+    "nombre": "Posta de Salud Rural Nihue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino público de la Manga a Nihue Alto S/N",
+    "comuna": "San Pedro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110455",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19828,
+     -33.75062
+    ]
+   },
+   "properties": {
+    "codigo": "110455",
+    "nombre": "Posta de Salud Rural Pabellón",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Larraín",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115479",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.57196,
+     -34.13349
+    ]
+   },
+   "properties": {
+    "codigo": "115479",
+    "nombre": "Posta de Salud Rural Pulin",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pulin",
+    "comuna": "Litueche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115463",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54214,
+     -34.02554
+    ]
+   },
+   "properties": {
+    "codigo": "115463",
+    "nombre": "Posta de Salud Rural Quelentaro",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Carretera Pasado Central Rapel, Caserío Quelentaro",
+    "comuna": "Litueche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115462",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.73746,
+     -33.9447
+    ]
+   },
+   "properties": {
+    "codigo": "115462",
+    "nombre": "Posta de Salud Rural Rapel (Navidad)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Rapel",
+    "comuna": "Navidad",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "106414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.715785,
+     -33.908094
+    ]
+   },
+   "properties": {
+    "codigo": "106414",
+    "nombre": "Posta de Salud Rural San Enrique",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector San Enrique",
+    "comuna": "Santo Domingo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115464",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.71673,
+     -34.0028
+    ]
+   },
+   "properties": {
+    "codigo": "115464",
+    "nombre": "Posta de Salud Rural San Vicente de Pucalán",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío San Vicente de Pucalán",
+    "comuna": "Navidad",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.37282,
+     -34.09309
+    ]
+   },
+   "properties": {
+    "codigo": "115414",
+    "nombre": "Posta de Salud Rural Santa Inés",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Santa Inés",
+    "comuna": "Las Cabras",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110270",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21718,
+     -33.6721
+    ]
+   },
+   "properties": {
+    "codigo": "110270",
+    "nombre": "Clínica Los Maitenes",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Autopista del Sol, km. 70",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110268",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23301,
+     -33.6801
+    ]
+   },
+   "properties": {
+    "codigo": "110268",
+    "nombre": "Clínica del Trabajador AChS",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Merced 710",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  }
+ ]
+}

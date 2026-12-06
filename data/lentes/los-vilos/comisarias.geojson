@@ -1,0 +1,213 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Los Vilos",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.506869,
+     -32.231691
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Los Molles",
+    "tipo_unidad": "Retén",
+    "comuna": "La Ligua",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.522179,
+     -31.703711
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Choapa",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Canela",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.965167,
+     -31.779616
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Salamanca",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Salamanca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16759,
+     -31.633153
+    ]
+   },
+   "properties": {
+    "nombre": "4ta. Comisaría Illapel",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Illapel",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.510336,
+     -31.9144
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Los Vilos",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Los Vilos",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.526361,
+     -32.141436
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pichidangui",
+    "tipo_unidad": "Retén",
+    "comuna": "Los Vilos",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.93086,
+     -32.250995
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Petorca",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Petorca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.49852,
+     -31.91088
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigacion Criminal Los Vilos",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Av. Caupolicán 1550, Los Vilos",
+    "unidades": [
+     "Brigada de Investigacion Criminal Los Vilos"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1673,
+     -31.63169
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigacion Criminal Illapel",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Freire 277, Illapel",
+    "unidades": [
+     "Brigada de Investigacion Criminal Illapel"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

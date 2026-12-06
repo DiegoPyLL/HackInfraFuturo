@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "tome",
+  "caja": [
+   -73.0592,
+   -36.7269,
+   -72.7013,
+   -36.4368
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70620469,
+     -36.56487649
+    ]
+   },
+   "properties": {
+    "id": "dga:08141005",
+    "red": "DGA",
+    "cod_bna": "08141005",
+    "nombre": "Apr Guarilihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coelemu",
+    "vigente": true,
+    "desde": "2018-08-07",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.56487649,
+    "lon": -72.70620469,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.76590342,
+     -36.58151317
+    ]
+   },
+   "properties": {
+    "id": "dga:08141006",
+    "red": "DGA",
+    "cod_bna": "08141006",
+    "nombre": "Apr Ranguelmo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coelemu",
+    "vigente": true,
+    "desde": "2018-08-10",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.58151317,
+    "lon": -72.76590342,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94833119,
+     -36.61967582
+    ]
+   },
+   "properties": {
+    "id": "dga:08200001",
+    "red": "DGA",
+    "cod_bna": "08200001",
+    "nombre": "Estero Collen En Tome",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tomé",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre Rio Pingueral Y Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.61967582,
+    "lon": -72.94833119,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.92020557,
+     -36.52611626
+    ]
+   },
+   "properties": {
+    "id": "dga:08210001",
+    "red": "DGA",
+    "cod_bna": "08210001",
+    "nombre": "Rio Pingueral En Dichato",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tomé",
+    "vigente": true,
+    "desde": "1985-12-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Itata y R.  Pingueral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -36.52611626,
+    "lon": -72.92020557,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95914692,
+     -36.56524055
+    ]
+   },
+   "properties": {
+    "id": "dga:08210004",
+    "red": "DGA",
+    "cod_bna": "08210004",
+    "nombre": "Apr Coliumo Vegas De Coliumo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tomé",
+    "vigente": true,
+    "desde": "2018-08-10",
+    "hasta": "",
+    "subcuenca": "Costeras entre Rio Pingueral Y Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.56524055,
+    "lon": -72.95914692,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95914692,
+     -36.56524055
+    ]
+   },
+   "properties": {
+    "id": "dga:08210005",
+    "red": "DGA",
+    "cod_bna": "08210005",
+    "nombre": "Apr Coihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tomé",
+    "vigente": false,
+    "desde": "2018-09-10",
+    "hasta": "2022-01-25",
+    "subcuenca": "Costeras entre Rio Pingueral Y Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.56524055,
+    "lon": -72.95914692,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

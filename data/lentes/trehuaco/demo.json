@@ -1,0 +1,265 @@
+[
+ {
+  "pregunta": "Vivo en Trehuaco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Trehuaco tiene 6.124 habitantes (Censo 2024). En Trehuaco el SEIA registra 28 proyectos desde 1993: 10 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 14 instalaciones en Trehuaco: 10 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Comercial Guivar (D-106-2022, con un programa de cumplimiento en ejecución). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 2 hechos (2 leves). Los casos más graves:\n• Comercial Guivar (D-106-2022, leve): «La obtención, con fecha 03 de junio de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona Rural».\n• Aserradero Sector Denecan  Trehuaco (D-080-2024, leve): «La obtención, con fecha 11 de mayo de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 65 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ASERRADERO SECTOR DENECAN  TREHUACO",
+    "id_sma": "19723",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -36.49841,
+    "lon": -72.66741,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19723",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-080-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-04-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3647",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 11 de mayo de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 65 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-04-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100070709"
+      },
+      "resolucion": {
+       "nombre": "RES EX 2676",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-10-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700099371"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a denunciante RES EX 2676",
+       "tipo": "Otros",
+       "fecha": "2026-10-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099379"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "COMERCIAL GUIVAR",
+    "id_sma": "18462",
+    "categoria": "Equipamiento",
+    "subcategoria": "Otros equipamientos",
+    "lat": -36.441866,
+    "lon": -72.687065,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18462",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-106-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "18-05-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2912",
+      "titular": "COMERCIAL GUIVAR LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 03 de junio de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-05-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100052104"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Escrito titular",
+       "tipo": "Otros",
+       "fecha": "2023-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200064710"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Trehuaco. La más cercana es Liceo Polivalente, a 30.4 km. Promedio del último año con norma de referencia: SO₂ 1.03 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Liceo Polivalente; NO₂ 3.92 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Liceo Polivalente; MP10 25.12 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Liceo Polivalente; MP2,5 12.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Liceo Polivalente.",
+  "estaciones": [
+   {
+    "nombre": "Liceo Polivalente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 30.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/830",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-27",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.03,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-08-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.16,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-08-27",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.92,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-08-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 9.93,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-08-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.07,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2009-10-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.12,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 0 derechos de agua concedidos en Trehuaco.",
+  "agua": {
+   "derechos": 0,
+   "caudal_total_l_s": 0,
+   "por_tipo_l_s": {},
+   "por_naturaleza_l_s": {},
+   "por_uso_l_s": {},
+   "titulares_l_s": [],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

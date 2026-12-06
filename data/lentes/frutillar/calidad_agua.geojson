@@ -1,0 +1,245 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "frutillar",
+  "caja": [
+   -73.3333,
+   -41.278,
+   -72.851,
+   -40.9125
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 7,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.29246212,
+     -41.00578102
+    ]
+   },
+   "properties": {
+    "id": "dga:10351002",
+    "red": "DGA",
+    "cod_bna": "10351002",
+    "nombre": "Apr Estacion Concordia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Purranque",
+    "vigente": true,
+    "desde": "2020-08-27",
+    "hasta": "",
+    "subcuenca": "Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -41.00578102,
+    "lon": -73.29246212,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.07641728,
+     -41.10353981
+    ]
+   },
+   "properties": {
+    "id": "dga:10352000",
+    "red": "DGA",
+    "cod_bna": "10352000",
+    "nombre": "Apr Colonia La Radio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Frutillar",
+    "vigente": true,
+    "desde": "2020-08-26",
+    "hasta": "",
+    "subcuenca": "Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -41.10353981,
+    "lon": -73.07641728,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95087112,
+     -41.13376467
+    ]
+   },
+   "properties": {
+    "id": "dga:10410013",
+    "red": "DGA",
+    "cod_bna": "10410013",
+    "nombre": "Lago Llanquihue En Frutillar 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Frutillar",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.13376467,
+    "lon": -72.95087112,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.93420735,
+     -41.26710587
+    ]
+   },
+   "properties": {
+    "id": "dga:10410014",
+    "red": "DGA",
+    "cod_bna": "10410014",
+    "nombre": "Lago Llanquihue En Puerto Varas 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.26710587,
+    "lon": -72.93420735,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.87037527,
+     -40.98542236
+    ]
+   },
+   "properties": {
+    "id": "dga:10410017",
+    "red": "DGA",
+    "cod_bna": "10410017",
+    "nombre": "Lago Llanquihue Puerto Octay 2 Litoral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Octay",
+    "vigente": true,
+    "desde": "2018-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -40.98542236,
+    "lon": -72.87037527,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01623327,
+     -41.14625839
+    ]
+   },
+   "properties": {
+    "id": "dga:10410018",
+    "red": "DGA",
+    "cod_bna": "10410018",
+    "nombre": "Lago Llanquihue Frutillar 2 Litoral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Frutillar",
+    "vigente": true,
+    "desde": "2018-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.14625839,
+    "lon": -73.01623327,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.00274649,
+     -41.26225398
+    ]
+   },
+   "properties": {
+    "id": "dga:10411003",
+    "red": "DGA",
+    "cod_bna": "10411003",
+    "nombre": "Rio Maullin En Llanquihue (Efluente)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Llanquihue",
+    "vigente": true,
+    "desde": "1929-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.26225398,
+    "lon": -73.00274649,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

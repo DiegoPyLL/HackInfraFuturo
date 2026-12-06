@@ -1,0 +1,230 @@
+{
+ "comuna": "Ránquil",
+ "region_sinca": "XVI",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Nueva  Aldea",
+   "en_comuna": true,
+   "key": "846",
+   "propietario": "Celulosa Arauco y Constitución",
+   "operador": "CESMEC S.A",
+   "lat_utm": -36.651517,
+   "lon_utm": -72.455156,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/184",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2014-12-20",
+     "ultimo_dato": "2017-12-01",
+     "registros": {
+      "no validado": 816
+     },
+     "por_anio": {
+      "2014": {
+       "dias": 3,
+       "promedio": 1.74,
+       "max_diario": 1.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 314,
+       "promedio": 3.09,
+       "max_diario": 42.61,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 337,
+       "promedio": 4.1,
+       "max_diario": 30.54,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 162,
+       "promedio": 3.15,
+       "max_diario": 5.78,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2014-12-20",
+     "ultimo_dato": "2017-12-01",
+     "registros": {
+      "no validado": 831
+     },
+     "por_anio": {
+      "2014": {
+       "dias": 3,
+       "promedio": 3.96,
+       "max_diario": 4.76,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 315,
+       "promedio": 4.62,
+       "max_diario": 17.85,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 344,
+       "promedio": 4.16,
+       "max_diario": 28.46,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 169,
+       "promedio": 3.77,
+       "max_diario": 21.62,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2015-01-05",
+     "ultimo_dato": "2017-12-01",
+     "registros": {
+      "no validado": 865
+     },
+     "por_anio": {
+      "2015": {
+       "dias": 330,
+       "promedio": 0.55,
+       "max_diario": 4.8
+      },
+      "2016": {
+       "dias": 353,
+       "promedio": 0.69,
+       "max_diario": 1.65
+      },
+      "2017": {
+       "dias": 182,
+       "promedio": 1.23,
+       "max_diario": 6.83
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2014-12-20",
+     "ultimo_dato": "2017-12-01",
+     "registros": {
+      "no validado": 870
+     },
+     "por_anio": {
+      "2014": {
+       "dias": 3,
+       "promedio": 15.12,
+       "max_diario": 18.52
+      },
+      "2015": {
+       "dias": 338,
+       "promedio": 15.82,
+       "max_diario": 37.19
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 15.08,
+       "max_diario": 35.28
+      },
+      "2017": {
+       "dias": 165,
+       "promedio": 15.13,
+       "max_diario": 35.0
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2014-12-20",
+     "ultimo_dato": "2017-12-01",
+     "registros": {
+      "no validado": 839
+     },
+     "por_anio": {
+      "2014": {
+       "dias": 3,
+       "promedio": 17.76,
+       "max_diario": 18.38,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 333,
+       "promedio": 30.34,
+       "max_diario": 587.46,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 359,
+       "promedio": 28.0,
+       "max_diario": 73.87,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 144,
+       "promedio": 16.39,
+       "max_diario": 520.03,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -36.651517,
+   "lon": -72.455156,
+   "certeza": "✔",
+   "distancia_km": 1.8
+  }
+ ],
+ "estaciones_en_comuna": 1,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "CO",
+  "MP10",
+  "NO₂",
+  "O₃",
+  "SO₂"
+ ]
+}

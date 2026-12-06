@@ -1,0 +1,335 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "alhue",
+  "caja": [
+   -71.2264,
+   -34.2027,
+   -70.8269,
+   -33.94
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 10,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92297868,
+     -34.18852589
+    ]
+   },
+   "properties": {
+    "id": "dga:06010021",
+    "red": "DGA",
+    "cod_bna": "06010021",
+    "nombre": "Aguacoop Ltda",
+    "medio": "cauce de agua superficial",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18852589,
+    "lon": -70.92297868,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.83204849,
+     -34.18136072
+    ]
+   },
+   "properties": {
+    "id": "dga:06010025",
+    "red": "DGA",
+    "cod_bna": "06010025",
+    "nombre": "Apr Punta De Cortes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rancagua",
+    "vigente": true,
+    "desde": "2018-10-11",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18136072,
+    "lon": -70.83204849,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.84589924,
+     -34.18714031
+    ]
+   },
+   "properties": {
+    "id": "dga:06011001",
+    "red": "DGA",
+    "cod_bna": "06011001",
+    "nombre": "Estero De La Cadena Antes Junta Rio Cachapoal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Rancagua",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18714031,
+    "lon": -70.84589924,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94046937,
+     -34.19941312
+    ]
+   },
+   "properties": {
+    "id": "dga:06012030",
+    "red": "DGA",
+    "cod_bna": "06012030",
+    "nombre": "Apr Union Polonia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2018-10-11",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.19941312,
+    "lon": -70.94046937,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06484646,
+     -34.08830906
+    ]
+   },
+   "properties": {
+    "id": "dga:06033015",
+    "red": "DGA",
+    "cod_bna": "06033015",
+    "nombre": "Apr El Cisne",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.08830906,
+    "lon": -71.06484646,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.99593547,
+     -34.02331019
+    ]
+   },
+   "properties": {
+    "id": "dga:06040002",
+    "red": "DGA",
+    "cod_bna": "06040002",
+    "nombre": "Apr El Asiento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-16",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.02331019,
+    "lon": -70.99593547,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22560058,
+     -34.05841628
+    ]
+   },
+   "properties": {
+    "id": "dga:06041001",
+    "red": "DGA",
+    "cod_bna": "06041001",
+    "nombre": "Estero Alhue Antes Caren (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "1996-02-01",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.05841628,
+    "lon": -71.22560058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06067336,
+     -33.97274926
+    ]
+   },
+   "properties": {
+    "id": "dga:06041006",
+    "red": "DGA",
+    "cod_bna": "06041006",
+    "nombre": "Apr Barrancas E Pichi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-16",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -33.97274926,
+    "lon": -71.06067336,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21714369,
+     -34.03193499
+    ]
+   },
+   "properties": {
+    "id": "dga:06041007",
+    "red": "DGA",
+    "cod_bna": "06041007",
+    "nombre": "Apr La Linea",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Alhué",
+    "vigente": true,
+    "desde": "2015-10-17",
+    "hasta": "",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.03193499,
+    "lon": -71.21714369,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88343637,
+     -34.03386786
+    ]
+   },
+   "properties": {
+    "id": "dga:06042002",
+    "red": "DGA",
+    "cod_bna": "06042002",
+    "nombre": "Efluente Tranque Caren (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": false,
+    "desde": "1995-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.03386786,
+    "lon": -70.88343637,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

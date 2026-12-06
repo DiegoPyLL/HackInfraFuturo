@@ -1,0 +1,111 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Tortel",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "125103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.57073,
+     -47.25557
+    ]
+   },
+   "properties": {
+    "codigo": "125103",
+    "nombre": "Hospital Lord Cochrane",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bernardo O'Higgins",
+    "comuna": "Cochrane",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200170",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.046529,
+     -45.579991
+    ]
+   },
+   "properties": {
+    "codigo": "200170",
+    "nombre": "SAPU Dr. Alejandro Gutiérrez",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Francisco Bilbao 1955",
+    "comuna": "Coihaique",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125428",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5323,
+     -47.79589
+    ]
+   },
+   "properties": {
+    "codigo": "125428",
+    "nombre": "Posta de Salud Rural Caleta Tortel",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Tortel",
+    "comuna": "Tortel",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.684468,
+     -45.407546
+    ]
+   },
+   "properties": {
+    "codigo": "125204",
+    "nombre": "Clínica de Trabajador AChS",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Circunvalación",
+    "comuna": "Aisén",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "lente": "quilleco",
+ "comuna": "Quilleco",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 54,
+  "por_estado": {
+   "Aprobado": 25,
+   "No Admitido a Tramitación": 14,
+   "Desistido": 11,
+   "En Calificación": 3,
+   "Rechazado": 1
+  },
+  "en_calificacion": 3,
+  "ubicados_✔": 11,
+  "ubicados_≈": 43
+ },
+ "sma": {
+  "unidades": 11,
+  "sancionatorios": 0,
+  "fiscalizaciones": 21,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -37.416666,
+  -71.987954
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 30.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 9700,
+  "hombres": 4826,
+  "mujeres": 4874,
+  "viviendas": 4502,
+  "viviendas_desocupadas": 851,
+  "hogares": 3582,
+  "personas_por_hogar": 2.7,
+  "mayores_de_65": 1983,
+  "pct_mayores_de_65": 20.4
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 360,
+  "caudal_total_l_s": 1648023.67,
+  "por_tipo_l_s": {
+   "No Consuntivo": 1503039.63,
+   "Consuntivo": 144984.04
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 1644136.17,
+   "Superficial": 2006.48,
+   "Subterranea": 1881.02
+  },
+  "por_uso_l_s": {
+   "Energia Hidroeléctrica": 1439014.0,
+   "Riego": 140849.64,
+   "sin informar": 47692.51,
+   "Otros Usos": 20080.48,
+   "Piscicultura": 209.0,
+   "Bebida/Uso Domestico/Saneamiento": 161.05,
+   "Uso Industrial": 17.0
+  },
+  "titulares_l_s": [
+   {
+    "titular": "JUAN VERA MORIS",
+    "caudal_l_s": 1291879.38
+   },
+   {
+    "titular": "SOCIEDAD HIDROELECTRICA CONO SUR LIMITADA",
+    "caudal_l_s": 105924.4
+   },
+   {
+    "titular": "FISCO DE CHILE",
+    "caudal_l_s": 34130.6
+   },
+   {
+    "titular": "MARIO MOISES RUMINOT BASCUR",
+    "caudal_l_s": 25972.53
+   },
+   {
+    "titular": "HACIENDA SAN LORENZO S.A.",
+    "caudal_l_s": 21325.68
+   },
+   {
+    "titular": "ROBERTO ARTURO TRUFFY REYES",
+    "caudal_l_s": 13000.0
+   },
+   {
+    "titular": "PATRICIO DEL ROSARIO SAEZ JIMENEZ",
+    "caudal_l_s": 13000.0
+   },
+   {
+    "titular": "FILIA EUGENIA VALDIVIESO GARCÍA Y OTROS",
+    "caudal_l_s": 13000.0
+   }
+  ],
+  "sin_caudal_convertible": 13,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 1913,
+  "totales": 1987,
+  "residenciales_hace_un_ano": 1868,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 39.6,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 23.4,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 22.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 6.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 3.4,
+    "tecnologias": [
+     "Satelital"
+    ]
+   }
+  ]
+ }
+}

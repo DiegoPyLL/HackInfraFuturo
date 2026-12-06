@@ -1,0 +1,121 @@
+[
+ {
+  "pregunta": "Vivo en Río Hurtado. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Río Hurtado tiene 4.334 habitantes (Censo 2024). En Río Hurtado el SEIA registra 69 proyectos desde 1993: 22 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 9 instalaciones en Río Hurtado: 1 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Río Hurtado. La más cercana es Chepiquilla, a 39.3 km. Promedio del último año con norma de referencia: MP10 30.58 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Chepiquilla.",
+  "estaciones": [
+   {
+    "nombre": "Chepiquilla",
+    "propietario": "Compañía Minera Teck Carmen de Andacollo",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 39.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/411",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2005-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 30.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 694 derechos de agua concedidos en Río Hurtado, por 5.104,9 l/s en total (superficial y corriente: 5.036,2 l/s, subterránea: 68,4 l/s, superficial: 0,2 l/s, superficial y detenida: 0,1 l/s). Quienes más tienen: Pesquera Pejerrey Limitada (3.900,0 l/s); Hanna Elias Misleh Alamo (1.000,0 l/s); Compañia Minera Zaldivar Limitada (110,0 l/s). Por uso: energia hidroeléctrica 4.901,7 l/s; riego 67,7 l/s; bebida/uso domestico/saneamiento 18,0 l/s.",
+  "agua": {
+   "derechos": 694,
+   "caudal_total_l_s": 5104.93,
+   "por_tipo_l_s": {
+    "No Consuntivo": 5011.69,
+    "Consuntivo": 93.24
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 5036.22,
+    "Subterranea": 68.36,
+    "Superficial": 0.25,
+    "Superficial y Detenida": 0.1
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 4901.69,
+    "sin informar": 117.55,
+    "Riego": 67.69,
+    "Bebida/Uso Domestico/Saneamiento": 18.0,
+    "Otros Usos": 0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "PESQUERA PEJERREY LIMITADA",
+     "caudal_l_s": 3900.0
+    },
+    {
+     "titular": "HANNA ELIAS MISLEH ALAMO",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "COMPAÑIA MINERA ZALDIVAR LIMITADA",
+     "caudal_l_s": 110.0
+    },
+    {
+     "titular": "CIA. MINERA POTRERILLOS LTDA.",
+     "caudal_l_s": 20.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA EL CARMEN LIMITADA",
+     "caudal_l_s": 16.0
+    },
+    {
+     "titular": "COMITÉ DE AGUA POTABLE RURAL LAS BREAS",
+     "caudal_l_s": 8.0
+    },
+    {
+     "titular": "COMITE DE AGUA POTABLE RURAL SERON",
+     "caudal_l_s": 7.0
+    },
+    {
+     "titular": "JOSE ALAMO TUMA",
+     "caudal_l_s": 6.6
+    }
+   ],
+   "sin_caudal_convertible": 626,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]
