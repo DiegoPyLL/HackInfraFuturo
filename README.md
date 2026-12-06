@@ -66,6 +66,8 @@ Sin llaves, la ficha sale igual: clasificación por reglas, sin búsqueda web ni
 
 Un link abre la app con la consulta ya hecha, útil para un QR: `http://localhost:5173/?lugar=Calbuco&pregunta=¿Qué le hacen las salmoneras al mar?`
 
+Para publicarla en internet (globo en Vercel, API en Render, modo público sin gasto), ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+
 ## Privacidad
 
 No guardamos audio ni direcciones. Los reportes de vecinos se guardan sin RUT, correos, teléfonos ni nombres, con una ubicación aproximada, por 90 días. El aviso [docs/PRIVACIDAD.md](docs/PRIVACIDAD.md) explica qué datos van a cada servicio externo y a qué país, según la Ley 21.719. No reemplaza una revisión legal.

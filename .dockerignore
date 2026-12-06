@@ -1,0 +1,13 @@
+# La imagen de la API lleva solo lo que usa en ejecución (Dockerfile). Todo lo demás queda fuera.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!hif
+!prompts
+!data
+# 400+ MB de descargas para las precargas: la API no los lee
+data/cache
+**/__pycache__
+**/*.pyc
+.env*

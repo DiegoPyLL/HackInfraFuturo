@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 from hif import config
 from hif.http import ServiceError
 from hif.services import firecrawl
-from hif.zona import lentes, territorio
+from hif.zona import lentes, publico, territorio
 from hif.zona.tipos import Dato, Lugar
 
 CACHE_MS = 24 * 3600 * 1000  # una página leída hace menos de un día sale de la caché de Firecrawl (no gasta)
@@ -54,7 +54,7 @@ _MESES = {m: i for i, m in enumerate(("enero", "febrero", "marzo", "abril", "may
 
 
 def disponible() -> bool:
-    return not config.missing("firecrawl") and os.environ.get("ZONA_FIRECRAWL", "1") != "0"
+    return not config.missing("firecrawl") and os.environ.get("ZONA_FIRECRAWL", "1") != "0" and not publico.activo()
 
 
 # ---------- lectura ----------

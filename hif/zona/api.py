@@ -30,7 +30,9 @@ Después del reporte, «Toma acción» (hif/zona/actuar.py):
     POST /api/actuar       {lugar, datos, proyectos, hallazgos, sugerido, acciones} → {pasos, emergencias, aviso}
     POST /api/mensaje      {texto, lat?, lon?, lugar?} → mensaje anónimo a los vecinos (capa Calle, no verificado)
 
-Solo escucha en 127.0.0.1: es para uso local.
+Por defecto escucha solo en 127.0.0.1 (uso local). En un servidor: `--host 0.0.0.0`, el puerto sale de `--port` o de
+`PORT`, y `ZONA_PUBLICO=1` deja el sitio sin gasto: solo lo precargado, sin servicios pagados y con tope por IP
+(hif/zona/publico.py, docs/DESPLIEGUE.md).
 """
 
 from __future__ import annotations
@@ -38,19 +40,28 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 from typing import Any
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from starlette.responses import FileResponse, Response, StreamingResponse
+from starlette.responses import JSONResponse as _JSONResponse
 from starlette.routing import Route
 
 from hif import config
 from hif.zona import (actuar, afectacion, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
-                      metricas, paginas, plan, voz)
+                      metricas, paginas, plan, publico, voz)
 
 log = logging.getLogger("hif.zona.api")
+
+
+class JSONResponse(_JSONResponse):
+    """En el sitio público, los titulares personas naturales no salen con nombre (hif/zona/publico.py)."""
+
+    def render(self, content: Any) -> bytes:
+        return super().render(publico.anonimizar(content) if publico.activo() else content)
 LARGO_MAXIMO = 500
 
 EJEMPLOS = [
@@ -68,7 +79,13 @@ EJEMPLOS = [
 
 
 def _linea(evento: dict[str, Any]) -> bytes:
+    if publico.activo():
+        evento = publico.anonimizar(evento)
     return (json.dumps(evento, ensure_ascii=False, default=str) + "\n").encode()
+
+
+def _demasiadas() -> JSONResponse:
+    return JSONResponse({"error": publico.DEMASIADAS}, status_code=429, headers={"Retry-After": str(publico.VENTANA_S)})
 
 
 def configuracion_mapa() -> dict[str, Any]:
@@ -80,7 +97,7 @@ def configuracion_mapa() -> dict[str, Any]:
 
 
 async def salud(_: Request) -> JSONResponse:
-    return JSONResponse({"ok": True, "ia": llm.disponible(), "firecrawl": paginas.disponible(),
+    return JSONResponse({"ok": True, "publico": publico.activo(), "ia": llm.disponible(), "firecrawl": paginas.disponible(),
                          "globo": configuracion_mapa()["proveedor"], "voz": voz.disponible(),
                          "narrar": voz.puede_narrar(),
                          "agente": {"nombre": voz.NOMBRE_AGENTE, "saludo": voz.PRIMER_MENSAJE},
@@ -90,6 +107,8 @@ async def salud(_: Request) -> JSONResponse:
 
 
 async def investigar_ruta(request: Request) -> StreamingResponse | JSONResponse:
+    if publico.limitado(request):
+        return _demasiadas()
     try:
         cuerpo = await request.json()
     except ValueError:
@@ -115,6 +134,8 @@ async def investigar_ruta(request: Request) -> StreamingResponse | JSONResponse:
 
 async def preguntar_ruta(request: Request) -> JSONResponse:
     """Contrato de respuesta (hif/zona/contrato.py): {"pregunta", "perfil": vecino|municipio|profesional|<perfil del motor>, "lugar"?, "lente"?}."""
+    if publico.limitado(request):
+        return _demasiadas()
     try:
         cuerpo = await request.json()
     except ValueError:
@@ -224,6 +245,8 @@ async def voz_leer(request: Request) -> Response:
 async def comparar_ruta(request: Request) -> JSONResponse:
     """Resumen comparativo del reporte conjunto: {lugares: [{nombre, pregunta, respuesta, metricas, puntos, hallazgos,
     accion}]} → {resumen, con_ia, motivo?}. Las cifras del resumen se revisan con código (hif/zona/comparar.py)."""
+    if publico.limitado(request):
+        return _demasiadas()
     try:
         cuerpo = await request.json()
     except ValueError:
@@ -245,7 +268,9 @@ async def hallazgo_ruta(request: Request) -> JSONResponse:
         return JSONResponse({"error": "Falta la descripción del hallazgo."}, status_code=400)
     lugar = str(cuerpo.get("lugar") or "").strip()[:200]
     h = hallazgos.hallazgo(str(cuerpo.get("tipo") or ""), descripcion, comuna=lugar)
-    if cuerpo.get("guardar") is True:  # solo si la persona lo pidió: reporte de vecino anónimo (capa Calle)
+    if cuerpo.get("guardar") is True and publico.activo():
+        h["error_guardar"] = publico.SIN_GUARDAR
+    elif cuerpo.get("guardar") is True:  # solo si la persona lo pidió: reporte de vecino anónimo (capa Calle)
         from hif import calle
         lat, lon = cuerpo.get("lat"), cuerpo.get("lon")
         try:
@@ -278,6 +303,8 @@ async def actuar_ruta(request: Request) -> JSONResponse:
 
 async def mensaje_ruta(request: Request) -> JSONResponse:
     """Un mensaje anónimo a los vecinos: queda en el mapa como reporte de la capa Calle, sin RUT, correos ni teléfonos."""
+    if publico.activo():
+        return JSONResponse({"error": publico.SIN_GUARDAR}, status_code=403)
     from hif import calle
     try:
         cuerpo = await request.json()
@@ -357,16 +384,18 @@ app = Starlette(routes=[
 def main() -> None:
     import uvicorn
     p = argparse.ArgumentParser()
-    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--host", default=os.environ.get("ZONA_API_HOST", "127.0.0.1"),
+                   help="0.0.0.0 para atender desde afuera (servidor); por defecto solo este computador")
+    p.add_argument("--port", type=int, default=int(os.environ.get("PORT") or 8765))
     p.add_argument("--recargar", action="store_true",
                    help="reinicia la API cuando cambia el código de hif/ y vuelve a leer el .env (lo usa pnpm dev)")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO)
     if a.recargar:  # sin esto, una API levantada antes de un cambio sigue con el código viejo hasta reiniciarla
-        uvicorn.run("hif.zona.api:app", host="127.0.0.1", port=a.port, log_level="info", reload=True,
+        uvicorn.run("hif.zona.api:app", host=a.host, port=a.port, log_level="info", reload=True,
                     reload_dirs=[str(config.ROOT / "hif")])
     else:
-        uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="info")
+        uvicorn.run(app, host=a.host, port=a.port, log_level="info", proxy_headers=True, forwarded_allow_ips="*")
 
 
 if __name__ == "__main__":

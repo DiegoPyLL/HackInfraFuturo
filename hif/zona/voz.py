@@ -29,7 +29,7 @@ from collections import OrderedDict
 from typing import Any
 
 from hif import config
-from hif.zona import hallazgos, plan
+from hif.zona import hallazgos, plan, publico
 
 VOZ = "a7NxsR5B1mpwgpVa10g3"
 MODELO = "eleven_v4"
@@ -70,11 +70,11 @@ MAX_NARRACION = 1500  # caracteres: un reporte corto, no la ficha completa
 
 def disponible() -> bool:
     """¿Se puede conversar con el agente? Hace falta la llave y el id del agente."""
-    return bool(config.value("ELEVENLABS_API_KEY") and config.value("ELEVENLABS_AGENT_ID"))
+    return bool(config.value("ELEVENLABS_API_KEY") and config.value("ELEVENLABS_AGENT_ID")) and not publico.activo()
 
 
 def puede_narrar() -> bool:
-    return bool(config.value("ELEVENLABS_API_KEY"))
+    return bool(config.value("ELEVENLABS_API_KEY")) and not publico.activo()
 
 
 def _herramienta(nombre: str, descripcion: str, parametros: dict[str, Any]) -> dict[str, Any]:
