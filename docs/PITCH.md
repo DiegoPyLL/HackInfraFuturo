@@ -63,7 +63,7 @@ Del 5 y 6 de diciembre de 2026. Las cifras de las lentes tienen su fuente en `da
 - **¿Sirve para frenar proyectos?** No. También muestra quién cumplió: en Mejillones, 6 casos se cerraron sin multa.
 - **¿Por qué no un chat de IA cualquiera?** Inventa números. Aquí los calcula el código desde la fuente.
 - **¿Funciona en otra comuna?** Sí, con un comando. Hoy están Calbuco, Estación Central y Mejillones, y Colina para data centers (#79).
-- **¿Y los datos personales?** No guardamos audio ni dirección. Los reportes de vecinos se guardan sin nombres ni datos de contacto, con ubicación aproximada, por 90 días, y no van al modelo. El aviso dice qué datos van a qué servicio y país (Ley 21.719): [PRIVACIDAD.md](PRIVACIDAD.md).
+- **¿Y los datos personales?** No guardamos audio ni dirección. Los reportes de vecinos se guardan sin nombres ni datos de contacto, con ubicación aproximada, por 90 días. El modelo del chat ve como máximo 15, ya sin nombres ni datos de contacto. El aviso dice qué datos van a qué servicio y país (Ley 21.719): [PRIVACIDAD.md](PRIVACIDAD.md).
 - **¿Por qué Calbuco y Mejillones?** Porque son invisibles dos veces: no están en los índices de calidad de vida y sus datos no los cruza nadie.
 
 ## Lo que no decimos
