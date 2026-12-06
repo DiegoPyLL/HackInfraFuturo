@@ -29,7 +29,7 @@ from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
 from hif.zona import clasificar as clasificador
-from hif.zona import herramientas, lentes, llm, paginas, plan, radar, recolectar
+from hif.zona import afectacion, herramientas, lentes, llm, paginas, plan, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,8 @@ PROMPT_EXPLICAR = PROMPTS / "explicar.md"
 # Radio mínimo de proyectos por lente: una planta o un centro de cultivo afecta más allá de la cuadra.
 RADIO_MIN = {"ciudad": 0, "industria": 5000, "mar": 10000}
 CIELO_RADIO_MIN = 2000  # la imagen satelital del sitio de la lente se muestra si queda a menos de esto (o del radio)
+# Lo que se respira viene de más lejos que los proyectos «cerca»: la pluma toma las chimeneas a 15 km.
+RADIO_AIRE = 15000
 FUERA_DE_ALCANCE = ("Eso no lo podemos responder: no damos precios ni plusvalía, no damos veredictos legales sobre "
                     "casos personales y no opinamos de política. Sí podemos decirte qué permite la norma en un lugar, "
                     "qué se está construyendo cerca, qué riesgos hay y a quién preguntar.")
@@ -141,7 +143,9 @@ def herramientas_lente(c: Clasificacion, lugar: Lugar, datos: list[Dato]) -> dic
     tablero = herramientas.indicadores(c.lente, lugar.comuna, lat=lugar.lat, lon=lugar.lon, datos=datos,
                                        proyectos=proyectos)
     promesa = herramientas.promesa_vs_historial(proyectos["precarga"], lugar.lat, lugar.lon, radio)
-    return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa,
+    aire = afectacion.afectacion(c.lente, lugar.lat, lugar.lon, max(radio, RADIO_AIRE) if radio else 0,
+                                 comuna=lugar.comuna)
+    return {"proyectos": proyectos, "tablero": tablero, "promesa": promesa, "afectacion": aire,
             "acciones": lentes.acciones(c.lente, lugar.comuna, proyectos["proyectos"]),
             "cielo": _cielo(proyectos["precarga"], lugar, radio)}
 
@@ -322,6 +326,7 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         yield _evento("fuente", id="lente", nombre="Herramientas de la lente", estado="error", ms=0, detalle=str(exc)[:200])
     if extra:
         yield _evento("proyectos", **extra["proyectos"])
+        yield _evento("afectacion", **extra["afectacion"])
         yield _evento("tablero", **extra["tablero"])
         yield _evento("promesa", lente=c.lente, items=extra["promesa"])
         yield _evento("acciones", lente=c.lente, items=extra["acciones"])
