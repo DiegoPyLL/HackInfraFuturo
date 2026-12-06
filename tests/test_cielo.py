@@ -201,17 +201,16 @@ def test_pendiente_y_sin_sitio(tmp_path):
 
 
 def test_sitios_del_repo():
-    """Mejillones y Calbuco con caché (la demo no depende de la red); Estación Central pendiente (#34)."""
-    for lugar, certeza in (("mejillones", "≈"), ("calbuco", "✔")):
+    """Los tres sitios con caché: la demo no depende de la red."""
+    for lugar, certeza in (("mejillones", "≈"), ("calbuco", "✔"), ("estacion-central", "≈")):
         out = cielo.imagen_satelital(lugar, en_vivo=False)
         assert out["estado"] == "listo", lugar
         assert out["certeza_poligono"] == certeza and out["tipo_dato"] == cielo.TIPO_DATO
         assert out["antes"]["fecha"] < out["despues"]["fecha"]
         assert out["antes"]["stac"].startswith("https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a")
         assert out["indice"]["pixeles_validos"] >= cielo.PIXELES_MINIMOS
-    sitio = json.loads((cielo.BASE / "estacion-central" / "cielo" / "sitio.json").read_text(encoding="utf-8"))
-    assert sitio["poligono"] is None and sitio["pendiente"]
-    assert cielo.imagen_satelital("estacion-central", en_vivo=False)["estado"] == "pendiente"
+        sitio = json.loads((cielo.BASE / lugar / "cielo" / "sitio.json").read_text(encoding="utf-8"))
+        assert sitio["proyecto"]["nombre"] and sitio["origen_poligono"] and sitio["fuentes"]
 
 
 def test_herramienta_para_claude():
@@ -323,7 +322,8 @@ def test_herramienta_de_zona_por_id_seia_o_comuna():
     m = herramientas.imagen_satelital("seia:2131976603", en_vivo=False)
     assert m["estado"] == "listo" and m["lugar"] == "mejillones"
     assert herramientas.imagen_satelital(zona="Calbuco", en_vivo=False)["lugar"] == "calbuco"
-    assert herramientas.imagen_satelital(zona="Estación Central", en_vivo=False)["estado"] == "pendiente"
+    ec = herramientas.imagen_satelital(zona="Estación Central", en_vivo=False)
+    assert ec["estado"] == "listo" and ec["proyecto"]["id"] == "2140899836"
     assert herramientas.imagen_satelital("seia:1", en_vivo=False)["estado"] == "sin_sitio"
 
 
