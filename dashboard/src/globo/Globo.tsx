@@ -8,8 +8,10 @@ import {
   PolylineDashMaterialProperty, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType, Terrain,
   Transforms, VerticalOrigin, Viewer,
 } from "cesium";
+import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { COLOR_PROTEGIDA, ESTADO, miles } from "../componentes/comun";
+import { CAPAS_AIRE } from "../componentes/ControlCapas";
 import type {
   Afectacion, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, Proyectos,
 } from "../tipos";
@@ -22,6 +24,7 @@ const ALTO_NORMA = 500; // m: la columna de la norma en cada estación
 const RADIO_AREA: Record<string, number> = { mineria: 250, puerto: 150, sanitaria: 120 };
 const VIENTO_QUIETO: VientoPluma = { vel: 3, dir: 225 };
 const CHILE = Cartesian3.fromDegrees(-71.5, -33, 5_200_000);
+const NINGUNA: Record<string, boolean> = {};
 
 export type Modo = MapaConfig["proveedor"];
 export type Seleccion =
@@ -43,6 +46,8 @@ interface Props {
   onFallo: (motivo: string) => void;
   /** En la portada: la cámara vuelve a Chile y se mece despacio hasta que la persona toca el globo. */
   inactivo?: boolean;
+  /** Capas apagadas desde el control de capas: id de `proyectos.capas` o de `CAPAS_AIRE` ▶ true. */
+  apagadas?: Record<string, boolean>;
 }
 
 function rampa(oscuro: boolean): Color[] {
@@ -81,14 +86,25 @@ function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
 }
 
 export default function Globo(props: Props) {
-  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo } = props;
+  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
+          apagadas = NINGUNA } = props;
   const div = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
   const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
   const viento = useRef<VientoPluma>(VIENTO_QUIETO);
   const suelos = useRef<{ fuentes: number[]; estaciones: number[] } | null>(null);
-  const pluma = useRef<{ sim: Pluma; puntos: PointPrimitive[]; marcos: Matrix4[]; fuentes: FuenteAire[] } | null>(null);
+  const pluma = useRef<{
+    sim: Pluma; puntos: PointPrimitive[]; marcos: Matrix4[]; fuentes: FuenteAire[]; coleccion: PointPrimitiveCollection;
+  } | null>(null);
+  // Cada capa vive en sus propias fuentes de datos: apagarla solo cambia `show`, sin rehacer nada ni mover la cámara.
+  const grupos = useRef(new Map<string, DataSource[]>());
+  const apagadasRef = useRef(apagadas);
+  apagadasRef.current = apagadas;
+  const agrupar = (id: string, ds: DataSource) => {
+    ds.show = !apagadasRef.current[id];
+    grupos.current.set(id, [...(grupos.current.get(id) ?? []), ds]);
+  };
   const alElegir = useRef(onPrecarga);
   alElegir.current = onPrecarga;
 
@@ -198,7 +214,8 @@ export default function Globo(props: Props) {
   // ---------- el lugar y los proyectos ----------
   useEffect(() => {
     if (!viewer || !lugar) return;
-    const ds = new CustomDataSource("proyectos");
+    let vivo = true;
+    const ds = new CustomDataSource("lugar");
     const suelo = modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND;
     ds.entities.add({
       position: Cartesian3.fromDegrees(lugar.lon, lugar.lat),
@@ -206,15 +223,20 @@ export default function Globo(props: Props) {
                disableDepthTestDistance: Number.POSITIVE_INFINITY },
       label: { ...etiqueta(lugar.nombre, 9e6), pixelOffset: new Cartesian2(0, -14) },
     });
-    const poligonos: FeatureMapa[] = [];
+    viewer.dataSources.add(ds);
+    const propias: DataSource[] = [];
+    const ids: string[] = [];
     for (const capa of proyectos?.capas ?? []) {
-      if (!capa.visible) continue;
+      if (!capa.total) continue;
+      ids.push(capa.id);
+      const puntos = new CustomDataSource(`capa:${capa.id}`);
+      const poligonos: FeatureMapa[] = [];
       for (const f of capa.geojson.features) {
         if (f.geometry.type !== "Point") { poligonos.push(f); continue; }
         const [lon, lat] = f.geometry.coordinates as [number, number];
         const p = f.properties;
         const color = p.tipo === "area_protegida" ? COLOR_PROTEGIDA : p.estado ? ESTADO[p.estado].color : "#8a8f98";
-        ds.entities.add({
+        puntos.entities.add({
           position: Cartesian3.fromDegrees(lon, lat),
           point: { pixelSize: p.tipo === "permiso" ? Math.min(12, 5 + Math.sqrt(p.peso || 1)) : 6,
                    color: Color.fromCssColorString(color), outlineColor: Color.WHITE, outlineWidth: 1.5,
@@ -222,13 +244,13 @@ export default function Globo(props: Props) {
           properties: { info: { tipo: "proyecto", p } },
         });
       }
-    }
-    viewer.dataSources.add(ds);
-    let poly: GeoJsonDataSource | undefined;
-    if (poligonos.length) {
+      agrupar(capa.id, puntos);
+      propias.push(puntos);
+      viewer.dataSources.add(puntos);
+      if (!poligonos.length) continue;
       GeoJsonDataSource.load({ type: "FeatureCollection", features: poligonos }, { clampToGround: modo !== "osm" })
         .then((g) => {
-          if (viewer.isDestroyed()) return;
+          if (!vivo || viewer.isDestroyed()) return;
           for (const ent of g.entities.values) {
             const p = ent.properties?.getValue(JulianDate.now()) as FeatureMapa["properties"];
             const color = Color.fromCssColorString(p.tipo === "area_protegida" ? COLOR_PROTEGIDA
@@ -239,7 +261,8 @@ export default function Globo(props: Props) {
             }
             ent.properties?.addProperty("info", { tipo: "proyecto", p });
           }
-          poly = g;
+          agrupar(capa.id, g);
+          propias.push(g);
           viewer.dataSources.add(g);
         }).catch(() => {});
     }
@@ -249,11 +272,13 @@ export default function Globo(props: Props) {
       offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: 2,
     });
     return () => {
+      vivo = false;
+      ids.forEach((id) => grupos.current.delete(id));
       if (viewer.isDestroyed()) return;
       viewer.dataSources.remove(ds, true);
-      if (poly) viewer.dataSources.remove(poly, true);
+      propias.forEach((d) => viewer.dataSources.remove(d, true));
     };
-  }, [viewer, lugar, proyectos, modo]);
+  }, [viewer, lugar, proyectos, modo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- suelo de fuentes y estaciones, y la pluma ----------
   const fuentes = afectacion?.fuentes ?? [];
@@ -292,13 +317,15 @@ export default function Globo(props: Props) {
     const coleccion = viewer.scene.primitives.add(new PointPrimitiveCollection({ blendOption: BlendOption.TRANSLUCENT }));
     const puntos = Array.from({ length: PARTICULAS }, () => coleccion.add({ show: false, pixelSize: 3 }) as PointPrimitive);
     const marcos = fuentes.map((f, i) => Transforms.eastNorthUpToFixedFrame(Cartesian3.fromDegrees(f.lon, f.lat, s[i])));
-    pluma.current = { sim: new Pluma(PARTICULAS), puntos, marcos, fuentes };
+    coleccion.show = !apagadasRef.current[CAPAS_AIRE.pluma];
+    pluma.current = { sim: new Pluma(PARTICULAS), puntos, marcos, fuentes, coleccion };
     const local = new Cartesian3(), mundo = new Cartesian3();
     let antes = performance.now();
     const quitar = viewer.scene.preRender.addEventListener(() => {
       const pl = pluma.current;
       if (!pl) return;
       const ahora = performance.now();
+      if (!pl.coleccion.show) { antes = ahora; return; } // apagada: la simulación queda en pausa
       const dt = Math.min(0.1, (ahora - antes) / 1000);
       antes = ahora;
       pl.sim.paso(dt * ACELERACION, viento.current);
@@ -345,7 +372,8 @@ export default function Globo(props: Props) {
   useEffect(() => {
     if (!viewer || !afectacion || !suelos.current) return;
     const s = suelos.current;
-    const ds = new CustomDataSource("aire");
+    const ds = new CustomDataSource(CAPAS_AIRE.fuentes);
+    const dsEstaciones = new CustomDataSource(CAPAS_AIRE.sinca);
     fuentes.forEach((f, i) => {
       const activa = f.intensidad[escenario] > 0;
       const base = Cartesian3.fromDegrees(f.lon, f.lat, s.fuentes[i]);
@@ -367,7 +395,7 @@ export default function Globo(props: Props) {
       const suelo = s.estaciones[i];
       const centro = (alto: number) => Cartesian3.fromDegrees(e.lon, e.lat, suelo + alto / 2);
       const info = { info: { tipo: "estacion", e } };
-      ds.entities.add({ // la norma: el cilindro vacío que la medición llena
+      dsEstaciones.entities.add({ // la norma: el cilindro vacío que la medición llena
         position: centro(ALTO_NORMA),
         cylinder: { length: ALTO_NORMA, topRadius: 110, bottomRadius: 110, fill: !!p,
                     material: Color.WHITE.withAlpha(0.07), outline: true,
@@ -378,7 +406,7 @@ export default function Globo(props: Props) {
       const texto = p
         ? `${e.nombre}\n${p.parametro}: ${miles(p.promedio, 1)} ${p.unidad} en ${p.anio} · ${miles((p.razon_norma ?? 0) * 100)}% de la norma (${miles(p.norma_anual)})`
         : `${e.nombre}\nsin medir desde ${ultimo}`;
-      ds.entities.add({
+      dsEstaciones.entities.add({
         position: p ? centro(Math.max(12, (p.razon_norma ?? 0) * ALTO_NORMA))
           : Cartesian3.fromDegrees(e.lon, e.lat, suelo + ALTO_NORMA),
         cylinder: p ? { length: Math.max(12, (p.razon_norma ?? 0) * ALTO_NORMA), topRadius: 90, bottomRadius: 90,
@@ -387,9 +415,31 @@ export default function Globo(props: Props) {
         properties: info,
       });
     });
+    agrupar(CAPAS_AIRE.fuentes, ds);
+    agrupar(CAPAS_AIRE.sinca, dsEstaciones);
     viewer.dataSources.add(ds);
-    return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
+    viewer.dataSources.add(dsEstaciones);
+    return () => {
+      grupos.current.delete(CAPAS_AIRE.fuentes);
+      grupos.current.delete(CAPAS_AIRE.sinca);
+      if (viewer.isDestroyed()) return;
+      viewer.dataSources.remove(ds, true);
+      viewer.dataSources.remove(dsEstaciones, true);
+    };
   }, [viewer, afectacion, escenario, suelosListos]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- prender y apagar capas (sin rehacerlas) ----------
+  useEffect(() => {
+    if (!viewer || viewer.isDestroyed()) return;
+    for (const [id, lista] of grupos.current) lista.forEach((d) => { d.show = !apagadas[id]; });
+    if (pluma.current) pluma.current.coleccion.show = !apagadas[CAPAS_AIRE.pluma];
+    setSeleccion((sel) => {
+      if (sel?.tipo === "fuente" && apagadas[CAPAS_AIRE.fuentes]) return null;
+      if (sel?.tipo === "estacion" && apagadas[CAPAS_AIRE.sinca]) return null;
+      return sel;
+    });
+    viewer.scene.requestRender();
+  }, [viewer, apagadas]);
 
   // ---------- marcar desde el panel ----------
   useEffect(() => {

@@ -4,6 +4,7 @@ import { investigar, mapaConfig, salud as pedirSalud } from "./api";
 import { AccionesVista, AclaracionVista } from "./componentes/Acciones";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
+import { ControlCapas } from "./componentes/ControlCapas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
 import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
@@ -15,7 +16,7 @@ import { Simple } from "./componentes/Simple";
 import { TableroVista } from "./componentes/Tablero";
 import { INICIAL, reducir, type Accion, type Estado } from "./estado";
 import { condensar } from "./reporte";
-import type { Consulta, EscenarioId, MapaConfig, Marca, Salud } from "./tipos";
+import type { Consulta, EscenarioId, MapaConfig, Marca, Proyectos, Salud } from "./tipos";
 
 // CesiumJS pesa ~3 MB: el globo se carga aparte, después de la primera pantalla.
 const Globo = lazy(() => import("./globo/Globo"));
@@ -50,6 +51,8 @@ export function App() {
   const [marca, setMarca] = useState<Marca>();
   const [escenario, setEscenario] = useState<EscenarioId>("hoy");
   const [hora, setHora] = useState(0);
+  // Capas del globo: cada capa parte como dice `visible`; lo que la persona cambia vale solo para esos proyectos.
+  const [ajustesCapas, setAjustesCapas] = useState<{ de?: Proyectos; cambios: Record<string, boolean> }>({ cambios: {} });
 
   // ?lugar=Buin&pregunta=…&perfil=vivo_aqui&lente=mar abre la consulta ya escrita y la corre (enlaces para la demo).
   const [inicial] = useState<Consulta>(() => {
@@ -149,6 +152,14 @@ export function App() {
 
   const hayPluma = !!s.afectacion?.fuentes.length;
 
+  const apagadas = useMemo(() => ({
+    ...Object.fromEntries((s.proyectos?.capas ?? []).map((c) => [c.id, !c.visible])),
+    ...(ajustesCapas.de === s.proyectos ? ajustesCapas.cambios : {}),
+  }), [s.proyectos, ajustesCapas]);
+  const cambiarCapa = (id: string) => setAjustesCapas((a) => ({
+    de: s.proyectos, cambios: { ...(a.de === s.proyectos ? a.cambios : {}), [id]: !apagadas[id] },
+  }));
+
   const listoReporte = s.fase === "listo" || (s.fase === "error" && !!s.ficha);
   const perfilNombre = consulta?.perfil ? salud?.perfiles[consulta.perfil] : undefined;
   const fuentesListas = Object.values(s.fuentes).length;
@@ -160,7 +171,7 @@ export function App() {
           <Suspense fallback={<div className="globo-cargando">Cargando el globo…</div>}>
             <Globo config={config} lugar={s.lugar} proyectos={s.proyectos} afectacion={s.afectacion}
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
-                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} />
+                   onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} apagadas={apagadas} />
           </Suspense>
         )}
         {sinGlobo && (
@@ -260,6 +271,10 @@ export function App() {
             </div>
           </aside>
         </>
+      )}
+
+      {!enInicio && config && !sinGlobo && (
+        <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa} />
       )}
 
       {!enInicio && hayPluma && s.afectacion && (
