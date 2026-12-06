@@ -4,8 +4,8 @@ Lee data/lentes/<slug>/salud.geojson (scripts/precargar_salud.py): el registro o
 (DEIS), el mismo con que las celdas «Salud cercana» y «Salud en la comuna» del tablero (#119) calculan el más
 cercano. La celda ya está en el peritaje: aquí solo va la capa.
 
-Cada punto lleva un color por categoría y dice a cuántos km está del lugar consultado (en línea recta). Con radio,
-quedan los de adentro (más 2 km) y siempre el más cercano de cada categoría.
+Cada punto lleva un color por categoría y dice a cuántos km está del lugar consultado (en línea recta). La capa no se
+corta por radio y, en el Gran Santiago, junta los establecimientos de todas sus comunas precargadas.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from typing import Any
 
 from hif.zona import herramientas
 from hif.zona.recolectar import distancia_m
+from hif.zona import temas
 from hif.zona.temas import Zona
 
 CATEGORIAS = {  # categoría ▶ (nombre en la leyenda, color)
@@ -21,35 +22,29 @@ CATEGORIAS = {  # categoría ▶ (nombre en la leyenda, color)
     "aps": ("Atención primaria (CESFAM, CECOSF, posta)", "#00897b"),
     "clinica": ("Clínica", "#6a1b9a"),
 }
-MARGEN_M = 2000
-
 
 def _km(n: float) -> str:
     return f"{n:.1f}".replace(".", ",")
 
 
 def capas(z: Zona) -> list[dict[str, Any]]:
-    datos = herramientas._leer(z.slug, "salud.geojson") if z.slug else None
-    if not datos or not datos.get("features"):
+    todas = temas.features_grupo(z, "salud.geojson")  # la comuna y, en el Gran Santiago, toda la ciudad
+    if not todas:
         return []
+    datos = herramientas._leer(z.slug, "salud.geojson") or todas[0][1]
     fuente = datos["fuente"]
     con_punto = z.lat is not None and z.lon is not None
     puntos = []
-    for f in datos["features"]:
+    for slug, _, f in todas:
         lon, lat = f["geometry"]["coordinates"]
         cat = f["properties"]["categoria"]
         if cat in CATEGORIAS:
-            puntos.append((distancia_m(z.lat, z.lon, lat, lon) if con_punto else None, cat, f))
-    cercanos = {cat: min((x for x in puntos if x[1] == cat), key=lambda x: x[0])[2]["id"]
-                for cat in CATEGORIAS if con_punto and any(x[1] == cat for x in puntos)}
-
+            puntos.append((distancia_m(z.lat, z.lon, lat, lon) if con_punto else None, cat, f, slug))
     feats = []
-    for d, cat, f in sorted(puntos, key=lambda x: (x[0] is None, x[0] or 0)):
+    for d, cat, f, slug in sorted(puntos, key=lambda x: (x[0] is None, x[0] or 0)):
         p = f["properties"]
-        if z.radio_m and d is not None and d > z.radio_m + MARGEN_M and cercanos.get(cat) != f["id"]:
-            continue
         lugar = (f"a {_km(d / 1000)} km del lugar consultado" if d is not None
-                 else "en la comuna" if p.get("en_comuna") else f"en {p['comuna']}")
+                 else "en la comuna" if p.get("en_comuna") and slug == z.slug else f"en {p['comuna']}")
         urgencia = p.get("tipo_urgencia") if p.get("urgencia") and cat != "urgencia" else ""
         detalle = " · ".join(x for x in (p["tipo"], p.get("prestador"), urgencia, p.get("direccion"), lugar) if x)
         feats.append(herramientas._feature(

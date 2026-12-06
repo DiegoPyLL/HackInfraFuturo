@@ -127,9 +127,21 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
   transition: opacity 400ms var(--ease-out);
 }
 .en-inicio .globo-velo { opacity: 1; }
+.en-inicio.viendo-mapa .globo-velo { opacity: 0; }
+
+/* «Ver el mapa» / «Volver al chat»: en la portada, oculta el chat para explorar el globo y tocar las ciudades. */
+.alternar-mapa { position: absolute; z-index: 3; left: 50%; bottom: 28px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.alternar-mapa-boton { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px 0 14px; border-radius: 999px; border: 0; background: var(--vidrio); backdrop-filter: blur(12px); color: var(--texto); font: inherit; font-size: 14.5px; font-weight: 600; box-shadow: var(--sombra-flotante); cursor: pointer; transition: scale 150ms ease-out, background-color 150ms ease-out; }
+.alternar-mapa-boton[aria-pressed="true"] { background: var(--texto); color: var(--superficie); }
+@media (hover: hover) { .alternar-mapa-boton[aria-pressed="false"]:hover { background: var(--superficie); } }
+.alternar-mapa-boton:active { scale: .97; }
+.alternar-mapa-ayuda { margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--vidrio); backdrop-filter: blur(12px); box-shadow: var(--sombra-borde); font-size: 13px; color: var(--texto-2); animation: entrar-abajo 200ms var(--ease-out) both; }
+@keyframes entrar-abajo { from { opacity: 0; translate: 0 6px; } }
 
 /* ---------- A · portada: el problema y la persona ---------- */
-.capa-inicio { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 16px; overflow-y: auto; pointer-events: none; }
+.capa-inicio { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 16px 88px; overflow-y: auto; pointer-events: none; transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out), visibility 0s; }
+.viendo-mapa .capa-inicio { opacity: 0; translate: 0 12px; visibility: hidden; transition: opacity 150ms ease-in, translate 150ms ease-in, visibility 0s 150ms; }
+@media (prefers-reduced-motion: reduce) { .capa-inicio, .viendo-mapa .capa-inicio { translate: none; } .alternar-mapa-ayuda { animation: none; } }
 .inicio { pointer-events: auto; width: min(720px, 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .inicio-titulo { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
 .inicio-bajada { margin: -8px 0 6px; font-size: 16px; color: var(--texto-2); text-wrap: balance; }
@@ -438,9 +450,11 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 /* Capas y Comunas (#128) van juntas, arriba a la izquierda; solo uno de los dos paneles abierto a la vez. */
 .controles-globo { position: absolute; z-index: 2; top: 64px; left: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; max-width: calc(100vw - 24px); pointer-events: none; }
 .controles-globo > * { pointer-events: auto; }
-.control-capas { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 220px); }
-.control-capas-asa { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--vidrio); backdrop-filter: blur(12px); color: var(--texto); font: inherit; font-size: 13.5px; font-weight: 600; box-shadow: var(--sombra-flotante); cursor: pointer; }
-.control-capas-asa small { color: var(--texto-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.control-capas { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+/* la lista cuelga debajo de la fila de botones: no empuja al vecino ni se sale de la pantalla */
+.controles-globo .control-capas-lista { position: absolute; top: 44px; left: 0; width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 220px); box-sizing: border-box; }
+.control-capas-asa { display: inline-flex; max-width: min(260px, calc(100vw - 24px)); white-space: nowrap; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--vidrio); backdrop-filter: blur(12px); color: var(--texto); font: inherit; font-size: 13.5px; font-weight: 600; box-shadow: var(--sombra-flotante); cursor: pointer; }
+.control-capas-asa small { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--texto-2); font-weight: 500; font-variant-numeric: tabular-nums; }
 .control-capas-asa:not(:disabled):active { scale: .96; }
 @media (hover: hover) { .control-capas-asa:hover { background: var(--superficie); } }
 .control-capas-lista { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: var(--r-tarjeta); background: color-mix(in srgb, var(--superficie) 92%, transparent); backdrop-filter: blur(8px); box-shadow: var(--sombra-flotante); animation: entrar-arriba 200ms var(--ease-out) both; }
@@ -472,7 +486,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 @media (prefers-reduced-motion: reduce) { .navegacion-globo { transition: none; } .nav-brujula svg { transition: none; } }
 
 /* comunas comparadas (#128) */
-.control-comunas .control-capas-lista { width: min(380px, calc(100vw - 24px)); }
+.controles-globo .control-comunas .control-capas-lista { width: min(380px, calc(100vw - 24px)); }
 .campo-comunas { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); }
 .campo-comunas select { font: inherit; font-size: 13.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--texto); padding: 7px 10px; border-radius: var(--r-interno); border: 1px solid var(--borde); background: var(--superficie); }
 .control-comunas .segmentos { flex-wrap: wrap; }
@@ -622,7 +636,7 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
   .panel { top: auto; left: 12px; height: 52vh; flex-direction: column; align-items: flex-end; }
   .panel-contenido { width: 100%; max-height: none; flex: 1; min-height: 0; }
   .control-aire { max-width: none; right: 12px; bottom: calc(52vh + 24px); padding: 8px 10px; }
-  .control-capas { max-height: calc(48vh - 112px); }
+  .controles-globo .control-capas-lista { max-height: calc(48vh - 112px); }
   .navegacion-globo, .app-globo:has(.panel.abierto) .navegacion-globo { right: 12px; top: 112px; transform: none; }
   .nav-grupo button { width: 36px; height: 36px; }
   .control-capas-lista { background: var(--superficie); }

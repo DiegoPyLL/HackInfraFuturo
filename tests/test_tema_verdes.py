@@ -52,10 +52,19 @@ def test_cada_lente_tiene_su_capa_de_plazas_y_parques(slug):
         assert p["detalle"].endswith("m²") and p["superficie_m2"] > 0
 
 
-def test_con_radio_solo_entran_las_plazas_cercanas():
+def test_el_radio_no_corta_las_plazas_y_en_santiago_se_ve_toda_la_ciudad():
     toda = areas_verdes.capas(_zona("estacion-central"))[0]
     cerca = areas_verdes.capas(_zona("estacion-central", radio_m=800))[0]
-    assert 0 < cerca["total"] < toda["total"]
+    assert cerca["total"] == toda["total"]  # el radio es para contar, no para esconder
+    propias = len(herramientas._leer("estacion-central", areas_verdes.ARCHIVO)["features"])
+    assert toda["total"] > 10 * propias  # las de las 34 comunas, no solo las de Estación Central
+    ids = [f["properties"]["id"] for f in toda["geojson"]["features"]]
+    assert len(ids) == len(set(ids))
+    assert len(areas_verdes.capas(_zona("colina"))[0]["geojson"]["features"]) == propias_colina()
+
+
+def propias_colina() -> int:
+    return len(herramientas._leer("colina", areas_verdes.ARCHIVO)["features"])
 
 
 def test_sin_precarga_no_hay_capa(monkeypatch):
