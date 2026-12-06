@@ -76,13 +76,52 @@ def _fuentes_lente(slug: str, ids: set[str] | None = None) -> list[dict]:
     return salida
 
 
-def _calbuco() -> dict:
-    """Lente Mar (#36) con los datos reales precargados: textos de demo.json, capa del mapa y la solicitud
-    a Sernapesca de acciones.json. Si faltan los archivos, responde solo con el mapa."""
-    textos = [d["texto"] for d in (_leer_lente("calbuco", "demo.json") or [])[:2] if d.get("texto")]
-    respuesta = "\n\n".join(textos) or "En el mapa están los proyectos del SEIA y las instalaciones que fiscaliza la SMA en Calbuco."
+# Lente Mar: pregunta → entrada de demo_mar.json (scripts/demo_mar.py: 0 salmoneras, 1 fondo marino, 2 sanciones).
+# «¿Cumplen lo que prometieron?» sigue con demo.json (toda la SMA de la comuna, no solo las salmoneras).
+CUMPLEN = ("cumpl", "promet")
+TEMAS_MAR = (
+    (("sanci", "multa", "infrac", "multad"), 2),
+    (("fondo", "infa", "antibi", "antimicrob", "mortalidad", "floraci", "marea roja"), 1),
+    (("cuánt", "cuant", "crecer", "concesi", "solicitud"), 0),
+)
+SUGERENCIAS_MAR = ("¿Cuántas salmoneras hay en Calbuco y cuáles quieren crecer?",
+                   "¿Cómo está el fondo marino donde están las salmoneras de Calbuco?",
+                   "¿Alguna salmonera de Calbuco ha sido sancionada?")
+
+
+def _fuentes_mar(ids: set[str]) -> list[dict]:
+    """Fuentes de una respuesta de demo_mar.json: fuentes.json más las capas de SUBPESCA y del MMA, que la lente
+    guarda en otro formato (fuentes_acuicultura.json, fuentes_areas_protegidas.json)."""
+    salida = _fuentes_lente("calbuco", ids & {f.get("id") for f in _leer_lente("calbuco", "fuentes.json") or []})
+    capas = {c.get("capa"): c for c in _leer_lente("calbuco", "fuentes_acuicultura.json") or []}
+    if "subpesca" in ids and (c := capas.get("concesiones_acuicultura")):
+        salida.append({"titulo": "SUBPESCA · concesiones de acuicultura (geoportal IDE)", "url": c.get("servicio"),
+                       "oficial": True, "vigencia": f"leído el {c['fecha_consulta']}" if c.get("fecha_consulta") else ""})
+    areas = (_leer_lente("calbuco", "fuentes_areas_protegidas.json") or {}).get("capas") or []
+    if "mma_ide" in ids and areas:
+        salida.append({"titulo": "Ministerio del Medio Ambiente · áreas protegidas (IDE)", "url": areas[0].get("descarga"),
+                       "oficial": True, "vigencia": f"leído el {areas[0]['fecha_consulta']}" if areas[0].get("fecha_consulta") else ""})
+    return salida
+
+
+def _calbuco(q: str = "") -> dict:
+    """Lente Mar (#36) con los datos reales precargados. Si la pregunta es sobre las salmoneras, su fondo marino o sus
+    sanciones, responde con la entrada de demo_mar.json; si no, con los textos de demo.json. Más la capa del mapa y
+    la solicitud a Sernapesca de acciones.json. Si faltan los archivos, responde solo con el mapa."""
+    mar = _leer_lente("calbuco", "demo_mar.json") or []
+    cumplen = any(c in q for c in CUMPLEN)
+    tema = None if cumplen else next((i for claves, i in TEMAS_MAR if i < len(mar) and any(c in q for c in claves)), None)
+    if tema is not None:
+        respuesta = mar[tema]["texto"]
+    else:
+        entradas = _leer_lente("calbuco", "demo.json") or []
+        textos = [d["texto"] for d in (entradas[1:2] if cumplen else entradas[:2]) if d.get("texto")]
+        respuesta = "\n\n".join(textos) or "En el mapa están los proyectos del SEIA y las instalaciones que fiscaliza la SMA en Calbuco."
     respuesta += ("\n\nEn el mapa, **✔** es la ubicación oficial de la SMA y **≈** una ubicación aproximada. "
                   "Toca un pin para ver sus fiscalizaciones y sanciones.")
+    if mar:
+        otras = [s for i, s in enumerate(SUGERENCIAS_MAR[:len(mar)]) if i != tema]
+        respuesta += "\n\nTambién puedes preguntar: " + " · ".join(f"«{o}»" for o in otras)
     campos = ("titulo", "destinatario", "borrador")
     accion = next(({k: a[k] for k in campos} for a in _leer_lente("calbuco", "acciones.json") or []
                    if all(a.get(k) for k in campos)), None)
@@ -92,7 +131,7 @@ def _calbuco() -> dict:
         "costo_usd": 0.0,
         "respuesta": respuesta,
         "citas": [],
-        "fuentes": _fuentes_lente("calbuco"),
+        "fuentes": _fuentes_mar(set(mar[tema].get("fuentes", []))) if tema is not None else _fuentes_lente("calbuco"),
         "mapa": {"lente": "calbuco", "etiqueta": "Calbuco"},
     }
     if accion:
@@ -264,7 +303,7 @@ def responder(pregunta: str, perfil: str) -> dict:
     base = {"advertencias": [AVISO], "costo_usd": 0.0}
     # Primero las lentes: «¿qué van a construir en Calbuco?» no debe caer en Estación Central.
     if any(p in q for p in CLAVES_CALBUCO):
-        return _calbuco()
+        return _calbuco(q)
     if any(p in q for p in CLAVES_MEJILLONES):
         return _lente("mejillones", q)
     legal = any(p in q for p in ("construir", "edificio", "pisos", "terreno"))
