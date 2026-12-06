@@ -1,0 +1,45 @@
+{
+ "lugar": "calbuco",
+ "lente": "mar",
+ "issue_lente": 36,
+ "indice": "brillo",
+ "bandas": [
+  "B08"
+ ],
+ "proyecto": {
+  "id": null,
+  "nombre": null
+ },
+ "pendiente": [
+  "Elegir el sector de centros de cultivo (depende de #36).",
+  "Polígono: usar la concesión de SUBPESCA (capa SRMPUB_ACUICULTURA) ya precargada por #36.",
+  "Fechas con marea y viento parecidos; revisar que las balsas jaula se vean a 10 m."
+ ],
+ "advertencias": [
+  "En el mar se usa brillo del infrarrojo (B08): el agua es oscura y las balsas reflejan. El NDVI no aplica en agua; el brillo del agua cambia con oleaje, reflejo del sol y floraciones algales."
+ ],
+ "estado": "pendiente",
+ "poligono": null,
+ "origen_poligono": null,
+ "antes": {
+  "fecha": null,
+  "escena": null,
+  "nubes_pct": null,
+  "imagen": "antes.png",
+  "tif": "antes.tif"
+ },
+ "despues": {
+  "fecha": null,
+  "escena": null,
+  "nubes_pct": null,
+  "imagen": "despues.png",
+  "tif": "despues.tif"
+ },
+ "bandas_archivo": [
+  "B02",
+  "B03",
+  "B04",
+  "B08"
+ ],
+ "factor_escala": 10000
+}
