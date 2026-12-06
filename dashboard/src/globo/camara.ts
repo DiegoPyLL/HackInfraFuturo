@@ -1,6 +1,6 @@
 import {
   BoundingSphere, CameraEventType, Cartesian2, Cartesian3, HeadingPitchRange, KeyboardEventModifier, Math as CMath,
-  type Viewer,
+  Matrix4, PerspectiveFrustum, Transforms, type Viewer,
 } from "cesium";
 
 /** Más cerca de esto la cámara se mete en el suelo; más lejos, Chile ya cabe entero (#132). */
@@ -73,4 +73,43 @@ export function acercar(v: Viewer, factor: number) {
   const distancia = CMath.clamp(Cartesian3.distance(cam.positionWC, c) * factor, ZOOM_MINIMO, ZOOM_MAXIMO);
   cam.flyToBoundingSphere(new BoundingSphere(c, 0),
                           { offset: new HeadingPitchRange(cam.heading, cam.pitch, distancia), duration: duracion(0.35) });
+}
+
+/**
+ * Ancho en píxeles que el panel del reporte tapa a la derecha del globo, o 0. Solo cuenta en escritorio: en el celular
+ * el panel va abajo y deja ver el ancho completo.
+ */
+function anchoTapado(v: Viewer): number {
+  const lienzo = v.scene.canvas.getBoundingClientRect();
+  const panel = document.querySelector(".panel-contenido:not([hidden])")?.getBoundingClientRect();
+  if (!panel || panel.width === 0 || panel.left < lienzo.left + lienzo.width / 2 || panel.height < lienzo.height / 2) return 0;
+  return Math.max(0, lienzo.right - panel.left);
+}
+
+/**
+ * Vuela para que la esfera quepa en la parte del globo que se ve, a la izquierda del panel del reporte. Sin esto,
+ * la esfera se centra en todo el ancho y lo que queda a la derecha cae bajo el panel (el lugar de Colina, #146).
+ * La distancia crece en la proporción del ancho tapado, y el centro de la vista se corre a la derecha la mitad de
+ * ese ancho, para que la esfera quede al medio de lo visible.
+ */
+export function volarAEsfera(v: Viewer, esfera: BoundingSphere, heading: number, pitch: number, rango: number,
+                             segundos: number) {
+  const ancho = v.scene.canvas.clientWidth;
+  const tapado = anchoTapado(v);
+  const fraccion = ancho > 0 && tapado < ancho * 0.6 ? (ancho - tapado) / ancho : 1;
+  const distancia = rango / fraccion;
+  let centroVista = esfera.center;
+  const f = v.camera.frustum;
+  if (fraccion < 1 && f instanceof PerspectiveFrustum && f.fov) {
+    // horizontal: Cesium usa `fov` como el ángulo del lado más largo
+    const anchoMundo = 2 * distancia * Math.tan(f.fov / 2) * (ancho >= v.scene.canvas.clientHeight ? 1 : (f.aspectRatio ?? 1));
+    const corrimiento = (tapado / 2 / ancho) * anchoMundo;
+    // la derecha de la pantalla, en el plano del suelo (este y norte locales), para este rumbo
+    const derecha = new Cartesian3(Math.cos(heading) * corrimiento, -Math.sin(heading) * corrimiento, 0);
+    const enu = Transforms.eastNorthUpToFixedFrame(esfera.center);
+    centroVista = Cartesian3.add(esfera.center, Matrix4.multiplyByPointAsVector(enu, derecha, new Cartesian3()), new Cartesian3());
+  }
+  v.camera.flyToBoundingSphere(new BoundingSphere(centroVista, esfera.radius), {
+    offset: new HeadingPitchRange(heading, pitch, distancia), duration: duracion(segundos),
+  });
 }
