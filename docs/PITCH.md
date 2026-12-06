@@ -33,7 +33,7 @@ Del 5 de diciembre de 2026. Cada uno tiene su fuente en `data/lentes/`.
 - **Calbuco:** 45 concesiones de salmón y 4 solicitudes nuevas. Una multa de 8.914 UTA, que son $7.787 millones con la UTA de diciembre ($873.624, SII). El humedal Caicaén tiene 8 concesiones a menos de 2 km.
 - **Estación Central:** 181.049 habitantes. 2 proyectos en calificación en el SEIA: las autopistas Ruta 78 (US$ 915 millones) y Ruta 68 (US$ 570 millones). No hay estación SINCA en la comuna; en Parque O'Higgins, a 3,5 km, el MP10 promedia 64,8 µg/m³N (límite anual: 50) y el MP2,5, 20,7 (límite: 20).
 - **Mejillones:** 7 proyectos en calificación; el mayor es El Abra, de US$ 7.500 millones. Quedan 2 estaciones SINCA activas y solo miden óxidos de nitrógeno, bajo la norma. MP10 no se mide desde 2009 ni SO₂ desde 2008 (en la red pública).
-- **El motor:** 8 bases de datos de 7 organismos. En Mejillones, 181 proyectos tienen ubicación exacta y 469 aproximada.
+- **El motor:** 8 bases de datos de 7 organismos. En Mejillones, 179 proyectos tienen ubicación exacta y 471 aproximada.
 
 ## Si pregunta el jurado
 
