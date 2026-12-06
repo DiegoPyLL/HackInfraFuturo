@@ -311,6 +311,44 @@ def _riesgos(datos: list[Dato] | None) -> dict[str, Any]:
     return _celda("riesgos", "Áreas de riesgo del plan y relaves cercanos")
 
 
+def _aire(slug: str, comuna: str) -> dict[str, Any]:
+    """Lo que miden las estaciones SINCA de la precarga; sin precarga, «sin dato» y la solicitud para pedirlo."""
+    from hif.zona import afectacion  # afectacion lee las precargas con este módulo
+    a = afectacion.estaciones_aire(slug) if slug else None
+    if not a:
+        return _celda(
+            "aire", "Material particulado fino (MP2,5)", estandar="20 µg/m³ como promedio anual (D.S. 12/2011, MMA)",
+            nota="La red de monitoreo (SINCA) no está precargada para esta comuna.",
+            solicitud=_solicitud("SEREMI del Medio Ambiente", f"las mediciones de MP10, MP2,5 y SO2 de las estaciones "
+                                                              f"de monitoreo más cercanas a {comuna} de los últimos "
+                                                              f"tres años."))
+    en_comuna = [e for e in a["estaciones"] if e["en_comuna"]]
+    normas: dict[str, str] = {}
+    for e in a["estaciones"]:
+        for p in e["parametros"]:
+            if p["norma_anual"] and p["parametro"] not in normas:
+                normas[p["parametro"]] = f"{p['parametro']}: {_miles(p['norma_anual'])} {p['unidad']} anual ({p['decreto']})"
+    if not en_comuna:
+        cerca = min(a["estaciones"], key=lambda e: e["distancia_km"] or 1e9)
+        valor = (f"Ninguna estación SINCA en {comuna}: la más cercana ({cerca['nombre']}) está a "
+                 f"{_miles(cerca['distancia_km'] or 0)} km.")
+    else:
+        partes = [f"{len(en_comuna)} estaciones SINCA en {comuna}; hoy miden {', '.join(a['medidos_hoy']) or 'nada'}."]
+        vigentes = [(e, p) for e in en_comuna for p in e["parametros"] if p["vigente"] and p["razon_norma"] is not None]
+        if vigentes:
+            e, p = max(vigentes, key=lambda x: x[1]["razon_norma"])
+            lado = "sobre" if p["razon_norma"] >= 1 else "bajo"
+            partes.append(f"El promedio más alto de {p['parametro']} fue {_miles(p['promedio'])} {p['unidad']} en "
+                          f"{p['anio']} ({e['nombre']}), {lado} la norma anual de {_miles(p['norma_anual'])}.")
+        if a["dejaron_de_medirse"]:
+            partes.append("Se dejaron de medir: " + ", ".join(f"{d['parametro']} (último dato en {d['hasta'][:4]})"
+                                                               for d in a["dejaron_de_medirse"]) + ".")
+        valor = " ".join(partes)
+    return _celda("aire", "Estaciones de calidad del aire (SINCA)", valor, fuente=a["fuente"], url=a["url"],
+                  fecha=a["fecha"], responsable=a["responsable"], estandar="; ".join(normas.values()),
+                  nota=a["advertencia"])
+
+
 def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: float | None = None,
                 datos: list[Dato] | None = None, proyectos: dict[str, Any] | None = None) -> dict[str, Any]:
     """Tablero común de calidad de vida y escenarios. `zona`: comuna o slug de `data/lentes/`."""
@@ -321,11 +359,7 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
     fecha = precarga["generado"] if precarga else ""
     tablero: list[dict[str, Any]] = []
 
-    tablero.append(_celda(
-        "aire", "Material particulado fino (MP2,5)", estandar="20 µg/m³ como promedio anual (D.S. 12/2011, MMA)",
-        nota="La red de monitoreo (SINCA) todavía no está conectada a esta herramienta.",
-        solicitud=_solicitud("SEREMI del Medio Ambiente", f"las mediciones de MP10, MP2,5 y SO2 de las estaciones de "
-                                                          f"monitoreo más cercanas a {comuna} de los últimos tres años.")))
+    tablero.append(_aire(slug, comuna))
     tablero.append(_celda(
         "agua", "Calidad del agua y del fondo marino" if lente == "mar" else "Agua potable y cauces",
         nota="Sin fuente pública consultable por coordenadas.",

@@ -5,12 +5,14 @@
          -d '{"lugar": "Buin", "pregunta": "¿Qué van a construir cerca de mi casa?"}'
 
 `POST /api/investigar` responde un evento JSON por línea (NDJSON) a medida que avanza cada etapa, así la pantalla
-muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez, en el contrato del chatbot Chile Claro
+muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez, en el contrato del chat «Lo que viene»
 (#33). Las herramientas del agente también se pueden llamar sueltas:
 
     GET /api/herramientas/proyectos?lente=mar&lat=-41.77&lon=-73.13&radio=10000
     GET /api/herramientas/indicadores?lente=industria&zona=Mejillones
     GET /api/herramientas/fiscalizacion?proyecto=seia:891
+    GET /api/herramientas/afectacion?lente=industria&zona=Mejillones
+    GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
 
 Solo escucha en 127.0.0.1: es para uso local.
 """
@@ -28,7 +30,8 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, StreamingResponse
 from starlette.routing import Route
 
-from hif.zona import contrato, herramientas, investigar, lentes, llm, paginas, plan
+from hif import config
+from hif.zona import afectacion, contrato, herramientas, investigar, lentes, llm, paginas, plan
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -51,8 +54,17 @@ def _linea(evento: dict[str, Any]) -> bytes:
     return (json.dumps(evento, ensure_ascii=False, default=str) + "\n").encode()
 
 
+def configuracion_mapa() -> dict[str, Any]:
+    """Solo llaves de NAVEGADOR (restringidas por dominio): Google 3D si hay llave, si no Cesium ion, si no OSM."""
+    google = config.value("GOOGLE_MAPS_BROWSER_KEY")
+    ion = config.value("CESIUM_ION_TOKEN")
+    return {"proveedor": "google3d" if google else "ion" if ion else "osm",
+            "google_key": google or None, "cesium_token": ion or None}
+
+
 async def salud(_: Request) -> JSONResponse:
     return JSONResponse({"ok": True, "ia": llm.disponible(), "firecrawl": paginas.disponible(),
+                         "globo": configuracion_mapa()["proveedor"],
                          "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
                          "tipos": plan.NOMBRES, "perfiles": plan.PERFILES, "lentes": lentes.LENTES,
                          "precargas": lentes.precargas(), "estados": herramientas.ESTADOS, "ejemplos": EJEMPLOS})
@@ -126,6 +138,22 @@ async def indicadores_ruta(request: Request) -> JSONResponse:
                                                  lat=_numero(request, "lat"), lon=_numero(request, "lon")))
 
 
+async def afectacion_ruta(request: Request) -> JSONResponse:
+    lat, lon = _numero(request, "lat"), _numero(request, "lon")
+    zona = request.query_params.get("zona", "")
+    if (lat is None or lon is None) and zona and (p := lentes.precarga_para(zona)):
+        lat, lon = p["centroide"]
+    if lat is None or lon is None:
+        return JSONResponse({"error": "Falta lat y lon (o una zona precargada)."}, status_code=400)
+    r = await run_in_threadpool(afectacion.afectacion, request.query_params.get("lente", "industria"), lat, lon,
+                                int(_numero(request, "radio", 0) or 0), comuna=zona)
+    return JSONResponse(r)
+
+
+async def mapa_config(_: Request) -> JSONResponse:
+    return JSONResponse(configuracion_mapa(), headers={"Cache-Control": "no-store"})
+
+
 async def fiscalizacion_ruta(request: Request) -> JSONResponse:
     proyecto = request.query_params.get("proyecto", "").strip()
     if not proyecto:
@@ -140,6 +168,8 @@ app = Starlette(routes=[
     Route("/api/herramientas/proyectos", proyectos_ruta),
     Route("/api/herramientas/indicadores", indicadores_ruta),
     Route("/api/herramientas/fiscalizacion", fiscalizacion_ruta),
+    Route("/api/herramientas/afectacion", afectacion_ruta),
+    Route("/api/mapa/config", mapa_config),
 ])
 
 
