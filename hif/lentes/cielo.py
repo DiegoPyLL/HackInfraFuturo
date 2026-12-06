@@ -26,6 +26,7 @@ log = logging.getLogger(__name__)
 TIPO_DATO = "inferencia satelital, indicativa"
 CERTEZA = "≈"
 BASE = Path(__file__).resolve().parents[2] / "data" / "lentes"
+URL_IMAGENES = "/api/cielo"  # la API de zonas (hif/zona/api.py) sirve las miniaturas aquí
 FUENTE = {
     "organismo": "Programa Copernicus (Unión Europea / ESA), vía Earth Search de Element 84 en AWS Open Data",
     "producto": "Sentinel-2 L2A, colección 1 (sentinel-2-c1-l2a)",
@@ -172,6 +173,15 @@ def lectura(r: dict, fecha_antes: str = "", fecha_despues: str = "") -> str:
 
 # ---------- la herramienta del chat ----------
 
+def ruta_imagen(lugar: str, archivo: str, base: Path | None = None) -> Path | None:
+    """La miniatura de un sitio, solo si existe y es antes.png o despues.png (sin rutas arbitrarias)."""
+    base = base or BASE
+    if archivo not in ("antes.png", "despues.png") or not lugar.replace("-", "").isalnum():
+        return None
+    ruta = base / lugar / "cielo" / archivo
+    return ruta if ruta.is_file() else None
+
+
 def _sitios(base: Path) -> list[tuple[str, Path, dict]]:
     out = []
     for archivo in sorted(base.glob("*/cielo/sitio.json")):
@@ -249,7 +259,8 @@ def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = Tr
         if (e.get("nubes_poligono_pct") or 0) > 0:
             advertencias.append(f"La escena «{momento}» tiene {e['nubes_poligono_pct']}% del polígono con nube o "
                                 "sombra; esos píxeles no se cuentan.")
-        imagenes[momento] = {"fecha": e.get("fecha"), "imagen": (rel / png).as_posix(), "escena": e.get("id"),
+        imagenes[momento] = {"fecha": e.get("fecha"), "imagen": (rel / png).as_posix(),
+                             "url": f"{URL_IMAGENES}/{lugar}/{png}", "escena": e.get("id"),
                              "nubes_escena_pct": e.get("nubes_escena_pct"),
                              "nubes_poligono_pct": e.get("nubes_poligono_pct"), "stac": e.get("stac")}
     return salida | imagenes | {

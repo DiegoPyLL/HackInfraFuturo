@@ -128,15 +128,15 @@ def construir(salida: dict[str, Any]) -> dict[str, Any]:
         a = salida["aclaracion"]
         return {"respuesta": a["pregunta"], "aclaracion": a, "citas": [], "advertencias": [], "fuentes": [],
                 "lente": None, "mapa": None, "ficha": None, "accion": None, "acciones": [], "tablero": [],
-                "escenarios": [], "promesa_vs_historial": [], "no_sabemos": [], "costo_usd": None}
+                "escenarios": [], "promesa_vs_historial": [], "cielo": None, "no_sabemos": [], "costo_usd": None}
     if "fuera_de_alcance" in salida:
         return {"respuesta": salida["fuera_de_alcance"]["mensaje"], "citas": [], "advertencias": [], "fuentes": [],
                 "lente": None, "mapa": None, "ficha": None, "accion": None, "acciones": [], "tablero": [],
-                "escenarios": [], "promesa_vs_historial": [], "no_sabemos": [], "aclaracion": None, "costo_usd": None}
+                "escenarios": [], "promesa_vs_historial": [], "cielo": None, "no_sabemos": [], "aclaracion": None, "costo_usd": None}
     if "error" in salida:
         return {"respuesta": salida["error"]["mensaje"], "citas": [], "advertencias": [], "fuentes": [],
                 "lente": None, "mapa": None, "ficha": None, "accion": None, "acciones": [], "tablero": [],
-                "escenarios": [], "promesa_vs_historial": [], "no_sabemos": [], "aclaracion": None, "costo_usd": None}
+                "escenarios": [], "promesa_vs_historial": [], "cielo": None, "no_sabemos": [], "aclaracion": None, "costo_usd": None}
     r = salida.get("respuesta") or {"disponible": False, "motivo": ""}
     ficha = salida.get("ficha") or {}
     proyectos = salida.get("proyectos") or {}
@@ -166,6 +166,8 @@ def construir(salida: dict[str, Any]) -> dict[str, Any]:
         "proyectos": {"resumen": proyectos.get("resumen") or {}, "lista": proyectos.get("proyectos") or [],
                       "total": proyectos.get("total") or 0},
         "promesa_vs_historial": (salida.get("promesa") or {}).get("items") or [],
+        # Capa Cielo (#39): inferencia satelital, indicativa. Va aparte de la ficha y de las citas.
+        "cielo": {k: v for k, v in (salida.get("cielo") or {}).items() if k != "evento"} or None,
         "no_sabemos": _no_sabemos(r, tablero, proyectos, ficha),
         "accion": accion,
         "acciones": acciones,
