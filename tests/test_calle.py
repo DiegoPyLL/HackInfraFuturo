@@ -49,6 +49,17 @@ def test_clasificar_por_lente(texto, lente, tema, gravedad):
         assert c["motivo"]
 
 
+def test_temas_graves_ganan_si_quedan_cerca():
+    # caso real de la prueba en el navegador: 2 claves de olor contra 1 de mortandad
+    c = calle.clasificar("Aparecieron muchos salmones muertos en la playa y huele a podrido", "mar")
+    assert (c["tema"], c["gravedad"], c["otros_temas"]) == ("mortandad", "alta", ["olor"])
+    assert "muchos" in c["motivo"]
+    # si el otro tema le saca 2 o más claves, gana ese
+    assert calle.clasificar("huele a podrido, hediondo, pestilente, y un pez muerto", "mar")["tema"] == "olor"
+    # «muchos» solo sube la gravedad en una mortandad
+    assert calle.clasificar("pasan muchos camiones", "industria")["gravedad"] == "baja"
+
+
 def test_temas_por_lente():
     assert set(calle.TEMAS) == {"ciudad", "industria", "mar"}
     assert set(calle.TEMAS["ciudad"]) == {"ruido", "faena", "vereda_cerrada", "falta_agua"}

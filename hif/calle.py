@@ -94,6 +94,11 @@ MEDIA = ("semana", "meses", "mes ", "todos los dias", "cada dia", "hace tiempo",
          "no puedo", "no se puede", "de noche", "madrugada")
 # Temas que de por sí son al menos «media».
 BASE_MEDIA = {"faena", "vereda_cerrada", "falta_agua", "mortandad", "marea_roja"}
+# Temas graves: si quedan empatados o a una palabra clave del primero, ganan ellos.
+# «salmones muertos y huele a podrido» es mortandad (con olor como tema secundario), no olor.
+GRAVES = ("mortandad", "marea_roja", "falta_agua")
+# En una mortandad, la cantidad la vuelve masiva: gravedad alta.
+ALTA_EN_MORTANDAD = ("muchos", "muchas", "cientos", "montones", "harto", "hartos", "lleno", "llena")
 GRAVEDADES = ("baja", "media", "alta")
 
 
@@ -121,8 +126,16 @@ def clasificar(texto: str, lente: Lente) -> dict[str, Any]:
     temas = TEMAS[lente]
     puntajes = {tema: _hallar(t, claves) for tema, (_, claves) in temas.items()}
     hallados = sorted((k for k, v in puntajes.items() if v), key=lambda k: -len(puntajes[k]))
+    if hallados:
+        maximo = len(puntajes[hallados[0]])
+        grave = next((g for g in GRAVES if g in hallados and len(puntajes[g]) >= maximo - 1), None)
+        if grave:
+            hallados.remove(grave)
+            hallados.insert(0, grave)
     tema = hallados[0] if hallados else SIN_TEMA[0]
     alta, media = _hallar(t, ALTA), _hallar(t, MEDIA)
+    if tema == "mortandad":
+        alta += _hallar(t, ALTA_EN_MORTANDAD)
     if alta:
         gravedad, motivo_g = "alta", alta
     elif media or tema in BASE_MEDIA:
