@@ -1,14 +1,17 @@
 import type { Consulta, Evento, MapaConfig, Salud } from "./tipos";
 
+// Prefijo de la API: "/api" en desarrollo; "/globo/api" cuando el chat sirve el dashboard compilado (pnpm build:globo).
+const API = `${import.meta.env.BASE_URL}api`;
+
 export async function salud(): Promise<Salud> {
-  const r = await fetch("/api/salud");
+  const r = await fetch(`${API}/salud`);
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
   return r.json();
 }
 
 /** Qué globo usar: Google 3D, Cesium ion u OSM (solo llaves de navegador). */
 export async function mapaConfig(): Promise<MapaConfig> {
-  const r = await fetch("/api/mapa/config");
+  const r = await fetch(`${API}/mapa/config`);
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
   return r.json();
 }
@@ -19,7 +22,7 @@ export async function investigar(
   alEvento: (e: Evento) => void,
   senal?: AbortSignal,
 ): Promise<void> {
-  const r = await fetch("/api/investigar", {
+  const r = await fetch(`${API}/investigar`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(consulta),
