@@ -44,7 +44,7 @@ El equipo está inscrito en **Sociedad, Ciudades y Territorio**. Qué presentamo
 | Wallbit, Buk, CChC, SmartPlus Robotics | Solo logo | — | — |
 | CENIA | Da una charla el sábado | — | — |
 
-Las APIs que usa este repo y por qué entra o queda fuera cada sponsor están en el [README](../README.md#servicios).
+Las APIs que usa este repo y por qué entra o queda fuera cada sponsor están en el [documentación técnica](TECNICO.md#servicios).
 
 ## Horario (tentativo, no oficial)
 
@@ -58,7 +58,7 @@ Las APIs que usa este repo y por qué entra o queda fuera cada sponsor están en
 **Domingo 6**
 - 02:00 comida de madrugada
 - 08:00 desayuno
-- 10:30 **cierre de entregas**
+- 13:00 **cierre de entregas**: el formulario de la plataforma del evento cierra a las 13:00, y la ventana de la plataforma va de 13:00 a 13:45 (issue #127)
 - 13:00–15:30 evaluación en mesas, con el software corriendo
 - 15:30–16:00 deliberación
 - 16:00–17:00 premiación y demos de finalistas en el escenario
