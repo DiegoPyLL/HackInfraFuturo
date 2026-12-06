@@ -184,7 +184,9 @@ def main() -> int:
         print("No hay preguntas precalculadas en data/lentes/.")
         return 1
     puerto = a.puerto or puerto_libre()
-    registro = Path(tempfile.mkstemp(prefix="ensayo-red-", suffix=".txt")[1])
+    descriptor, ruta = tempfile.mkstemp(prefix="ensayo-red-", suffix=".txt")
+    os.close(descriptor)  # abierto, Windows no deja borrarlo al final
+    registro = Path(ruta)
     env = {**os.environ, "ENSAYO_REGISTRO_RED": str(registro), "PYTHONUNBUFFERED": "1"}
     for v in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy"):
         env.pop(v, None)
