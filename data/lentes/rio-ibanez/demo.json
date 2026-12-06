@@ -1,0 +1,492 @@
+[
+ {
+  "pregunta": "Vivo en Río Ibáñez. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Río Ibáñez tiene 2.723 habitantes (Censo 2024). En Río Ibáñez el SEIA registra 46 proyectos desde 1993: 22 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 32 instalaciones en Río Ibáñez: 11 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Gestión Integral De Residuos Sólidos Urbanos De Cerro Castillo (F-007-2019, con un programa de cumplimiento en ejecución); Gestión Integral De Residuos Sólidos Urbanos De Puerto Río Tranquilo (F-007-2019, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 20 hechos (8 graves y 12 leves); 20 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Gestión Integral De Residuos Sólidos Urbanos De Cerro Castillo (F-007-2019, grave, incumple la RCA 601/2002): «Incumplimiento de medidas para el control de líquidos percolados, del Relleno Sanitario de Puerto Río Tranquilo, lo que se constata en».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "GESTIÓN INTEGRAL DE RESIDUOS SÓLIDOS URBANOS DE CERRO CASTILLO",
+    "id_sma": "10014",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -46.130725,
+    "lon": -72.171171,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/10014",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 287-2002-XI",
+      "id_seia": "4803",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Gestión Integral de Residuos Sólidos Urbanos de Cerro Castillo",
+      "id_seia": "4803",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Río Ibáñez",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4803&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-007-2019",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "11-04-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1873",
+      "titular": "ILUSTRE MUNICIPALIDAD DE RIO IBAÑEZ",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de medidas para el control de líquidos percolados, del Relleno Sanitario de Puerto Río Tranquilo, lo que se constata en:\n- Ausencia de canaletas de intercepción de aguas lluvias en el perímetro de las trincheras;\n- Ausencia de un estanque de acumulación de líquidos percolados en las instalaciones;\n- Existencia de celdas o trincheras construidas de formas distintas a las ambientalmente evaluadas y sin un techo que impida el ingreso de las aguas lluvias",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Implementación deficiente de las medidas de higiene y de control de vectores sanitarios y olores, en el Relleno Sanitario de Puerto Río Tranquilo, lo que se constata en:\n- Existencia de plástico y fracción liviana (basura) fuera de las trincheras; y\n- Disposición de residuos en el relleno sanitario sin compactar y sin realizar cobertura diaria en las celdas en uso.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No existe una trinchera especial de fibra de vidrio para el depósito de residuos especiales en el Relleno Sanitario de Puerto Río Tranquilo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Las instalaciones para el personal, servicios higiénicos y taller de herramientas, del Relleno Sanitario de Puerto Río Tranquilo, se encuentran obstruidas con cajas y cartones, y con el baño desmantelado, imposibilitando así su correcto uso por el personal del recinto, en los términos descritos en su RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No dar cumplimiento a las normas de cierre, vigilancia y control en el Relleno Sanitario de Puerto Río Tranquilo, constatándose que el acceso no se encuentra restringido, y que al momento de la fiscalización no había personal de vigilancia en el recinto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento de medidas para el control de líquidos percolados, del Relleno Sanitario de Villa Cerro Castillo, lo que se constata en:\n- Ausencia de canaleta de intercepción de aguas lluvias en el borde rocoso al norte del predio;\n- Ausencia de un estanque de acumulación de líquidos percolados en las instalaciones; y\n- Existencia de celdas o trincheras construidas de formas distintas a las ambientalmente evaluadas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Implementación deficiente de las medidas de higiene y de control de vectores sanitarios y olores, en el Relleno Sanitario de Villa Cerro Castillo, lo que se constata en:\n- Existencia de plástico y fracción liviana (basura) fuera del perímetro del Relleno Sanitario; y\n- Disposición de residuos en el relleno sanitario sin compactar y sin realizar cobertura diaria en las celdas en uso.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No existe una trinchera especial de fibra de vidrio para el depósito de residuos especiales en el Relleno Sanitario de Villa Cerro Castillo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Encontrarse las instalaciones para el personal, servicios higiénicos y taller de herramientas, del Relleno Sanitario de Villa Cerro Castillo, sin abastecimiento de agua en el baño, imposibilitando así su correcto uso por el personal del recinto, en los términos descritos en su RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No dar cumplimiento a las normas de cierre, vigilancia y control en el Relleno Sanitario de Villa Cerro Castillo, al constatarse que el cerco perimetral del recinto se encuentra en regular estado, que permite el acceso peatonal, y que al momento de la fiscalización no había personal de vigilancia en el recinto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-04-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100028772"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memo modifica Fiscal instructor",
+       "tipo": "Otros",
+       "fecha": "2022-04-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200051150"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "GESTIÓN INTEGRAL DE RESIDUOS SÓLIDOS URBANOS DE PUERTO RÍO TRANQUILO",
+    "id_sma": "10046",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -46.606994,
+    "lon": -72.72787,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/10046",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 601-2002-XI",
+      "id_seia": "4813",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Gestión Integral de Residuos Sólidos Urbanos de Puerto Río Tranquilo",
+      "id_seia": "4813",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Río Ibáñez",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4813&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-007-2019",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "11-04-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1873",
+      "titular": "ILUSTRE MUNICIPALIDAD DE RIO IBAÑEZ",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de medidas para el control de líquidos percolados, del Relleno Sanitario de Puerto Río Tranquilo, lo que se constata en:\n- Ausencia de canaletas de intercepción de aguas lluvias en el perímetro de las trincheras;\n- Ausencia de un estanque de acumulación de líquidos percolados en las instalaciones;\n- Existencia de celdas o trincheras construidas de formas distintas a las ambientalmente evaluadas y sin un techo que impida el ingreso de las aguas lluvias",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Implementación deficiente de las medidas de higiene y de control de vectores sanitarios y olores, en el Relleno Sanitario de Puerto Río Tranquilo, lo que se constata en:\n- Existencia de plástico y fracción liviana (basura) fuera de las trincheras; y\n- Disposición de residuos en el relleno sanitario sin compactar y sin realizar cobertura diaria en las celdas en uso.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No existe una trinchera especial de fibra de vidrio para el depósito de residuos especiales en el Relleno Sanitario de Puerto Río Tranquilo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Las instalaciones para el personal, servicios higiénicos y taller de herramientas, del Relleno Sanitario de Puerto Río Tranquilo, se encuentran obstruidas con cajas y cartones, y con el baño desmantelado, imposibilitando así su correcto uso por el personal del recinto, en los términos descritos en su RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No dar cumplimiento a las normas de cierre, vigilancia y control en el Relleno Sanitario de Puerto Río Tranquilo, constatándose que el acceso no se encuentra restringido, y que al momento de la fiscalización no había personal de vigilancia en el recinto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "601/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4813"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento de medidas para el control de líquidos percolados, del Relleno Sanitario de Villa Cerro Castillo, lo que se constata en:\n- Ausencia de canaleta de intercepción de aguas lluvias en el borde rocoso al norte del predio;\n- Ausencia de un estanque de acumulación de líquidos percolados en las instalaciones; y\n- Existencia de celdas o trincheras construidas de formas distintas a las ambientalmente evaluadas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Implementación deficiente de las medidas de higiene y de control de vectores sanitarios y olores, en el Relleno Sanitario de Villa Cerro Castillo, lo que se constata en:\n- Existencia de plástico y fracción liviana (basura) fuera del perímetro del Relleno Sanitario; y\n- Disposición de residuos en el relleno sanitario sin compactar y sin realizar cobertura diaria en las celdas en uso.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No existe una trinchera especial de fibra de vidrio para el depósito de residuos especiales en el Relleno Sanitario de Villa Cerro Castillo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Encontrarse las instalaciones para el personal, servicios higiénicos y taller de herramientas, del Relleno Sanitario de Villa Cerro Castillo, sin abastecimiento de agua en el baño, imposibilitando así su correcto uso por el personal del recinto, en los términos descritos en su RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No dar cumplimiento a las normas de cierre, vigilancia y control en el Relleno Sanitario de Villa Cerro Castillo, al constatarse que el cerco perimetral del recinto se encuentra en regular estado, que permite el acceso peatonal, y que al momento de la fiscalización no había personal de vigilancia en el recinto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "287/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4803"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-04-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100028772"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memo modifica Fiscal instructor",
+       "tipo": "Otros",
+       "fecha": "2022-04-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200051150"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Río Ibáñez. La más cercana es Coyhaique, a 79.9 km. Promedio del último año con norma de referencia: MP10 62.94 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Coyhaique; MP2,5 49.59 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Coyhaique.",
+  "estaciones": [
+   {
+    "nombre": "Coyhaique",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 79.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/B03",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 62.94,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 49.59,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 102
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 693 derechos de agua concedidos en Río Ibáñez, por 289.645,2 l/s en total (superficial y corriente: 288.757,1 l/s, superficial y detenida: 719,4 l/s, superficial: 144,2 l/s, subterránea: 24,0 l/s, superficial corrientes/detenidas: 0,5 l/s). Quienes más tienen: Electro Austral Generacion S.A. (180.000,0 l/s); Exploraciones, Inversiones Y Asesorias Huturi S.A. (76.102,4 l/s); Fisco De Chile (9.801,6 l/s). Por uso: energia hidroeléctrica 84.508,4 l/s; bebida/uso domestico/saneamiento 1.556,2 l/s; riego 635,1 l/s.",
+  "agua": {
+   "derechos": 693,
+   "caudal_total_l_s": 289645.24,
+   "por_tipo_l_s": {
+    "No Consuntivo": 285434.01,
+    "Consuntivo": 4211.23
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 288757.07,
+    "Superficial y Detenida": 719.4,
+    "Superficial": 144.25,
+    "Subterranea": 24.02,
+    "Superficial Corrientes/Detenidas": 0.5
+   },
+   "por_uso_l_s": {
+    "sin informar": 202846.5,
+    "Energia Hidroeléctrica": 84508.44,
+    "Bebida/Uso Domestico/Saneamiento": 1556.19,
+    "Riego": 635.1,
+    "Otros Usos": 99.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ELECTRO AUSTRAL GENERACION S.A.",
+     "caudal_l_s": 180000.0
+    },
+    {
+     "titular": "EXPLORACIONES, INVERSIONES Y ASESORIAS HUTURI S.A.",
+     "caudal_l_s": 76102.43
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 9801.6
+    },
+    {
+     "titular": "AGRICOLA ANTARES LIMITADA",
+     "caudal_l_s": 5427.0
+    },
+    {
+     "titular": "RENTAS PUERTO TRANQUILO LTDA.",
+     "caudal_l_s": 3344.33
+    },
+    {
+     "titular": "GANADERAS LAS LAGUNAS LTDA.",
+     "caudal_l_s": 3330.82
+    },
+    {
+     "titular": "VICTOR ALEJANDRO MORALES FOITZICK",
+     "caudal_l_s": 2000.0
+    },
+    {
+     "titular": "EXPLORADORES LTDA.",
+     "caudal_l_s": 1862.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

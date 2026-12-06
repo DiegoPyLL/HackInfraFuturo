@@ -1,0 +1,154 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Tocopilla",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "103201",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.665033,
+     -22.341778
+    ]
+   },
+   "properties": {
+    "codigo": "103201",
+    "nombre": "Hospital Cruz del Norte",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Osorno",
+    "comuna": "María Elena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.19273,
+     -22.088517
+    ]
+   },
+   "properties": {
+    "codigo": "103102",
+    "nombre": "Hospital Dr. Marcos Macuada (Tocopilla)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Santa Rosa",
+    "comuna": "Tocopilla",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200913",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.664249,
+     -22.341088
+    ]
+   },
+   "properties": {
+    "codigo": "200913",
+    "nombre": "SUR María Elena",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Diego de Almagro",
+    "comuna": "María Elena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103309",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.66425,
+     -22.34109
+    ]
+   },
+   "properties": {
+    "codigo": "103309",
+    "nombre": "Centro de Salud Familiar María Elena",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego de Almagro",
+    "comuna": "María Elena",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201273",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.27598,
+     -22.71075
+    ]
+   },
+   "properties": {
+    "codigo": "201273",
+    "nombre": "Posta Rural Tomislav Oscoic",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Carolina de Michilla S/N",
+    "comuna": "Mejillones",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103216",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.204641,
+     -22.09601
+    ]
+   },
+   "properties": {
+    "codigo": "103216",
+    "nombre": "Clínica Mutual de Seguridad CChC Tocopilla",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "21 de Mayo 1201",
+    "comuna": "Tocopilla",
+    "en_comuna": true
+   }
+  }
+ ]
+}

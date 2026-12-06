@@ -1,0 +1,868 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "La Ligua",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "107106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.067794,
+     -32.428287
+    ]
+   },
+   "properties": {
+    "codigo": "107106",
+    "nombre": "Hospital Dr. Víctor Hugo Moll (Cabildo)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Aníbal Pinto",
+    "comuna": "Cabildo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107105",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23798,
+     -32.45048
+    ]
+   },
+   "properties": {
+    "codigo": "107105",
+    "nombre": "Hospital San Agustín (La Ligua)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Dr. Víctor Díaz 1020",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200991",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.416118,
+     -32.567915
+    ]
+   },
+   "properties": {
+    "codigo": "200991",
+    "nombre": "SAPU CATAPILCO",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Pueblo Catapilco S/N",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200992",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.274429,
+     -32.554423
+    ]
+   },
+   "properties": {
+    "codigo": "200992",
+    "nombre": "SAPU Dr. Johow (Zapallar)",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Pueblo Zapallar S/N",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200996",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.50905,
+     -32.23156
+    ]
+   },
+   "properties": {
+    "codigo": "200996",
+    "nombre": "SAPU LOS MOLLES",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Pueblo Los Molles",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201145",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.430647,
+     -32.645939
+    ]
+   },
+   "properties": {
+    "codigo": "201145",
+    "nombre": "SAPU Maitencillo",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Padre Enrique del Rio. Maitencillo 361",
+    "comuna": "Puchuncaví",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200994",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.455577,
+     -32.508292
+    ]
+   },
+   "properties": {
+    "codigo": "200994",
+    "nombre": "SAPU PAPUDO",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "El Maitén 19",
+    "comuna": "Papudo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200997",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.455577,
+     -32.554423
+    ]
+   },
+   "properties": {
+    "codigo": "200997",
+    "nombre": "SUR Dr. Johow (Zapallar)",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Pueblo Zapallar",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201003",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.376492,
+     -32.391736
+    ]
+   },
+   "properties": {
+    "codigo": "201003",
+    "nombre": "SUR LAS PARCELAS",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Aldea Las Parcelas",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201000",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.435528,
+     -32.508292
+    ]
+   },
+   "properties": {
+    "codigo": "201000",
+    "nombre": "SUR PAPUDO",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "El Maitén 19",
+    "comuna": "Papudo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107713",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19842,
+     -32.69424
+    ]
+   },
+   "properties": {
+    "codigo": "107713",
+    "nombre": "Centro Comunitario de Salud Familiar Ex Asentamiento El Melón",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ex Asentamiento El Melón",
+    "comuna": "Nogales",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107729",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07015,
+     -32.35738
+    ]
+   },
+   "properties": {
+    "codigo": "107729",
+    "nombre": "Centro Comunitario de Salud Familiar Pedegua",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Calle Principal",
+    "comuna": "Petorca",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27441,
+     -32.56792
+    ]
+   },
+   "properties": {
+    "codigo": "107414",
+    "nombre": "Centro de Salud Familiar Catapilco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "SAN ALFONSO 316",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107355",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.45561,
+     -32.55442
+    ]
+   },
+   "properties": {
+    "codigo": "107355",
+    "nombre": "Centro de Salud Familiar Dr. Johow Zapallar",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo Zapallar",
+    "comuna": "Zapallar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107324",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2228,
+     -32.67774
+    ]
+   },
+   "properties": {
+    "codigo": "107324",
+    "nombre": "Centro de Salud Familiar EU Rosa Sanchez G. El Melón",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Gustavo Filippi Murato 601",
+    "comuna": "Nogales",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107354",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43545,
+     -32.50746
+    ]
+   },
+   "properties": {
+    "codigo": "107354",
+    "nombre": "Centro de Salud Familiar Papudo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "El Maitén 19",
+    "comuna": "Papudo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200219",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23271,
+     -32.45079
+    ]
+   },
+   "properties": {
+    "codigo": "200219",
+    "nombre": "Centro de Salud Familiar Raúl Sánchez Bañados",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Papudo 655",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201528",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.972449,
+     -32.284304
+    ]
+   },
+   "properties": {
+    "codigo": "201528",
+    "nombre": "Posta Rural La Ñipa",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins 800",
+    "comuna": "Petorca",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107416",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.094167,
+     -32.394317
+    ]
+   },
+   "properties": {
+    "codigo": "107416",
+    "nombre": "Posta de Salud Rural Artificio (Cabildo)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Artificio",
+    "comuna": "Cabildo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "105479",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.37398,
+     -32.13317
+    ]
+   },
+   "properties": {
+    "codigo": "105479",
+    "nombre": "Posta de Salud Rural Guangualí",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Santiago Bueras",
+    "comuna": "Los Vilos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01729,
+     -32.28259
+    ]
+   },
+   "properties": {
+    "codigo": "107419",
+    "nombre": "Posta de Salud Rural Hierro Viejo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Hierro Viejo",
+    "comuna": "Petorca",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107425",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.48888,
+     -32.71085
+    ]
+   },
+   "properties": {
+    "codigo": "107425",
+    "nombre": "Posta de Salud Rural Horcón",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Horcón",
+    "comuna": "Puchuncaví",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107409",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.40412,
+     -32.33261
+    ]
+   },
+   "properties": {
+    "codigo": "107409",
+    "nombre": "Posta de Salud Rural Huaquén (La Ligua)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huaquén",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107429",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.160745,
+     -32.361894
+    ]
+   },
+   "properties": {
+    "codigo": "107429",
+    "nombre": "Posta de Salud Rural La Canela",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea La Canela",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3763,
+     -32.39165
+    ]
+   },
+   "properties": {
+    "codigo": "107408",
+    "nombre": "Posta de Salud Rural Las Parcelas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Las Parcelas",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "105511",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31295,
+     -32.1097
+    ]
+   },
+   "properties": {
+    "codigo": "105511",
+    "nombre": "Posta de Salud Rural Los Cóndores",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino Público",
+    "comuna": "Los Vilos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.50905,
+     -32.23156
+    ]
+   },
+   "properties": {
+    "codigo": "107410",
+    "nombre": "Posta de Salud Rural Los Molles",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo Los Molles",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107422",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43069,
+     -32.64595
+    ]
+   },
+   "properties": {
+    "codigo": "107422",
+    "nombre": "Posta de Salud Rural Maitencillo (Puchuncaví)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Maitencillo",
+    "comuna": "Puchuncaví",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107421",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46138,
+     -32.34469
+    ]
+   },
+   "properties": {
+    "codigo": "107421",
+    "nombre": "Posta de Salud Rural Pichicuy",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo Pichicuy",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.228573,
+     -32.429797
+    ]
+   },
+   "properties": {
+    "codigo": "107406",
+    "nombre": "Posta de Salud Rural Pueblo de Roco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pueblo de Roco",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107405",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.200729,
+     -32.440755
+    ]
+   },
+   "properties": {
+    "codigo": "107405",
+    "nombre": "Posta de Salud Rural Pueblo de Varas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pueblo de Varas",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31712,
+     -32.43546
+    ]
+   },
+   "properties": {
+    "codigo": "107412",
+    "nombre": "Posta de Salud Rural Pullally",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Pullalli",
+    "comuna": "Papudo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "105480",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4908,
+     -32.11623
+    ]
+   },
+   "properties": {
+    "codigo": "105480",
+    "nombre": "Posta de Salud Rural Quilimarí",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Amador Iglesias",
+    "comuna": "Los Vilos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.181501,
+     -32.335467
+    ]
+   },
+   "properties": {
+    "codigo": "107404",
+    "nombre": "Posta de Salud Rural Santa Marta",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Santa Marta",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "105481",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16691,
+     -32.08631
+    ]
+   },
+   "properties": {
+    "codigo": "105481",
+    "nombre": "Posta de Salud Rural Tilama",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino Público Tilama",
+    "comuna": "Los Vilos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.290246,
+     -32.320507
+    ]
+   },
+   "properties": {
+    "codigo": "107407",
+    "nombre": "Posta de Salud Rural Trapiche",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea El Trapiche",
+    "comuna": "La Ligua",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107222",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.183588,
+     -32.790085
+    ]
+   },
+   "properties": {
+    "codigo": "107222",
+    "nombre": "Clínica Los Leones",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Latorre 54",
+    "comuna": "Calera",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

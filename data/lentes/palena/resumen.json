@@ -1,0 +1,205 @@
+{
+ "lente": "palena",
+ "comuna": "Palena",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 29,
+  "por_estado": {
+   "Aprobado": 14,
+   "No Admitido a Tramitación": 10,
+   "Desistido": 4,
+   "Rechazado": 1
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 2,
+  "ubicados_≈": 27
+ },
+ "sma": {
+  "unidades": 5,
+  "sancionatorios": 0,
+  "fiscalizaciones": 0,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -43.617783,
+  -71.837085
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Vialidad",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 209.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/B05",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2017-10-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.36,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 1903,
+  "hombres": 946,
+  "mujeres": 957,
+  "viviendas": 1309,
+  "viviendas_desocupadas": 421,
+  "hogares": 868,
+  "personas_por_hogar": 2.2,
+  "mayores_de_65": 360,
+  "pct_mayores_de_65": 18.9
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 91,
+  "caudal_total_l_s": 21211.92,
+  "por_tipo_l_s": {
+   "No Consuntivo": 20845.37,
+   "Consuntivo": 366.55
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 21198.62,
+   "Subterranea": 13.3
+  },
+  "por_uso_l_s": {
+   "Energia Hidroeléctrica": 20340.65,
+   "Bebida/Uso Domestico/Saneamiento": 776.53,
+   "Riego": 57.38,
+   "sin informar": 25.92,
+   "Piscicultura": 10.0,
+   "Otros Usos": 1.44
+  },
+  "titulares_l_s": [
+   {
+    "titular": "INVERSIONES Y ASESORIAS ANDESHIDRO S.A.",
+    "caudal_l_s": 6994.17
+   },
+   {
+    "titular": "LIDIA LUGARDIZ ALVAREZ ARAVENA Y OTROS",
+    "caudal_l_s": 6095.83
+   },
+   {
+    "titular": "INVERSIONES Y PROYECTOS ESPIRITU SANTO SPA",
+    "caudal_l_s": 3266.7
+   },
+   {
+    "titular": "EMPRESA ELECTRICA DE AYSEN S.A.",
+    "caudal_l_s": 2601.2
+   },
+   {
+    "titular": "ALADINO EMILIO LARA RIADI",
+    "caudal_l_s": 500.0
+   },
+   {
+    "titular": "PATAGONIA VENTURES CHILE LIMITADA",
+    "caudal_l_s": 499.9
+   },
+   {
+    "titular": "BLANCA NIEVES TORRES CASANOVA",
+    "caudal_l_s": 490.0
+   },
+   {
+    "titular": "CLAUDIO ANDRES CAMPOS BIERWIRTH",
+    "caudal_l_s": 395.81
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 286,
+  "totales": 359,
+  "residenciales_hace_un_ano": 181,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Telsur",
+    "pct_region": 35.9,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 18.9,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 16.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 11.8,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 11.3,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ }
+}

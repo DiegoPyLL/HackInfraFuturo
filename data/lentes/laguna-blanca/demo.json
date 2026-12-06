@@ -1,0 +1,185 @@
+[
+ {
+  "pregunta": "Vivo en Laguna Blanca. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Laguna Blanca tiene 269 habitantes (Censo 2024). En Laguna Blanca el SEIA registra 23 proyectos desde 1993: 12 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 3 instalaciones en Laguna Blanca: 1 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con sanción. Multas registradas en SNIFA: 1,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Generador Eléctrico Villa Tehuelches (D-061-2019, leve, multa de 0,9 UTA, pagada): «La obtención, con fecha 09 de noviembre de 2018, de Nivel de Presión Sonora Corregido (NPC) de 55 y 53 dB(A), en horario nocturno, en condición interna con ventana cerrada; desde dos receptores sensibles, ubicados en Zona II».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "GENERADOR ELÉCTRICO VILLA TEHUELCHES",
+    "id_sma": "15850",
+    "categoria": "Energía",
+    "subcategoria": "Generador eléctrico",
+    "lat": -52.4555353,
+    "lon": -71.3372235,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15850",
+    "multa_total_uta": 1.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-061-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "18-07-2019",
+      "pdc": "No",
+      "multa_uta": 1.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1922",
+      "titular": "ILUSTRE MUNICIPALIDAD DE LAGUNA BLANCA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 09 de noviembre de 2018, de Nivel de Presión Sonora Corregido (NPC) de 55 y 53 dB(A), en horario nocturno, en condición interna con ventana cerrada; desde dos receptores sensibles, ubicados en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 0.9
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos Villa Tehuelches",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-07-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100030327"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 819 de 2020 SMA Resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-05-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800036676"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación RESOL 795",
+       "tipo": "Otros",
+       "fecha": "2022-06-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200055046"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Laguna Blanca. La más cercana es Punta Arenas, a 88.5 km. Promedio del último año con norma de referencia: MP2,5 5.42 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Punta Arenas.",
+  "estaciones": [
+   {
+    "nombre": "Punta Arenas",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 88.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/C05",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-12-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.42,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 103 derechos de agua concedidos en Laguna Blanca, por 7.740,2 l/s en total (superficial y corriente: 7.493,2 l/s, superficial: 236,5 l/s, subterránea: 10,5 l/s). Quienes más tienen: Pedro Antonio Mihovilovic Kuzmanic (2.055,0 l/s); Salmones Llanchid Limitada (2.000,0 l/s); Maria Luisa Solo De Zaldiva Clavel (742,1 l/s). Por uso: piscicultura 2.000,0 l/s; riego 417,4 l/s; bebida/uso domestico/saneamiento 407,6 l/s.",
+  "agua": {
+   "derechos": 103,
+   "caudal_total_l_s": 7740.17,
+   "por_tipo_l_s": {
+    "Consuntivo": 4994.42,
+    "No Consuntivo": 2745.75
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 7493.2,
+    "Superficial": 236.48,
+    "Subterranea": 10.49
+   },
+   "por_uso_l_s": {
+    "sin informar": 4901.34,
+    "Piscicultura": 2000.0,
+    "Riego": 417.45,
+    "Bebida/Uso Domestico/Saneamiento": 407.63,
+    "Otros Usos": 13.75
+   },
+   "titulares_l_s": [
+    {
+     "titular": "PEDRO ANTONIO MIHOVILOVIC KUZMANIC",
+     "caudal_l_s": 2055.0
+    },
+    {
+     "titular": "SALMONES LLANCHID LIMITADA",
+     "caudal_l_s": 2000.0
+    },
+    {
+     "titular": "MARIA LUISA SOLO DE ZALDIVA CLAVEL",
+     "caudal_l_s": 742.08
+    },
+    {
+     "titular": "JAIME ERCORECA NEGRON",
+     "caudal_l_s": 499.0
+    },
+    {
+     "titular": "AMERICO NICOLAS ALMARZA GALLARDO",
+     "caudal_l_s": 482.08
+    },
+    {
+     "titular": "AGRICOLA Y GANADERA MORRO CHICO LIMITADA",
+     "caudal_l_s": 433.44
+    },
+    {
+     "titular": "COOPERATIVA DE R.A A. CACIQUE MULATO LTDA.",
+     "caudal_l_s": 287.66
+    },
+    {
+     "titular": "GANADERA PENITENTE LIMITADA",
+     "caudal_l_s": 219.1
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,845 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "rio-claro",
+  "caja": [
+   -71.5154,
+   -35.4061,
+   -71.0948,
+   -35.059
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 27,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10322239,
+     -35.17951836
+    ]
+   },
+   "properties": {
+    "id": "dga:07116002",
+    "red": "DGA",
+    "cod_bna": "07116002",
+    "nombre": "Estero Potrero Grande Antes Rio Lontue (",
+    "medio": "cauce de agua superficial",
+    "comuna": "Curicó",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.17951836,
+    "lon": -71.10322239,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21033202,
+     -35.16527786
+    ]
+   },
+   "properties": {
+    "id": "dga:07117009",
+    "red": "DGA",
+    "cod_bna": "07117009",
+    "nombre": "Apr Bajo L.Romeros (B.L.Romeros-Buena Unión-3 Esq)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.16527786,
+    "lon": -71.21033202,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14654207,
+     -35.12155746
+    ]
+   },
+   "properties": {
+    "id": "dga:07117010",
+    "red": "DGA",
+    "cod_bna": "07117010",
+    "nombre": "Apr Cordillerilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-30",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.12155746,
+    "lon": -71.14654207,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20122612,
+     -35.0611131
+    ]
+   },
+   "properties": {
+    "id": "dga:07117011",
+    "red": "DGA",
+    "cod_bna": "07117011",
+    "nombre": "Apr El Maiten-San Salvador",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.0611131,
+    "lon": -71.20122612,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12283808,
+     -35.17591255
+    ]
+   },
+   "properties": {
+    "id": "dga:07117012",
+    "red": "DGA",
+    "cod_bna": "07117012",
+    "nombre": "Apr La Cuesta (Quebrada De Cordillerilla)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.17591255,
+    "lon": -71.12283808,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20456301,
+     -35.07388991
+    ]
+   },
+   "properties": {
+    "id": "dga:07117013",
+    "red": "DGA",
+    "cod_bna": "07117013",
+    "nombre": "Apr Los Castanos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.07388991,
+    "lon": -71.20456301,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21179842,
+     -35.11968955
+    ]
+   },
+   "properties": {
+    "id": "dga:07117014",
+    "red": "DGA",
+    "cod_bna": "07117014",
+    "nombre": "Apr Pichingal",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.11968955,
+    "lon": -71.21179842,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19518419,
+     -35.15146305
+    ]
+   },
+   "properties": {
+    "id": "dga:07117016",
+    "red": "DGA",
+    "cod_bna": "07117016",
+    "nombre": "Apr San Jorge De Romeral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.15146305,
+    "lon": -71.19518419,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1920428,
+     -35.22903026
+    ]
+   },
+   "properties": {
+    "id": "dga:07371001",
+    "red": "DGA",
+    "cod_bna": "07371001",
+    "nombre": "Rio Claro En Fuente De Agua (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.22903026,
+    "lon": -71.1920428,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18430025,
+     -35.24471195
+    ]
+   },
+   "properties": {
+    "id": "dga:07371003",
+    "red": "DGA",
+    "cod_bna": "07371003",
+    "nombre": "Apr El Bolsico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.24471195,
+    "lon": -71.18430025,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28469654,
+     -35.1597778
+    ]
+   },
+   "properties": {
+    "id": "dga:07372005",
+    "red": "DGA",
+    "cod_bna": "07372005",
+    "nombre": "Apr El Porvenir",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-15",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.1597778,
+    "lon": -71.28469654,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3637353,
+     -35.14361196
+    ]
+   },
+   "properties": {
+    "id": "dga:07372006",
+    "red": "DGA",
+    "cod_bna": "07372006",
+    "nombre": "Apr Itahue-Puente Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.14361196,
+    "lon": -71.3637353,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44236613,
+     -35.21945839
+    ]
+   },
+   "properties": {
+    "id": "dga:07372007",
+    "red": "DGA",
+    "cod_bna": "07372007",
+    "nombre": "Apr Los Maquis",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.21945839,
+    "lon": -71.44236613,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28469654,
+     -35.1597778
+    ]
+   },
+   "properties": {
+    "id": "dga:07372008",
+    "red": "DGA",
+    "cod_bna": "07372008",
+    "nombre": "Apr Porvenir",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.1597778,
+    "lon": -71.28469654,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.275371,
+     -35.27483695
+    ]
+   },
+   "properties": {
+    "id": "dga:07373006",
+    "red": "DGA",
+    "cod_bna": "07373006",
+    "nombre": "Apr Cumpeo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.27483695,
+    "lon": -71.275371,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.30762604,
+     -35.21833509
+    ]
+   },
+   "properties": {
+    "id": "dga:07373007",
+    "red": "DGA",
+    "cod_bna": "07373007",
+    "nombre": "Apr El Aromo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.21833509,
+    "lon": -71.30762604,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22603307,
+     -35.28879961
+    ]
+   },
+   "properties": {
+    "id": "dga:07373008",
+    "red": "DGA",
+    "cod_bna": "07373008",
+    "nombre": "Apr El Cerrillo-Casas Viejas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.28879961,
+    "lon": -71.22603307,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43596423,
+     -35.29111609
+    ]
+   },
+   "properties": {
+    "id": "dga:07373009",
+    "red": "DGA",
+    "cod_bna": "07373009",
+    "nombre": "Apr El Milagro-Santa Victoria",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Rafael",
+    "vigente": true,
+    "desde": "2017-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.29111609,
+    "lon": -71.43596423,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33873321,
+     -35.31612232
+    ]
+   },
+   "properties": {
+    "id": "dga:07373010",
+    "red": "DGA",
+    "cod_bna": "07373010",
+    "nombre": "Apr La Chispa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.31612232,
+    "lon": -71.33873321,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46374006,
+     -35.37528632
+    ]
+   },
+   "properties": {
+    "id": "dga:07373011",
+    "red": "DGA",
+    "cod_bna": "07373011",
+    "nombre": "Apr Lo Patricio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2018-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.37528632,
+    "lon": -71.46374006,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.34540759,
+     -35.22001555
+    ]
+   },
+   "properties": {
+    "id": "dga:07373013",
+    "red": "DGA",
+    "cod_bna": "07373013",
+    "nombre": "Apr Los Robles-Escudo De Chile",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.22001555,
+    "lon": -71.34540759,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43431088,
+     -35.33389499
+    ]
+   },
+   "properties": {
+    "id": "dga:07373014",
+    "red": "DGA",
+    "cod_bna": "07373014",
+    "nombre": "Apr Pangue Arriba-Pangue Abajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Rafael",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.33389499,
+    "lon": -71.43431088,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.38763128,
+     -35.38863279
+    ]
+   },
+   "properties": {
+    "id": "dga:07373015",
+    "red": "DGA",
+    "cod_bna": "07373015",
+    "nombre": "Apr Queseria",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.38863279,
+    "lon": -71.38763128,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25180004,
+     -35.2064056
+    ]
+   },
+   "properties": {
+    "id": "dga:07373016",
+    "red": "DGA",
+    "cod_bna": "07373016",
+    "nombre": "Apr San Gerardo-Odessa-Penaflor",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.2064056,
+    "lon": -71.25180004,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24389486,
+     -35.23922198
+    ]
+   },
+   "properties": {
+    "id": "dga:07373017",
+    "red": "DGA",
+    "cod_bna": "07373017",
+    "nombre": "Apr Santa Rosa-Rio Claro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.23922198,
+    "lon": -71.24389486,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26513682,
+     -35.24167475
+    ]
+   },
+   "properties": {
+    "id": "dga:07374007",
+    "red": "DGA",
+    "cod_bna": "07374007",
+    "nombre": "Apr Los Montes (Rio Claro)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.24167475,
+    "lon": -71.26513682,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44985748,
+     -35.39806802
+    ]
+   },
+   "properties": {
+    "id": "dga:07376011",
+    "red": "DGA",
+    "cod_bna": "07376011",
+    "nombre": "Apr Santa Margarita-Los Gomeros-La Batalla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.39806802,
+    "lon": -71.44985748,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

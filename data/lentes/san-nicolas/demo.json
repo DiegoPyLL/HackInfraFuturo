@@ -1,0 +1,176 @@
+[
+ {
+  "pregunta": "Vivo en San Nicolás. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "San Nicolás tiene 15.099 habitantes (Censo 2024). En San Nicolás el SEIA registra 110 proyectos desde 1993: 38 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 0. Lo que viene (en calificación): Parque Eólico El Sauzal (Eolica CQN Uno SpA, EIA, US$ 500 millones); Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 30 millones); Regularización Tranque Fundo Panguilemu, Sector Panguilemu, Comuna de San Nicolás (Fundación Emmanuel, DIA, inversión no informada).",
+  "en_calificacion": [
+   {
+    "id": "2164734914",
+    "nombre": "Parque Eólico El Sauzal",
+    "titular": "Eolica CQN Uno SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 500.0,
+    "fecha_presentacion": "07/04/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2164734914&modo=ficha"
+   },
+   {
+    "id": "2162859212",
+    "nombre": "Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 29.8784,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162859212&modo=ficha"
+   },
+   {
+    "id": "2168853822",
+    "nombre": "Regularización Tranque Fundo Panguilemu, Sector Panguilemu, Comuna de San Nicolás",
+    "titular": "Fundación Emmanuel",
+    "presentacion": "DIA",
+    "inversion_mmusd": 0.108,
+    "fecha_presentacion": "26/06/2026",
+    "tipologia_descripcion": "Presas cuyo muro tenga una altura superior a cinco metros (5 m) y embalses con una capacidad superior a cincuenta mil metros cúbicos (50.000 m3)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168853822&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 18 instalaciones en San Nicolás: 3 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en San Nicolás. La más cercana es INIA, Chillán, a 14.9 km. Promedio del último año con norma de referencia: MP10 21.58 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en INIA, Chillán; MP2,5 17.36 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en INIA, Chillán. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "INIA, Chillán",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 14.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/810",
+    "parametros": [
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-07",
+      "hasta": "2009-08-27",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.22,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-09-13",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.36,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 19
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 403 derechos de agua concedidos en San Nicolás, por 27.070,0 l/s en total (subterránea: 24.958,5 l/s, superficial y corriente: 2.104,9 l/s, superficial y detenida: 6,6 l/s, superficial corrientes/detenidas: 0,1 l/s, superficial: 0,0 l/s). Quienes más tienen: Comite De Agua Potable Rural Puyamavida (19.908,0 l/s); Fisco, Direccion De Obras Hidraulicas (924,9 l/s); Agricola Cruz Del Sur Limitada (494,0 l/s). Por uso: riego 4.702,8 l/s; bebida/uso domestico/saneamiento 640,1 l/s.",
+  "agua": {
+   "derechos": 403,
+   "caudal_total_l_s": 27070.05,
+   "por_tipo_l_s": {
+    "Consuntivo": 27010.05,
+    "No Consuntivo": 60.0
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 24958.48,
+    "Superficial y Corriente": 2104.87,
+    "Superficial y Detenida": 6.6,
+    "Superficial Corrientes/Detenidas": 0.1,
+    "Superficial": 0
+   },
+   "por_uso_l_s": {
+    "Otros Usos": 19921.45,
+    "Riego": 4702.78,
+    "sin informar": 1805.71,
+    "Bebida/Uso Domestico/Saneamiento": 640.11
+   },
+   "titulares_l_s": [
+    {
+     "titular": "COMITE DE AGUA POTABLE RURAL PUYAMAVIDA",
+     "caudal_l_s": 19908.0
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 924.87
+    },
+    {
+     "titular": "AGRICOLA CRUZ DEL SUR LIMITADA",
+     "caudal_l_s": 494.0
+    },
+    {
+     "titular": "AGRICOLA Y FORESTAL SIETE LAGOS SPA",
+     "caudal_l_s": 426.0
+    },
+    {
+     "titular": "AGRICOLA FRESNO SPA",
+     "caudal_l_s": 405.0
+    },
+    {
+     "titular": "EDELMIRA DEL C.   HURTADO SAN MARTIN",
+     "caudal_l_s": 400.0
+    },
+    {
+     "titular": "AGRICOLA ALBA SPA",
+     "caudal_l_s": 393.6
+    },
+    {
+     "titular": "RAMON HERNAN DAZA HURTADO",
+     "caudal_l_s": 360.0
+    }
+   ],
+   "sin_caudal_convertible": 2,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

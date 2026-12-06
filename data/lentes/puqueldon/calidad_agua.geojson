@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "puqueldon",
+  "caja": [
+   -73.8387,
+   -42.7935,
+   -73.461,
+   -42.4765
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.80387502,
+     -42.55589629
+    ]
+   },
+   "properties": {
+    "id": "dga:10901005",
+    "red": "DGA",
+    "cod_bna": "10901005",
+    "nombre": "Apr Rauco Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chonchi",
+    "vigente": true,
+    "desde": "2020-09-02",
+    "hasta": "",
+    "subcuenca": "Isla Chiloe",
+    "actualizado": "2022-07-01",
+    "lat": -42.55589629,
+    "lon": -73.80387502,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.81945813,
+     -42.79296418
+    ]
+   },
+   "properties": {
+    "id": "dga:10902003",
+    "red": "DGA",
+    "cod_bna": "10902003",
+    "nombre": "Lago Natri-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chonchi",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Isla Chiloe",
+    "actualizado": "2022-07-01",
+    "lat": -42.79296418,
+    "lon": -73.81945813,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.73088499,
+     -42.71498533
+    ]
+   },
+   "properties": {
+    "id": "dga:10906006",
+    "red": "DGA",
+    "cod_bna": "10906006",
+    "nombre": "Lago Tarahuin-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chonchi",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Isla Chiloe",
+    "actualizado": "2022-07-01",
+    "lat": -42.71498533,
+    "lon": -73.73088499,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.79470922,
+     -42.68955918
+    ]
+   },
+   "properties": {
+    "id": "dga:10906008",
+    "red": "DGA",
+    "cod_bna": "10906008",
+    "nombre": "Apr Tara",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chonchi",
+    "vigente": true,
+    "desde": "2020-09-04",
+    "hasta": "",
+    "subcuenca": "Isla Chiloe",
+    "actualizado": "2022-07-01",
+    "lat": -42.68955918,
+    "lon": -73.79470922,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.66786591,
+     -42.60032393
+    ]
+   },
+   "properties": {
+    "id": "dga:10921000",
+    "red": "DGA",
+    "cod_bna": "10921000",
+    "nombre": "Apr Puqueldon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puqueldón",
+    "vigente": true,
+    "desde": "2020-09-04",
+    "hasta": "",
+    "subcuenca": "Islas entre Punta Chillidque y Punta Ahoni",
+    "actualizado": "2022-07-01",
+    "lat": -42.60032393,
+    "lon": -73.66786591,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

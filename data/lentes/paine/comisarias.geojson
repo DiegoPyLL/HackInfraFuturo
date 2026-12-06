@@ -1,0 +1,453 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Paine",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.741648,
+     -33.807869
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Paine",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.774752,
+     -33.729496
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Maipo",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Buin",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.032945,
+     -33.697542
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Melipilla",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "El Monte",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.735334,
+     -33.893774
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Paine",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.90273,
+     -33.74985
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Isla De Maipo",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Isla de Maipo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.979044,
+     -33.678924
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia El Monte",
+    "tipo_unidad": "Tenencia",
+    "comuna": "El Monte",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74482,
+     -33.728171
+    ]
+   },
+   "properties": {
+    "nombre": "15a. Comisaría Buin",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Buin",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.938787,
+     -33.670651
+    ]
+   },
+   "properties": {
+    "nombre": "23a. Comisaría Talagante",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Talagante",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.763587,
+     -33.854986
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Champa",
+    "tipo_unidad": "Retén",
+    "comuna": "Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.053481,
+     -33.688836
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Paico",
+    "tipo_unidad": "Retén",
+    "comuna": "El Monte",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.641839,
+     -33.832443
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Huelquen",
+    "tipo_unidad": "Retén",
+    "comuna": "Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.865866,
+     -33.747324
+    ]
+   },
+   "properties": {
+    "nombre": "Retén La Islita",
+    "tipo_unidad": "Retén",
+    "comuna": "Isla de Maipo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.735632,
+     -33.75982
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Linderos",
+    "tipo_unidad": "Retén",
+    "comuna": "Buin",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.884854,
+     -33.877285
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pintue",
+    "tipo_unidad": "Retén",
+    "comuna": "Paine",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.791541,
+     -33.782424
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Viluco",
+    "tipo_unidad": "Retén",
+    "comuna": "Buin",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.684044,
+     -33.732002
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Alto Jahuel",
+    "tipo_unidad": "Retén",
+    "comuna": "Buin",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.707906,
+     -33.983752
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Francisco De Mostazal",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Mostazal",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.668214,
+     -34.039134
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Codegua",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Codegua",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.723299,
+     -34.069323
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Graneros",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Graneros",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73757,
+     -33.72829
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Buin",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Av. Bajos de Matte2, Buin",
+    "unidades": [
+     "Brigada de Investigación Criminal Buin"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92739,
+     -33.66375
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Talagante",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Av. Bernardo O'Higgins 451, Talagante",
+    "unidades": [
+     "Brigada de Investigación Criminal Talagante"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

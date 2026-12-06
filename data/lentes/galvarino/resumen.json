@@ -1,0 +1,216 @@
+{
+ "lente": "galvarino",
+ "comuna": "Galvarino",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 25,
+  "por_estado": {
+   "No Admitido a Tramitación": 13,
+   "Desistido": 6,
+   "Aprobado": 3,
+   "Rechazado": 3
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 0,
+  "ubicados_≈": 25
+ },
+ "sma": {
+  "unidades": 2,
+  "sancionatorios": 0,
+  "fiscalizaciones": 0,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -38.437877,
+  -72.819027
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Ñielol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 38.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/905",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2017-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.99,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2017-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.67,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 12710,
+  "hombres": 6360,
+  "mujeres": 6350,
+  "viviendas": 5476,
+  "viviendas_desocupadas": 702,
+  "hogares": 4515,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 2054,
+  "pct_mayores_de_65": 16.2
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 380,
+  "caudal_total_l_s": 11123.26,
+  "por_tipo_l_s": {
+   "Consuntivo": 8373.26,
+   "No Consuntivo": 2750.0
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 10880.46,
+   "Superficial": 203.43,
+   "Subterranea": 39.37
+  },
+  "por_uso_l_s": {
+   "sin informar": 10328.64,
+   "Riego": 480.38,
+   "Otros Usos": 284.06,
+   "Bebida/Uso Domestico/Saneamiento": 30.18
+  },
+  "titulares_l_s": [
+   {
+    "titular": "BOSQUES CAUTIN S.A",
+    "caudal_l_s": 3666.67
+   },
+   {
+    "titular": "EMPRESA FORMACION PARA EL DESARROLLO INTEGRAL LTDA",
+    "caudal_l_s": 1755.0
+   },
+   {
+    "titular": "FORMACION PARA EL DESARROLLO INTEGRAL LTDA.",
+    "caudal_l_s": 438.81
+   },
+   {
+    "titular": "AGRICOLA, GANADERA Y FORESTAL CERRO PARTIDO LTDA.-",
+    "caudal_l_s": 400.0
+   },
+   {
+    "titular": "NINETTE NANNY NAULIN ZAMPONI",
+    "caudal_l_s": 309.0
+   },
+   {
+    "titular": "SOC. AGRICOLA Y FORESTAL SAN CRISTOBAL LTDA.",
+    "caudal_l_s": 300.0
+   },
+   {
+    "titular": "PETER DRECKMANN VON MARKLOWSKI",
+    "caudal_l_s": 250.0
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA HILOHUE",
+    "caudal_l_s": 240.99
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 3947,
+  "totales": 4053,
+  "residenciales_hace_un_ano": 3587,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 32.5,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 23.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 16.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 14.4,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 7.9,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Nancagua",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.040675,
+     -34.70542
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Chimbarongo",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Chimbarongo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.272987,
+     -34.728519
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Chepica",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Chépica",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.206373,
+     -34.649918
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Nancagua",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Nancagua",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.119819,
+     -34.635906
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Placilla Colchagua",
+    "tipo_unidad": "Retén",
+    "comuna": "Placilla",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.365071,
+     -34.640928
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Santa Cruz",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Santa Cruz",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.375852,
+     -34.522688
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Huique",
+    "tipo_unidad": "Retén",
+    "comuna": "Palmilla",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.020114,
+     -34.82253
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Morza",
+    "tipo_unidad": "Retén",
+    "comuna": "Teno",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36805,
+     -34.64006
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Santa Cruz",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Calle 21 Mayo 566, Santa Cruz",
+    "unidades": [
+     "Brigada de Investigación Criminal Santa Cruz"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

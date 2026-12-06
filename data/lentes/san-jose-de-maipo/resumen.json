@@ -1,0 +1,368 @@
+{
+ "lente": "san-jose-de-maipo",
+ "comuna": "San José de Maipo",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 154,
+  "por_estado": {
+   "Aprobado": 58,
+   "No Admitido a Tramitación": 48,
+   "Desistido": 29,
+   "No calificado": 7,
+   "Rechazado": 6,
+   "Caducado": 4,
+   "En Calificación": 2
+  },
+  "en_calificacion": 2,
+  "ubicados_✔": 7,
+  "ubicados_≈": 147
+ },
+ "sma": {
+  "unidades": 38,
+  "sancionatorios": 1,
+  "fiscalizaciones": 81,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [
+  {
+   "unidad": "CENTRAL HIDROELECTRICA GUAYACAN - SAN JOSE DE MAIPO",
+   "id_sma": "3905",
+   "categoria": "Energía",
+   "subcategoria": "Central hidroeléctrica de pasada",
+   "lat": -33.626673,
+   "lon": -70.354519,
+   "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3905",
+   "multa_total_uta": 0,
+   "fiscalizaciones": 2,
+   "rca": [
+    {
+     "descripcion": "RCA 187-2009-XIII",
+     "id_seia": "2733527",
+     "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2733527"
+    }
+   ],
+   "proyectos_seia": [
+    {
+     "nombre": "CENTRAL HIDROELÉCTRICA GUAYACÁN",
+     "id_seia": "2733527",
+     "estado": "Aprobado",
+     "titular": "ENERGIA COYANCO S.A.",
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2733527&modo=ficha"
+    }
+   ],
+   "sancionatorios": [
+    {
+     "expediente": "D-226-2021",
+     "tipo": "Denuncia",
+     "estado": "Programa de Cumplimiento en ejecución",
+     "inicio": "08-10-2021",
+     "pdc": "Sí",
+     "multa_uta": null,
+     "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2728",
+     "titular": "ENERGIA COYANCO S.A.",
+     "estado_snifa": "Programa de Cumplimiento en ejecución",
+     "hechos": [
+      {
+       "hecho": "Incumplimiento de las acciones exigidas respecto de los impactos ocasionados sobre el lecho del río Maipo y de las medidas para asegurar la mantención del caudal ecológico ambiental, por cuanto: (i) El programa de monitoreo no está basado en perfiles batimétricos tomados en los puntos de control, previamente definidos por la Dirección de Obras Hidráulicas; y (ii) El método de monitoreo del caudal del río no cuenta con la aprobación previa de la DGA ni mide directamente el caudal en el canal y bocatoma, mediante sistema de telecomando automático, sino que éste se determina mediante una fórmula que considera el caudal turbinable, en base a los valores que entregan 2 estaciones fluviométricas de la DGA, ubicadas aguas abajo.",
+       "instrumentos": [
+        {
+         "sigla": "RCA",
+         "numero": "187/2009",
+         "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2733527"
+        }
+       ],
+       "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+       "clasificacion": "grave"
+      }
+     ],
+     "gravedad_max": "grave",
+     "formulacion_cargos": {
+      "nombre": "Formulación de Cargos",
+      "tipo": "Formulación de Cargos",
+      "fecha": "2021-10-08",
+      "link": "https://snifa.sma.gob.cl/General/Descargar/2060100047092"
+     },
+     "resolucion": null,
+     "ultimo_documento": {
+      "nombre": "Notificación Aprobación PDC",
+      "tipo": "Notificación de Aprobación de PDC",
+      "fecha": "2026-03-10",
+      "link": "https://snifa.sma.gob.cl/General/Descargar/2064000098979"
+     },
+     "estado_pago": "",
+     "snifa_leido": "2026-12-06"
+    }
+   ]
+  }
+ ],
+ "centroide": [
+  -33.63826895,
+  -70.22036650000001
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Puente Alto",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 35.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D27",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2022-03-28",
+      "ultimo_anio": "2022",
+      "promedio_ultimo_anio": 2.15,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.2,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.88,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.66,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.62,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.09,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 61.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 9
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.95,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 13
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 17441,
+  "hombres": 8674,
+  "mujeres": 8767,
+  "viviendas": 8027,
+  "viviendas_desocupadas": 1251,
+  "hogares": 6368,
+  "personas_por_hogar": 2.7,
+  "mayores_de_65": 2761,
+  "pct_mayores_de_65": 15.8
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 405,
+  "caudal_total_l_s": 75500620.37,
+  "por_tipo_l_s": {
+   "No Consuntivo": 75447145.38,
+   "Consuntivo": 53475.0
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 75467003.2,
+   "Superficial": 29039.97,
+   "Superficial y Detenida": 4030.0,
+   "Subterranea": 547.2
+  },
+  "por_uso_l_s": {
+   "Energia Hidroeléctrica": 44839033.25,
+   "sin informar": 30449467.85,
+   "Uso Industrial": 113100.0,
+   "Bebida/Uso Domestico/Saneamiento": 58265.28,
+   "Otros Usos": 38134.72,
+   "Riego": 2606.27,
+   "Uso Medicinal": 13.0
+  },
+  "titulares_l_s": [
+   {
+    "titular": "EXPLOENERGIAS LTDA.",
+    "caudal_l_s": 36513424.95
+   },
+   {
+    "titular": "AUGUSTO PEDRO GUILLON CUEVAS",
+    "caudal_l_s": 26682660.22
+   },
+   {
+    "titular": "RP EL ARROYO ENERGIAS RENOVABLES S.A.",
+    "caudal_l_s": 8052778.35
+   },
+   {
+    "titular": "EOLICA MONTE REDONDO S.A.",
+    "caudal_l_s": 3588461.8
+   },
+   {
+    "titular": "FISCO DE CHILE",
+    "caudal_l_s": 200833.3
+   },
+   {
+    "titular": "ALTO MAIPO SPA",
+    "caudal_l_s": 85041.7
+   },
+   {
+    "titular": "AES GENER S.A.",
+    "caudal_l_s": 50202.15
+   },
+   {
+    "titular": "ENERGIA COYANCO S.A.",
+    "caudal_l_s": 42698.9
+   }
+  ],
+  "sin_caudal_convertible": 30,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 48338,
+  "totales": 50017,
+  "residenciales_hace_un_ano": 47393,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Movistar",
+    "pct_region": 25.3,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 24.7,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 17.2,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)",
+     "WiMAX"
+    ]
+   },
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 15.4,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "WOM",
+    "pct_region": 9.5,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "GTD Manquehue",
+    "pct_region": 4.4,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 1,
+  "hechos": 1,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 1,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 1,
+  "leido": "2026-12-06"
+ }
+}

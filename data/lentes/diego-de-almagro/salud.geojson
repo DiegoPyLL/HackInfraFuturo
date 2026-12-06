@@ -1,0 +1,131 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Diego de Almagro",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "104102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.05233,
+     -26.39246
+    ]
+   },
+   "properties": {
+    "codigo": "104102",
+    "nombre": "Hospital Dr. Florencio Vargas (Diego de Almagro)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Juan Martínez 2200",
+    "comuna": "Diego de Almagro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200950",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.622205,
+     -26.253258
+    ]
+   },
+   "properties": {
+    "codigo": "200950",
+    "nombre": "SUR Diego de Almagro",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Cobresal 2508",
+    "comuna": "Diego de Almagro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.62221,
+     -26.25326
+    ]
+   },
+   "properties": {
+    "codigo": "104311",
+    "nombre": "Centro de Salud Familiar El Salvador",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cobresal 2508",
+    "comuna": "Diego de Almagro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.905133,
+     -26.752451
+    ]
+   },
+   "properties": {
+    "codigo": "104402",
+    "nombre": "Posta de Salud Rural Inca de Oro",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Francisco San Román",
+    "comuna": "Diego de Almagro",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "104200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.631229,
+     -26.244865
+    ]
+   },
+   "properties": {
+    "codigo": "104200",
+    "nombre": "Clínica San Lorenzo",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales",
+    "comuna": "Diego de Almagro",
+    "en_comuna": true
+   }
+  }
+ ]
+}

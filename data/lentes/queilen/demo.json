@@ -1,0 +1,297 @@
+[
+ {
+  "pregunta": "Vivo en Queilén. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Queilén tiene 5.690 habitantes (Censo 2024). En Queilén el SEIA registra 145 proyectos desde 1993: 107 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 92 instalaciones en Queilén: 188 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Aserradero Santiago Gueicha (D-097-2026, en curso); Riles Productos Marinos De Exportacion Ltda. (D-290-2025, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 4 hechos (4 leves). Los casos más graves:\n• Aserradero Santiago Gueicha (D-097-2026, leve): «La obtención, con fecha 14 de noviembre de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 62 dB(A), medición efectuada en horario diurno, en condición externa, y en un receptor sensible ubicado en Zona Rural».\n• Riles Productos Marinos De Exportacion Ltda. (D-290-2025, leve): «NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO: El establecimiento industrial no reportó los monitoreos de autocontrol de su Resolución de Programa de Monitoreo DIRECTEMAR N°777/2009, durante mayo de 2024, conforme se detalla en la Tabla N°1.1 del Anexo I de la Formulación de Cargos».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ASERRADERO SANTIAGO GUEICHA",
+    "id_sma": "23664",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -42.788788,
+    "lon": -73.597691,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23664",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-097-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "12-06-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4528",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 14 de noviembre de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 62 dB(A), medición efectuada en horario diurno, en condición externa, y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-06-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100095076"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Descargos",
+       "tipo": "Descargos",
+       "fecha": "2026-07-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060500096312"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RILES PRODUCTOS MARINOS DE EXPORTACION LTDA.",
+    "id_sma": "9466",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Elaboración y procesado de recursos hidrobiológicos",
+    "lat": -42.88359982,
+    "lon": -73.48032335,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9466",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 9,
+    "rca": [
+     {
+      "descripcion": "RCA 462-1999-X",
+      "id_seia": "790",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=790"
+     },
+     {
+      "descripcion": "RCA 663-2014-X",
+      "id_seia": "2128530490",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128530490"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta Tratamiento Residuos Líquidos Industriales Empresa de Productos Marinos de Exportación Ltda.",
+      "id_seia": "790",
+      "estado": "Aprobado",
+      "titular": "SOCIEDAD EFRAÍN ANDRADE E HIJOS LIMITADA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=790&modo=ficha"
+     },
+     {
+      "nombre": "\"Emisario Submarino para la Descarga de Riles de la Planta Campomar SpA., Queilen, X región\"",
+      "id_seia": "2128530490",
+      "estado": "Aprobado",
+      "titular": "SOCIEDAD EFRAÍN ANDRADE E HIJOS LIMITADA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128530490&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-290-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "04-11-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4339",
+      "titular": "CAMPOMAR SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO: El establecimiento industrial no reportó los monitoreos de autocontrol de su Resolución de Programa de Monitoreo DIRECTEMAR N°777/2009, durante mayo de 2024, conforme se detalla en la Tabla N°1.1 del Anexo I de la Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó el parámetro Índice Fenol, según su RPM N°777/2009, durante los meses de abril y junio del año 2024, según se detalla en la Tabla N° 1.2 del Anexo 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LÍMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO: El establecimiento industrial excedió el límite de volumen de descarga comprometido en su evaluación ambiental, abril del año 2024, según se detalla en la Tabla N° 1.3 del Anexo I de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-11-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100088411"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Programa de Cumplimiento Refundido",
+       "tipo": "PDC Refundido",
+       "fecha": "2026-06-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300095188"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Queilén. La más cercana es Mirasol, a 163.2 km. Promedio del último año con norma de referencia: MP2,5 19.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Mirasol.",
+  "estaciones": [
+   {
+    "nombre": "Mirasol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 163.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A07",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2015-05-07",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 38.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 29
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 184 derechos de agua concedidos en Queilén, por 2.249,0 l/s en total (superficial y corriente: 2.204,6 l/s, subterránea: 39,2 l/s, superficial y detenida: 5,2 l/s). Quienes más tienen: Robinson Arturo Gomez Diaz (900,0 l/s); Puduhue Spa (453,3 l/s); Smolt Chile Sociedad Anonima (304,9 l/s). Por uso: bebida/uso domestico/saneamiento 1.325,4 l/s; riego 471,1 l/s; piscicultura 362,6 l/s.",
+  "agua": {
+   "derechos": 184,
+   "caudal_total_l_s": 2249.02,
+   "por_tipo_l_s": {
+    "No Consuntivo": 1298.73,
+    "Consuntivo": 950.28
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 2204.64,
+    "Subterranea": 39.23,
+    "Superficial y Detenida": 5.15
+   },
+   "por_uso_l_s": {
+    "Bebida/Uso Domestico/Saneamiento": 1325.37,
+    "Riego": 471.13,
+    "Piscicultura": 362.57,
+    "Otros Usos": 80.0,
+    "sin informar": 5.2,
+    "SilvoAgropecuario": 4.75
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ROBINSON ARTURO GOMEZ DIAZ",
+     "caudal_l_s": 900.0
+    },
+    {
+     "titular": "PUDUHUE SPA",
+     "caudal_l_s": 453.33
+    },
+    {
+     "titular": "SMOLT CHILE SOCIEDAD ANONIMA",
+     "caudal_l_s": 304.9
+    },
+    {
+     "titular": "SOFIA ESTER TAVIE MILLAN Y OTROS",
+     "caudal_l_s": 98.0
+    },
+    {
+     "titular": "SMOLT CHILE LIMITADA",
+     "caudal_l_s": 93.83
+    },
+    {
+     "titular": "COMITE AGUA POTABLE RURAL QUEILEN",
+     "caudal_l_s": 72.5
+    },
+    {
+     "titular": "MARIO ANDRES HARO ANNUN",
+     "caudal_l_s": 50.67
+    },
+    {
+     "titular": "CERMAQ CHILE S.A.",
+     "caudal_l_s": 30.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

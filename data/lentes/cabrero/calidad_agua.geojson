@@ -1,0 +1,365 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "cabrero",
+  "caja": [
+   -72.5646,
+   -37.2239,
+   -72.2437,
+   -36.9643
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 11,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.286473,
+     -37.0729402
+    ]
+   },
+   "properties": {
+    "id": "dga:08000001",
+    "red": "DGA",
+    "cod_bna": "08000001",
+    "nombre": "Apr El Progreso",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabrero",
+    "vigente": true,
+    "desde": "2018-08-31",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.0729402,
+    "lon": -72.286473,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38274445,
+     -37.21912913
+    ]
+   },
+   "properties": {
+    "id": "dga:08381010",
+    "red": "DGA",
+    "cod_bna": "08381010",
+    "nombre": "Rio Laja En Pte.Longitudinal (Rec.Laja)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-11-22",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.21912913,
+    "lon": -72.38274445,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.39185499,
+     -37.21896076
+    ]
+   },
+   "properties": {
+    "id": "dga:08381013",
+    "red": "DGA",
+    "cod_bna": "08381013",
+    "nombre": "Río Laja Aguas Arriba De Conf Río Caliboro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.21896076,
+    "lon": -72.39185499,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.43744081,
+     -37.20647501
+    ]
+   },
+   "properties": {
+    "id": "dga:08381014",
+    "red": "DGA",
+    "cod_bna": "08381014",
+    "nombre": "Apr Cambrales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-08-20",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20647501,
+    "lon": -72.43744081,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.35475669,
+     -37.20422371
+    ]
+   },
+   "properties": {
+    "id": "dga:08381016",
+    "red": "DGA",
+    "cod_bna": "08381016",
+    "nombre": "Apr Chillancito De Cabrero",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabrero",
+    "vigente": true,
+    "desde": "2018-08-30",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.20422371,
+    "lon": -72.35475669,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40913587,
+     -37.17066846
+    ]
+   },
+   "properties": {
+    "id": "dga:08381018",
+    "red": "DGA",
+    "cod_bna": "08381018",
+    "nombre": "Apr Puente Tapihue-Misque",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabrero",
+    "vigente": true,
+    "desde": "2018-11-12",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.17066846,
+    "lon": -72.40913587,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38235043,
+     -37.21357831
+    ]
+   },
+   "properties": {
+    "id": "dga:08381021",
+    "red": "DGA",
+    "cod_bna": "08381021",
+    "nombre": "Rio Laja Antes Salto Del Laja",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabrero",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.21357831,
+    "lon": -72.38235043,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.37202669,
+     -37.22372183
+    ]
+   },
+   "properties": {
+    "id": "dga:08382006",
+    "red": "DGA",
+    "cod_bna": "08382006",
+    "nombre": "Apr Salto Del Laja",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-09-06",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.22372183,
+    "lon": -72.37202669,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.37642195,
+     -37.21980921
+    ]
+   },
+   "properties": {
+    "id": "dga:08382007",
+    "red": "DGA",
+    "cod_bna": "08382007",
+    "nombre": "Apr Salto Del Laja Oriente",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.21980921,
+    "lon": -72.37642195,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.32470842,
+     -37.10050174
+    ]
+   },
+   "properties": {
+    "id": "dga:08385007",
+    "red": "DGA",
+    "cod_bna": "08385007",
+    "nombre": "Apr Charrua",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabrero",
+    "vigente": true,
+    "desde": "2018-08-31",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.10050174,
+    "lon": -72.32470842,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51845179,
+     -37.08133136
+    ]
+   },
+   "properties": {
+    "id": "dga:08385008",
+    "red": "DGA",
+    "cod_bna": "08385008",
+    "nombre": "Apr Obras De Rio Claro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yumbel",
+    "vigente": true,
+    "desde": "2018-11-08",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.08133136,
+    "lon": -72.51845179,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1445 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "buin",
+  "caja": [
+   -70.9613,
+   -33.9179,
+   -70.5566,
+   -33.5599
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 47,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.57493161,
+     -33.62658747
+    ]
+   },
+   "properties": {
+    "id": "dga:05710005",
+    "red": "DGA",
+    "cod_bna": "05710005",
+    "nombre": "Rio Maipo En Puente San Ramon (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pirque",
+    "vigente": false,
+    "desde": "1966-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.62658747,
+    "lon": -70.57493161,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.62601523,
+     -33.64191523
+    ]
+   },
+   "properties": {
+    "id": "dga:05710009",
+    "red": "DGA",
+    "cod_bna": "05710009",
+    "nombre": "Rio Maipo Antes De Junta Rio Clarillo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puente Alto",
+    "vigente": true,
+    "desde": "2015-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.64191523,
+    "lon": -70.62601523,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.63053348,
+     -33.64709519
+    ]
+   },
+   "properties": {
+    "id": "dga:05711001",
+    "red": "DGA",
+    "cod_bna": "05711001",
+    "nombre": "Rio Clarillo Antes Junta Rio Maipo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pirque",
+    "vigente": true,
+    "desde": "1968-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.64709519,
+    "lon": -70.63053348,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65213092,
+     -33.65386948
+    ]
+   },
+   "properties": {
+    "id": "dga:05712001",
+    "red": "DGA",
+    "cod_bna": "05712001",
+    "nombre": "Rio Maipo En Puente Los Morros (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Buin",
+    "vigente": false,
+    "desde": "1966-06-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.65386948,
+    "lon": -70.65213092,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.72245124,
+     -33.68916111
+    ]
+   },
+   "properties": {
+    "id": "dga:05712002",
+    "red": "DGA",
+    "cod_bna": "05712002",
+    "nombre": "Rio Maipo En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Buin",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.68916111,
+    "lon": -70.72245124,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81881048,
+     -33.75386969
+    ]
+   },
+   "properties": {
+    "id": "dga:05712003",
+    "red": "DGA",
+    "cod_bna": "05712003",
+    "nombre": "Rio Maipo En Viluco (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Bernardo",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.75386969,
+    "lon": -70.81881048,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65342861,
+     -33.7913657
+    ]
+   },
+   "properties": {
+    "id": "dga:05712009",
+    "red": "DGA",
+    "cod_bna": "05712009",
+    "nombre": "Apr Aparicion De Paine",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.7913657,
+    "lon": -70.65342861,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.80815235,
+     -33.75886873
+    ]
+   },
+   "properties": {
+    "id": "dga:05712010",
+    "red": "DGA",
+    "cod_bna": "05712010",
+    "nombre": "Apr Campusano La Estancilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Buin",
+    "vigente": true,
+    "desde": "2015-10-27",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.75886873,
+    "lon": -70.80815235,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.70119632,
+     -33.76718894
+    ]
+   },
+   "properties": {
+    "id": "dga:05712011",
+    "red": "DGA",
+    "cod_bna": "05712011",
+    "nombre": "Apr El Cerrillo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Buin",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.76718894,
+    "lon": -70.70119632,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74536766,
+     -33.69414188
+    ]
+   },
+   "properties": {
+    "id": "dga:05712012",
+    "red": "DGA",
+    "cod_bna": "05712012",
+    "nombre": "Apr El Romeral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Bernardo",
+    "vigente": true,
+    "desde": "2017-10-29",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.69414188,
+    "lon": -70.74536766,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.69786317,
+     -33.6566314
+    ]
+   },
+   "properties": {
+    "id": "dga:05712013",
+    "red": "DGA",
+    "cod_bna": "05712013",
+    "nombre": "Apr La Estancilla De Nos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Bernardo",
+    "vigente": true,
+    "desde": "2015-11-02",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.6566314,
+    "lon": -70.69786317,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.82372036,
+     -33.74969426
+    ]
+   },
+   "properties": {
+    "id": "dga:05712014",
+    "red": "DGA",
+    "cod_bna": "05712014",
+    "nombre": "Apr Puntilla De Lonquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Bernardo",
+    "vigente": true,
+    "desde": "2015-10-23",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.74969426,
+    "lon": -70.82372036,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8867635,
+     -33.79553771
+    ]
+   },
+   "properties": {
+    "id": "dga:05712015",
+    "red": "DGA",
+    "cod_bna": "05712015",
+    "nombre": "Apr Monte Las Mercedes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.79553771,
+    "lon": -70.8867635,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73341733,
+     -33.90052536
+    ]
+   },
+   "properties": {
+    "id": "dga:05713001",
+    "red": "DGA",
+    "cod_bna": "05713001",
+    "nombre": "Rio Angostura En Angostura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": false,
+    "desde": "1968-12-01",
+    "hasta": "1972-02-01",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.90052536,
+    "lon": -70.73341733,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65742275,
+     -33.80414438
+    ]
+   },
+   "properties": {
+    "id": "dga:05714003",
+    "red": "DGA",
+    "cod_bna": "05714003",
+    "nombre": "Pozo Fundo Cachantun",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.80414438,
+    "lon": -70.65742275,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66815366,
+     -33.85442671
+    ]
+   },
+   "properties": {
+    "id": "dga:05714004",
+    "red": "DGA",
+    "cod_bna": "05714004",
+    "nombre": "Apr Cardonal Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.85442671,
+    "lon": -70.66815366,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66481748,
+     -33.8969179
+    ]
+   },
+   "properties": {
+    "id": "dga:05714005",
+    "red": "DGA",
+    "cod_bna": "05714005",
+    "nombre": "Apr Chada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.8969179,
+    "lon": -70.66481748,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71231931,
+     -33.88053103
+    ]
+   },
+   "properties": {
+    "id": "dga:05714006",
+    "red": "DGA",
+    "cod_bna": "05714006",
+    "nombre": "Apr Colonia Kennedy",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-29",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.88053103,
+    "lon": -70.71231931,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.63481867,
+     -33.84470141
+    ]
+   },
+   "properties": {
+    "id": "dga:05714007",
+    "red": "DGA",
+    "cod_bna": "05714007",
+    "nombre": "Apr Huelquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.84470141,
+    "lon": -70.63481867,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.62871294,
+     -33.85554042
+    ]
+   },
+   "properties": {
+    "id": "dga:05714008",
+    "red": "DGA",
+    "cod_bna": "05714008",
+    "nombre": "Apr Santa Marta Las Turbinas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.85554042,
+    "lon": -70.62871294,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.75009398,
+     -33.83385752
+    ]
+   },
+   "properties": {
+    "id": "dga:05715001",
+    "red": "DGA",
+    "cod_bna": "05715001",
+    "nombre": "Rio Paine En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": false,
+    "desde": "1968-12-01",
+    "hasta": "1984-06-01",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.83385752,
+    "lon": -70.75009398,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73614355,
+     -33.90057713
+    ]
+   },
+   "properties": {
+    "id": "dga:05715005",
+    "red": "DGA",
+    "cod_bna": "05715005",
+    "nombre": "Pozo Complejo Angostura",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2004-09-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.90057713,
+    "lon": -70.73614355,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76519882,
+     -33.85637529
+    ]
+   },
+   "properties": {
+    "id": "dga:05715006",
+    "red": "DGA",
+    "cod_bna": "05715006",
+    "nombre": "Rio Angostura Aguas Arriba Puente Champa",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-16",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.85637529,
+    "lon": -70.76519882,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73759042,
+     -33.90526386
+    ]
+   },
+   "properties": {
+    "id": "dga:05715007",
+    "red": "DGA",
+    "cod_bna": "05715007",
+    "nombre": "Apr Aguila Norte-Sur",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-29",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.90526386,
+    "lon": -70.73759042,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74815342,
+     -33.86219111
+    ]
+   },
+   "properties": {
+    "id": "dga:05715008",
+    "red": "DGA",
+    "cod_bna": "05715008",
+    "nombre": "Apr Hospital Champa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.86219111,
+    "lon": -70.74815342,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.79761051,
+     -33.7999804
+    ]
+   },
+   "properties": {
+    "id": "dga:05715009",
+    "red": "DGA",
+    "cod_bna": "05715009",
+    "nombre": "Apr Santa Filomena Las Vertientes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Buin",
+    "vigente": true,
+    "desde": "2015-10-27",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.7999804,
+    "lon": -70.79761051,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88353244,
+     -33.81123217
+    ]
+   },
+   "properties": {
+    "id": "dga:05716001",
+    "red": "DGA",
+    "cod_bna": "05716001",
+    "nombre": "Rio Angostura En Valdivia De Paine",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.81123217,
+    "lon": -70.88353244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.93345626,
+     -33.82875539
+    ]
+   },
+   "properties": {
+    "id": "dga:05716008",
+    "red": "DGA",
+    "cod_bna": "05716008",
+    "nombre": "Laguna De Aculeo Frente A Casa De Bombas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "1988-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.82875539,
+    "lon": -70.93345626,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.91746276,
+     -33.85040307
+    ]
+   },
+   "properties": {
+    "id": "dga:05716009",
+    "red": "DGA",
+    "cod_bna": "05716009",
+    "nombre": "Laguna De Aculeo Frente Puntilla Leon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "1988-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.85040307,
+    "lon": -70.91746276,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.89402012,
+     -33.85181159
+    ]
+   },
+   "properties": {
+    "id": "dga:05716010",
+    "red": "DGA",
+    "cod_bna": "05716010",
+    "nombre": "Laguna De Aculeo En Sector Desague",
+    "medio": "cauce de agua superficial",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "1988-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.85181159,
+    "lon": -70.89402012,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88037423,
+     -33.87664672
+    ]
+   },
+   "properties": {
+    "id": "dga:05716012",
+    "red": "DGA",
+    "cod_bna": "05716012",
+    "nombre": "Apr El Vinculo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-29",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.87664672,
+    "lon": -70.88037423,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94787748,
+     -33.8405302
+    ]
+   },
+   "properties": {
+    "id": "dga:05716013",
+    "red": "DGA",
+    "cod_bna": "05716013",
+    "nombre": "Apr Rangue Los Hornos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paine",
+    "vigente": true,
+    "desde": "2015-10-29",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.8405302,
+    "lon": -70.94787748,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92589893,
+     -33.7624886
+    ]
+   },
+   "properties": {
+    "id": "dga:05717003",
+    "red": "DGA",
+    "cod_bna": "05717003",
+    "nombre": "Rio Maipo En El Rosario",
+    "medio": "cauce de agua superficial",
+    "comuna": "Isla de Maipo",
+    "vigente": false,
+    "desde": "1966-01-01",
+    "hasta": "1973-02-01",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.7624886,
+    "lon": -70.92589893,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.91825253,
+     -33.72941488
+    ]
+   },
+   "properties": {
+    "id": "dga:05717005",
+    "red": "DGA",
+    "cod_bna": "05717005",
+    "nombre": "Rio Maipo En Naltahua",
+    "medio": "cauce de agua superficial",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "1985-07-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.72941488,
+    "lon": -70.91825253,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87315134,
+     -33.70108022
+    ]
+   },
+   "properties": {
+    "id": "dga:05717011",
+    "red": "DGA",
+    "cod_bna": "05717011",
+    "nombre": "Apr El Labrador",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talagante",
+    "vigente": true,
+    "desde": "2015-10-23",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.70108022,
+    "lon": -70.87315134,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.90454947,
+     -33.73052879
+    ]
+   },
+   "properties": {
+    "id": "dga:05717012",
+    "red": "DGA",
+    "cod_bna": "05717012",
+    "nombre": "Apr Gacitua",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.73052879,
+    "lon": -70.90454947,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8606664,
+     -33.73997202
+    ]
+   },
+   "properties": {
+    "id": "dga:05717013",
+    "red": "DGA",
+    "cod_bna": "05717013",
+    "nombre": "Apr La Islita",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.73997202,
+    "lon": -70.8606664,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.85260576,
+     -33.6938695
+    ]
+   },
+   "properties": {
+    "id": "dga:05717014",
+    "red": "DGA",
+    "cod_bna": "05717014",
+    "nombre": "Apr Lonquen-Sorrento",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talagante",
+    "vigente": true,
+    "desde": "2015-10-23",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.6938695,
+    "lon": -70.85260576,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.86983663,
+     -33.76164661
+    ]
+   },
+   "properties": {
+    "id": "dga:05717015",
+    "red": "DGA",
+    "cod_bna": "05717015",
+    "nombre": "Apr Olea",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.76164661,
+    "lon": -70.86983663,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94288222,
+     -33.72663109
+    ]
+   },
+   "properties": {
+    "id": "dga:05717016",
+    "red": "DGA",
+    "cod_bna": "05717016",
+    "nombre": "Apr San Vicente De Naltahua",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-11-02",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.72663109,
+    "lon": -70.94288222,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88400257,
+     -33.78191862
+    ]
+   },
+   "properties": {
+    "id": "dga:05717017",
+    "red": "DGA",
+    "cod_bna": "05717017",
+    "nombre": "Apr Villa Las Mercedes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.78191862,
+    "lon": -70.88400257,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.6265054,
+     -33.57160385
+    ]
+   },
+   "properties": {
+    "id": "dga:05730045",
+    "red": "DGA",
+    "cod_bna": "05730045",
+    "nombre": "Pozo Inia",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Pintana",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.57160385,
+    "lon": -70.6265054,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8219954,
+     -33.57130562
+    ]
+   },
+   "properties": {
+    "id": "dga:05737017",
+    "red": "DGA",
+    "cod_bna": "05737017",
+    "nombre": "Pozo Agricola Hermanos Poblete",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Padre Hurtado",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.57130562,
+    "lon": -70.8219954,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8427018,
+     -33.59164052
+    ]
+   },
+   "properties": {
+    "id": "dga:05737018",
+    "red": "DGA",
+    "cod_bna": "05737018",
+    "nombre": "Pozo Asentamiento Malloco",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Peñaflor",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.59164052,
+    "lon": -70.8427018,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.91316971,
+     -33.60330347
+    ]
+   },
+   "properties": {
+    "id": "dga:05737021",
+    "red": "DGA",
+    "cod_bna": "05737021",
+    "nombre": "Apr Pelvin",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Peñaflor",
+    "vigente": true,
+    "desde": "2015-10-23",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.60330347,
+    "lon": -70.91316971,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81760058,
+     -33.59136263
+    ]
+   },
+   "properties": {
+    "id": "dga:05737023",
+    "red": "DGA",
+    "cod_bna": "05737023",
+    "nombre": "Apr El Curato",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Padre Hurtado",
+    "vigente": true,
+    "desde": "2015-10-22",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.59136263,
+    "lon": -70.81760058,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.89191965,
+     -33.6511709
+    ]
+   },
+   "properties": {
+    "id": "dga:05737026",
+    "red": "DGA",
+    "cod_bna": "05737026",
+    "nombre": "Apr Santa Margarita",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talagante",
+    "vigente": true,
+    "desde": "2018-09-06",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.6511709,
+    "lon": -70.89191965,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

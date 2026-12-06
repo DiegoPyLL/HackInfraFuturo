@@ -1,0 +1,206 @@
+{
+ "lente": "colchane",
+ "comuna": "Colchane",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 41,
+  "por_estado": {
+   "Aprobado": 15,
+   "No Admitido a Tramitación": 15,
+   "Desistido": 8,
+   "Rechazado": 2,
+   "En Calificación": 1
+  },
+  "en_calificacion": 1,
+  "ubicados_✔": 4,
+  "ubicados_≈": 37
+ },
+ "sma": {
+  "unidades": 14,
+  "sancionatorios": 0,
+  "fiscalizaciones": 4,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -19.280506,
+  -68.792448
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Alto Hospicio",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 177.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/117",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-09",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.39,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 790,
+  "hombres": 389,
+  "mujeres": 401,
+  "viviendas": 2112,
+  "viviendas_desocupadas": 1849,
+  "hogares": 247,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 133,
+  "pct_mayores_de_65": 16.8
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 67,
+  "caudal_total_l_s": 441.88,
+  "por_tipo_l_s": {
+   "Consuntivo": 441.88
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 353.23,
+   "Superficial": 88.65
+  },
+  "por_uso_l_s": {
+   "sin informar": 399.22,
+   "Otros Usos": 36.51,
+   "Riego": 5.9,
+   "Bebida/Uso Domestico/Saneamiento": 0.25
+  },
+  "titulares_l_s": [
+   {
+    "titular": "CLAUDIO CHALLAPA CHAMACA Y OTROS",
+    "caudal_l_s": 90.0
+   },
+   {
+    "titular": "TIBURCIO VILCHES GOMEZ Y OTROS",
+    "caudal_l_s": 66.0
+   },
+   {
+    "titular": "SIXTO FRANCISCO MAMANI CHOQUE Y OTROS",
+    "caudal_l_s": 56.0
+   },
+   {
+    "titular": "COMUNEROS DEL PUEBLO DE ESCAPIÑA",
+    "caudal_l_s": 50.0
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA AYMARA DE ANCUYO",
+    "caudal_l_s": 35.23
+   },
+   {
+    "titular": "COMUNIDAD INDIGENA DE BERENGUELA",
+    "caudal_l_s": 33.0
+   },
+   {
+    "titular": "ANDRES AVELINO MAMANI GARCIA",
+    "caudal_l_s": 32.0
+   },
+   {
+    "titular": "HUGO RICARDO VILCHES CONDORI Y OTROS",
+    "caudal_l_s": 30.0
+   }
+  ],
+  "sin_caudal_convertible": 1,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 108,
+  "totales": 144,
+  "residenciales_hace_un_ano": 194,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Movistar",
+    "pct_region": 40.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 39.4,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 9.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 4.3,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "GTD Manquehue",
+    "pct_region": 2.7,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Entel-Chile S.A.",
+    "pct_region": 1.3,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)",
+     "Inalámbrica fija"
+    ]
+   }
+  ]
+ }
+}

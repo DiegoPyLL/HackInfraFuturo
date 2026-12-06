@@ -1,0 +1,315 @@
+[
+ {
+  "pregunta": "Vivo en Villa Alegre. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Villa Alegre tiene 17.919 habitantes (Censo 2024). En Villa Alegre el SEIA registra 177 proyectos desde 1993: 69 aprobados y 4 en calificación hoy. En los últimos 5 años se aprobaron 2. Lo que viene (en calificación): Estudio de Impacto Ambiental Baipás Talca (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 371 millones); Loteo Viña Alameda - Loteo Lomas de la Viña (Sociedad Constructora Nuevos Aires S.A, DIA, US$ 53 millones); Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 30 millones); Proyecto Centro de Manejo de Residuos Piedra Larga (INVERSIONES Y SERVICIOS INSER S.A., EIA, US$ 10 millones).",
+  "en_calificacion": [
+   {
+    "id": "2163765634",
+    "nombre": "Estudio de Impacto Ambiental Baipás Talca",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 371.0,
+    "fecha_presentacion": "16/12/2024",
+    "tipologia_descripcion": "Autopistas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163765634&modo=ficha"
+   },
+   {
+    "id": "2168733211",
+    "nombre": "Loteo Viña Alameda - Loteo Lomas de la Viña",
+    "titular": "Sociedad Constructora Nuevos Aires S.A",
+    "presentacion": "DIA",
+    "inversion_mmusd": 53.0,
+    "fecha_presentacion": "15/06/2026",
+    "tipologia_descripcion": "Que se emplacen en una superficie igual o superior a siete hectáreas (7 ha) o consulten la construcción de trescientas (300) o más viviendas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168733211&modo=ficha"
+   },
+   {
+    "id": "2162859212",
+    "nombre": "Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 29.8784,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162859212&modo=ficha"
+   },
+   {
+    "id": "2160247044",
+    "nombre": "Proyecto Centro de Manejo de Residuos Piedra Larga",
+    "titular": "INVERSIONES Y SERVICIOS INSER S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 10.0,
+    "fecha_presentacion": "24/01/2024",
+    "tipologia_descripcion": "Plantas de tratamiento y/o disposición de residuos sólidos de origen domiciliario, rellenos sanitarios y estaciones de transferencia y centros de acopio y clasificación que atiendan a una población igual o mayor a 5.000 habitantes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2160247044&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 18 instalaciones en Villa Alegre: 2 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con sanción. Multas registradas en SNIFA: 104,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (3 graves y 4 leves); 5 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Riles Viña Saavedra (D-098-2018, grave, incumple la RCA 46/2008, multa de 41 UTA por este hecho (104 UTA en total), pagada): «No implementar un sistema de tratamiento de residuos líquidos industriales conforme a lo evaluado, pues el titular».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "RILES VIÑA SAAVEDRA",
+    "id_sma": "9521",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -35.662492,
+    "lon": -71.742351,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9521",
+    "multa_total_uta": 104.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 46-2008-VII",
+      "id_seia": "2447458",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2447458"
+     }
+    ],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-098-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "24-10-2018",
+      "pdc": "No",
+      "multa_uta": 104.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1803",
+      "titular": "VIÑA SAAVEDRA LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No implementar un sistema de tratamiento de residuos líquidos industriales conforme a lo evaluado, pues el titular:\ni) No cuenta con un sistema de separación sólido-líquido mediante filtro parabólico;\nii) No cuenta con un sistema de oxigenación y neutralización;\niii) No cuenta con un tranque de acumulación de 150 m3 para la acumulación de los residuos tratados y su recirculación (oxigenación);\niv) No cuenta con un filtro de arena para la minimización de partículas; y\nv) No cuenta con un caudalímetro.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2447458"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 41.0
+       },
+       {
+        "hecho": "No implementar un sistema de disposición de residuos industriales líquidos tratados mediante aspersores, pues se constató que el titular realiza la disposición de estos mediante riego tendido.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2447458"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 25.0
+       },
+       {
+        "hecho": "No cumplir con el programa de monitoreo de residuos industriales líquidos, por cuanto el titular:\ni) No realiza muestreo compuesto, en relación al caudal vertido por el establecimiento industrial, tal como se establece en el programa de autocontrol aprobado;\nii) No remitió los informes mediante el sistema de seguimiento de esta Superintendencia; y\niii) No cuenta con una válvula de monitoreo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2447458"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 15.0
+       },
+       {
+        "hecho": "No cumplir con el programa de monitoreo de aguas subterráneas, por cuanto el titular:\ni) No acredita realizar el monitoreo en un sector que permita verificar que la disposición en el terreno no tiene incidencia en la calidad de las aguas subterráneas; y\nii) No remitió los informes mediante el sistema de seguimiento de esta Superintendencia.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2447458"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 18.0
+       },
+       {
+        "hecho": "Operar un sistema de tratamiento de residuos industriales líquidos sin contar con el permiso ambiental sectorial contemplado en el artículo 90 del D.S. N° 95/2001, del Minsegpres.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "46/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2447458"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.0
+       },
+       {
+        "hecho": "El titular, a la fecha, no ha actualizado la información asociada a la RCA N° 46/2008 en el Registro Público de Resoluciones de Calificación Ambiental del Sistema Nacional de Información de Fiscalización Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.0
+       },
+       {
+        "hecho": "No responder en forma íntegra el requerimiento de información remitido al titular mediante Res. Ex. D.S.C. N° 1179, de 12 de septiembre de 2018.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.5
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-10-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100025924"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1427 de 2019 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2019-10-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800032145"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación RESOL 783 SMA 2022",
+       "tipo": "Otros",
+       "fecha": "2022-05-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200051960"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Villa Alegre. La más cercana es Linares, a 21.7 km. Promedio del último año con norma de referencia: MP2,5 24.11 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Linares. Con lo que viene (4 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Linares",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 21.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/713",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2015-05-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.11,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 50
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 109 derechos de agua concedidos en Villa Alegre, por 2.677,3 l/s en total (subterránea: 2.130,3 l/s, superficial y corriente: 547,0 l/s, superficial: 0,0 l/s). Quienes más tienen: Compañia De Inversiones Las Flores S.A. (200,0 l/s); Geronimo Toledo Agricola E.I.R.L. (200,0 l/s); Sociedad Agricola Chicureo Limitada (180,0 l/s). Por uso: riego 2.062,0 l/s; bebida/uso domestico/saneamiento 109,4 l/s.",
+  "agua": {
+   "derechos": 109,
+   "caudal_total_l_s": 2677.33,
+   "por_tipo_l_s": {
+    "Consuntivo": 2677.33
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 2130.35,
+    "Superficial y Corriente": 546.98,
+    "Superficial": 0
+   },
+   "por_uso_l_s": {
+    "Riego": 2061.98,
+    "sin informar": 474.88,
+    "Bebida/Uso Domestico/Saneamiento": 109.37,
+    "Otros Usos": 31.1
+   },
+   "titulares_l_s": [
+    {
+     "titular": "COMPAÑIA DE INVERSIONES LAS FLORES S.A.",
+     "caudal_l_s": 200.0
+    },
+    {
+     "titular": "GERONIMO TOLEDO AGRICOLA E.I.R.L.",
+     "caudal_l_s": 200.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA CHICUREO LIMITADA",
+     "caudal_l_s": 180.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA GARRIDO HERMANOS LIMITADA",
+     "caudal_l_s": 125.0
+    },
+    {
+     "titular": "GUILIVALDO DEL CARMEN CONCHA ARRIAGADA",
+     "caudal_l_s": 112.0
+    },
+    {
+     "titular": "VIÑA CARTA VIEJA S.A.",
+     "caudal_l_s": 109.0
+    },
+    {
+     "titular": "INES ALEJANDRA BARRIGA ANTUNEZ",
+     "caudal_l_s": 95.0
+    },
+    {
+     "titular": "ECONSSA S.A.",
+     "caudal_l_s": 90.0
+    }
+   ],
+   "sin_caudal_convertible": 3,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

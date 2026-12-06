@@ -1,0 +1,123 @@
+{
+ "comuna": "Pica",
+ "region_sinca": "I",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Alto Hospicio",
+   "en_comuna": false,
+   "key": "117",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -20.290499,
+   "lon_utm": -70.100224,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/117",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2016-02-09",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 3586,
+      "no validado": 78,
+      "preliminar": 126
+     },
+     "por_anio": {
+      "2016": {
+       "dias": 324,
+       "promedio": 11.08,
+       "max_diario": 36.6,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 345,
+       "promedio": 12.59,
+       "max_diario": 29.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 363,
+       "promedio": 11.14,
+       "max_diario": 35.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 349,
+       "promedio": 11.54,
+       "max_diario": 162.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 10.26,
+       "max_diario": 29.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 293,
+       "promedio": 11.89,
+       "max_diario": 32.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 13.23,
+       "max_diario": 26.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 356,
+       "promedio": 9.32,
+       "max_diario": 32.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 7.22,
+       "max_diario": 44.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 350,
+       "promedio": 7.12,
+       "max_diario": 39.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 327,
+       "promedio": 5.39,
+       "max_diario": 18.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -20.290499,
+   "lon": -70.100224,
+   "certeza": "✔",
+   "distancia_km": 85.1
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

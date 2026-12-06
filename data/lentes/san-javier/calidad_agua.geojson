@@ -1,0 +1,635 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "san-javier",
+  "caja": [
+   -71.987,
+   -35.7168,
+   -71.545,
+   -35.4721
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 20,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.73291846,
+     -35.60057858
+    ]
+   },
+   "properties": {
+    "id": "dga:07106028",
+    "red": "DGA",
+    "cod_bna": "07106028",
+    "nombre": "Apr Vista Hermosa (Vaqueria-Alquihue)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.60057858,
+    "lon": -71.73291846,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.69761411,
+     -35.55289195
+    ]
+   },
+   "properties": {
+    "id": "dga:07322001",
+    "red": "DGA",
+    "cod_bna": "07322001",
+    "nombre": "Rio Maule En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Maule Medio",
+    "actualizado": "2022-07-01",
+    "lat": -35.55289195,
+    "lon": -71.69761411,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.68576776,
+     -35.56938968
+    ]
+   },
+   "properties": {
+    "id": "dga:07322009",
+    "red": "DGA",
+    "cod_bna": "07322009",
+    "nombre": "Apr Bobadilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Maule Medio",
+    "actualizado": "2022-07-01",
+    "lat": -35.56938968,
+    "lon": -71.68576776,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.57792287,
+     -35.55502546
+    ]
+   },
+   "properties": {
+    "id": "dga:07322010",
+    "red": "DGA",
+    "cod_bna": "07322010",
+    "nombre": "Apr Duao-Tres Esquinas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Clemente",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Maule Medio",
+    "actualizado": "2022-07-01",
+    "lat": -35.55502546,
+    "lon": -71.57792287,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.58865839,
+     -35.59419368
+    ]
+   },
+   "properties": {
+    "id": "dga:07322011",
+    "red": "DGA",
+    "cod_bna": "07322011",
+    "nombre": "Apr Puente Pando-Marinico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-09",
+    "hasta": "",
+    "subcuenca": "Maule Medio",
+    "actualizado": "2022-07-01",
+    "lat": -35.59419368,
+    "lon": -71.58865839,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.62876781,
+     -35.57584776
+    ]
+   },
+   "properties": {
+    "id": "dga:07322013",
+    "red": "DGA",
+    "cod_bna": "07322013",
+    "nombre": "Apr San Pablo-Orilla De Maule",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Maule Medio",
+    "actualizado": "2022-07-01",
+    "lat": -35.57584776,
+    "lon": -71.62876781,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.78599323,
+     -35.70807742
+    ]
+   },
+   "properties": {
+    "id": "dga:07357004",
+    "red": "DGA",
+    "cod_bna": "07357004",
+    "nombre": "Apr La Gotera",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.70807742,
+    "lon": -71.78599323,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.57413093,
+     -35.71168089
+    ]
+   },
+   "properties": {
+    "id": "dga:07358018",
+    "red": "DGA",
+    "cod_bna": "07358018",
+    "nombre": "Apr Llano Blanco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yerbas Buenas",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.71168089,
+    "lon": -71.57413093,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.57430306,
+     -35.71084797
+    ]
+   },
+   "properties": {
+    "id": "dga:07358019",
+    "red": "DGA",
+    "cod_bna": "07358019",
+    "nombre": "Apr Los Puquios",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yerbas Buenas",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.71084797,
+    "lon": -71.57430306,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54624845,
+     -35.6974742
+    ]
+   },
+   "properties": {
+    "id": "dga:07358030",
+    "red": "DGA",
+    "cod_bna": "07358030",
+    "nombre": "Apr Santa Elena-San Ramon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Yerbas Buenas",
+    "vigente": true,
+    "desde": "2018-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.6974742,
+    "lon": -71.54624845,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.76844085,
+     -35.61748695
+    ]
+   },
+   "properties": {
+    "id": "dga:07359001",
+    "red": "DGA",
+    "cod_bna": "07359001",
+    "nombre": "Rio Loncomilla En Las Brisas",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "1985-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.61748695,
+    "lon": -71.76844085,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.76014467,
+     -35.58582497
+    ]
+   },
+   "properties": {
+    "id": "dga:07359003",
+    "red": "DGA",
+    "cod_bna": "07359003",
+    "nombre": "Rio Loncomilla En San Javier",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Javier",
+    "vigente": false,
+    "desde": "",
+    "hasta": "1952-12-01",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.58582497,
+    "lon": -71.76014467,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.63569345,
+     -35.61141675
+    ]
+   },
+   "properties": {
+    "id": "dga:07359006",
+    "red": "DGA",
+    "cod_bna": "07359006",
+    "nombre": "Apr Santa Cecilia-Gabriela Mistral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-09",
+    "hasta": "",
+    "subcuenca": "Rio Loncomilla",
+    "actualizado": "2022-07-01",
+    "lat": -35.61141675,
+    "lon": -71.63569345,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.88875924,
+     -35.57834737
+    ]
+   },
+   "properties": {
+    "id": "dga:07360000",
+    "red": "DGA",
+    "cod_bna": "07360000",
+    "nombre": "Apr Luis Cruz Martines",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Javier",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Maule entre Rio Loncomilla y Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.57834737,
+    "lon": -71.88875924,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.63569866,
+     -35.51057367
+    ]
+   },
+   "properties": {
+    "id": "dga:07378018",
+    "red": "DGA",
+    "cod_bna": "07378018",
+    "nombre": "Apr Callejones",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maule",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.51057367,
+    "lon": -71.63569866,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.65597662,
+     -35.47224477
+    ]
+   },
+   "properties": {
+    "id": "dga:07378019",
+    "red": "DGA",
+    "cod_bna": "07378019",
+    "nombre": "Apr Chacarillas-Caivan",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maule",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.47224477,
+    "lon": -71.65597662,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.56292382,
+     -35.5533534
+    ]
+   },
+   "properties": {
+    "id": "dga:07378020",
+    "red": "DGA",
+    "cod_bna": "07378020",
+    "nombre": "Apr Chequen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Clemente",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.5533534,
+    "lon": -71.56292382,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.58237074,
+     -35.51556761
+    ]
+   },
+   "properties": {
+    "id": "dga:07378025",
+    "red": "DGA",
+    "cod_bna": "07378025",
+    "nombre": "Apr Santa Marta-Mata Verde",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "2017-11-15",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.51556761,
+    "lon": -71.58237074,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.70988082,
+     -35.48641353
+    ]
+   },
+   "properties": {
+    "id": "dga:07379009",
+    "red": "DGA",
+    "cod_bna": "07379009",
+    "nombre": "Apr Numpay",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maule",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.48641353,
+    "lon": -71.70988082,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.70348472,
+     -35.48168084
+    ]
+   },
+   "properties": {
+    "id": "dga:07379011",
+    "red": "DGA",
+    "cod_bna": "07379011",
+    "nombre": "Apr San Luis De Unihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Maule",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.48168084,
+    "lon": -71.70348472,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

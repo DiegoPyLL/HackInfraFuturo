@@ -1,0 +1,424 @@
+[
+ {
+  "pregunta": "Vivo en Puyehue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Puyehue tiene 11.712 habitantes (Censo 2024). En Puyehue el SEIA registra 95 proyectos desde 1993: 52 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): AMPLIACION PISCICULTURA PUYEHUE (Salmones Blumar S.A., DIA, US$ 20 millones).",
+  "en_calificacion": [
+   {
+    "id": "2169901869",
+    "nombre": "AMPLIACION PISCICULTURA PUYEHUE",
+    "titular": "Salmones Blumar S.A.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 20.0,
+    "fecha_presentacion": "26/10/2026",
+    "tipologia_descripcion": "Una producción anual igual o superior a ocho toneladas (8 t), tratándose de peces; o del cultivo de microalgas y/o juveniles de otros recursos hidrobiológicos que requieran el suministro y/o evacuación de aguas de origen continental, marina o estuarina, cualquiera sea su producción anual",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169901869&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 38 instalaciones en Puyehue: 245 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Aridos Movitex Pichidamas (D-100-2026, en curso); Planta De Asfalto Movitex - Corral Del Sur (D-076-2025, con un programa de cumplimiento en ejecución). Terminados: 1 con un programa de cumplimiento cumplido, sin multa; 1 terminado - archivado.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 5 hechos (1 grave y 4 leves). Los casos más graves:\n• Aridos Movitex Pichidamas (D-100-2026, grave): «Ejecución de un proyecto de».\n• Planta De Asfalto Movitex - Corral Del Sur (D-076-2025, leve): «La obtención, con».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Aridos Movitex Pichidamas",
+    "id_sma": "21216",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -40.61729,
+    "lon": -72.80155,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21216",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-100-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "24-06-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4534",
+      "titular": "CONSTRUCTORA MOVITEX CONSTRUCCIÓN SPA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto de\nextracción de áridos en pozos, de\ndimensiones industriales, en\ntanto abarca una superficie total\nigual o mayor a cinco hectáreas,\nsin contar con Resolución de\nCalificación Ambiental que lo\nautorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-06-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100095448"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "CARTA MOVITEX CONSTRUCCION SPA 29 DE JULIO Censurado",
+       "tipo": "Descargos",
+       "fecha": "2026-07-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060500097192"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA PICHICHANLELFU (RNA 100203)",
+    "id_sma": "8369",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -40.7048195,
+    "lon": -72.31523150000001,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8369",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 59,
+    "rca": [
+     {
+      "descripcion": "RCA 238-2009-X",
+      "id_seia": "3329610",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3329610"
+     },
+     {
+      "descripcion": "RCA 120-2010-X",
+      "id_seia": "4552129",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4552129"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Ampliación y Modernización de la Piscicultura Pichichanlelfu",
+      "id_seia": "3329610",
+      "estado": "Aprobado",
+      "titular": "Mowi Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3329610&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-102-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "16-06-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2567",
+      "titular": "MOWI CHILE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no reportó en mayo del 2019 la frecuencia de monitoreo exigida en su Programa de Monitoreo mensual asociado al D.S. N°90/2000 (Res. Ex. SISS N° 2526, de fecha 1 de agosto del año 2006) para el parámetro caudal, conforme se detalla en la Tabla N°1.1 del Anexo Nº 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presenta inconsistencia en el reporte de su volumen de descarga en los meses de: abril, mayo, junio, julio, agosto, septiembre, noviembre, diciembre de 2018; y, enero, febrero, abril, mayo, julio, agosto, septiembre, y octubre de 2019; según se detalla en la Tabla N°1.2 del Anexo N°1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-06-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100044963"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecución satisfactoria del PDC y pone término al procedimiento sancionatorio",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-02-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700058126"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación a titular",
+       "tipo": "Otros",
+       "fecha": "2023-02-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200058199"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA ÑILQUE",
+    "id_sma": "8365",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -40.724,
+    "lon": -72.4339,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8365",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 54,
+    "rca": [
+     {
+      "descripcion": "RCA 68-2007-X",
+      "id_seia": "1677665",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1677665"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "piscicultura Ñilque 0",
+      "id_seia": "1677665",
+      "estado": "Aprobado",
+      "titular": "Sergio José  Epple Davanzo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1677665&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-032-2015",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Archivado",
+      "inicio": "11-11-2015",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1294",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Archivado",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial, no informó en los autocontroles de los períodos controlados correspondientes a los meses de Enero, Febrero, Marzo, Abril, Mayo, Junio, Agosto, Septiembre, Octubre, Noviembre, Diciembre del año 2013, y los meses de Enero, Febrero, Marzo, Abril, Mayo y Junio del año 2014, con la frecuencia requerida en su programa de monitoreo.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-11-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010754"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notifica Res. EX N°3_Titular",
+       "tipo": "Otros",
+       "fecha": "2023-01-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200057233"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTA DE ASFALTO MOVITEX - CORRAL DEL SUR",
+    "id_sma": "21217",
+    "categoria": "Minería",
+    "subcategoria": "Minera no metálica",
+    "lat": -40.660127,
+    "lon": -72.734176,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21217",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-076-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "11-04-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4068",
+      "titular": "CONSTRUCTORA MOVITEX CONSTRUCCIÓN SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con\nfechas 21 de enero y\n13 de marzo, ambas\ndel año 2025, de\nNiveles de Presión\nSonora Corregidos\n(NPC) de 52 dB(A) y\nde 56 dB(A)\nrespectivamente,\nambas mediciones\nefectuadas en\nhorario diurno, en\ncondición externa, y en un receptor\nsensible ubicado en\nZona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-04-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100081973"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "notificación interesados Res. Ex. N°4",
+       "tipo": "Otros",
+       "fecha": "2026-07-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200096335"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Puyehue. La más cercana es Osorno, a 51.8 km. Promedio del último año con norma de referencia: MP10 40.19 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Osorno; MP2,5 33.04 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Osorno. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Osorno",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 51.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A01",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 40.19,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 14
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-07-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 33.04,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 62
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 634 derechos de agua concedidos en Puyehue, por 613.889,0 l/s en total (superficial y corriente: 596.176,2 l/s, superficial y detenida: 15.369,5 l/s, subterránea: 1.556,5 l/s, superficial: 786,8 l/s). Quienes más tienen: Empresa Electrica Rucatayo S.A. (167.613,3 l/s); Statkraft Energias Renovables  S.A. (167.000,0 l/s); Fisco De Chile (156.234,0 l/s). Por uso: energia hidroeléctrica 556.097,6 l/s; piscicultura 32.912,0 l/s; riego 1.981,5 l/s.",
+  "agua": {
+   "derechos": 634,
+   "caudal_total_l_s": 613888.96,
+   "por_tipo_l_s": {
+    "No Consuntivo": 610023.55,
+    "Consuntivo": 3865.4
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 596176.17,
+    "Superficial y Detenida": 15369.5,
+    "Subterranea": 1556.54,
+    "Superficial": 786.75
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 556097.6,
+    "Piscicultura": 32911.97,
+    "sin informar": 12531.02,
+    "Otros Usos": 8093.99,
+    "Riego": 1981.51,
+    "Bebida/Uso Domestico/Saneamiento": 1899.22,
+    "Uso Industrial": 373.0,
+    "SilvoAgropecuario": 0.63
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA ELECTRICA RUCATAYO S.A.",
+     "caudal_l_s": 167613.3
+    },
+    {
+     "titular": "STATKRAFT ENERGIAS RENOVABLES  S.A.",
+     "caudal_l_s": 167000.0
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 156234.0
+    },
+    {
+     "titular": "EMPRESA ELECTRICA PILMAIQUEN S.A.",
+     "caudal_l_s": 20133.33
+    },
+    {
+     "titular": "EMPRESA ELECTRICA LA LEONERA S.A.",
+     "caudal_l_s": 8324.58
+    },
+    {
+     "titular": "FELIPE ANTONIO BRIGANTI SANHUEZA",
+     "caudal_l_s": 8030.0
+    },
+    {
+     "titular": "INVERSIONES PUYEHUE LIMITADA",
+     "caudal_l_s": 7952.83
+    },
+    {
+     "titular": "EMPRESA ELECTRICA CAPULLO S.A.",
+     "caudal_l_s": 6069.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

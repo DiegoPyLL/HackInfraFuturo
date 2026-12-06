@@ -1,0 +1,106 @@
+[
+ {
+  "id": "seia",
+  "nombre": "SEIA · buscador de proyectos (https://seia.sea.gob.cl/busqueda/buscarProyecto.php)",
+  "leido": "2026-12-06",
+  "registros": 168
+ },
+ {
+  "id": "sma",
+  "nombre": "SMA · SNIFA datos abiertos (https://snifa.sma.gob.cl/DatosAbiertos)",
+  "leido": "2026-12-06",
+  "registros": {
+   "UF_Instrumentos": 54,
+   "Sancionatorios": 4,
+   "Fiscalizaciones": 182
+  }
+ },
+ {
+  "id": "sinca",
+  "nombre": "SINCA · Sistema de Información Nacional de Calidad del Aire, MMA (https://sinca.mma.gob.cl)",
+  "leido": "2026-12-06",
+  "archivo": "aire.json",
+  "registros": {
+   "Valdivia 2": "https://sinca.mma.gob.cl/index.php/estacion/index/key/E08"
+  }
+ },
+ {
+  "id": "censo2024",
+  "nombre": "INE · Censo de Población y Vivienda 2024, tabulados (https://censo2024.ine.gob.cl/estadisticas/)",
+  "leido": "2026-12-06",
+  "archivo": "censo.json",
+  "registros": [
+   "D1.2 2. Población censada por sexo y razón hombre-mujer, según comuna.",
+   "D1.4 4. Población censada por sexo y razón hombre-mujer, según grupos de edad quinquenal y comuna.",
+   "V1.2 2. Viviendas particulares y colectivas censadas, según comuna.",
+   "V1.4 4. Viviendas particulares censadas por estado de ocupación, según comuna.",
+   "V1.6 6. Hogares censados y promedio de personas por hogar, según comuna."
+  ]
+ },
+ {
+  "id": "relaves",
+  "nombre": "SERNAGEOMIN · Catastro Nacional de Depósitos de Relaves 2026 (https://www.sernageomin.cl/catastro-relaves.html)",
+  "leido": "2026-12-06",
+  "archivo": "relaves.json",
+  "registros": 0
+ },
+ {
+  "id": "dga",
+  "nombre": "DGA · Derechos de aprovechamiento de aguas concedidos (https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/)",
+  "leido": "2026-12-06",
+  "archivo": "agua.json",
+  "registros": 1128
+ },
+ {
+  "id": "minsal_establecimientos",
+  "nombre": "MINSAL · Establecimientos de salud de Chile (febrero 2026) (https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026)",
+  "leido": "2026-12-06",
+  "corte": "2026-02-12",
+  "certeza": "✔",
+  "archivo": "salud.geojson",
+  "registros": 45
+ },
+ {
+  "id": "areas_verdes",
+  "nombre": "OpenStreetMap · plazas y parques (extracto de Chile de Geofabrik) (https://download.geofabrik.de/south-america/chile/)",
+  "leido": "2026-12-06",
+  "archivo": "areas_verdes.geojson",
+  "registros": 16,
+  "fecha_corte": "2026-11-30",
+  "certeza": "≈"
+ },
+ {
+  "id": "subtel_internet_fija",
+  "nombre": "SUBTEL · Series de conexiones de internet fija (https://www.subtel.gob.cl/estudios-y-estadisticas/internet/)",
+  "leido": "2026-12-06",
+  "archivo": "conectividad.json",
+  "registros": {
+   "comuna": "Mariquina",
+   "proveedores_region": 6
+  },
+  "url": "https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx",
+  "fecha_corte": "2026-09-01",
+  "certeza": "✔ conexiones de la comuna; ≈ proveedores (dato regional)"
+ },
+ {
+  "id": "luz",
+  "nombre": "NASA Black Marble (VNP46A2, VIIRS Suomi NPP) vía NASA GIBS (https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi, capa VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance)",
+  "leido": "2026-12-06",
+  "archivo": "luz.json",
+  "registros": {
+   "anio": 2025,
+   "noches": 12,
+   "fecha_corte": "2025-12-15",
+   "certeza": "≈",
+   "licencia": "Datos abiertos de NASA Earth Science: uso libre, se pide citar a NASA (https://www.earthdata.nasa.gov/engage/open-data-services-software-policies)",
+   "limites": "Límites de comuna y región: © OpenStreetMap contribuidores (ODbL), vía Nominatim"
+  }
+ },
+ {
+  "id": "snifa_fichas",
+  "nombre": "SMA · SNIFA, fichas de procedimientos sancionatorios, leídas con Firecrawl (https://snifa.sma.gob.cl/Sancionatorio)",
+  "leido": "2026-12-06",
+  "archivo": "sancionatorios_snifa.json",
+  "registros": 4
+ }
+]

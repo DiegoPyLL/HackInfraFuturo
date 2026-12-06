@@ -1,0 +1,191 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Río Hurtado",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.081948,
+     -30.233414
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Andacollo",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Andacollo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.943372,
+     -30.768478
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Palqui",
+    "tipo_unidad": "Retén",
+    "comuna": "Monte Patria",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.958681,
+     -30.696332
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Monte Patria",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Monte Patria",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.669047,
+     -30.277743
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Hurtado (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Hurtado",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.494045,
+     -30.123483
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pisco Elqui (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Paiguano",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.599795,
+     -30.742777
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Las Tortolas (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Monte Patria",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.870953,
+     -30.394745
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pichasca",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Hurtado",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.7081,
+     -30.0319
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Vicuña",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Gabriela Mistral 247, Vicuña",
+    "unidades": [
+     "Brigada de Investigación Criminal Vicuña"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,753 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Toltén",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "122103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.76842,
+     -39.4521
+    ]
+   },
+   "properties": {
+    "codigo": "122103",
+    "nombre": "Hospital de Lanco",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Santiago",
+    "comuna": "Lanco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121118",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.16415,
+     -39.17687
+    ]
+   },
+   "properties": {
+    "codigo": "121118",
+    "nombre": "Hospital de Toltén",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Elvira Leal 636",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201449",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.212933,
+     -39.441071
+    ]
+   },
+   "properties": {
+    "codigo": "201449",
+    "nombre": "SAPU de Verano Mehuin",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Sector Caleta",
+    "comuna": "Mariquina",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200939",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.179853,
+     -39.088881
+    ]
+   },
+   "properties": {
+    "codigo": "200939",
+    "nombre": "SUR Hualpín",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Andrés Bello 320",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200938",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.088849,
+     -38.996394
+    ]
+   },
+   "properties": {
+    "codigo": "200938",
+    "nombre": "SUR Teodoro Schmidt",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Balmaceda 510",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121575",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.92221,
+     -38.987383
+    ]
+   },
+   "properties": {
+    "codigo": "121575",
+    "nombre": "Centro Comunitario de Salud Familiar Barros Arana",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "1 Poniente, localidad de Barros Arana",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122703",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.20904,
+     -39.44358
+    ]
+   },
+   "properties": {
+    "codigo": "122703",
+    "nombre": "Centro Comunitario de Salud Familiar Mehuín",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Caleta",
+    "comuna": "Mariquina",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121349",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.17985,
+     -39.08888
+    ]
+   },
+   "properties": {
+    "codigo": "121349",
+    "nombre": "Centro de Salud Familiar Hualpín",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Andrés Bello 320",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121312",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.08885,
+     -38.99639
+    ]
+   },
+   "properties": {
+    "codigo": "121312",
+    "nombre": "Centro de Salud Familiar Teodoro Schmidt",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Balmaceda 510",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.21858,
+     -39.48642
+    ]
+   },
+   "properties": {
+    "codigo": "122419",
+    "nombre": "Posta de Salud Rural Alepué",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Alepué",
+    "comuna": "Mariquina",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121541",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.089647,
+     -39.303682
+    ]
+   },
+   "properties": {
+    "codigo": "121541",
+    "nombre": "Posta de Salud Rural Boroa Sur",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Boroa Sur",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121531",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96721,
+     -39.02385
+    ]
+   },
+   "properties": {
+    "codigo": "121531",
+    "nombre": "Posta de Salud Rural Comuy",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Comuy",
+    "comuna": "Pitrufquén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121568",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.80639,
+     -39.00255
+    ]
+   },
+   "properties": {
+    "codigo": "121568",
+    "nombre": "Posta de Salud Rural Guiñimo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Guiñimo",
+    "comuna": "Freire",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121504",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.83987,
+     -38.94494
+    ]
+   },
+   "properties": {
+    "codigo": "121504",
+    "nombre": "Posta de Salud Rural Huilío",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huilío",
+    "comuna": "Freire",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121538",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.973187,
+     -39.136696
+    ]
+   },
+   "properties": {
+    "codigo": "121538",
+    "nombre": "Posta de Salud Rural Las Quemas (Toltén)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Las Quemas",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121566",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.84487,
+     -38.96793
+    ]
+   },
+   "properties": {
+    "codigo": "121566",
+    "nombre": "Posta de Salud Rural Lliuco(Freire)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Lliuco",
+    "comuna": "Freire",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121532",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.792,
+     -39.02573
+    ]
+   },
+   "properties": {
+    "codigo": "121532",
+    "nombre": "Posta de Salud Rural Los Galpones",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Los Galpones",
+    "comuna": "Pitrufquén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121535",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.926206,
+     -39.088071
+    ]
+   },
+   "properties": {
+    "codigo": "121535",
+    "nombre": "Posta de Salud Rural Mahuidanche",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins 669",
+    "comuna": "Pitrufquén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122416",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.22489,
+     -39.449385
+    ]
+   },
+   "properties": {
+    "codigo": "122416",
+    "nombre": "Posta de Salud Rural Mississippi",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Misisipi",
+    "comuna": "Mariquina",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121551",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.810151,
+     -39.30274
+    ]
+   },
+   "properties": {
+    "codigo": "121551",
+    "nombre": "Posta de Salud Rural Molco ( Loncoche )",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Molco",
+    "comuna": "Loncoche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121578",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.23645,
+     -38.92905
+    ]
+   },
+   "properties": {
+    "codigo": "121578",
+    "nombre": "Posta de Salud Rural Número Tres",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins 410",
+    "comuna": "Saavedra",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121576",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26189,
+     -38.99588
+    ]
+   },
+   "properties": {
+    "codigo": "121576",
+    "nombre": "Posta de Salud Rural Pichichelle",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pichichelle",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121544",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78106,
+     -39.24918
+    ]
+   },
+   "properties": {
+    "codigo": "121544",
+    "nombre": "Posta de Salud Rural Pidenco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Planchado",
+    "comuna": "Gorbea",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121526",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33588,
+     -38.91301
+    ]
+   },
+   "properties": {
+    "codigo": "121526",
+    "nombre": "Posta de Salud Rural Piedra Alta",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Piedra Alta",
+    "comuna": "Saavedra",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121540",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.08442,
+     -39.04314
+    ]
+   },
+   "properties": {
+    "codigo": "121540",
+    "nombre": "Posta de Salud Rural Pocoyan",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Camaguey",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121539",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26709,
+     -39.12668
+    ]
+   },
+   "properties": {
+    "codigo": "121539",
+    "nombre": "Posta de Salud Rural Porma",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Porma",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121521",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.32798,
+     -38.93734
+    ]
+   },
+   "properties": {
+    "codigo": "121521",
+    "nombre": "Posta de Salud Rural Puaucho(Saavedra)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Puaucho",
+    "comuna": "Saavedra",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121597",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.190872,
+     -39.31367
+    ]
+   },
+   "properties": {
+    "codigo": "121597",
+    "nombre": "Posta de Salud Rural Puralaco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Blanco Encalada 43",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121536",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.194817,
+     -39.395105
+    ]
+   },
+   "properties": {
+    "codigo": "121536",
+    "nombre": "Posta de Salud Rural Queule",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Queule",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121537",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.097214,
+     -39.155473
+    ]
+   },
+   "properties": {
+    "codigo": "121537",
+    "nombre": "Posta de Salud Rural Villa Boldos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Villa Los Boldos",
+    "comuna": "Toltén",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121577",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.30605,
+     -38.98506
+    ]
+   },
+   "properties": {
+    "codigo": "121577",
+    "nombre": "Posta de Salud Rural Yenehue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Yenehue",
+    "comuna": "Teodoro Schmidt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122203",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.233953,
+     -39.815747
+    ]
+   },
+   "properties": {
+    "codigo": "122203",
+    "nombre": "Clínica Mutual de Seguridad CChC Valdivia",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Prat 1005",
+    "comuna": "Valdivia",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

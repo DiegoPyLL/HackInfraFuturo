@@ -1,0 +1,219 @@
+{
+ "comuna": "Lampa",
+ "region_sinca": "M",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Quilicura",
+   "en_comuna": false,
+   "key": "D30",
+   "propietario": "Sub Secretaría del Medio Ambiente",
+   "operador": "Sub Secretaria del Medio Ambiente",
+   "lat_utm": -33.349631,
+   "lon_utm": -70.723846,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D30",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2016-02-05",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 56,
+      "validado": 3647,
+      "preliminar": 155
+     },
+     "por_anio": {
+      "2016": {
+       "dias": 286,
+       "promedio": 64.82,
+       "max_diario": 143.83,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 351,
+       "promedio": 65.36,
+       "max_diario": 178.0,
+       "dias_sobre_norma_diaria": 12,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 360,
+       "promedio": 65.62,
+       "max_diario": 163.0,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 362,
+       "promedio": 66.78,
+       "max_diario": 221.0,
+       "dias_sobre_norma_diaria": 15,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 58.42,
+       "max_diario": 134.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 63.14,
+       "max_diario": 182.0,
+       "dias_sobre_norma_diaria": 22,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 61.69,
+       "max_diario": 164.0,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 362,
+       "promedio": 63.53,
+       "max_diario": 189.0,
+       "dias_sobre_norma_diaria": 18,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 354,
+       "promedio": 57.35,
+       "max_diario": 154.0,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 57.11,
+       "max_diario": 160.0,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 336,
+       "promedio": 58.88,
+       "max_diario": 202.0,
+       "dias_sobre_norma_diaria": 11,
+       "sobre_norma_anual": true
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2016-04-22",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 27,
+      "validado": 3635,
+      "preliminar": 100
+     },
+     "por_anio": {
+      "2016": {
+       "dias": 249,
+       "promedio": 31.38,
+       "max_diario": 81.42,
+       "dias_sobre_norma_diaria": 38,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 338,
+       "promedio": 27.13,
+       "max_diario": 74.38,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 340,
+       "promedio": 24.61,
+       "max_diario": 73.0,
+       "dias_sobre_norma_diaria": 32,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 362,
+       "promedio": 24.07,
+       "max_diario": 80.0,
+       "dias_sobre_norma_diaria": 28,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 360,
+       "promedio": 22.61,
+       "max_diario": 71.0,
+       "dias_sobre_norma_diaria": 19,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 25.48,
+       "max_diario": 98.0,
+       "dias_sobre_norma_diaria": 44,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 24.78,
+       "max_diario": 103.0,
+       "dias_sobre_norma_diaria": 38,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 355,
+       "promedio": 22.84,
+       "max_diario": 78.0,
+       "dias_sobre_norma_diaria": 28,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 352,
+       "promedio": 20.83,
+       "max_diario": 79.0,
+       "dias_sobre_norma_diaria": 26,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 357,
+       "promedio": 21.32,
+       "max_diario": 78.0,
+       "dias_sobre_norma_diaria": 32,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 20.28,
+       "max_diario": 102.0,
+       "dias_sobre_norma_diaria": 24,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -33.349631,
+   "lon": -70.723846,
+   "certeza": "✔",
+   "distancia_km": 8.6
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

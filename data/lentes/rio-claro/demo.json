@@ -1,0 +1,855 @@
+[
+ {
+  "pregunta": "Vivo en Río Claro. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Río Claro tiene 14.276 habitantes (Censo 2024). En Río Claro el SEIA registra 186 proyectos desde 1993: 79 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): Parque fotovoltaico El colorado (ENERGIA RENOVABLE TOPACIO SPA, DIA, US$ 130 millones).",
+  "en_calificacion": [
+   {
+    "id": "2167883440",
+    "nombre": "Parque fotovoltaico El colorado",
+    "titular": "ENERGIA RENOVABLE TOPACIO SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 130.0,
+    "fecha_presentacion": "06/03/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167883440&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 30 instalaciones en Río Claro: 74 fiscalizaciones y 4 procedimientos sancionatorios en 3 instalaciones. Terminados: 2 con sanción; 2 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 2.474,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 34 hechos (1 gravísimo, 15 graves y 18 leves); 27 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Alcantarillado De Cumpeo (D-059-2021, gravísimo, multa de 28 UTA por este hecho (117 UTA en total)): «El titular no cuenta con Resolución de Programa de Monitoreo de la descarga de sus aguas tratadas».\n• Ecomaule (D-002-2015, grave, incumple la RCA 52/2004, multa de 1.493 UTA por este hecho (2.357 UTA en total), pagada): «Acumulación de lodos sanitarios, sin tratamiento de precompostaje o compostaje, en piscinas no autorizadas por RCA, desde el año 2013 al 2015».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ECOMAULE",
+    "id_sma": "2426",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -35.2061218657911,
+    "lon": -71.3896103697103,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2426",
+    "multa_total_uta": 2357.0,
+    "fiscalizaciones": 66,
+    "rca": [
+     {
+      "descripcion": "RCA 277-2007-VII",
+      "id_seia": "1860322",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+     },
+     {
+      "descripcion": "RCA 52-2004-VII",
+      "id_seia": "6272",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+     },
+     {
+      "descripcion": "RCA 104-2014-VII",
+      "id_seia": "7934304",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+     },
+     {
+      "descripcion": "RCA 183-2021-VII",
+      "id_seia": "2149076836",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2149076836"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Centro de Tratamiento Eco Maule",
+      "id_seia": "6272",
+      "estado": "Aprobado",
+      "titular": "ECOMAULE S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6272&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación de la Planta de Compostaje",
+      "id_seia": "1860322",
+      "estado": "Aprobado",
+      "titular": "ECOMAULE S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1860322&modo=ficha"
+     },
+     {
+      "nombre": "MODIFICACIÓN AL SISTEMA DE MANEJO DE LODOS SANITARIOS",
+      "id_seia": "7934304",
+      "estado": "Aprobado",
+      "titular": "ECOMAULE S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7934304&modo=ficha"
+     },
+     {
+      "nombre": "Mejoramiento y Transformación Ecomaule: Plataforma de Reciclaje y Valorización",
+      "id_seia": "2149076836",
+      "estado": "Aprobado",
+      "titular": "ECOMAULE S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2149076836&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-002-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "04-03-2015",
+      "pdc": "No",
+      "multa_uta": 2357.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1198",
+      "titular": "ECOMAULE SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Presencia de lixiviados y basuras en canal perimetral de conducción de agua lluvia, correspondiente al borde sur poniente y poniente del alveolo N° 2 del proyecto, así como en las áreas aledañas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 80.0
+       },
+       {
+        "hecho": "Falta de utilización permanente de barrera móvil de mallas frente al lugar de descarga de los residuos, en el frente de trabajo. En efecto, se constata la presencia de residuos esparcidos en sector del frente de trabajo y por las caras poniente y sur del relleno sanitario.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 12.0
+       },
+       {
+        "hecho": "Incumplimiento del límite máximo permitido por el DS 90 del 7 de marzo de 2001 del Ministerio Secretaría General de la Presidencia, para descarga de residuos líquidos a cuerpos de agua fluviales, en lo referido a la concentración de Mercurio (0.003 mg/l) para la muestra de fecha 16 de enero de 2013, y de los límites máximos de Cloruros (849 mg/l) y Nitrógeno total kjeldahl (116.3 mg/l), en las muestras correspondientes a los meses de diciembre de 2013 y abril 2014 respectivamente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 10.0
+       },
+       {
+        "hecho": "Falta de construcción e implementación del segundo pozo de sondaje de pequeño diámetro, cuyo objeto es la extracción de muestras de agua subterránea.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 10.0
+       },
+       {
+        "hecho": "Falta de implementación de techumbre en dos canchas de secado de lodos producto de la planta de tratamiento de lixiviados, hecho que se constata tanto durante la fiscalización 2013 como 2014",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 45.0
+       },
+       {
+        "hecho": "Falta de implementación de proceso de acondicionamiento de lodos sanitarios al no mezclarse estos con residuos de madera como viruta o aserrín.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Acumulación de lodos sanitarios, sin tratamiento de precompostaje o compostaje, en piscinas no autorizadas por RCA, desde el año 2013 al 2015.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1493.0
+       },
+       {
+        "hecho": "Afloramiento y posterior aposamiento de lixiviado en canal perimetral y base del alveolo 1, así como también en la etapa de habilitación del alveolo 2, específicamente en el proceso de impermeabilización basal.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 18.0
+       },
+       {
+        "hecho": "Existencia de prendimiento de las plantas de sólo 260 plantas/ha, incumpliendo así el Plan de Manejo Forestal aprobado por Conaf.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Omisión de elaboración y apoyo respecto a programas de reforestación de especies arbóreas utilizadas por los campesinos para energía y otros usos agrícolas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 10.0
+       },
+       {
+        "hecho": "No presentación de antecedentes solicitados en relación a la activación de procedimiento de enmascaramiento de olores, siendo requerido a ello en el Acta de la Fiscalización de fecha 29 de octubre de 2013.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 13.0
+       },
+       {
+        "hecho": "Omisión del registro de cuatro camiones que ingresan al área de pesaje de camiones, sin constatar el contenido y origen la carga ingresada, lo que fue evidenciado durante la inspección de fecha 26 de junio de 2013.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "277/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 10.0
+       },
+       {
+        "hecho": "Falta de implementación de proceso de acondicionamiento de lodos sanitarios al no mezclarse estos con residuos de madera como viruta o aserrín.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "277/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Acumulación de residuos líquidos entre las pilas de compostaje de residuos agroindustriales, sin ser absorbido con algún material.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "277/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 13.0
+       },
+       {
+        "hecho": "Recepción de tonelaje de residuos para compostaje, superior a la capacidad máxima de recepción establecida en la DIA, según lo constatado en inspección ambiental 2013 y 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "277/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 222.0
+       },
+       {
+        "hecho": "Acumulación de material compostado al ingreso de la instalación, que no corresponde al área de compostaje fijado por la RCA 52/2004 y 277/2007.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "277/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 4.0
+       },
+       {
+        "hecho": "Falta de entrega de información relativa al Permiso Ambiental Sectorial del Artículo 93 del D.S. N° 95/01 del Ministerio Secretaría General de la Presidencia, Reglamento del Sistema de Evaluación de Impacto Ambiental, siendo requerido a ello por personal de la SMA durante la inspección ambiental de fecha 27 de febrero de 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "277/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1860322"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 17.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-03-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012279"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-04-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800016755"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Resolución Acredita Pago al Titular",
+       "tipo": "Otros",
+       "fecha": "2023-12-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200067431"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-010-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "22-01-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2421",
+      "titular": "ECOMAULE SPA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La planta de tratamiento de Riles implementada difiere de lo evaluado ambientalmente, por cuanto:\ni) No cuenta con dos estanques de aireación de 1.843 m3 cada uno. En su lugar cuenta con dos estanques de aireación de 400 m3 cada uno; y\nii) Presenta tres unidades no consideradas en la evaluación ambiental, a saber: laguna de espesamiento de lodos, laguna de agua tratada y laguna de rechazo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no acredita realizar el seguimiento periódico de olores en los 12 puntos establecidos en la evaluación ambiental, entre el inicio de operación del proyecto “Modificación al Sistema de Manejo de Lodos Sanitarios” (2015) y el año 2019.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Recepción de lodos sanitarios con humedades superiores al 82%, en forma reiterada y continua, sin proceder a la detención del ingreso de los lodos provenientes las plantas correspondientes, ni dar aviso a la autoridad competente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Recepción de lodos agroindustriales de origen pecuario, sin contar con autorización para su recepción, en los meses de diciembre de 2018 y febrero de 2019.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no cumple con el programa de monitoreo de aguas subterráneas, por cuanto:\ni) Utiliza tres pozos para monitoreo de calidad de aguas subterráneas, ubicados en puntos que no coinciden con lo establecido en la evaluación ambiental; y\nii) Dos de los tres puntos de monitoreo son utilizados para consumo humano, contando ambos con sistema de cloración, que no permite evaluar la condición de calidad que se pretende monitorear.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no da cumplimiento a sus obligaciones en materia de manejo de flora, por cuanto:\ni) La franja de protección arbórea presenta un ancho de faja variable, con sectores de menor dimensión que lo establecido en la RCA (50 metros), y una conformación diferente de especies; y\nii) No realiza un enriquecimiento de la flora y vegetación de los sectores aledaños de mayor diversidad y valor ambiental, que no sean afectados directamente por el proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La descarga de riles se encuentra ubicada en un punto diferente al establecido en la evaluación ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7934304"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "52/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6272"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Superación de los límites máximos establecidos para los siguientes parámetros y períodos:\ni) DBO5: febrero, junio, septiembre, octubre 2018; febrero, abril, mayo y junio 2019.\nii) Nitrógeno Total Kjeldahl: junio 2018; mayo 2019; mayo y agosto 2020.\niii) Cloruro: enero, febrero, junio y octubre 2018; febrero, marzo, mayo y junio 2019; abril, mayo y agosto 2020.\niv) Cianuro: mayo 2019.\nv) pH: octubre 2018.\nvi) Boro: enero 2018; mayo y junio 2019.\nvii) Plomo: junio 2018.\nviii) Manganeso: abril 2019.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superación del límite máximo permitido para caudal de descarga de Riles, en los siguientes periodos: enero, febrero, julio, noviembre y diciembre 2018; enero, febrero, marzo, abril, mayo, junio, septiembre, octubre y noviembre de 2019; y enero a septiembre de 2020.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no informa en sus autocontroles con la frecuencia establecida, por cuanto reporta 1 muestra mensual, para los siguientes parámetros y periodos:\ni) Coliformes Fecales: entre enero de 2018 y julio de 2020;\nii) pH y Temperatura: entre enero de 2018 y agosto de 2020.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no informa los parámetros correspondientes a Cromo Hexavalente, Índice de Fenol y Tetracloroeteno, para el periodo de abril de 2020; y los parámetros correspondientes a Aceites y Grasas, Aluminio, Arsénico, Boro, Cadmio, Cianuro, Cloruros, Cobre, Cromo Hexavalente, DBO5 , DQO, Fluoruro, Fósforo, Hidrocarburos Fijos, Hierro Disuelto, Índice Fenol, Manganeso, Mercurio, Molibdeno, Níquel, Nitrógeno Total Kjeldahl, Pentaclorofenol, Plomo, Poder Espumógeno, Selenio, Sólidos Sedimentables, Sólidos Suspendidos Totales, Sulfato, Sulfuro, Tetracloroeteno, Tolueno, Triclorometano, Xileno, y Zinc, en septiembre de 2020.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular no presenta información asociada a remuestreos para el periodo de mayo de 2019.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-01-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040985"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2293/2026 Resuelve PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-08-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700097399"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por carta certificada Res. Ex. N° 2293/2026 a interesada cambio domicilio",
+       "tipo": "Otros",
+       "fecha": "2026-08-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098041"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ALCANTARILLADO DE CUMPEO",
+    "id_sma": "3111",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -35.277756,
+    "lon": -71.277877,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3111",
+    "multa_total_uta": 117.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA -1998-VII",
+      "id_seia": "742",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=742"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Construcción Sistema de Alcantarillado de Cumpeo",
+      "id_seia": "742",
+      "estado": "Aprobado",
+      "titular": "I. Municipalidad de Río Claro",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=742&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-059-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "22-02-2021",
+      "pdc": "No",
+      "multa_uta": 117.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2506",
+      "titular": "ILUSTRE MUNICIPALIDAD DE RIO CLARO",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La planta de tratamiento de aguas servidas no cuenta con un sistema de retención de macrodesechos",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=742"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 28.0
+       },
+       {
+        "hecho": "El titular no da cumplimiento a sus obligaciones en materia de disposición de lodos, por cuanto no cuenta con registros respecto de su disposición en un sitio autorizado, ni respecto del cumplimiento del nivel de humedad establecido en la RCA",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=742"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.2
+       },
+       {
+        "hecho": "Descarga de aguas servidas sin tratamiento, desde una cámara del sistema de alcantarillado, ubicada inmediatamente antes del ingreso de las aguas servidas a la planta de tratamiento, hacia un canal abierto que confluye con un cauce de aguas superficiales utilizado para riego y bebida animal",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=742"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 60.0
+       },
+       {
+        "hecho": "El titular no cuenta con Resolución de Programa de Monitoreo de la descarga de sus aguas tratadas",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "gravísima",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 28.0
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041894"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2608 de 2021 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-12-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800049403"
+      },
+      "ultimo_documento": {
+       "nombre": "Certificado de ejecutoria",
+       "tipo": "Cúmplase Sentencia Tribunal Ambiental",
+       "fecha": "2023-11-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2066800066705"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "WAPRI LA CHISPA",
+    "id_sma": "17721",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -35.316136,
+    "lon": -71.361202,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17721",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-126-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "10-09-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2297",
+      "titular": "AGROPECUARIA WAPRI S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de agosto de 2020, de Niveles de Presión Sonora Corregidos (NPC) de 71 dB(A) y 71 dB(A) respectivamente, todas las mediciones efectuadas en horario nocturno, en condición externa, en receptores sensibles ubicados en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-09-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100038118"
+      },
+      "resolucion": {
+       "nombre": "Res 2259. Declara ejecución satisfactoria de PDC y pone término al procedimiento sancionatorio",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-12-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700056619"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación a titular e interesados",
+       "tipo": "Otros",
+       "fecha": "2022-12-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200056646"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Río Claro. La más cercana es Curicó, a 30.1 km. Promedio del último año con norma de referencia: MP10 32.96 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Curicó; MP2,5 23.65 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Curicó. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Curicó",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 30.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/709",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 32.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.65,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 268 derechos de agua concedidos en Río Claro, por 3.714.624,5 l/s en total (superficial y corriente: 3.707.851,7 l/s, subterránea: 6.250,5 l/s, superficial: 522,3 l/s). Quienes más tienen: Empresa Electrica El Pinar Spa (3.686.920,8 l/s); Hidroelectrica Condor S.A. (9.805,8 l/s); Maria Felisa Dieguez Perez (6.432,5 l/s). Por uso: riego 5.190,9 l/s; bebida/uso domestico/saneamiento 125,7 l/s; uso industrial 1,5 l/s.",
+  "agua": {
+   "derechos": 268,
+   "caudal_total_l_s": 3714624.49,
+   "por_tipo_l_s": {
+    "No Consuntivo": 3705910.5,
+    "Consuntivo": 8713.99
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 3707851.71,
+    "Subterranea": 6250.46,
+    "Superficial": 522.32
+   },
+   "por_uso_l_s": {
+    "sin informar": 3708743.16,
+    "Riego": 5190.89,
+    "Otros Usos": 563.21,
+    "Bebida/Uso Domestico/Saneamiento": 125.73,
+    "Uso Industrial": 1.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA ELECTRICA EL PINAR SPA",
+     "caudal_l_s": 3686920.8
+    },
+    {
+     "titular": "HIDROELECTRICA CONDOR S.A.",
+     "caudal_l_s": 9805.8
+    },
+    {
+     "titular": "MARIA FELISA DIEGUEZ PEREZ",
+     "caudal_l_s": 6432.5
+    },
+    {
+     "titular": "INVERSIONES Y RENTAS SAN PATRICIO SPA",
+     "caudal_l_s": 2704.9
+    },
+    {
+     "titular": "COPIHUE SPA",
+     "caudal_l_s": 952.0
+    },
+    {
+     "titular": "AGRICOLA Y GANADERA CABEZA NEGRA LIMITADA",
+     "caudal_l_s": 429.3
+    },
+    {
+     "titular": "NUTLAND SPA.",
+     "caudal_l_s": 368.0
+    },
+    {
+     "titular": "FRUTICOLA AGRICHILE S.A.",
+     "caudal_l_s": 319.9
+    }
+   ],
+   "sin_caudal_convertible": 16,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,785 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "rio-bueno",
+  "caja": [
+   -72.8064,
+   -40.7232,
+   -72.3596,
+   -40.3528
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 25,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.62077347,
+     -40.37372628
+    ]
+   },
+   "properties": {
+    "id": "dga:10311010",
+    "red": "DGA",
+    "cod_bna": "10311010",
+    "nombre": "Apr Los Leones",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-29",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.37372628,
+    "lon": -72.62077347,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.620216,
+     -40.37249873
+    ]
+   },
+   "properties": {
+    "id": "dga:10311013",
+    "red": "DGA",
+    "cod_bna": "10311013",
+    "nombre": "Apr Vivanco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-29",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.37249873,
+    "lon": -72.620216,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60537004,
+     -40.68194132
+    ]
+   },
+   "properties": {
+    "id": "dga:10323001",
+    "red": "DGA",
+    "cod_bna": "10323001",
+    "nombre": "Rio Pilmaiquen En Desague Lago Puyehue (",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puyehue",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.68194132,
+    "lon": -72.60537004,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60233914,
+     -40.68364386
+    ]
+   },
+   "properties": {
+    "id": "dga:10323004",
+    "red": "DGA",
+    "cod_bna": "10323004",
+    "nombre": "Lago Puyehue En Entre Lagos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puyehue",
+    "vigente": true,
+    "desde": "2012-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.68364386,
+    "lon": -72.60233914,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.46441581,
+     -40.63759493
+    ]
+   },
+   "properties": {
+    "id": "dga:10323005",
+    "red": "DGA",
+    "cod_bna": "10323005",
+    "nombre": "Lago Puyehue En Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2012-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.63759493,
+    "lon": -72.46441581,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38535367,
+     -40.65048577
+    ]
+   },
+   "properties": {
+    "id": "dga:10323006",
+    "red": "DGA",
+    "cod_bna": "10323006",
+    "nombre": "Lago Puyehue En Sector Caulle",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2012-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.65048577,
+    "lon": -72.38535367,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.36278915,
+     -40.6402804
+    ]
+   },
+   "properties": {
+    "id": "dga:10323007",
+    "red": "DGA",
+    "cod_bna": "10323007",
+    "nombre": "Lago Puyehue En Bahia Caulle",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.6402804,
+    "lon": -72.36278915,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.46666705,
+     -40.67278236
+    ]
+   },
+   "properties": {
+    "id": "dga:10323008",
+    "red": "DGA",
+    "cod_bna": "10323008",
+    "nombre": "Lago Puyehue Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puyehue",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.67278236,
+    "lon": -72.46666705,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40333632,
+     -40.70972772
+    ]
+   },
+   "properties": {
+    "id": "dga:10323009",
+    "red": "DGA",
+    "cod_bna": "10323009",
+    "nombre": "Lago Puyehue En Bahia Entrelagos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puyehue",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.70972772,
+    "lon": -72.40333632,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60001063,
+     -40.67500226
+    ]
+   },
+   "properties": {
+    "id": "dga:10323010",
+    "red": "DGA",
+    "cod_bna": "10323010",
+    "nombre": "Rio Pilmaiquen En Lago Puyehue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.67500226,
+    "lon": -72.60001063,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40973092,
+     -40.64306399
+    ]
+   },
+   "properties": {
+    "id": "dga:10323011",
+    "red": "DGA",
+    "cod_bna": "10323011",
+    "nombre": "Rio Lican En Lago Puyehue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.64306399,
+    "lon": -72.40973092,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40333632,
+     -40.70972772
+    ]
+   },
+   "properties": {
+    "id": "dga:10323014",
+    "red": "DGA",
+    "cod_bna": "10323014",
+    "nombre": "Rio Pescadero En Lago Puyehue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puyehue",
+    "vigente": true,
+    "desde": "2009-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.70972772,
+    "lon": -72.40333632,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45716405,
+     -40.61245769
+    ]
+   },
+   "properties": {
+    "id": "dga:10323015",
+    "red": "DGA",
+    "cod_bna": "10323015",
+    "nombre": "Apr Boquial",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-10-10",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.61245769,
+    "lon": -72.45716405,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48305983,
+     -40.61311535
+    ]
+   },
+   "properties": {
+    "id": "dga:10323016",
+    "red": "DGA",
+    "cod_bna": "10323016",
+    "nombre": "Apr Mantilhue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-10-11",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.61311535,
+    "lon": -72.48305983,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.77253826,
+     -40.55522587
+    ]
+   },
+   "properties": {
+    "id": "dga:10324000",
+    "red": "DGA",
+    "cod_bna": "10324000",
+    "nombre": "Apr Carimallin",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-10-17",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.55522587,
+    "lon": -72.77253826,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.6722829,
+     -40.60465565
+    ]
+   },
+   "properties": {
+    "id": "dga:10324001",
+    "red": "DGA",
+    "cod_bna": "10324001",
+    "nombre": "Apr Trehuaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-10-17",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.60465565,
+    "lon": -72.6722829,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72009913,
+     -40.54452804
+    ]
+   },
+   "properties": {
+    "id": "dga:10325000",
+    "red": "DGA",
+    "cod_bna": "10325000",
+    "nombre": "Apr Champulli",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-06",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.54452804,
+    "lon": -72.72009913,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.69394547,
+     -40.5672038
+    ]
+   },
+   "properties": {
+    "id": "dga:10325001",
+    "red": "DGA",
+    "cod_bna": "10325001",
+    "nombre": "Apr Ponhuipa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-10-17",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.5672038,
+    "lon": -72.69394547,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72002894,
+     -40.54450863
+    ]
+   },
+   "properties": {
+    "id": "dga:10325002",
+    "red": "DGA",
+    "cod_bna": "10325002",
+    "nombre": "Apr Champulli",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.54450863,
+    "lon": -72.72002894,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72009913,
+     -40.54452804
+    ]
+   },
+   "properties": {
+    "id": "dga:10325003",
+    "red": "DGA",
+    "cod_bna": "10325003",
+    "nombre": "Apr Buenaventura",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2020-08-25",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.54452804,
+    "lon": -72.72009913,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.65020725,
+     -40.44380666
+    ]
+   },
+   "properties": {
+    "id": "dga:10326000",
+    "red": "DGA",
+    "cod_bna": "10326000",
+    "nombre": "Apr Folilco Rio Bueno",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-08",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.44380666,
+    "lon": -72.65020725,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.67923654,
+     -40.49581044
+    ]
+   },
+   "properties": {
+    "id": "dga:10326001",
+    "red": "DGA",
+    "cod_bna": "10326001",
+    "nombre": "Apr Futahuente",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-10-23",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.49581044,
+    "lon": -72.67923654,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78487505,
+     -40.48941707
+    ]
+   },
+   "properties": {
+    "id": "dga:10326002",
+    "red": "DGA",
+    "cod_bna": "10326002",
+    "nombre": "Apr Nolgehue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.48941707,
+    "lon": -72.78487505,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.79286574,
+     -40.43817931
+    ]
+   },
+   "properties": {
+    "id": "dga:10327002",
+    "red": "DGA",
+    "cod_bna": "10327002",
+    "nombre": "Apr Cuncun",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-08",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.43817931,
+    "lon": -72.79286574,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70691782,
+     -40.4015006
+    ]
+   },
+   "properties": {
+    "id": "dga:10327005",
+    "red": "DGA",
+    "cod_bna": "10327005",
+    "nombre": "Apr Trapi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Bueno",
+    "vigente": true,
+    "desde": "2019-11-28",
+    "hasta": "",
+    "subcuenca": "Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.4015006,
+    "lon": -72.70691782,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

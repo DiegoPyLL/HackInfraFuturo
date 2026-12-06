@@ -1,0 +1,268 @@
+[
+ {
+  "pregunta": "Vivo en Carahue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Carahue tiene 24.957 habitantes (Censo 2024). En Carahue el SEIA registra 31 proyectos desde 1993: 10 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 12 instalaciones en Carahue: 2 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Pub Jonas (D-031-2019, leve): «La obtención, con fecha 01 y 02 de marzo de 2019, de Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), en horario nocturno, en condición interna y con ventana cerrada; medido en un receptor sensible, ubicado en Zona II».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PUB JONAS",
+    "id_sma": "16205",
+    "categoria": "Equipamiento",
+    "subcategoria": "Restorán / Servicio de comidas",
+    "lat": -38.710054208225095,
+    "lon": -73.15954451367492,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16205",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-031-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "10-04-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1874",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 01 y 02 de marzo de 2019, de Nivel de Presión Sonora Corregido (NPC) de 61 dB(A), en horario nocturno, en condición interna y con ventana cerrada; medido en un receptor sensible, ubicado en Zona II",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-04-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100028809"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2250 SMA 2026 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-08-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700097443"
+      },
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N° 2250 SMA 2026 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-08-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700097443"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Carahue. La más cercana es Las Encinas Temuco, a 52.0 km. Promedio del último año con norma de referencia: MP10 29.41 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Las Encinas Temuco; MP2,5 21.88 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Las Encinas Temuco.",
+  "estaciones": [
+   {
+    "nombre": "Las Encinas Temuco",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 52.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/901",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2005-01-01",
+      "hasta": "2014-08-05",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 2.79,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2009-05-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 3.97,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2014-08-06",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 10.79,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2004-04-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.32,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2005-01-01",
+      "hasta": "2014-08-05",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 9.46,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2009-05-19",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 10.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2001-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.88,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 41
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 717 derechos de agua concedidos en Carahue, por 19.712,6 l/s en total (superficial y corriente: 19.469,0 l/s, superficial: 124,9 l/s, subterránea: 118,7 l/s). Quienes más tienen: David Alejandro Figueroa Hernandez (2.574,9 l/s); Victorino Augusto Garrido Negri (2.140,8 l/s); Exploenergias Ltda. (2.087,8 l/s). Por uso: energia hidroeléctrica 8.325,0 l/s; piscicultura 3.666,2 l/s; riego 779,1 l/s.",
+  "agua": {
+   "derechos": 717,
+   "caudal_total_l_s": 19712.63,
+   "por_tipo_l_s": {
+    "No Consuntivo": 12293.81,
+    "Consuntivo": 7418.82
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 19469.0,
+    "Superficial": 124.92,
+    "Subterranea": 118.72
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 8325.04,
+    "sin informar": 6101.68,
+    "Piscicultura": 3666.23,
+    "Riego": 779.1,
+    "Otros Usos": 557.8,
+    "Bebida/Uso Domestico/Saneamiento": 282.78
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DAVID ALEJANDRO FIGUEROA HERNANDEZ",
+     "caudal_l_s": 2574.92
+    },
+    {
+     "titular": "VICTORINO AUGUSTO GARRIDO NEGRI",
+     "caudal_l_s": 2140.75
+    },
+    {
+     "titular": "EXPLOENERGIAS LTDA.",
+     "caudal_l_s": 2087.83
+    },
+    {
+     "titular": "PEDRO JUAN FRANCISCO TOLOSA ZAMORANO",
+     "caudal_l_s": 1426.75
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 1398.41
+    },
+    {
+     "titular": "VJEKOSLAV RAFAELI BAKULIC",
+     "caudal_l_s": 1261.6
+    },
+    {
+     "titular": "CARLOS FELIPE AGUAYO ARIAS",
+     "caudal_l_s": 945.4
+    },
+    {
+     "titular": "PABLO AQUILES ALISTER CONTRERAS",
+     "caudal_l_s": 826.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

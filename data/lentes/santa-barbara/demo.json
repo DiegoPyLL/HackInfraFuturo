@@ -1,0 +1,171 @@
+[
+ {
+  "pregunta": "Vivo en Santa Bárbara. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Santa Bárbara tiene 14.075 habitantes (Censo 2024). En Santa Bárbara el SEIA registra 60 proyectos desde 1993: 29 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 25 instalaciones en Santa Bárbara: 6 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Santa Bárbara. La más cercana es Los Ángeles Oriente, a 0.3 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente; MP10 40.14 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en 21 de mayo; MP2,5 24.4 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en 21 de mayo.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 0.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   },
+   {
+    "nombre": "21 de mayo",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 3.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/875",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-04-14",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 40.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-04-14",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.4,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 37
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 452 derechos de agua concedidos en Santa Bárbara, por 21.836.071,9 l/s en total (superficial y corriente: 21.297.893,2 l/s, superficial: 537.239,6 l/s, subterránea: 939,1 l/s, sin informar: 0,0 l/s). Quienes más tienen: Hidroelectrica Ayunko S.A. (14.781.241,7 l/s); Hacienda San Lorenzo S.A. (3.262.915,2 l/s); Mario Moises Ruminot Bascur (2.010.118,4 l/s). Por uso: energia hidroeléctrica 6.129.329,0 l/s; riego 776,8 l/s; bebida/uso domestico/saneamiento 186,9 l/s.",
+  "agua": {
+   "derechos": 452,
+   "caudal_total_l_s": 21836071.95,
+   "por_tipo_l_s": {
+    "No Consuntivo": 21829642.2,
+    "Consuntivo": 6429.75,
+    "sin informar": 0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 21297893.25,
+    "Superficial": 537239.6,
+    "Subterranea": 939.1,
+    "sin informar": 0
+   },
+   "por_uso_l_s": {
+    "sin informar": 15675987.16,
+    "Energia Hidroeléctrica": 6129328.96,
+    "Otros Usos": 29676.92,
+    "Riego": 776.84,
+    "Bebida/Uso Domestico/Saneamiento": 186.94,
+    "Piscicultura": 113.8,
+    "Uso Industrial": 1.33
+   },
+   "titulares_l_s": [
+    {
+     "titular": "HIDROELECTRICA AYUNKO S.A.",
+     "caudal_l_s": 14781241.7
+    },
+    {
+     "titular": "HACIENDA SAN LORENZO S.A.",
+     "caudal_l_s": 3262915.25
+    },
+    {
+     "titular": "MARIO MOISES RUMINOT BASCUR",
+     "caudal_l_s": 2010118.4
+    },
+    {
+     "titular": "ERNESTO GERHARD HÛNE MOELLER",
+     "caudal_l_s": 609260.4
+    },
+    {
+     "titular": "COLBUN S.A.",
+     "caudal_l_s": 515728.3
+    },
+    {
+     "titular": "HIDROELECTRICA LLEUQUEREO S.A.",
+     "caudal_l_s": 240512.1
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 108362.4
+    },
+    {
+     "titular": "DUQUECO SPA",
+     "caudal_l_s": 77015.98
+    }
+   ],
+   "sin_caudal_convertible": 23,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

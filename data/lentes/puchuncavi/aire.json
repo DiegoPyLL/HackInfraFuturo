@@ -1,0 +1,6489 @@
+{
+ "comuna": "Puchuncaví",
+ "region_sinca": "V",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Campiche",
+   "en_comuna": true,
+   "key": "501",
+   "propietario": "Empresa Nacional de Energía ENEX",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -32.736201,
+   "lon_utm": -71.450857,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/182",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 1563
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 198,
+       "promedio": 21.38,
+       "max_diario": 33.09,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 347,
+       "promedio": 16.96,
+       "max_diario": 78.28,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 334,
+       "promedio": 12.7,
+       "max_diario": 64.5,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 330,
+       "promedio": 12.79,
+       "max_diario": 57.11,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 64,
+       "promedio": 21.67,
+       "max_diario": 58.04,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 290,
+       "promedio": 2.25,
+       "max_diario": 12.1,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2000-05-10",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2373,
+      "no validado": 1572
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 229,
+       "promedio": 11.46,
+       "max_diario": 142.44
+      },
+      "2001": {
+       "dias": 357,
+       "promedio": 6.28,
+       "max_diario": 35.52
+      },
+      "2002": {
+       "dias": 333,
+       "promedio": 4.87,
+       "max_diario": 24.56
+      },
+      "2003": {
+       "dias": 351,
+       "promedio": 9.64,
+       "max_diario": 52.94
+      },
+      "2004": {
+       "dias": 272,
+       "promedio": 7.12,
+       "max_diario": 38.82
+      },
+      "2005": {
+       "dias": 289,
+       "promedio": 4.88,
+       "max_diario": 19.54
+      },
+      "2006": {
+       "dias": 236,
+       "promedio": 6.52,
+       "max_diario": 21.31
+      },
+      "2007": {
+       "dias": 306,
+       "promedio": 5.62,
+       "max_diario": 20.95
+      },
+      "2013": {
+       "dias": 237,
+       "promedio": 8.48,
+       "max_diario": 42.46
+      },
+      "2014": {
+       "dias": 340,
+       "promedio": 17.15,
+       "max_diario": 115.77
+      },
+      "2015": {
+       "dias": 306,
+       "promedio": 12.71,
+       "max_diario": 110.72
+      },
+      "2016": {
+       "dias": 333,
+       "promedio": 13.43,
+       "max_diario": 54.3
+      },
+      "2017": {
+       "dias": 64,
+       "promedio": 20.86,
+       "max_diario": 57.22
+      },
+      "2026": {
+       "dias": 292,
+       "promedio": 3.86,
+       "max_diario": 17.49
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2000-05-10",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2671,
+      "no validado": 1567
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 229,
+       "promedio": 6.93,
+       "max_diario": 49.14,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 357,
+       "promedio": 6.0,
+       "max_diario": 13.84,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 333,
+       "promedio": 5.58,
+       "max_diario": 19.11,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 351,
+       "promedio": 9.11,
+       "max_diario": 51.32,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 272,
+       "promedio": 7.06,
+       "max_diario": 14.69,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 289,
+       "promedio": 4.45,
+       "max_diario": 11.58,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 236,
+       "promedio": 4.5,
+       "max_diario": 13.16,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 306,
+       "promedio": 4.6,
+       "max_diario": 11.06,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 298,
+       "promedio": 5.22,
+       "max_diario": 12.88,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 242,
+       "promedio": 4.68,
+       "max_diario": 20.55,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 332,
+       "promedio": 6.45,
+       "max_diario": 33.97,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 304,
+       "promedio": 9.26,
+       "max_diario": 22.56,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 333,
+       "promedio": 8.8,
+       "max_diario": 22.08,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 64,
+       "promedio": 2.14,
+       "max_diario": 8.96,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 292,
+       "promedio": 6.17,
+       "max_diario": 15.2,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 1301
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 168,
+       "promedio": 0.0,
+       "max_diario": 0.0
+      },
+      "2014": {
+       "dias": 130,
+       "promedio": 0.59,
+       "max_diario": 18.28
+      },
+      "2015": {
+       "dias": 319,
+       "promedio": 0.35,
+       "max_diario": 1.04
+      },
+      "2016": {
+       "dias": 333,
+       "promedio": 0.37,
+       "max_diario": 3.67
+      },
+      "2017": {
+       "dias": 61,
+       "promedio": 0.59,
+       "max_diario": 5.82
+      },
+      "2026": {
+       "dias": 290,
+       "promedio": 0.42,
+       "max_diario": 1.06
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2000-05-10",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2525,
+      "no validado": 1546
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 228,
+       "promedio": 11.46,
+       "max_diario": 25.61
+      },
+      "2001": {
+       "dias": 353,
+       "promedio": 12.5,
+       "max_diario": 28.99
+      },
+      "2002": {
+       "dias": 331,
+       "promedio": 14.9,
+       "max_diario": 28.7
+      },
+      "2003": {
+       "dias": 357,
+       "promedio": 10.79,
+       "max_diario": 26.41
+      },
+      "2004": {
+       "dias": 251,
+       "promedio": 11.17,
+       "max_diario": 23.51
+      },
+      "2005": {
+       "dias": 250,
+       "promedio": 12.59,
+       "max_diario": 23.12
+      },
+      "2006": {
+       "dias": 261,
+       "promedio": 13.66,
+       "max_diario": 25.51
+      },
+      "2007": {
+       "dias": 276,
+       "promedio": 8.36,
+       "max_diario": 17.63
+      },
+      "2008": {
+       "dias": 218,
+       "promedio": 10.12,
+       "max_diario": 21.79
+      },
+      "2013": {
+       "dias": 195,
+       "promedio": 51.57,
+       "max_diario": 525.5
+      },
+      "2014": {
+       "dias": 347,
+       "promedio": 8.23,
+       "max_diario": 40.8
+      },
+      "2015": {
+       "dias": 334,
+       "promedio": 11.37,
+       "max_diario": 26.78
+      },
+      "2016": {
+       "dias": 333,
+       "promedio": 11.31,
+       "max_diario": 33.19
+      },
+      "2017": {
+       "dias": 54,
+       "promedio": 9.69,
+       "max_diario": 30.15
+      },
+      "2026": {
+       "dias": 283,
+       "promedio": 10.09,
+       "max_diario": 30.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2002-06-22",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1584,
+      "no validado": 1573
+     },
+     "por_anio": {
+      "2002": {
+       "dias": 183,
+       "promedio": 6.11,
+       "max_diario": 22.7
+      },
+      "2003": {
+       "dias": 324,
+       "promedio": 15.72,
+       "max_diario": 51.97
+      },
+      "2004": {
+       "dias": 272,
+       "promedio": 11.54,
+       "max_diario": 37.43
+      },
+      "2005": {
+       "dias": 263,
+       "promedio": 7.51,
+       "max_diario": 22.24
+      },
+      "2006": {
+       "dias": 236,
+       "promedio": 8.63,
+       "max_diario": 26.0
+      },
+      "2007": {
+       "dias": 306,
+       "promedio": 8.15,
+       "max_diario": 20.7
+      },
+      "2013": {
+       "dias": 238,
+       "promedio": 12.72,
+       "max_diario": 49.8
+      },
+      "2014": {
+       "dias": 340,
+       "promedio": 23.45,
+       "max_diario": 116.22
+      },
+      "2015": {
+       "dias": 306,
+       "promedio": 21.89,
+       "max_diario": 116.0
+      },
+      "2016": {
+       "dias": 333,
+       "promedio": 22.24,
+       "max_diario": 74.57
+      },
+      "2017": {
+       "dias": 64,
+       "promedio": 23.0,
+       "max_diario": 58.93
+      },
+      "2026": {
+       "dias": 292,
+       "promedio": 9.77,
+       "max_diario": 30.6
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2000-04-03",
+     "ultimo_dato": "2008-12-29",
+     "registros": {
+      "preliminar": 423
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 3,
+       "promedio": 36.19,
+       "max_diario": 44.21,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 65,
+       "promedio": 26.44,
+       "max_diario": 56.45,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 119,
+       "promedio": 36.32,
+       "max_diario": 101.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 116,
+       "promedio": 35.51,
+       "max_diario": 83.95,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 120,
+       "promedio": 37.15,
+       "max_diario": 147.61,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.736201,
+   "lon": -71.450857,
+   "certeza": "✔",
+   "distancia_km": 1.5
+  },
+  {
+   "nombre": "Puchuncaví",
+   "en_comuna": true,
+   "key": "505",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -32.718731,
+   "lon_utm": -71.407326,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/200",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "1993-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 8443,
+      "no validado": 3913
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 365,
+       "promedio": 37.49,
+       "max_diario": 164.47,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "1994": {
+       "dias": 365,
+       "promedio": 43.47,
+       "max_diario": 208.07,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "1995": {
+       "dias": 360,
+       "promedio": 50.83,
+       "max_diario": 235.83,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": false
+      },
+      "1996": {
+       "dias": 366,
+       "promedio": 54.29,
+       "max_diario": 278.89,
+       "dias_sobre_norma_diaria": 15,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 365,
+       "promedio": 37.35,
+       "max_diario": 253.16,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 365,
+       "promedio": 19.99,
+       "max_diario": 100.29,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 361,
+       "promedio": 13.46,
+       "max_diario": 58.09,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 366,
+       "promedio": 15.92,
+       "max_diario": 65.32,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 365,
+       "promedio": 9.24,
+       "max_diario": 54.12,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 365,
+       "promedio": 8.21,
+       "max_diario": 35.69,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 365,
+       "promedio": 6.14,
+       "max_diario": 29.63,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 366,
+       "promedio": 8.35,
+       "max_diario": 56.79,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 365,
+       "promedio": 6.52,
+       "max_diario": 29.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 365,
+       "promedio": 9.96,
+       "max_diario": 37.31,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 359,
+       "promedio": 12.06,
+       "max_diario": 72.18,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 366,
+       "promedio": 11.98,
+       "max_diario": 39.89,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 365,
+       "promedio": 9.7,
+       "max_diario": 51.62,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 364,
+       "promedio": 7.94,
+       "max_diario": 28.5,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 6.33,
+       "max_diario": 29.03,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 364,
+       "promedio": 6.48,
+       "max_diario": 24.41,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 9.39,
+       "max_diario": 28.84,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 365,
+       "promedio": 8.86,
+       "max_diario": 31.7,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 364,
+       "promedio": 6.5,
+       "max_diario": 31.55,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 6.28,
+       "max_diario": 38.97,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 365,
+       "promedio": 5.84,
+       "max_diario": 22.24,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 365,
+       "promedio": 5.66,
+       "max_diario": 19.23,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 4.75,
+       "max_diario": 19.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 5.01,
+       "max_diario": 13.33,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 5.76,
+       "max_diario": 13.87,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 365,
+       "promedio": 6.19,
+       "max_diario": 16.33,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 4.24,
+       "max_diario": 10.15,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 5.0,
+       "max_diario": 7.93,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 363,
+       "promedio": 4.89,
+       "max_diario": 26.49,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 337,
+       "promedio": 4.94,
+       "max_diario": 12.18,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2379,
+      "no validado": 3852
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 9.42,
+       "max_diario": 28.06
+      },
+      "2010": {
+       "dias": 364,
+       "promedio": 10.42,
+       "max_diario": 39.22
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 11.25,
+       "max_diario": 62.87
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 10.47,
+       "max_diario": 70.25
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 11.38,
+       "max_diario": 38.74
+      },
+      "2014": {
+       "dias": 365,
+       "promedio": 11.89,
+       "max_diario": 43.26
+      },
+      "2015": {
+       "dias": 364,
+       "promedio": 10.63,
+       "max_diario": 38.73
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 10.78,
+       "max_diario": 37.45
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 9.92,
+       "max_diario": 29.45
+      },
+      "2018": {
+       "dias": 362,
+       "promedio": 10.71,
+       "max_diario": 40.78
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 9.14,
+       "max_diario": 35.5
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 7.77,
+       "max_diario": 28.97
+      },
+      "2021": {
+       "dias": 346,
+       "promedio": 8.29,
+       "max_diario": 33.74
+      },
+      "2022": {
+       "dias": 359,
+       "promedio": 8.97,
+       "max_diario": 31.98
+      },
+      "2023": {
+       "dias": 362,
+       "promedio": 8.98,
+       "max_diario": 27.42
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 8.2,
+       "max_diario": 31.8
+      },
+      "2025": {
+       "dias": 355,
+       "promedio": 9.84,
+       "max_diario": 35.39
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 6.43,
+       "max_diario": 26.48
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "1986-05-08",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 3848,
+      "preliminar": 2377
+     },
+     "por_anio": {
+      "1986": {
+       "dias": 2,
+       "promedio": 0.0,
+       "max_diario": 0.0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 122,
+       "promedio": 8.26,
+       "max_diario": 13.78,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 364,
+       "promedio": 8.67,
+       "max_diario": 24.98,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 358,
+       "promedio": 9.4,
+       "max_diario": 20.91,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 8.97,
+       "max_diario": 23.83,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 9.61,
+       "max_diario": 48.61,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 6.56,
+       "max_diario": 14.08,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 364,
+       "promedio": 6.05,
+       "max_diario": 12.72,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 5.78,
+       "max_diario": 14.32,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 5.55,
+       "max_diario": 8.46,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 362,
+       "promedio": 5.57,
+       "max_diario": 10.11,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 7.93,
+       "max_diario": 24.91,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 8.99,
+       "max_diario": 19.86,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 359,
+       "promedio": 8.17,
+       "max_diario": 17.45,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 359,
+       "promedio": 7.88,
+       "max_diario": 17.37,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 362,
+       "promedio": 7.51,
+       "max_diario": 16.74,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 7.38,
+       "max_diario": 18.34,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 355,
+       "promedio": 7.11,
+       "max_diario": 15.51,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 318,
+       "promedio": 3.34,
+       "max_diario": 11.25,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2010-01-30",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2203,
+      "no validado": 3868
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 335,
+       "promedio": 11.98,
+       "max_diario": 40.3
+      },
+      "2011": {
+       "dias": 357,
+       "promedio": 9.67,
+       "max_diario": 22.59
+      },
+      "2012": {
+       "dias": 361,
+       "promedio": 12.62,
+       "max_diario": 28.97
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 13.98,
+       "max_diario": 27.89
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 18.34,
+       "max_diario": 41.4
+      },
+      "2015": {
+       "dias": 360,
+       "promedio": 13.74,
+       "max_diario": 33.42
+      },
+      "2016": {
+       "dias": 358,
+       "promedio": 11.78,
+       "max_diario": 30.01
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 14.24,
+       "max_diario": 30.18
+      },
+      "2018": {
+       "dias": 355,
+       "promedio": 11.78,
+       "max_diario": 28.0
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 14.47,
+       "max_diario": 29.0
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 10.41,
+       "max_diario": 24.0
+      },
+      "2021": {
+       "dias": 364,
+       "promedio": 8.61,
+       "max_diario": 19.0
+      },
+      "2022": {
+       "dias": 363,
+       "promedio": 9.1,
+       "max_diario": 18.0
+      },
+      "2023": {
+       "dias": 360,
+       "promedio": 12.18,
+       "max_diario": 29.0
+      },
+      "2024": {
+       "dias": 361,
+       "promedio": 25.64,
+       "max_diario": 50.0
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 25.74,
+       "max_diario": 54.0
+      },
+      "2026": {
+       "dias": 329,
+       "promedio": 17.97,
+       "max_diario": 33.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2379,
+      "no validado": 3867
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 17.61,
+       "max_diario": 40.7
+      },
+      "2010": {
+       "dias": 364,
+       "promedio": 19.05,
+       "max_diario": 49.26
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 20.61,
+       "max_diario": 74.13
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 19.45,
+       "max_diario": 92.79
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 20.98,
+       "max_diario": 54.62
+      },
+      "2014": {
+       "dias": 365,
+       "promedio": 18.42,
+       "max_diario": 55.47
+      },
+      "2015": {
+       "dias": 364,
+       "promedio": 16.67,
+       "max_diario": 46.85
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 16.47,
+       "max_diario": 45.22
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 15.46,
+       "max_diario": 37.44
+      },
+      "2018": {
+       "dias": 362,
+       "promedio": 16.28,
+       "max_diario": 50.9
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 17.06,
+       "max_diario": 60.4
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 16.76,
+       "max_diario": 41.27
+      },
+      "2021": {
+       "dias": 359,
+       "promedio": 16.25,
+       "max_diario": 47.85
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 16.79,
+       "max_diario": 45.44
+      },
+      "2023": {
+       "dias": 362,
+       "promedio": 16.48,
+       "max_diario": 42.12
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 15.58,
+       "max_diario": 42.62
+      },
+      "2025": {
+       "dias": 355,
+       "promedio": 16.95,
+       "max_diario": 49.49
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 9.74,
+       "max_diario": 30.61
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "1993-01-03",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2797,
+      "no validado": 3643
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 102,
+       "promedio": 89.39,
+       "max_diario": 160.0,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": true
+      },
+      "1994": {
+       "dias": 97,
+       "promedio": 62.59,
+       "max_diario": 71.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "1995": {
+       "dias": 100,
+       "promedio": 53.96,
+       "max_diario": 58.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "1996": {
+       "dias": 108,
+       "promedio": 47.16,
+       "max_diario": 50.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 105,
+       "promedio": 42.68,
+       "max_diario": 45.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 105,
+       "promedio": 38.93,
+       "max_diario": 41.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 109,
+       "promedio": 36.03,
+       "max_diario": 38.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 183,
+       "promedio": 32.5,
+       "max_diario": 75.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 193,
+       "promedio": 28.99,
+       "max_diario": 68.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 195,
+       "promedio": 29.04,
+       "max_diario": 65.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 188,
+       "promedio": 30.27,
+       "max_diario": 79.5,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 190,
+       "promedio": 26.9,
+       "max_diario": 88.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 192,
+       "promedio": 25.4,
+       "max_diario": 144.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 193,
+       "promedio": 24.11,
+       "max_diario": 80.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 122,
+       "promedio": 36.59,
+       "max_diario": 88.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 129,
+       "promedio": 35.36,
+       "max_diario": 77.4,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 122,
+       "promedio": 37.89,
+       "max_diario": 73.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 101,
+       "promedio": 33.91,
+       "max_diario": 70.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 333,
+       "promedio": 39.41,
+       "max_diario": 88.52,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 39.06,
+       "max_diario": 180.58,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 35.44,
+       "max_diario": 78.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 360,
+       "promedio": 38.72,
+       "max_diario": 87.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 39.68,
+       "max_diario": 83.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 38.92,
+       "max_diario": 92.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 44.07,
+       "max_diario": 89.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 40.06,
+       "max_diario": 81.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 364,
+       "promedio": 44.46,
+       "max_diario": 84.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 353,
+       "promedio": 44.22,
+       "max_diario": 100.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 325,
+       "promedio": 38.37,
+       "max_diario": 95.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2016-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 262,
+      "no validado": 3623
+     },
+     "por_anio": {
+      "2016": {
+       "dias": 332,
+       "promedio": 17.41,
+       "max_diario": 47.58,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 363,
+       "promedio": 14.77,
+       "max_diario": 42.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 14.68,
+       "max_diario": 39.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 360,
+       "promedio": 14.38,
+       "max_diario": 33.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 361,
+       "promedio": 14.22,
+       "max_diario": 30.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 353,
+       "promedio": 14.6,
+       "max_diario": 47.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 362,
+       "promedio": 15.57,
+       "max_diario": 39.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 14.51,
+       "max_diario": 40.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 349,
+       "promedio": 15.7,
+       "max_diario": 35.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 17.65,
+       "max_diario": 63.0,
+       "dias_sobre_norma_diaria": 9,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 325,
+       "promedio": 14.44,
+       "max_diario": 53.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.718731,
+   "lon": -71.407326,
+   "certeza": "✔",
+   "distancia_km": 3.3
+  },
+  {
+   "nombre": "La Greda",
+   "en_comuna": true,
+   "key": "503",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -32.748276,
+   "lon_utm": -71.474214,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/278",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "1993-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 8380,
+      "no validado": 3933
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 364,
+       "promedio": 30.39,
+       "max_diario": 406.88,
+       "dias_sobre_norma_diaria": 9,
+       "sobre_norma_anual": false
+      },
+      "1994": {
+       "dias": 365,
+       "promedio": 24.82,
+       "max_diario": 257.63,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      },
+      "1995": {
+       "dias": 360,
+       "promedio": 41.64,
+       "max_diario": 344.94,
+       "dias_sobre_norma_diaria": 13,
+       "sobre_norma_anual": false
+      },
+      "1996": {
+       "dias": 366,
+       "promedio": 37.05,
+       "max_diario": 270.01,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 365,
+       "promedio": 15.78,
+       "max_diario": 186.72,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 365,
+       "promedio": 7.65,
+       "max_diario": 67.71,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 361,
+       "promedio": 9.24,
+       "max_diario": 68.54,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 365,
+       "promedio": 9.24,
+       "max_diario": 69.29,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 364,
+       "promedio": 10.39,
+       "max_diario": 117.53,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 361,
+       "promedio": 6.1,
+       "max_diario": 54.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 365,
+       "promedio": 6.28,
+       "max_diario": 61.23,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 359,
+       "promedio": 5.91,
+       "max_diario": 59.4,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 365,
+       "promedio": 6.6,
+       "max_diario": 40.81,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 364,
+       "promedio": 10.56,
+       "max_diario": 55.8,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 365,
+       "promedio": 10.43,
+       "max_diario": 79.09,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 366,
+       "promedio": 12.73,
+       "max_diario": 101.99,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 365,
+       "promedio": 12.94,
+       "max_diario": 52.27,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 364,
+       "promedio": 2.92,
+       "max_diario": 18.64,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 4.39,
+       "max_diario": 44.11,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 5.92,
+       "max_diario": 46.39,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 363,
+       "promedio": 8.7,
+       "max_diario": 43.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 10.78,
+       "max_diario": 68.75,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 362,
+       "promedio": 5.61,
+       "max_diario": 50.53,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 5.12,
+       "max_diario": 35.43,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 6.38,
+       "max_diario": 35.64,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 6.75,
+       "max_diario": 40.45,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 4.51,
+       "max_diario": 20.61,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 4.17,
+       "max_diario": 16.78,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 364,
+       "promedio": 5.0,
+       "max_diario": 13.34,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 5.1,
+       "max_diario": 17.68,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 364,
+       "promedio": 2.88,
+       "max_diario": 8.97,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 2.94,
+       "max_diario": 5.85,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 362,
+       "promedio": 2.94,
+       "max_diario": 6.3,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 318,
+       "promedio": 2.85,
+       "max_diario": 9.33,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2304,
+      "no validado": 3890
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 11.49,
+       "max_diario": 46.7
+      },
+      "2010": {
+       "dias": 358,
+       "promedio": 8.79,
+       "max_diario": 39.01
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 10.34,
+       "max_diario": 56.53
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 11.78,
+       "max_diario": 88.52
+      },
+      "2013": {
+       "dias": 363,
+       "promedio": 11.07,
+       "max_diario": 45.0
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 11.88,
+       "max_diario": 89.35
+      },
+      "2015": {
+       "dias": 358,
+       "promedio": 8.88,
+       "max_diario": 63.51
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 8.66,
+       "max_diario": 48.45
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 8.83,
+       "max_diario": 33.36
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 9.39,
+       "max_diario": 58.76
+      },
+      "2019": {
+       "dias": 360,
+       "promedio": 8.5,
+       "max_diario": 38.75
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 6.71,
+       "max_diario": 29.19
+      },
+      "2021": {
+       "dias": 350,
+       "promedio": 7.61,
+       "max_diario": 29.04
+      },
+      "2022": {
+       "dias": 357,
+       "promedio": 7.76,
+       "max_diario": 29.51
+      },
+      "2023": {
+       "dias": 356,
+       "promedio": 6.77,
+       "max_diario": 30.19
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 7.74,
+       "max_diario": 36.94
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 8.78,
+       "max_diario": 28.62
+      },
+      "2026": {
+       "dias": 317,
+       "promedio": 5.96,
+       "max_diario": 31.97
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2290,
+      "no validado": 3898
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 7.57,
+       "max_diario": 11.83,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 353,
+       "promedio": 7.6,
+       "max_diario": 18.83,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 8.59,
+       "max_diario": 18.97,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 360,
+       "promedio": 8.53,
+       "max_diario": 22.81,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 356,
+       "promedio": 9.0,
+       "max_diario": 21.36,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 10.42,
+       "max_diario": 19.91,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 358,
+       "promedio": 9.95,
+       "max_diario": 22.47,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 9.27,
+       "max_diario": 17.93,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 9.15,
+       "max_diario": 17.44,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 9.59,
+       "max_diario": 18.92,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 362,
+       "promedio": 7.89,
+       "max_diario": 15.2,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 361,
+       "promedio": 7.44,
+       "max_diario": 15.56,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 8.18,
+       "max_diario": 18.67,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 9.81,
+       "max_diario": 21.63,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 356,
+       "promedio": 9.05,
+       "max_diario": 20.26,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 9.05,
+       "max_diario": 25.61,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 6.8,
+       "max_diario": 15.7,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 317,
+       "promedio": 7.44,
+       "max_diario": 17.37,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2010-01-30",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2152,
+      "no validado": 3898
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 335,
+       "promedio": 7.27,
+       "max_diario": 21.22
+      },
+      "2011": {
+       "dias": 359,
+       "promedio": 7.58,
+       "max_diario": 21.21
+      },
+      "2012": {
+       "dias": 354,
+       "promedio": 7.88,
+       "max_diario": 17.68
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 9.14,
+       "max_diario": 21.15
+      },
+      "2014": {
+       "dias": 362,
+       "promedio": 11.08,
+       "max_diario": 29.12
+      },
+      "2015": {
+       "dias": 358,
+       "promedio": 13.42,
+       "max_diario": 31.0
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 9.36,
+       "max_diario": 27.0
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 9.82,
+       "max_diario": 21.0
+      },
+      "2018": {
+       "dias": 363,
+       "promedio": 10.38,
+       "max_diario": 29.0
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 11.69,
+       "max_diario": 24.0
+      },
+      "2020": {
+       "dias": 357,
+       "promedio": 11.1,
+       "max_diario": 27.0
+      },
+      "2021": {
+       "dias": 359,
+       "promedio": 13.36,
+       "max_diario": 29.0
+      },
+      "2022": {
+       "dias": 357,
+       "promedio": 14.28,
+       "max_diario": 31.0
+      },
+      "2023": {
+       "dias": 356,
+       "promedio": 15.34,
+       "max_diario": 38.0
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 25.17,
+       "max_diario": 51.0
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 19.35,
+       "max_diario": 59.0
+      },
+      "2026": {
+       "dias": 319,
+       "promedio": 14.76,
+       "max_diario": 32.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2304,
+      "no validado": 3914
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 19.03,
+       "max_diario": 54.69
+      },
+      "2010": {
+       "dias": 358,
+       "promedio": 16.29,
+       "max_diario": 48.37
+      },
+      "2011": {
+       "dias": 360,
+       "promedio": 18.91,
+       "max_diario": 72.44
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 20.25,
+       "max_diario": 110.53
+      },
+      "2013": {
+       "dias": 363,
+       "promedio": 19.84,
+       "max_diario": 66.36
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 22.23,
+       "max_diario": 103.29
+      },
+      "2015": {
+       "dias": 358,
+       "promedio": 18.81,
+       "max_diario": 78.22
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 17.91,
+       "max_diario": 66.38
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 17.97,
+       "max_diario": 47.35
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 18.96,
+       "max_diario": 76.98
+      },
+      "2019": {
+       "dias": 364,
+       "promedio": 16.28,
+       "max_diario": 49.42
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 14.04,
+       "max_diario": 44.75
+      },
+      "2021": {
+       "dias": 362,
+       "promedio": 15.53,
+       "max_diario": 44.93
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 17.49,
+       "max_diario": 51.14
+      },
+      "2023": {
+       "dias": 356,
+       "promedio": 15.82,
+       "max_diario": 49.74
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 16.79,
+       "max_diario": 61.54
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 15.61,
+       "max_diario": 41.8
+      },
+      "2026": {
+       "dias": 317,
+       "promedio": 13.4,
+       "max_diario": 43.06
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "1993-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 4301,
+      "no validado": 3916
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 118,
+       "promedio": 61.4,
+       "max_diario": 170.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": true
+      },
+      "1994": {
+       "dias": 117,
+       "promedio": 68.76,
+       "max_diario": 233.0,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "1995": {
+       "dias": 120,
+       "promedio": 62.07,
+       "max_diario": 228.0,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "1996": {
+       "dias": 111,
+       "promedio": 62.58,
+       "max_diario": 327.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": true
+      },
+      "1997": {
+       "dias": 127,
+       "promedio": 69.55,
+       "max_diario": 288.0,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": true
+      },
+      "1998": {
+       "dias": 120,
+       "promedio": 74.9,
+       "max_diario": 216.0,
+       "dias_sobre_norma_diaria": 10,
+       "sobre_norma_anual": true
+      },
+      "1999": {
+       "dias": 120,
+       "promedio": 56.27,
+       "max_diario": 170.0,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "2000": {
+       "dias": 120,
+       "promedio": 53.41,
+       "max_diario": 289.0,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": true
+      },
+      "2001": {
+       "dias": 122,
+       "promedio": 45.64,
+       "max_diario": 151.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 122,
+       "promedio": 45.37,
+       "max_diario": 148.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 119,
+       "promedio": 45.73,
+       "max_diario": 104.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 122,
+       "promedio": 39.44,
+       "max_diario": 95.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 122,
+       "promedio": 41.02,
+       "max_diario": 144.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 121,
+       "promedio": 46.4,
+       "max_diario": 239.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 116,
+       "promedio": 46.12,
+       "max_diario": 100.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 122,
+       "promedio": 47.61,
+       "max_diario": 376.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 199,
+       "promedio": 53.35,
+       "max_diario": 142.63,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": true
+      },
+      "2010": {
+       "dias": 364,
+       "promedio": 47.09,
+       "max_diario": 204.69,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 358,
+       "promedio": 46.57,
+       "max_diario": 157.25,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 360,
+       "promedio": 38.02,
+       "max_diario": 117.02,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 359,
+       "promedio": 40.13,
+       "max_diario": 91.29,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 363,
+       "promedio": 37.84,
+       "max_diario": 91.12,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 362,
+       "promedio": 38.88,
+       "max_diario": 100.64,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 358,
+       "promedio": 46.13,
+       "max_diario": 103.6,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 39.46,
+       "max_diario": 142.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 362,
+       "promedio": 40.6,
+       "max_diario": 98.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 360,
+       "promedio": 41.11,
+       "max_diario": 102.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 37.97,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 359,
+       "promedio": 36.74,
+       "max_diario": 95.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 35.47,
+       "max_diario": 83.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 364,
+       "promedio": 39.39,
+       "max_diario": 88.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 361,
+       "promedio": 41.48,
+       "max_diario": 97.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 364,
+       "promedio": 36.09,
+       "max_diario": 80.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 319,
+       "promedio": 34.64,
+       "max_diario": 105.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2012-07-29",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1351,
+      "no validado": 3766
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 155,
+       "promedio": 14.36,
+       "max_diario": 32.82,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 17.98,
+       "max_diario": 46.56,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 358,
+       "promedio": 15.18,
+       "max_diario": 43.23,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 13.99,
+       "max_diario": 42.28,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 358,
+       "promedio": 15.78,
+       "max_diario": 38.73,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 357,
+       "promedio": 13.06,
+       "max_diario": 42.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 345,
+       "promedio": 16.16,
+       "max_diario": 60.0,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 353,
+       "promedio": 15.19,
+       "max_diario": 41.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 355,
+       "promedio": 14.47,
+       "max_diario": 43.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 351,
+       "promedio": 16.37,
+       "max_diario": 68.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 362,
+       "promedio": 15.5,
+       "max_diario": 75.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 364,
+       "promedio": 14.77,
+       "max_diario": 43.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 15.27,
+       "max_diario": 44.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 15.72,
+       "max_diario": 56.0,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 317,
+       "promedio": 14.09,
+       "max_diario": 46.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.748276,
+   "lon": -71.474214,
+   "certeza": "✔",
+   "distancia_km": 4.0
+  },
+  {
+   "nombre": "Los Maitenes",
+   "en_comuna": true,
+   "key": "504",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -32.764345,
+   "lon_utm": -71.454509,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/136",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "1993-03-31",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 8181,
+      "no validado": 3902
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 156,
+       "promedio": 60.88,
+       "max_diario": 284.31,
+       "dias_sobre_norma_diaria": 11,
+       "sobre_norma_anual": true
+      },
+      "1994": {
+       "dias": 364,
+       "promedio": 61.26,
+       "max_diario": 228.94,
+       "dias_sobre_norma_diaria": 17,
+       "sobre_norma_anual": true
+      },
+      "1995": {
+       "dias": 359,
+       "promedio": 79.54,
+       "max_diario": 406.89,
+       "dias_sobre_norma_diaria": 49,
+       "sobre_norma_anual": true
+      },
+      "1996": {
+       "dias": 366,
+       "promedio": 83.83,
+       "max_diario": 335.63,
+       "dias_sobre_norma_diaria": 53,
+       "sobre_norma_anual": true
+      },
+      "1997": {
+       "dias": 363,
+       "promedio": 48.69,
+       "max_diario": 309.47,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 365,
+       "promedio": 31.86,
+       "max_diario": 127.01,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 361,
+       "promedio": 19.77,
+       "max_diario": 106.54,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 366,
+       "promedio": 24.75,
+       "max_diario": 152.43,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 365,
+       "promedio": 26.62,
+       "max_diario": 157.59,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 365,
+       "promedio": 18.17,
+       "max_diario": 103.2,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 365,
+       "promedio": 11.78,
+       "max_diario": 54.82,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 366,
+       "promedio": 12.73,
+       "max_diario": 60.32,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 365,
+       "promedio": 13.75,
+       "max_diario": 56.82,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 365,
+       "promedio": 19.04,
+       "max_diario": 84.88,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 363,
+       "promedio": 20.88,
+       "max_diario": 94.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 363,
+       "promedio": 23.33,
+       "max_diario": 87.09,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 364,
+       "promedio": 20.89,
+       "max_diario": 85.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 360,
+       "promedio": 16.02,
+       "max_diario": 89.92,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2011": {
+       "dias": 355,
+       "promedio": 14.14,
+       "max_diario": 73.73,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 362,
+       "promedio": 11.84,
+       "max_diario": 50.72,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 12.81,
+       "max_diario": 63.52,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 364,
+       "promedio": 11.96,
+       "max_diario": 67.89,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 361,
+       "promedio": 11.42,
+       "max_diario": 44.97,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 366,
+       "promedio": 10.58,
+       "max_diario": 55.76,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 361,
+       "promedio": 10.93,
+       "max_diario": 50.62,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 11.62,
+       "max_diario": 51.33,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 8.84,
+       "max_diario": 32.05,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 7.26,
+       "max_diario": 41.55,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 8.17,
+       "max_diario": 32.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 5.88,
+       "max_diario": 37.27,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 5.8,
+       "max_diario": 34.76,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 3.73,
+       "max_diario": 11.88,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 360,
+       "promedio": 4.63,
+       "max_diario": 10.13,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 311,
+       "promedio": 3.9,
+       "max_diario": 13.56,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.764345,
+   "lon": -71.454509,
+   "certeza": "✔",
+   "distancia_km": 4.6
+  },
+  {
+   "nombre": "Terminal Concentrados",
+   "en_comuna": true,
+   "key": "502",
+   "propietario": "Puerto Ventanas S.A",
+   "operador": "NO INFORMADO",
+   "lat_utm": -32.75109,
+   "lon_utm": -71.480108,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/73",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2000-04-03",
+     "ultimo_dato": "2008-12-29",
+     "registros": {
+      "preliminar": 831
+     },
+     "por_anio": {
+      "2000": {
+       "dias": 3,
+       "promedio": 36.19,
+       "max_diario": 44.21,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 66,
+       "promedio": 72.63,
+       "max_diario": 466.49,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "2002": {
+       "dias": 80,
+       "promedio": 72.76,
+       "max_diario": 308.96,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": true
+      },
+      "2003": {
+       "dias": 111,
+       "promedio": 62.07,
+       "max_diario": 193.32,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": true
+      },
+      "2004": {
+       "dias": 116,
+       "promedio": 46.25,
+       "max_diario": 91.79,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 100,
+       "promedio": 53.26,
+       "max_diario": 486.15,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": true
+      },
+      "2006": {
+       "dias": 119,
+       "promedio": 36.32,
+       "max_diario": 101.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 116,
+       "promedio": 35.51,
+       "max_diario": 83.95,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 120,
+       "promedio": 37.15,
+       "max_diario": 147.61,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -32.75109,
+   "lon": -71.480108,
+   "certeza": "✔",
+   "distancia_km": 4.6
+  },
+  {
+   "nombre": "Meteorológica Principal",
+   "en_comuna": true,
+   "key": "508",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -32.765855,
+   "lon_utm": -71.484039,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/109",
+   "parametros": [],
+   "activa": false,
+   "lat": -32.765855,
+   "lon": -71.484039,
+   "certeza": "✔",
+   "distancia_km": 6.0
+  },
+  {
+   "nombre": "Ventanas",
+   "en_comuna": true,
+   "key": "548",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -31.840542,
+   "lon_utm": -71.456405,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/188",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1254,
+      "no validado": 3773
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 351,
+       "promedio": 7.01,
+       "max_diario": 52.07,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 355,
+       "promedio": 7.16,
+       "max_diario": 48.37,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 6.56,
+       "max_diario": 42.77,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 366,
+       "promedio": 6.64,
+       "max_diario": 67.33,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 5.86,
+       "max_diario": 29.35,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 5.95,
+       "max_diario": 28.82,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 4.56,
+       "max_diario": 28.82,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 4.15,
+       "max_diario": 17.81,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 4.28,
+       "max_diario": 23.07,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 364,
+       "promedio": 2.33,
+       "max_diario": 12.41,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 3.06,
+       "max_diario": 11.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 363,
+       "promedio": 2.83,
+       "max_diario": 6.4,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 2.85,
+       "max_diario": 7.21,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 336,
+       "promedio": 2.57,
+       "max_diario": 7.15,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2013-03-13",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 3810,
+      "preliminar": 1129
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 276,
+       "promedio": 5.33,
+       "max_diario": 69.58
+      },
+      "2014": {
+       "dias": 355,
+       "promedio": 5.93,
+       "max_diario": 58.29
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 4.35,
+       "max_diario": 31.33
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 4.59,
+       "max_diario": 48.09
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 4.17,
+       "max_diario": 30.66
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 5.48,
+       "max_diario": 53.07
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 4.29,
+       "max_diario": 23.68
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 3.31,
+       "max_diario": 17.88
+      },
+      "2021": {
+       "dias": 363,
+       "promedio": 3.13,
+       "max_diario": 13.64
+      },
+      "2022": {
+       "dias": 364,
+       "promedio": 3.95,
+       "max_diario": 19.62
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 3.67,
+       "max_diario": 13.45
+      },
+      "2024": {
+       "dias": 355,
+       "promedio": 4.46,
+       "max_diario": 18.25
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 5.45,
+       "max_diario": 23.82
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 5.56,
+       "max_diario": 18.21
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1239,
+      "no validado": 3763
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 338,
+       "promedio": 6.55,
+       "max_diario": 21.57,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 355,
+       "promedio": 8.07,
+       "max_diario": 23.65,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 8.08,
+       "max_diario": 22.14,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 8.42,
+       "max_diario": 21.53,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 361,
+       "promedio": 8.35,
+       "max_diario": 19.3,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 8.06,
+       "max_diario": 23.8,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 7.0,
+       "max_diario": 16.55,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 7.64,
+       "max_diario": 17.67,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 363,
+       "promedio": 6.33,
+       "max_diario": 19.59,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 364,
+       "promedio": 6.78,
+       "max_diario": 21.07,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 6.87,
+       "max_diario": 19.87,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 355,
+       "promedio": 5.86,
+       "max_diario": 16.45,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 6.96,
+       "max_diario": 17.75,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 6.19,
+       "max_diario": 17.23,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1246,
+      "no validado": 3758
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 345,
+       "promedio": 10.79,
+       "max_diario": 37.84
+      },
+      "2014": {
+       "dias": 355,
+       "promedio": 15.07,
+       "max_diario": 30.19
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 17.98,
+       "max_diario": 37.07
+      },
+      "2016": {
+       "dias": 366,
+       "promedio": 12.01,
+       "max_diario": 27.22
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 12.78,
+       "max_diario": 26.0
+      },
+      "2018": {
+       "dias": 357,
+       "promedio": 14.33,
+       "max_diario": 32.0
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 14.6,
+       "max_diario": 27.0
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 12.47,
+       "max_diario": 24.0
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 11.28,
+       "max_diario": 20.0
+      },
+      "2022": {
+       "dias": 364,
+       "promedio": 10.9,
+       "max_diario": 19.0
+      },
+      "2023": {
+       "dias": 364,
+       "promedio": 12.39,
+       "max_diario": 29.0
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 17.96,
+       "max_diario": 35.0
+      },
+      "2025": {
+       "dias": 343,
+       "promedio": 19.65,
+       "max_diario": 53.0
+      },
+      "2026": {
+       "dias": 337,
+       "promedio": 18.8,
+       "max_diario": 34.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2013-03-13",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 3811,
+      "preliminar": 1129
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 276,
+       "promedio": 10.37,
+       "max_diario": 76.94
+      },
+      "2014": {
+       "dias": 355,
+       "promedio": 13.96,
+       "max_diario": 68.24
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 12.4,
+       "max_diario": 47.14
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 12.97,
+       "max_diario": 69.62
+      },
+      "2017": {
+       "dias": 361,
+       "promedio": 12.48,
+       "max_diario": 41.96
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 13.5,
+       "max_diario": 69.09
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 11.25,
+       "max_diario": 36.97
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 10.91,
+       "max_diario": 33.31
+      },
+      "2021": {
+       "dias": 363,
+       "promedio": 9.45,
+       "max_diario": 31.64
+      },
+      "2022": {
+       "dias": 364,
+       "promedio": 10.73,
+       "max_diario": 40.69
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 10.54,
+       "max_diario": 32.55
+      },
+      "2024": {
+       "dias": 355,
+       "promedio": 10.31,
+       "max_diario": 31.41
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 12.41,
+       "max_diario": 39.77
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 11.75,
+       "max_diario": 35.35
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1220,
+      "no validado": 3716
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 340,
+       "promedio": 51.73,
+       "max_diario": 144.06,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": true
+      },
+      "2014": {
+       "dias": 351,
+       "promedio": 41.77,
+       "max_diario": 117.13,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 342,
+       "promedio": 46.2,
+       "max_diario": 148.46,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 357,
+       "promedio": 57.48,
+       "max_diario": 142.07,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 359,
+       "promedio": 43.73,
+       "max_diario": 129.8,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 347,
+       "promedio": 43.15,
+       "max_diario": 105.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 358,
+       "promedio": 47.28,
+       "max_diario": 137.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 39.6,
+       "max_diario": 141.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 37.51,
+       "max_diario": 145.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 362,
+       "promedio": 41.66,
+       "max_diario": 129.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 358,
+       "promedio": 43.3,
+       "max_diario": 152.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 45.83,
+       "max_diario": 103.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 349,
+       "promedio": 41.75,
+       "max_diario": 114.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 330,
+       "promedio": 41.27,
+       "max_diario": 113.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2013-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1238,
+      "no validado": 3618
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 345,
+       "promedio": 16.92,
+       "max_diario": 43.96,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 345,
+       "promedio": 15.16,
+       "max_diario": 39.23,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 353,
+       "promedio": 19.16,
+       "max_diario": 56.28,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 361,
+       "promedio": 16.98,
+       "max_diario": 46.71,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 14.03,
+       "max_diario": 36.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 359,
+       "promedio": 14.61,
+       "max_diario": 38.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 358,
+       "promedio": 15.82,
+       "max_diario": 65.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 13.58,
+       "max_diario": 31.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 359,
+       "promedio": 16.25,
+       "max_diario": 56.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 353,
+       "promedio": 14.64,
+       "max_diario": 34.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 334,
+       "promedio": 18.25,
+       "max_diario": 46.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 338,
+       "promedio": 18.41,
+       "max_diario": 60.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 305,
+       "promedio": 17.37,
+       "max_diario": 48.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 323,
+       "promedio": 12.93,
+       "max_diario": 31.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -31.840542,
+   "lon": -71.456405,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 100.244 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 98.3
+  },
+  {
+   "nombre": "Valle Alegre",
+   "en_comuna": false,
+   "key": "507",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -32.807605,
+   "lon_utm": -71.436308,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/507",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "1993-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 7834,
+      "no validado": 3798
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 365,
+       "promedio": 28.81,
+       "max_diario": 137.57,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1994": {
+       "dias": 365,
+       "promedio": 34.05,
+       "max_diario": 249.64,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": false
+      },
+      "1995": {
+       "dias": 359,
+       "promedio": 39.31,
+       "max_diario": 342.08,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": false
+      },
+      "1996": {
+       "dias": 366,
+       "promedio": 44.77,
+       "max_diario": 254.94,
+       "dias_sobre_norma_diaria": 9,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 365,
+       "promedio": 28.06,
+       "max_diario": 170.17,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 365,
+       "promedio": 15.74,
+       "max_diario": 133.53,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 361,
+       "promedio": 7.63,
+       "max_diario": 52.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 366,
+       "promedio": 7.72,
+       "max_diario": 42.7,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 365,
+       "promedio": 5.23,
+       "max_diario": 23.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 359,
+       "promedio": 3.3,
+       "max_diario": 27.07,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 365,
+       "promedio": 2.72,
+       "max_diario": 18.72,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 362,
+       "promedio": 2.81,
+       "max_diario": 17.6,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 365,
+       "promedio": 4.77,
+       "max_diario": 22.96,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 365,
+       "promedio": 3.91,
+       "max_diario": 12.36,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 364,
+       "promedio": 7.5,
+       "max_diario": 61.21,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 365,
+       "promedio": 9.69,
+       "max_diario": 55.93,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 365,
+       "promedio": 8.75,
+       "max_diario": 43.46,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 294,
+       "promedio": 3.26,
+       "max_diario": 28.46,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 156,
+       "promedio": 4.23,
+       "max_diario": 13.73,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 5.73,
+       "max_diario": 24.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 362,
+       "promedio": 5.42,
+       "max_diario": 26.98,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 360,
+       "promedio": 5.37,
+       "max_diario": 23.52,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 366,
+       "promedio": 5.86,
+       "max_diario": 27.9,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 325,
+       "promedio": 4.98,
+       "max_diario": 22.11,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 359,
+       "promedio": 6.55,
+       "max_diario": 24.79,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 356,
+       "promedio": 5.07,
+       "max_diario": 23.24,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 5.13,
+       "max_diario": 15.72,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 362,
+       "promedio": 6.54,
+       "max_diario": 15.61,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 355,
+       "promedio": 4.9,
+       "max_diario": 15.8,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 2.14,
+       "max_diario": 8.86,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 365,
+       "promedio": 2.91,
+       "max_diario": 5.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 360,
+       "promedio": 3.64,
+       "max_diario": 9.96,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 338,
+       "promedio": 4.04,
+       "max_diario": 9.09,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1761,
+      "no validado": 3785
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 3.27,
+       "max_diario": 11.79
+      },
+      "2010": {
+       "dias": 296,
+       "promedio": 3.3,
+       "max_diario": 21.6
+      },
+      "2012": {
+       "dias": 156,
+       "promedio": 2.94,
+       "max_diario": 19.24
+      },
+      "2013": {
+       "dias": 358,
+       "promedio": 4.06,
+       "max_diario": 28.64
+      },
+      "2014": {
+       "dias": 362,
+       "promedio": 4.47,
+       "max_diario": 25.11
+      },
+      "2015": {
+       "dias": 354,
+       "promedio": 3.34,
+       "max_diario": 21.31
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 4.25,
+       "max_diario": 25.12
+      },
+      "2017": {
+       "dias": 323,
+       "promedio": 3.12,
+       "max_diario": 14.86
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 4.32,
+       "max_diario": 27.25
+      },
+      "2019": {
+       "dias": 355,
+       "promedio": 3.76,
+       "max_diario": 47.89
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 3.75,
+       "max_diario": 19.8
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 2.8,
+       "max_diario": 13.52
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 3.56,
+       "max_diario": 20.88
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 3.81,
+       "max_diario": 17.79
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 3.31,
+       "max_diario": 12.23
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 5.91,
+       "max_diario": 15.37
+      },
+      "2026": {
+       "dias": 331,
+       "promedio": 5.62,
+       "max_diario": 21.81
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1729,
+      "no validado": 3760
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 5.02,
+       "max_diario": 12.62,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 294,
+       "promedio": 6.06,
+       "max_diario": 20.57,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 156,
+       "promedio": 5.4,
+       "max_diario": 15.23,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 339,
+       "promedio": 5.74,
+       "max_diario": 18.05,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 362,
+       "promedio": 5.8,
+       "max_diario": 17.98,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 350,
+       "promedio": 4.97,
+       "max_diario": 16.16,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 353,
+       "promedio": 4.62,
+       "max_diario": 14.83,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 320,
+       "promedio": 4.18,
+       "max_diario": 14.22,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 359,
+       "promedio": 5.73,
+       "max_diario": 19.88,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 354,
+       "promedio": 4.3,
+       "max_diario": 16.16,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 361,
+       "promedio": 4.36,
+       "max_diario": 10.31,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 5.23,
+       "max_diario": 15.09,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 4.76,
+       "max_diario": 14.28,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 6.62,
+       "max_diario": 14.93,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 7.25,
+       "max_diario": 16.55,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 7.01,
+       "max_diario": 13.37,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 314,
+       "promedio": 5.56,
+       "max_diario": 18.9,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2010-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1617,
+      "no validado": 3798
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 265,
+       "promedio": 11.02,
+       "max_diario": 26.45
+      },
+      "2012": {
+       "dias": 156,
+       "promedio": 10.34,
+       "max_diario": 19.84
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 11.09,
+       "max_diario": 23.06
+      },
+      "2014": {
+       "dias": 362,
+       "promedio": 12.52,
+       "max_diario": 28.42
+      },
+      "2015": {
+       "dias": 359,
+       "promedio": 15.35,
+       "max_diario": 33.12
+      },
+      "2016": {
+       "dias": 366,
+       "promedio": 10.8,
+       "max_diario": 23.22
+      },
+      "2017": {
+       "dias": 326,
+       "promedio": 13.27,
+       "max_diario": 26.0
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 14.24,
+       "max_diario": 29.0
+      },
+      "2019": {
+       "dias": 360,
+       "promedio": 14.34,
+       "max_diario": 30.0
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 13.55,
+       "max_diario": 27.0
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 13.29,
+       "max_diario": 28.0
+      },
+      "2022": {
+       "dias": 354,
+       "promedio": 10.04,
+       "max_diario": 23.0
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 10.48,
+       "max_diario": 29.0
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 12.28,
+       "max_diario": 29.0
+      },
+      "2025": {
+       "dias": 362,
+       "promedio": 10.6,
+       "max_diario": 23.0
+      },
+      "2026": {
+       "dias": 321,
+       "promedio": 11.04,
+       "max_diario": 29.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2009-09-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1761,
+      "no validado": 3771
+     },
+     "por_anio": {
+      "2009": {
+       "dias": 122,
+       "promedio": 8.25,
+       "max_diario": 24.41
+      },
+      "2010": {
+       "dias": 296,
+       "promedio": 9.28,
+       "max_diario": 33.4
+      },
+      "2012": {
+       "dias": 156,
+       "promedio": 8.33,
+       "max_diario": 34.47
+      },
+      "2013": {
+       "dias": 358,
+       "promedio": 9.54,
+       "max_diario": 40.05
+      },
+      "2014": {
+       "dias": 362,
+       "promedio": 10.27,
+       "max_diario": 39.55
+      },
+      "2015": {
+       "dias": 354,
+       "promedio": 8.27,
+       "max_diario": 32.41
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 8.78,
+       "max_diario": 37.57
+      },
+      "2017": {
+       "dias": 323,
+       "promedio": 7.28,
+       "max_diario": 25.44
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 10.0,
+       "max_diario": 46.39
+      },
+      "2019": {
+       "dias": 355,
+       "promedio": 8.05,
+       "max_diario": 62.73
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 8.06,
+       "max_diario": 24.65
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 8.03,
+       "max_diario": 25.06
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 8.32,
+       "max_diario": 31.52
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 10.43,
+       "max_diario": 28.27
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 10.56,
+       "max_diario": 24.61
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 12.92,
+       "max_diario": 27.18
+      },
+      "2026": {
+       "dias": 314,
+       "promedio": 11.21,
+       "max_diario": 36.4
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "1993-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 2755,
+      "no validado": 3670
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 116,
+       "promedio": 44.21,
+       "max_diario": 147.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "1994": {
+       "dias": 118,
+       "promedio": 47.27,
+       "max_diario": 129.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1995": {
+       "dias": 116,
+       "promedio": 45.03,
+       "max_diario": 154.0,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "1996": {
+       "dias": 120,
+       "promedio": 39.11,
+       "max_diario": 99.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 122,
+       "promedio": 36.62,
+       "max_diario": 88.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 121,
+       "promedio": 36.83,
+       "max_diario": 75.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 118,
+       "promedio": 29.36,
+       "max_diario": 67.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 120,
+       "promedio": 29.39,
+       "max_diario": 70.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 120,
+       "promedio": 26.99,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 120,
+       "promedio": 26.3,
+       "max_diario": 60.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 121,
+       "promedio": 31.34,
+       "max_diario": 70.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 121,
+       "promedio": 28.84,
+       "max_diario": 79.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 121,
+       "promedio": 24.96,
+       "max_diario": 53.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 122,
+       "promedio": 27.75,
+       "max_diario": 81.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 121,
+       "promedio": 29.66,
+       "max_diario": 83.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 122,
+       "promedio": 27.2,
+       "max_diario": 73.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 122,
+       "promedio": 32.49,
+       "max_diario": 66.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 96,
+       "promedio": 27.76,
+       "max_diario": 63.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 61,
+       "promedio": 33.66,
+       "max_diario": 95.45,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 354,
+       "promedio": 38.69,
+       "max_diario": 118.59,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 28.33,
+       "max_diario": 63.69,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 362,
+       "promedio": 24.15,
+       "max_diario": 51.12,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 358,
+       "promedio": 25.88,
+       "max_diario": 63.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 356,
+       "promedio": 26.85,
+       "max_diario": 80.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 25.96,
+       "max_diario": 76.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 362,
+       "promedio": 25.76,
+       "max_diario": 54.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 352,
+       "promedio": 25.61,
+       "max_diario": 56.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 350,
+       "promedio": 26.21,
+       "max_diario": 75.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 351,
+       "promedio": 28.07,
+       "max_diario": 62.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 344,
+       "promedio": 23.51,
+       "max_diario": 64.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 310,
+       "promedio": 30.44,
+       "max_diario": 77.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.807605,
+   "lon": -71.436308,
+   "certeza": "✔",
+   "distancia_km": 9.2
+  },
+  {
+   "nombre": "Sur",
+   "en_comuna": false,
+   "key": "506",
+   "propietario": "Codelco División Ventanas- AESGENER.S.A",
+   "operador": "SGS Chile Ltda.",
+   "lat_utm": -32.801052,
+   "lon_utm": -71.483406,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/506",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "1993-01-08",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 5942,
+      "no validado": 3821
+     },
+     "por_anio": {
+      "1993": {
+       "dias": 163,
+       "promedio": 162.27,
+       "max_diario": 331.94,
+       "dias_sobre_norma_diaria": 92,
+       "sobre_norma_anual": true
+      },
+      "1994": {
+       "dias": 239,
+       "promedio": 90.91,
+       "max_diario": 143.56,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "1995": {
+       "dias": 232,
+       "promedio": 57.13,
+       "max_diario": 97.25,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1996": {
+       "dias": 236,
+       "promedio": 40.1,
+       "max_diario": 89.5,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 236,
+       "promedio": 30.11,
+       "max_diario": 41.82,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 224,
+       "promedio": 23.12,
+       "max_diario": 33.3,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 231,
+       "promedio": 17.89,
+       "max_diario": 21.41,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 237,
+       "promedio": 14.13,
+       "max_diario": 21.87,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 236,
+       "promedio": 11.08,
+       "max_diario": 19.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 237,
+       "promedio": 8.71,
+       "max_diario": 13.42,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 233,
+       "promedio": 6.59,
+       "max_diario": 8.97,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 232,
+       "promedio": 4.78,
+       "max_diario": 6.17,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 237,
+       "promedio": 2.98,
+       "max_diario": 5.17,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 209,
+       "promedio": 0.94,
+       "max_diario": 3.21,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 356,
+       "promedio": 14.52,
+       "max_diario": 87.6,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 366,
+       "promedio": 13.36,
+       "max_diario": 115.87,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 365,
+       "promedio": 16.58,
+       "max_diario": 79.44,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 293,
+       "promedio": 13.58,
+       "max_diario": 82.9,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 153,
+       "promedio": 6.75,
+       "max_diario": 43.71,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 8.47,
+       "max_diario": 62.06,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 360,
+       "promedio": 10.52,
+       "max_diario": 70.89,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 359,
+       "promedio": 9.34,
+       "max_diario": 43.04,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 7.38,
+       "max_diario": 46.2,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 8.39,
+       "max_diario": 40.29,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 9.32,
+       "max_diario": 45.32,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 364,
+       "promedio": 7.39,
+       "max_diario": 35.62,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 365,
+       "promedio": 6.59,
+       "max_diario": 26.28,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 7.5,
+       "max_diario": 31.47,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 362,
+       "promedio": 5.71,
+       "max_diario": 23.55,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 4.31,
+       "max_diario": 18.13,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 365,
+       "promedio": 3.34,
+       "max_diario": 10.06,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 4.5,
+       "max_diario": 37.31,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 338,
+       "promedio": 3.76,
+       "max_diario": 8.7,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2010-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1631,
+      "no validado": 3788
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 258,
+       "promedio": 5.44,
+       "max_diario": 35.06
+      },
+      "2012": {
+       "dias": 153,
+       "promedio": 4.91,
+       "max_diario": 28.63
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 5.1,
+       "max_diario": 41.1
+      },
+      "2014": {
+       "dias": 360,
+       "promedio": 5.92,
+       "max_diario": 45.65
+      },
+      "2015": {
+       "dias": 355,
+       "promedio": 4.73,
+       "max_diario": 26.34
+      },
+      "2016": {
+       "dias": 360,
+       "promedio": 5.2,
+       "max_diario": 26.98
+      },
+      "2017": {
+       "dias": 352,
+       "promedio": 4.46,
+       "max_diario": 20.16
+      },
+      "2018": {
+       "dias": 357,
+       "promedio": 7.13,
+       "max_diario": 31.38
+      },
+      "2019": {
+       "dias": 361,
+       "promedio": 5.76,
+       "max_diario": 22.87
+      },
+      "2020": {
+       "dias": 364,
+       "promedio": 3.7,
+       "max_diario": 13.83
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 3.87,
+       "max_diario": 19.68
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 4.49,
+       "max_diario": 17.77
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 4.38,
+       "max_diario": 14.79
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 3.47,
+       "max_diario": 19.09
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 3.2,
+       "max_diario": 14.01
+      },
+      "2026": {
+       "dias": 326,
+       "promedio": 3.4,
+       "max_diario": 16.01
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2010-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1629,
+      "no validado": 3776
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 257,
+       "promedio": 7.24,
+       "max_diario": 21.78,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 153,
+       "promedio": 7.69,
+       "max_diario": 18.08,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 358,
+       "promedio": 8.03,
+       "max_diario": 19.15,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 358,
+       "promedio": 8.2,
+       "max_diario": 31.04,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 355,
+       "promedio": 7.57,
+       "max_diario": 20.68,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 8.02,
+       "max_diario": 21.08,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 348,
+       "promedio": 7.28,
+       "max_diario": 20.49,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 357,
+       "promedio": 8.61,
+       "max_diario": 25.68,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 357,
+       "promedio": 7.44,
+       "max_diario": 19.56,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 6.79,
+       "max_diario": 17.6,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 7.12,
+       "max_diario": 25.23,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 7.27,
+       "max_diario": 19.15,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 7.85,
+       "max_diario": 21.03,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 360,
+       "promedio": 6.91,
+       "max_diario": 17.04,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 6.24,
+       "max_diario": 17.34,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 326,
+       "promedio": 7.73,
+       "max_diario": 21.27,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2010-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1634,
+      "no validado": 3791
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 257,
+       "promedio": 0.37,
+       "max_diario": 1.31
+      },
+      "2012": {
+       "dias": 153,
+       "promedio": 0.22,
+       "max_diario": 0.34
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 0.23,
+       "max_diario": 0.55
+      },
+      "2014": {
+       "dias": 358,
+       "promedio": 0.23,
+       "max_diario": 0.63
+      },
+      "2015": {
+       "dias": 357,
+       "promedio": 0.22,
+       "max_diario": 0.43
+      },
+      "2016": {
+       "dias": 361,
+       "promedio": 0.21,
+       "max_diario": 0.57
+      },
+      "2017": {
+       "dias": 356,
+       "promedio": 0.25,
+       "max_diario": 0.55
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 0.21,
+       "max_diario": 0.43
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 0.19,
+       "max_diario": 0.5
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 0.2,
+       "max_diario": 0.34
+      },
+      "2021": {
+       "dias": 361,
+       "promedio": 0.2,
+       "max_diario": 0.7
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 0.16,
+       "max_diario": 0.46
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 0.14,
+       "max_diario": 0.41
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 0.19,
+       "max_diario": 0.45
+      },
+      "2025": {
+       "dias": 353,
+       "promedio": 0.55,
+       "max_diario": 1.14
+      },
+      "2026": {
+       "dias": 333,
+       "promedio": 0.6,
+       "max_diario": 0.97
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2010-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1636,
+      "no validado": 3802
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 258,
+       "promedio": 14.41,
+       "max_diario": 24.07
+      },
+      "2012": {
+       "dias": 152,
+       "promedio": 16.38,
+       "max_diario": 24.95
+      },
+      "2013": {
+       "dias": 358,
+       "promedio": 15.63,
+       "max_diario": 28.62
+      },
+      "2014": {
+       "dias": 360,
+       "promedio": 18.78,
+       "max_diario": 36.92
+      },
+      "2015": {
+       "dias": 360,
+       "promedio": 20.38,
+       "max_diario": 46.22
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 13.09,
+       "max_diario": 28.67
+      },
+      "2017": {
+       "dias": 360,
+       "promedio": 11.25,
+       "max_diario": 23.0
+      },
+      "2018": {
+       "dias": 362,
+       "promedio": 16.19,
+       "max_diario": 29.0
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 16.49,
+       "max_diario": 27.0
+      },
+      "2020": {
+       "dias": 363,
+       "promedio": 14.27,
+       "max_diario": 30.0
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 15.47,
+       "max_diario": 28.0
+      },
+      "2022": {
+       "dias": 362,
+       "promedio": 12.94,
+       "max_diario": 23.0
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 15.28,
+       "max_diario": 28.0
+      },
+      "2024": {
+       "dias": 365,
+       "promedio": 14.35,
+       "max_diario": 26.0
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 18.42,
+       "max_diario": 34.0
+      },
+      "2026": {
+       "dias": 328,
+       "promedio": 21.39,
+       "max_diario": 35.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2010-02-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 1634,
+      "no validado": 3792
+     },
+     "por_anio": {
+      "2010": {
+       "dias": 258,
+       "promedio": 12.68,
+       "max_diario": 52.23
+      },
+      "2012": {
+       "dias": 153,
+       "promedio": 12.6,
+       "max_diario": 45.34
+      },
+      "2013": {
+       "dias": 360,
+       "promedio": 13.13,
+       "max_diario": 58.91
+      },
+      "2014": {
+       "dias": 360,
+       "promedio": 14.08,
+       "max_diario": 68.48
+      },
+      "2015": {
+       "dias": 355,
+       "promedio": 12.3,
+       "max_diario": 44.05
+      },
+      "2016": {
+       "dias": 363,
+       "promedio": 13.19,
+       "max_diario": 47.48
+      },
+      "2017": {
+       "dias": 353,
+       "promedio": 11.64,
+       "max_diario": 40.65
+      },
+      "2018": {
+       "dias": 357,
+       "promedio": 15.73,
+       "max_diario": 55.79
+      },
+      "2019": {
+       "dias": 361,
+       "promedio": 13.14,
+       "max_diario": 37.55
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 10.5,
+       "max_diario": 28.0
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 10.99,
+       "max_diario": 41.78
+      },
+      "2022": {
+       "dias": 357,
+       "promedio": 11.74,
+       "max_diario": 35.8
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 12.23,
+       "max_diario": 34.68
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 10.43,
+       "max_diario": 35.38
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 9.46,
+       "max_diario": 32.86
+      },
+      "2026": {
+       "dias": 326,
+       "promedio": 11.13,
+       "max_diario": 37.28
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "1994-01-02",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 3318,
+      "no validado": 3782
+     },
+     "por_anio": {
+      "1994": {
+       "dias": 98,
+       "promedio": 87.99,
+       "max_diario": 190.0,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "1995": {
+       "dias": 102,
+       "promedio": 55.25,
+       "max_diario": 64.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "1996": {
+       "dias": 102,
+       "promedio": 46.85,
+       "max_diario": 50.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1997": {
+       "dias": 100,
+       "promedio": 41.31,
+       "max_diario": 44.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1998": {
+       "dias": 101,
+       "promedio": 37.25,
+       "max_diario": 39.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "1999": {
+       "dias": 104,
+       "promedio": 33.39,
+       "max_diario": 35.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2000": {
+       "dias": 106,
+       "promedio": 30.36,
+       "max_diario": 32.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2001": {
+       "dias": 103,
+       "promedio": 27.73,
+       "max_diario": 29.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 104,
+       "promedio": 25.19,
+       "max_diario": 27.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 103,
+       "promedio": 22.55,
+       "max_diario": 24.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 106,
+       "promedio": 19.56,
+       "max_diario": 21.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 110,
+       "promedio": 15.77,
+       "max_diario": 18.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 99,
+       "promedio": 10.3,
+       "max_diario": 14.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 118,
+       "promedio": 28.44,
+       "max_diario": 61.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 121,
+       "promedio": 30.07,
+       "max_diario": 70.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 122,
+       "promedio": 36.49,
+       "max_diario": 74.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 264,
+       "promedio": 27.76,
+       "max_diario": 101.76,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2012": {
+       "dias": 153,
+       "promedio": 24.07,
+       "max_diario": 77.13,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 356,
+       "promedio": 31.12,
+       "max_diario": 124.63,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 354,
+       "promedio": 26.4,
+       "max_diario": 89.46,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 344,
+       "promedio": 31.96,
+       "max_diario": 133.52,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 362,
+       "promedio": 30.23,
+       "max_diario": 85.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 357,
+       "promedio": 25.67,
+       "max_diario": 164.55,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 354,
+       "promedio": 27.6,
+       "max_diario": 70.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 354,
+       "promedio": 29.08,
+       "max_diario": 87.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 366,
+       "promedio": 28.13,
+       "max_diario": 95.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 363,
+       "promedio": 28.48,
+       "max_diario": 229.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 361,
+       "promedio": 27.42,
+       "max_diario": 98.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 27.08,
+       "max_diario": 84.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 28.89,
+       "max_diario": 116.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 352,
+       "promedio": 27.06,
+       "max_diario": 212.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 330,
+       "promedio": 28.76,
+       "max_diario": 196.0,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.801052,
+   "lon": -71.483406,
+   "certeza": "✔",
+   "distancia_km": 9.3
+  },
+  {
+   "nombre": "Loncura",
+   "en_comuna": false,
+   "key": "547",
+   "propietario": "ENEL CHILE S.A.",
+   "operador": "Servicios y Proyectos Ambientales S.A",
+   "lat_utm": -32.794914,
+   "lon_utm": -71.49642,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/547",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2012-01-02",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 4812
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 178,
+       "promedio": 12.43,
+       "max_diario": 62.95,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 328,
+       "promedio": 9.21,
+       "max_diario": 59.3,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 352,
+       "promedio": 11.0,
+       "max_diario": 114.51,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 275,
+       "promedio": 12.11,
+       "max_diario": 67.69,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 279,
+       "promedio": 11.39,
+       "max_diario": 317.3,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 290,
+       "promedio": 7.06,
+       "max_diario": 45.22,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 268,
+       "promedio": 5.83,
+       "max_diario": 33.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 4.84,
+       "max_diario": 26.3,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 356,
+       "promedio": 3.35,
+       "max_diario": 24.01,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 3.37,
+       "max_diario": 25.39,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 2.56,
+       "max_diario": 17.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 361,
+       "promedio": 1.59,
+       "max_diario": 15.94,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 354,
+       "promedio": 0.84,
+       "max_diario": 3.89,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 0.95,
+       "max_diario": 3.69,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 334,
+       "promedio": 0.6,
+       "max_diario": 4.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2012-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 4332
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 239,
+       "promedio": 7.38,
+       "max_diario": 71.45
+      },
+      "2013": {
+       "dias": 22,
+       "promedio": 11.87,
+       "max_diario": 47.96
+      },
+      "2014": {
+       "dias": 65,
+       "promedio": 9.93,
+       "max_diario": 77.06
+      },
+      "2015": {
+       "dias": 333,
+       "promedio": 6.86,
+       "max_diario": 46.52
+      },
+      "2016": {
+       "dias": 268,
+       "promedio": 7.25,
+       "max_diario": 39.25
+      },
+      "2017": {
+       "dias": 353,
+       "promedio": 10.5,
+       "max_diario": 500.01
+      },
+      "2018": {
+       "dias": 335,
+       "promedio": 7.17,
+       "max_diario": 50.28
+      },
+      "2019": {
+       "dias": 246,
+       "promedio": 4.16,
+       "max_diario": 34.23
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 2.94,
+       "max_diario": 14.7
+      },
+      "2021": {
+       "dias": 356,
+       "promedio": 3.12,
+       "max_diario": 23.61
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 3.34,
+       "max_diario": 16.1
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 3.43,
+       "max_diario": 13.79
+      },
+      "2024": {
+       "dias": 352,
+       "promedio": 4.0,
+       "max_diario": 16.7
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 5.54,
+       "max_diario": 21.6
+      },
+      "2026": {
+       "dias": 333,
+       "promedio": 6.65,
+       "max_diario": 23.09
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2012-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 5130
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 317,
+       "promedio": 6.36,
+       "max_diario": 29.29,
+       "sobre_norma_anual": false
+      },
+      "2013": {
+       "dias": 278,
+       "promedio": 6.11,
+       "max_diario": 18.83,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 280,
+       "promedio": 5.7,
+       "max_diario": 20.89,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 330,
+       "promedio": 6.4,
+       "max_diario": 20.04,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 6.48,
+       "max_diario": 31.09,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 363,
+       "promedio": 9.94,
+       "max_diario": 499.74,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 361,
+       "promedio": 6.5,
+       "max_diario": 23.25,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 5.06,
+       "max_diario": 29.45,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 5.14,
+       "max_diario": 13.75,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 6.09,
+       "max_diario": 18.56,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 5.33,
+       "max_diario": 21.35,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 356,
+       "promedio": 5.32,
+       "max_diario": 17.68,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 351,
+       "promedio": 5.17,
+       "max_diario": 17.78,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 353,
+       "promedio": 5.67,
+       "max_diario": 17.86,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 334,
+       "promedio": 6.96,
+       "max_diario": 20.71,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2012-10-13",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 4199
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 37,
+       "promedio": 0.33,
+       "max_diario": 1.89
+      },
+      "2013": {
+       "dias": 60,
+       "promedio": 0.27,
+       "max_diario": 1.1
+      },
+      "2014": {
+       "dias": 302,
+       "promedio": 0.36,
+       "max_diario": 6.36
+      },
+      "2015": {
+       "dias": 294,
+       "promedio": 0.46,
+       "max_diario": 2.78
+      },
+      "2016": {
+       "dias": 212,
+       "promedio": 0.49,
+       "max_diario": 7.42
+      },
+      "2017": {
+       "dias": 208,
+       "promedio": 0.55,
+       "max_diario": 2.56
+      },
+      "2018": {
+       "dias": 261,
+       "promedio": 0.54,
+       "max_diario": 3.49
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 0.52,
+       "max_diario": 1.22
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 0.38,
+       "max_diario": 0.72
+      },
+      "2021": {
+       "dias": 357,
+       "promedio": 0.24,
+       "max_diario": 0.66
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 0.47,
+       "max_diario": 1.1
+      },
+      "2023": {
+       "dias": 360,
+       "promedio": 0.4,
+       "max_diario": 1.14
+      },
+      "2024": {
+       "dias": 351,
+       "promedio": 0.38,
+       "max_diario": 0.91
+      },
+      "2025": {
+       "dias": 339,
+       "promedio": 0.25,
+       "max_diario": 0.94
+      },
+      "2026": {
+       "dias": 334,
+       "promedio": 0.26,
+       "max_diario": 1.03
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2012-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 5288
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 304,
+       "promedio": 16.28,
+       "max_diario": 274.85
+      },
+      "2013": {
+       "dias": 362,
+       "promedio": 16.61,
+       "max_diario": 36.74
+      },
+      "2014": {
+       "dias": 361,
+       "promedio": 11.45,
+       "max_diario": 29.65
+      },
+      "2015": {
+       "dias": 346,
+       "promedio": 13.3,
+       "max_diario": 31.86
+      },
+      "2016": {
+       "dias": 362,
+       "promedio": 14.7,
+       "max_diario": 250.48
+      },
+      "2017": {
+       "dias": 361,
+       "promedio": 11.99,
+       "max_diario": 38.0
+      },
+      "2018": {
+       "dias": 360,
+       "promedio": 12.6,
+       "max_diario": 38.0
+      },
+      "2019": {
+       "dias": 365,
+       "promedio": 13.96,
+       "max_diario": 27.0
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 12.46,
+       "max_diario": 27.0
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 15.2,
+       "max_diario": 39.0
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 13.2,
+       "max_diario": 25.0
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 11.92,
+       "max_diario": 26.0
+      },
+      "2024": {
+       "dias": 352,
+       "promedio": 10.69,
+       "max_diario": 23.0
+      },
+      "2025": {
+       "dias": 347,
+       "promedio": 11.92,
+       "max_diario": 25.0
+      },
+      "2026": {
+       "dias": 334,
+       "promedio": 14.7,
+       "max_diario": 28.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2018-12-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 2760
+     },
+     "por_anio": {
+      "2018": {
+       "dias": 5,
+       "promedio": 5.37,
+       "max_diario": 9.15
+      },
+      "2019": {
+       "dias": 281,
+       "promedio": 9.55,
+       "max_diario": 63.66
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 7.83,
+       "max_diario": 24.34
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 8.8,
+       "max_diario": 40.92
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 8.32,
+       "max_diario": 32.82
+      },
+      "2023": {
+       "dias": 357,
+       "promedio": 8.66,
+       "max_diario": 29.9
+      },
+      "2024": {
+       "dias": 352,
+       "promedio": 8.56,
+       "max_diario": 31.97
+      },
+      "2025": {
+       "dias": 354,
+       "promedio": 10.91,
+       "max_diario": 29.04
+      },
+      "2026": {
+       "dias": 334,
+       "promedio": 13.55,
+       "max_diario": 42.99
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2012-01-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 4973
+     },
+     "por_anio": {
+      "2012": {
+       "dias": 342,
+       "promedio": 52.09,
+       "max_diario": 996.29,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": true
+      },
+      "2013": {
+       "dias": 358,
+       "promedio": 44.04,
+       "max_diario": 841.92,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 355,
+       "promedio": 42.57,
+       "max_diario": 279.84,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 347,
+       "promedio": 42.72,
+       "max_diario": 156.48,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 361,
+       "promedio": 42.5,
+       "max_diario": 280.6,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 350,
+       "promedio": 47.85,
+       "max_diario": 874.4,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 327,
+       "promedio": 44.14,
+       "max_diario": 122.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 81,
+       "promedio": 49.0,
+       "max_diario": 99.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 356,
+       "promedio": 41.27,
+       "max_diario": 112.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 38.58,
+       "max_diario": 111.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 355,
+       "promedio": 39.47,
+       "max_diario": 108.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 361,
+       "promedio": 34.9,
+       "max_diario": 89.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 351,
+       "promedio": 34.91,
+       "max_diario": 91.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 343,
+       "promedio": 33.3,
+       "max_diario": 109.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 328,
+       "promedio": 40.02,
+       "max_diario": 125.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2015-11-17",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 3591
+     },
+     "por_anio": {
+      "2015": {
+       "dias": 45,
+       "promedio": 9.69,
+       "max_diario": 16.22,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 364,
+       "promedio": 17.82,
+       "max_diario": 100.58,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": false
+      },
+      "2017": {
+       "dias": 354,
+       "promedio": 15.97,
+       "max_diario": 133.71,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 332,
+       "promedio": 17.67,
+       "max_diario": 82.0,
+       "dias_sobre_norma_diaria": 10,
+       "sobre_norma_anual": false
+      },
+      "2019": {
+       "dias": 84,
+       "promedio": 14.27,
+       "max_diario": 34.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 356,
+       "promedio": 15.75,
+       "max_diario": 34.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 352,
+       "promedio": 14.83,
+       "max_diario": 51.0,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 356,
+       "promedio": 12.04,
+       "max_diario": 42.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 337,
+       "promedio": 11.24,
+       "max_diario": 47.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 337,
+       "promedio": 11.37,
+       "max_diario": 34.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 345,
+       "promedio": 12.6,
+       "max_diario": 35.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 329,
+       "promedio": 12.17,
+       "max_diario": 47.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.794914,
+   "lon": -71.49642,
+   "certeza": "✔",
+   "distancia_km": 9.3
+  }
+ ],
+ "estaciones_en_comuna": 7,
+ "parametros_medidos_hoy_en_comuna": [
+  "CO",
+  "MP10",
+  "MP2,5",
+  "NO",
+  "NOx",
+  "NO₂",
+  "O₃",
+  "SO₂"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

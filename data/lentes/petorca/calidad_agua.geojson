@@ -1,0 +1,605 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "petorca",
+  "caja": [
+   -71.2379,
+   -32.368,
+   -70.7091,
+   -31.9762
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 19,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71659338,
+     -32.22936524
+    ]
+   },
+   "properties": {
+    "id": "dga:05100001",
+    "red": "DGA",
+    "cod_bna": "05100001",
+    "nombre": "Rio Sobrante En Piñadero",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "1986-08-01",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.22936524,
+    "lon": -70.71659338,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81878149,
+     -32.20384447
+    ]
+   },
+   "properties": {
+    "id": "dga:05100002",
+    "red": "DGA",
+    "cod_bna": "05100002",
+    "nombre": "Rio Sobrante Antes Rio Pedernal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": false,
+    "desde": "1968-12-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.20384447,
+    "lon": -70.81878149,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78146926,
+     -32.22926093
+    ]
+   },
+   "properties": {
+    "id": "dga:05100011",
+    "red": "DGA",
+    "cod_bna": "05100011",
+    "nombre": "Apr El Sobrante",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.22926093,
+    "lon": -70.78146926,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81767631,
+     -32.21494538
+    ]
+   },
+   "properties": {
+    "id": "dga:05100012",
+    "red": "DGA",
+    "cod_bna": "05100012",
+    "nombre": "Apr Valle Los Olmos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.21494538,
+    "lon": -70.81767631,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.75832946,
+     -32.07540162
+    ]
+   },
+   "properties": {
+    "id": "dga:05101001",
+    "red": "DGA",
+    "cod_bna": "05101001",
+    "nombre": "Rio Pedernal En Tejada",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.07540162,
+    "lon": -70.75832946,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81877866,
+     -32.18717637
+    ]
+   },
+   "properties": {
+    "id": "dga:05101003",
+    "red": "DGA",
+    "cod_bna": "05101003",
+    "nombre": "Rio Pedernal Antes Rio Sobrante (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": false,
+    "desde": "1968-12-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.18717637,
+    "lon": -70.81877866,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.7834254,
+     -32.10048655
+    ]
+   },
+   "properties": {
+    "id": "dga:05101004",
+    "red": "DGA",
+    "cod_bna": "05101004",
+    "nombre": "Rio Pedernal En Pedernal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": false,
+    "desde": "1995-02-01",
+    "hasta": "2003-01-27",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.10048655,
+    "lon": -70.7834254,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.79877731,
+     -32.17596249
+    ]
+   },
+   "properties": {
+    "id": "dga:05101008",
+    "red": "DGA",
+    "cod_bna": "05101008",
+    "nombre": "Apr Chalaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "2019-05-13",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Alto (hasta despues Junta Rio Sobrante)",
+    "actualizado": "2022-07-01",
+    "lat": -32.17596249,
+    "lon": -70.79877731,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94424919,
+     -32.25743612
+    ]
+   },
+   "properties": {
+    "id": "dga:05110001",
+    "red": "DGA",
+    "cod_bna": "05110001",
+    "nombre": "Rio Petorca En Petorca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "1973-04-01",
+    "hasta": "",
+    "subcuenca": "Petorca Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.25743612,
+    "lon": -70.94424919,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01248172,
+     -32.2831627
+    ]
+   },
+   "properties": {
+    "id": "dga:05110007",
+    "red": "DGA",
+    "cod_bna": "05110007",
+    "nombre": "Apr Hierro Viejo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "2018-07-31",
+    "hasta": "",
+    "subcuenca": "Petorca Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.2831627,
+    "lon": -71.01248172,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.99661924,
+     -32.27537863
+    ]
+   },
+   "properties": {
+    "id": "dga:05110008",
+    "red": "DGA",
+    "cod_bna": "05110008",
+    "nombre": "Apr Hierro Viejo Centro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "2018-07-31",
+    "hasta": "",
+    "subcuenca": "Petorca Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.27537863,
+    "lon": -70.99661924,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12975454,
+     -32.25363217
+    ]
+   },
+   "properties": {
+    "id": "dga:05111006",
+    "red": "DGA",
+    "cod_bna": "05111006",
+    "nombre": "Apr Palquico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Petorca",
+    "vigente": true,
+    "desde": "2019-05-14",
+    "hasta": "",
+    "subcuenca": "Petorca Medio",
+    "actualizado": "2022-07-01",
+    "lat": -32.25363217,
+    "lon": -71.12975454,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.207438,
+     -32.30866387
+    ]
+   },
+   "properties": {
+    "id": "dga:05120020",
+    "red": "DGA",
+    "cod_bna": "05120020",
+    "nombre": "Apr El Trapiche - Petorca",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Ligua",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Petorca Bajo (Entre Las Palmas y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -32.30866387,
+    "lon": -71.207438,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73764829,
+     -32.33078266
+    ]
+   },
+   "properties": {
+    "id": "dga:05200001",
+    "red": "DGA",
+    "cod_bna": "05200001",
+    "nombre": "Rio Alicahue En Colliguay",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "1986-08-01",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Alto (Estero Alicahue)",
+    "actualizado": "2022-07-01",
+    "lat": -32.33078266,
+    "lon": -70.73764829,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.75210203,
+     -32.33716698
+    ]
+   },
+   "properties": {
+    "id": "dga:05200002",
+    "red": "DGA",
+    "cod_bna": "05200002",
+    "nombre": "Rio Alicahue En Alicahue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": false,
+    "desde": "1972-11-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Alto (Estero Alicahue)",
+    "actualizado": "2022-07-01",
+    "lat": -32.33716698,
+    "lon": -70.75210203,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78545066,
+     -32.33717734
+    ]
+   },
+   "properties": {
+    "id": "dga:05200003",
+    "red": "DGA",
+    "cod_bna": "05200003",
+    "nombre": "Rio Alicahue Antes Estero Casa/Piedra (C",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": false,
+    "desde": "1972-11-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Alto (Estero Alicahue)",
+    "actualizado": "2022-07-01",
+    "lat": -32.33717734,
+    "lon": -70.78545066,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78545066,
+     -32.33717734
+    ]
+   },
+   "properties": {
+    "id": "dga:05200004",
+    "red": "DGA",
+    "cod_bna": "05200004",
+    "nombre": "Rio Casa De Piedra Antes Rio Alicahue (C",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cabildo",
+    "vigente": false,
+    "desde": "1972-11-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Alto (Estero Alicahue)",
+    "actualizado": "2022-07-01",
+    "lat": -32.33717734,
+    "lon": -70.78545066,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.77488331,
+     -32.34605733
+    ]
+   },
+   "properties": {
+    "id": "dga:05200009",
+    "red": "DGA",
+    "cod_bna": "05200009",
+    "nombre": "Pozo Agua Potable Alicahue",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Cabildo",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Ligua Alto (Estero Alicahue)",
+    "actualizado": "2022-07-01",
+    "lat": -32.34605733,
+    "lon": -70.77488331,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74468042,
+     -32.33629575
+    ]
+   },
+   "properties": {
+    "id": "dga:05200010",
+    "red": "DGA",
+    "cod_bna": "05200010",
+    "nombre": "Apr Los Perales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cabildo",
+    "vigente": true,
+    "desde": "2015-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Ligua Alto (Estero Alicahue)",
+    "actualizado": "2022-07-01",
+    "lat": -32.33629575,
+    "lon": -70.74468042,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

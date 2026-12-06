@@ -1,0 +1,245 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "trehuaco",
+  "caja": [
+   -72.7927,
+   -36.5884,
+   -72.5756,
+   -36.3387
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 7,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.69268509,
+     -36.4667702
+    ]
+   },
+   "properties": {
+    "id": "dga:08141001",
+    "red": "DGA",
+    "cod_bna": "08141001",
+    "nombre": "Rio Itata En Coelemu",
+    "medio": "cauce de agua superficial",
+    "comuna": "Treguaco",
+    "vigente": true,
+    "desde": "1985-08-01",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.4667702,
+    "lon": -72.69268509,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.6630622,
+     -36.49599051
+    ]
+   },
+   "properties": {
+    "id": "dga:08141003",
+    "red": "DGA",
+    "cod_bna": "08141003",
+    "nombre": "Apr Denecan",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Treguaco",
+    "vigente": true,
+    "desde": "2018-08-07",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.49599051,
+    "lon": -72.6630622,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68790178,
+     -36.47340133
+    ]
+   },
+   "properties": {
+    "id": "dga:08141004",
+    "red": "DGA",
+    "cod_bna": "08141004",
+    "nombre": "Apr Hernan Branias",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Treguaco",
+    "vigente": true,
+    "desde": "2018-08-07",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.47340133,
+    "lon": -72.68790178,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70620469,
+     -36.56487649
+    ]
+   },
+   "properties": {
+    "id": "dga:08141005",
+    "red": "DGA",
+    "cod_bna": "08141005",
+    "nombre": "Apr Guarilihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coelemu",
+    "vigente": true,
+    "desde": "2018-08-07",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.56487649,
+    "lon": -72.70620469,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.76590342,
+     -36.58151317
+    ]
+   },
+   "properties": {
+    "id": "dga:08141006",
+    "red": "DGA",
+    "cod_bna": "08141006",
+    "nombre": "Apr Ranguelmo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coelemu",
+    "vigente": true,
+    "desde": "2018-08-10",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.58151317,
+    "lon": -72.76590342,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66712109,
+     -36.43360068
+    ]
+   },
+   "properties": {
+    "id": "dga:08144004",
+    "red": "DGA",
+    "cod_bna": "08144004",
+    "nombre": "Apr Trehuaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Treguaco",
+    "vigente": true,
+    "desde": "2018-08-07",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.43360068,
+    "lon": -72.66712109,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59278838,
+     -36.54833602
+    ]
+   },
+   "properties": {
+    "id": "dga:08334005",
+    "red": "DGA",
+    "cod_bna": "08334005",
+    "nombre": "Apr Coihue-Negrete",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Portezuelo",
+    "vigente": true,
+    "desde": "2018-09-10",
+    "hasta": "",
+    "subcuenca": "Itata Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.54833602,
+    "lon": -72.59278838,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

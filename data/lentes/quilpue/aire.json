@@ -1,0 +1,325 @@
+{
+ "comuna": "Quilpué",
+ "region_sinca": "V",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Quilpue",
+   "en_comuna": true,
+   "key": "549",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -33.047441,
+   "lon_utm": -71.4345,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/155",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2013-12-04",
+     "ultimo_dato": "2016-10-12",
+     "registros": {
+      "validado": 956,
+      "no validado": 49,
+      "preliminar": 11
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 28,
+       "promedio": 81.8,
+       "max_diario": 599.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": true
+      },
+      "2014": {
+       "dias": 344,
+       "promedio": 44.62,
+       "max_diario": 958.88,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2015": {
+       "dias": 358,
+       "promedio": 41.35,
+       "max_diario": 131.9,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 286,
+       "promedio": 37.39,
+       "max_diario": 87.83,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2013-12-04",
+     "ultimo_dato": "2016-09-21",
+     "registros": {
+      "validado": 980,
+      "no validado": 10,
+      "preliminar": 1
+     },
+     "por_anio": {
+      "2013": {
+       "dias": 28,
+       "promedio": 10.27,
+       "max_diario": 19.04,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2014": {
+       "dias": 337,
+       "promedio": 24.73,
+       "max_diario": 712.88,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": true
+      },
+      "2015": {
+       "dias": 362,
+       "promedio": 17.33,
+       "max_diario": 68.99,
+       "dias_sobre_norma_diaria": 17,
+       "sobre_norma_anual": false
+      },
+      "2016": {
+       "dias": 264,
+       "promedio": 21.51,
+       "max_diario": 73.53,
+       "dias_sobre_norma_diaria": 20,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -33.047441,
+   "lon": -71.4345,
+   "certeza": "✔",
+   "distancia_km": 0.7
+  },
+  {
+   "nombre": "ARMAT",
+   "en_comuna": true,
+   "key": "525",
+   "propietario": "NO INFORMADO",
+   "operador": "NO INFORMADO",
+   "lat_utm": -33.039103,
+   "lon_utm": -71.429292,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/5",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2002-01-18",
+     "ultimo_dato": "2009-12-30",
+     "registros": {
+      "preliminar": 952
+     },
+     "por_anio": {
+      "2002": {
+       "dias": 115,
+       "promedio": 47.69,
+       "max_diario": 131.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 120,
+       "promedio": 52.74,
+       "max_diario": 168.0,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": true
+      },
+      "2004": {
+       "dias": 116,
+       "promedio": 47.68,
+       "max_diario": 169.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 119,
+       "promedio": 42.76,
+       "max_diario": 114.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 121,
+       "promedio": 41.04,
+       "max_diario": 131.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 119,
+       "promedio": 43.09,
+       "max_diario": 222.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 120,
+       "promedio": 43.47,
+       "max_diario": 125.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 122,
+       "promedio": 43.46,
+       "max_diario": 152.2,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -33.039103,
+   "lon": -71.429292,
+   "certeza": "✔",
+   "distancia_km": 1.0
+  },
+  {
+   "nombre": "Quilpue Gimnasio",
+   "en_comuna": true,
+   "key": "551",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -33.047498,
+   "lon_utm": -71.438977,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/297",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2023-09-01",
+     "ultimo_dato": "2026-10-21",
+     "registros": {
+      "preliminar": 408,
+      "no validado": 13,
+      "validado": 672
+     },
+     "por_anio": {
+      "2023": {
+       "dias": 121,
+       "promedio": 15.37,
+       "max_diario": 49.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 325,
+       "promedio": 30.51,
+       "max_diario": 102.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 360,
+       "promedio": 34.91,
+       "max_diario": 107.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 287,
+       "promedio": 35.51,
+       "max_diario": 99.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2023-09-01",
+     "ultimo_dato": "2026-10-21",
+     "registros": {
+      "preliminar": 408,
+      "no validado": 19,
+      "validado": 673
+     },
+     "por_anio": {
+      "2023": {
+       "dias": 122,
+       "promedio": 6.62,
+       "max_diario": 22.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 328,
+       "promedio": 14.03,
+       "max_diario": 67.0,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 362,
+       "promedio": 14.76,
+       "max_diario": 61.0,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 288,
+       "promedio": 14.77,
+       "max_diario": 56.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -33.047498,
+   "lon": -71.438977,
+   "certeza": "✔",
+   "distancia_km": 1.1
+  }
+ ],
+ "estaciones_en_comuna": 3,
+ "parametros_medidos_hoy_en_comuna": [
+  "MP10",
+  "MP2,5"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

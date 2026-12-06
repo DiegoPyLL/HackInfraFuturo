@@ -1,0 +1,78 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Primavera",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.298733,
+     -52.734264
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Cerro Sombrero (F)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Primavera",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.90706,
+     -53.16536
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Errázuriz 977, Punta Arenas",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Errázuriz 977, Punta Arenas",
+    "unidades": [
+     "Brigada Antinárcoticos Punta Arenas",
+     "Brigada Investigadora de Delitos Sexuales Punta Arenas",
+     "Brigada Investigadora de Robos, Punta Arenas",
+     "Brigada de Delitos Económicos Punta Arenas",
+     "Brigada de Homicidios Punta Arenas",
+     "Brigada de Investigación Criminal Punta Arenas",
+     "Departamento de Extranjería Y Policía Internacional Punta Arenas",
+     "Laboratorio de Criminalístcia Regional Punta Arenas"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+[
+ {
+  "pregunta": "Vivo en Navidad. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Navidad tiene 8.885 habitantes (Censo 2024). En Navidad el SEIA registra 28 proyectos desde 1993: 9 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 0. Lo que viene (en calificación): Planta de Tratamiento de Aguas Servidas Boca de Rapel (ESSBIO S.A., EIA, US$ 4 millones).",
+  "en_calificacion": [
+   {
+    "id": "2166257159",
+    "nombre": "Planta de Tratamiento de Aguas Servidas Boca de Rapel",
+    "titular": "ESSBIO S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 4.473,
+    "fecha_presentacion": "06/10/2025",
+    "tipologia_descripcion": "Plantas de tratamiento de aguas de origen domiciliario que atiendan a una población igual o mayor a 2.500 habitantes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2166257159&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 7 instalaciones en Navidad: 3 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Navidad. La más cercana es Talagante, a 87.6 km. Promedio del último año con norma de referencia: MP10 44.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Talagante; MP2,5 19.26 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Talagante. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Talagante",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 87.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D28",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2019-12-31",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 2.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 15.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-27",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 9.85,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2019-09-20",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 0.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2020-01-23",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 16.87,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 25.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.26,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 210 derechos de agua concedidos en Navidad, por 2.840,1 l/s en total (superficial y corriente: 2.474,1 l/s, subterránea: 366,1 l/s). Quienes más tienen: Agricola Super Limitada (1.000,0 l/s); Essbio S.A. (921,5 l/s); Direccion De Riego (400,0 l/s). Por uso: riego 1.288,5 l/s; bebida/uso domestico/saneamiento 945,2 l/s.",
+  "agua": {
+   "derechos": 210,
+   "caudal_total_l_s": 2840.11,
+   "por_tipo_l_s": {
+    "Consuntivo": 2840.11
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 2474.07,
+    "Subterranea": 366.05
+   },
+   "por_uso_l_s": {
+    "Riego": 1288.47,
+    "Bebida/Uso Domestico/Saneamiento": 945.24,
+    "sin informar": 598.3,
+    "Otros Usos": 8.11
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRICOLA SUPER LIMITADA",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 921.5
+    },
+    {
+     "titular": "DIRECCION DE RIEGO",
+     "caudal_l_s": 400.0
+    },
+    {
+     "titular": "FORESTAL COMACO S.A.",
+     "caudal_l_s": 255.15
+    },
+    {
+     "titular": "JUAN CARLOS ARAYA ONELL SOCIEDAD DE INVERSIONES EIRL",
+     "caudal_l_s": 58.33
+    },
+    {
+     "titular": "AGRICOLA RAMADILLA LIMITADA",
+     "caudal_l_s": 30.0
+    },
+    {
+     "titular": "CRISTIAN ADOLFO ROMERO BOADA",
+     "caudal_l_s": 25.83
+    },
+    {
+     "titular": "HECTOR ANDRES CARDONE TAPIA",
+     "caudal_l_s": 18.0
+    }
+   ],
+   "sin_caudal_convertible": 10,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

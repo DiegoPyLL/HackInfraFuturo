@@ -1,0 +1,89 @@
+{
+ "comuna": "San Fabián",
+ "region_sinca": "XVI",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "San Carlos",
+   "en_comuna": false,
+   "key": "884",
+   "propietario": "Sub Secretaría del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -36.526775,
+   "lon_utm": -72.069846,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/884",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2021-03-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 204,
+      "validado": 1702,
+      "no validado": 22
+     },
+     "por_anio": {
+      "2021": {
+       "dias": 297,
+       "promedio": 28.39,
+       "max_diario": 192.0,
+       "dias_sobre_norma_diaria": 45,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 341,
+       "promedio": 21.67,
+       "max_diario": 161.0,
+       "dias_sobre_norma_diaria": 35,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 351,
+       "promedio": 27.4,
+       "max_diario": 249.0,
+       "dias_sobre_norma_diaria": 50,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 258,
+       "promedio": 21.79,
+       "max_diario": 194.0,
+       "dias_sobre_norma_diaria": 28,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 356,
+       "promedio": 22.06,
+       "max_diario": 240.0,
+       "dias_sobre_norma_diaria": 40,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 325,
+       "promedio": 20.77,
+       "max_diario": 144.0,
+       "dias_sobre_norma_diaria": 36,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -36.526775,
+   "lon": -72.069846,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 15.311 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 45.8
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

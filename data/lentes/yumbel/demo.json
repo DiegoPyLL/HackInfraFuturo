@@ -1,0 +1,392 @@
+[
+ {
+  "pregunta": "Vivo en Yumbel. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Yumbel tiene 23.170 habitantes (Censo 2024). En Yumbel el SEIA registra 85 proyectos desde 1993: 42 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 16 instalaciones en Yumbel: 6 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Lecheria Y Queseria Lacteos Matthei (F-037-2022, con un programa de cumplimiento en ejecución). Terminados: 2 con sanción. Multas registradas en SNIFA: 1,7 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (1 grave y 2 leves); 1 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Lecheria Y Queseria Lacteos Matthei (F-037-2022, grave, incumple la RCA 119/2011): «El sistema de tratamiento y disposición de residuos líquidos de la lechería y quesería, opera de manera distinta a lo evaluado ambientalmente, lo que se expresa en».\n• Muebleria Gonzalo Jofre (D-139-2024, leve, multa de 1,7 UTA): «La obtención, con fecha 3 de mayo de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 73 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "MUEBLERIA GONZALO JOFRE",
+    "id_sma": "22351",
+    "categoria": "Equipamiento",
+    "subcategoria": "Taller",
+    "lat": -37.15842,
+    "lon": -72.462694,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22351",
+    "multa_total_uta": 1.7,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-139-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "28-06-2024",
+      "pdc": "No",
+      "multa_uta": 1.7,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3713",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 3 de mayo de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 73 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.7
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-06-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100072308"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 518 SMA 2025 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-03-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800081767"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 518 SMA 2026 titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2026-04-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500098372"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ASERRADERO HERNAN VERA",
+    "id_sma": "21135",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -37.158601,
+    "lon": -72.461866,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21135",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-270-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "02-12-2024",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3935",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 22 de noviembre de 2023, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-12-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100077629"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-10-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800088108"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Resolución Sancionatoria a Interesados",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2025-11-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400088508"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LECHERIA Y QUESERIA LACTEOS MATTHEI",
+    "id_sma": "7550",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Elaboración de productos lácteos",
+    "lat": -37.218354,
+    "lon": -72.613852,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7550",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 119-2011-VIII",
+      "id_seia": "5047974",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5047974"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Innovación Integral de Lechería y Quesería Lácteos Matthei",
+      "id_seia": "5047974",
+      "estado": "Aprobado",
+      "titular": "Alberto Matthei e Hijos Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5047974&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-037-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "01-07-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2944",
+      "titular": "ALBERTO MATTHEI E HIJOS LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "El sistema de tratamiento y disposición de residuos líquidos de la lechería y quesería, opera de manera distinta a lo evaluado ambientalmente, lo que se expresa en:\n-El sistema de lavado de la lechería no cuenta con el equipo desarenador ni con el separador de impurezas mayores.\n-No implementar estanque de acumulación para la época invernal.\n-No efectuar el riego mediante un sistema de aspersión.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "119/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5047974"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-07-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100052719"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "RESUELVE SOLICITUD PRESENTADA POR ALBERTO MATTHEI E HIJOS LTDA.",
+       "tipo": "Otros",
+       "fecha": "2024-01-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200068276"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Yumbel. La más cercana es Laja, a 518.0 km. Promedio del último año con norma de referencia: SO₂ 1.49 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Laja; NO₂ 3.54 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Laja; MP10 38.15 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Laja; MP2,5 25.18 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Laja.",
+  "estaciones": [
+   {
+    "nombre": "Laja",
+    "propietario": "CMPC PULP SpA",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 518.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/826",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.49,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.38,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.54,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.62,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 22.9,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.15,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 5
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-07-18",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.18,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 52
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 296 derechos de agua concedidos en Yumbel, por 450.606,3 l/s en total (superficial y corriente: 446.547,5 l/s, superficial: 3.277,5 l/s, subterránea: 761,3 l/s, superficial y detenida: 20,0 l/s). Quienes más tienen: Alberto Matthei  E Hijos Ltda. (121.121,8 l/s); Fisco De Chile (117.200,0 l/s); Amh Energia S.A. (89.033,4 l/s). Por uso: energia hidroeléctrica 42.216,4 l/s; riego 616,5 l/s; piscicultura 568,8 l/s.",
+  "agua": {
+   "derechos": 296,
+   "caudal_total_l_s": 450606.34,
+   "por_tipo_l_s": {
+    "No Consuntivo": 440387.41,
+    "Consuntivo": 10218.93
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 446547.49,
+    "Superficial": 3277.5,
+    "Subterranea": 761.34,
+    "Superficial y Detenida": 20.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 406871.58,
+    "Energia Hidroeléctrica": 42216.4,
+    "Riego": 616.54,
+    "Piscicultura": 568.8,
+    "Otros Usos": 235.69,
+    "Bebida/Uso Domestico/Saneamiento": 97.33
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ALBERTO MATTHEI  E HIJOS LTDA.",
+     "caudal_l_s": 121121.8
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 117200.0
+    },
+    {
+     "titular": "AMH ENERGIA S.A.",
+     "caudal_l_s": 89033.4
+    },
+    {
+     "titular": "EOLICA MONTE REDONDO S.A.",
+     "caudal_l_s": 71216.7
+    },
+    {
+     "titular": "ALBERTO MATTHEY  E HIJOS LIMITADA",
+     "caudal_l_s": 37983.3
+    },
+    {
+     "titular": "FORESTAL CHOLGUAN S.A.",
+     "caudal_l_s": 7167.1
+    },
+    {
+     "titular": "SOCIEDAD HIDROELECTRICA CONO SUR LIMITADA",
+     "caudal_l_s": 3526.9
+    },
+    {
+     "titular": "MATHIAS FERDINAND PUFFE KLAPP",
+     "caudal_l_s": 706.2
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

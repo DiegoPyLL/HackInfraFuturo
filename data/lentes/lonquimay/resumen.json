@@ -1,0 +1,206 @@
+{
+ "lente": "lonquimay",
+ "comuna": "Lonquimay",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 46,
+  "por_estado": {
+   "Aprobado": 25,
+   "No Admitido a Tramitación": 12,
+   "Desistido": 7,
+   "Rechazado": 2
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 4,
+  "ubicados_≈": 42
+ },
+ "sma": {
+  "unidades": 10,
+  "sancionatorios": 0,
+  "fiscalizaciones": 2,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -38.646838001714436,
+  -71.08838064081884
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Villarrica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 121.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/906",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2024-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.87,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 32
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 10247,
+  "hombres": 5125,
+  "mujeres": 5122,
+  "viviendas": 5662,
+  "viviendas_desocupadas": 1660,
+  "hogares": 3763,
+  "personas_por_hogar": 2.7,
+  "mayores_de_65": 1587,
+  "pct_mayores_de_65": 15.5
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 716,
+  "caudal_total_l_s": 334206253.28,
+  "por_tipo_l_s": {
+   "No Consuntivo": 334199120.73,
+   "Consuntivo": 7132.55
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 334206109.69,
+   "Subterranea": 95.09,
+   "Superficial": 48.5
+  },
+  "por_uso_l_s": {
+   "Energia Hidroeléctrica": 333973939.25,
+   "sin informar": 228522.79,
+   "Piscicultura": 3000.01,
+   "Riego": 673.9,
+   "Bebida/Uso Domestico/Saneamiento": 101.74,
+   "Otros Usos": 15.59
+  },
+  "titulares_l_s": [
+   {
+    "titular": "MANUEL ENRIQUE MADRID ARIS",
+    "caudal_l_s": 126788120.0
+   },
+   {
+    "titular": "ALICIA VERONICA RIQUELME PARRA",
+    "caudal_l_s": 78828785.1
+   },
+   {
+    "titular": "INMOBILIARIA PEÑAFLOR S.A.",
+    "caudal_l_s": 42869552.5
+   },
+   {
+    "titular": "ROBERT JAMES GILLMORE LANDON",
+    "caudal_l_s": 42860633.3
+   },
+   {
+    "titular": "EXPLOENERGIAS LTDA.",
+    "caudal_l_s": 28133190.0
+   },
+   {
+    "titular": "RP EL ARROYO ENERGIAS RENOVABLES S.A.",
+    "caudal_l_s": 8959201.45
+   },
+   {
+    "titular": "COMENDADOR DEL SUR S.A.",
+    "caudal_l_s": 2928504.73
+   },
+   {
+    "titular": "PEDRO JUAN FRANCISCO TOLOSA ZAMORANO",
+    "caudal_l_s": 2496279.7
+   }
+  ],
+  "sin_caudal_convertible": 2,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 5335,
+  "totales": 5593,
+  "residenciales_hace_un_ano": 4593,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 32.5,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 23.5,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 16.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 14.4,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 7.9,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ }
+}

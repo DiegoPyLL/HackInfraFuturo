@@ -1,0 +1,633 @@
+{
+ "comuna": "Máfil",
+ "region_sinca": "XIV",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Consultorio Máfil",
+   "en_comuna": true,
+   "key": "E01",
+   "propietario": "Celulosa Arauco y Constitución",
+   "operador": "Luís Alexis Ortiz Romero",
+   "lat_utm": -39.673588,
+   "lon_utm": -67.424436,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/126",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 639
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 314,
+       "promedio": 0.4,
+       "max_diario": 2.55,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 325,
+       "promedio": 0.47,
+       "max_diario": 2.36,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 702
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 3.74,
+       "max_diario": 22.5
+      },
+      "2009": {
+       "dias": 345,
+       "promedio": 4.33,
+       "max_diario": 15.7
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 702
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 2.0,
+       "max_diario": 6.64,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 345,
+       "promedio": 3.09,
+       "max_diario": 7.11,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 659
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 332,
+       "promedio": 0.18,
+       "max_diario": 1.22
+      },
+      "2009": {
+       "dias": 327,
+       "promedio": 0.14,
+       "max_diario": 1.1
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 702
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 11.8,
+       "max_diario": 28.98
+      },
+      "2009": {
+       "dias": 345,
+       "promedio": 10.4,
+       "max_diario": 22.96
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 702
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 3.01,
+       "max_diario": 13.68
+      },
+      "2009": {
+       "dias": 345,
+       "promedio": 3.7,
+       "max_diario": 10.31
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-12-31",
+     "registros": {
+      "preliminar": 701
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 356,
+       "promedio": 27.09,
+       "max_diario": 217.88,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 345,
+       "promedio": 19.93,
+       "max_diario": 186.47,
+       "dias_sobre_norma_diaria": 4,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -39.673588,
+   "lon": -67.424436,
+   "certeza": "✔",
+   "distancia_km": 472.9
+  },
+  {
+   "nombre": "Vivero Los Castaños",
+   "en_comuna": true,
+   "key": "E02",
+   "propietario": "Celulosa Arauco y Constitución",
+   "operador": "Luís Alexis Ortiz Romero",
+   "lat_utm": -39.719543,
+   "lon_utm": -67.128729,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/94",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2008-01-04",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 362
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 209,
+       "promedio": 0.43,
+       "max_diario": 1.84,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 153,
+       "promedio": 0.51,
+       "max_diario": 1.99,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2008-04-04",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 423
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 253,
+       "promedio": 1.43,
+       "max_diario": 11.79
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 1.23,
+       "max_diario": 4.4
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 464
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 295,
+       "promedio": 1.28,
+       "max_diario": 6.64,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 169,
+       "promedio": 1.7,
+       "max_diario": 3.22,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 511
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 341,
+       "promedio": 0.14,
+       "max_diario": 0.44
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 0.11,
+       "max_diario": 0.4
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2008-01-03",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 494
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 324,
+       "promedio": 14.79,
+       "max_diario": 35.8
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 12.4,
+       "max_diario": 28.29
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2008-01-03",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 461
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 291,
+       "promedio": 1.28,
+       "max_diario": 7.68
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 1.47,
+       "max_diario": 3.33
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2008-01-02",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 473
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 303,
+       "promedio": 16.82,
+       "max_diario": 47.15,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 14.3,
+       "max_diario": 38.46,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -39.719543,
+   "lon": -67.128729,
+   "certeza": "✔",
+   "distancia_km": 498.1
+  },
+  {
+   "nombre": "Fundo La Ribera",
+   "en_comuna": true,
+   "key": "E05",
+   "propietario": "Celulosa Arauco y Constitución",
+   "operador": "Luís Alexis Ortiz Romero",
+   "lat_utm": -39.542429,
+   "lon_utm": -66.925214,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/49",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-28",
+     "registros": {
+      "preliminar": 471
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 303,
+       "promedio": 0.38,
+       "max_diario": 6.84,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 168,
+       "promedio": 1.37,
+       "max_diario": 12.26,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 520
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 350,
+       "promedio": 1.62,
+       "max_diario": 18.09
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 1.39,
+       "max_diario": 7.43
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 527
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 1.4,
+       "max_diario": 14.61,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 1.12,
+       "max_diario": 4.48,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-28",
+     "registros": {
+      "preliminar": 522
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 356,
+       "promedio": 0.13,
+       "max_diario": 0.4
+      },
+      "2009": {
+       "dias": 166,
+       "promedio": 0.13,
+       "max_diario": 0.38
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-28",
+     "registros": {
+      "preliminar": 525
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 14.28,
+       "max_diario": 35.3
+      },
+      "2009": {
+       "dias": 168,
+       "promedio": 12.21,
+       "max_diario": 29.64
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 527
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 357,
+       "promedio": 1.53,
+       "max_diario": 15.39
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 1.19,
+       "max_diario": 4.6
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 496
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 326,
+       "promedio": 21.87,
+       "max_diario": 135.38,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 170,
+       "promedio": 21.71,
+       "max_diario": 54.01,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -39.542429,
+   "lon": -66.925214,
+   "certeza": "✔",
+   "distancia_km": 516.3
+  }
+ ],
+ "estaciones_en_comuna": 3,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "CO",
+  "MP10",
+  "NO",
+  "NOx",
+  "NO₂",
+  "O₃",
+  "SO₂"
+ ]
+}

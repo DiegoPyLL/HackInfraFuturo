@@ -1,0 +1,137 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Chile Chico",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.676013,
+     -46.626953
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Rio Tranquilo",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Ibáñez",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.701024,
+     -46.844869
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Puerto Guadal",
+    "tipo_unidad": "Retén",
+    "comuna": "Chile Chico",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.724118,
+     -46.540021
+    ]
+   },
+   "properties": {
+    "nombre": "3ra. Comisaría Chile Chico (F)",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Chile Chico",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.973791,
+     -47.183777
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Entrada Baker (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Cochrane",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.06406,
+     -45.56971
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Baquedano 511, Coyhaique",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Baquedano 511, Coyhaique",
+    "unidades": [
+     "Brigada Antinarcóticos Coyhaique",
+     "Brigada Investigadora de Delitos Económicos Coyhaique",
+     "Brigada Investigadora de Delitos Sexuales Coyhaique",
+     "Brigada Investigadora de Robos Coyhaique",
+     "Brigada de Homicidios Coyhaique",
+     "Brigada de Investigación Criminal Coyhaique",
+     "Departamento de Extranjería y Policía Internacional Coyhaique"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

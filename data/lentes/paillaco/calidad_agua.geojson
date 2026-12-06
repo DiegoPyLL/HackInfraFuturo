@@ -1,0 +1,575 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "paillaco",
+  "caja": [
+   -73.0001,
+   -40.2744,
+   -72.6144,
+   -39.9014
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 18,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70971625,
+     -39.99967889
+    ]
+   },
+   "properties": {
+    "id": "dga:10115001",
+    "red": "DGA",
+    "cod_bna": "10115001",
+    "nombre": "Apr Lumaco-Paillaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.99967889,
+    "lon": -72.70971625,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78763415,
+     -40.01818344
+    ]
+   },
+   "properties": {
+    "id": "dga:10120001",
+    "red": "DGA",
+    "cod_bna": "10120001",
+    "nombre": "Apr Lumaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -40.01818344,
+    "lon": -72.78763415,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.83337091,
+     -40.09494539
+    ]
+   },
+   "properties": {
+    "id": "dga:10120002",
+    "red": "DGA",
+    "cod_bna": "10120002",
+    "nombre": "Apr Manao",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -40.09494539,
+    "lon": -72.83337091,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78763415,
+     -40.01818344
+    ]
+   },
+   "properties": {
+    "id": "dga:10120003",
+    "red": "DGA",
+    "cod_bna": "10120003",
+    "nombre": "Apr El Salto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -40.01818344,
+    "lon": -72.78763415,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.6334362,
+     -40.24902658
+    ]
+   },
+   "properties": {
+    "id": "dga:10310001",
+    "red": "DGA",
+    "cod_bna": "10310001",
+    "nombre": "Rio Bueno En Puerto Lapi (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.24902658,
+    "lon": -72.6334362,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.75237984,
+     -40.22295089
+    ]
+   },
+   "properties": {
+    "id": "dga:10311009",
+    "red": "DGA",
+    "cod_bna": "10311009",
+    "nombre": "Apr Huape Roi Roi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2019-11-29",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.22295089,
+    "lon": -72.75237984,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.76731324,
+     -40.26739863
+    ]
+   },
+   "properties": {
+    "id": "dga:10311011",
+    "red": "DGA",
+    "cod_bna": "10311011",
+    "nombre": "Apr Pataguas De Pilmaiquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2019-11-19",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.26739863,
+    "lon": -72.76731324,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.86864006,
+     -40.26349081
+    ]
+   },
+   "properties": {
+    "id": "dga:10311012",
+    "red": "DGA",
+    "cod_bna": "10311012",
+    "nombre": "Apr Traiguen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2019-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.26349081,
+    "lon": -72.86864006,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.86841479,
+     -40.26354972
+    ]
+   },
+   "properties": {
+    "id": "dga:10311014",
+    "red": "DGA",
+    "cod_bna": "10311014",
+    "nombre": "Apr Traiguen Chiscahue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.26354972,
+    "lon": -72.86841479,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94604897,
+     -40.23749659
+    ]
+   },
+   "properties": {
+    "id": "dga:10312002",
+    "red": "DGA",
+    "cod_bna": "10312002",
+    "nombre": "Apr Auquinco (Rio Bueno)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2019-12-02",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.23749659,
+    "lon": -72.94604897,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.89420937,
+     -40.14871397
+    ]
+   },
+   "properties": {
+    "id": "dga:10312004",
+    "red": "DGA",
+    "cod_bna": "10312004",
+    "nombre": "Apr Pichirropulli",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.14871397,
+    "lon": -72.89420937,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72549585,
+     -40.12965773
+    ]
+   },
+   "properties": {
+    "id": "dga:10312005",
+    "red": "DGA",
+    "cod_bna": "10312005",
+    "nombre": "Apr Arcoiris",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.12965773,
+    "lon": -72.72549585,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68554286,
+     -40.12218155
+    ]
+   },
+   "properties": {
+    "id": "dga:10312006",
+    "red": "DGA",
+    "cod_bna": "10312006",
+    "nombre": "Apr Santa Filomena",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.12218155,
+    "lon": -72.68554286,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.67473138,
+     -40.07477002
+    ]
+   },
+   "properties": {
+    "id": "dga:10312007",
+    "red": "DGA",
+    "cod_bna": "10312007",
+    "nombre": "Apr El Maiten",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.07477002,
+    "lon": -72.67473138,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.81174604,
+     -40.19461364
+    ]
+   },
+   "properties": {
+    "id": "dga:10313003",
+    "red": "DGA",
+    "cod_bna": "10313003",
+    "nombre": "Apr Los Esteros Niscon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2019-11-19",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.19461364,
+    "lon": -72.81174604,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.84099047,
+     -40.20775675
+    ]
+   },
+   "properties": {
+    "id": "dga:10313004",
+    "red": "DGA",
+    "cod_bna": "10313004",
+    "nombre": "Apr Rofuco Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2019-12-02",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.20775675,
+    "lon": -72.84099047,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94596701,
+     -40.23748613
+    ]
+   },
+   "properties": {
+    "id": "dga:10313005",
+    "red": "DGA",
+    "cod_bna": "10313005",
+    "nombre": "Apr Auquinco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.23748613,
+    "lon": -72.94596701,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.92585538,
+     -40.20973257
+    ]
+   },
+   "properties": {
+    "id": "dga:10313006",
+    "red": "DGA",
+    "cod_bna": "10313006",
+    "nombre": "Apr Choroico-La Union",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.20973257,
+    "lon": -72.92585538,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

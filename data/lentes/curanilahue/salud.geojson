@@ -1,0 +1,661 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Curanilahue",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "128111",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.385975,
+     -37.782196
+    ]
+   },
+   "properties": {
+    "codigo": "128111",
+    "nombre": "Hospital Intercultural Kallvu Llanka (Cañete)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Ruta P-60-R, Esquina Ruta P-520. Entrada Norte",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128109",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.348238,
+     -37.473676
+    ]
+   },
+   "properties": {
+    "codigo": "128109",
+    "nombre": "Hospital Provincial Dr. Rafael Avaría (Curanilahue)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bernardo O'Higgins 111",
+    "comuna": "Curanilahue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128113",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.31763,
+     -37.25072
+    ]
+   },
+   "properties": {
+    "codigo": "128113",
+    "nombre": "Hospital San Vicente de Arauco",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Caupolicán",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200172",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.333769,
+     -37.480796
+    ]
+   },
+   "properties": {
+    "codigo": "200172",
+    "nombre": "SAPU Eleuterio Ramírez",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Cuatro",
+    "comuna": "Curanilahue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200173",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.461324,
+     -37.625578
+    ]
+   },
+   "properties": {
+    "codigo": "200173",
+    "nombre": "SAR Los Álamos",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Pedro Eyheramendy 600",
+    "comuna": "Los Alamos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200823",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.241926,
+     -37.256374
+    ]
+   },
+   "properties": {
+    "codigo": "200823",
+    "nombre": "SUR Carampangue",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Vicente Millan",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200824",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.440116,
+     -37.231387
+    ]
+   },
+   "properties": {
+    "codigo": "200824",
+    "nombre": "SUR Tubul",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Aldea de Tubul",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.348429,
+     -37.473468
+    ]
+   },
+   "properties": {
+    "codigo": "201307",
+    "nombre": "APS 2",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo Ohiggins 111",
+    "comuna": "Curanilahue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128728",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.41248,
+     -37.61349
+    ]
+   },
+   "properties": {
+    "codigo": "128728",
+    "nombre": "Centro Comunitario de Salud Familiar Los Álamos",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales 823",
+    "comuna": "Los Alamos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128438",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.242,
+     -37.25634
+    ]
+   },
+   "properties": {
+    "codigo": "128438",
+    "nombre": "Centro de Salud Familiar Carampangue",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Vicente Millán",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128327",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33389,
+     -37.48088
+    ]
+   },
+   "properties": {
+    "codigo": "128327",
+    "nombre": "Centro de Salud Familiar Eleuterio Ramírez",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cuatro",
+    "comuna": "Curanilahue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128328",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46162,
+     -37.62563
+    ]
+   },
+   "properties": {
+    "codigo": "128328",
+    "nombre": "Centro de Salud Familiar Los Álamos",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pedro Eyheramendy 835",
+    "comuna": "Los Alamos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128729",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.44006,
+     -37.23139
+    ]
+   },
+   "properties": {
+    "codigo": "128729",
+    "nombre": "Centro de Salud Familiar Tubul",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Tubul",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.38982,
+     -37.67028
+    ]
+   },
+   "properties": {
+    "codigo": "128417",
+    "nombre": "Posta de Salud Rural Antihuala",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Antihuala",
+    "comuna": "Los Alamos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "120427",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.93556,
+     -37.48611
+    ]
+   },
+   "properties": {
+    "codigo": "120427",
+    "nombre": "Posta de Salud Rural Carrizal",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Carrizal",
+    "comuna": "Nacimiento",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "118435",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.922492,
+     -37.317227
+    ]
+   },
+   "properties": {
+    "codigo": "118435",
+    "nombre": "Posta de Salud Rural Chacay (Santa Juana)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Chacay",
+    "comuna": "Santa Juana",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "118432",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96548,
+     -37.38392
+    ]
+   },
+   "properties": {
+    "codigo": "118432",
+    "nombre": "Posta de Salud Rural La Generala",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector La Generala",
+    "comuna": "Santa Juana",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128440",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.43999,
+     -37.30053
+    ]
+   },
+   "properties": {
+    "codigo": "128440",
+    "nombre": "Posta de Salud Rural Las Puentes",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Las Puentes",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128423",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.43879,
+     -37.74947
+    ]
+   },
+   "properties": {
+    "codigo": "128423",
+    "nombre": "Posta de Salud Rural Llenquehue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Llenquehue",
+    "comuna": "Cañete",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.529026,
+     -37.670839
+    ]
+   },
+   "properties": {
+    "codigo": "128406",
+    "nombre": "Posta de Salud Rural Pehuén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Pehuén",
+    "comuna": "Lebu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "118437",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.987844,
+     -37.309294
+    ]
+   },
+   "properties": {
+    "codigo": "118437",
+    "nombre": "Posta de Salud Rural Purgatorio",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Purgatorio",
+    "comuna": "Santa Juana",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128409",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.56735,
+     -37.41938
+    ]
+   },
+   "properties": {
+    "codigo": "128409",
+    "nombre": "Posta de Salud Rural Quiapo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quiapo",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.263752,
+     -37.304189
+    ]
+   },
+   "properties": {
+    "codigo": "128412",
+    "nombre": "Posta de Salud Rural Ramadillas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Ramadillas",
+    "comuna": "Arauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128445",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.519898,
+     -37.767055
+    ]
+   },
+   "properties": {
+    "codigo": "128445",
+    "nombre": "Posta de Salud Rural Ranquilco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Ranquilco",
+    "comuna": "Los Alamos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128442",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.342294,
+     -37.365856
+    ]
+   },
+   "properties": {
+    "codigo": "128442",
+    "nombre": "Posta de Salud Rural San José de Colico",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea San José de Colico",
+    "comuna": "Curanilahue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "120428",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.91096,
+     -37.41294
+    ]
+   },
+   "properties": {
+    "codigo": "120428",
+    "nombre": "Posta de Salud Rural San Roque",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector San Roque",
+    "comuna": "Nacimiento",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "128407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40755,
+     -37.63022
+    ]
+   },
+   "properties": {
+    "codigo": "128407",
+    "nombre": "Posta de Salud Rural Tres Pinos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Tres Pinos",
+    "comuna": "Los Alamos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "118210",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.011014,
+     -36.961001
+    ]
+   },
+   "properties": {
+    "codigo": "118210",
+    "nombre": "Servicios Clínicos Neuropsiquiátricos y Geriátricos R y G Limitada",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "La Araucana 5500",
+    "comuna": "Hualqui",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

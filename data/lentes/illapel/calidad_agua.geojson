@@ -1,0 +1,665 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "illapel",
+  "caja": [
+   -71.3646,
+   -31.8177,
+   -70.9222,
+   -31.2726
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 21,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9325023,
+     -31.81563381
+    ]
+   },
+   "properties": {
+    "id": "dga:04711001",
+    "red": "DGA",
+    "cod_bna": "04711001",
+    "nombre": "Rio Choapa En Salamanca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Salamanca",
+    "vigente": true,
+    "desde": "1974-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.81563381,
+    "lon": -70.9325023,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96228733,
+     -31.80099892
+    ]
+   },
+   "properties": {
+    "id": "dga:04711011",
+    "red": "DGA",
+    "cod_bna": "04711011",
+    "nombre": "Apr El Queñe",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Salamanca",
+    "vigente": true,
+    "desde": "2016-09-29",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.80099892,
+    "lon": -70.96228733,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95432151,
+     -31.74465767
+    ]
+   },
+   "properties": {
+    "id": "dga:04713003",
+    "red": "DGA",
+    "cod_bna": "04713003",
+    "nombre": "Rio Chalinga En Chalinga",
+    "medio": "cauce de agua superficial",
+    "comuna": "Salamanca",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.74465767,
+    "lon": -70.95432151,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0166556,
+     -31.78438271
+    ]
+   },
+   "properties": {
+    "id": "dga:04714007",
+    "red": "DGA",
+    "cod_bna": "04714007",
+    "nombre": "Apr El Tambo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Salamanca",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.78438271,
+    "lon": -71.0166556,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.00543359,
+     -31.79575337
+    ]
+   },
+   "properties": {
+    "id": "dga:04714008",
+    "red": "DGA",
+    "cod_bna": "04714008",
+    "nombre": "Apr El Tambo Oriente",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Salamanca",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.79575337,
+    "lon": -71.00543359,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05960953,
+     -31.75715953
+    ]
+   },
+   "properties": {
+    "id": "dga:04715003",
+    "red": "DGA",
+    "cod_bna": "04715003",
+    "nombre": "Pozo Chuchiñi",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Salamanca",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.75715953,
+    "lon": -71.05960953,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16295236,
+     -31.75076527
+    ]
+   },
+   "properties": {
+    "id": "dga:04715004",
+    "red": "DGA",
+    "cod_bna": "04715004",
+    "nombre": "Pozo Limahuida",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.75076527,
+    "lon": -71.16295236,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10897643,
+     -31.74068484
+    ]
+   },
+   "properties": {
+    "id": "dga:04715005",
+    "red": "DGA",
+    "cod_bna": "04715005",
+    "nombre": "Apr Peralillo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.74068484,
+    "lon": -71.10897643,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07462937,
+     -31.73673908
+    ]
+   },
+   "properties": {
+    "id": "dga:04715006",
+    "red": "DGA",
+    "cod_bna": "04715006",
+    "nombre": "Apr Chuchiñi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Salamanca",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.73673908,
+    "lon": -71.07462937,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2689426,
+     -31.69045981
+    ]
+   },
+   "properties": {
+    "id": "dga:04716004",
+    "red": "DGA",
+    "cod_bna": "04716004",
+    "nombre": "Rio Choapa En Puente Negro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.69045981,
+    "lon": -71.2689426,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19892155,
+     -31.71939386
+    ]
+   },
+   "properties": {
+    "id": "dga:04716006",
+    "red": "DGA",
+    "cod_bna": "04716006",
+    "nombre": "Apr Pintacura Sur",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.71939386,
+    "lon": -71.19892155,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25155974,
+     -31.72974848
+    ]
+   },
+   "properties": {
+    "id": "dga:04716007",
+    "red": "DGA",
+    "cod_bna": "04716007",
+    "nombre": "Apr Las Cañas 1",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.72974848,
+    "lon": -71.25155974,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20864253,
+     -31.73108597
+    ]
+   },
+   "properties": {
+    "id": "dga:04716008",
+    "red": "DGA",
+    "cod_bna": "04716008",
+    "nombre": "Apr Las Cañas 2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Medio (entre Rios Cuncumen e Illapel)",
+    "actualizado": "2022-07-01",
+    "lat": -31.73108597,
+    "lon": -71.20864253,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07037229,
+     -31.59112332
+    ]
+   },
+   "properties": {
+    "id": "dga:04723006",
+    "red": "DGA",
+    "cod_bna": "04723006",
+    "nombre": "Apr Carcamo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-10-04",
+    "hasta": "",
+    "subcuenca": "Rio Illapel",
+    "actualizado": "2022-07-01",
+    "lat": -31.59112332,
+    "lon": -71.07037229,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01322417,
+     -31.42993015
+    ]
+   },
+   "properties": {
+    "id": "dga:04724000",
+    "red": "DGA",
+    "cod_bna": "04724000",
+    "nombre": "Pozo Matancilla",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Illapel",
+    "actualizado": "2022-07-01",
+    "lat": -31.42993015,
+    "lon": -71.01322417,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1421317,
+     -31.61875726
+    ]
+   },
+   "properties": {
+    "id": "dga:04725001",
+    "red": "DGA",
+    "cod_bna": "04725001",
+    "nombre": "Estero Auco Antes Del Rio Illapel (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Illapel",
+    "actualizado": "2022-07-01",
+    "lat": -31.61875726,
+    "lon": -71.1421317,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25561902,
+     -31.66859942
+    ]
+   },
+   "properties": {
+    "id": "dga:04726001",
+    "red": "DGA",
+    "cod_bna": "04726001",
+    "nombre": "Rio Illapel En El Peral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Illapel",
+    "actualizado": "2022-07-01",
+    "lat": -31.66859942,
+    "lon": -71.25561902,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33167847,
+     -31.6519535
+    ]
+   },
+   "properties": {
+    "id": "dga:04730002",
+    "red": "DGA",
+    "cod_bna": "04730002",
+    "nombre": "Rio Choapa En Dogna Juana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Illapel",
+    "vigente": false,
+    "desde": "1974-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.6519535,
+    "lon": -71.33167847,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36342304,
+     -31.62690119
+    ]
+   },
+   "properties": {
+    "id": "dga:04730008",
+    "red": "DGA",
+    "cod_bna": "04730008",
+    "nombre": "Apr Tunga Norte",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-28",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.62690119,
+    "lon": -71.36342304,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3518872,
+     -31.64430429
+    ]
+   },
+   "properties": {
+    "id": "dga:04730009",
+    "red": "DGA",
+    "cod_bna": "04730009",
+    "nombre": "Apr Tunga Sur",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.64430429,
+    "lon": -71.3518872,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26029341,
+     -31.36315044
+    ]
+   },
+   "properties": {
+    "id": "dga:04732002",
+    "red": "DGA",
+    "cod_bna": "04732002",
+    "nombre": "Apr Los Pozos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "2016-09-26",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.36315044,
+    "lon": -71.26029341,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

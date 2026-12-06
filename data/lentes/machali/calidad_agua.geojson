@@ -1,0 +1,935 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "machali",
+  "caja": [
+   -70.6548,
+   -34.3264,
+   -70.3071,
+   -33.9897
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 30,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.56268217,
+     -34.03135738
+    ]
+   },
+   "properties": {
+    "id": "dga:05713002",
+    "red": "DGA",
+    "cod_bna": "05713002",
+    "nombre": "Estero Codegua En La Leonera",
+    "medio": "cauce de agua superficial",
+    "comuna": "Codegua",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -34.03135738,
+    "lon": -70.56268217,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.4854686,
+     -34.25388555
+    ]
+   },
+   "properties": {
+    "id": "dga:06003002",
+    "red": "DGA",
+    "cod_bna": "06003002",
+    "nombre": "Rio Cachapoal Antes Rio Pangal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1969-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.25388555,
+    "lon": -70.4854686,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.52943563,
+     -34.2098539
+    ]
+   },
+   "properties": {
+    "id": "dga:06003003",
+    "red": "DGA",
+    "cod_bna": "06003003",
+    "nombre": "Rio Cachapoal En Bocatoma Chacayes",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": true,
+    "desde": "1994-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.2098539,
+    "lon": -70.52943563,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.31877321,
+     -34.18722187
+    ]
+   },
+   "properties": {
+    "id": "dga:06005001",
+    "red": "DGA",
+    "cod_bna": "06005001",
+    "nombre": "Mina La Juanita (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.18722187,
+    "lon": -70.31877321,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.33544809,
+     -34.23720695
+    ]
+   },
+   "properties": {
+    "id": "dga:06005002",
+    "red": "DGA",
+    "cod_bna": "06005002",
+    "nombre": "Rio Blanco Antes Rio Paredones (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.23720695,
+    "lon": -70.33544809,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.35212084,
+     -34.25387815
+    ]
+   },
+   "properties": {
+    "id": "dga:06006002",
+    "red": "DGA",
+    "cod_bna": "06006002",
+    "nombre": "Rio Pangal Despues Blanco Y Paredones (C",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.25387815,
+    "lon": -70.35212084,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.36878151,
+     -34.23720903
+    ]
+   },
+   "properties": {
+    "id": "dga:06006003",
+    "red": "DGA",
+    "cod_bna": "06006003",
+    "nombre": "Quebrada Cerrillos Antes Rio Pangal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.23720903,
+    "lon": -70.36878151,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.46950533,
+     -34.23579959
+    ]
+   },
+   "properties": {
+    "id": "dga:06006004",
+    "red": "DGA",
+    "cod_bna": "06006004",
+    "nombre": "Rio Pangal Antes Rio Cachapoal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1969-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.23579959,
+    "lon": -70.46950533,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.43545935,
+     -34.25387729
+    ]
+   },
+   "properties": {
+    "id": "dga:06006005",
+    "red": "DGA",
+    "cod_bna": "06006005",
+    "nombre": "Quebrada El Peumo Antes Rio Pangal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.25387729,
+    "lon": -70.43545935,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.35230288,
+     -34.07004036
+    ]
+   },
+   "properties": {
+    "id": "dga:06007001",
+    "red": "DGA",
+    "cod_bna": "06007001",
+    "nombre": "Estero El Teniente Antes Vertedero Mina",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2007-04-23",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.07004036,
+    "lon": -70.35230288,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.35230288,
+     -34.07004036
+    ]
+   },
+   "properties": {
+    "id": "dga:06007002",
+    "red": "DGA",
+    "cod_bna": "06007002",
+    "nombre": "Vertedero Mina Antes Estero El Teniente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.07004036,
+    "lon": -70.35230288,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.36878227,
+     -34.07054325
+    ]
+   },
+   "properties": {
+    "id": "dga:06007003",
+    "red": "DGA",
+    "cod_bna": "06007003",
+    "nombre": "Estero El Teniente Despues Vertedero Mina",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.07054325,
+    "lon": -70.36878227,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.38542561,
+     -34.08709379
+    ]
+   },
+   "properties": {
+    "id": "dga:06007004",
+    "red": "DGA",
+    "cod_bna": "06007004",
+    "nombre": "Estero El Teniente Antes Rio Coya (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.08709379,
+    "lon": -70.38542561,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.38634851,
+     -34.08519866
+    ]
+   },
+   "properties": {
+    "id": "dga:06007005",
+    "red": "DGA",
+    "cod_bna": "06007005",
+    "nombre": "Rio Coya Antes Estero El Teniente (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.08519866,
+    "lon": -70.38634851,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.38784177,
+     -34.08770678
+    ]
+   },
+   "properties": {
+    "id": "dga:06007006",
+    "red": "DGA",
+    "cod_bna": "06007006",
+    "nombre": "Rio Coya Despues Estero El Teniente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.08770678,
+    "lon": -70.38784177,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.41879567,
+     -34.10388271
+    ]
+   },
+   "properties": {
+    "id": "dga:06007007",
+    "red": "DGA",
+    "cod_bna": "06007007",
+    "nombre": "Vertedero Bocatoma Mala Pasada (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.10388271,
+    "lon": -70.41879567,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.43564413,
+     -34.1033713
+    ]
+   },
+   "properties": {
+    "id": "dga:06007008",
+    "red": "DGA",
+    "cod_bna": "06007008",
+    "nombre": "Rio Coya Antes Estero Sapo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.1033713,
+    "lon": -70.43564413,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.43564413,
+     -34.1033713
+    ]
+   },
+   "properties": {
+    "id": "dga:06007009",
+    "red": "DGA",
+    "cod_bna": "06007009",
+    "nombre": "Estero Sapo Antes Rio Coya (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.1033713,
+    "lon": -70.43564413,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.43564413,
+     -34.1033713
+    ]
+   },
+   "properties": {
+    "id": "dga:06007010",
+    "red": "DGA",
+    "cod_bna": "06007010",
+    "nombre": "Rio Coya Despues Estero Sapo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.1033713,
+    "lon": -70.43564413,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.53339169,
+     -34.20415058
+    ]
+   },
+   "properties": {
+    "id": "dga:06007011",
+    "red": "DGA",
+    "cod_bna": "06007011",
+    "nombre": "Rio Coya Antes Rio Cachapoal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": true,
+    "desde": "1969-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.20415058,
+    "lon": -70.53339169,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.52971024,
+     -34.20763219
+    ]
+   },
+   "properties": {
+    "id": "dga:06008002",
+    "red": "DGA",
+    "cod_bna": "06008002",
+    "nombre": "Rio Cachapoal En Coya",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1966-01-01",
+    "hasta": "1949-03-01",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.20763219,
+    "lon": -70.52971024,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.53341302,
+     -34.20053433
+    ]
+   },
+   "properties": {
+    "id": "dga:06008004",
+    "red": "DGA",
+    "cod_bna": "06008004",
+    "nombre": "Rio Cachapoal En Bocatoma Sauzal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1966-12-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.20053433,
+    "lon": -70.53341302,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.48546894,
+     -34.23722132
+    ]
+   },
+   "properties": {
+    "id": "dga:06008006",
+    "red": "DGA",
+    "cod_bna": "06008006",
+    "nombre": "Rio Cachapoal Despues Rio Pangal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.23722132,
+    "lon": -70.48546894,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.48545825,
+     -34.22053914
+    ]
+   },
+   "properties": {
+    "id": "dga:06008007",
+    "red": "DGA",
+    "cod_bna": "06008007",
+    "nombre": "Estero Clonqui Antes Rio Cachapoal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.22053914,
+    "lon": -70.48545825,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.5543277,
+     -34.24315765
+    ]
+   },
+   "properties": {
+    "id": "dga:06008008",
+    "red": "DGA",
+    "cod_bna": "06008008",
+    "nombre": "Termas De Cauquenes (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1975-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.24315765,
+    "lon": -70.5543277,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.58547231,
+     -34.27054097
+    ]
+   },
+   "properties": {
+    "id": "dga:06009002",
+    "red": "DGA",
+    "cod_bna": "06009002",
+    "nombre": "Rio Claro Antes Rio Cachapoal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Cachapoal Alto (Hasta bajo junta Rio Claro)",
+    "actualizado": "2022-07-01",
+    "lat": -34.27054097,
+    "lon": -70.58547231,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.60402072,
+     -34.25607037
+    ]
+   },
+   "properties": {
+    "id": "dga:06010001",
+    "red": "DGA",
+    "cod_bna": "06010001",
+    "nombre": "Canal Sauzal Antes Rio Cachapoal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-10-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.25607037,
+    "lon": -70.60402072,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65214118,
+     -34.28721652
+    ]
+   },
+   "properties": {
+    "id": "dga:06010006",
+    "red": "DGA",
+    "cod_bna": "06010006",
+    "nombre": "Estero Cauquenes Antes Tranque Parron",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.28721652,
+    "lon": -70.65214118,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.64870671,
+     -34.07915338
+    ]
+   },
+   "properties": {
+    "id": "dga:06011025",
+    "red": "DGA",
+    "cod_bna": "06011025",
+    "nombre": "Apr El Carmen Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Codegua",
+    "vigente": true,
+    "desde": "2015-11-06",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.07915338,
+    "lon": -70.64870671,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.56382947,
+     -34.03957586
+    ]
+   },
+   "properties": {
+    "id": "dga:06011031",
+    "red": "DGA",
+    "cod_bna": "06011031",
+    "nombre": "Apr La Leonera-San Joaquin",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Codegua",
+    "vigente": true,
+    "desde": "2018-10-10",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -34.03957586,
+    "lon": -70.56382947,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

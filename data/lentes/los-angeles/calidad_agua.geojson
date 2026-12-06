@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "los-angeles",
+  "caja": [
+   -72.5846,
+   -37.6805,
+   -72.0913,
+   -37.2475
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 12,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31207694,
+     -37.54238189
+    ]
+   },
+   "properties": {
+    "id": "dga:08323001",
+    "red": "DGA",
+    "cod_bna": "08323001",
+    "nombre": "Rio Duqueco En Cerrillos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Ranquil y Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.54238189,
+    "lon": -72.31207694,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.18658902,
+     -37.47671424
+    ]
+   },
+   "properties": {
+    "id": "dga:08323003",
+    "red": "DGA",
+    "cod_bna": "08323003",
+    "nombre": "Apr El Peral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": false,
+    "desde": "2019-11-14",
+    "hasta": "2022-05-18",
+    "subcuenca": "Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.47671424,
+    "lon": -72.18658902,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.14254221,
+     -37.45557136
+    ]
+   },
+   "properties": {
+    "id": "dga:08324003",
+    "red": "DGA",
+    "cod_bna": "08324003",
+    "nombre": "Apr Chacayal Norte-Chacayal Sur",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.45557136,
+    "lon": -72.14254221,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.20344976,
+     -37.42779806
+    ]
+   },
+   "properties": {
+    "id": "dga:08324004",
+    "red": "DGA",
+    "cod_bna": "08324004",
+    "nombre": "Apr El Alamo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.42779806,
+    "lon": -72.20344976,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.18417012,
+     -37.47278191
+    ]
+   },
+   "properties": {
+    "id": "dga:08324005",
+    "red": "DGA",
+    "cod_bna": "08324005",
+    "nombre": "Apr El Peral (San Luis-Santa Laura)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2021-05-05",
+    "hasta": "",
+    "subcuenca": "Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.47278191,
+    "lon": -72.18417012,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.21389907,
+     -37.48084009
+    ]
+   },
+   "properties": {
+    "id": "dga:08324006",
+    "red": "DGA",
+    "cod_bna": "08324006",
+    "nombre": "Apr El Peral-Los Angeles",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Duqueco",
+    "actualizado": "2022-07-01",
+    "lat": -37.48084009,
+    "lon": -72.21389907,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48022185,
+     -37.59312218
+    ]
+   },
+   "properties": {
+    "id": "dga:08333004",
+    "red": "DGA",
+    "cod_bna": "08333004",
+    "nombre": "Río Bureo Aguas Arriba Conf Río Biobío",
+    "medio": "cauce de agua superficial",
+    "comuna": "Negrete",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.59312218,
+    "lon": -72.48022185,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58066192,
+     -37.4667296
+    ]
+   },
+   "properties": {
+    "id": "dga:08334003",
+    "red": "DGA",
+    "cod_bna": "08334003",
+    "nombre": "Apr La Aguada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.4667296,
+    "lon": -72.58066192,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.28816882,
+     -37.36646111
+    ]
+   },
+   "properties": {
+    "id": "dga:08364002",
+    "red": "DGA",
+    "cod_bna": "08364002",
+    "nombre": "Apr Rarinco-Natre Rarinco-Santa Clara",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.36646111,
+    "lon": -72.28816882,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.42757076,
+     -37.27675877
+    ]
+   },
+   "properties": {
+    "id": "dga:08382005",
+    "red": "DGA",
+    "cod_bna": "08382005",
+    "nombre": "Apr Los Troncos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-09-06",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.27675877,
+    "lon": -72.42757076,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.19780949,
+     -37.28829097
+    ]
+   },
+   "properties": {
+    "id": "dga:08382008",
+    "red": "DGA",
+    "cod_bna": "08382008",
+    "nombre": "Rio Caliboro En Ruta Q-15",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2020-12-22",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.28829097,
+    "lon": -72.19780949,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51454244,
+     -37.2862599
+    ]
+   },
+   "properties": {
+    "id": "dga:08383003",
+    "red": "DGA",
+    "cod_bna": "08383003",
+    "nombre": "Apr Cerro Parra",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Laja",
+    "vigente": true,
+    "desde": "2018-08-20",
+    "hasta": "",
+    "subcuenca": "Laja Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -37.2862599,
+    "lon": -72.51454244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Licantén",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.805676,
+     -34.9736
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Hualane",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Hualañé",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.985921,
+     -34.985079
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Licanten",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Licantén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.038923,
+     -34.849288
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Aquelarre",
+    "tipo_unidad": "Retén",
+    "comuna": "Vichuquén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.994136,
+     -34.878624
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Vichuquen",
+    "tipo_unidad": "Retén",
+    "comuna": "Vichuquén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.020282,
+     -35.09131
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Curepto",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Curepto",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.178877,
+     -34.936652
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Iloca",
+    "tipo_unidad": "Retén",
+    "comuna": "Licantén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.4102,
+     -35.33075
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · O´higgins 575, Constitución",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "O´higgins 575, Constitución",
+    "unidades": [
+     "Brigada de Investigación Criminal Constitución",
+     "Sección de Extranjería y Policía Internacional Constitución"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

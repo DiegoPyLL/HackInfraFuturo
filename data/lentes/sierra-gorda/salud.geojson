@@ -1,0 +1,202 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Sierra Gorda",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "103201",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.665033,
+     -22.341778
+    ]
+   },
+   "properties": {
+    "codigo": "103201",
+    "nombre": "Hospital Cruz del Norte",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Osorno",
+    "comuna": "María Elena",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103807",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.9288,
+     -22.47696
+    ]
+   },
+   "properties": {
+    "codigo": "103807",
+    "nombre": "SAPU SUR",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Bernardo O'Higgins 538",
+    "comuna": "Calama",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200912",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.845764,
+     -23.335784
+    ]
+   },
+   "properties": {
+    "codigo": "200912",
+    "nombre": "SUR Baquedano",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Salvador Allende 112",
+    "comuna": "Sierra Gorda",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200914",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.320709,
+     -22.890859
+    ]
+   },
+   "properties": {
+    "codigo": "200914",
+    "nombre": "SUR Sierra Gorda",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Salvador Allende 211",
+    "comuna": "Sierra Gorda",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103705",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.92902,
+     -22.47741
+    ]
+   },
+   "properties": {
+    "codigo": "103705",
+    "nombre": "Centro Comunitario de Salud Familiar Sur",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins",
+    "comuna": "Calama",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.846695,
+     -23.335961
+    ]
+   },
+   "properties": {
+    "codigo": "103400",
+    "nombre": "Posta de Salud Rural Baquedano",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Salvador Allende 112",
+    "comuna": "Sierra Gorda",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103401",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.320938,
+     -22.890828
+    ]
+   },
+   "properties": {
+    "codigo": "103401",
+    "nombre": "Posta de Salud Rural Sierra Gorda",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Salvador Allende 211",
+    "comuna": "Sierra Gorda",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "103218",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.929121,
+     -22.451638
+    ]
+   },
+   "properties": {
+    "codigo": "103218",
+    "nombre": "Clínica Andes Salud El Loa",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Granaderos 2924",
+    "comuna": "Calama",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

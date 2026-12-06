@@ -1,0 +1,411 @@
+{
+ "comuna": "Diego de Almagro",
+ "region_sinca": "III",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Cine Inca",
+   "en_comuna": true,
+   "key": null,
+   "propietario": "Celulosa Arauco y Constitución",
+   "operador": "NO INFORMADO",
+   "lat_utm": -26.244097,
+   "lon_utm": -69.624915,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/38",
+   "parametros": [],
+   "activa": false,
+   "lat": -26.244097,
+   "lon": -69.624915,
+   "certeza": "✔",
+   "distancia_km": 37.4
+  },
+  {
+   "nombre": "CAP",
+   "en_comuna": true,
+   "key": "320",
+   "propietario": "Codelco Divsión El Salvador",
+   "operador": "NO INFORMADO",
+   "lat_utm": -26.423457,
+   "lon_utm": -69.507045,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/45",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2002-09-01",
+     "ultimo_dato": "2010-11-30",
+     "registros": {
+      "preliminar": 2851
+     },
+     "por_anio": {
+      "2002": {
+       "dias": 120,
+       "promedio": 28.1,
+       "max_diario": 155.34,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 359,
+       "promedio": 27.9,
+       "max_diario": 161.83,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 365,
+       "promedio": 41.59,
+       "max_diario": 561.07,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 365,
+       "promedio": 34.55,
+       "max_diario": 456.11,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 365,
+       "promedio": 40.96,
+       "max_diario": 253.64,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 345,
+       "promedio": 32.61,
+       "max_diario": 292.05,
+       "dias_sobre_norma_diaria": 10,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 345,
+       "promedio": 28.98,
+       "max_diario": 228.63,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 268,
+       "promedio": 44.2,
+       "max_diario": 388.01,
+       "dias_sobre_norma_diaria": 10,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 319,
+       "promedio": 22.56,
+       "max_diario": 178.22,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2002-09-04",
+     "ultimo_dato": "2010-11-28",
+     "registros": {
+      "preliminar": 921
+     },
+     "por_anio": {
+      "2002": {
+       "dias": 40,
+       "promedio": 10.72,
+       "max_diario": 33.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 122,
+       "promedio": 11.25,
+       "max_diario": 26.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 122,
+       "promedio": 12.16,
+       "max_diario": 51.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 119,
+       "promedio": 13.04,
+       "max_diario": 82.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 119,
+       "promedio": 15.64,
+       "max_diario": 95.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 102,
+       "promedio": 13.67,
+       "max_diario": 40.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 88,
+       "promedio": 12.92,
+       "max_diario": 32.2,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 103,
+       "promedio": 13.46,
+       "max_diario": 52.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 106,
+       "promedio": 15.1,
+       "max_diario": 285.0,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -26.423457,
+   "lon": -69.507045,
+   "certeza": "✔",
+   "distancia_km": 45.2
+  },
+  {
+   "nombre": "Doña Ines",
+   "en_comuna": true,
+   "key": "321",
+   "propietario": "Codelco Divsión El Salvador",
+   "operador": "NO INFORMADO",
+   "lat_utm": -26.432901,
+   "lon_utm": -69.481081,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/114",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2001-06-01",
+     "ultimo_dato": "2010-11-30",
+     "registros": {
+      "preliminar": 3066
+     },
+     "por_anio": {
+      "2001": {
+       "dias": 187,
+       "promedio": 245.2,
+       "max_diario": 957.63,
+       "dias_sobre_norma_diaria": 88,
+       "sobre_norma_anual": true
+      },
+      "2002": {
+       "dias": 336,
+       "promedio": 205.57,
+       "max_diario": 996.95,
+       "dias_sobre_norma_diaria": 134,
+       "sobre_norma_anual": true
+      },
+      "2003": {
+       "dias": 357,
+       "promedio": 184.11,
+       "max_diario": 997.33,
+       "dias_sobre_norma_diaria": 128,
+       "sobre_norma_anual": true
+      },
+      "2004": {
+       "dias": 343,
+       "promedio": 192.91,
+       "max_diario": 987.4,
+       "dias_sobre_norma_diaria": 132,
+       "sobre_norma_anual": true
+      },
+      "2005": {
+       "dias": 329,
+       "promedio": 228.37,
+       "max_diario": 975.51,
+       "dias_sobre_norma_diaria": 153,
+       "sobre_norma_anual": true
+      },
+      "2006": {
+       "dias": 334,
+       "promedio": 239.53,
+       "max_diario": 959.65,
+       "dias_sobre_norma_diaria": 168,
+       "sobre_norma_anual": true
+      },
+      "2007": {
+       "dias": 309,
+       "promedio": 213.9,
+       "max_diario": 965.74,
+       "dias_sobre_norma_diaria": 132,
+       "sobre_norma_anual": true
+      },
+      "2008": {
+       "dias": 306,
+       "promedio": 234.17,
+       "max_diario": 993.64,
+       "dias_sobre_norma_diaria": 155,
+       "sobre_norma_anual": true
+      },
+      "2009": {
+       "dias": 282,
+       "promedio": 253.02,
+       "max_diario": 918.32,
+       "dias_sobre_norma_diaria": 157,
+       "sobre_norma_anual": true
+      },
+      "2010": {
+       "dias": 283,
+       "promedio": 99.38,
+       "max_diario": 373.61,
+       "dias_sobre_norma_diaria": 62,
+       "sobre_norma_anual": true
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "1999-01-14",
+     "ultimo_dato": "2010-11-28",
+     "registros": {
+      "preliminar": 1380
+     },
+     "por_anio": {
+      "1999": {
+       "dias": 113,
+       "promedio": 58.03,
+       "max_diario": 224.0,
+       "dias_sobre_norma_diaria": 9,
+       "sobre_norma_anual": true
+      },
+      "2000": {
+       "dias": 122,
+       "promedio": 56.05,
+       "max_diario": 285.9,
+       "dias_sobre_norma_diaria": 15,
+       "sobre_norma_anual": true
+      },
+      "2001": {
+       "dias": 120,
+       "promedio": 54.58,
+       "max_diario": 327.0,
+       "dias_sobre_norma_diaria": 12,
+       "sobre_norma_anual": true
+      },
+      "2002": {
+       "dias": 120,
+       "promedio": 64.19,
+       "max_diario": 432.0,
+       "dias_sobre_norma_diaria": 18,
+       "sobre_norma_anual": true
+      },
+      "2003": {
+       "dias": 122,
+       "promedio": 50.52,
+       "max_diario": 294.0,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": true
+      },
+      "2004": {
+       "dias": 122,
+       "promedio": 68.84,
+       "max_diario": 557.0,
+       "dias_sobre_norma_diaria": 17,
+       "sobre_norma_anual": true
+      },
+      "2005": {
+       "dias": 120,
+       "promedio": 81.4,
+       "max_diario": 506.0,
+       "dias_sobre_norma_diaria": 21,
+       "sobre_norma_anual": true
+      },
+      "2006": {
+       "dias": 119,
+       "promedio": 71.13,
+       "max_diario": 334.0,
+       "dias_sobre_norma_diaria": 18,
+       "sobre_norma_anual": true
+      },
+      "2007": {
+       "dias": 104,
+       "promedio": 55.27,
+       "max_diario": 288.0,
+       "dias_sobre_norma_diaria": 12,
+       "sobre_norma_anual": true
+      },
+      "2008": {
+       "dias": 101,
+       "promedio": 84.21,
+       "max_diario": 438.1,
+       "dias_sobre_norma_diaria": 24,
+       "sobre_norma_anual": true
+      },
+      "2009": {
+       "dias": 110,
+       "promedio": 76.36,
+       "max_diario": 557.0,
+       "dias_sobre_norma_diaria": 13,
+       "sobre_norma_anual": true
+      },
+      "2010": {
+       "dias": 107,
+       "promedio": 84.09,
+       "max_diario": 406.0,
+       "dias_sobre_norma_diaria": 19,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -26.432901,
+   "lon": -69.481081,
+   "certeza": "✔",
+   "distancia_km": 47.9
+  }
+ ],
+ "estaciones_en_comuna": 3,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "MP10",
+  "SO₂"
+ ]
+}

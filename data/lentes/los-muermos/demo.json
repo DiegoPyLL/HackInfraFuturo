@@ -1,0 +1,335 @@
+[
+ {
+  "pregunta": "Vivo en Los Muermos. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Los Muermos tiene 17.162 habitantes (Censo 2024). En Los Muermos el SEIA registra 28 proyectos desde 1993: 9 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 1. Lo que viene (en calificación): Parque Eólico Alto Los Muermos (Alto Los Muermos, EIA, US$ 1.000 millones); Parque Eólico Mirador del Sur (Mirador del Sur SPA, EIA, US$ 650 millones).",
+  "en_calificacion": [
+   {
+    "id": "2165536998",
+    "nombre": "Parque Eólico Alto Los Muermos",
+    "titular": "Alto Los Muermos",
+    "presentacion": "EIA",
+    "inversion_mmusd": 1000.0,
+    "fecha_presentacion": "26/06/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165536998&modo=ficha"
+   },
+   {
+    "id": "2167267448",
+    "nombre": "Parque Eólico Mirador del Sur",
+    "titular": "Mirador del Sur SPA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 650.0,
+    "fecha_presentacion": "30/12/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167267448&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 7 instalaciones en Los Muermos: 4 fiscalizaciones y 2 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Essal Los Muermos (D-191-2021, con un programa de cumplimiento en ejecución). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (4 graves y 3 leves); 5 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Essal Los Muermos (D-191-2021, grave, incumple la RCA 90/2002): «Omisión de informar oportunamente e implementar las medidas necesarias para hacerse cargo de los impactos ambientales no previstos asociados a la descarga de la Planta de Tratamiento de Aguas Servidas Los Muermos, considerando especialmente la afectación de fauna íctica existente en el cuerpo receptor de descarga del…».\n• Essal Los Muermos (D-067-2015, grave, incumple la RCA 90/2002): «Existencia de dos lagunas de estabilización (N° 1 y N° 2) sin cumplir con el programa de abandono establecido en la RCA».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ESSAL LOS MUERMOS",
+    "id_sma": "6529",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -41.3998,
+    "lon": -73.4523,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6529",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 90-2002-X",
+      "id_seia": "4157",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4157"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Transformación de Las Lagunas de Estabilización de Los Muermos en Lodos Activados",
+      "id_seia": "4157",
+      "estado": "Aprobado",
+      "titular": "Suralis S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4157&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-067-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "30-11-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1317",
+      "titular": "SURALIS S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Existencia de dos lagunas de estabilización (N° 1 y N° 2) sin cumplir con el programa de abandono establecido en la RCA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4157"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Falta de realización de los monitoreos en el Estero El Clavito, según el siguiente detalle:1) Monitoreo de los parámetros de pH y temperatura durante el año 2013, primer a tercer trimestre de 2014 y del primer y segundo trimestre de 2015; 2) Monitoreo de junio de 2013 asociado al punto de descarga; 3) Monitoreo trimestral del cuarto trimestre del año 2014, respecto de los parámetros de DBO5, DQO, Temperatura, pH, Coliformes fecales, Fósforo Total, Nitrógeno Total, Sólidos Suspendidos, Poder Espumógeno, Aceites y Grasas y Oxígeno Disuelto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4157"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superación del parámetro de sólidos flotantes visibles y espumas no naturales, respecto de la NCh 1.333 Of 78/87 para la vida acuática.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4157"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Omisión de ejecutar las acciones necesarias para hacerse cargo de los impactos ambientales no previstos, consistentes en el aumento considerable de coliformes fecales y totales, aguas abajo del punto de descarga.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4157"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Implementación de nuevas unidades operativas (reja mecánica y estática; by pass; dos estanques desengrasadores; bafles deflectores) y descarga no autorizada al estero El Clavito, sin contar con RCA que lo autorice a ello.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010934"
+      },
+      "resolucion": {
+       "nombre": "Resolución Exenta N°909 que declara ejecución satisfactoria de PdC Essal Los Muermos y pone término",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-08-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700024557"
+      },
+      "ultimo_documento": {
+       "nombre": "Acta de notificación personal Res. Ex. N°909/2018",
+       "tipo": "Otros",
+       "fecha": "2018-08-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200024558"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-191-2021",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "13-09-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2694",
+      "titular": "SURALIS S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Omisión de informar oportunamente e implementar las medidas necesarias para hacerse cargo de los impactos ambientales no previstos asociados a la descarga de la Planta de Tratamiento de Aguas Servidas Los Muermos, considerando especialmente la afectación de fauna íctica existente en el cuerpo receptor de descarga del efluente tratado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2002",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4157"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular, a la fecha, no ha actualizado la información asociada a la RCA N° 90/2002 en el Registro Público de Resoluciones de Calificación Ambiental del Sistema Nacional de Información de Fiscalización Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-09-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100046451"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesados Res. Ex. 10 Censurado",
+       "tipo": "Otros",
+       "fecha": "2026-10-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099471"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Los Muermos. La más cercana es Puerto Varas, a 42.2 km. Promedio del último año con norma de referencia: MP10 36.48 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puerto Varas; MP2,5 31.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puerto Varas. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Puerto Varas",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 42.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A09",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-02-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.48,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 14
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2020-05-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 60
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 952 derechos de agua concedidos en Los Muermos, por 117.984,6 l/s en total (superficial y corriente: 115.693,0 l/s, subterránea: 2.281,6 l/s, superficial: 10,0 l/s). Quienes más tienen: El Gato Hydro Chile Spa. (86.583,3 l/s); Joule Chile Spa (6.185,4 l/s); Fisco De Chile (5.081,2 l/s). Por uso: energia hidroeléctrica 12.974,3 l/s; piscicultura 10.578,4 l/s; bebida/uso domestico/saneamiento 3.569,2 l/s.",
+  "agua": {
+   "derechos": 952,
+   "caudal_total_l_s": 117984.6,
+   "por_tipo_l_s": {
+    "No Consuntivo": 111438.5,
+    "Consuntivo": 6546.1
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 115692.97,
+    "Subterranea": 2281.63,
+    "Superficial": 10.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 88585.49,
+    "Energia Hidroeléctrica": 12974.33,
+    "Piscicultura": 10578.37,
+    "Bebida/Uso Domestico/Saneamiento": 3569.19,
+    "Riego": 1804.81,
+    "Otros Usos": 286.83,
+    "SilvoAgropecuario": 160.57,
+    "Uso Industrial": 25.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EL GATO HYDRO CHILE SPA.",
+     "caudal_l_s": 86583.3
+    },
+    {
+     "titular": "JOULE CHILE SPA",
+     "caudal_l_s": 6185.42
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 5081.21
+    },
+    {
+     "titular": "ERWIN RICARDO SUBIABRE CARCAMO",
+     "caudal_l_s": 5005.0
+    },
+    {
+     "titular": "CARLOS ALFREDO LOPEZ BISQUERTT",
+     "caudal_l_s": 4152.58
+    },
+    {
+     "titular": "JOSE FRANCISCO SANCHEZ DROUILLY",
+     "caudal_l_s": 2137.33
+    },
+    {
+     "titular": "BENITO GONZALEZ ANGULO",
+     "caudal_l_s": 1500.0
+    },
+    {
+     "titular": "LEONARDO WEISSER HITSCHFELD",
+     "caudal_l_s": 800.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

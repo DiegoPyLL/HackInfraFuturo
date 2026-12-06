@@ -1,0 +1,95 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "chanco",
+  "caja": [
+   -72.6769,
+   -35.9239,
+   -72.3662,
+   -35.4851
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 2,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60687851,
+     -35.59027829
+    ]
+   },
+   "properties": {
+    "id": "dga:07400002",
+    "red": "DGA",
+    "cod_bna": "07400002",
+    "nombre": "Apr Loanco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chanco",
+    "vigente": true,
+    "desde": "2017-11-10",
+    "hasta": "",
+    "subcuenca": "Costeras entre Quebrada Honda y Rio Reloca",
+    "actualizado": "2022-07-01",
+    "lat": -35.59027829,
+    "lon": -72.60687851,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.56752941,
+     -35.62115593
+    ]
+   },
+   "properties": {
+    "id": "dga:07411000",
+    "red": "DGA",
+    "cod_bna": "07411000",
+    "nombre": "Apr Pahuil",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chanco",
+    "vigente": true,
+    "desde": "2017-11-10",
+    "hasta": "",
+    "subcuenca": "Rio Reloca",
+    "actualizado": "2022-07-01",
+    "lat": -35.62115593,
+    "lon": -72.56752941,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

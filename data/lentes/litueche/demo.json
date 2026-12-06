@@ -1,0 +1,403 @@
+[
+ {
+  "pregunta": "Vivo en Litueche. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Litueche tiene 8.852 habitantes (Censo 2024). En Litueche el SEIA registra 74 proyectos desde 1993: 22 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 2. Lo que viene (en calificación): Parque Híbrido Eólico, Solar y Almacenamiento de Energía Las Quintas (PHLQ) (PLAN 8 Energía Infinita Ltda, EIA, US$ 200 millones); Modificación Parques Eólicos Cardonal, Manantiales y Los Cerrillos (Statkraft eólico S.A., EIA, US$ 14 millones).",
+  "en_calificacion": [
+   {
+    "id": "2168724535",
+    "nombre": "Parque Híbrido Eólico, Solar y Almacenamiento de Energía Las Quintas (PHLQ)",
+    "titular": "PLAN 8 Energía Infinita Ltda",
+    "presentacion": "EIA",
+    "inversion_mmusd": 200.0,
+    "fecha_presentacion": "20/07/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168724535&modo=ficha"
+   },
+   {
+    "id": "2167853011",
+    "nombre": "Modificación Parques Eólicos Cardonal, Manantiales y Los Cerrillos",
+    "titular": "Statkraft eólico S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 14.2,
+    "fecha_presentacion": "27/03/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167853011&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 14 instalaciones en Litueche: 2 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Parques Eólicos Statkraft - Litueche (D-173-2024, en curso). Terminados: 1 con sanción. Multas registradas en SNIFA: 5.029,0 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 2 hechos (1 gravísimo y 1 leve). Los casos más graves:\n• Proyecto Punta Puertecillo (D-091-2017, gravísimo, multa de 5.001 UTA, pagada): «Ejecución de un proyecto de desarrollo urbano con obras de urbanización y equipamiento con destino habitacional, esparcimiento, comercio y servicios y con fines turístico, sin contar con Resolución de Calificación Ambiental».\n• Parques Eólicos Statkraft - Litueche (D-173-2024, leve): «La obtención, con fecha 12 de junio de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 50 dB(A) medición efectuada en horario diurno, en condición externa, y en un receptor sensible ubicado en Zona Rural».\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-173-2024 (Res. Ex. N° 879 SMA 2025 resuelve procedimiento administrativo sancionatorio, 06-05-2025).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PROYECTO PUNTA PUERTECILLO",
+    "id_sma": "11227",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Conjunto habitacional",
+    "lat": -34.073552,
+    "lon": -71.9443215302069,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11227",
+    "multa_total_uta": 5001.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-091-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "14-12-2017",
+      "pdc": "No",
+      "multa_uta": 5001.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1652",
+      "titular": "INMOBILIARIA E INVERSIONES PIRIGUINES LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto de desarrollo urbano con obras de urbanización y equipamiento con destino habitacional, esparcimiento, comercio y servicios y con fines turístico, sin contar con Resolución de Calificación Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "gravísima",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5001.0
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-12-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100020340"
+      },
+      "resolucion": {
+       "nombre": "Resolución en cumplimiento de sentencia",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-01-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800057771"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación Res 1143 a Puertecillo",
+       "tipo": "Otros",
+       "fecha": "2023-07-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200063389"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PARQUES EÓLICOS STATKRAFT - LITUECHE",
+    "id_sma": "20067",
+    "categoria": "Energía",
+    "subcategoria": "Parque eólico",
+    "lat": -34.0852856332468,
+    "lon": -71.670558655212,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/20067",
+    "multa_total_uta": 28.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 248-2015-VI",
+      "id_seia": "2130479237",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130479237"
+     },
+     {
+      "descripcion": "RCA 6-2016-VI",
+      "id_seia": "2131015614",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131015614"
+     },
+     {
+      "descripcion": "RCA 12-2017-VI",
+      "id_seia": "2131511946",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131511946"
+     },
+     {
+      "descripcion": "RCA 016-2021-VI",
+      "id_seia": "2146793180",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2146793180"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Parque Eólico Cardonal",
+      "id_seia": "2130479237",
+      "estado": "Aprobado",
+      "titular": "Statkraft eólico S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130479237&modo=ficha"
+     },
+     {
+      "nombre": "Parque Eólico Manantiales",
+      "id_seia": "2131015614",
+      "estado": "Aprobado",
+      "titular": "Statkraft eólico S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131015614&modo=ficha"
+     },
+     {
+      "nombre": "Parque Eólico Los Cerrillos.",
+      "id_seia": "2131511946",
+      "estado": "Aprobado",
+      "titular": "Statkraft eólico S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131511946&modo=ficha"
+     },
+     {
+      "nombre": "Subestación eléctrica y línea de transmisión 1x110 kV Cardonal ? Quelentaro",
+      "id_seia": "2146793180",
+      "estado": "Aprobado",
+      "titular": "Statkraft eólico S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2146793180&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-173-2024",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "31-07-2024",
+      "pdc": "No",
+      "multa_uta": 28.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3758",
+      "titular": "STATKRAFT EOLICO S.A",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de junio de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 50 dB(A) medición efectuada en horario diurno, en condición externa, y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-07-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100073354"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 879 SMA 2025 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-05-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800082887"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 879 SMA 2025",
+       "tipo": "Notificación de Resolución Sancionatoria a Terceros",
+       "fecha": "2025-05-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2065400082933"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Litueche. La más cercana es Talagante, a 83.2 km. Promedio del último año con norma de referencia: MP10 44.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Talagante; MP2,5 19.26 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Talagante. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Talagante",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 83.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D28",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2019-12-31",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 2.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 15.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-27",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 9.85,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2019-09-20",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 0.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2020-01-23",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 16.87,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 25.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.26,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 548 derechos de agua concedidos en Litueche, por 2.018.220,5 l/s en total (superficial y corriente: 1.715.469,2 l/s, superficial corrientes/detenidas: 300.000,0 l/s, superficial: 2.174,8 l/s, subterránea: 576,5 l/s). Quienes más tienen: Segismundo Soto-Mein Cespedes (1.499.741,7 l/s); Empresa Nacional De Electricidad S.A., Endesa (300.000,0 l/s); Agricola E Inversiones Salinas Rio Yali Limitada (129.445,5 l/s). Por uso: riego 1.510.884,9 l/s; energia hidroeléctrica 300.000,0 l/s; bebida/uso domestico/saneamiento 32,5 l/s.",
+  "agua": {
+   "derechos": 548,
+   "caudal_total_l_s": 2018220.54,
+   "por_tipo_l_s": {
+    "Consuntivo": 1526046.1,
+    "No Consuntivo": 492174.43
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 1715469.23,
+    "Superficial Corrientes/Detenidas": 300000.0,
+    "Superficial": 2174.8,
+    "Subterranea": 576.51
+   },
+   "por_uso_l_s": {
+    "Riego": 1510884.94,
+    "Energia Hidroeléctrica": 300000.0,
+    "sin informar": 207302.75,
+    "Bebida/Uso Domestico/Saneamiento": 32.55,
+    "Otros Usos": 0.3
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SEGISMUNDO SOTO-MEIN CESPEDES",
+     "caudal_l_s": 1499741.7
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A., ENDESA",
+     "caudal_l_s": 300000.0
+    },
+    {
+     "titular": "AGRICOLA E INVERSIONES SALINAS RIO YALI LIMITADA",
+     "caudal_l_s": 129445.5
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 67110.53
+    },
+    {
+     "titular": "VALLE CENTRAL S.A.",
+     "caudal_l_s": 9133.3
+    },
+    {
+     "titular": "AGRICOLA QUELEN SPA",
+     "caudal_l_s": 4343.3
+    },
+    {
+     "titular": "AGRICOLA HUALVE LIMITADA",
+     "caudal_l_s": 2463.5
+    },
+    {
+     "titular": "HUERTOS DE UCUQUER SPA",
+     "caudal_l_s": 1374.3
+    }
+   ],
+   "sin_caudal_convertible": 16,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

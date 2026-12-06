@@ -1,0 +1,821 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Puerto Varas",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.966196,
+     -40.759279
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cancura",
+    "tipo_unidad": "Retén",
+    "comuna": "Osorno",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.333891,
+     -41.495887
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Canutillar",
+    "tipo_unidad": "Retén",
+    "comuna": "Cochamó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.122928,
+     -41.010099
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Casma",
+    "tipo_unidad": "Retén",
+    "comuna": "Frutillar",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.663142,
+     -41.453364
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Correntoso",
+    "tipo_unidad": "Retén",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.161772,
+     -40.95152
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Corte Alto",
+    "tipo_unidad": "Retén",
+    "comuna": "Purranque",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.349362,
+     -40.925175
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Crucero",
+    "tipo_unidad": "Retén",
+    "comuna": "Purranque",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.305273,
+     -41.493197
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cochamo",
+    "tipo_unidad": "Retén",
+    "comuna": "Cochamó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95204,
+     -41.45321
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría I.A.T. Llanquihue",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.98449,
+     -41.31631
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría Puerto Varas",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Puerto Varas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94393,
+     -41.46762
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Puerto Montt",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95309,
+     -41.46058
+    ]
+   },
+   "properties": {
+    "nombre": "5ta. Comisaría Puerto Montt S.U.",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.216418,
+     -40.796269
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Rio Negro",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Río Negro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.91143,
+     -41.47377
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Reloncavi",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.054655,
+     -41.131942
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Frutillar",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Frutillar",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.999613,
+     -41.26892
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Llanquihue",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Llanquihue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.985075,
+     -41.474926
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Mirasol",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.917569,
+     -41.400207
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Alerce",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.979143,
+     -41.357145
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Llanquihue",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Puerto Varas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.876629,
+     -41.047665
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Casa Pangue (F)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puerto Varas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.538955,
+     -41.208545
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Ensenada",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puerto Varas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.417502,
+     -41.153519
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Fresia",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Fresia",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 21,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.180134,
+     -41.402011
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Las Quemas",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 22,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.952691,
+     -40.708052
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Pajaritos (F)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puyehue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 23,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.883795,
+     -40.970802
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Puerto Octay",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Puerto Octay",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 24,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.635657,
+     -41.082944
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Las Cascadas",
+    "tipo_unidad": "Retén",
+    "comuna": "Puerto Octay",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 25,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.161974,
+     -40.914327
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Purranque",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Purranque",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 26,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.212174,
+     -41.294386
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Loncotoro",
+    "tipo_unidad": "Retén",
+    "comuna": "Llanquihue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 27,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.069736,
+     -41.19042
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Los Pellines",
+    "tipo_unidad": "Retén",
+    "comuna": "Llanquihue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 28,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.07994,
+     -41.325728
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Nueva Braunau",
+    "tipo_unidad": "Retén",
+    "comuna": "Puerto Varas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 29,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.285282,
+     -41.411719
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Paraguay Chico",
+    "tipo_unidad": "Retén",
+    "comuna": "Los Muermos",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 30,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.856095,
+     -41.503385
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Paso El Leon (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Cochamó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 31,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.08878,
+     -41.522489
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Panitao",
+    "tipo_unidad": "Retén",
+    "comuna": "Puerto Montt",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 32,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33964,
+     -40.820344
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Riachuelo",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Negro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 33,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.451341,
+     -41.299974
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Rio Frio",
+    "tipo_unidad": "Retén",
+    "comuna": "Los Muermos",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 34,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.79688,
+     -41.253458
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Rio Pescado",
+    "tipo_unidad": "Retén",
+    "comuna": "Puerto Varas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 35,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.71807,
+     -40.864054
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Rupanco",
+    "tipo_unidad": "Retén",
+    "comuna": "Puerto Octay",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 36,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.407907,
+     -41.039411
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Tegualda",
+    "tipo_unidad": "Retén",
+    "comuna": "Fresia",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 37,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95189,
+     -41.4756
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Puerto Varas",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Vicente Pérez Rosales18, Puerto Varas",
+    "unidades": [
+     "Brigada de Investigación Criminal Puerto Varas"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 38,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.93518,
+     -41.45475
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Ramón Munita 536, Puerto Montt",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Ramón Munita 536, Puerto Montt",
+    "unidades": [
+     "Brigada Antinarcóticos Puerto Montt",
+     "Brigada Investigadora de Robos Puerto Montt",
+     "Brigada de Delitos Económicos Puerto Montt",
+     "Brigada de Delitos Sexuales y Menores Puerto Montt",
+     "Brigada de Homicidios Puerto Montt",
+     "Brigada de Investigación Criminal Puerto Montt",
+     "Departamento Extranjería y Policía Internacional Puerto Montt",
+     "Laboratorio de Criminalística Regional Puerto Montt",
+     "Prefectura Provincial Llanquihue"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

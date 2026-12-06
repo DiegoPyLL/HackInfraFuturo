@@ -1,0 +1,425 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "cochrane",
+  "caja": [
+   -72.8278,
+   -47.4523,
+   -72.4615,
+   -47.0421
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 13,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.81284596,
+     -47.05181083
+    ]
+   },
+   "properties": {
+    "id": "dga:11530000",
+    "red": "DGA",
+    "cod_bna": "11530000",
+    "nombre": "Rio Baker En Desague Lago Bertrand",
+    "medio": "cauce de agua superficial",
+    "comuna": "Chile Chico",
+    "vigente": true,
+    "desde": "1963-04-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.05181083,
+    "lon": -72.81284596,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.77766276,
+     -47.12466493
+    ]
+   },
+   "properties": {
+    "id": "dga:11533002",
+    "red": "DGA",
+    "cod_bna": "11533002",
+    "nombre": "Rio Nef Ante Junta Baker",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.12466493,
+    "lon": -72.77766276,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.60562372,
+     -47.11501376
+    ]
+   },
+   "properties": {
+    "id": "dga:11535001",
+    "red": "DGA",
+    "cod_bna": "11535001",
+    "nombre": "Rio Chacabuco En Carretera Austral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.11501376,
+    "lon": -72.60562372,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72560861,
+     -47.14136187
+    ]
+   },
+   "properties": {
+    "id": "dga:11536004",
+    "red": "DGA",
+    "cod_bna": "11536004",
+    "nombre": "Rio Baker En Angostura Chacabuco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "1976-03-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.14136187,
+    "lon": -72.72560861,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.53422783,
+     -47.24945667
+    ]
+   },
+   "properties": {
+    "id": "dga:11536006",
+    "red": "DGA",
+    "cod_bna": "11536006",
+    "nombre": "Rio Cochrane En Nacimiento",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.24945667,
+    "lon": -72.53422783,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48292688,
+     -47.26136217
+    ]
+   },
+   "properties": {
+    "id": "dga:11536007",
+    "red": "DGA",
+    "cod_bna": "11536007",
+    "nombre": "Lago Cochrane Boya",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2019-01-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.26136217,
+    "lon": -72.48292688,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51589401,
+     -47.25715056
+    ]
+   },
+   "properties": {
+    "id": "dga:11536008",
+    "red": "DGA",
+    "cod_bna": "11536008",
+    "nombre": "Lago El Camino Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2019-01-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.25715056,
+    "lon": -72.51589401,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48292688,
+     -47.26136217
+    ]
+   },
+   "properties": {
+    "id": "dga:11536009",
+    "red": "DGA",
+    "cod_bna": "11536009",
+    "nombre": "Lago Cochrane Sector Bahia Vidal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.26136217,
+    "lon": -72.48292688,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.51407528,
+     -47.23812314
+    ]
+   },
+   "properties": {
+    "id": "dga:11536010",
+    "red": "DGA",
+    "cod_bna": "11536010",
+    "nombre": "Lago Cochrane Rio Desague",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.23812314,
+    "lon": -72.51407528,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.63202792,
+     -47.20584175
+    ]
+   },
+   "properties": {
+    "id": "dga:11539000",
+    "red": "DGA",
+    "cod_bna": "11539000",
+    "nombre": "Rio Baker En La Balsa",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.20584175,
+    "lon": -72.63202792,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.5840829,
+     -47.25604463
+    ]
+   },
+   "properties": {
+    "id": "dga:11539001",
+    "red": "DGA",
+    "cod_bna": "11539001",
+    "nombre": "Rio Cochrane En Carretera",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.25604463,
+    "lon": -72.5840829,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.69190254,
+     -47.29577572
+    ]
+   },
+   "properties": {
+    "id": "dga:11539002",
+    "red": "DGA",
+    "cod_bna": "11539002",
+    "nombre": "Rio El Salto En Pasarela",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": true,
+    "desde": "2009-11-01",
+    "hasta": "",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.29577572,
+    "lon": -72.69190254,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70364918,
+     -47.28140664
+    ]
+   },
+   "properties": {
+    "id": "dga:11539003",
+    "red": "DGA",
+    "cod_bna": "11539003",
+    "nombre": "Rio Baker Bajo Cochrane Sobre Salto",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cochrane",
+    "vigente": false,
+    "desde": "2009-11-01",
+    "hasta": "2016-02-02",
+    "subcuenca": "R. Baker entre Desague L. J. M. Carrera y R. de La Colonia",
+    "actualizado": "2022-07-01",
+    "lat": -47.28140664,
+    "lon": -72.70364918,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

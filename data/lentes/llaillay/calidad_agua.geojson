@@ -1,0 +1,155 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "llaillay",
+  "caja": [
+   -70.9857,
+   -32.9841,
+   -70.7945,
+   -32.7792
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 4,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9008841,
+     -32.80492392
+    ]
+   },
+   "properties": {
+    "id": "dga:05420002",
+    "red": "DGA",
+    "cod_bna": "05420002",
+    "nombre": "Estero De Los Campos En Antes Junta Rio Aconcagua",
+    "medio": "cauce de agua superficial",
+    "comuna": "Panquehue",
+    "vigente": false,
+    "desde": "1968-09-01",
+    "hasta": "1985-12-01",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.80492392,
+    "lon": -70.9008841,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9521394,
+     -32.78718934
+    ]
+   },
+   "properties": {
+    "id": "dga:05420003",
+    "red": "DGA",
+    "cod_bna": "05420003",
+    "nombre": "Rio Aconcagua En Puente Catemu (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Catemu",
+    "vigente": false,
+    "desde": "1974-07-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.78718934,
+    "lon": -70.9521394,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.85816385,
+     -32.78162071
+    ]
+   },
+   "properties": {
+    "id": "dga:05420010",
+    "red": "DGA",
+    "cod_bna": "05420010",
+    "nombre": "Apr San Roque",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Panquehue",
+    "vigente": true,
+    "desde": "2015-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.78162071,
+    "lon": -70.85816385,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98039286,
+     -32.84940551
+    ]
+   },
+   "properties": {
+    "id": "dga:05422006",
+    "red": "DGA",
+    "cod_bna": "05422006",
+    "nombre": "Apr Las Palmas-San Felipe",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Llaillay",
+    "vigente": true,
+    "desde": "2017-11-09",
+    "hasta": "",
+    "subcuenca": "Aconcagua Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -32.84940551,
+    "lon": -70.98039286,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

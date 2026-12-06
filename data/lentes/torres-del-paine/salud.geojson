@@ -1,0 +1,134 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Torres del Paine",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "126101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.480982,
+     -51.728665
+    ]
+   },
+   "properties": {
+    "codigo": "126101",
+    "nombre": "Hospital Dr. Augusto Essmann Burgos ( Natales)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Ignacio Carrera Pinto 537",
+    "comuna": "Natales",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201079",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.482647,
+     -51.728207
+    ]
+   },
+   "properties": {
+    "codigo": "201079",
+    "nombre": "SAPU \"Dr. Juan Lozic Perez\"",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Javiera Carrera",
+    "comuna": "Natales",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.34362,
+     -51.25538
+    ]
+   },
+   "properties": {
+    "codigo": "126400",
+    "nombre": "Posta de Salud Rural Cerro Castillo (Torres del Paine)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Cerro Castillo",
+    "comuna": "Torres del Paine",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.33238,
+     -51.60621
+    ]
+   },
+   "properties": {
+    "codigo": "126413",
+    "nombre": "Posta de Salud Rural Dorotea",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Villa Dorotea",
+    "comuna": "Natales",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126201",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.887283,
+     -53.137303
+    ]
+   },
+   "properties": {
+    "codigo": "126201",
+    "nombre": "Clínica Magallanes",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bulnes 1448",
+    "comuna": "Punta Arenas",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

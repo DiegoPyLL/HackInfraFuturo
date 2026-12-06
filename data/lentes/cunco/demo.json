@@ -1,0 +1,643 @@
+[
+ {
+  "pregunta": "Vivo en Cunco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Cunco tiene 19.177 habitantes (Censo 2024). En Cunco el SEIA registra 67 proyectos desde 1993: 30 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 25 instalaciones en Cunco: 349 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Piscicultura Curacalco (D-173-2023, con un programa de cumplimiento en ejecución). Terminados: 2 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 172,7 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 16 hechos (3 graves y 13 leves); 16 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Piscicultura La Esperanza (D-041-2015, grave, incumple la RCA 265/2008, multa de 1 UTA por este hecho (8,2 UTA en total)): «Modificación del cauce del Río Santa Inés con la subsecuente obstaculización del caudal ecológico».\n• Piscicultura Curacalco (D-173-2023, grave, incumple las RCA 136/2000 y 235/2006): «Incumplimiento de la obligación de paso de caudal ecológico».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PISCICULTURA RIO CODIHUE, TRES HORQUETAS",
+    "id_sma": "8392",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -39.027555,
+    "lon": -72.011043,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8392",
+    "multa_total_uta": 164.5,
+    "fiscalizaciones": 56,
+    "rca": [
+     {
+      "descripcion": "RCA 124-2007-IX",
+      "id_seia": "2022207",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2022207"
+     },
+     {
+      "descripcion": "RCA 99-2010-IX",
+      "id_seia": "4647550",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4647550"
+     },
+     {
+      "descripcion": "RCA 166-2013-IX",
+      "id_seia": "6990072",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6990072"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura Río Codihue, Centro Tres Horquetas, Cunco",
+      "id_seia": "2022207",
+      "estado": "Aprobado",
+      "titular": "Salmones Aysen S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2022207&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Manejo de Lodos y Mortalidad",
+      "id_seia": "4647550",
+      "estado": "Aprobado",
+      "titular": "Salmones Aysen S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4647550&modo=ficha"
+     },
+     {
+      "nombre": "AUMENTO DE PRODUCCIÓN CENTRO DE CULTIVO DE SALMÓNIDOS Nº 90134",
+      "id_seia": "6990072",
+      "estado": "Aprobado",
+      "titular": "Salmones Aysen S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6990072&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-003-2018",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "06-02-2018",
+      "pdc": "No",
+      "multa_uta": 164.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1677",
+      "titular": "NOVATEC S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no informó los reportes de autocontrol de su programa de monitoreo establecido en la Resolución Exenta N° 2009, de 15 de mayo de 2008, de la Superintendencia de Servicios Sanitarios, correspondiente al periodo correspondiente a los meses de julio, agosto, septiembre, noviembre y diciembre de 2013; enero, abril, junio, julio y agosto de 2014; mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2015; enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "124/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2022207"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 77.0
+       },
+       {
+        "hecho": "El establecimiento industrial no reporta con la frecuencia requerida según lo establecido en la Resolución Exenta N° 2009, de 15 de mayo de 2008, de la Superintendencia de Servicios Sanitarios, los parámetros indicados en la Tabla N°3 de la presente resolución, en los meses de enero, febrero, marzo, abril, mayo, junio y octubre 2013; y febrero, marzo, mayo, septiembre, octubre, noviembre de 2014; y abril de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "124/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2022207"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.5
+       },
+       {
+        "hecho": "El establecimiento emisor no entregó los informes de seguimiento ambiental establecidos en el Considerando 6 letras d) y e) de la RCA N° 124/2007, en el mes de febrero 2013.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "124/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2022207"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 17.0
+       },
+       {
+        "hecho": "El establecimiento emisor no entregó los informes de seguimiento ambiental establecidos en el Considerando 3.18 de la RCA N° 166/2013, los meses de junio de 2014, junio de 2015, junio de 2016 y junio de 2017.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "166/2013",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6990072"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 68.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-02-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100021366"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 116 resuelve procedimiento administrativo sancionatorio Rol F 003 2018",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2019-01-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800027522"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 116",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2019-01-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500027816"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA LA ESPERANZA",
+    "id_sma": "2663",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -39.0940608,
+    "lon": -71.9105543,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2663",
+    "multa_total_uta": 8.2,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 265-2008-IX",
+      "id_seia": "2530909",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura La Esperanza (reingreso)",
+      "id_seia": "2530909",
+      "estado": "Aprobado",
+      "titular": "Nelson Patricio  Gasaly  Hanuch",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2530909&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-041-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "19-08-2015",
+      "pdc": "No",
+      "multa_uta": 8.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1259",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Se constata la existencia de una Bocatoma construida en concreto no contemplada en el proyecto evaluado ambientalmente y la falta de gaviones instalados en el sector en donde esta se localiza.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "Modificación del cauce del Río Santa Inés con la subsecuente obstaculización del caudal ecológico.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "Las aguas captadas no se restituyen en su totalidad.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Amonestación por Escrito",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Residuos dispersos en distintos sectores de la piscicultura.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.3
+       },
+       {
+        "hecho": "Almacenamiento de productos químicos y sitio de almacenamiento de residuos peligrosos corresponde a bodegas de madera que no cuentan con cerco perimetral, losa de cemento, y en el caso del lugar de almacenamiento de productos químicos, con sistema de drenaje y lavado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.7
+       },
+       {
+        "hecho": "Se constata la existencia dentro del sistema de ensilaje de material en avanzado estado de descomposición del que emana un olor pestilente de alta intensidad.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.2
+       },
+       {
+        "hecho": "Operación de la Piscicultura sin contar con las aprobaciones de la DGA respecto de los cambios en los puntos de captación de aguas ni los proyectos de construcción de bocatomas sobre el Río Curacalco y Estero Santa Inés.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "265/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530909"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Absolución",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-08-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010057"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-06-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800013140"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2016-06-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500013167"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRAL ALLIPEN",
+    "id_sma": "3891",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -38.996233,
+    "lon": -72.222132,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3891",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 31-2011-IX",
+      "id_seia": "4955815",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4955815"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "CENTRAL HIDROELÉCTRICA ALLIPEN",
+      "id_seia": "4955815",
+      "estado": "Aprobado",
+      "titular": "Sociedad Anónima Transmisora Valle Allipén.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4955815&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-086-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-06-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2253",
+      "titular": "HIDROELECTRICA ALLIPEN S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La Central Allipén generó una cantidad de energía superior a la indicada en el RCA N° 31/2011,Habilitación de un sistema particular de agua potable y dos sistemas de tratamiento de aguas servidas para sala de máquinas y oficina, sin estar contemplados en la RCA,",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "31/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4955815"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Habilitación de un sistema particular de agua potable y dos sistemas de tratamiento de aguas servidas para sala de máquinas y oficina, sin estar contemplados en la RCA, según lo constatado en la inspección ambiental de 16 de mayo de 2018.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "31/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4955815"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-06-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100036456"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-05-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700093899"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación fallida tercero Res. Ex. 1281/2026",
+       "tipo": "Otros",
+       "fecha": "2026-10-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100758"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA CURACALCO",
+    "id_sma": "2458",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -38.931626,
+    "lon": -71.907343,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2458",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 50,
+    "rca": [
+     {
+      "descripcion": "RCA 235-2006-IX",
+      "id_seia": "1365944",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1365944"
+     },
+     {
+      "descripcion": "RCA 32-2011-IX",
+      "id_seia": "5151429",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5151429"
+     },
+     {
+      "descripcion": "RCA 136-2000-IX",
+      "id_seia": "3059",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3059"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Instalación Piscicultura Río Curacalco",
+      "id_seia": "3059",
+      "estado": "Aprobado",
+      "titular": "AUSTRALIS MAR  S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3059&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Sistema Tratamiento Efluentes Piscicultura Curacalco IX Región",
+      "id_seia": "1365944",
+      "estado": "Aprobado",
+      "titular": "AUSTRALIS MAR  S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1365944&modo=ficha"
+     },
+     {
+      "nombre": "Modificación al manejo de mortalidad mediante la instalacion de un sistema de ensilaje Ensilaje Piscicultura Curacalco",
+      "id_seia": "5151429",
+      "estado": "Aprobado",
+      "titular": "AUSTRALIS MAR  S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5151429&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-173-2023",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "01-08-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3392",
+      "titular": "BENCHMARK GENETICS CHILE SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Omisión de informar oportunamente e implementar medidas necesarias para hacerse cargo de los impactos ambientales no previstos, considerando la proliferación de colonias de microorganismos mucilaginosos en sectores de canal de descarga, punto de descarga y aguas debajo de la descarga del efluente de la Piscicultura Curacalco",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "235/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1365944"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento de la obligación de paso de caudal ecológico",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2000",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3059"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "235/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1365944"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Captación de aguas para el proceso productivo, provenientes de 3 pozos subterráneos, en contravención a la RCA N° 136/2000 y RCA N° 235/2006",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "136/2000",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3059"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "235/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1365944"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-08-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100063026"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación carta certificada Res. Ex. 5 Interesado",
+       "tipo": "Otros",
+       "fecha": "2026-01-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200090583"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Cunco. La más cercana es Villarrica, a 39.7 km. Promedio del último año con norma de referencia: MP2,5 21.87 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Villarrica.",
+  "estaciones": [
+   {
+    "nombre": "Villarrica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 39.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/906",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2024-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.87,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 32
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1324 derechos de agua concedidos en Cunco, por 166.518.692,7 l/s en total (superficial y corriente: 166.510.778,4 l/s, superficial: 6.435,9 l/s, subterránea: 948,8 l/s, superficial y detenida: 529,7 l/s). Quienes más tienen: Inmobiliaria E Inversiones Pichicullinco Limitada (88.541.666,7 l/s); Ingenieria Y Construccion Madrid S.A. (56.547.020,0 l/s); Miguel Nenadovich Y Cia. Limitada (20.215.104,2 l/s). Por uso: energia hidroeléctrica 165.851.304,6 l/s; piscicultura 25.593,1 l/s; riego 1.793,4 l/s.",
+  "agua": {
+   "derechos": 1324,
+   "caudal_total_l_s": 166518692.71,
+   "por_tipo_l_s": {
+    "No Consuntivo": 166498486.34,
+    "Consuntivo": 20206.37
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 166510778.38,
+    "Superficial": 6435.87,
+    "Subterranea": 948.8,
+    "Superficial y Detenida": 529.66
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 165851304.62,
+    "sin informar": 638237.45,
+    "Piscicultura": 25593.12,
+    "Riego": 1793.43,
+    "Otros Usos": 1484.38,
+    "Bebida/Uso Domestico/Saneamiento": 279.71
+   },
+   "titulares_l_s": [
+    {
+     "titular": "INMOBILIARIA E INVERSIONES PICHICULLINCO LIMITADA",
+     "caudal_l_s": 88541666.7
+    },
+    {
+     "titular": "INGENIERIA Y CONSTRUCCION MADRID S.A.",
+     "caudal_l_s": 56547020.03
+    },
+    {
+     "titular": "MIGUEL NENADOVICH Y CIA. LIMITADA",
+     "caudal_l_s": 20215104.22
+    },
+    {
+     "titular": "ERNA AMALIA BOHN SAUTEREL",
+     "caudal_l_s": 365935.23
+    },
+    {
+     "titular": "ALFREDO GUMERCINDO BRENET WERTH",
+     "caudal_l_s": 225874.23
+    },
+    {
+     "titular": "ENERPLUS S.A.",
+     "caudal_l_s": 90000.0
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 80554.8
+    },
+    {
+     "titular": "MANUEL ENRIQUE MADRID ARIS",
+     "caudal_l_s": 56000.0
+    }
+   ],
+   "sin_caudal_convertible": 4,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,776 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Ancud",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "133155",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.823832,
+     -41.86523
+    ]
+   },
+   "properties": {
+    "codigo": "133155",
+    "nombre": "Hospital de Ancud",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Almirante Latorre 301",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201067",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.816608,
+     -41.866796
+    ]
+   },
+   "properties": {
+    "codigo": "201067",
+    "nombre": "SAR ANCUD",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Almirante Latorre 750",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201442",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.701566,
+     -41.741205
+    ]
+   },
+   "properties": {
+    "codigo": "201442",
+    "nombre": "SUR CARELMAPU",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "Circunvalación, localidad de Carelmapu",
+    "comuna": "Maullín",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200736",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.52584,
+     -41.828651
+    ]
+   },
+   "properties": {
+    "codigo": "200736",
+    "nombre": "SUR Chacao",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Aldea de Chacao",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200732",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.478935,
+     -42.145307
+    ]
+   },
+   "properties": {
+    "codigo": "200732",
+    "nombre": "SUR Quemchi",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Johnstone",
+    "comuna": "Quemchi",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133725",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.82486,
+     -41.87671
+    ]
+   },
+   "properties": {
+    "codigo": "133725",
+    "nombre": "Centro Comunitario de Salud Familiar Bellavista",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Manuel Velasquez",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200449",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.71907,
+     -42.14442
+    ]
+   },
+   "properties": {
+    "codigo": "200449",
+    "nombre": "Centro Comunitario de Salud Familiar Puntra Degañ",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Panamericana Sur, cruce ruta W5, camino a Quemchi",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133487",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.95631,
+     -41.85771
+    ]
+   },
+   "properties": {
+    "codigo": "133487",
+    "nombre": "Centro Comunitario de Salud Familiar Quetalmahue",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quetalmahue",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124325",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.70161,
+     -41.74115
+    ]
+   },
+   "properties": {
+    "codigo": "124325",
+    "nombre": "Centro de Salud Familiar Carelmapu",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Circunvalación, localidad de Carelmapu",
+    "comuna": "Maullín",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133390",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.81661,
+     -41.8668
+    ]
+   },
+   "properties": {
+    "codigo": "133390",
+    "nombre": "Centro de Salud Familiar Dr. Manuel Ferreira Guzman",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Almirante Latorre 750",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133325",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.79683,
+     -41.87915
+    ]
+   },
+   "properties": {
+    "codigo": "133325",
+    "nombre": "Centro de Salud Familiar Pudeto Bajo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Población Padre Hurtado",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133340",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.474504,
+     -42.137291
+    ]
+   },
+   "properties": {
+    "codigo": "133340",
+    "nombre": "Centro de Salud Familiar Quemchi",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Johnstone",
+    "comuna": "Quemchi",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124445",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.576362,
+     -41.753716
+    ]
+   },
+   "properties": {
+    "codigo": "124445",
+    "nombre": "Posta de Salud Rural Astillero",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Astillero",
+    "comuna": "Maullín",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124453",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40803,
+     -41.75462
+    ]
+   },
+   "properties": {
+    "codigo": "124453",
+    "nombre": "Posta de Salud Rural Avellanal",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Avellanal",
+    "comuna": "Calbuco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.70632,
+     -42.25369
+    ]
+   },
+   "properties": {
+    "codigo": "133559",
+    "nombre": "Posta de Salud Rural Butalcura",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Localidad Butalcura Km. 60 Ruta 5 Sur",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133474",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.4599,
+     -42.32826
+    ]
+   },
+   "properties": {
+    "codigo": "133474",
+    "nombre": "Posta de Salud Rural Calén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Calén",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133542",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.62745,
+     -41.82633
+    ]
+   },
+   "properties": {
+    "codigo": "133542",
+    "nombre": "Posta de Salud Rural Caulín",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Caulín",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133486",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5274,
+     -41.82912
+    ]
+   },
+   "properties": {
+    "codigo": "133486",
+    "nombre": "Posta de Salud Rural Chacao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Chacao",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133557",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.90644,
+     -42.02493
+    ]
+   },
+   "properties": {
+    "codigo": "133557",
+    "nombre": "Posta de Salud Rural Coipomo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Coipomo",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133490",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -74.035007,
+     -41.821503
+    ]
+   },
+   "properties": {
+    "codigo": "133490",
+    "nombre": "Posta de Salud Rural Guabún",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Guabún",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133485",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.55729,
+     -41.96799
+    ]
+   },
+   "properties": {
+    "codigo": "133485",
+    "nombre": "Posta de Salud Rural Linao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Linao",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133492",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.47273,
+     -42.03023
+    ]
+   },
+   "properties": {
+    "codigo": "133492",
+    "nombre": "Posta de Salud Rural Lliuco (Quemchi)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Lliuco",
+    "comuna": "Quemchi",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133489",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.52349,
+     -41.88341
+    ]
+   },
+   "properties": {
+    "codigo": "133489",
+    "nombre": "Posta de Salud Rural Manao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Manano",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133472",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.70994,
+     -42.35281
+    ]
+   },
+   "properties": {
+    "codigo": "133472",
+    "nombre": "Posta de Salud Rural Mocopulli",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Mocopulli",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133495",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.42806,
+     -42.25959
+    ]
+   },
+   "properties": {
+    "codigo": "133495",
+    "nombre": "Posta de Salud Rural Montemar",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Montemar Bajo",
+    "comuna": "Quemchi",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133493",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.389938,
+     -42.126726
+    ]
+   },
+   "properties": {
+    "codigo": "133493",
+    "nombre": "Posta de Salud Rural Morrolobos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Morrolobos",
+    "comuna": "Quemchi",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133488",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.92855,
+     -41.82074
+    ]
+   },
+   "properties": {
+    "codigo": "133488",
+    "nombre": "Posta de Salud Rural Nal",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Nal",
+    "comuna": "Ancud",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124448",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46029,
+     -41.79082
+    ]
+   },
+   "properties": {
+    "codigo": "124448",
+    "nombre": "Posta de Salud Rural Pargua",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Pargua",
+    "comuna": "Calbuco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133546",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5208,
+     -42.27252
+    ]
+   },
+   "properties": {
+    "codigo": "133546",
+    "nombre": "Posta de Salud Rural Puchaurán",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Puchaurán",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133473",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.5562,
+     -42.31899
+    ]
+   },
+   "properties": {
+    "codigo": "133473",
+    "nombre": "Posta de Salud Rural Quetalco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quetalco",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133494",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.39694,
+     -42.16837
+    ]
+   },
+   "properties": {
+    "codigo": "133494",
+    "nombre": "Posta de Salud Rural Quinterquén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quinterquén",
+    "comuna": "Quemchi",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "133496",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.3866,
+     -42.31577
+    ]
+   },
+   "properties": {
+    "codigo": "133496",
+    "nombre": "Posta de Salud Rural Tenaún",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Tenaún",
+    "comuna": "Dalcahue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "202206",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.002823,
+     -41.511479
+    ]
+   },
+   "properties": {
+    "codigo": "202206",
+    "nombre": "Clínica Chinquihue",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chinquihue Kilometro 9.",
+    "comuna": "Puerto Montt",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

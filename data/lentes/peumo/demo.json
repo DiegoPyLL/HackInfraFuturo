@@ -1,0 +1,286 @@
+[
+ {
+  "pregunta": "Vivo en Peumo. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Peumo tiene 14.243 habitantes (Censo 2024). En Peumo el SEIA registra 87 proyectos desde 1993: 34 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 1. Lo que viene (en calificación): Variantes de la Concesión Ruta 66 Camino de la Fruta (Dirección General de Concesiones de Obras Públicas del Ministerio de Obras Públicas, EIA, US$ 400 millones); Sistema de Almacenamiento de Energía (BESS), en Subestación Eléctrica Las Cabras, Ríos de Pedraza (Ríos Chile San Fernando SpA, DIA, US$ 55 millones); Ampliación Planta de Tratamiento de Aguas Servidas de Peumo (ESSBIO S.A., DIA, US$ 3 millones).",
+  "en_calificacion": [
+   {
+    "id": "2161883211",
+    "nombre": "Variantes de la Concesión Ruta 66 Camino de la Fruta",
+    "titular": "Dirección General de Concesiones de Obras Públicas del Ministerio de Obras Públicas",
+    "presentacion": "EIA",
+    "inversion_mmusd": 400.5,
+    "fecha_presentacion": "05/06/2024",
+    "tipologia_descripcion": "Proyectos de extracción de áridos y greda",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161883211&modo=ficha"
+   },
+   {
+    "id": "2168041964",
+    "nombre": "Sistema de Almacenamiento de Energía (BESS), en Subestación Eléctrica Las Cabras, Ríos de Pedraza",
+    "titular": "Ríos Chile San Fernando SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 55.3,
+    "fecha_presentacion": "14/05/2026",
+    "tipologia_descripcion": "Líneas de transmisión eléctrica de alto voltaje que conduzcan energía eléctrica con una tensión mayor a 23 kV y cuyo trazado presente una longitud superior a 2 km",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168041964&modo=ficha"
+   },
+   {
+    "id": "2168129124",
+    "nombre": "Ampliación Planta de Tratamiento de Aguas Servidas de Peumo",
+    "titular": "ESSBIO S.A.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 3.3792,
+    "fecha_presentacion": "06/05/2026",
+    "tipologia_descripcion": "Plantas de tratamiento de aguas de origen domiciliario que atiendan a una población igual o mayor a 5.000 habitantes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168129124&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 7 instalaciones en Peumo: 49 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 4 hechos (4 leves). Los casos más graves:\n• Viña Concha Y Toro - Peumo (F-002-2016, leve): «El establecimiento industrial presentó superación del límite máximo permitido del D.S. N° 90/2000 para el parámetro manganeso, en la forma señalada en la Tabla 2 de la presente formulación de cargos».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "VIÑA CONCHA Y TORO - PEUMO",
+    "id_sma": "2080",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -34.3692,
+    "lon": -71.1881,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2080",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 48,
+    "rca": [
+     {
+      "descripcion": "RCA 24-2006-VI",
+      "id_seia": "1055945",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1055945"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Manejo de Riles de la Bodega de Peumo",
+      "id_seia": "1055945",
+      "estado": "Aprobado",
+      "titular": "Viña Concha y Toro S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1055945&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-002-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "13-01-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1338",
+      "titular": "VIÑA CONCHA Y TORO S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial presentó superación del límite máximo permitido del D.S. N° 90/2000 para el parámetro manganeso, en la forma señalada en la Tabla 2 de la presente formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no informó los remuestreos correspondientes a los meses de Marzo y Agosto de 2013, Agosto y Noviembre del año 2014, y Febrero de 2015, tal como se indica en la Tabla N° 3 de la presente formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no informó en el autocontrol correspondiente a Octubre de 2014 con la frecuencia requerida en su programa de monitoreo, los parámetros que se indican en la Tabla N° 4 de la presente formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no presentó información para el período de control de Junio del año 2015.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-01-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100011404"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 978 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-08-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700025007"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 978",
+       "tipo": "Otros",
+       "fecha": "2018-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200025008"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Peumo. La más cercana es San Fernando, a 28.4 km. Promedio del último año con norma de referencia: MP10 35.01 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en San Fernando; MP2,5 18.76 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Fernando. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "San Fernando",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 28.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/612",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.3,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 35.01,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.76,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 242 derechos de agua concedidos en Peumo, por 4.245,3 l/s en total (subterránea: 2.665,3 l/s, superficial y corriente: 1.580,0 l/s, sin informar: 0,0 l/s). Quienes más tienen: Sociedad Agricola La Rosa Sofruco S.A. (699,0 l/s); Agricola Y Comercial Huertos Los Molinos Ltda. (565,1 l/s); José Patricio Rufino Ortega Arcauz (239,4 l/s). Por uso: riego 3.532,2 l/s; bebida/uso domestico/saneamiento 124,4 l/s.",
+  "agua": {
+   "derechos": 242,
+   "caudal_total_l_s": 4245.28,
+   "por_tipo_l_s": {
+    "Consuntivo": 4245.28,
+    "sin informar": 0
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 2665.3,
+    "Superficial y Corriente": 1579.98,
+    "sin informar": 0
+   },
+   "por_uso_l_s": {
+    "Riego": 3532.21,
+    "sin informar": 588.63,
+    "Bebida/Uso Domestico/Saneamiento": 124.44
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SOCIEDAD AGRICOLA LA ROSA SOFRUCO S.A.",
+     "caudal_l_s": 699.0
+    },
+    {
+     "titular": "AGRICOLA Y COMERCIAL HUERTOS LOS MOLINOS LTDA.",
+     "caudal_l_s": 565.12
+    },
+    {
+     "titular": "JOSÉ PATRICIO RUFINO ORTEGA ARCAUZ",
+     "caudal_l_s": 239.4
+    },
+    {
+     "titular": "AGRICOLA EL NARANJAL LIMITADA.",
+     "caudal_l_s": 231.3
+    },
+    {
+     "titular": "PEDRO MOZO GERDTZEN",
+     "caudal_l_s": 220.7
+    },
+    {
+     "titular": "JOSE PATRICIO ORTEGA ARCAUZ",
+     "caudal_l_s": 204.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 162.0
+    },
+    {
+     "titular": "AGRICOLA Y COMERCIAL HUERTOS LOS MOLINOS LIMITADA",
+     "caudal_l_s": 158.0
+    }
+   ],
+   "sin_caudal_convertible": 2,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

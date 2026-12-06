@@ -1,0 +1,117 @@
+{
+ "comuna": "Cochamó",
+ "region_sinca": "X",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Alerce",
+   "en_comuna": false,
+   "key": "A08",
+   "propietario": "Sub Secretaría del Medio Ambiente",
+   "operador": "Sub Secretaria del Medio Ambiente",
+   "lat_utm": -41.399151,
+   "lon_utm": -66.899563,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A08",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2017-03-18",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 102,
+      "preliminar": 294,
+      "validado": 3017
+     },
+     "por_anio": {
+      "2017": {
+       "dias": 247,
+       "promedio": 33.54,
+       "max_diario": 1307.0,
+       "dias_sobre_norma_diaria": 31,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 344,
+       "promedio": 25.97,
+       "max_diario": 225.0,
+       "dias_sobre_norma_diaria": 37,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 362,
+       "promedio": 26.73,
+       "max_diario": 288.0,
+       "dias_sobre_norma_diaria": 45,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 24.89,
+       "max_diario": 139.0,
+       "dias_sobre_norma_diaria": 40,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 357,
+       "promedio": 25.18,
+       "max_diario": 223.0,
+       "dias_sobre_norma_diaria": 43,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 26.78,
+       "max_diario": 186.0,
+       "dias_sobre_norma_diaria": 45,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 353,
+       "promedio": 21.77,
+       "max_diario": 193.0,
+       "dias_sobre_norma_diaria": 29,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 359,
+       "promedio": 26.04,
+       "max_diario": 221.0,
+       "dias_sobre_norma_diaria": 46,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 355,
+       "promedio": 18.15,
+       "max_diario": 123.0,
+       "dias_sobre_norma_diaria": 24,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 316,
+       "promedio": 19.34,
+       "max_diario": 116.0,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -41.399151,
+   "lon": -66.899563,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 500.354 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 455.5
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

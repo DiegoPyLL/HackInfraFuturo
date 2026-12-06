@@ -1,0 +1,92 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Quellón",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.623338,
+     -43.119962
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Quellon",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Quellón",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.475904,
+     -42.891255
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Queilen",
+    "tipo_unidad": "Retén",
+    "comuna": "Queilén",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.76812,
+     -42.4805
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Sotomayor 576, Castro",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Sotomayor 576, Castro",
+    "unidades": [
+     "Brigada de Investigación Criminal Castro",
+     "Sección Extranjería y Policía Internacional Castro"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

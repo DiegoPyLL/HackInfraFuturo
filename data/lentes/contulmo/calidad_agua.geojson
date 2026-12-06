@@ -1,0 +1,785 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "contulmo",
+  "caja": [
+   -73.4791,
+   -38.2567,
+   -72.9791,
+   -37.7567
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 25,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46152918,
+     -37.87424671
+    ]
+   },
+   "properties": {
+    "id": "dga:08810000",
+    "red": "DGA",
+    "cod_bna": "08810000",
+    "nombre": "Laguna Lloncao-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Pangue (incl.) y R. Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.87424671,
+    "lon": -73.46152918,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.46327486,
+     -37.87887479
+    ]
+   },
+   "properties": {
+    "id": "dga:08810001",
+    "red": "DGA",
+    "cod_bna": "08810001",
+    "nombre": "Laguna Lloncao-Efluente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Pangue (incl.) y R. Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.87887479,
+    "lon": -73.46327486,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.4746474,
+     -37.8020753
+    ]
+   },
+   "properties": {
+    "id": "dga:08810004",
+    "red": "DGA",
+    "cod_bna": "08810004",
+    "nombre": "Laguna Lencan-Efluente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Alamos",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Pangue (incl.) y R. Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.8020753,
+    "lon": -73.4746474,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.25252035,
+     -37.82060922
+    ]
+   },
+   "properties": {
+    "id": "dga:08821001",
+    "red": "DGA",
+    "cod_bna": "08821001",
+    "nombre": "Rio Cayucupil En Cayucupil",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.82060922,
+    "lon": -73.25252035,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.36919777,
+     -37.82061562
+    ]
+   },
+   "properties": {
+    "id": "dga:08821003",
+    "red": "DGA",
+    "cod_bna": "08821003",
+    "nombre": "Rio Reputo En Reputo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.82061562,
+    "lon": -73.36919777,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.41094202,
+     -37.80932611
+    ]
+   },
+   "properties": {
+    "id": "dga:08821004",
+    "red": "DGA",
+    "cod_bna": "08821004",
+    "nombre": "Rio Peleco Bajo Cayucupil (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.80932611,
+    "lon": -73.41094202,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40439408,
+     -37.80005402
+    ]
+   },
+   "properties": {
+    "id": "dga:08822001",
+    "red": "DGA",
+    "cod_bna": "08822001",
+    "nombre": "Rio Tucapel En Cagnete",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-05-20",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.80005402,
+    "lon": -73.40439408,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40926886,
+     -37.83012195
+    ]
+   },
+   "properties": {
+    "id": "dga:08822006",
+    "red": "DGA",
+    "cod_bna": "08822006",
+    "nombre": "Rio Peleco En Puente Ponotro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.83012195,
+    "lon": -73.40926886,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.37874976,
+     -37.893377
+    ]
+   },
+   "properties": {
+    "id": "dga:08822009",
+    "red": "DGA",
+    "cod_bna": "08822009",
+    "nombre": "Lago Lanalhue En Puerto Peleco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.893377,
+    "lon": -73.37874976,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.31307856,
+     -37.92061671
+    ]
+   },
+   "properties": {
+    "id": "dga:08822010",
+    "red": "DGA",
+    "cod_bna": "08822010",
+    "nombre": "Lago Lanalhue Frente A Hosteria",
+    "medio": "cauce de agua superficial",
+    "comuna": "Contulmo",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.92061671,
+    "lon": -73.31307856,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26725327,
+     -37.93811891
+    ]
+   },
+   "properties": {
+    "id": "dga:08822011",
+    "red": "DGA",
+    "cod_bna": "08822011",
+    "nombre": "Lago Lanalhue En Playa Blanca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Contulmo",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.93811891,
+    "lon": -73.26725327,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26010011,
+     -37.98182938
+    ]
+   },
+   "properties": {
+    "id": "dga:08822012",
+    "red": "DGA",
+    "cod_bna": "08822012",
+    "nombre": "Lago Lanalhue En Puerto Manzano",
+    "medio": "cauce de agua superficial",
+    "comuna": "Contulmo",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.98182938,
+    "lon": -73.26010011,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.31565899,
+     -37.92269941
+    ]
+   },
+   "properties": {
+    "id": "dga:08822013",
+    "red": "DGA",
+    "cod_bna": "08822013",
+    "nombre": "Lago Lanalhue En Zona Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2011-09-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.92269941,
+    "lon": -73.31565899,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.44173695,
+     -37.8989683
+    ]
+   },
+   "properties": {
+    "id": "dga:08822014",
+    "red": "DGA",
+    "cod_bna": "08822014",
+    "nombre": "Apr Lloncao-Paicavi",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2018-11-23",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.8989683,
+    "lon": -73.44173695,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.42111392,
+     -37.96826728
+    ]
+   },
+   "properties": {
+    "id": "dga:08823000",
+    "red": "DGA",
+    "cod_bna": "08823000",
+    "nombre": "Laguna Los Batros-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.96826728,
+    "lon": -73.42111392,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.41729307,
+     -37.96595388
+    ]
+   },
+   "properties": {
+    "id": "dga:08823001",
+    "red": "DGA",
+    "cod_bna": "08823001",
+    "nombre": "Laguna Los Batros-Afluente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.96595388,
+    "lon": -73.41729307,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.43204,
+     -37.96463737
+    ]
+   },
+   "properties": {
+    "id": "dga:08823002",
+    "red": "DGA",
+    "cod_bna": "08823002",
+    "nombre": "Laguna Los Batros-Efluente",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.96463737,
+    "lon": -73.43204,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40836637,
+     -37.97711655
+    ]
+   },
+   "properties": {
+    "id": "dga:08823003",
+    "red": "DGA",
+    "cod_bna": "08823003",
+    "nombre": "Apr Collico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.97711655,
+    "lon": -73.40836637,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40460117,
+     -37.94329718
+    ]
+   },
+   "properties": {
+    "id": "dga:08823004",
+    "red": "DGA",
+    "cod_bna": "08823004",
+    "nombre": "Apr Huentelolen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "Rio Paicavi",
+    "actualizado": "2022-07-01",
+    "lat": -37.94329718,
+    "lon": -73.40460117,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40853905,
+     -38.0376077
+    ]
+   },
+   "properties": {
+    "id": "dga:08900000",
+    "red": "DGA",
+    "cod_bna": "08900000",
+    "nombre": "Laguna Antiquina-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Paicavi y R. Lleullen",
+    "actualizado": "2022-07-01",
+    "lat": -38.0376077,
+    "lon": -73.40853905,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.40853905,
+     -38.0376077
+    ]
+   },
+   "properties": {
+    "id": "dga:08900001",
+    "red": "DGA",
+    "cod_bna": "08900001",
+    "nombre": "Laguna Quidico-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Cañete",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Paicavi y R. Lleullen",
+    "actualizado": "2022-07-01",
+    "lat": -38.0376077,
+    "lon": -73.40853905,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.39150431,
+     -38.11773513
+    ]
+   },
+   "properties": {
+    "id": "dga:08910001",
+    "red": "DGA",
+    "cod_bna": "08910001",
+    "nombre": "Rio Lleu-Lleu En Desague Lago Lleu-Lleu",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tirúa",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "R. Lleullen",
+    "actualizado": "2022-07-01",
+    "lat": -38.11773513,
+    "lon": -73.39150431,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33373709,
+     -38.16999113
+    ]
+   },
+   "properties": {
+    "id": "dga:08910002",
+    "red": "DGA",
+    "cod_bna": "08910002",
+    "nombre": "Lago Lleulleu-Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tirúa",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "R. Lleullen",
+    "actualizado": "2022-07-01",
+    "lat": -38.16999113,
+    "lon": -73.33373709,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.35835723,
+     -38.20620466
+    ]
+   },
+   "properties": {
+    "id": "dga:08910003",
+    "red": "DGA",
+    "cod_bna": "08910003",
+    "nombre": "Lago Lleulleu-Sector Sur",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tirúa",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "R. Lleullen",
+    "actualizado": "2022-07-01",
+    "lat": -38.20620466,
+    "lon": -73.35835723,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.43970332,
+     -38.21177507
+    ]
+   },
+   "properties": {
+    "id": "dga:08920000",
+    "red": "DGA",
+    "cod_bna": "08920000",
+    "nombre": "Laguna Butaco-Zmax",
+    "medio": "cauce de agua superficial",
+    "comuna": "Tirúa",
+    "vigente": true,
+    "desde": "2017-01-01",
+    "hasta": "",
+    "subcuenca": "Costeras entre R. Lleullen y R. Tirua",
+    "actualizado": "2022-07-01",
+    "lat": -38.21177507,
+    "lon": -73.43970332,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+[
+ {
+  "pregunta": "Vivo en Romeral. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Romeral tiene 17.233 habitantes (Censo 2024). En Romeral el SEIA registra 155 proyectos desde 1993: 71 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 4.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 42 instalaciones en Romeral: 314 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: David Del Curto S.A. (El Romeral) (F-064-2023, con un programa de cumplimiento en ejecución); Surfrut Romeral (F-012-2024, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 4 hechos (1 grave y 3 leves). Los casos más graves:\n• Surfrut Romeral (F-012-2024, grave): «Haber superado el límite máximo de emisión de SO2 respecto de la fuente tipo caldera del establecimiento, en los muestreos isocinéticos de fecha 28 de abril de 2022, 18 de octubre de 2022 y 4 de abril de 2023».\n• David Del Curto S.A. (El Romeral) (F-064-2023, leve): «NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "DAVID DEL CURTO S.A. (EL ROMERAL)",
+    "id_sma": "11370",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.933438,
+    "lon": -71.172551,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11370",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 54,
+    "rca": [
+     {
+      "descripcion": "RCA 20220700118-2022-VII",
+      "id_seia": "2151860946",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2151860946"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "REGULARIZACION PLANTA DDC ? CURICÓ",
+      "id_seia": "2151860946",
+      "estado": "Aprobado",
+      "titular": "David del Curto SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2151860946&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-064-2023",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "13-11-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3506",
+      "titular": "DAVID DEL CURTO SPA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN:\nEl establecimiento industrial no reportó información asociada a los remuestreos de los parámetros Sólidos Suspendidos Totales y pH en el mes de junio del 2022,\nconforme se detalla en la Tabla N° 1.1 del Anexo 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000, para los parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.2 del Anexo I de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000:\na) Poder Espumógeno: en mayo del año 2021,\nb) Sólidos Suspendidos Totales: en mayo del año 2021 y junio del año 2022.\nc) pH: en junio del año 2022.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido\nen su Programa de Monitoreo 3128/2006, en elmes de junio del 2022, conforme se detalla en la Tabla N° 1.3 del Anexo I de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066218"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificacion Res Ex N°3 Aprueba PdC",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2024-11-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000077036"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SURFRUT ROMERAL",
+    "id_sma": "2802",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.9497792,
+    "lon": -71.1648487,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2802",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 11,
+    "rca": [
+     {
+      "descripcion": "RCA 6-2007-VII",
+      "id_seia": "1593504",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1593504"
+     },
+     {
+      "descripcion": "RCA 86-2013-VII",
+      "id_seia": "7505267",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7505267"
+     },
+     {
+      "descripcion": "RCA 166-2019-VII",
+      "id_seia": "2141618450",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2141618450"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "MANEJO DE RESIDUOS AGROINDUSTRIAL SURFRUT",
+      "id_seia": "1593504",
+      "estado": "Aprobado",
+      "titular": "Agroindustrial Surfrut Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1593504&modo=ficha"
+     },
+     {
+      "nombre": "Modificación del Sistema de Manejo de Residuos .",
+      "id_seia": "7505267",
+      "estado": "Aprobado",
+      "titular": "Agroindustrial Surfrut Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7505267&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Planta de Tratamiento de Riles Surfrut",
+      "id_seia": "2141618450",
+      "estado": "Aprobado",
+      "titular": "Agroindustrial Surfrut Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2141618450&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-012-2024",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "18-07-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3733",
+      "titular": "AGROINDUSTRIAL SURFRUT SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Haber superado el límite máximo de emisión de SO2 respecto de la fuente tipo caldera del establecimiento, en los muestreos isocinéticos de fecha 28 de abril de 2022, 18 de octubre de 2022 y 4 de abril de 2023.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "44/2017",
+          "link": "https://www.leychile.cl/Navegar?idNorma=1140255"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-07-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100072892"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación R_E_N5",
+       "tipo": "Otros",
+       "fecha": "2025-09-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200086610"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Romeral. La más cercana es Curicó, a 10.1 km. Promedio del último año con norma de referencia: MP10 32.96 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Curicó; MP2,5 23.65 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Curicó.",
+  "estaciones": [
+   {
+    "nombre": "Curicó",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 10.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/709",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 32.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.65,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 352 derechos de agua concedidos en Romeral, por 16.426.502,0 l/s en total (superficial y corriente: 16.423.356,4 l/s, subterránea: 3.145,6 l/s, superficial: 0,0 l/s). Quienes más tienen: Hydrochile S.A. (4.657.156,4 l/s); Rpi Chile Energias Renovables S.A.. (3.313.696,6 l/s); Sur Electricidad Y Energia S.A. (2.754.285,5 l/s). Por uso: energia hidroeléctrica 5.708.927,3 l/s; riego 2.733.093,9 l/s; bebida/uso domestico/saneamiento 211,9 l/s.",
+  "agua": {
+   "derechos": 352,
+   "caudal_total_l_s": 16426501.97,
+   "por_tipo_l_s": {
+    "No Consuntivo": 16422048.62,
+    "Consuntivo": 4453.35
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 16423356.37,
+    "Subterranea": 3145.6,
+    "Superficial": 0
+   },
+   "por_uso_l_s": {
+    "sin informar": 7983941.73,
+    "Energia Hidroeléctrica": 5708927.27,
+    "Riego": 2733093.85,
+    "Otros Usos": 224.55,
+    "Bebida/Uso Domestico/Saneamiento": 211.93,
+    "Uso Industrial": 102.65
+   },
+   "titulares_l_s": [
+    {
+     "titular": "HYDROCHILE S.A.",
+     "caudal_l_s": 4657156.4
+    },
+    {
+     "titular": "RPI CHILE ENERGIAS RENOVABLES S.A..",
+     "caudal_l_s": 3313696.6
+    },
+    {
+     "titular": "SUR ELECTRICIDAD Y ENERGIA S.A.",
+     "caudal_l_s": 2754285.5
+    },
+    {
+     "titular": "JOULE CHILE SPA",
+     "caudal_l_s": 2225583.3
+    },
+    {
+     "titular": "COMPAÑIA HIDROELECTRICA CUARTO QUINTO LIMITADA",
+     "caudal_l_s": 1826268.6
+    },
+    {
+     "titular": "RP GLOBAL CHILE ENERGIAS RENOVABLES S.A.",
+     "caudal_l_s": 1372099.9
+    },
+    {
+     "titular": "MARCOS CERESUELA MUÑOZ",
+     "caudal_l_s": 116173.1
+    },
+    {
+     "titular": "AES GENER S.A.",
+     "caudal_l_s": 75124.1
+    }
+   ],
+   "sin_caudal_convertible": 7,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

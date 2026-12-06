@@ -1,0 +1,192 @@
+[
+ {
+  "pregunta": "Vivo en Quilaco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Quilaco tiene 4.440 habitantes (Censo 2024). En Quilaco el SEIA registra 31 proyectos desde 1993: 18 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 10 instalaciones en Quilaco: 5 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Frutos Rucalhue (D-058-2026, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Frutos Rucalhue (D-058-2026, leve): «La obtención, con fechas 01 y 02 de diciembre de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 50, 47, 49, 51, 48 y 50 dB(A) respectivamente, todas las mediciones efectuadas en horario Nocturno, en condición externa las tres primeras y en condición interna con ventana abierta las siguientes y en receptores…».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "FRUTOS RUCALHUE",
+    "id_sma": "17749",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -37.698629,
+    "lon": -71.91243463629199,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17749",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-058-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "31-03-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4475",
+      "titular": "FRUTOS RUCALHUE LTDA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fechas 01 y 02 de diciembre de 2025, de Niveles de Presión Sonora Corregidos (NPC) de 50, 47, 49, 51, 48 y 50 dB(A) respectivamente, todas las mediciones efectuadas en horario Nocturno, en condición externa las tres primeras y en condición interna con ventana abierta las siguientes y en receptores sensibles ubicado en Zona Rural",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-03-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100092864"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Tiene presente descargos",
+       "tipo": "Resolución tiene presente descargos",
+       "fecha": "2026-07-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2066300096924"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Quilaco. La más cercana es Los Ángeles Oriente, a 48.7 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 48.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 824 derechos de agua concedidos en Quilaco, por 4.851.192,7 l/s en total (superficial y corriente: 4.850.394,5 l/s, subterránea: 493,3 l/s, superficial: 303,8 l/s, superficial y detenida: 1,2 l/s). Quienes más tienen: Juan Alberto Melo Gangas (1.706.645,7 l/s); Catalan Y Cia Ltda (1.137.707,4 l/s); Marco Antonio Cáceres Ule (600.038,4 l/s). Por uso: energia hidroeléctrica 4.221.341,7 l/s; riego 659,3 l/s; bebida/uso domestico/saneamiento 121,3 l/s.",
+  "agua": {
+   "derechos": 824,
+   "caudal_total_l_s": 4851192.72,
+   "por_tipo_l_s": {
+    "No Consuntivo": 4849672.82,
+    "Consuntivo": 1519.9
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 4850394.48,
+    "Subterranea": 493.28,
+    "Superficial": 303.76,
+    "Superficial y Detenida": 1.2
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 4221341.73,
+    "sin informar": 629005.6,
+    "Riego": 659.34,
+    "Bebida/Uso Domestico/Saneamiento": 121.33,
+    "Otros Usos": 59.72,
+    "Uso Industrial": 5.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "JUAN ALBERTO MELO GANGAS",
+     "caudal_l_s": 1706645.7
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 1137707.36
+    },
+    {
+     "titular": "MARCO ANTONIO CÁCERES ULE",
+     "caudal_l_s": 600038.4
+    },
+    {
+     "titular": "MARCO ANTONIO CACERES ULE",
+     "caudal_l_s": 577003.4
+    },
+    {
+     "titular": "ENEL GENERACION CHILE S.A.",
+     "caudal_l_s": 292540.0
+    },
+    {
+     "titular": "EMPRESA NACIONAL DE ELECTRICIDAD S.A.",
+     "caudal_l_s": 255010.15
+    },
+    {
+     "titular": "RUCALHUE ENERGIA SPA.",
+     "caudal_l_s": 149378.8
+    },
+    {
+     "titular": "SOCIEDAD HIDROELECTRICA CONO SUR LIMITADA",
+     "caudal_l_s": 23073.6
+    }
+   ],
+   "sin_caudal_convertible": 489,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

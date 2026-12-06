@@ -1,0 +1,130 @@
+{
+ "comuna": "Villa Alegre",
+ "region_sinca": "VII",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Linares",
+   "en_comuna": false,
+   "key": "713",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -35.836969,
+   "lon_utm": -71.592874,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/713",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2015-05-07",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 3711,
+      "no validado": 50,
+      "preliminar": 77
+     },
+     "por_anio": {
+      "2015": {
+       "dias": 239,
+       "promedio": 44.22,
+       "max_diario": 198.21,
+       "dias_sobre_norma_diaria": 82,
+       "sobre_norma_anual": true
+      },
+      "2016": {
+       "dias": 365,
+       "promedio": 31.74,
+       "max_diario": 191.93,
+       "dias_sobre_norma_diaria": 84,
+       "sobre_norma_anual": true
+      },
+      "2017": {
+       "dias": 363,
+       "promedio": 27.83,
+       "max_diario": 198.37,
+       "dias_sobre_norma_diaria": 61,
+       "sobre_norma_anual": true
+      },
+      "2018": {
+       "dias": 364,
+       "promedio": 29.73,
+       "max_diario": 196.0,
+       "dias_sobre_norma_diaria": 78,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 364,
+       "promedio": 27.84,
+       "max_diario": 195.0,
+       "dias_sobre_norma_diaria": 70,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 358,
+       "promedio": 26.89,
+       "max_diario": 157.0,
+       "dias_sobre_norma_diaria": 58,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 363,
+       "promedio": 29.74,
+       "max_diario": 233.0,
+       "dias_sobre_norma_diaria": 69,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 25.86,
+       "max_diario": 138.0,
+       "dias_sobre_norma_diaria": 59,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 244,
+       "promedio": 34.29,
+       "max_diario": 230.0,
+       "dias_sobre_norma_diaria": 49,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 118,
+       "promedio": 8.84,
+       "max_diario": 42.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 364,
+       "promedio": 25.53,
+       "max_diario": 197.0,
+       "dias_sobre_norma_diaria": 62,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 338,
+       "promedio": 24.11,
+       "max_diario": 179.0,
+       "dias_sobre_norma_diaria": 50,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -35.836969,
+   "lon": -71.592874,
+   "certeza": "✔",
+   "distancia_km": 21.7
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

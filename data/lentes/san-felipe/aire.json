@@ -1,0 +1,341 @@
+{
+ "comuna": "San Felipe",
+ "region_sinca": "V",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Los Andes",
+   "en_comuna": false,
+   "key": "532",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -32.846426,
+   "lon_utm": -70.586475,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/532",
+   "parametros": [
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2019-08-28",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 2129,
+      "preliminar": 499,
+      "no validado": 1
+     },
+     "por_anio": {
+      "2019": {
+       "dias": 126,
+       "promedio": 2.49,
+       "max_diario": 6.61
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 3.07,
+       "max_diario": 18.32
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 4.38,
+       "max_diario": 22.22
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 7.39,
+       "max_diario": 34.1
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 5.15,
+       "max_diario": 24.77
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 4.31,
+       "max_diario": 34.48
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 4.43,
+       "max_diario": 17.53
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 4.28,
+       "max_diario": 24.0
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2019-08-28",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 2422,
+      "preliminar": 206,
+      "no validado": 1
+     },
+     "por_anio": {
+      "2019": {
+       "dias": 126,
+       "promedio": 7.8,
+       "max_diario": 17.34,
+       "sobre_norma_anual": false
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 10.09,
+       "max_diario": 24.76,
+       "sobre_norma_anual": false
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 10.95,
+       "max_diario": 24.65,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 12.99,
+       "max_diario": 33.81,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 7.39,
+       "max_diario": 21.92,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 6.88,
+       "max_diario": 22.55,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 8.28,
+       "max_diario": 21.3,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 7.02,
+       "max_diario": 17.14,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2017-06-17",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 31,
+      "validado": 2717,
+      "preliminar": 411
+     },
+     "por_anio": {
+      "2017": {
+       "dias": 9,
+       "promedio": 11.78,
+       "max_diario": 19.0
+      },
+      "2018": {
+       "dias": 280,
+       "promedio": 26.17,
+       "max_diario": 58.0
+      },
+      "2019": {
+       "dias": 363,
+       "promedio": 27.85,
+       "max_diario": 58.0
+      },
+      "2020": {
+       "dias": 359,
+       "promedio": 28.27,
+       "max_diario": 58.0
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 22.46,
+       "max_diario": 51.0
+      },
+      "2022": {
+       "dias": 365,
+       "promedio": 18.65,
+       "max_diario": 37.0
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 20.4,
+       "max_diario": 55.0
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 18.72,
+       "max_diario": 38.0
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 22.63,
+       "max_diario": 53.0
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 16.92,
+       "max_diario": 44.0
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2019-08-28",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 2129,
+      "preliminar": 499,
+      "no validado": 1
+     },
+     "por_anio": {
+      "2019": {
+       "dias": 126,
+       "promedio": 10.22,
+       "max_diario": 22.63
+      },
+      "2020": {
+       "dias": 362,
+       "promedio": 13.11,
+       "max_diario": 36.32
+      },
+      "2021": {
+       "dias": 360,
+       "promedio": 15.31,
+       "max_diario": 46.87
+      },
+      "2022": {
+       "dias": 360,
+       "promedio": 20.28,
+       "max_diario": 67.91
+      },
+      "2023": {
+       "dias": 363,
+       "promedio": 12.33,
+       "max_diario": 42.46
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 10.95,
+       "max_diario": 47.15
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 12.69,
+       "max_diario": 37.1
+      },
+      "2026": {
+       "dias": 335,
+       "promedio": 11.25,
+       "max_diario": 39.32
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2008-01-01",
+     "ultimo_dato": "2010-11-06",
+     "registros": {
+      "preliminar": 598
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 329,
+       "promedio": 52.74,
+       "max_diario": 113.3,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "2009": {
+       "dias": 33,
+       "promedio": 58.78,
+       "max_diario": 109.71,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "2010": {
+       "dias": 236,
+       "promedio": 52.41,
+       "max_diario": 138.4,
+       "dias_sobre_norma_diaria": 2,
+       "sobre_norma_anual": true
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2008-08-01",
+     "ultimo_dato": "2009-01-13",
+     "registros": {
+      "preliminar": 166
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 153,
+       "promedio": 25.36,
+       "max_diario": 63.97,
+       "dias_sobre_norma_diaria": 10,
+       "sobre_norma_anual": true
+      },
+      "2009": {
+       "dias": 13,
+       "promedio": 23.32,
+       "max_diario": 35.24,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -32.846426,
+   "lon": -70.586475,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 587 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 16.4
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

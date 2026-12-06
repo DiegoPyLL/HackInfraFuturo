@@ -1,0 +1,292 @@
+[
+ {
+  "pregunta": "Vivo en Parral. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Parral tiene 45.323 habitantes (Censo 2024). En Parral el SEIA registra 198 proyectos desde 1993: 91 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 7. Lo que viene (en calificación): Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 30 millones).",
+  "en_calificacion": [
+   {
+    "id": "2162859212",
+    "nombre": "Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 29.8784,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162859212&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 7,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 31 instalaciones en Parral: 21 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Transnet S.A. - Ancoa (F-033-2022, en curso). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (1 grave y 2 leves); 2 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Transnet S.A. - Ancoa (F-033-2022, grave, incumple la RCA 3824/2009): «El titular no implementó medidas de mitigación de procesos erosivos, por cuanto».\n• Pub El Pasillo (F-004-2017, leve): «La obtención, con fecha 22 de enero de 2016, de Nivel de Presión Sonora Corregido (NPC) nocturno de 56 dB(A), medido en el receptor sensible, ubicado en Zona II».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PUB EL PASILLO",
+    "id_sma": "11239",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -36.133461,
+    "lon": -71.838673,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11239",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-004-2017",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "24-02-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1508",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 22 de enero de 2016, de Nivel de Presión Sonora Corregido (NPC) nocturno de 56 dB(A), medido en el receptor sensible, ubicado en Zona II",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-02-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100016171"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 1546 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-12-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700027227"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex 1546",
+       "tipo": "Otros",
+       "fecha": "2018-12-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200027228"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TRANSNET S.A. - ANCOA",
+    "id_sma": "11145",
+    "categoria": "Energía",
+    "subcategoria": "Línea de transmisión",
+    "lat": -36.2451395,
+    "lon": -71.4873565,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11145",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 3824-2009-INTER",
+      "id_seia": "2837071",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2837071"
+     },
+     {
+      "descripcion": "RCA 0914-2013-INTER",
+      "id_seia": "7255722",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7255722"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "LINEA ALTA TENSION 2x220 kV SAN FABIAN - ANCOA Y OBRAS ASOCIADAS",
+      "id_seia": "2837071",
+      "estado": "Aprobado",
+      "titular": "Sistema de Trasmisión del Centro S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2837071&modo=ficha"
+     },
+     {
+      "nombre": "Modificaciones al Proyecto Línea de Alta Tensión 2x220 kV San Fabián - Ancoa .",
+      "id_seia": "7255722",
+      "estado": "Aprobado",
+      "titular": "Sistema de Trasmisión del Centro S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7255722&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-033-2022",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "01-07-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2941",
+      "titular": "SISTEMA DE TRANSMISION DEL CENTRO S.A",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "El titular no implementó medidas de mitigación de procesos erosivos, por cuanto:\na) En el tramo ubicado entre los puntos T068 y T067, se constató la presencia de renovales de roble cortados, tierra removida y falta de disposición de material vegetal sobre el suelo, en forma homogénea;\nb) En el tramo ubicado entre los puntos T054 y T055, se observó la existencia de una pendiente de 25 grados, talud con remoción de tocones de árboles y arbustos, áreas desprovistas de vegetación y sectores con restos de vegetación gruesa y cortada sobre el suelo;\nc) No se ha realizado seguimiento ni monitoreo de la variable suelo, conforme a lo establecido en el considerando 9.4, letra a), de la RCA 3824/2009; y\nd) Se ha constatado procesos de erosión y remoción de suelo en los tramos entre los puntos T054 y T055, T068 y T067, T066 y T069, T356 y T357, y punto T069.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "3824/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2837071"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no implementó todas las medidas de mitigación relativas a mortalidad de avifauna, por cuanto:\na) El tramo correspondiente al cruce del río Putagán, no cuenta con dispositivos anti colisión; y\nb) No ha realizado recorridos pedestres que den cuenta de posibles hallazgos de mortalidades dentro de la faja de servidumbre.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "3824/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2837071"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-07-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100052659"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "CVPDC 1500",
+       "tipo": "PDC Refundido",
+       "fecha": "2022-11-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300055646"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Parral. La más cercana es San Carlos, a 46.0 km. Promedio del último año con norma de referencia: MP2,5 20.77 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Carlos. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "San Carlos",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 46.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/884",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.77,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 36
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1123 derechos de agua concedidos en Parral, por 11.184.573,2 l/s en total (superficial y corriente: 11.168.750,8 l/s, subterránea: 8.906,5 l/s, superficial: 6.889,9 l/s, superficial y detenida: 26,0 l/s, superficial corrientes/detenidas: 0,0 l/s). Quienes más tienen: Sociedad Admin. De Recursos Hidricos Aguas Del Longavi Ltda. (10.852.080,4 l/s); Jorge Luis Sebastian Moraga Sepulveda (99.522,8 l/s); Fisco De Chile (54.962,4 l/s). Por uso: energia hidroeléctrica 10.961.357,9 l/s; piscicultura 96.162,0 l/s; riego 41.084,8 l/s.",
+  "agua": {
+   "derechos": 1123,
+   "caudal_total_l_s": 11184573.15,
+   "por_tipo_l_s": {
+    "No Consuntivo": 11104940.6,
+    "Consuntivo": 79632.55
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 11168750.78,
+    "Subterranea": 8906.49,
+    "Superficial": 6889.88,
+    "Superficial y Detenida": 26.0,
+    "Superficial Corrientes/Detenidas": 0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 10961357.9,
+    "Piscicultura": 96162.0,
+    "sin informar": 84202.87,
+    "Riego": 41084.76,
+    "Uso Industrial": 900.0,
+    "Otros Usos": 615.45,
+    "Bebida/Uso Domestico/Saneamiento": 250.17
+   },
+   "titulares_l_s": [
+    {
+     "titular": "SOCIEDAD ADMIN. DE RECURSOS HIDRICOS AGUAS DEL LONGAVI LTDA.",
+     "caudal_l_s": 10852080.4
+    },
+    {
+     "titular": "JORGE LUIS SEBASTIAN MORAGA SEPULVEDA",
+     "caudal_l_s": 99522.8
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 54962.4
+    },
+    {
+     "titular": "EMPRESA ELECTRICA PERQUILAUQUEN S.P.A.",
+     "caudal_l_s": 37100.4
+    },
+    {
+     "titular": "DIRECCION DE RIEGO - VII REGION Y OTROS",
+     "caudal_l_s": 30771.18
+    },
+    {
+     "titular": "FISCO (RESERVA EMBALSE DIGUA)",
+     "caudal_l_s": 20000.0
+    },
+    {
+     "titular": "HIDROELECTRICA ALTO PERQUILAUQUEN S.A.",
+     "caudal_l_s": 17955.0
+    },
+    {
+     "titular": "MARCO ANTONIO PARRA FIERRO",
+     "caudal_l_s": 12424.4
+    }
+   ],
+   "sin_caudal_convertible": 471,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

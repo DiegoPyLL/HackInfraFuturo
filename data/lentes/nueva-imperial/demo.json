@@ -1,0 +1,413 @@
+[
+ {
+  "pregunta": "Vivo en Nueva Imperial. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Nueva Imperial tiene 33.988 habitantes (Censo 2024). En Nueva Imperial el SEIA registra 52 proyectos desde 1993: 25 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 20 instalaciones en Nueva Imperial: 58 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Forestal Sta Elena Nva Imperial (D-159-2020, con un programa de cumplimiento en ejecución). Terminados: 1 con sanción. Multas registradas en SNIFA: 2,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (7 leves). Los casos más graves:\n• Aserradero Absalón Cruces Sector Traitraico (D-073-2024, leve, multa de 2 UTA): «La obtención, con fecha 12 de mayo de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 63 dB(A), medición efectuada en horario diurno, en condición interna, con ventana abierta, y en un receptor sensible ubicado en Zona Rural».\n• Forestal Sta Elena Nva Imperial (D-159-2020, leve): «NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ASERRADERO ABSALÓN CRUCES SECTOR TRAITRAICO",
+    "id_sma": "18564",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -38.753936,
+    "lon": -72.952849,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18564",
+    "multa_total_uta": 2.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-073-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "12-04-2024",
+      "pdc": "No",
+      "multa_uta": 2.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3641",
+      "titular": "FORESTAL ABSALON ANSELMO CRUCES VALLEJOS E.I.R.L",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 12 de mayo de 2021, de un Nivel de Presión Sonora Corregido (NPC) de 63 dB(A), medición efectuada en horario diurno, en condición interna, con ventana abierta, y en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 2.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-04-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100070346"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2025-01-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800079983"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res 2429 titular",
+       "tipo": "Notificación Resolución Reposición",
+       "fecha": "2026-09-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063600098325"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "FORESTAL STA ELENA NVA IMPERIAL",
+    "id_sma": "6907",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -38.770429,
+    "lon": -72.864262,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6907",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 56,
+    "rca": [
+     {
+      "descripcion": "RCA 36-2002-IX",
+      "id_seia": "5007",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5007"
+     },
+     {
+      "descripcion": "RCA 131-2007-IX",
+      "id_seia": "1745821",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1745821"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Regularización Construcción Industria Forestal Santa Elena Ltda",
+      "id_seia": "5007",
+      "estado": "Aprobado",
+      "titular": "Forestal Santa Elena Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5007&modo=ficha"
+     },
+     {
+      "nombre": "Regularización de Modificaciones y Ampliación de Forestal Santa Elena Ltda. - Planta Nueva Imperial",
+      "id_seia": "1745821",
+      "estado": "Aprobado",
+      "titular": "Molduras e Insumos Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1745821&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-159-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "14-12-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2362",
+      "titular": "MOLDURAS E INSUMOS LIMITADA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo (Res. Ex. SISS N° 2031, de fecha 02 de junio de 2011) correspondiente a los períodos que a continuación se indican y que se detallan en la Tabla Nº 3 del Anexo de la presente Resolución:\n-2019: diciembre.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los siguientes parámetros de su Programa de Monitoreo (Res. Ex. SISS N° 2031, de fecha 02 de junio de 2011) durante los periodos que a continuación se indican y que se detallan en la Tabla Nº 4 de la presente Resolución:\na) DBO5 y Tetracloroeteno:\nen octubre del 2018.\nb) Aceites y Grasas, Arsénico, Boro, Cadmio, Cianuro, Cloruros, Cobre, Fluoruro, Hidrocarburos Fijos, Hierro Disuelto, Mercurio, Molibdeno, Níquel, pH, Plomo, Poder Espumógeno, Selenio, Sulfato, Sulfuro, Coliformes Fecales o Termotolerantes Cromo Hexavalente Tolueno, Triclorometano, Xileno y Zinc: en octubre del 2018 y en octubre de 2019.\nc) Temperatura: en octubre del 2018 y en junio y julio del 2019.\nd) Manganeso: en abril del 2020.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo (Res. Ex. SISS N° 2031, de fecha 02 de junio de 2011) para los siguientes parámetros durante los períodos que a continuación se indican, y que se detallan en la Tabla Nº 5 del Anexo de la presente Resolución:\na) Caudal: en enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, noviembre, y diciembre del 2018; enero, febrero, marzo, abril, mayo, agosto, septiembre, octubre, y noviembre del 2019; y, en enero, febrero, marzo, abril y mayo del 2020.\nb) pH: en enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, noviembre y diciembre del 2018; en enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, y noviembre del 2019; y, en enero, febrero, marzo, abril y mayo del 2020.\nc) Temperatura: en enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, noviembre y diciembre del 2018; en enero, febrero, marzo, abril, mayo, agosto, septiembre, octubre y noviembre del 2019; y, en enero, febrero, marzo, abril, y mayo del 2020.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN:\nEl establecimiento industrial no reportó información asociada a los remuestreos del parámetro manganeso en julio del 2020, según se detalla en la Tabla N° 6 de la presente Resolución.\n- Manganeso = 2020: julio",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000 para los parámetros que a continuación se indican durante los siguientes periodos: Cromo Hexavalente y Plomo en octubre del 2018; y, el parámetro Manganeso en julio del 2020; según se detalla en la Tabla N° 7 del Anexo de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo (Res. Ex. SISS N° 2031, de fecha 02 de junio de 2011), en los meses de abril y septiembre del 2018; en el mes de octubre del 2019; y, en el mes de marzo del 2020; según se detalla en la Tabla N° 8 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-12-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040731"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "NOTIFICA APROBACION PDC A DENUNCIANTES",
+       "tipo": "Otros",
+       "fecha": "2023-11-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200066389"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Nueva Imperial. La más cercana es Las Encinas Temuco, a 27.6 km. Promedio del último año con norma de referencia: MP10 29.41 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Las Encinas Temuco; MP2,5 21.88 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Las Encinas Temuco.",
+  "estaciones": [
+   {
+    "nombre": "Las Encinas Temuco",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 27.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/901",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2005-01-01",
+      "hasta": "2014-08-05",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 2.79,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2009-05-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 3.97,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2014-08-06",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 10.79,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2004-04-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.32,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2005-01-01",
+      "hasta": "2014-08-05",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 9.46,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2009-05-19",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 10.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2001-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.88,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 41
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1235 derechos de agua concedidos en Nueva Imperial, por 30.049,5 l/s en total (superficial y corriente: 28.157,8 l/s, subterránea: 1.426,5 l/s, superficial: 463,2 l/s, superficial y detenida: 2,0 l/s). Quienes más tienen: Carlos Dittborn (10.000,0 l/s); Fisco, Direccion De Obras Hidraulicas. (4.000,0 l/s); Hector Anguita (3.080,0 l/s). Por uso: uso industrial 11.500,0 l/s; riego 5.751,1 l/s; bebida/uso domestico/saneamiento 768,9 l/s.",
+  "agua": {
+   "derechos": 1235,
+   "caudal_total_l_s": 30049.51,
+   "por_tipo_l_s": {
+    "Consuntivo": 16440.93,
+    "No Consuntivo": 13608.58
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 28157.83,
+    "Subterranea": 1426.49,
+    "Superficial": 463.22,
+    "Superficial y Detenida": 1.98
+   },
+   "por_uso_l_s": {
+    "Uso Industrial": 11500.0,
+    "Otros Usos": 7142.0,
+    "Riego": 5751.05,
+    "sin informar": 4387.56,
+    "Bebida/Uso Domestico/Saneamiento": 768.9,
+    "Piscicultura": 500.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CARLOS DITTBORN",
+     "caudal_l_s": 10000.0
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS.",
+     "caudal_l_s": 4000.0
+    },
+    {
+     "titular": "HECTOR ANGUITA",
+     "caudal_l_s": 3080.0
+    },
+    {
+     "titular": "BOSQUES CAUTIN S.A",
+     "caudal_l_s": 3000.0
+    },
+    {
+     "titular": "IGNACIO MOLINA",
+     "caudal_l_s": 1500.0
+    },
+    {
+     "titular": "HECTOR MORAGA PALMA",
+     "caudal_l_s": 550.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA GAN. Y FORESTAL RANQUILCO LTDA.",
+     "caudal_l_s": 500.0
+    },
+    {
+     "titular": "GONZALO JORGE BADAL MELLA",
+     "caudal_l_s": 470.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "osorno",
+  "caja": [
+   -73.3927,
+   -40.7838,
+   -72.9108,
+   -40.444
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 12,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.12525856,
+     -40.67156046
+    ]
+   },
+   "properties": {
+    "id": "dga:10344002",
+    "red": "DGA",
+    "cod_bna": "10344002",
+    "nombre": "Rio Rahue En Longitudinal (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Negro",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.67156046,
+    "lon": -73.12525856,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.12083926,
+     -40.69790004
+    ]
+   },
+   "properties": {
+    "id": "dga:10344005",
+    "red": "DGA",
+    "cod_bna": "10344005",
+    "nombre": "Apr Rincon Chahuilco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Negro",
+    "vigente": true,
+    "desde": "2020-08-25",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.69790004,
+    "lon": -73.12083926,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.05637333,
+     -40.65791797
+    ]
+   },
+   "properties": {
+    "id": "dga:10344006",
+    "red": "DGA",
+    "cod_bna": "10344006",
+    "nombre": "Apr Las Quemas Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "2020-08-26",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.65791797,
+    "lon": -73.05637333,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96536619,
+     -40.75704829
+    ]
+   },
+   "properties": {
+    "id": "dga:10344007",
+    "red": "DGA",
+    "cod_bna": "10344007",
+    "nombre": "Apr Cancura",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "2020-08-26",
+    "hasta": "",
+    "subcuenca": "Rio Rahue hasta antes junta Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.75704829,
+    "lon": -72.96536619,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.22140918,
+     -40.71647393
+    ]
+   },
+   "properties": {
+    "id": "dga:10356001",
+    "red": "DGA",
+    "cod_bna": "10356001",
+    "nombre": "Rio Negro En Chahuilco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Río Negro",
+    "vigente": true,
+    "desde": "2023-05-01",
+    "hasta": "",
+    "subcuenca": "Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.71647393,
+    "lon": -73.22140918,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.13135181,
+     -40.74351587
+    ]
+   },
+   "properties": {
+    "id": "dga:10356002",
+    "red": "DGA",
+    "cod_bna": "10356002",
+    "nombre": "Apr Quisquilelfun",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Negro",
+    "vigente": true,
+    "desde": "2020-08-25",
+    "hasta": "",
+    "subcuenca": "Rio Negro",
+    "actualizado": "2022-07-01",
+    "lat": -40.74351587,
+    "lon": -73.13135181,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.04955939,
+     -40.62951792
+    ]
+   },
+   "properties": {
+    "id": "dga:10362001",
+    "red": "DGA",
+    "cod_bna": "10362001",
+    "nombre": "Rio Damas En Tacamo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "1986-12-01",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.62951792,
+    "lon": -73.04955939,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.1457479,
+     -40.57204562
+    ]
+   },
+   "properties": {
+    "id": "dga:10362002",
+    "red": "DGA",
+    "cod_bna": "10362002",
+    "nombre": "Rio Damas En Ruta 5 (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "1997-05-01",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.57204562,
+    "lon": -73.1457479,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.11821918,
+     -40.56796103
+    ]
+   },
+   "properties": {
+    "id": "dga:10362003",
+    "red": "DGA",
+    "cod_bna": "10362003",
+    "nombre": "Pozo Poblacion Kolbe En Osorno",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Osorno",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2016-02-08",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.56796103,
+    "lon": -73.11821918,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01705342,
+     -40.58206839
+    ]
+   },
+   "properties": {
+    "id": "dga:10362005",
+    "red": "DGA",
+    "cod_bna": "10362005",
+    "nombre": "Pozo Polloico",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "2016-01-01",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.58206839,
+    "lon": -73.01705342,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.94863307,
+     -40.59096211
+    ]
+   },
+   "properties": {
+    "id": "dga:10362006",
+    "red": "DGA",
+    "cod_bna": "10362006",
+    "nombre": "Apr Las Lumas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "2020-08-25",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.59096211,
+    "lon": -72.94863307,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26938802,
+     -40.52935551
+    ]
+   },
+   "properties": {
+    "id": "dga:10364001",
+    "red": "DGA",
+    "cod_bna": "10364001",
+    "nombre": "Rio Rahue En Forrahue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Osorno",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "R. Rahue Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -40.52935551,
+    "lon": -73.26938802,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

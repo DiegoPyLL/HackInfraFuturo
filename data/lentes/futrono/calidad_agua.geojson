@@ -1,0 +1,515 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "futrono",
+  "caja": [
+   -72.6003,
+   -40.2867,
+   -72.1124,
+   -39.9346
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 16,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.46972007,
+     -40.048266
+    ]
+   },
+   "properties": {
+    "id": "dga:10115000",
+    "red": "DGA",
+    "cod_bna": "10115000",
+    "nombre": "Apr Nontuela Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Futrono",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -40.048266,
+    "lon": -72.46972007,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.26034505,
+     -40.23102625
+    ]
+   },
+   "properties": {
+    "id": "dga:10304001",
+    "red": "DGA",
+    "cod_bna": "10304001",
+    "nombre": "Rio Calcurrupe En Desembocadura",
+    "medio": "cauce de agua superficial",
+    "comuna": "Futrono",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.23102625,
+    "lon": -72.26034505,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.12442942,
+     -40.24430956
+    ]
+   },
+   "properties": {
+    "id": "dga:10304004",
+    "red": "DGA",
+    "cod_bna": "10304004",
+    "nombre": "Lago Maihue Sector Los Llolles",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lago Ranco",
+    "vigente": true,
+    "desde": "1999-05-31",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.24430956,
+    "lon": -72.12442942,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15490861,
+     -40.22721045
+    ]
+   },
+   "properties": {
+    "id": "dga:10304006",
+    "red": "DGA",
+    "cod_bna": "10304006",
+    "nombre": "Lago Maihue En Rio Calcurrupe",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lago Ranco",
+    "vigente": true,
+    "desde": "1999-05-31",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.22721045,
+    "lon": -72.15490861,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.34500766,
+     -40.1923033
+    ]
+   },
+   "properties": {
+    "id": "dga:10304008",
+    "red": "DGA",
+    "cod_bna": "10304008",
+    "nombre": "Lago Ranco Sector Bahia Futrono",
+    "medio": "cauce de agua superficial",
+    "comuna": "Futrono",
+    "vigente": true,
+    "desde": "2012-01-01",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.1923033,
+    "lon": -72.34500766,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15457311,
+     -40.22736434
+    ]
+   },
+   "properties": {
+    "id": "dga:10304009",
+    "red": "DGA",
+    "cod_bna": "10304009",
+    "nombre": "Lago Maihue Rio Calcurrupe",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lago Ranco",
+    "vigente": true,
+    "desde": "2012-01-01",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.22736434,
+    "lon": -72.15457311,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2505561,
+     -40.2356491
+    ]
+   },
+   "properties": {
+    "id": "dga:10304010",
+    "red": "DGA",
+    "cod_bna": "10304010",
+    "nombre": "Apr Calcurrupe",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Lago Ranco",
+    "vigente": true,
+    "desde": "2019-12-04",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.2356491,
+    "lon": -72.2505561,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.41057035,
+     -40.1476325
+    ]
+   },
+   "properties": {
+    "id": "dga:10307002",
+    "red": "DGA",
+    "cod_bna": "10307002",
+    "nombre": "Lago Ranco En Futrono",
+    "medio": "cauce de agua superficial",
+    "comuna": "Futrono",
+    "vigente": true,
+    "desde": "1987-03-01",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.1476325,
+    "lon": -72.41057035,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.55197874,
+     -40.26235661
+    ]
+   },
+   "properties": {
+    "id": "dga:10307003",
+    "red": "DGA",
+    "cod_bna": "10307003",
+    "nombre": "Lago Ranco En Puerto Nuevo",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "1987-03-01",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.26235661,
+    "lon": -72.55197874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.39662777,
+     -40.25958536
+    ]
+   },
+   "properties": {
+    "id": "dga:10307006",
+    "red": "DGA",
+    "cod_bna": "10307006",
+    "nombre": "Lago Ranco En Riñinahue 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lago Ranco",
+    "vigente": true,
+    "desde": "2012-01-01",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.25958536,
+    "lon": -72.39662777,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.37321685,
+     -40.12331583
+    ]
+   },
+   "properties": {
+    "id": "dga:10307008",
+    "red": "DGA",
+    "cod_bna": "10307008",
+    "nombre": "Apr Puerto Las Rosas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Futrono",
+    "vigente": true,
+    "desde": "2019-12-04",
+    "hasta": "",
+    "subcuenca": "Afluentes Lago Ranco",
+    "actualizado": "2022-07-01",
+    "lat": -40.12331583,
+    "lon": -72.37321685,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58879124,
+     -40.13915989
+    ]
+   },
+   "properties": {
+    "id": "dga:10310004",
+    "red": "DGA",
+    "cod_bna": "10310004",
+    "nombre": "Apr Sta Rosa Grande",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.13915989,
+    "lon": -72.58879124,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.55854892,
+     -40.17769337
+    ]
+   },
+   "properties": {
+    "id": "dga:10310005",
+    "red": "DGA",
+    "cod_bna": "10310005",
+    "nombre": "Apr Sta Rosa Chica",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.17769337,
+    "lon": -72.55854892,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59741712,
+     -40.18412806
+    ]
+   },
+   "properties": {
+    "id": "dga:10310006",
+    "red": "DGA",
+    "cod_bna": "10310006",
+    "nombre": "Apr Cuinco Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Unión",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.18412806,
+    "lon": -72.59741712,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.55611167,
+     -40.17361528
+    ]
+   },
+   "properties": {
+    "id": "dga:10310009",
+    "red": "DGA",
+    "cod_bna": "10310009",
+    "nombre": "Apr Sta Rosa Chica",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": false,
+    "desde": "2021-07-01",
+    "hasta": "2022-03-28",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.17361528,
+    "lon": -72.55611167,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.50545594,
+     -40.10422566
+    ]
+   },
+   "properties": {
+    "id": "dga:10312003",
+    "red": "DGA",
+    "cod_bna": "10312003",
+    "nombre": "Apr Dollinco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Futrono",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Bueno entre Lago Ranco y Rio Pilmaiquen",
+    "actualizado": "2022-07-01",
+    "lat": -40.10422566,
+    "lon": -72.50545594,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

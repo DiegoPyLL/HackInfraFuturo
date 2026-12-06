@@ -1,0 +1,342 @@
+{
+ "lente": "maria-elena",
+ "comuna": "María Elena",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 474,
+  "por_estado": {
+   "Aprobado": 266,
+   "No Admitido a Tramitación": 125,
+   "Desistido": 58,
+   "Rechazado": 16,
+   "En Calificación": 5,
+   "Caducado": 3,
+   "No calificado": 1
+  },
+  "en_calificacion": 5,
+  "ubicados_✔": 55,
+  "ubicados_≈": 419
+ },
+ "sma": {
+  "unidades": 52,
+  "sancionatorios": 1,
+  "fiscalizaciones": 37,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [
+  {
+   "unidad": "TRANSPORTE PELIGROSOSANTUCOYA - TAMARUGAL",
+   "id_sma": "13556",
+   "categoria": "Transportes y almacenajes",
+   "subcategoria": "Transporte de sustancias peligrosas",
+   "lat": -22.60479904,
+   "lon": -69.81282442,
+   "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13556",
+   "multa_total_uta": 0,
+   "fiscalizaciones": 0,
+   "rca": [
+    {
+     "descripcion": "RCA 320-2015-II",
+     "id_seia": "2130326719",
+     "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130326719"
+    }
+   ],
+   "proyectos_seia": [
+    {
+     "nombre": "Transporte de Ácido Sulfúrico hacia Minera Antucoya desde Puntos de  Despacho de la Región de Antofagasta",
+     "id_seia": "2130326719",
+     "estado": "Aprobado",
+     "titular": "TRANSPORTES TAMARUGAL LIMITADA",
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130326719&modo=ficha"
+    }
+   ],
+   "sancionatorios": [
+    {
+     "expediente": "D-208-2021",
+     "tipo": "Denuncia",
+     "estado": "Terminado - Sanción",
+     "inicio": "27-09-2021",
+     "pdc": "No",
+     "multa_uta": null,
+     "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2709",
+     "titular": "TRANSPORTES TAMARUGAL LIMITADA",
+     "estado_snifa": "Terminado - Sanción",
+     "hechos": [
+      {
+       "hecho": "Falta de suscripción electrónica de la Declaración Jurada Anual correspondiente al periodo 2018, al momento de enviar la información sobre emisiones, residuos y/o transferencias de contaminantes a través de la Ventanilla Única del RETC.",
+       "instrumentos": [
+        {
+         "sigla": "",
+         "numero": "",
+         "nombre": "Otro",
+         "link": ""
+        }
+       ],
+       "infraccion": "m) El incumplimiento de la obligación de informar de los responsables de fuentes emisoras, para la elaboración del registro al cual hace mención la letra p) del artículo 70 de la ley N°19.300",
+       "clasificacion": "leve",
+       "sancion": "Amonestación por Escrito",
+       "multa_uta": null
+      }
+     ],
+     "gravedad_max": "leve",
+     "formulacion_cargos": {
+      "nombre": "Formulación de Cargos",
+      "tipo": "Formulación de Cargos",
+      "fecha": "2021-09-27",
+      "link": "https://snifa.sma.gob.cl/General/Descargar/2060100046755"
+     },
+     "resolucion": {
+      "nombre": "Res. Ex. N° 1433/2024 Resuelve procedimiento sancionatorio",
+      "tipo": "Resolución Sancionatoria",
+      "fecha": "2024-08-21",
+      "link": "https://snifa.sma.gob.cl/General/Descargar/2060800074659"
+     },
+     "ultimo_documento": {
+      "nombre": "Notificación por carta certificada Res. Ex. N° 1433/2024",
+      "tipo": "Notificación de Resolución Sancionatoria al Titular",
+      "fecha": "2024-09-16",
+      "link": "https://snifa.sma.gob.cl/General/Descargar/2063500074892"
+     },
+     "estado_pago": "",
+     "snifa_leido": "2026-12-06"
+    }
+   ]
+  }
+ ],
+ "centroide": [
+  -22.2740225,
+  -69.569972
+ ],
+ "aire": {
+  "estaciones_en_comuna": 2,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [
+   "MP10"
+  ],
+  "estaciones": [
+   {
+    "nombre": "Iglesia",
+    "propietario": "SQM Industrial S.A.",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 12.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/2",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 64.68,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     }
+    ]
+   },
+   {
+    "nombre": "Hospital",
+    "propietario": "SQM Industrial S.A.",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 70.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/68",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2009-12-31",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 72.78,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 7
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 4834,
+  "hombres": 2477,
+  "mujeres": 2357,
+  "viviendas": 1927,
+  "viviendas_desocupadas": 248,
+  "hogares": 1635,
+  "personas_por_hogar": 2.9,
+  "mayores_de_65": 450,
+  "pct_mayores_de_65": 9.3
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 27,
+  "caudal_total_l_s": 786.88,
+  "por_tipo_l_s": {
+   "Consuntivo": 635.18,
+   "No Consuntivo": 151.7
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 738.12,
+   "Subterranea": 48.76
+  },
+  "por_uso_l_s": {
+   "Uso Minero": 404.5,
+   "Otros Usos": 122.0,
+   "sin informar": 117.5,
+   "Uso Industrial": 98.3,
+   "Bebida/Uso Domestico/Saneamiento": 34.0,
+   "Piscicultura": 10.0,
+   "Riego": 0.58
+  },
+  "titulares_l_s": [
+   {
+    "titular": "SOCIEDAD QUIMICA Y MINERA DE CHILE S.A.",
+    "caudal_l_s": 426.5
+   },
+   {
+    "titular": "THE LAUTARO NITRATE CO. LTDA.",
+    "caudal_l_s": 94.4
+   },
+   {
+    "titular": "CIA. SALITRERA ANGLO LAUTARO.",
+    "caudal_l_s": 90.0
+   },
+   {
+    "titular": "MINERALIA SOCIEDAD CONTRACTUAL MINERA",
+    "caudal_l_s": 50.0
+   },
+   {
+    "titular": "ANGLO CHILIAN CONSOLIDATED NITRATE CO",
+    "caudal_l_s": 39.0
+   },
+   {
+    "titular": "PORFIRIO DEL CARMEN VEGA VEGA",
+    "caudal_l_s": 25.0
+   },
+   {
+    "titular": "ANGLO CHILEAN CONS. NITRATE CORP.",
+    "caudal_l_s": 23.1
+   },
+   {
+    "titular": "THE TARAPACA AND TOCOPILLA NITRATE CO.",
+    "caudal_l_s": 16.3
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [
+   {
+    "id": "2130634267",
+    "nombre": "Planta desalinizadora y suministro de agua industrial",
+    "titular": "Caitan SpA",
+    "estado": "Aprobado",
+    "fecha_presentacion": "31/07/2015",
+    "inversion_mmusd": 800.0,
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2130634267&modo=ficha"
+   },
+   {
+    "id": "2132655856",
+    "nombre": "Adecuación Planta Desaladora RT Súlfuros",
+    "titular": "CODELCO Chile, División Radomiro Tomic",
+    "estado": "Aprobado",
+    "fecha_presentacion": "23/08/2017",
+    "inversion_mmusd": 1000.0,
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2132655856&modo=ficha"
+   },
+   {
+    "id": "2167925893",
+    "nombre": "Continuidad Operacional Minera El Abra y Desarrollo de Planta Concentradora con Transición Hídrica a Agua Desalada",
+    "titular": "Sociedad Contractual Minera El Abra",
+    "estado": "En Calificación",
+    "fecha_presentacion": "26/03/2026",
+    "inversion_mmusd": 7500.0003,
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167925893&modo=ficha"
+   }
+  ],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 1,
+  "hechos": 1,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 1
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": "2026-12-06"
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 1716,
+  "totales": 1892,
+  "residenciales_hace_un_ano": 375,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 39.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 38.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 8.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)",
+     "WiMAX"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 6.5,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 3.7,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "GTD Manquehue",
+    "pct_region": 2.0,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   }
+  ]
+ }
+}

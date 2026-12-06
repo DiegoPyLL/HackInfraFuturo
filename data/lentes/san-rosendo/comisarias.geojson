@@ -1,0 +1,191 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "San Rosendo",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.61916,
+     -37.198789
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Rio Claro",
+    "tipo_unidad": "Retén",
+    "comuna": "Yumbel",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.728147,
+     -37.132782
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Rere",
+    "tipo_unidad": "Retén",
+    "comuna": "Yumbel",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.537517,
+     -37.144157
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Centinela",
+    "tipo_unidad": "Retén",
+    "comuna": "Yumbel",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72299,
+     -37.263355
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Rosendo",
+    "tipo_unidad": "Retén",
+    "comuna": "San Rosendo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.906394,
+     -37.162275
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Talcamavida",
+    "tipo_unidad": "Retén",
+    "comuna": "Hualqui",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.706262,
+     -37.280696
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Laja",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Laja",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.556638,
+     -37.096575
+    ]
+   },
+   "properties": {
+    "nombre": "5ta. Comisaría Yumbel",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Yumbel",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.4,
+     -37.0333
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Cabrero",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Río Claro 1030, Cabrero",
+    "unidades": [
+     "Brigada de Investigación Criminal Cabrero"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

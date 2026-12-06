@@ -1,0 +1,365 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "los-lagos",
+  "caja": [
+   -72.94,
+   -40.0583,
+   -72.5797,
+   -39.6776
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 11,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68319477,
+     -39.73400792
+    ]
+   },
+   "properties": {
+    "id": "dga:10113001",
+    "red": "DGA",
+    "cod_bna": "10113001",
+    "nombre": "Rio San Pedro En Malihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": false,
+    "desde": "",
+    "hasta": "1935-04-01",
+    "subcuenca": "Rio Cruces",
+    "actualizado": "2022-07-01",
+    "lat": -39.73400792,
+    "lon": -72.68319477,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.74932542,
+     -39.84984811
+    ]
+   },
+   "properties": {
+    "id": "dga:10113002",
+    "red": "DGA",
+    "cod_bna": "10113002",
+    "nombre": "Río San Pedro Aarr Confl Río Quinchilca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2016-06-14",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.84984811,
+    "lon": -72.74932542,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70971625,
+     -39.99967889
+    ]
+   },
+   "properties": {
+    "id": "dga:10115001",
+    "red": "DGA",
+    "cod_bna": "10115001",
+    "nombre": "Apr Lumaco-Paillaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.99967889,
+    "lon": -72.70971625,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58321015,
+     -39.900682
+    ]
+   },
+   "properties": {
+    "id": "dga:10116001",
+    "red": "DGA",
+    "cod_bna": "10116001",
+    "nombre": "Rio Quinchilca En Quinquilco (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Lagos",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.900682,
+    "lon": -72.58321015,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59307135,
+     -39.90265288
+    ]
+   },
+   "properties": {
+    "id": "dga:10116002",
+    "red": "DGA",
+    "cod_bna": "10116002",
+    "nombre": "Apr Las Huellas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.90265288,
+    "lon": -72.59307135,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59055758,
+     -39.89861888
+    ]
+   },
+   "properties": {
+    "id": "dga:10116003",
+    "red": "DGA",
+    "cod_bna": "10116003",
+    "nombre": "Apr Las Huellas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.89861888,
+    "lon": -72.59055758,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.67352719,
+     -39.88485513
+    ]
+   },
+   "properties": {
+    "id": "dga:10117001",
+    "red": "DGA",
+    "cod_bna": "10117001",
+    "nombre": "Apr Colo-Colo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "R. San Pedro (Entre desague L. Panguipulli y Bajo R. Quinchilca)",
+    "actualizado": "2022-07-01",
+    "lat": -39.88485513,
+    "lon": -72.67352719,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78763415,
+     -40.01818344
+    ]
+   },
+   "properties": {
+    "id": "dga:10120001",
+    "red": "DGA",
+    "cod_bna": "10120001",
+    "nombre": "Apr Lumaco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -40.01818344,
+    "lon": -72.78763415,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78763415,
+     -40.01818344
+    ]
+   },
+   "properties": {
+    "id": "dga:10120003",
+    "red": "DGA",
+    "cod_bna": "10120003",
+    "nombre": "Apr El Salto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Paillaco",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -40.01818344,
+    "lon": -72.78763415,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78156018,
+     -39.87054996
+    ]
+   },
+   "properties": {
+    "id": "dga:10121002",
+    "red": "DGA",
+    "cod_bna": "10121002",
+    "nombre": "Apr Los Coligues",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -39.87054996,
+    "lon": -72.78156018,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.78769335,
+     -39.85578461
+    ]
+   },
+   "properties": {
+    "id": "dga:10122005",
+    "red": "DGA",
+    "cod_bna": "10122005",
+    "nombre": "Apr Pancul",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Lagos",
+    "vigente": true,
+    "desde": "2020-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Calle Calle",
+    "actualizado": "2022-07-01",
+    "lat": -39.85578461,
+    "lon": -72.78769335,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

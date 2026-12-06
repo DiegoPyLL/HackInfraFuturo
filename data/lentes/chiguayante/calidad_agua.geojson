@@ -1,0 +1,365 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "chiguayante",
+  "caja": [
+   -73.1409,
+   -37.0484,
+   -72.9218,
+   -36.7591
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 11,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.02782214,
+     -36.80177189
+    ]
+   },
+   "properties": {
+    "id": "dga:08220001",
+    "red": "DGA",
+    "cod_bna": "08220001",
+    "nombre": "Rio Andalien Camino A Penco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Concepción",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.80177189,
+    "lon": -73.02782214,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01659963,
+     -36.81579899
+    ]
+   },
+   "properties": {
+    "id": "dga:08220002",
+    "red": "DGA",
+    "cod_bna": "08220002",
+    "nombre": "Rio Andalien En Puchacay (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Concepción",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.81579899,
+    "lon": -73.01659963,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01657293,
+     -36.81726769
+    ]
+   },
+   "properties": {
+    "id": "dga:08220004",
+    "red": "DGA",
+    "cod_bna": "08220004",
+    "nombre": "Rio Andalien Antes Estero Nonguen",
+    "medio": "cauce de agua superficial",
+    "comuna": "Concepción",
+    "vigente": false,
+    "desde": "1997-02-01",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.81726769,
+    "lon": -73.01657293,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95288445,
+     -36.80223567
+    ]
+   },
+   "properties": {
+    "id": "dga:08220013",
+    "red": "DGA",
+    "cod_bna": "08220013",
+    "nombre": "Apr Copiulemu-Renacer",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Concepción",
+    "vigente": true,
+    "desde": "2018-08-24",
+    "hasta": "",
+    "subcuenca": "Rio Andalien",
+    "actualizado": "2022-07-01",
+    "lat": -36.80223567,
+    "lon": -72.95288445,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.06821165,
+     -36.83093493
+    ]
+   },
+   "properties": {
+    "id": "dga:08394003",
+    "red": "DGA",
+    "cod_bna": "08394003",
+    "nombre": "Rio Bio Bio En Desembocadura (Boca Norte",
+    "medio": "cauce de agua superficial",
+    "comuna": "Concepción",
+    "vigente": true,
+    "desde": "1970-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.83093493,
+    "lon": -73.06821165,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.07553892,
+     -36.84323969
+    ]
+   },
+   "properties": {
+    "id": "dga:08394004",
+    "red": "DGA",
+    "cod_bna": "08394004",
+    "nombre": "Rio Biobio En Desembocadura (Boca Sur)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Pedro de la Paz",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.84323969,
+    "lon": -73.07553892,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.05710428,
+     -36.84362474
+    ]
+   },
+   "properties": {
+    "id": "dga:08394005",
+    "red": "DGA",
+    "cod_bna": "08394005",
+    "nombre": "Rio Bio-Bio Antes Planta La Mochita (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Concepción",
+    "vigente": true,
+    "desde": "1996-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.84362474,
+    "lon": -73.05710428,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.11605738,
+     -36.86876555
+    ]
+   },
+   "properties": {
+    "id": "dga:08394007",
+    "red": "DGA",
+    "cod_bna": "08394007",
+    "nombre": "Laguna Grande De San Pedro En Sector Sur",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Pedro de la Paz",
+    "vigente": true,
+    "desde": "1987-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.86876555,
+    "lon": -73.11605738,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.11364442,
+     -36.86196732
+    ]
+   },
+   "properties": {
+    "id": "dga:08394008",
+    "red": "DGA",
+    "cod_bna": "08394008",
+    "nombre": "Laguna Grande De San Pedro En Sector Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Pedro de la Paz",
+    "vigente": true,
+    "desde": "1987-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.86196732,
+    "lon": -73.11364442,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.10914017,
+     -36.84947546
+    ]
+   },
+   "properties": {
+    "id": "dga:08394009",
+    "red": "DGA",
+    "cod_bna": "08394009",
+    "nombre": "Laguna Grande De San Pedro En Sector Desagüe",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Pedro de la Paz",
+    "vigente": true,
+    "desde": "1987-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.84947546,
+    "lon": -73.10914017,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.11049539,
+     -36.85820383
+    ]
+   },
+   "properties": {
+    "id": "dga:08394010",
+    "red": "DGA",
+    "cod_bna": "08394010",
+    "nombre": "Lago San Pedro En Sector Centro 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Pedro de la Paz",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.85820383,
+    "lon": -73.11049539,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

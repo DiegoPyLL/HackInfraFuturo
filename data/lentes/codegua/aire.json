@@ -1,0 +1,499 @@
+{
+ "comuna": "Codegua",
+ "region_sinca": "VI",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Codegua",
+   "en_comuna": true,
+   "key": "601",
+   "propietario": "Colbún S.A",
+   "operador": "Serpram S.A",
+   "lat_utm": -34.031907,
+   "lon_utm": -70.660388,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/113",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2001-04-03",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 2997
+     },
+     "por_anio": {
+      "2001": {
+       "dias": 264,
+       "promedio": 8.03,
+       "max_diario": 77.6,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 355,
+       "promedio": 15.46,
+       "max_diario": 66.34,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 261,
+       "promedio": 4.13,
+       "max_diario": 32.63,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 352,
+       "promedio": 1.22,
+       "max_diario": 12.74,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 353,
+       "promedio": 1.13,
+       "max_diario": 10.88,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 353,
+       "promedio": 1.38,
+       "max_diario": 17.15,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 348,
+       "promedio": 1.54,
+       "max_diario": 15.17,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 357,
+       "promedio": 1.77,
+       "max_diario": 11.69,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 354,
+       "promedio": 1.22,
+       "max_diario": 12.07,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0002",
+     "parametro": "NO",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2001-04-03",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 3011
+     },
+     "por_anio": {
+      "2001": {
+       "dias": 264,
+       "promedio": 6.31,
+       "max_diario": 30.22
+      },
+      "2002": {
+       "dias": 362,
+       "promedio": 6.56,
+       "max_diario": 15.87
+      },
+      "2003": {
+       "dias": 264,
+       "promedio": 9.29,
+       "max_diario": 28.25
+      },
+      "2004": {
+       "dias": 351,
+       "promedio": 4.06,
+       "max_diario": 14.6
+      },
+      "2005": {
+       "dias": 361,
+       "promedio": 4.04,
+       "max_diario": 15.59
+      },
+      "2006": {
+       "dias": 361,
+       "promedio": 3.66,
+       "max_diario": 14.14
+      },
+      "2007": {
+       "dias": 355,
+       "promedio": 4.1,
+       "max_diario": 19.25
+      },
+      "2009": {
+       "dias": 348,
+       "promedio": 4.17,
+       "max_diario": 19.15
+      },
+      "2010": {
+       "dias": 345,
+       "promedio": 4.71,
+       "max_diario": 20.5
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2001-04-03",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 3010
+     },
+     "por_anio": {
+      "2001": {
+       "dias": 264,
+       "promedio": 4.13,
+       "max_diario": 28.59,
+       "sobre_norma_anual": false
+      },
+      "2002": {
+       "dias": 362,
+       "promedio": 3.84,
+       "max_diario": 22.99,
+       "sobre_norma_anual": false
+      },
+      "2003": {
+       "dias": 264,
+       "promedio": 2.58,
+       "max_diario": 10.9,
+       "sobre_norma_anual": false
+      },
+      "2004": {
+       "dias": 351,
+       "promedio": 7.34,
+       "max_diario": 19.82,
+       "sobre_norma_anual": false
+      },
+      "2005": {
+       "dias": 361,
+       "promedio": 6.79,
+       "max_diario": 19.48,
+       "sobre_norma_anual": false
+      },
+      "2006": {
+       "dias": 361,
+       "promedio": 5.95,
+       "max_diario": 15.91,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 355,
+       "promedio": 7.67,
+       "max_diario": 29.03,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 347,
+       "promedio": 9.18,
+       "max_diario": 34.08,
+       "sobre_norma_anual": false
+      },
+      "2010": {
+       "dias": 345,
+       "promedio": 5.12,
+       "max_diario": 18.77,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2003-08-06",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 2304
+     },
+     "por_anio": {
+      "2003": {
+       "dias": 148,
+       "promedio": 0.21,
+       "max_diario": 0.73
+      },
+      "2004": {
+       "dias": 350,
+       "promedio": 0.24,
+       "max_diario": 0.94
+      },
+      "2005": {
+       "dias": 365,
+       "promedio": 0.25,
+       "max_diario": 1.01
+      },
+      "2006": {
+       "dias": 365,
+       "promedio": 0.28,
+       "max_diario": 0.99
+      },
+      "2007": {
+       "dias": 360,
+       "promedio": 0.32,
+       "max_diario": 1.37
+      },
+      "2009": {
+       "dias": 357,
+       "promedio": 0.23,
+       "max_diario": 1.01
+      },
+      "2010": {
+       "dias": 359,
+       "promedio": 0.21,
+       "max_diario": 2.15
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2001-04-03",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 3015
+     },
+     "por_anio": {
+      "2001": {
+       "dias": 264,
+       "promedio": 16.42,
+       "max_diario": 30.31
+      },
+      "2002": {
+       "dias": 358,
+       "promedio": 15.39,
+       "max_diario": 29.27
+      },
+      "2003": {
+       "dias": 260,
+       "promedio": 18.4,
+       "max_diario": 35.94
+      },
+      "2004": {
+       "dias": 350,
+       "promedio": 17.39,
+       "max_diario": 39.16
+      },
+      "2005": {
+       "dias": 362,
+       "promedio": 16.98,
+       "max_diario": 35.9
+      },
+      "2006": {
+       "dias": 354,
+       "promedio": 17.07,
+       "max_diario": 39.2
+      },
+      "2007": {
+       "dias": 354,
+       "promedio": 15.84,
+       "max_diario": 35.4
+      },
+      "2009": {
+       "dias": 356,
+       "promedio": 15.01,
+       "max_diario": 32.39
+      },
+      "2010": {
+       "dias": 357,
+       "promedio": 13.21,
+       "max_diario": 30.66
+      }
+     }
+    },
+    {
+     "codigo": "0NOX",
+     "parametro": "NOx",
+     "unidad": "ppbv",
+     "norma": null,
+     "primer_dato": "2003-01-01",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 2318
+     },
+     "por_anio": {
+      "2003": {
+       "dias": 264,
+       "promedio": 6.35,
+       "max_diario": 19.19
+      },
+      "2004": {
+       "dias": 320,
+       "promedio": 10.16,
+       "max_diario": 25.31
+      },
+      "2005": {
+       "dias": 356,
+       "promedio": 9.08,
+       "max_diario": 22.94
+      },
+      "2006": {
+       "dias": 330,
+       "promedio": 8.29,
+       "max_diario": 24.42
+      },
+      "2007": {
+       "dias": 355,
+       "promedio": 10.2,
+       "max_diario": 36.28
+      },
+      "2009": {
+       "dias": 348,
+       "promedio": 11.71,
+       "max_diario": 39.0
+      },
+      "2010": {
+       "dias": 345,
+       "promedio": 8.07,
+       "max_diario": 26.43
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2001-04-01",
+     "ultimo_dato": "2010-12-31",
+     "registros": {
+      "preliminar": 1013
+     },
+     "por_anio": {
+      "2001": {
+       "dias": 90,
+       "promedio": 51.97,
+       "max_diario": 110.67,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "2002": {
+       "dias": 117,
+       "promedio": 62.06,
+       "max_diario": 176.43,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": true
+      },
+      "2003": {
+       "dias": 91,
+       "promedio": 82.66,
+       "max_diario": 198.83,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": true
+      },
+      "2004": {
+       "dias": 121,
+       "promedio": 67.42,
+       "max_diario": 226.1,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": true
+      },
+      "2005": {
+       "dias": 122,
+       "promedio": 54.4,
+       "max_diario": 151.8,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": true
+      },
+      "2006": {
+       "dias": 121,
+       "promedio": 61.57,
+       "max_diario": 189.38,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": true
+      },
+      "2007": {
+       "dias": 120,
+       "promedio": 66.18,
+       "max_diario": 158.38,
+       "dias_sobre_norma_diaria": 5,
+       "sobre_norma_anual": true
+      },
+      "2008": {
+       "dias": 121,
+       "promedio": 64.35,
+       "max_diario": 118.27,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      },
+      "2010": {
+       "dias": 110,
+       "promedio": 42.22,
+       "max_diario": 72.63,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -34.031907,
+   "lon": -70.660388,
+   "certeza": "✔",
+   "distancia_km": 0.8
+  },
+  {
+   "nombre": "Subestación Candelaria",
+   "en_comuna": true,
+   "key": "610",
+   "propietario": "Colbún S.A",
+   "operador": "Serpram S.A",
+   "lat_utm": -34.031739,
+   "lon_utm": -70.608624,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/59",
+   "parametros": [],
+   "activa": false,
+   "lat": -34.031739,
+   "lon": -70.608624,
+   "certeza": "✔",
+   "distancia_km": 5.3
+  }
+ ],
+ "estaciones_en_comuna": 2,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "CO",
+  "MP10",
+  "NO",
+  "NOx",
+  "NO₂",
+  "O₃",
+  "SO₂"
+ ]
+}

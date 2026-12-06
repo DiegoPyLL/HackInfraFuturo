@@ -1,0 +1,215 @@
+{
+ "comuna": "Requínoa",
+ "region_sinca": "VI",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Totihue",
+   "en_comuna": true,
+   "key": "614",
+   "propietario": "Saint Gobain Envases S.A",
+   "operador": "CESMEC S.A",
+   "lat_utm": -34.328431,
+   "lon_utm": -70.793276,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/47",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2008-10-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 273
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 92,
+       "promedio": 3.87,
+       "max_diario": 7.03,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 181,
+       "promedio": 6.47,
+       "max_diario": 31.36,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2008-10-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 265
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 92,
+       "promedio": 10.27,
+       "max_diario": 17.74,
+       "sobre_norma_anual": false
+      },
+      "2009": {
+       "dias": 173,
+       "promedio": 12.05,
+       "max_diario": 20.85,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2008-10-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 268
+     },
+     "por_anio": {
+      "2008": {
+       "dias": 92,
+       "promedio": 1.37,
+       "max_diario": 2.16
+      },
+      "2009": {
+       "dias": 176,
+       "promedio": 0.51,
+       "max_diario": 1.55
+      }
+     }
+    },
+    {
+     "codigo": "0008",
+     "parametro": "O₃",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "nota": "norma de 8 horas (61 ppbv): no se evalúa con datos diarios"
+     },
+     "primer_dato": "2006-07-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 881
+     },
+     "por_anio": {
+      "2006": {
+       "dias": 161,
+       "promedio": 27.38,
+       "max_diario": 47.79
+      },
+      "2007": {
+       "dias": 180,
+       "promedio": 27.04,
+       "max_diario": 53.43
+      },
+      "2008": {
+       "dias": 359,
+       "promedio": 30.3,
+       "max_diario": 64.94
+      },
+      "2009": {
+       "dias": 181,
+       "promedio": 36.83,
+       "max_diario": 76.27
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2006-07-01",
+     "ultimo_dato": "2009-06-30",
+     "registros": {
+      "preliminar": 736
+     },
+     "por_anio": {
+      "2006": {
+       "dias": 167,
+       "promedio": 38.84,
+       "max_diario": 136.31,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      },
+      "2007": {
+       "dias": 234,
+       "promedio": 41.62,
+       "max_diario": 85.08,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2008": {
+       "dias": 154,
+       "promedio": 51.78,
+       "max_diario": 157.44,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": true
+      },
+      "2009": {
+       "dias": 181,
+       "promedio": 55.21,
+       "max_diario": 121.68,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -34.328431,
+   "lon": -70.793276,
+   "certeza": "✔",
+   "distancia_km": 5.1
+  },
+  {
+   "nombre": "MVC",
+   "en_comuna": true,
+   "key": "613",
+   "propietario": "Minera Valle Central",
+   "operador": "SK Ecología S.A.",
+   "lat_utm": -34.213772,
+   "lon_utm": -70.75089,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/152",
+   "parametros": [],
+   "activa": false,
+   "lat": -34.213772,
+   "lon": -70.75089,
+   "certeza": "✔",
+   "distancia_km": 8.7
+  }
+ ],
+ "estaciones_en_comuna": 2,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "CO",
+  "MP10",
+  "NO₂",
+  "O₃",
+  "SO₂"
+ ]
+}

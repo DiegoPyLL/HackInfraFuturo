@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "nacimiento",
+  "caja": [
+   -72.7819,
+   -37.6288,
+   -72.5123,
+   -37.3993
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58900989,
+     -37.55973748
+    ]
+   },
+   "properties": {
+    "id": "dga:08334001",
+    "red": "DGA",
+    "cod_bna": "08334001",
+    "nombre": "Rio Biobio En Coihue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Negrete",
+    "vigente": true,
+    "desde": "1978-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.55973748,
+    "lon": -72.58900989,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.58066192,
+     -37.4667296
+    ]
+   },
+   "properties": {
+    "id": "dga:08334003",
+    "red": "DGA",
+    "cod_bna": "08334003",
+    "nombre": "Apr La Aguada",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Duqueco y Rio Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.4667296,
+    "lon": -72.58066192,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66689273,
+     -37.50923367
+    ]
+   },
+   "properties": {
+    "id": "dga:08359002",
+    "red": "DGA",
+    "cod_bna": "08359002",
+    "nombre": "Rio Vergara En Nacimiento",
+    "medio": "cauce de agua superficial",
+    "comuna": "Nacimiento",
+    "vigente": true,
+    "desde": "2016-06-01",
+    "hasta": "",
+    "subcuenca": "Rios Malleco y Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.50923367,
+    "lon": -72.66689273,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.63721042,
+     -37.62703747
+    ]
+   },
+   "properties": {
+    "id": "dga:08359003",
+    "red": "DGA",
+    "cod_bna": "08359003",
+    "nombre": "Apr Rihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Negrete",
+    "vigente": true,
+    "desde": "2018-09-10",
+    "hasta": "",
+    "subcuenca": "Rios Malleco y Vergara",
+    "actualizado": "2022-07-01",
+    "lat": -37.62703747,
+    "lon": -72.63721042,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68063245,
+     -37.46222873
+    ]
+   },
+   "properties": {
+    "id": "dga:08363001",
+    "red": "DGA",
+    "cod_bna": "08363001",
+    "nombre": "Rio Biobio Bajo Junta Rio Vergara (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Angeles",
+    "vigente": false,
+    "desde": "1996-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.46222873,
+    "lon": -72.68063245,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.64527988,
+     -37.47090139
+    ]
+   },
+   "properties": {
+    "id": "dga:08363002",
+    "red": "DGA",
+    "cod_bna": "08363002",
+    "nombre": "Apr Tres Esquinas De Bulnes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Los Angeles",
+    "vigente": true,
+    "desde": "2018-08-22",
+    "hasta": "",
+    "subcuenca": "Rio Bio-Bio entre Rio Vergara y Rio Laja",
+    "actualizado": "2022-07-01",
+    "lat": -37.47090139,
+    "lon": -72.64527988,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "antuco",
+  "caja": [
+   -71.8924,
+   -37.4286,
+   -71.5147,
+   -37.2224
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.83288106,
+     -37.27844968
+    ]
+   },
+   "properties": {
+    "id": "dga:08122004",
+    "red": "DGA",
+    "cod_bna": "08122004",
+    "nombre": "Apr Trupan",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tucapel",
+    "vigente": true,
+    "desde": "2018-09-11",
+    "hasta": "",
+    "subcuenca": "Rio Itata Alto (Hasta Rio Diguillin)",
+    "actualizado": "2022-07-01",
+    "lat": -37.27844968,
+    "lon": -71.83288106,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.63685685,
+     -37.3097819
+    ]
+   },
+   "properties": {
+    "id": "dga:08375003",
+    "red": "DGA",
+    "cod_bna": "08375003",
+    "nombre": "Rio Laja Bajo Descarga Central Antuco (C",
+    "medio": "cauce de agua superficial",
+    "comuna": "Antuco",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Laja Alto (hasta bajo junta Rio Rucue)",
+    "actualizado": "2022-07-01",
+    "lat": -37.3097819,
+    "lon": -71.63685685,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.67635742,
+     -37.33436052
+    ]
+   },
+   "properties": {
+    "id": "dga:08375007",
+    "red": "DGA",
+    "cod_bna": "08375007",
+    "nombre": "Apr Agua Y Sol Antuco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Antuco",
+    "vigente": true,
+    "desde": "2018-10-03",
+    "hasta": "",
+    "subcuenca": "Rio Laja Alto (hasta bajo junta Rio Rucue)",
+    "actualizado": "2022-07-01",
+    "lat": -37.33436052,
+    "lon": -71.67635742,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.52964613,
+     -37.3592453
+    ]
+   },
+   "properties": {
+    "id": "dga:08375008",
+    "red": "DGA",
+    "cod_bna": "08375008",
+    "nombre": "Apr Los Canelos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Antuco",
+    "vigente": true,
+    "desde": "2018-10-03",
+    "hasta": "",
+    "subcuenca": "Rio Laja Alto (hasta bajo junta Rio Rucue)",
+    "actualizado": "2022-07-01",
+    "lat": -37.3592453,
+    "lon": -71.52964613,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.72537404,
+     -37.28795933
+    ]
+   },
+   "properties": {
+    "id": "dga:08375009",
+    "red": "DGA",
+    "cod_bna": "08375009",
+    "nombre": "Apr Polcura",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tucapel",
+    "vigente": true,
+    "desde": "2018-09-11",
+    "hasta": "",
+    "subcuenca": "Rio Laja Alto (hasta bajo junta Rio Rucue)",
+    "actualizado": "2022-07-01",
+    "lat": -37.28795933,
+    "lon": -71.72537404,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.73805952,
+     -37.37333564
+    ]
+   },
+   "properties": {
+    "id": "dga:08376002",
+    "red": "DGA",
+    "cod_bna": "08376002",
+    "nombre": "Rio Rucue Aguas Arriba Bocatoma Central Rucue",
+    "medio": "cauce de agua superficial",
+    "comuna": "Antuco",
+    "vigente": true,
+    "desde": "2020-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Laja Alto (hasta bajo junta Rio Rucue)",
+    "actualizado": "2022-07-01",
+    "lat": -37.37333564,
+    "lon": -71.73805952,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

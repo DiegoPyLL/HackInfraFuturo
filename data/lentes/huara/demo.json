@@ -1,0 +1,910 @@
+[
+ {
+  "pregunta": "Vivo en Huara. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Huara tiene 2.858 habitantes (Censo 2024). En Huara el SEIA registra 245 proyectos desde 1993: 112 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 8. Lo que viene (en calificación): Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones).",
+  "en_calificacion": [
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 8,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 33 instalaciones en Huara: 25 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Aduccion Agua De Mar En Sector Junin - Huara (F-086-2022, con un programa de cumplimiento en ejecución). Terminados: 2 con un programa de cumplimiento cumplido, sin multa; 1 con absolución.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 34 hechos (7 graves y 7 leves); 32 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Aduccion Agua De Mar En Sector Junin - Huara (F-086-2022, grave, incumple la RCA 18/2012): «Modificación del proyecto “Aducción de agua de mar Sector Junín – huara” sin contar con RCA que lo habilite a ello, en los siguientes aspectos».\n• Ptas Inmobiliario Dos De Noviembre - Huara (F-017-2018, grave, incumple la RCA /2001): «Funcionamiento parcial y deficientemente de la PTAS, debido a».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "ADUCCION AGUA DE MAR EN SECTOR JUNIN - HUARA",
+    "id_sma": "346",
+    "categoria": "Infraestructura Hidráulica",
+    "subcategoria": "Otras obras de ingeniería",
+    "lat": -19.665888,
+    "lon": -70.170506,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/346",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 5,
+    "rca": [
+     {
+      "descripcion": "RCA 18-2012-I",
+      "id_seia": "5863896",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5863896"
+     },
+     {
+      "descripcion": "RCA 154-2012-I",
+      "id_seia": "6808348",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6808348"
+     },
+     {
+      "descripcion": "RCA 20250100178-2026-I",
+      "id_seia": "2165463375",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2165463375"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Aducción Agua de Mar en sector Junín",
+      "id_seia": "5863896",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Copiapó",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5863896&modo=ficha"
+     },
+     {
+      "nombre": "Trazado de Agua a Chinquiquiray",
+      "id_seia": "6808348",
+      "estado": "Aprobado",
+      "titular": "SCM Copiapó",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6808348&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Aducción de Agua de Mar en Sector Junin",
+      "id_seia": "2165463375",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Copiapó",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165463375&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-086-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "23-11-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3124",
+      "titular": "SOCIEDAD CONTRACTUAL MINERA COPIAPO",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Descarga de fluido líquido de descarte al intermareal, sin estar autorizados a ello.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "18/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5863896"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Modificación del proyecto “Aducción de agua de mar Sector Junín – huara” sin contar con RCA que lo habilite a ello, en los siguientes aspectos:\n2.1 La ubicación de la bocatoma;\n2.2 No mantiene estructura metálica que soporte el extremo sumergido de la bocatoma en el sistema de aducción.\n2.3 No fue instalada bóveda de succión de bombas, y el entramado de la rejilla dispuesta en el extremo de succión de la bocatoma es distinto al autorizado;\n2.4 La potencia de la bomba de captación es mayor a la autorizada;\n2.5 La dimensión de la tubería de bocatoma en el punto de extracción es menor a la exigida.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "18/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5863896"
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-11-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100055979"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Comprobante Notificación Titular Res. Ex. 4",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2026-02-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000091422"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PRODUCCION DE YODO BULLMINE - HUARA",
+    "id_sma": "412",
+    "categoria": "Minería",
+    "subcategoria": "Minera no metálica",
+    "lat": -19.3888774187607,
+    "lon": -69.884,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/412",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 10-2010-INTER",
+      "id_seia": "3697489",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+     },
+     {
+      "descripcion": "RCA 80-2013-I",
+      "id_seia": "7405696",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7405696"
+     },
+     {
+      "descripcion": "RCA 007-2015-I",
+      "id_seia": "2129490953",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129490953"
+     },
+     {
+      "descripcion": "RCA 70-2014-I",
+      "id_seia": "2128760068",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128760068"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Producción de Yodo SCM Bullmine",
+      "id_seia": "3697489",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Bullmine",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3697489&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Producción de Yodo SCM Bullmine",
+      "id_seia": "7405696",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Bullmine",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7405696&modo=ficha"
+     },
+     {
+      "nombre": "Regularización Producción de Yodo SCM Bullmine",
+      "id_seia": "2128760068",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Bullmine",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128760068&modo=ficha"
+     },
+     {
+      "nombre": "Modificación II Producción de Yodo SCM BULLMINE",
+      "id_seia": "2129490953",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Bullmine",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129490953&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-008-2013",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "05-06-2013",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/15",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "A1. Los estanques de acero que almacenan el ácido sulfúrico no se encuentran sobre una base de radier.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "A2. El pretil que rodea el estanque de almacenamiento de ácido súlfurico no cuenta con una impermeabilización que permita la contención de derrames, por cuanto el recurbimiento de HDPE es incompleto y carente de sellos",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B1. La existencia de una piscina recubierta para almacenamiento de soluciones, adicional a la autorizada en la RCA 10/10",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B2. La capacidad total de las siete piscinas que se encuentran construidas alcanza un volumen de 137.268 m3, constatandose que se encontraba en operación un volumen total de 682626 m3.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B3. Dos de las piscinas de almacenamiento están recubiertas con PVC en vez de HDPE.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B4. Dos de las piscinas de almacenamiento no cuentan con cámara de inspección.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "C. La existencia de tres pilas en operación activa en el sistema de lixiviación no autorizadas en la RCA 10/10",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "D. La existencia de tres estanques de almacenamiento de Peróxido de Hidrógeno (H2O2), cada uno con una capacidad de 32 m3",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "E. La existencia de un taller de mantenimiento para maquinarias no contemplado entre las unidades del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "F1. La existencia de tres tambores con aceites usados, los que corresponden a res. Peligrosos, sin contar con señaletica alguna y dispuestos en lugares no habilitados para ello, especificamente en la estacion de impulsion n°2, patio de almacenmaiento de residuos industriales y taller de mantenimiento e maquinas",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "F2. La existencia de tres tambores rellenos de ceniza de azufre dispuestos en la bodega de respel sin contar con la fecha de ingreso a ésta",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "F3.La inexistencia de un patio de salvataje que cuente con radier y cierre perimetral.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "F4. La existencia de residuos no peligrosos dispersos a un costado del patio de res. Pel. , dispuestos directamente sobre el terreno natural sin radier ni cierre perimetral.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G1. El cerco perimetral de los sitios arqueologicos identificados en el area de influencia del proyecto n°14 y n°15 en algunos tramos se encuentra parcialmente destruido, lo que no permite asegurar el no ingreso al sitio.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G2. El sitio arqueologico N°32 presenta tramos sin cerco perimetral.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G3. El cerco perimetral y las señaleticas del sitio arqueologico N°13 se encuentran destruidos en su totalidad.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G4. En los sitios arqueologicos N°14 y N°15 la distancia que separa el cerco perimetral de los restos arqueologicos es de 8,5 metros en sectores más cercanos, en circunstancias que la distancia de buffer establecida en la RCA 10/10 es de 20 mts.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G5. La idetificación del sitio arqueologico N°8 no coicide con la señaletica observada en terreno, el cartel indica sitio arqueologico N°6",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G6. Los sitios arqueologicos N°13 y N°32 no cuentan con identificación.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "H1. El sistema de monitoreo de caudal escurrente antes del punto de captación (Qi) no estaba operativo al momento de la inspección. En efecto se constató que el sensor que corresponde que esté instalado en la canaleta Parschall había sido retirado y que la obra de desvío de aguas hacia la sección de control de caudal, consistente en un muro de contención que dirige el cauce hacia la canaleta Parshall, necesario para el funcionamiento del sistema de monitoreo en el punto (Qi) se encuentra destruido, por lo cual durante la inspección no se observó flujo de agua a través de la sección de control",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "10/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3697489"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       }
+      ],
+      "gravedad_max": "",
+      "formulacion_cargos": {
+       "nombre": "Ord. U.I.P.S N°274 formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100000199"
+      },
+      "resolucion": {
+       "nombre": "Resolución Exenta 734 Declara ejecución satisfactoria de programa de cumplimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2015-08-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700010829"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Exenta 734 Declara ejecución satisfactoria de programa de cumplimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2015-08-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700010829"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PTAS INMOBILIARIO DOS DE NOVIEMBRE - HUARA",
+    "id_sma": "387",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Conjunto habitacional",
+    "lat": -19.598068,
+    "lon": -70.215407,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/387",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 3,
+    "rca": [
+     {
+      "descripcion": "RCA -2001-I",
+      "id_seia": "3929",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3929"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta Tratamiento Aguas Servidas Conjunto Habitacional Dos de Noviembre",
+      "id_seia": "3929",
+      "estado": "Aprobado",
+      "titular": "Servicio Regional de Vivienda y Urbanismo, SERVIU I Región ",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3929&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-017-2018",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Absolución",
+      "inicio": "24-05-2018",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1720",
+      "titular": "SERVICIO REGIONAL DE VIVIENDA Y URBANISMO SERVIU I REGION",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "Funcionamiento parcial y deficientemente de la PTAS, debido a:\n- Sistema de aireación no cuenta con un instrumento para medir el caudal de aire inyectado a los riles, lo que se verificó en las acta de inspección de fecha 30 de agosto de 2017 y de 16 de enero de 2018.\n- Sistema de cloración no está funcionando, lo que se verificó en las 3 actas de inspección ambiental de esta SMA.\n- Cámara reparadora como el estanque de distribución no se encuentran operativos, lo que se verificó en el acta de inspección de fecha 23 de junio de 2017 y en el Ord. N° 2068/2017 de la Seremi de Tarapacá, incorporado en el 2do informe de fiscalización ambiental.\n- Sistema de bombas elevadoras se encuentra en mal estado, de modo que el sistema funciona con una bomba manual, lo que se verificó en las actas de inspección ambiental de fecha 23 de junio y 30 de agosto, ambas de 2017 y en el Ord. N° 2068/2017 de la Seremi de Tarapacá, incorporado en el 2do informe de fiscalización ambiental.\n- Sistema de impulsión está compuesto por tubo corrugado instalado desde el pozo de la bomba hasta tubo de ventilación, diverso a lo aprobado ambientalmente, lo que se verificó en las 3 actas de inspección ambiental de esta SMA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3929"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Los lodos generados en el proceso de funcionamiento de la PTAS no han sido extraídos por camiones y luego vertidos en el sistema de Aguas Servidas de Pozo Almonte, lo que se verificó en las 3 actas de inspección ambiental de esta SMA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3929"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El efluente final de la PTAS no está dando cumplimiento a la calidad bacteriológica, por cuanto contiene un caudal total y de punta NMP Coliformes Totales/100 mL: >1,6x103 superiores a los autorizados ambientalmente, lo que se verificó mediante informe de laboratorio N° 1984, de fecha 13 de noviembre de 2016, acompañado en el Ord. N° 2090/2016 de la Seremi de Tarapacá, incorporado en el primer informe de fiscalización ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3929"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Titular no activó el Plan de Contingencias de la PTAS, sin perjuicio que se cumplieron los supuestos establecidos para ello en el considerando 4.1 de la RCA N° 205/2001 y en la Adenda N° 1 y 2, lo que se verificó en las 3 actas de inspección ambiental de esta SMA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3929"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento a requerimiento de información efectuado en acta de inspección de 23 de junio de 2017, por cuanto no se respondió al mismo, como se detalla en los considerandos 30 y 31 de la formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No cumplir con las medidas provisionales pre procedimentales de las letras a) y f) del artículo 48 de la LO-SMA, decretada por el Superintendente del Medio Ambiente mediante la Res. Ex. N° 854/2017 y descritas en el considerando 35 de la formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2018-05-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100023104"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°1057 SMA 2023 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-06-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800061780"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°1057 SMA 2023",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2023-06-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500062435"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SCM COSAYACH-NEGREIROS",
+    "id_sma": "11284",
+    "categoria": "Minería",
+    "subcategoria": "Minera no metálica",
+    "lat": -19.7129701944,
+    "lon": -69.9542231456,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11284",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 5,
+    "rca": [
+     {
+      "descripcion": "RCA 90-2014-I",
+      "id_seia": "2128969931",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+     },
+     {
+      "descripcion": "RCA 20239900165-2023-I",
+      "id_seia": "2157207174",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2157207174"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Aumento de Producción de Yodo Negreiros, SCM COSAYACH",
+      "id_seia": "2128969931",
+      "estado": "Aprobado",
+      "titular": "Sociedad Contractual Minera Corporación de Desarrollo del Norte",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128969931&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación Negreiros",
+      "id_seia": "2157207174",
+      "estado": "Aprobado",
+      "titular": "SCM COSAYACH YODO",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2157207174&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-144-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "03-11-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2339",
+      "titular": "SOCIEDAD CONTRACTUAL MINERA COSAYACH YODO",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Destrucción y afectación de huellas históricas:\n- Rasgo Lineal RL-204 se encuentra interrumpido por huellas de maquinaria.\n- Inexistencia del Rasgo Lineal RL-203 por movimientos de tierra.\n- Rasgo Lineal RL-21 se encuentra interrumpido por huellas de maquinarias y no presenta malla perimetral en cercado.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Reporte de monitoreo patrimonial no da cumplimiento a lo establecido en evaluación ambiental:\n- No se remiten los informes trimestrales de monitoreo de mitigación sobre el patrimonio histórico-cultural del periodo octubre – diciembre 2015, y julio – septiembre 2016.\n- No se remite informe trimestral de Monumentos Históricos del periodo octubre a diciembre de 2017.\n- Reportes de monitoreo de estado de sitios y cercos, correspondientes a los periodos de julio a diciembre de 2018, enero a junio de 2019, y julio a diciembre de 2019, no se realiza con la frecuencia comprometida.\n- Reportes de monitoreo de estado de sitios y cercos no abarcan todas las ex oficinas salitreras presentes en el área del proyecto, según año de explotación.\n- Reportes de monitoreo de estado de sitios y cercos no se refiere al efecto de tronaduras sobre sitios y cercos, distintos a las Oficinas Salitreras.\n-Informes dan cuenta del establecimiento de un buffer de menor dimensión, tanto para Oficinas Salitreras como para Área de Explotación Calichera y Rasgo Lineal.\n- No se reportan actividades de cercado y registro, según corresponda, para 21 Áreas de Explotación Calichera y 132 Rasgos Lineales.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Realización de actividades identificadas como explotación minera de yodo al interior del buffer de protección de ex oficina salitrera Porvenir.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento de las medidas establecidas para el control de emisiones:\n- Inexistencia de registro de aplicación de supresor de polvo en los siguientes meses: abril (4 días), mayo (1 día), julio (1 día), septiembre (1 día), noviembre (3 días), y diciembre (3 días) del año 2018. Enero (7 días), febrero (1 día), marzo (1 día), julio (1 día), noviembre (3 días) y diciembre (9 días) del año 2019.\n- Existencia de letreros con indicación de velocidad máxima superior a la establecida en la evaluación ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Construcción y operación de un mayor número de piscinas de almacenamiento, presentando además un volumen (m3) superior al autorizado ambientalmente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "182 pilas de lixiviación presentan una altura superior a los 5 metros (4 metros con una variación de + 1 metro).",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "90/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128969931"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-11-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100039273"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-01-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700090867"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación fallida tercero Res. Ex. 213/2026",
+       "tipo": "Otros",
+       "fecha": "2026-04-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200093079"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Huara. La más cercana es Alto Hospicio, a 75.4 km. Promedio del último año con norma de referencia: MP2,5 5.39 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Alto Hospicio. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Alto Hospicio",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 75.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/117",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-09",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.39,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 531 derechos de agua concedidos en Huara, por 919,2 l/s en total (superficial y corriente: 658,0 l/s, subterránea: 179,4 l/s, superficial: 81,8 l/s). Quienes más tienen: Diogena Norma Larama Sandoval (193,0 l/s); Juanito Rene Bartolo Viza (119,0 l/s); Sociedad Quimica Y Minera De Chile S.A. (84,8 l/s). Por uso: riego 106,9 l/s; uso minero 45,7 l/s; uso industrial 10,0 l/s. El agua de mar no requiere derechos de la DGA: en el SEIA hay 5 proyectos de desalación (3 aprobados); los más recientes: Modificación Proyecto Aducción de Agua de Mar en Sector Junin; Planta Desaladora de Pisagua; Aducción Agua de Mar en sector Junín.",
+  "agua": {
+   "derechos": 531,
+   "caudal_total_l_s": 919.23,
+   "por_tipo_l_s": {
+    "Consuntivo": 909.23,
+    "No Consuntivo": 10.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 658.0,
+    "Subterranea": 179.38,
+    "Superficial": 81.85
+   },
+   "por_uso_l_s": {
+    "sin informar": 750.12,
+    "Riego": 106.93,
+    "Uso Minero": 45.7,
+    "Uso Industrial": 10.0,
+    "Bebida/Uso Domestico/Saneamiento": 5.0,
+    "Otros Usos": 1.47,
+    "Uso Medicinal": 0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DIOGENA NORMA LARAMA SANDOVAL",
+     "caudal_l_s": 193.0
+    },
+    {
+     "titular": "JUANITO RENE BARTOLO VIZA",
+     "caudal_l_s": 119.0
+    },
+    {
+     "titular": "SOCIEDAD QUIMICA Y MINERA DE CHILE S.A.",
+     "caudal_l_s": 84.8
+    },
+    {
+     "titular": "FRANCISCO RAMOS MAMANI",
+     "caudal_l_s": 54.5
+    },
+    {
+     "titular": "ASOCIACION INDIGENA AYMARA VALLLE VERDE",
+     "caudal_l_s": 42.12
+    },
+    {
+     "titular": "SUCESION JUVENAL VELEZ OTAZU",
+     "caudal_l_s": 32.92
+    },
+    {
+     "titular": "HILARIO GREGORIO MAMANI MAMANI",
+     "caudal_l_s": 31.0
+    },
+    {
+     "titular": "SARA BALTAZAR BARTOLO",
+     "caudal_l_s": 30.11
+    }
+   ],
+   "sin_caudal_convertible": 357,
+   "desaladoras_seia": [
+    {
+     "id": "5766749",
+     "nombre": "Aducción agua de mar en sector Junín",
+     "titular": "SCM Copiapó",
+     "estado": "No Admitido a Tramitación",
+     "fecha_presentacion": "04/07/2011",
+     "inversion_mmusd": 13.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5766749&modo=ficha"
+    },
+    {
+     "id": "5863896",
+     "nombre": "Aducción Agua de Mar en sector Junín",
+     "titular": "Sociedad Contractual Minera Copiapó",
+     "estado": "Aprobado",
+     "fecha_presentacion": "01/08/2011",
+     "inversion_mmusd": 13.0,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5863896&modo=ficha"
+    },
+    {
+     "id": "2131009490",
+     "nombre": "Planta Desaladora de Pisagua",
+     "titular": "Aguas del Altiplano S.A",
+     "estado": "Aprobado",
+     "fecha_presentacion": "23/12/2015",
+     "inversion_mmusd": 2.55,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131009490&modo=ficha"
+    },
+    {
+     "id": "2162316865",
+     "nombre": "Modificación Proyecto Aducción de Agua de Mar en Sector Junin",
+     "titular": "Sociedad Contractual Minera Copiapó",
+     "estado": "No calificado",
+     "fecha_presentacion": "19/07/2024",
+     "inversion_mmusd": 5.3,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162316865&modo=ficha"
+    },
+    {
+     "id": "2165463375",
+     "nombre": "Modificación Proyecto Aducción de Agua de Mar en Sector Junin",
+     "titular": "Sociedad Contractual Minera Copiapó",
+     "estado": "Aprobado",
+     "fecha_presentacion": "19/06/2025",
+     "inversion_mmusd": 5.3,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165463375&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

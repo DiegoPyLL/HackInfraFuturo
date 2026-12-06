@@ -1,0 +1,215 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "curanilahue",
+  "caja": [
+   -73.5143,
+   -37.6165,
+   -73.1473,
+   -37.2767
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 6,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26096884,
+     -37.31051918
+    ]
+   },
+   "properties": {
+    "id": "dga:08510001",
+    "red": "DGA",
+    "cod_bna": "08510001",
+    "nombre": "Rio Carampangue En Ramadilla (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arauco",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.31051918,
+    "lon": -73.26096884,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.26921399,
+     -37.30327658
+    ]
+   },
+   "properties": {
+    "id": "dga:08530002",
+    "red": "DGA",
+    "cod_bna": "08530002",
+    "nombre": "Rio Carampangue Antes Estero Los Patos",
+    "medio": "cauce de agua superficial",
+    "comuna": "Arauco",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.30327658,
+    "lon": -73.26921399,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.33480825,
+     -37.37803355
+    ]
+   },
+   "properties": {
+    "id": "dga:08530004",
+    "red": "DGA",
+    "cod_bna": "08530004",
+    "nombre": "Apr San Jose De Colico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curanilahue",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "R. Carampangue entre arriba R. Colorado y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.37803355,
+    "lon": -73.33480825,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.34361552,
+     -37.5190807
+    ]
+   },
+   "properties": {
+    "id": "dga:08700004",
+    "red": "DGA",
+    "cod_bna": "08700004",
+    "nombre": "Apr Plegarias",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curanilahue",
+    "vigente": true,
+    "desde": "2018-11-22",
+    "hasta": "",
+    "subcuenca": "Rio Curanilahue",
+    "actualizado": "2022-07-01",
+    "lat": -37.5190807,
+    "lon": -73.34361552,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.48780872,
+     -37.60181472
+    ]
+   },
+   "properties": {
+    "id": "dga:08720001",
+    "red": "DGA",
+    "cod_bna": "08720001",
+    "nombre": "Rio Lebu En Las Corrientes (En Los Alamos)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Los Alamos",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "R. Lebu entre junta rios Curanilahue y Pilpilco y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.60181472,
+    "lon": -73.48780872,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.483255,
+     -37.58395617
+    ]
+   },
+   "properties": {
+    "id": "dga:08720002",
+    "red": "DGA",
+    "cod_bna": "08720002",
+    "nombre": "Rio Lebu En Los Alamos (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lebu",
+    "vigente": false,
+    "desde": "1994-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "R. Lebu entre junta rios Curanilahue y Pilpilco y desembocadura",
+    "actualizado": "2022-07-01",
+    "lat": -37.58395617,
+    "lon": -73.483255,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

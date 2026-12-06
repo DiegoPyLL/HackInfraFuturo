@@ -1,0 +1,235 @@
+[
+ {
+  "pregunta": "Vivo en Lebu. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Lebu tiene 25.246 habitantes (Censo 2024). En Lebu el SEIA registra 57 proyectos desde 1993: 23 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 26 instalaciones en Lebu: 11 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 2 hechos (2 leves); 2 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Parque Eolico Raki (D-124-2019, leve, incumple la RCA 107/2012): «Superación del límite establecido en el D.S. 38/11, en horario nocturno, en zona rural, con fecha 10 de enero del año 2018, según lo detallado en la tabla 1 y 2 de la presente resolución».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PARQUE EOLICO RAKI",
+    "id_sma": "8179",
+    "categoria": "Energía",
+    "subcategoria": "Parque eólico",
+    "lat": -37.741,
+    "lon": -73.575,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8179",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 107-2012-VIII",
+      "id_seia": "6123492",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6123492"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Parque Eólico Raki",
+      "id_seia": "6123492",
+      "estado": "Aprobado",
+      "titular": "IEH Chile SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6123492&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-124-2019",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "25-09-2019",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2006",
+      "titular": "IEH CHILE SPA",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Superación del límite establecido en el D.S. 38/11, en horario nocturno, en zona rural, con fecha 10 de enero del año 2018, según lo detallado en la tabla 1 y 2 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "107/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6123492"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Ejecución insatisfactoria del plan de manejo y rescate de la avifauna del área de emplazamiento del Parque Eólico Raki, según lo detallado en la tabla N°3 de esta Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "107/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6123492"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-09-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100031561"
+      },
+      "resolucion": {
+       "nombre": "Resolución declara la ejecución satisfactoria del PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-09-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700064941"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución declara la ejecución satisfactoria del PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-09-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700064941"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Lebu. La más cercana es Balneario Curanilahue, a 30.9 km. Promedio del último año con norma de referencia: MP2,5 25.23 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Balneario Curanilahue.",
+  "estaciones": [
+   {
+    "nombre": "Balneario Curanilahue",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 30.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/832",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2013-10-14",
+      "ultimo_anio": "2013",
+      "promedio_ultimo_anio": 80.35,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-01-09",
+      "hasta": "2015-09-30",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 56.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.23,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 292 derechos de agua concedidos en Lebu, por 17.864,8 l/s en total (superficial y corriente: 9.898,2 l/s, superficial: 6.710,2 l/s, sin informar: 1.200,0 l/s, subterránea: 56,4 l/s). Quienes más tienen: Patricio Neumann Klenner Y Otros (6.577,2 l/s); Diomedes Segundo Figueroa Martinez (3.357,2 l/s); Miguel Gacitua F. (2.500,0 l/s). Por uso: energia hidroeléctrica 3.357,2 l/s; riego 2.996,0 l/s; uso industrial 1.215,0 l/s.",
+  "agua": {
+   "derechos": 292,
+   "caudal_total_l_s": 17864.8,
+   "por_tipo_l_s": {
+    "Consuntivo": 12492.6,
+    "No Consuntivo": 5372.2
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 9898.17,
+    "Superficial": 6710.2,
+    "sin informar": 1200.0,
+    "Subterranea": 56.43
+   },
+   "por_uso_l_s": {
+    "sin informar": 10130.45,
+    "Energia Hidroeléctrica": 3357.2,
+    "Riego": 2996.0,
+    "Uso Industrial": 1215.0,
+    "Bebida/Uso Domestico/Saneamiento": 120.5,
+    "Otros Usos": 45.65
+   },
+   "titulares_l_s": [
+    {
+     "titular": "PATRICIO NEUMANN KLENNER Y OTROS",
+     "caudal_l_s": 6577.2
+    },
+    {
+     "titular": "DIOMEDES SEGUNDO FIGUEROA MARTINEZ",
+     "caudal_l_s": 3357.2
+    },
+    {
+     "titular": "MIGUEL GACITUA F.",
+     "caudal_l_s": 2500.0
+    },
+    {
+     "titular": "DIRECCION OBRAS HIDRAULICAS",
+     "caudal_l_s": 1200.0
+    },
+    {
+     "titular": "CIA. MANUFACTURERA DE PAPELES Y CARTONES S.A.",
+     "caudal_l_s": 1200.0
+    },
+    {
+     "titular": "RESERVA FISCAL D. DE RIEGO",
+     "caudal_l_s": 800.0
+    },
+    {
+     "titular": "JOSE MIGUEL HERMOSILLA",
+     "caudal_l_s": 300.0
+    },
+    {
+     "titular": "AGRICOLA Y FORESTAL QUINAHUE LIMITADA",
+     "caudal_l_s": 240.25
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,130 @@
+[
+ {
+  "pregunta": "Vivo en Curepto. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Curepto tiene 9.519 habitantes (Censo 2024). En Curepto el SEIA registra 47 proyectos desde 1993: 19 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 6 instalaciones en Curepto: 1 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Curepto. La más cercana es Universidad de Talca, a 40.7 km. Promedio del último año con norma de referencia: MP10 38.99 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Universidad de Talca; MP2,5 18.04 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Universidad de Talca.",
+  "estaciones": [
+   {
+    "nombre": "Universidad de Talca",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 40.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/711",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 38.99,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.04,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 155 derechos de agua concedidos en Curepto, por 5.758,8 l/s en total (superficial y corriente: 4.142,8 l/s, superficial: 1.505,3 l/s, subterránea: 110,8 l/s). Quienes más tienen: Agricola San Francisco De Paula Limitada (794,9 l/s); Jorge Diaz Pizarro (500,0 l/s); Soc.Agricola Hacienda Tonlemo Ltda. (500,0 l/s). Por uso: riego 3.242,6 l/s; bebida/uso domestico/saneamiento 33,4 l/s.",
+  "agua": {
+   "derechos": 155,
+   "caudal_total_l_s": 5758.82,
+   "por_tipo_l_s": {
+    "Consuntivo": 5758.82
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 4142.75,
+    "Superficial": 1505.3,
+    "Subterranea": 110.77
+   },
+   "por_uso_l_s": {
+    "Riego": 3242.59,
+    "sin informar": 2482.55,
+    "Bebida/Uso Domestico/Saneamiento": 33.35,
+    "Otros Usos": 0.33
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRICOLA SAN FRANCISCO DE PAULA LIMITADA",
+     "caudal_l_s": 794.85
+    },
+    {
+     "titular": "JORGE DIAZ PIZARRO",
+     "caudal_l_s": 500.0
+    },
+    {
+     "titular": "SOC.AGRICOLA HACIENDA TONLEMO LTDA.",
+     "caudal_l_s": 500.0
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 347.39
+    },
+    {
+     "titular": "EDWARD J. TUTUNJIAN",
+     "caudal_l_s": 260.0
+    },
+    {
+     "titular": "GONZALO GABRIEL SEGOVIA GONZALEZ",
+     "caudal_l_s": 232.0
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS, REGION DEL MAULE",
+     "caudal_l_s": 228.7
+    },
+    {
+     "titular": "AGRICOLA CAIQUENES LIMITADA.",
+     "caudal_l_s": 218.83
+    }
+   ],
+   "sin_caudal_convertible": 6,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,166 @@
+{
+ "lente": "o-higgins",
+ "comuna": "O'Higgins",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 13,
+  "por_estado": {
+   "Aprobado": 5,
+   "No Admitido a Tramitación": 4,
+   "Rechazado": 3,
+   "Desistido": 1
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 0,
+  "ubicados_≈": 13
+ },
+ "sma": {
+  "unidades": 0,
+  "sancionatorios": 0,
+  "fiscalizaciones": 0,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -48.4413,
+  -72.8221
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Coyhaique",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 323.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/B03",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 62.94,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 49.59,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 102
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 647,
+  "hombres": 331,
+  "mujeres": 316,
+  "viviendas": 403,
+  "viviendas_desocupadas": 107,
+  "hogares": 292,
+  "personas_por_hogar": 2.2,
+  "mayores_de_65": 55,
+  "pct_mayores_de_65": 8.5
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 0,
+  "caudal_total_l_s": 0,
+  "por_tipo_l_s": {},
+  "por_naturaleza_l_s": {},
+  "por_uso_l_s": {},
+  "titulares_l_s": [],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 27812,
+  "totales": 28783,
+  "residenciales_hace_un_ano": 28385,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Telcoy",
+    "pct_region": 61.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 22.6,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 14.6,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Directv",
+    "pct_region": 0.5,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Hughesnet",
+    "pct_region": 0.2,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Telsur",
+    "pct_region": 0.1,
+    "tecnologias": [
+     "ADSL (cobre)",
+     "Fibra óptica"
+    ]
+   }
+  ]
+ }
+}

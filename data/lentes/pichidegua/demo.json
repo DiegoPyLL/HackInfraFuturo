@@ -1,0 +1,153 @@
+[
+ {
+  "pregunta": "Vivo en Pichidegua. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Pichidegua tiene 20.363 habitantes (Censo 2024). En Pichidegua el SEIA registra 77 proyectos desde 1993: 26 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 3. Lo que viene (en calificación): Variantes de la Concesión Ruta 66 Camino de la Fruta (Dirección General de Concesiones de Obras Públicas del Ministerio de Obras Públicas, EIA, US$ 400 millones).",
+  "en_calificacion": [
+   {
+    "id": "2161883211",
+    "nombre": "Variantes de la Concesión Ruta 66 Camino de la Fruta",
+    "titular": "Dirección General de Concesiones de Obras Públicas del Ministerio de Obras Públicas",
+    "presentacion": "EIA",
+    "inversion_mmusd": 400.5,
+    "fecha_presentacion": "05/06/2024",
+    "tipologia_descripcion": "Proyectos de extracción de áridos y greda",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2161883211&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 23 instalaciones en Pichidegua: 8 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Pichidegua. La más cercana es San Fernando, a 43.6 km. Promedio del último año con norma de referencia: MP10 35.01 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en San Fernando; MP2,5 18.76 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Fernando. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "San Fernando",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 43.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/612",
+    "parametros": [
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 16.3,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2007-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 35.01,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-03-24",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.76,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 248 derechos de agua concedidos en Pichidegua, por 2.724,7 l/s en total (subterránea: 2.073,5 l/s, superficial y corriente: 576,7 l/s, superficial: 74,5 l/s). Quienes más tienen: Osvaldo Antonio Barrientos Valenzuela (175,5 l/s); Agricola Forestal Los Olivos Ltda. (135,0 l/s); Marie Rolin Nieuwenhuys (113,0 l/s). Por uso: riego 1.635,5 l/s; bebida/uso domestico/saneamiento 290,9 l/s.",
+  "agua": {
+   "derechos": 248,
+   "caudal_total_l_s": 2724.7,
+   "por_tipo_l_s": {
+    "Consuntivo": 2724.7
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 2073.47,
+    "Superficial y Corriente": 576.7,
+    "Superficial": 74.53
+   },
+   "por_uso_l_s": {
+    "Riego": 1635.51,
+    "sin informar": 718.27,
+    "Bebida/Uso Domestico/Saneamiento": 290.89,
+    "Otros Usos": 80.03
+   },
+   "titulares_l_s": [
+    {
+     "titular": "OSVALDO ANTONIO BARRIENTOS VALENZUELA",
+     "caudal_l_s": 175.5
+    },
+    {
+     "titular": "AGRICOLA FORESTAL LOS OLIVOS LTDA.",
+     "caudal_l_s": 135.0
+    },
+    {
+     "titular": "MARIE ROLIN NIEUWENHUYS",
+     "caudal_l_s": 113.0
+    },
+    {
+     "titular": "RUDECINDO QUIROZ RAVANALES Y OTROS",
+     "caudal_l_s": 110.7
+    },
+    {
+     "titular": "AGRO COMERCIAL Y SERVICIOS ALMAHUE LIMITADA.",
+     "caudal_l_s": 101.0
+    },
+    {
+     "titular": "AGRICOLA SAN CLEMENTE LIMITADA",
+     "caudal_l_s": 96.55
+    },
+    {
+     "titular": "COMPAÑIA AGRICOLA FUNDO LA PROVIDENCIA LIMITADA.",
+     "caudal_l_s": 81.0
+    },
+    {
+     "titular": "JOSE VICTOR LYON KERVYN",
+     "caudal_l_s": 78.0
+    }
+   ],
+   "sin_caudal_convertible": 4,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

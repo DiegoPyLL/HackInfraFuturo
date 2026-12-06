@@ -1,0 +1,665 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "san-rafael",
+  "caja": [
+   -71.7144,
+   -35.4399,
+   -71.3479,
+   -35.137
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 21,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.58557963,
+     -35.33721546
+    ]
+   },
+   "properties": {
+    "id": "dga:07372003",
+    "red": "DGA",
+    "cod_bna": "07372003",
+    "nombre": "Rio Claro De Talca En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Rafael",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.33721546,
+    "lon": -71.58557963,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3637353,
+     -35.14361196
+    ]
+   },
+   "properties": {
+    "id": "dga:07372006",
+    "red": "DGA",
+    "cod_bna": "07372006",
+    "nombre": "Apr Itahue-Puente Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.14361196,
+    "lon": -71.3637353,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44236613,
+     -35.21945839
+    ]
+   },
+   "properties": {
+    "id": "dga:07372007",
+    "red": "DGA",
+    "cod_bna": "07372007",
+    "nombre": "Apr Los Maquis",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.21945839,
+    "lon": -71.44236613,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.57536543,
+     -35.35296457
+    ]
+   },
+   "properties": {
+    "id": "dga:07373001",
+    "red": "DGA",
+    "cod_bna": "07373001",
+    "nombre": "Rio Pangue En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Talca",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.35296457,
+    "lon": -71.57536543,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.5719116,
+     -35.3550753
+    ]
+   },
+   "properties": {
+    "id": "dga:07373002",
+    "red": "DGA",
+    "cod_bna": "07373002",
+    "nombre": "Rio Pangue En Pangue (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Talca",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.3550753,
+    "lon": -71.5719116,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43596423,
+     -35.29111609
+    ]
+   },
+   "properties": {
+    "id": "dga:07373009",
+    "red": "DGA",
+    "cod_bna": "07373009",
+    "nombre": "Apr El Milagro-Santa Victoria",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Rafael",
+    "vigente": true,
+    "desde": "2017-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.29111609,
+    "lon": -71.43596423,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46374006,
+     -35.37528632
+    ]
+   },
+   "properties": {
+    "id": "dga:07373011",
+    "red": "DGA",
+    "cod_bna": "07373011",
+    "nombre": "Apr Lo Patricio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2018-11-18",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.37528632,
+    "lon": -71.46374006,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43431088,
+     -35.33389499
+    ]
+   },
+   "properties": {
+    "id": "dga:07373014",
+    "red": "DGA",
+    "cod_bna": "07373014",
+    "nombre": "Apr Pangue Arriba-Pangue Abajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Rafael",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.33389499,
+    "lon": -71.43431088,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.38763128,
+     -35.38863279
+    ]
+   },
+   "properties": {
+    "id": "dga:07373015",
+    "red": "DGA",
+    "cod_bna": "07373015",
+    "nombre": "Apr Queseria",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.38863279,
+    "lon": -71.38763128,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.61696263,
+     -35.39579623
+    ]
+   },
+   "properties": {
+    "id": "dga:07376001",
+    "red": "DGA",
+    "cod_bna": "07376001",
+    "nombre": "Rio Lircay En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "1974-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.39579623,
+    "lon": -71.61696263,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.40513873,
+     -35.423621
+    ]
+   },
+   "properties": {
+    "id": "dga:07376005",
+    "red": "DGA",
+    "cod_bna": "07376005",
+    "nombre": "Apr El Manzano (El Manzano-El Suspiro)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.423621,
+    "lon": -71.40513873,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.51681584,
+     -35.4275184
+    ]
+   },
+   "properties": {
+    "id": "dga:07376007",
+    "red": "DGA",
+    "cod_bna": "07376007",
+    "nombre": "Apr Panguilemo Unido (Panguilemo-Aldea Campesina)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "2017-11-06",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.4275184,
+    "lon": -71.51681584,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.51681584,
+     -35.4275184
+    ]
+   },
+   "properties": {
+    "id": "dga:07376008",
+    "red": "DGA",
+    "cod_bna": "07376008",
+    "nombre": "Apr Purisima-Ranquimili",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "2017-11-16",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.4275184,
+    "lon": -71.51681584,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.56153852,
+     -35.42056519
+    ]
+   },
+   "properties": {
+    "id": "dga:07376010",
+    "red": "DGA",
+    "cod_bna": "07376010",
+    "nombre": "Apr Ramadillas De Lircay",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "2017-11-15",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.42056519,
+    "lon": -71.56153852,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.44985748,
+     -35.39806802
+    ]
+   },
+   "properties": {
+    "id": "dga:07376011",
+    "red": "DGA",
+    "cod_bna": "07376011",
+    "nombre": "Apr Santa Margarita-Los Gomeros-La Batalla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.39806802,
+    "lon": -71.44985748,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.5198541,
+     -35.39389609
+    ]
+   },
+   "properties": {
+    "id": "dga:07376012",
+    "red": "DGA",
+    "cod_bna": "07376012",
+    "nombre": "Apr Santa Rita",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pelarco",
+    "vigente": true,
+    "desde": "2017-11-15",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.39389609,
+    "lon": -71.5198541,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.6023622,
+     -35.41861919
+    ]
+   },
+   "properties": {
+    "id": "dga:07376013",
+    "red": "DGA",
+    "cod_bna": "07376013",
+    "nombre": "Apr San Valentin-Lircay (San Valentin-Alto Lircay)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "2017-11-15",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.41861919,
+    "lon": -71.6023622,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.45906027,
+     -35.43354059
+    ]
+   },
+   "properties": {
+    "id": "dga:07376014",
+    "red": "DGA",
+    "cod_bna": "07376014",
+    "nombre": "Apr San Francisco Los Largos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Clemente",
+    "vigente": true,
+    "desde": "2018-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.43354059,
+    "lon": -71.45906027,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.56051595,
+     -35.37851018
+    ]
+   },
+   "properties": {
+    "id": "dga:07377000",
+    "red": "DGA",
+    "cod_bna": "07377000",
+    "nombre": "Apr Villa Illinois",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "2018-11-23",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.37851018,
+    "lon": -71.56051595,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.68331414,
+     -35.42053303
+    ]
+   },
+   "properties": {
+    "id": "dga:07379001",
+    "red": "DGA",
+    "cod_bna": "07379001",
+    "nombre": "Rio Claro En Talca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Talca",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.42053303,
+    "lon": -71.68331414,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.5929232,
+     -35.24473756
+    ]
+   },
+   "properties": {
+    "id": "dga:07380000",
+    "red": "DGA",
+    "cod_bna": "07380000",
+    "nombre": "Apr Palmira",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pencahue",
+    "vigente": true,
+    "desde": "2017-11-06",
+    "hasta": "",
+    "subcuenca": "Maule Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -35.24473756,
+    "lon": -71.5929232,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

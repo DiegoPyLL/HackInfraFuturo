@@ -1,0 +1,592 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Quirihue",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "117108",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.70531,
+     -36.49027
+    ]
+   },
+   "properties": {
+    "codigo": "117108",
+    "nombre": "Hospital Comunitario de Salud Familiar Dr. Eduardo Contreras Trabucco de Coelemu",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Manuel Antonio Matta 370",
+    "comuna": "Coelemu",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.54754,
+     -36.28644
+    ]
+   },
+   "properties": {
+    "codigo": "117106",
+    "nombre": "Hospital Comunitario de Salud Familiar de Quirihue",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Prat (Ruta 126)",
+    "comuna": "Quirihue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200829",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.793238,
+     -36.132808
+    ]
+   },
+   "properties": {
+    "codigo": "200829",
+    "nombre": "SUR Cobquecura",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Chacabuco 473",
+    "comuna": "Cobquecura",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200835",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.399393,
+     -36.392602
+    ]
+   },
+   "properties": {
+    "codigo": "200835",
+    "nombre": "SUR Dr. David Benavente de Ninhue",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Arturo Prat 405",
+    "comuna": "Ninhue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200841",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.671242,
+     -36.430229
+    ]
+   },
+   "properties": {
+    "codigo": "200841",
+    "nombre": "SUR Treguaco",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Luis Lama 286",
+    "comuna": "Treguaco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116329",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31324,
+     -35.98253
+    ]
+   },
+   "properties": {
+    "codigo": "116329",
+    "nombre": "Centro de Salud Familiar Armando Williams",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Padre Hurtado",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.79329,
+     -36.13282
+    ]
+   },
+   "properties": {
+    "codigo": "117307",
+    "nombre": "Centro de Salud Familiar Cobquecura",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chacabuco 473",
+    "comuna": "Cobquecura",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117314",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.39912,
+     -36.39808
+    ]
+   },
+   "properties": {
+    "codigo": "117314",
+    "nombre": "Centro de Salud Familiar Dr. David Benavente de Ninhue",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Arturo Prat 405",
+    "comuna": "Ninhue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117327",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.67121,
+     -36.43025
+    ]
+   },
+   "properties": {
+    "codigo": "117327",
+    "nombre": "Centro de Salud Familiar Treguaco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Luis Lama 286",
+    "comuna": "Treguaco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117451",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.779069,
+     -36.075024
+    ]
+   },
+   "properties": {
+    "codigo": "117451",
+    "nombre": "Posta de Salud Rural Buchupureo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Buchupureo",
+    "comuna": "Cobquecura",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116503",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.47368,
+     -36.09699
+    ]
+   },
+   "properties": {
+    "codigo": "116503",
+    "nombre": "Posta de Salud Rural Cancha de Los Huevos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Cancha de los Huevos",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117459",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.520037,
+     -36.470246
+    ]
+   },
+   "properties": {
+    "codigo": "117459",
+    "nombre": "Posta de Salud Rural Capellanía",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Capellanía",
+    "comuna": "Treguaco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116499",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.552306,
+     -35.971063
+    ]
+   },
+   "properties": {
+    "codigo": "116499",
+    "nombre": "Posta de Salud Rural Cayurranquil",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Cayurranquil",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117452",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.80032,
+     -36.27194
+    ]
+   },
+   "properties": {
+    "codigo": "117452",
+    "nombre": "Posta de Salud Rural Colmuyao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Colmuyao",
+    "comuna": "Cobquecura",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116504",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45526,
+     -36.05285
+    ]
+   },
+   "properties": {
+    "codigo": "116504",
+    "nombre": "Posta de Salud Rural Coronel",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Coronel",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117444",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.66301,
+     -36.49644
+    ]
+   },
+   "properties": {
+    "codigo": "117444",
+    "nombre": "Posta de Salud Rural Denecan",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Denecan",
+    "comuna": "Treguaco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117463",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40821,
+     -36.33452
+    ]
+   },
+   "properties": {
+    "codigo": "117463",
+    "nombre": "Posta de Salud Rural El Rincón",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío El Rincón",
+    "comuna": "Ninhue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117433",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38875,
+     -36.46923
+    ]
+   },
+   "properties": {
+    "codigo": "117433",
+    "nombre": "Posta de Salud Rural El Sauce (Ninhue)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector El Sauce",
+    "comuna": "Ninhue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117434",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.49508,
+     -36.21321
+    ]
+   },
+   "properties": {
+    "codigo": "117434",
+    "nombre": "Posta de Salud Rural Los Remates",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Los Remates",
+    "comuna": "Quirihue",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117446",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.6107,
+     -36.471083
+    ]
+   },
+   "properties": {
+    "codigo": "117446",
+    "nombre": "Posta de Salud Rural Minas de Leuque",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Minas de Leuque",
+    "comuna": "Treguaco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45443,
+     -35.98133
+    ]
+   },
+   "properties": {
+    "codigo": "116402",
+    "nombre": "Posta de Salud Rural Pilén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Pilén Bajo",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116555",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.35595,
+     -35.96715
+    ]
+   },
+   "properties": {
+    "codigo": "116555",
+    "nombre": "Posta de Salud Rural Santa Sofía",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Santa Sofía",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117421",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31656,
+     -36.358275
+    ]
+   },
+   "properties": {
+    "codigo": "117421",
+    "nombre": "Posta de Salud Rural Torrecillas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Torrecillas",
+    "comuna": "San Carlos",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "116502",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.29366,
+     -36.14417
+    ]
+   },
+   "properties": {
+    "codigo": "116502",
+    "nombre": "Posta de Salud Rural Tres Esquinas (Cauquenes)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Tres Esquinas",
+    "comuna": "Cauquenes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "117225",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.10756,
+     -36.61487
+    ]
+   },
+   "properties": {
+    "codigo": "117225",
+    "nombre": "Clinica Andes Salud Chillan",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Pedro Aguirre Cerda 35",
+    "comuna": "Chillán",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

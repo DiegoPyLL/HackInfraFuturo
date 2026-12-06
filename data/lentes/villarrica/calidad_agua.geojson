@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "villarrica",
+  "caja": [
+   -72.4069,
+   -39.478,
+   -71.9877,
+   -39.104
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 12,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2291761,
+     -39.35833499
+    ]
+   },
+   "properties": {
+    "id": "dga:09412004",
+    "red": "DGA",
+    "cod_bna": "09412004",
+    "nombre": "Apr Curarrehue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.35833499,
+    "lon": -72.2291761,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23454411,
+     -39.2751586
+    ]
+   },
+   "properties": {
+    "id": "dga:09420001",
+    "red": "DGA",
+    "cod_bna": "09420001",
+    "nombre": "Rio Tolten En Villarica",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "1969-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.2751586,
+    "lon": -72.23454411,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.18579299,
+     -39.27690854
+    ]
+   },
+   "properties": {
+    "id": "dga:09420005",
+    "red": "DGA",
+    "cod_bna": "09420005",
+    "nombre": "Lago Villarrica En Pelagial Villarrica",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.27690854,
+    "lon": -72.18579299,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.99072279,
+     -39.27935154
+    ]
+   },
+   "properties": {
+    "id": "dga:09420007",
+    "red": "DGA",
+    "cod_bna": "09420007",
+    "nombre": "Lago Villarrica En Sector La Poza",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pucón",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.27935154,
+    "lon": -71.99072279,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09662285,
+     -39.26151094
+    ]
+   },
+   "properties": {
+    "id": "dga:09420010",
+    "red": "DGA",
+    "cod_bna": "09420010",
+    "nombre": "Lago Villarrica En Pelagial Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.26151094,
+    "lon": -72.09662285,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.20802668,
+     -39.28706556
+    ]
+   },
+   "properties": {
+    "id": "dga:09420011",
+    "red": "DGA",
+    "cod_bna": "09420011",
+    "nombre": "Lago Villarrica En Litoral Villarrica",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.28706556,
+    "lon": -72.20802668,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09467826,
+     -39.29706441
+    ]
+   },
+   "properties": {
+    "id": "dga:09420012",
+    "red": "DGA",
+    "cod_bna": "09420012",
+    "nombre": "Lago Villarrica En Litoral Sur",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.29706441,
+    "lon": -72.09467826,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.14217793,
+     -39.21011781
+    ]
+   },
+   "properties": {
+    "id": "dga:09420014",
+    "red": "DGA",
+    "cod_bna": "09420014",
+    "nombre": "Lago Villarrica En Litoral Norte",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-12-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.21011781,
+    "lon": -72.14217793,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.25583915,
+     -39.26944665
+    ]
+   },
+   "properties": {
+    "id": "dga:09421004",
+    "red": "DGA",
+    "cod_bna": "09421004",
+    "nombre": "Apr Llaullau",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.26944665,
+    "lon": -72.25583915,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2711148,
+     -39.23777923
+    ]
+   },
+   "properties": {
+    "id": "dga:09421005",
+    "red": "DGA",
+    "cod_bna": "09421005",
+    "nombre": "Apr Chucauco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.23777923,
+    "lon": -72.2711148,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.28389037,
+     -39.26695168
+    ]
+   },
+   "properties": {
+    "id": "dga:09421006",
+    "red": "DGA",
+    "cod_bna": "09421006",
+    "nombre": "Apr Putue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.26695168,
+    "lon": -72.28389037,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.24472703,
+     -39.18916704
+    ]
+   },
+   "properties": {
+    "id": "dga:09422002",
+    "red": "DGA",
+    "cod_bna": "09422002",
+    "nombre": "Apr Vida Nueva",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2021-07-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.18916704,
+    "lon": -72.24472703,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

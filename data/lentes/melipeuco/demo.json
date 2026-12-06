@@ -1,0 +1,700 @@
+[
+ {
+  "pregunta": "Vivo en Melipeuco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Melipeuco tiene 6.796 habitantes (Censo 2024). En Melipeuco el SEIA registra 57 proyectos desde 1993: 32 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 26 instalaciones en Melipeuco: 470 fiscalizaciones y 7 procedimientos sancionatorios en 5 instalaciones. Abiertos hoy: Central De Pasada Carilafquen-Malalcahuello (D-097-2021, en curso); Mini Central Hidroelectrica El Canelo (F-037-2025, en curso); Piscicultura Estero Peuco (D-174-2023, con un programa de cumplimiento en ejecución); Salmones Bio Bio (Pisc. El Manzano) (F-038-2026, en curso). Terminados: 2 con un programa de cumplimiento cumplido, sin multa; 1 con sanción. Multas registradas en SNIFA: 118,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 14 hechos (3 gravísimos, 4 graves y 7 leves); 12 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Central De Pasada Carilafquen-Malalcahuello (D-097-2021, gravísimo, incumple las RCA 145/2008 y 77/2014): «Implementación deficiente de medidas de mitigación respecto a la reducción de cubierta vegetal, taludes pronunciados en sectores rocosos y acopio de sedimentos cercanos a obras de tubería».\n• Central De Pasada Carilafquen-Malalcahuello (D-077-2017, gravísimo, incumple la RCA 77/2014): «No dar aviso a la Superintendencia del Medio Ambiente de las al menos 11 roturas que ha sufrido la tubería de aducción Carilafquén desde noviembre de 2015 a la fecha de emisión de la presente resolución».\nLos otros 5 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CENTRAL DE PASADA CARILAFQUEN-MALALCAHUELLO",
+    "id_sma": "3898",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -38.8917427572743,
+    "lon": -71.5034575154255,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3898",
+    "multa_total_uta": 118.0,
+    "fiscalizaciones": 5,
+    "rca": [
+     {
+      "descripcion": "RCA 145-2008-IX",
+      "id_seia": "2664543",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2664543"
+     },
+     {
+      "descripcion": "RCA 77-2014-IX",
+      "id_seia": "8380589",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Central de Pasada Carilafquén-Malalcahuello",
+      "id_seia": "2664543",
+      "estado": "Aprobado",
+      "titular": "Empresa Eléctrica CAREN S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2664543&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Central de Pasada Carilafquén-Malalcahuello",
+      "id_seia": "8380589",
+      "estado": "Aprobado",
+      "titular": "Empresa Eléctrica CAREN S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8380589&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-055-2015",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "30-09-2015",
+      "pdc": "No",
+      "multa_uta": 118.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1275",
+      "titular": "EMPRESA ELECTRICA CAREN S.A.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No implementación de medidas adecuadas para la prevención de procesos erosivos, derrumbes, deslizamientos y otros fenómenos análogos, particularmente en la zona donde se ubica la tubería de presión, entre los vértices 7 y 12.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6133"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 111.0
+       },
+       {
+        "hecho": "Las compuertas de la bocatoma emplazada en el río Malalcahuello presentan como mecanismo para permitir el paso del caudal ecológico y de la fauna íctica una ranura rectangular con dimensiones de 80x8 cm. aproximadamente, en vez de orificios de 30 cm. de diámetro.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6133"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Ausencia de rotulación en contenedores de residuos peligrosos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6133"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 7.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-09-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010373"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-06-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800013315"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución que acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2016-08-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700014030"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-077-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "28-09-2017",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1619",
+      "titular": "EMPRESA ELECTRICA CAREN S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "No informar los resultados del segundo Informe de monitoreo de ruidos, a realizarse dentro de los seis primeros meses de la etapa de operación del proyecto, iniciada, según lo informado por la empresa, con fecha 16 de noviembre de 2016",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No dar aviso a la Superintendencia del Medio Ambiente de las al menos 11 roturas que ha sufrido la tubería de aducción Carilafquén desde noviembre de 2015 a la fecha de emisión de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Iniciar la operación del proyecto sin contar con los PAS Nº 101 y 106 del D.S. Nº 95/2001 que aprueba el RSEIA.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Falta de implementación de medidas para control de erosión y prevención de desprendimiento de material sólido removido, a lo largo de las tuberías de aducción del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Aumento del caudal de diseño de la tubería de aducción Malalcahuello de 2,3 a 3,1 m3s.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Sellado de uno de los orificios destinados a permitir el paso caudal ecológico, tanto en la bocatoma Malalcahuello como en la asociada al río Carilafquén.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-09-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100019223"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-07-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700063504"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°1283 interesado",
+       "tipo": "Otros",
+       "fecha": "2023-08-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200063694"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-097-2021",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "14-04-2021",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2555",
+      "titular": "EMPRESA ELECTRICA CAREN S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Implementación deficiente de medidas de mitigación respecto a la reducción de cubierta vegetal, taludes pronunciados en sectores rocosos y acopio de sedimentos cercanos a obras de tubería",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "145/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2664543"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "77/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8380589"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-04-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100043155"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos Descargos",
+       "tipo": "Otros",
+       "fecha": "2021-05-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200043863"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINI CENTRAL HIDROELECTRICA EL CANELO",
+    "id_sma": "7886",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -38.841522,
+    "lon": -71.756021,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7886",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 61-2011-IX",
+      "id_seia": "5250712",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5250712"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Mini Central Hidroeléctrica El Canelo",
+      "id_seia": "5250712",
+      "estado": "Aprobado",
+      "titular": "José Pedro Fuentes De la Sotta",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5250712&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-037-2025",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "29-09-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4273",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No cumplir con el porcentaje mínimo de 75% de sobrevivencia de las especies Raulí y Coihue, luego de dos años desde su plantación.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "61/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5250712"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-09-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100087058"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memorándum DSC 90/2026 Reasigna Fiscales Intructores Titular y Suplente",
+       "tipo": "Otros",
+       "fecha": "2026-03-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200092162"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA ESTERO PEUCO",
+    "id_sma": "2473",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -38.843083,
+    "lon": -71.669539,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2473",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 59,
+    "rca": [
+     {
+      "descripcion": "RCA 30-2005-IX",
+      "id_seia": "430926",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=430926"
+     },
+     {
+      "descripcion": "RCA 42-2003-IX",
+      "id_seia": "1100000",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1100000"
+     },
+     {
+      "descripcion": "RCA 0042-2003-IX",
+      "id_seia": "59441",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=59441"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "PROYECTO INSTALACIÓN PISCICULTURA ESTERO PEUCO",
+      "id_seia": "59441",
+      "estado": "Aprobado",
+      "titular": "Exportadora Los Fiordos Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=59441&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto Instalación Pisicucltura Estero Peuco",
+      "id_seia": "430926",
+      "estado": "Aprobado",
+      "titular": "Exportadora Los Fiordos Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=430926&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-174-2023",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "28-07-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3386",
+      "titular": "EXPORTADORA LOS FIORDOS LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Omisión de informar oportunamente e implementar las medidas necesarias para hacerse cargo de los impactos no previstos, en específico, la proliferación de microrganismos en sectores aguas abajo de la descarga del efluente de las Piscicultura Estero Peuco.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "30/2005",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=430926"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "42/2003",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1100000"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-07-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100062929"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación personal Res. Ex. 4 y Res. Ex. 5 titular",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2024-07-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000073418"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA MELIPEUCO - INVERMAR",
+    "id_sma": "11403",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -38.8424138888889,
+    "lon": -71.6846944444444,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11403",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 47-2012-IX",
+      "id_seia": "5023428",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5023428"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura Melipeuco",
+      "id_seia": "5023428",
+      "estado": "Aprobado",
+      "titular": "Inversiones La Cantera Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5023428&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-034-2015",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "11-11-2015",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1296",
+      "titular": "INVERMAR S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial, no informó en los autocontroles correspondientes a los meses de Enero, Febrero, Marzo, Abril, Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre y Diciembre del año 2013, y Enero, Febrero, Marzo, Abril, Mayo, Junio, Julio, Agosto y Septiembre del año 2014, con la frecuencia requerida en su programa de monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2015-11-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100010756"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1196 ejecución satisfactoria PdC Ivermar",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700031493"
+      },
+      "ultimo_documento": {
+       "nombre": "RESOL 1196 ejecución satisfactoria PdC Ivermar",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2019-08-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700031493"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SALMONES BIO BIO (PISC. EL MANZANO)",
+    "id_sma": "11510",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -38.842717,
+    "lon": -71.820303,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11510",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 40,
+    "rca": [
+     {
+      "descripcion": "RCA 60-2012-IX",
+      "id_seia": "6593565",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6593565"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura El Manzano",
+      "id_seia": "6593565",
+      "estado": "Aprobado",
+      "titular": "Sociedad Inversiones Hídricas El Caudal Limitada",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6593565&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-038-2026",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "09-10-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4679",
+      "titular": "SOCIEDAD INVERSIONES HIDRICAS EL CAUDAL LIMITADA",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "SUPERAR EL LÍMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\n\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo en junio, julio y septiembre de 2025, que se detallan en la Tabla N° 1 del Anexo I de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-10-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100099341"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Formulación de Cargos",
+       "tipo": "Notificación Formulación de Cargos",
+       "fecha": "2026-11-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063400100700"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Melipeuco. La más cercana es Villarrica, a 68.4 km. Promedio del último año con norma de referencia: MP2,5 21.87 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Villarrica.",
+  "estaciones": [
+   {
+    "nombre": "Villarrica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 68.4,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/906",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2024-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.87,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 32
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 795 derechos de agua concedidos en Melipeuco, por 31.019.364,2 l/s en total (superficial y corriente: 31.017.208,0 l/s, superficial: 1.790,3 l/s, subterránea: 365,9 l/s). Quienes más tienen: Rurik Manuel Caniullan Aguilera (14.873.622,9 l/s); Inversiones Y Rentas Spa (5.594.035,0 l/s); Tracura Energia S.A. (5.034.053,9 l/s). Por uso: energia hidroeléctrica 28.111.409,3 l/s; piscicultura 28.435,4 l/s; uso industrial 226,0 l/s.",
+  "agua": {
+   "derechos": 795,
+   "caudal_total_l_s": 31019364.24,
+   "por_tipo_l_s": {
+    "No Consuntivo": 31013462.02,
+    "Consuntivo": 5902.22
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 31017207.99,
+    "Superficial": 1790.35,
+    "Subterranea": 365.9
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 28111409.34,
+    "sin informar": 2878308.22,
+    "Piscicultura": 28435.43,
+    "Otros Usos": 722.26,
+    "Uso Industrial": 226.0,
+    "Riego": 215.3,
+    "Bebida/Uso Domestico/Saneamiento": 47.68
+   },
+   "titulares_l_s": [
+    {
+     "titular": "RURIK MANUEL CANIULLAN AGUILERA",
+     "caudal_l_s": 14873622.9
+    },
+    {
+     "titular": "INVERSIONES Y RENTAS SPA",
+     "caudal_l_s": 5594035.0
+    },
+    {
+     "titular": "TRACURA ENERGIA S.A.",
+     "caudal_l_s": 5034053.9
+    },
+    {
+     "titular": "MARGARITA ELIZABETH ATTON BOHN",
+     "caudal_l_s": 2267698.47
+    },
+    {
+     "titular": "DINELLY DEL CARMEN PEÑA ALMAZABAR",
+     "caudal_l_s": 1425639.1
+    },
+    {
+     "titular": "EMPRESA ELECTRICA ANTILLANCA S.A.",
+     "caudal_l_s": 1195892.28
+    },
+    {
+     "titular": "GONZALO GUAJARDO PIZARRO",
+     "caudal_l_s": 210161.2
+    },
+    {
+     "titular": "INVERSIONES Y ASESORIAS ANDESHIDRO S.A.",
+     "caudal_l_s": 102673.3
+    }
+   ],
+   "sin_caudal_convertible": 2,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

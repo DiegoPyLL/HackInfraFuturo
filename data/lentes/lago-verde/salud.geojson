@@ -1,0 +1,180 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Lago Verde",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "125104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68078,
+     -44.72603
+    ]
+   },
+   "properties": {
+    "codigo": "125104",
+    "nombre": "Hospital Dr. Jorge Ibar Bruce (Cisnes)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Rafael Sotomayor 869",
+    "comuna": "Cisnes",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200170",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.046529,
+     -45.579991
+    ]
+   },
+   "properties": {
+    "codigo": "200170",
+    "nombre": "SAPU Dr. Alejandro Gutiérrez",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Francisco Bilbao 1955",
+    "comuna": "Coihaique",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125442",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40613,
+     -43.97125
+    ]
+   },
+   "properties": {
+    "codigo": "125442",
+    "nombre": "Centro de Salud Familiar La Junta",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales, La Junta",
+    "comuna": "Cisnes",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125405",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.67117,
+     -44.6443
+    ]
+   },
+   "properties": {
+    "codigo": "125405",
+    "nombre": "Posta de Salud Rural La Tapera",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Villa La Tapera",
+    "comuna": "Lago Verde",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.8513,
+     -44.24014
+    ]
+   },
+   "properties": {
+    "codigo": "125404",
+    "nombre": "Posta de Salud Rural Lago Verde",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Lago Verde",
+    "comuna": "Lago Verde",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.21031,
+     -44.74812
+    ]
+   },
+   "properties": {
+    "codigo": "125406",
+    "nombre": "Posta de Salud Rural Villa Amengual",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Villa Amengual",
+    "comuna": "Lago Verde",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "125204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.684468,
+     -45.407546
+    ]
+   },
+   "properties": {
+    "codigo": "125204",
+    "nombre": "Clínica de Trabajador AChS",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Circunvalación",
+    "comuna": "Aisén",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "freirina",
+  "caja": [
+   -71.6249,
+   -29.1953,
+   -70.609,
+   -28.1278
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 14,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.63951805,
+     -28.1326566
+    ]
+   },
+   "properties": {
+    "id": "dga:03602000",
+    "red": "DGA",
+    "cod_bna": "03602000",
+    "nombre": "Pozo Estacion Algarrobal",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Quebrada Totoral",
+    "actualizado": "2022-07-01",
+    "lat": -28.1326566,
+    "lon": -70.63951805,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.69222318,
+     -28.64278195
+    ]
+   },
+   "properties": {
+    "id": "dga:03821000",
+    "red": "DGA",
+    "cod_bna": "03821000",
+    "nombre": "Apr Chanar Blanco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2021-09-29",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.64278195,
+    "lon": -70.69222318,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.72139032,
+     -28.58778153
+    ]
+   },
+   "properties": {
+    "id": "dga:03822000",
+    "red": "DGA",
+    "cod_bna": "03822000",
+    "nombre": "Apr Quebrada El Jilguero",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2021-09-21",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.58778153,
+    "lon": -70.72139032,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78185945,
+     -28.56862735
+    ]
+   },
+   "properties": {
+    "id": "dga:03823001",
+    "red": "DGA",
+    "cod_bna": "03823001",
+    "nombre": "Rio Huasco En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "1997-04-01",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.56862735,
+    "lon": -70.78185945,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74174541,
+     -28.58461583
+    ]
+   },
+   "properties": {
+    "id": "dga:03823009",
+    "red": "DGA",
+    "cod_bna": "03823009",
+    "nombre": "Pozo Agua Potable Vallenar",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.58461583,
+    "lon": -70.74174541,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76870268,
+     -28.57040581
+    ]
+   },
+   "properties": {
+    "id": "dga:03823012",
+    "red": "DGA",
+    "cod_bna": "03823012",
+    "nombre": "Aguas Arriba Puente Panamericana",
+    "medio": "cauce de agua superficial",
+    "comuna": "Vallenar",
+    "vigente": false,
+    "desde": "2018-06-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.57040581,
+    "lon": -70.76870268,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.80667442,
+     -28.55222724
+    ]
+   },
+   "properties": {
+    "id": "dga:03823013",
+    "red": "DGA",
+    "cod_bna": "03823013",
+    "nombre": "Pozo 5 (Agricola Perales)",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2021-09-21",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.55222724,
+    "lon": -70.80667442,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76723238,
+     -28.57111983
+    ]
+   },
+   "properties": {
+    "id": "dga:03823014",
+    "red": "DGA",
+    "cod_bna": "03823014",
+    "nombre": "Pozo Matta",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2021-09-21",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.57111983,
+    "lon": -70.76723238,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98538012,
+     -28.52043101
+    ]
+   },
+   "properties": {
+    "id": "dga:03825002",
+    "red": "DGA",
+    "cod_bna": "03825002",
+    "nombre": "Rio Huasco En Bodeguilla (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Freirina",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.52043101,
+    "lon": -70.98538012,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06871874,
+     -28.50376614
+    ]
+   },
+   "properties": {
+    "id": "dga:03825003",
+    "red": "DGA",
+    "cod_bna": "03825003",
+    "nombre": "Rio Huasco En Freirina (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Freirina",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.50376614,
+    "lon": -71.06871874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18036519,
+     -28.46849045
+    ]
+   },
+   "properties": {
+    "id": "dga:03826001",
+    "red": "DGA",
+    "cod_bna": "03826001",
+    "nombre": "Rio Huasco En Huasco Bajo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Huasco",
+    "vigente": true,
+    "desde": "1972-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.46849045,
+    "lon": -71.18036519,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15428134,
+     -28.48737667
+    ]
+   },
+   "properties": {
+    "id": "dga:03826011",
+    "red": "DGA",
+    "cod_bna": "03826011",
+    "nombre": "Planta Huasco Alto C2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Huasco",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.48737667,
+    "lon": -71.15428134,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17750363,
+     -28.46388942
+    ]
+   },
+   "properties": {
+    "id": "dga:03826012",
+    "red": "DGA",
+    "cod_bna": "03826012",
+    "nombre": "Pozo 2 Cmp",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Huasco",
+    "vigente": true,
+    "desde": "2021-09-21",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.46388942,
+    "lon": -71.17750363,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92454843,
+     -28.96991264
+    ]
+   },
+   "properties": {
+    "id": "dga:03940008",
+    "red": "DGA",
+    "cod_bna": "03940008",
+    "nombre": "Pozo Domeyko",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Vallenar",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Q. Chañaral",
+    "actualizado": "2022-07-01",
+    "lat": -28.96991264,
+    "lon": -70.92454843,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

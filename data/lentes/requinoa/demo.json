@@ -1,0 +1,875 @@
+[
+ {
+  "pregunta": "Vivo en Requínoa. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Requínoa tiene 29.508 habitantes (Censo 2024). En Requínoa el SEIA registra 285 proyectos desde 1993: 144 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 11. Lo que viene (en calificación): Mejoramiento y Ampliación  Ruta 5 Sur entre el Acceso Sur al By Pass Rancagua y Paso Superior Los Lingues (Autopistas del Maipo, DIA, US$ 399 millones).",
+  "en_calificacion": [
+   {
+    "id": "2168128536",
+    "nombre": "Mejoramiento y Ampliación  Ruta 5 Sur entre el Acceso Sur al By Pass Rancagua y Paso Superior Los Lingues",
+    "titular": "Autopistas del Maipo",
+    "presentacion": "DIA",
+    "inversion_mmusd": 398.5402,
+    "fecha_presentacion": "20/04/2026",
+    "tipologia_descripcion": "Autopistas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168128536&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 11,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 50 instalaciones en Requínoa: 323 fiscalizaciones y 7 procedimientos sancionatorios en 6 instalaciones. Abiertos hoy: Del Monte Fresh Produce (Requinoa) (F-093-2022, con un programa de cumplimiento en ejecución); Minera Valle Central (D-071-2020, con un programa de cumplimiento en ejecución); Unifrutti - Requinoa (F-039-2024, con un programa de cumplimiento en ejecución). Terminados: 2 con sanción; 2 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 16,3 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 18 hechos (4 graves y 14 leves); 7 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Minera Valle Central (D-071-2020, grave, incumple la RCA 83/2006): «No garantizar mediante la entrega de los informes del Programa Operacional Trimestral Nº ID SSA 6531, 10535, 12556, 18926, 23058, 23569, 27646, 29480, 32092, 34244, 40223, 42666, 45110, 48046, 51105, 53849, 56699, 59768, 62492, 66223, 68781, 72034, 75446, 78619, 83990, 84539, 87975, 91622, 94503, que el transporte de…».\n• Viñedos Corpora (F-045-2021, grave, incumple la RCA 283/2014): «Superación de niveles de tolerancia de contaminantes de acuerdo al Programa de Autocontrol, según se detalla en la Tabla N° 1, Tabla N° 2, Tabla N° 3 y Tabla N° 4 del Anexo de esta resolución».\nLos otros 5 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "DAVID DEL CURTO S.A. (REQUINOA)",
+    "id_sma": "11343",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.291525,
+    "lon": -70.822052,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11343",
+    "multa_total_uta": 8.6,
+    "fiscalizaciones": 58,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-007-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "05-02-2016",
+      "pdc": "No",
+      "multa_uta": 8.6,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1350",
+      "titular": "DAVID DEL CURTO SPA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no informó los remuestreos del período de control de los meses de Marzo, Noviembre del año 2013 y Enero, Febrero, Marzo, Abril y Mayo del año 2014, tal como se indica en la Tabla N° 2 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 7.3
+       },
+       {
+        "hecho": "Superación en los niveles máximos permitidos de ciertos contaminantes establecidos en la norma de emisión antes citada, durante el período controlado durante el mes de Enero, Abril y Mayo del año 2014; tal como se presenta en la Tabla 3 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.3
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-02-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012106"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2016-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800014866"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución que acredita pago",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2017-11-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700020130"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-087-2022",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "05-12-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3133",
+      "titular": "DAVID DEL CURTO SPA.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo correspondiente al mes de enero de 2020; según se detalla en la Tabla N° 1.1 del Anexo N°1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR TODOS LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó en los reportes de autocontrol de su Programa de Monitoreo (Res. EX. SISS N°2172/2006), durante el mes de abril de 2020, los parámetros señalados en la Tabla N° 1.2 del Anexo Nº 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LOS REMUESTREOS SEGÚN LO ESTABLECIDO EN SU PROGRAMA DE MONITOREO Y/O LA NORMA DE EMISIÓN:\nEl establecimiento industrial no reportó información asociada a los remuestreos del parámetro pH incluido en la Tabla N° 1.3 del Anexo N°1 de la presente resolución, durante los meses de diciembre de 2020 y enero de 2021.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2 del D.S. N° 90/2000 en relación con su Programa de Monitoreo (Res. EX. SISS N°2172/2006) para los parámetros DBO5, Poder Espumógeno, Sólidos Suspendidos Totales y pH en mayo de 2020 y DBO5 con Sólidos Suspendidos Totales, en febrero de 2021, de acuerdo a la Tabla N° 1.4 del Anexo N°1 de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo mensual asociado al D.S. 90/2000 (Res. EX. SISS N°2172/2006), en los meses de julio de 2020 y junio de 2021; según se detalla en la Tabla N° 1.4 del Anexo N°1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-12-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100056241"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. Tiene por ejecutado programa de cumplimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2025-06-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700083698"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación RES 1119 2025 SMA a Titular",
+       "tipo": "Otros",
+       "fecha": "2025-06-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200083721"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PANADERÍA REQUÍNOA",
+    "id_sma": "17736",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -34.2817462,
+    "lon": -70.8165216,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/17736",
+    "multa_total_uta": 7.7,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-011-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "28-01-2021",
+      "pdc": "No",
+      "multa_uta": 7.7,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2442",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "No haber realizado la medición de sus emisiones de MP, mediante una medición anual discreta para su horno tipo chileno operativo al momento de la inspección que utiliza leña como combustible.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "15/2013",
+          "link": "http://bcn.cl/1ewvl"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 7.7
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-01-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041648"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N°2550 SMA 2021",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-12-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800049047"
+      },
+      "ultimo_documento": {
+       "nombre": "Resolución Acredita Pago de Multa Total",
+       "tipo": "Resolución Acredita Pago de Multa Total",
+       "fecha": "2024-01-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061700067908"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "DEL MONTE FRESH PRODUCE (REQUINOA)",
+    "id_sma": "11344",
+    "categoria": "",
+    "subcategoria": "",
+    "lat": -34.30504,
+    "lon": -70.825148,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11344",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 50,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-093-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "13-12-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3141",
+      "titular": "DEL MONTE FRESH PRODUCE (CHILE) S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su programa de monitoreo correspondiente a los meses de noviembre y diciembre del año 2019; enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre y diciembre del año 2020; y, enero, febrero, marzo, abril, mayo, junio, julio, septiembre, octubre, noviembre y diciembre del año 2021 según se detalla en la Tabla N° 1.1 del Anexo N° 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-12-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100056391"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res Ex. N°2 Aprueba PdC",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2023-07-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000068502"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINERA VALLE CENTRAL",
+    "id_sma": "2067",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -34.24296,
+    "lon": -70.68491139999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2067",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 000021-2003-VI",
+      "id_seia": "29173",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=29173"
+     },
+     {
+      "descripcion": "RCA 83-2006-VI",
+      "id_seia": "1117420",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1117420"
+     },
+     {
+      "descripcion": "RCA 124-2002-VI",
+      "id_seia": "5691",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5691"
+     },
+     {
+      "descripcion": "RCA 151-2004-VI",
+      "id_seia": "470252",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=470252"
+     },
+     {
+      "descripcion": "RCA 128-2008-VI",
+      "id_seia": "2604182",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2604182"
+     },
+     {
+      "descripcion": "RCA 197-2011-VI",
+      "id_seia": "5740921",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5740921"
+     },
+     {
+      "descripcion": "RCA 132-2014-VI",
+      "id_seia": "7681508",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7681508"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Modificación en el consumo de reactivos",
+      "id_seia": "5691",
+      "estado": "Aprobado",
+      "titular": "Minera Valle Central S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5691&modo=ficha"
+     },
+     {
+      "nombre": "Procesamiento de Relaves Tranque Colihues",
+      "id_seia": "29173",
+      "estado": "Aprobado",
+      "titular": "Minera Valle Central S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=29173&modo=ficha"
+     },
+     {
+      "nombre": "RECUPERACIÓN DE MOLIBDENO DESDE CONCENTRADOS COLECTIVOS MVC",
+      "id_seia": "470252",
+      "estado": "Aprobado",
+      "titular": "Minera Valle Central S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=470252&modo=ficha"
+     },
+     {
+      "nombre": "PROYECTO CAPACIDAD DE RECUPERACIÓN DE AGUAS DE LOS RELAVES DE MVC",
+      "id_seia": "1117420",
+      "estado": "Aprobado",
+      "titular": "Minera Valle Central S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1117420&modo=ficha"
+     },
+     {
+      "nombre": "Central Eléctrica Colihues",
+      "id_seia": "2604182",
+      "estado": "Aprobado",
+      "titular": "Colihues Energía S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2604182&modo=ficha"
+     },
+     {
+      "nombre": "Aumento en la Capacidad de Tratamiento de los Relaves Finos del Embalse Colihues",
+      "id_seia": "5740921",
+      "estado": "Aprobado",
+      "titular": "Minera Valle Central S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5740921&modo=ficha"
+     },
+     {
+      "nombre": "AUMENTO DE CAPACIDAD DE BENEFICIO",
+      "id_seia": "7681508",
+      "estado": "Aprobado",
+      "titular": "Minera Valle Central S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7681508&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-071-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "03-06-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2230",
+      "titular": "MINERA VALLE CENTRAL S.A",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No incluir las variables de porcentaje de humedad y porcentaje de materia orgánica del sustrato en los informes de seguimiento ambiental (censos) comprometidos por el Titular respecto de la especie en peligro de extinción “avellanita bustillosii”, en los informes SSA Nº 68088, 83522 y 93831, relativos a los años 2017, 2018 y 2019, respectivamente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "132/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7681508"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No garantizar mediante la entrega de los informes del Programa Operacional Trimestral Nº ID SSA 6531, 10535, 12556, 18926, 23058, 23569, 27646, 29480, 32092, 34244, 40223, 42666, 45110, 48046, 51105, 53849, 56699, 59768, 62492, 66223, 68781, 72034, 75446, 78619, 83990, 84539, 87975, 91622, 94503, que el transporte de relaves, más el aporte de pluviosidad de la zona, no supere la capacidad máxima autorizada por la Dirección General de Aguas para la canaleta de relaves de CODELCO – División El Teniente dirigida al Embalse Carén.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "83/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1117420"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No realizar aplicación anual de polímeros o supresores de polvo en superficie del tranque Cauquenes en la parte que no es humectada con motivo del proceso de extracción.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "132/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7681508"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-06-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100036039"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Titular Res. Ex. N8",
+       "tipo": "Otros",
+       "fecha": "2021-04-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200043394"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "UNIFRUTTI - REQUINOA",
+    "id_sma": "2",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -34.259374,
+    "lon": -70.802872,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 56,
+    "rca": [
+     {
+      "descripcion": "RCA 255-2006-VI",
+      "id_seia": "1475476",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1475476"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de Tratamiento de RILes y Aguas servidas. Unifrutti Traders Ltda. Planta Requinoa",
+      "id_seia": "1475476",
+      "estado": "Aprobado",
+      "titular": "Exportadora Unifrutti Traders SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1475476&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-039-2024",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "26-09-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3822",
+      "titular": "EXPORTADORA UNIFRUTTI TRADERS SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo 2510/2011, en los períodos noviembre a diciembre del 2021 y enero a mayo del 2022, conforme se detalla en la Tabla N° 1.1 del Anexo I de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-09-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100074979"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificacion Res Ex N°4 F 039 2024",
+       "tipo": "Otros",
+       "fecha": "2025-12-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200089473"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "VIÑEDOS CORPORA",
+    "id_sma": "2139",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Vinificación / producción de alcohol",
+    "lat": -34.327982500000005,
+    "lon": -70.79615999999999,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2139",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 5,
+    "rca": [
+     {
+      "descripcion": "RCA 138-2002-VI",
+      "id_seia": "17210",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=17210"
+     },
+     {
+      "descripcion": "RCA 260-2007-VI",
+      "id_seia": "2079184",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2079184"
+     },
+     {
+      "descripcion": "RCA 283-2014-VI",
+      "id_seia": "2129523034",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129523034"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Planta de Tratamiento de Residuos Industriales Líquidos Viñedos y Bodegas Corpora",
+      "id_seia": "17210",
+      "estado": "Aprobado",
+      "titular": "Jorge  Gonzalo Torregon Linares",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=17210&modo=ficha"
+     },
+     {
+      "nombre": "MODIFICACIÓN DE LA PLANTA DE TRATAMIENTO DE RILES",
+      "id_seia": "2079184",
+      "estado": "Aprobado",
+      "titular": "VIÑA SANTA CAROLINA S.A. ",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2079184&modo=ficha"
+     },
+     {
+      "nombre": "Modificación al Sistema de Tratamiento de Riles Bodega Totihue",
+      "id_seia": "2129523034",
+      "estado": "Aprobado",
+      "titular": "Viña Santa Carolina S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129523034&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-045-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "14-04-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2554",
+      "titular": "VIÑA SANTA CAROLINA S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Superación de niveles de tolerancia de contaminantes de acuerdo al Programa de Autocontrol, según se detalla en la Tabla N° 1, Tabla N° 2, Tabla N° 3 y Tabla N° 4 del Anexo de esta resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129523034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Implementación deficiente del Programa de Autocontrol, manifestándose en:\n(i) los autocontroles de monitoreo de RIL correspondientes al período marzo 2018 a mayo 2020 no incluyen la medición de los parámetros Nitrógeno Total, Sólidos Biodegradables y Detergentes.\n(ii) monitoreo de suelo del año 2018 y 2019 no fueron realizados antes de la temporada alta y no incluye la medición de los parámetros Capacidad de Campo y Punto de Marchitez.\n(iii) falta de entrega de Plan de Seguimiento de Programa de Aplicación de Riles, de acuerdo a lo dispuesto por el Servicio Agrícola Ganadero.\n(iv) el autocontrol de lodos correspondiente a mayo 2018, sólo mide el parámetro sólidos volátiles realizado al inicio del tratamiento (antes de la aireación) y no incluye un muestreo al final del tratamiento (después de la adición de cal) y no incluye medición de parámetros humedad y pH.\n\n(v) El autocontrol de lodos de noviembre de 2018 no identifica dónde se tomó la muestra (lodo con o sin tratamiento) y la medición del parámetro sólidos volátiles se presenta en % y no en mg/kg como corresponde.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129523034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Mal manejo de los residuos sólidos generados, constatándose lo siguiente:\n(i) El lodo es retirado cada 6 meses, excediendo el tiempo de almacenamiento.\n(ii) Acopio de lodos se realiza en 6 bins a un costado de la planta de tratamiento de residuos industriales líquidos, sin ser tapados y no impidiendo la generación de olores molestos y proliferación de vectores.\n(iii) La superficie del suelo donde se disponen los bins de acopio de lodos es de maicillo, no cumpliendo con las condiciones necesarias para evitar infiltraciones de líquidos hacia aguas subterráneas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129523034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No se han reportado los informes de seguimiento en el Sistema Electrónico de Seguimiento Ambiental, respecto de:\n(i) Autocontroles de Riles correspondientes al período de mayo 2019 y junio 2020 a enero 2021.\n(ii) Autocontroles de calidad de las aguas subterráneas, correspondientes al año 2020.\n(iii) Autocontroles de lodos, correspondientes al año 2019 y 2020.\n(iv) Autocontroles de suelo, correspondientes al año 2020 y 2021.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "283/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129523034"
+         },
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         },
+         {
+          "sigla": "RSMA",
+          "numero": "894/2019",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2019/RESOL%20EXENTA%20N%20894%20SMA.PDF"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular, a la fecha, no ha actualizado la información asociada a la RCA N° 283/2014 en el Registro Público de Resoluciones de Calificación Ambiental del Sistema Nacional de Información de Fiscalización Ambiental",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-04-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100043153"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-01-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700091069"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 266/2026",
+       "tipo": "Otros",
+       "fecha": "2026-02-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200091191"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "2 estaciones de SINCA en Requínoa; hoy se mide nada. Se dejaron de medir: CO, MP10, NO₂, O₃, SO₂: no hay datos públicos actuales para compararlos con la norma. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Totihue",
+    "propietario": "Saint Gobain Envases S.A",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 5.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/47",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2008-10-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 6.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2008-10-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 12.05,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2008-10-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.51,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2006-07-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 36.83,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2006-07-01",
+      "hasta": "2009-06-30",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 55.21,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "MVC",
+    "propietario": "Minera Valle Central",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 8.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/152",
+    "parametros": []
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 151 derechos de agua concedidos en Requínoa, por 118.929,3 l/s en total (superficial y corriente: 116.542,2 l/s, subterránea: 2.387,1 l/s). Quienes más tienen: Hidroelectrica Cachapoal S.A. (102.225,0 l/s); Exploraciones, Inversiones Y Asesorias Huturi S.A. (6.002,5 l/s); Violeta Catalina Moraga Perez Y Otros (3.000,0 l/s). Por uso: energia hidroeléctrica 2.916,7 l/s; uso minero 1.974,2 l/s; riego 1.712,1 l/s.",
+  "agua": {
+   "derechos": 151,
+   "caudal_total_l_s": 118929.31,
+   "por_tipo_l_s": {
+    "No Consuntivo": 114029.2,
+    "Consuntivo": 4900.11
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 116542.22,
+    "Subterranea": 2387.09
+   },
+   "por_uso_l_s": {
+    "sin informar": 111617.0,
+    "Energia Hidroeléctrica": 2916.7,
+    "Uso Minero": 1974.15,
+    "Riego": 1712.13,
+    "Bebida/Uso Domestico/Saneamiento": 678.02,
+    "Otros Usos": 20.31,
+    "Uso Industrial": 11.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "HIDROELECTRICA CACHAPOAL S.A.",
+     "caudal_l_s": 102225.0
+    },
+    {
+     "titular": "EXPLORACIONES, INVERSIONES Y ASESORIAS HUTURI S.A.",
+     "caudal_l_s": 6002.5
+    },
+    {
+     "titular": "VIOLETA CATALINA MORAGA PEREZ Y OTROS",
+     "caudal_l_s": 3000.0
+    },
+    {
+     "titular": "DPZ CONSULTORES LTDA.",
+     "caudal_l_s": 2163.4
+    },
+    {
+     "titular": "CODELCO CHILE DIVISION EL TENIENTE",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "CORPORACION  NACIONAL DEL COBRE DE CHILE, DIVISION  EL TENIENTE",
+     "caudal_l_s": 974.15
+    },
+    {
+     "titular": "DIOMEDES SEGUNDO FIGUEROA MARTINEZ",
+     "caudal_l_s": 633.3
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 424.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

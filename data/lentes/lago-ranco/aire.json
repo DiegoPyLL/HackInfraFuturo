@@ -1,0 +1,148 @@
+{
+ "comuna": "Lago Ranco",
+ "region_sinca": "XIV",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "CESFAM Lago Ranco",
+   "en_comuna": true,
+   "key": "E06",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "CENMA, Centro Nacional del Medio Ambiente",
+   "lat_utm": -40.321518,
+   "lon_utm": -72.471943,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/115",
+   "parametros": [
+    {
+     "codigo": "0001",
+     "parametro": "SO₂",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 104/2018 MMA",
+      "diaria": 150,
+      "anual": 60
+     },
+     "primer_dato": "2011-06-17",
+     "ultimo_dato": "2011-08-17",
+     "registros": {
+      "preliminar": 58
+     },
+     "por_anio": {
+      "2011": {
+       "dias": 58,
+       "promedio": 1.86,
+       "max_diario": 4.26,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0003",
+     "parametro": "NO₂",
+     "unidad": "ppbv",
+     "norma": {
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "anual": 53
+     },
+     "primer_dato": "2011-06-17",
+     "ultimo_dato": "2011-08-17",
+     "registros": {
+      "preliminar": 58
+     },
+     "por_anio": {
+      "2011": {
+       "dias": 58,
+       "promedio": 3.29,
+       "max_diario": 18.21,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "0004",
+     "parametro": "CO",
+     "unidad": "ppmv",
+     "norma": {
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "nota": "normas de 1 y 8 horas: no se evalúan con datos diarios"
+     },
+     "primer_dato": "2011-06-17",
+     "ultimo_dato": "2011-08-17",
+     "registros": {
+      "preliminar": 53
+     },
+     "por_anio": {
+      "2011": {
+       "dias": 53,
+       "promedio": 0.21,
+       "max_diario": 0.63
+      }
+     }
+    },
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2011-06-17",
+     "ultimo_dato": "2011-08-17",
+     "registros": {
+      "preliminar": 62
+     },
+     "por_anio": {
+      "2011": {
+       "dias": 62,
+       "promedio": 46.04,
+       "max_diario": 355.65,
+       "dias_sobre_norma_diaria": 6,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2011-06-17",
+     "ultimo_dato": "2011-08-17",
+     "registros": {
+      "preliminar": 62
+     },
+     "por_anio": {
+      "2011": {
+       "dias": 62,
+       "promedio": 15.31,
+       "max_diario": 56.89,
+       "dias_sobre_norma_diaria": 1,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": false,
+   "lat": -40.321518,
+   "lon": -72.471943,
+   "certeza": "✔",
+   "distancia_km": 1.0
+  }
+ ],
+ "estaciones_en_comuna": 1,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": [
+  "CO",
+  "MP10",
+  "MP2,5",
+  "NO₂",
+  "SO₂"
+ ]
+}

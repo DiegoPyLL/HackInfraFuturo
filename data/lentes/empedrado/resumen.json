@@ -1,0 +1,236 @@
+{
+ "lente": "empedrado",
+ "comuna": "Empedrado",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 34,
+  "por_estado": {
+   "Aprobado": 12,
+   "Desistido": 9,
+   "No Admitido a Tramitación": 9,
+   "Rechazado": 4
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 4,
+  "ubicados_≈": 30
+ },
+ "sma": {
+  "unidades": 4,
+  "sancionatorios": 0,
+  "fiscalizaciones": 2,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -35.58851887,
+  -72.28155163
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Cauquenes Sivica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 41.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/714",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.04,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.82,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 15
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 3990,
+  "hombres": 2046,
+  "mujeres": 1944,
+  "viviendas": 1892,
+  "viviendas_desocupadas": 407,
+  "hogares": 1463,
+  "personas_por_hogar": 2.7,
+  "mayores_de_65": 634,
+  "pct_mayores_de_65": 15.9
+ },
+ "relaves": {
+  "en_comuna": 2,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {
+   "ACTIVO": 2
+  },
+  "depositos": [
+   {
+    "instalacion": "DEPOSITO DE LODOS ANTIGUO",
+    "empresa": "MIGRIN S.A.",
+    "tipo_deposito": "EMBALSE",
+    "estado": "ACTIVO",
+    "comuna": "Empedrado",
+    "en_comuna": true,
+    "tonelaje_autorizado_t": 430125
+   },
+   {
+    "instalacion": "DEPOSITO DE LODOS NUEVO",
+    "empresa": "MIGRIN S.A.",
+    "tipo_deposito": "EMBALSE",
+    "estado": "ACTIVO",
+    "comuna": "Empedrado",
+    "en_comuna": true,
+    "tonelaje_autorizado_t": 64896
+   }
+  ]
+ },
+ "agua": {
+  "derechos": 71,
+  "caudal_total_l_s": 704.18,
+  "por_tipo_l_s": {
+   "Consuntivo": 626.49,
+   "No Consuntivo": 77.69
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 600.38,
+   "Subterranea": 103.81
+  },
+  "por_uso_l_s": {
+   "Riego": 385.51,
+   "sin informar": 195.35,
+   "Otros Usos": 79.04,
+   "Bebida/Uso Domestico/Saneamiento": 44.27
+  },
+  "titulares_l_s": [
+   {
+    "titular": "SUC.LETELIER Y SILVA LTDA.",
+    "caudal_l_s": 200.0
+   },
+   {
+    "titular": "ANA LUISA VASQUEZ GARRIDO",
+    "caudal_l_s": 94.49
+   },
+   {
+    "titular": "FORESTAL ARAUCO S.A.",
+    "caudal_l_s": 88.72
+   },
+   {
+    "titular": "DIRECCION DE OBRAS HIDRAULICAS",
+    "caudal_l_s": 77.69
+   },
+   {
+    "titular": "FORESTAL Y AGRICOLA YUKON LIMITADA",
+    "caudal_l_s": 45.4
+   },
+   {
+    "titular": "DIRECCION DE OBRAS HIDRAULICAS, REGION DEL MAULE",
+    "caudal_l_s": 34.07
+   },
+   {
+    "titular": "SOCIEDAD VINICOLA MIGUEL TORRES S.A.",
+    "caudal_l_s": 33.5
+   },
+   {
+    "titular": "SOCIEDAD AGRICOLA Y FORESTAL LOS COIGUES LIMITADA",
+    "caudal_l_s": 30.0
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 292,
+  "totales": 304,
+  "residenciales_hace_un_ano": 245,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 36.2,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 24.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "ADSL (cobre)",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 21.1,
+    "tecnologias": [
+     "Fibra óptica",
+     "Cable (HFC)",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 5.6,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Intersur Ltda.",
+    "pct_region": 3.0,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ }
+}

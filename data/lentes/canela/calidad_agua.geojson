@@ -1,0 +1,335 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "canela",
+  "caja": [
+   -71.6872,
+   -31.66,
+   -71.1916,
+   -31.1411
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 10,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.53793224,
+     -31.58131717
+    ]
+   },
+   "properties": {
+    "id": "dga:04630000",
+    "red": "DGA",
+    "cod_bna": "04630000",
+    "nombre": "Apr Huentelauquen Norte",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Costeras entre Quebrada Totoral y Rio Choapa",
+    "actualizado": "2022-07-01",
+    "lat": -31.58131717,
+    "lon": -71.53793224,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33167847,
+     -31.6519535
+    ]
+   },
+   "properties": {
+    "id": "dga:04730002",
+    "red": "DGA",
+    "cod_bna": "04730002",
+    "nombre": "Rio Choapa En Dogna Juana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Illapel",
+    "vigente": false,
+    "desde": "1974-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.6519535,
+    "lon": -71.33167847,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46885531,
+     -31.58610726
+    ]
+   },
+   "properties": {
+    "id": "dga:04730003",
+    "red": "DGA",
+    "cod_bna": "04730003",
+    "nombre": "Rio Choapa En La Canela (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Canela",
+    "vigente": false,
+    "desde": "1969-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.58610726,
+    "lon": -71.46885531,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43796545,
+     -31.58814367
+    ]
+   },
+   "properties": {
+    "id": "dga:04730006",
+    "red": "DGA",
+    "cod_bna": "04730006",
+    "nombre": "Apr Mincha Norte",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "2016-09-28",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.58814367,
+    "lon": -71.43796545,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4348595,
+     -31.60077498
+    ]
+   },
+   "properties": {
+    "id": "dga:04730007",
+    "red": "DGA",
+    "cod_bna": "04730007",
+    "nombre": "Apr Mincha Sur",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.60077498,
+    "lon": -71.4348595,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36342304,
+     -31.62690119
+    ]
+   },
+   "properties": {
+    "id": "dga:04730008",
+    "red": "DGA",
+    "cod_bna": "04730008",
+    "nombre": "Apr Tunga Norte",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-28",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.62690119,
+    "lon": -71.36342304,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3518872,
+     -31.64430429
+    ]
+   },
+   "properties": {
+    "id": "dga:04730009",
+    "red": "DGA",
+    "cod_bna": "04730009",
+    "nombre": "Apr Tunga Sur",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Illapel",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.64430429,
+    "lon": -71.3518872,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26029341,
+     -31.36315044
+    ]
+   },
+   "properties": {
+    "id": "dga:04732002",
+    "red": "DGA",
+    "cod_bna": "04732002",
+    "nombre": "Apr Los Pozos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "2016-09-26",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.36315044,
+    "lon": -71.26029341,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.41810462,
+     -31.46885964
+    ]
+   },
+   "properties": {
+    "id": "dga:04734000",
+    "red": "DGA",
+    "cod_bna": "04734000",
+    "nombre": "Apr Caraquidaño",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "2016-09-26",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.46885964,
+    "lon": -71.41810462,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.53418477,
+     -31.59114948
+    ]
+   },
+   "properties": {
+    "id": "dga:04735001",
+    "red": "DGA",
+    "cod_bna": "04735001",
+    "nombre": "Rio Choapa En Huentelauquen (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Canela",
+    "vigente": true,
+    "desde": "1997-02-01",
+    "hasta": "",
+    "subcuenca": "Rio Choapa Bajo (entre Rio Illapel y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -31.59114948,
+    "lon": -71.53418477,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

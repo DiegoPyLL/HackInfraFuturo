@@ -1,0 +1,155 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "huasco",
+  "caja": [
+   -71.3774,
+   -28.6684,
+   -71.065,
+   -28.3568
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 4,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.06871874,
+     -28.50376614
+    ]
+   },
+   "properties": {
+    "id": "dga:03825003",
+    "red": "DGA",
+    "cod_bna": "03825003",
+    "nombre": "Rio Huasco En Freirina (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Freirina",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2021-02-19",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.50376614,
+    "lon": -71.06871874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18036519,
+     -28.46849045
+    ]
+   },
+   "properties": {
+    "id": "dga:03826001",
+    "red": "DGA",
+    "cod_bna": "03826001",
+    "nombre": "Rio Huasco En Huasco Bajo",
+    "medio": "cauce de agua superficial",
+    "comuna": "Huasco",
+    "vigente": true,
+    "desde": "1972-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.46849045,
+    "lon": -71.18036519,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15428134,
+     -28.48737667
+    ]
+   },
+   "properties": {
+    "id": "dga:03826011",
+    "red": "DGA",
+    "cod_bna": "03826011",
+    "nombre": "Planta Huasco Alto C2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Huasco",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.48737667,
+    "lon": -71.15428134,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17750363,
+     -28.46388942
+    ]
+   },
+   "properties": {
+    "id": "dga:03826012",
+    "red": "DGA",
+    "cod_bna": "03826012",
+    "nombre": "Pozo 2 Cmp",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Huasco",
+    "vigente": true,
+    "desde": "2021-09-21",
+    "hasta": "",
+    "subcuenca": "Rio Huasco",
+    "actualizado": "2022-07-01",
+    "lat": -28.46388942,
+    "lon": -71.17750363,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

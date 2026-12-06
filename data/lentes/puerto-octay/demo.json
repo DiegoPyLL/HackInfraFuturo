@@ -1,0 +1,883 @@
+[
+ {
+  "pregunta": "Vivo en Puerto Octay. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Puerto Octay tiene 8.865 habitantes (Censo 2024). En Puerto Octay el SEIA registra 66 proyectos desde 1993: 39 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 4.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 32 instalaciones en Puerto Octay: 311 fiscalizaciones y 7 procedimientos sancionatorios en 5 instalaciones. Abiertos hoy: Riles Lacteos Puerto Octay (F-057-2017, en curso, F-088-2020, con un programa de cumplimiento en ejecución); Piscicultura El Copihue (D-131-2021, con un programa de cumplimiento en ejecución). Terminados: 3 con un programa de cumplimiento cumplido, sin multa; 1 con sanción. Multas registradas en SNIFA: 458,9 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 26 hechos (6 graves y 20 leves); 10 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Riles Lacteos Puerto Octay (F-057-2017, grave, incumple la RCA 355/2009): «Rebalse de residuos industriales líquidos sin tratamiento desde estanque ecualizador de Riles del sector sur de la planta de tratamiento, y escurrimiento de los mismos a través del suelo hacia las aguas del Lago Llanquihue».\n• Piscicultura El Copihue (D-131-2021, grave, incumple las RCA 353/2011 y 769/2012): «Construcción y operación de nuevas obras para la captación y bombeo de aguas desde el río Rahue, sin las medidas de protección ambiental establecidas en el proyecto de captación de aguas aprobado en RCA N° 769/2012».\nLos otros 5 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: F-057-2017 (RESOL 1057 SMA 2018, 24-08-2018).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "RILES LACTEOS PUERTO OCTAY",
+    "id_sma": "9449",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Elaboración de productos lácteos",
+    "lat": -40.97242,
+    "lon": -72.88029,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/9449",
+    "multa_total_uta": 449.5,
+    "fiscalizaciones": 63,
+    "rca": [
+     {
+      "descripcion": "",
+      "id_seia": "1659134",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1659134"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Sistema de tratamiento de residuos industriales líquidos, Planta de Lácteos Puerto Octay, X Región",
+      "id_seia": "1659134",
+      "estado": "Aprobado",
+      "titular": "Rentas e Inversiones Harwardt y Cía. Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1659134&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-057-2017",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "27-11-2017",
+      "pdc": "No",
+      "multa_uta": 449.5,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1640",
+      "titular": "RENTAS E INVERSIONES HARWARDT Y CIA LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Rebalse de residuos industriales líquidos sin tratamiento desde estanque ecualizador de Riles del sector sur de la planta de tratamiento, y escurrimiento de los mismos a través del suelo hacia las aguas del Lago Llanquihue.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "355/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1659134"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Disposición final del efluente generado por la planta de tratamiento de Riles en lagunas de infiltración ubicadas en el sector La Gruta, comuna de Puerto Octay.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "1518/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2013/RESOL%20EXENTA%20N%201518%20SMA.PDF"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No entregar la información requerida mediante la R.E. N° 1518/2013 de la SMA, modificada por la R.E. N° 300/2014.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó los autocontroles correspondientes al mes de diciembre del año 2014, marzo y diciembre del año 2015; enero y mayo de 2016 y febrero, abril, julio, agosto y septiembre de 2017, tal como se expresa en la Tabla N° 2 de la presente Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó con la frecuencia exigida en su programa de monitoreo, en los informes de autocontrol señalados en la Tabla N°3 de la presente Formulación de Cargos, consignándose además, que el mes de noviembre del año 2014, 2015 y 2016 no monitoreó los parámetros correspondientes al control normativo anual de la Tabla N°1 del D.S. N° 46/02, no incluidos en su programa de monitoreo, de acuerdo al numeral 3.5 de la Resolución Exenta SISS N° 2443/2010",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación de caudal, durante noviembre del año 2014, tal como se presenta en la Tabla N°4 de la presente Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación de los niveles de máximos permitidos del D.S. N° 46/2002 para los meses de noviembre de 2014; de enero, febrero, abril, mayo, junio, julio, agosto, septiembre, octubre y noviembre de 2015; febrero, marzo, abril, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2016, y enero, marzo y mayo de 2017, tal como se puede observar en la Tabla N°5 de la presente Formulación de Cargos, y no se dan los supuestos señalados en el artículo 25° del mismo decreto.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó información asociada a los remuestreos en los meses de noviembre de 2014; enero, febrero, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre de 2015, febrero, marzo, abril, junio, julio, agosto, septiembre, octubre, noviembre y diciembre de 2016, y para enero, marzo y mayo de 2017, tal como se presenta en la Tabla N°6 de la presente Formulación de Cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no dispone un lugar especialmente habilitado para la toma de muestras del efluente generado por la planta de tratamiento de Riles.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-11-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100019974"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1057 SMA 2018",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-08-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800024917"
+      },
+      "ultimo_documento": {
+       "nombre": "Escrito Acompaña información solicitada",
+       "tipo": "Otros",
+       "fecha": "2025-03-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200081917"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-088-2020",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "16-11-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2376",
+      "titular": "RENTAS E INVERSIONES HARWARDT Y CIA LTDA.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo (Res. Ex. SISS N° 2443, de fecha 18 de agosto de 2010)\ncorrespondiente a los meses diciembre del 2017; enero a diciembre del 2018; enero a diciembre del 2019; y enero a agosto del 2020; según se detallan en la Tabla Nº 3 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-11-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040288"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notifica Res. Ex. N°3_Titular",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2025-04-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000081921"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ALCANTARILLADO PUERTO OCTAY",
+    "id_sma": "3136",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de Tratamiento de Aguas Servidas",
+    "lat": -40.97825123579881,
+    "lon": -72.88546272132649,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/3136",
+    "multa_total_uta": 9.4,
+    "fiscalizaciones": 8,
+    "rca": [
+     {
+      "descripcion": "RCA 775-2004-X",
+      "id_seia": "224553",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=224553"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "MEJORAMIENTO DE ALCANTARILLADO E INSTALACION SISTEMA DE TRATAMIENTO DE AGUAS SERVIDAS DE PUERTO OCTAY",
+      "id_seia": "224553",
+      "estado": "Aprobado",
+      "titular": "Ilustre Municipalidad de Puerto Octay",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=224553&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-075-2023",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "30-11-2023",
+      "pdc": "No",
+      "multa_uta": 9.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3534",
+      "titular": "ILUSTRE MUNICIPALIDAD DE PUERTO OCTAY",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su\nPrograma de Monitoreo (Res. Ex. DIRECTEMAR N° 24, de fecha 8 de enero\nde 2010) correspondiente a los meses de diciembre del año 2020 hasta enero del año 2022, conforme se detalla en la Tabla N° 1.1del Anexo 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 9.4
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066760"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-09-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800075079"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación a titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2024-10-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500081707"
+      },
+      "estado_pago": "Pendiente con Convenio de Pago",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA EL COPIHUE",
+    "id_sma": "8309",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -40.7550145,
+    "lon": -72.9754555,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8309",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 62,
+    "rca": [
+     {
+      "descripcion": "RCA 353-2011-X",
+      "id_seia": "5456660",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5456660"
+     },
+     {
+      "descripcion": "RCA 769-2012-X",
+      "id_seia": "6683351",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura El Copihue",
+      "id_seia": "5456660",
+      "estado": "Aprobado",
+      "titular": "AQUAFARMS S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5456660&modo=ficha"
+     },
+     {
+      "nombre": "modificacion piscicultura el copihue",
+      "id_seia": "6683351",
+      "estado": "Aprobado",
+      "titular": "AQUAFARMS S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6683351&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-022-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "12-05-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1377",
+      "titular": "AQUAFARMS S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Utilización y almacenamiento indebido de formalina en los procesos de limpieza y desinfección de las instalaciones y equipos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "769/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial, no informó en los autocontroles correspondientes a los meses de Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre y Diciembre del año 2013 y Abril, Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre, Diciembre de año 2014 y Enero, Febrero, Marzo, Abril y mayo de 2015 con la frecuencia exigida, los parámetros indicados en su programa de monitoreo. La Tabla N°2 de la presente resolución, gráfica la obligación antedicha.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó la información asociada al remuestreo comprometido para ciertos parámetros en los meses de Julio 2013, Julio 2014 y Abril 2015. La Tabla N°3 de la presente resolución, grafica la obligación antedicha.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación de los niveles de máximos permitidos respecto de ciertos contaminantes establecidos en la norma de emisión antes citada, durante los períodos controlados de Julio 2013, Julio 2014 y Abril 2015; tal como se puede observar en la Tabla N°4 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-05-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100012743"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1636 SMA 2022 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-09-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700054547"
+      },
+      "ultimo_documento": {
+       "nombre": "Res. Ex. N° 1636 SMA 2022 declara la ejecución satisfactoria del PdC y pone término al procedimiento",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2022-09-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700054547"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-131-2021",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "01-06-2021",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2608",
+      "titular": "AQUAFARMS S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Construcción y operación de nuevas obras para la captación y bombeo de aguas desde el río Rahue, sin las medidas de protección ambiental establecidas en el proyecto de captación de aguas aprobado en RCA N° 769/2012.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "353/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5456660"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "769/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "- Implementación de obra no autorizada en el río Rahue, consistente en un pretil transversal para permitir la captación de las aguas de cultivo para la Piscicultu-ra.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "353/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5456660"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "769/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó la totalidad de los parámetros de su programa de monitoreo establecido en Res. Ex. SMA N° 1865/2012, durante los periodos que se detallan en la tabla N°2 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "353/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5456660"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "769/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del D.S. N° 90/2000 para el parámetro Cloruros, en el mes de mayo de 2018, conforme se detalla en la tabla N° 4 de la presente resolución, no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "353/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5456660"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "769/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó la frecuencia de monitoreo exigida en su programa de monitoreo establecido en Res. Ex. SMA N° 1865/2012 para los parámetros y periodos que se detallan en la tabla N° 3 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "353/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5456660"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "769/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6683351"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Incumplimiento parcial de las medidas provisionales ordenadas mediante Res. Ex. N° 2432/2020, modificada por la Res. Ex. N° 349/2021, en tanto:\ni) No haber presentado los resultados del monitoreo de aguas ordenado en el numeral 2.i\nii) No haber ejecutado el monitoreo de fauna íctica ordenado en el numeral 2.ii\niii) Haber ejecutado el levantamiento de perfiles topobatimétricos transversales y longitudinales del cauce, sin abarcar la totalidad del tramo indicado en el numeral 2.iii.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-06-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100044161"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "22.3. Notifica RE 6 MMA IMO DGA Censurado",
+       "tipo": "Otros",
+       "fecha": "2025-12-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200089413"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINI CENTRAL HIDROELECTRICA DE PASADA RIO NALCAS",
+    "id_sma": "2501",
+    "categoria": "Energía",
+    "subcategoria": "Central hidroeléctrica de pasada",
+    "lat": -40.9017015,
+    "lon": -72.334574,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2501",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 263-2008-X",
+      "id_seia": "2329453",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2329453"
+     },
+     {
+      "descripcion": "RCA 420-2009-X",
+      "id_seia": "3443784",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3443784"
+     },
+     {
+      "descripcion": "RCA 20231000143-2023-X",
+      "id_seia": "2154427920",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2154427920"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Mini Central Hidroeléctrica de Pasada Río Nalcas",
+      "id_seia": "2329453",
+      "estado": "Aprobado",
+      "titular": "HIDROAUSTRAL S.A. ",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2329453&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Minicentral Hidroeléctrica de Pasada Nalcas",
+      "id_seia": "3443784",
+      "estado": "Aprobado",
+      "titular": "Sociedad Hidronalcas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3443784&modo=ficha"
+     },
+     {
+      "nombre": "Hidrosolar Nalcas Bajo",
+      "id_seia": "2154427920",
+      "estado": "Aprobado",
+      "titular": "HIDRONALCAS SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2154427920&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-015-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "15-07-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1403",
+      "titular": "HIDRONALCAS S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de las condiciones de la calificación favorable de la RCA N° 420/2009, respecto a los derechos de aguas que la empresa debería captar en la bocatoma aprobada ambientalmente, existiendo en la actualidad, solo un derecho legalmente constituido en el punto de captación, correspondiente a la Res. DGA N°705/2012",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "420/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3443784"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Omisión de informar oportunamente a la autoridad ambiental el caudal ecológico aplicable al proyecto calificado ambientalmente favorable por RCA N° 420/2009.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "420/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3443784"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Omisión de informar el monitoreo de suelos del año 2013 y 2015 en el sistema de seguimiento ambiental, según la frecuencia establecida en la RCA N° 420/2009.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "420/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3443784"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Ejecución de obras asociadas a segunda bocatoma, como el acueducto que capta y envía aguas a la Mini Central Hidroeléctrica de Pasada Nalcas, modificando el proyecto calificado ambientalmente favorablemente mediante la RCA N° 420/2009, sin contar con evaluación ambiental para ello.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-07-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100013487"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Carta Hidronalcas S.A. responde solicitud",
+       "tipo": "Otros",
+       "fecha": "2019-06-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200091242"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA PUERTO OCTAY S.A. (PUERTO OCTAY)",
+    "id_sma": "11438",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -40.972751,
+    "lon": -72.588463,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11438",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 56,
+    "rca": [
+     {
+      "descripcion": "RCA 110-2010-X",
+      "id_seia": "4707031",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4707031"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Modificación Manejo de Mortalidad con Sistema de Ensilaje para Piscicultura Aguas Buenas, X Región Ensilaje para Piscicultura Aguas Buenas",
+      "id_seia": "4707031",
+      "estado": "Aprobado",
+      "titular": "Piscicultura Puerto Octay S. A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4707031&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-089-2020",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "16-11-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2374",
+      "titular": "PISCICULTURA PUERTO OCTAY S. A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial excedió el límite de volumen de descarga exigido en la Resolución Exenta N° 3301, de fecha 8 de septiembre del año 2006, de la SISS, en los meses de octubre, noviembre y diciembre del año 2019; en los meses de enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre y octubre del año 2020; y en los meses de marzo y mayo del año 2021; según se detalla en la Tabla N° 1.1 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-11-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040276"
+      },
+      "resolucion": {
+       "nombre": "Resolución Final PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2026-08-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700097035"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. 2264/2026",
+       "tipo": "Otros",
+       "fecha": "2026-08-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097930"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Puerto Octay. La más cercana es Puerto Varas, a 45.8 km. Promedio del último año con norma de referencia: MP10 36.48 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puerto Varas; MP2,5 31.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puerto Varas.",
+  "estaciones": [
+   {
+    "nombre": "Puerto Varas",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 45.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A09",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-02-23",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 36.48,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 14
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2020-05-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 60
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 930 derechos de agua concedidos en Puerto Octay, por 656.880,6 l/s en total (superficial y corriente: 531.020,9 l/s, superficial: 68.830,9 l/s, subterránea: 30.235,1 l/s, superficial y detenida: 26.793,7 l/s). Quienes más tienen: Inmobiliaria Y Comercial Diegon Limitada (150.845,2 l/s); Tei Paz Zimmermann Schaak (87.354,2 l/s); Catalan Y Cia Ltda (83.983,8 l/s). Por uso: energia hidroeléctrica 277.298,6 l/s; bebida/uso domestico/saneamiento 155.431,4 l/s; piscicultura 62.494,1 l/s.",
+  "agua": {
+   "derechos": 930,
+   "caudal_total_l_s": 656880.62,
+   "por_tipo_l_s": {
+    "No Consuntivo": 468771.89,
+    "Consuntivo": 188108.73
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 531020.93,
+    "Superficial": 68830.95,
+    "Subterranea": 30235.08,
+    "Superficial y Detenida": 26793.67
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 277298.62,
+    "Bebida/Uso Domestico/Saneamiento": 155431.42,
+    "sin informar": 153612.78,
+    "Piscicultura": 62494.1,
+    "Riego": 6254.44,
+    "Otros Usos": 1549.81,
+    "Uso Industrial": 235.75,
+    "SilvoAgropecuario": 3.7
+   },
+   "titulares_l_s": [
+    {
+     "titular": "INMOBILIARIA Y COMERCIAL DIEGON LIMITADA",
+     "caudal_l_s": 150845.2
+    },
+    {
+     "titular": "TEI PAZ ZIMMERMANN SCHAAK",
+     "caudal_l_s": 87354.2
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 83983.83
+    },
+    {
+     "titular": "INMOBILIARIA, INVERSIONES Y COMERCIALIZADORA ZIMA S.A",
+     "caudal_l_s": 80404.2
+    },
+    {
+     "titular": "MANUKA SPA",
+     "caudal_l_s": 28874.4
+    },
+    {
+     "titular": "SANDRA VERONICA HENRIQUEZ MONTAGNON",
+     "caudal_l_s": 28163.33
+    },
+    {
+     "titular": "FRANCISCO AUBEL MOHR",
+     "caudal_l_s": 14300.0
+    },
+    {
+     "titular": "HIDROELECTRICA VALLE HERMOSO SPA",
+     "caudal_l_s": 10268.33
+    }
+   ],
+   "sin_caudal_convertible": 18,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

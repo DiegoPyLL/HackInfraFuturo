@@ -1,0 +1,1295 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "ovalle",
+  "caja": [
+   -71.7707,
+   -31.2088,
+   -71.0937,
+   -30.4542
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 42,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.09515805,
+     -30.49774526
+    ]
+   },
+   "properties": {
+    "id": "dga:04506001",
+    "red": "DGA",
+    "cod_bna": "04506001",
+    "nombre": "Rio Hurtado Salida Embalse Recoleta (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "2003-01-23",
+    "subcuenca": "Rio Hurtado",
+    "actualizado": "2022-07-01",
+    "lat": -30.49774526,
+    "lon": -71.09515805,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.09920035,
+     -30.50406705
+    ]
+   },
+   "properties": {
+    "id": "dga:04506011",
+    "red": "DGA",
+    "cod_bna": "04506011",
+    "nombre": "Apr Algarrobo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-14",
+    "hasta": "",
+    "subcuenca": "Rio Hurtado",
+    "actualizado": "2022-07-01",
+    "lat": -30.50406705,
+    "lon": -71.09920035,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11609567,
+     -30.5279878
+    ]
+   },
+   "properties": {
+    "id": "dga:04506012",
+    "red": "DGA",
+    "cod_bna": "04506012",
+    "nombre": "Apr Samo Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-14",
+    "hasta": "",
+    "subcuenca": "Rio Hurtado",
+    "actualizado": "2022-07-01",
+    "lat": -30.5279878,
+    "lon": -71.11609567,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14764333,
+     -30.5693909
+    ]
+   },
+   "properties": {
+    "id": "dga:04506013",
+    "red": "DGA",
+    "cod_bna": "04506013",
+    "nombre": "Apr Villa Seca",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Hurtado",
+    "actualizado": "2022-07-01",
+    "lat": -30.5693909,
+    "lon": -71.14764333,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1135945,
+     -31.10859043
+    ]
+   },
+   "properties": {
+    "id": "dga:04533007",
+    "red": "DGA",
+    "cod_bna": "04533007",
+    "nombre": "Apr Soruco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Combarbalá",
+    "vigente": true,
+    "desde": "2016-10-06",
+    "hasta": "",
+    "subcuenca": "R. Guatulame (Muro Embalse Paloma)",
+    "actualizado": "2022-07-01",
+    "lat": -31.10859043,
+    "lon": -71.1135945,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15598147,
+     -31.11519429
+    ]
+   },
+   "properties": {
+    "id": "dga:04534003",
+    "red": "DGA",
+    "cod_bna": "04534003",
+    "nombre": "Apr Quilitapia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Combarbalá",
+    "vigente": true,
+    "desde": "2016-09-26",
+    "hasta": "",
+    "subcuenca": "R. Guatulame (Muro Embalse Paloma)",
+    "actualizado": "2022-07-01",
+    "lat": -31.11519429,
+    "lon": -71.15598147,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17010632,
+     -31.03230614
+    ]
+   },
+   "properties": {
+    "id": "dga:04534005",
+    "red": "DGA",
+    "cod_bna": "04534005",
+    "nombre": "Apr El Huacho",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Combarbalá",
+    "vigente": true,
+    "desde": "2016-10-06",
+    "hasta": "",
+    "subcuenca": "R. Guatulame (Muro Embalse Paloma)",
+    "actualizado": "2022-07-01",
+    "lat": -31.03230614,
+    "lon": -71.17010632,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.13399034,
+     -31.07837042
+    ]
+   },
+   "properties": {
+    "id": "dga:04534006",
+    "red": "DGA",
+    "cod_bna": "04534006",
+    "nombre": "Apr El Sauce",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Combarbalá",
+    "vigente": true,
+    "desde": "2016-10-06",
+    "hasta": "",
+    "subcuenca": "R. Guatulame (Muro Embalse Paloma)",
+    "actualizado": "2022-07-01",
+    "lat": -31.07837042,
+    "lon": -71.13399034,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1737792,
+     -30.55214239
+    ]
+   },
+   "properties": {
+    "id": "dga:04540013",
+    "red": "DGA",
+    "cod_bna": "04540013",
+    "nombre": "Pozo Mina Panulcillo",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.55214239,
+    "lon": -71.1737792,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1537243,
+     -30.60489512
+    ]
+   },
+   "properties": {
+    "id": "dga:04540015",
+    "red": "DGA",
+    "cod_bna": "04540015",
+    "nombre": "Apr Santa Catalina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Grande Bajo (entre Embalse Paloma y Rio Hurtado)",
+    "actualizado": "2022-07-01",
+    "lat": -30.60489512,
+    "lon": -71.1537243,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12011134,
+     -30.6215766
+    ]
+   },
+   "properties": {
+    "id": "dga:04540017",
+    "red": "DGA",
+    "cod_bna": "04540017",
+    "nombre": "Apr La Portada Sotaqui",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Grande Bajo (entre Embalse Paloma y Rio Hurtado)",
+    "actualizado": "2022-07-01",
+    "lat": -30.6215766,
+    "lon": -71.12011134,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10037824,
+     -30.64240119
+    ]
+   },
+   "properties": {
+    "id": "dga:04540018",
+    "red": "DGA",
+    "cod_bna": "04540018",
+    "nombre": "Apr El Guindo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-15",
+    "hasta": "",
+    "subcuenca": "Rio Grande Bajo (entre Embalse Paloma y Rio Hurtado)",
+    "actualizado": "2022-07-01",
+    "lat": -30.64240119,
+    "lon": -71.10037824,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2095462,
+     -30.6218012
+    ]
+   },
+   "properties": {
+    "id": "dga:04550001",
+    "red": "DGA",
+    "cod_bna": "04550001",
+    "nombre": "Rio Limari En Puntilla De Ovalle",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": false,
+    "desde": "1975-01-01",
+    "hasta": "1931-08-01",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.6218012,
+    "lon": -71.2095462,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28762429,
+     -30.63990736
+    ]
+   },
+   "properties": {
+    "id": "dga:04550009",
+    "red": "DGA",
+    "cod_bna": "04550009",
+    "nombre": "Apr Limari",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.63990736,
+    "lon": -71.28762429,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18480846,
+     -30.55734307
+    ]
+   },
+   "properties": {
+    "id": "dga:04551003",
+    "red": "DGA",
+    "cod_bna": "04551003",
+    "nombre": "Estero El Ingenio Despues Mina La Cocinera",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "2003-01-23",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.55734307,
+    "lon": -71.18480846,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17436221,
+     -30.54089287
+    ]
+   },
+   "properties": {
+    "id": "dga:04551008",
+    "red": "DGA",
+    "cod_bna": "04551008",
+    "nombre": "Apr Lagunillas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-12",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.54089287,
+    "lon": -71.17436221,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14529818,
+     -30.50210742
+    ]
+   },
+   "properties": {
+    "id": "dga:04551009",
+    "red": "DGA",
+    "cod_bna": "04551009",
+    "nombre": "Apr Estación Recoleta",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-12",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.50210742,
+    "lon": -71.14529818,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33827597,
+     -30.63102303
+    ]
+   },
+   "properties": {
+    "id": "dga:04552001",
+    "red": "DGA",
+    "cod_bna": "04552001",
+    "nombre": "Rio Limari En San Julian (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-23",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.63102303,
+    "lon": -71.33827597,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.34456028,
+     -30.64074169
+    ]
+   },
+   "properties": {
+    "id": "dga:04552006",
+    "red": "DGA",
+    "cod_bna": "04552006",
+    "nombre": "Apr San Julián",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-13",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.64074169,
+    "lon": -71.34456028,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27581541,
+     -30.56188141
+    ]
+   },
+   "properties": {
+    "id": "dga:04552007",
+    "red": "DGA",
+    "cod_bna": "04552007",
+    "nombre": "Apr Villorrio El Talhuén",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-14",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.56188141,
+    "lon": -71.27581541,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36929331,
+     -30.60990466
+    ]
+   },
+   "properties": {
+    "id": "dga:04552008",
+    "red": "DGA",
+    "cod_bna": "04552008",
+    "nombre": "Apr La Torre - Las Sossas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-13",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.60990466,
+    "lon": -71.36929331,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32484659,
+     -30.62296541
+    ]
+   },
+   "properties": {
+    "id": "dga:04552009",
+    "red": "DGA",
+    "cod_bna": "04552009",
+    "nombre": "Apr El Trapiche Ovalle",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-12",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.62296541,
+    "lon": -71.32484659,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4856052,
+     -30.65339044
+    ]
+   },
+   "properties": {
+    "id": "dga:04553001",
+    "red": "DGA",
+    "cod_bna": "04553001",
+    "nombre": "Rio Limari En Barraza (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "2003-01-27",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.65339044,
+    "lon": -71.4856052,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.48124301,
+     -30.65823619
+    ]
+   },
+   "properties": {
+    "id": "dga:04553009",
+    "red": "DGA",
+    "cod_bna": "04553009",
+    "nombre": "Apr Barraza",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-13",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.65823619,
+    "lon": -71.48124301,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.49623416,
+     -30.61433925
+    ]
+   },
+   "properties": {
+    "id": "dga:04553010",
+    "red": "DGA",
+    "cod_bna": "04553010",
+    "nombre": "Apr Oruro Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.61433925,
+    "lon": -71.49623416,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.42485631,
+     -30.63713039
+    ]
+   },
+   "properties": {
+    "id": "dga:04553011",
+    "red": "DGA",
+    "cod_bna": "04553011",
+    "nombre": "Apr Tabalí",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-13",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.63713039,
+    "lon": -71.42485631,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25568425,
+     -30.84296071
+    ]
+   },
+   "properties": {
+    "id": "dga:04554002",
+    "red": "DGA",
+    "cod_bna": "04554002",
+    "nombre": "Estero Punitaqui En Punitaqui (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Punitaqui",
+    "vigente": true,
+    "desde": "1997-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.84296071,
+    "lon": -71.25568425,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25208367,
+     -30.87541456
+    ]
+   },
+   "properties": {
+    "id": "dga:04554004",
+    "red": "DGA",
+    "cod_bna": "04554004",
+    "nombre": "Apr La Higuera Punitaqui",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Punitaqui",
+    "vigente": true,
+    "desde": "2016-09-15",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.87541456,
+    "lon": -71.25208367,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.239185,
+     -30.71435711
+    ]
+   },
+   "properties": {
+    "id": "dga:04555007",
+    "red": "DGA",
+    "cod_bna": "04555007",
+    "nombre": "Apr Nueva Aurora",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-10-18",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.71435711,
+    "lon": -71.239185,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22498833,
+     -30.7121658
+    ]
+   },
+   "properties": {
+    "id": "dga:04555008",
+    "red": "DGA",
+    "cod_bna": "04555008",
+    "nombre": "Apr Nuevo Futuro - Potrerillo Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.7121658,
+    "lon": -71.22498833,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.30226236,
+     -30.72266132
+    ]
+   },
+   "properties": {
+    "id": "dga:04555009",
+    "red": "DGA",
+    "cod_bna": "04555009",
+    "nombre": "Apr Porvenir",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-15",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.72266132,
+    "lon": -71.30226236,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28429127,
+     -30.72875187
+    ]
+   },
+   "properties": {
+    "id": "dga:04555010",
+    "red": "DGA",
+    "cod_bna": "04555010",
+    "nombre": "Apr La Granjita",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Punitaqui",
+    "vigente": true,
+    "desde": "2016-09-13",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.72875187,
+    "lon": -71.28429127,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24984923,
+     -30.79448874
+    ]
+   },
+   "properties": {
+    "id": "dga:04555011",
+    "red": "DGA",
+    "cod_bna": "04555011",
+    "nombre": "Apr Las Ramadas Pejerreyes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Punitaqui",
+    "vigente": true,
+    "desde": "2016-09-27",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.79448874,
+    "lon": -71.24984923,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2858396,
+     -30.76909868
+    ]
+   },
+   "properties": {
+    "id": "dga:04555012",
+    "red": "DGA",
+    "cod_bna": "04555012",
+    "nombre": "Apr Graneros",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Punitaqui",
+    "vigente": true,
+    "desde": "2016-09-15",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.76909868,
+    "lon": -71.2858396,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3973426,
+     -30.74955009
+    ]
+   },
+   "properties": {
+    "id": "dga:04556001",
+    "red": "DGA",
+    "cod_bna": "04556001",
+    "nombre": "Estero Punitaqui En Chalinga",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": false,
+    "desde": "1968-10-01",
+    "hasta": "2002-05-10",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.74955009,
+    "lon": -71.3973426,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.37577317,
+     -30.76767105
+    ]
+   },
+   "properties": {
+    "id": "dga:04556004",
+    "red": "DGA",
+    "cod_bna": "04556004",
+    "nombre": "Apr Camarico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Punitaqui",
+    "vigente": true,
+    "desde": "2016-09-15",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.76767105,
+    "lon": -71.37577317,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.40469209,
+     -30.75574587
+    ]
+   },
+   "properties": {
+    "id": "dga:04556005",
+    "red": "DGA",
+    "cod_bna": "04556005",
+    "nombre": "Apr Chalinga",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-12",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.75574587,
+    "lon": -71.40469209,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.34133539,
+     -30.73750352
+    ]
+   },
+   "properties": {
+    "id": "dga:04556006",
+    "red": "DGA",
+    "cod_bna": "04556006",
+    "nombre": "Apr Los Nogales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-12",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.73750352,
+    "lon": -71.34133539,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.51897512,
+     -30.68539813
+    ]
+   },
+   "properties": {
+    "id": "dga:04557002",
+    "red": "DGA",
+    "cod_bna": "04557002",
+    "nombre": "Estero Punitaqui Antes Junta Rio Limari",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.68539813,
+    "lon": -71.51897512,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.54373004,
+     -30.77284484
+    ]
+   },
+   "properties": {
+    "id": "dga:04557003",
+    "red": "DGA",
+    "cod_bna": "04557003",
+    "nombre": "Apr Alcones (Agua De Vida)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.77284484,
+    "lon": -71.54373004,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.48455236,
+     -30.71533896
+    ]
+   },
+   "properties": {
+    "id": "dga:04557004",
+    "red": "DGA",
+    "cod_bna": "04557004",
+    "nombre": "Apr Socos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "2016-09-13",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.71533896,
+    "lon": -71.48455236,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.53311538,
+     -30.669799
+    ]
+   },
+   "properties": {
+    "id": "dga:04558001",
+    "red": "DGA",
+    "cod_bna": "04558001",
+    "nombre": "Rio Limari En Panamericana",
+    "medio": "cauce de agua superficial",
+    "comuna": "Ovalle",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Limari",
+    "actualizado": "2022-07-01",
+    "lat": -30.669799,
+    "lon": -71.53311538,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

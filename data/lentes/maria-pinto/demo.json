@@ -1,0 +1,204 @@
+[
+ {
+  "pregunta": "Vivo en María Pinto. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "María Pinto tiene 15.352 habitantes (Censo 2024). En María Pinto el SEIA registra 99 proyectos desde 1993: 40 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 12 instalaciones en María Pinto: 6 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en María Pinto. La más cercana es Talagante, a 29.1 km. Promedio del último año con norma de referencia: MP10 44.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Talagante; MP2,5 19.26 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Talagante.",
+  "estaciones": [
+   {
+    "nombre": "Talagante",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 29.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D28",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-25",
+      "hasta": "2019-12-31",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 2.47,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 15.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-27",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 9.85,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-25",
+      "hasta": "2019-09-20",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 0.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2009-01-25",
+      "hasta": "2020-01-23",
+      "ultimo_anio": "2020",
+      "promedio_ultimo_anio": 16.87,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-02-28",
+      "hasta": "2019-11-12",
+      "ultimo_anio": "2019",
+      "promedio_ultimo_anio": 25.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.26,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 16
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 347 derechos de agua concedidos en María Pinto, por 25.152,2 l/s en total (subterránea: 22.885,8 l/s, superficial y corriente: 2.249,0 l/s, superficial: 17,3 l/s). Quienes más tienen: Compañia Agricola Del Valle S.A. (15.110,0 l/s); Rijk Zwaan Chile Limitada (3.500,0 l/s); Sociedad Agricola El Ranchillo Uno Limitada (862,8 l/s). Por uso: riego 5.259,5 l/s; bebida/uso domestico/saneamiento 290,2 l/s; uso industrial 4,5 l/s.",
+  "agua": {
+   "derechos": 347,
+   "caudal_total_l_s": 25152.21,
+   "por_tipo_l_s": {
+    "Consuntivo": 25152.21
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 22885.84,
+    "Superficial y Corriente": 2249.04,
+    "Superficial": 17.34
+   },
+   "por_uso_l_s": {
+    "sin informar": 18516.48,
+    "Riego": 5259.51,
+    "Otros Usos": 1079.49,
+    "Bebida/Uso Domestico/Saneamiento": 290.23,
+    "Uso Industrial": 4.5,
+    "Energia Hidroeléctrica": 2.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "COMPAÑIA AGRICOLA DEL VALLE S.A.",
+     "caudal_l_s": 15110.0
+    },
+    {
+     "titular": "RIJK ZWAAN CHILE LIMITADA",
+     "caudal_l_s": 3500.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA EL RANCHILLO UNO LIMITADA",
+     "caudal_l_s": 862.79
+    },
+    {
+     "titular": "AGRICOLA AGROALTO LIMITADA",
+     "caudal_l_s": 624.0
+    },
+    {
+     "titular": "AGRICOLA ARIZTIA LIMITADA",
+     "caudal_l_s": 477.33
+    },
+    {
+     "titular": "AGRICOLA FUSION SPA",
+     "caudal_l_s": 318.42
+    },
+    {
+     "titular": "MARIA TERESA HURTADO ZAÑARTU",
+     "caudal_l_s": 297.92
+    },
+    {
+     "titular": "COMPAÑIA DE SEGUROS DE VIDA CONSORCIO NACIONAL DE SEGUROS S.A.",
+     "caudal_l_s": 239.0
+    }
+   ],
+   "sin_caudal_convertible": 5,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

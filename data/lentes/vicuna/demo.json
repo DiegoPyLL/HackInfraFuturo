@@ -1,0 +1,484 @@
+[
+ {
+  "pregunta": "Vivo en Vicuña. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Vicuña tiene 28.047 habitantes (Censo 2024). En Vicuña el SEIA registra 225 proyectos desde 1993: 93 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 8.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 8,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 39 instalaciones en Vicuña: 13 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Terminados: 1 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 5,1 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 10 hechos (7 graves y 3 leves); 9 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Minera Rendic (F-037-2016, grave, incumple la RCA 154/2000): «El tranque de relaves Humo Corral no cuenta con diques o muros de empréstito para confinar la laguna de aguas claras».\n• Terraza Sunset Vicuña (D-049-2024, leve, multa de 5,1 UTA): «La obtención, con fecha 14 de octubre de 2022, de Niveles de Presión Sonora Corregidos (NPC) de 49 dB(A), 59 dB(A), 46 dB(A), 54 dB(A), 66 dB(A), 69 dB(A), 54 dB(A), y 62 dB(A), mediciones efectuadas en la primera, segunda, quinta y sexta, en condición externa, mientras que la tercera y cuarta en condición interna con…».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Terraza Sunset Vicuña",
+    "id_sma": "20953",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -30.03351,
+    "lon": -70.71202,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/20953",
+    "multa_total_uta": 5.1,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-049-2024",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "15-03-2024",
+      "pdc": "No",
+      "multa_uta": 5.1,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3614",
+      "titular": "INVERSIONES PRO SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 14 de octubre de 2022, de Niveles de Presión Sonora Corregidos (NPC) de 49 dB(A), 59 dB(A), 46 dB(A), 54 dB(A), 66 dB(A), 69 dB(A), 54 dB(A), y 62 dB(A), mediciones efectuadas en la primera, segunda, quinta y sexta, en condición externa, mientras que la tercera y cuarta en condición interna con ventana cerrada y la séptima y octava en condición interna con ventana abierta; todas efectuadas en horario nocturno y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.1
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100069590"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-12-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800078809"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación titular",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2025-01-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500079142"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINERA RENDIC",
+    "id_sma": "1459",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -29.866782249999996,
+    "lon": -70.91426708333334,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1459",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 4,
+    "rca": [
+     {
+      "descripcion": "RCA 107-2010-IV",
+      "id_seia": "4575438",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4575438"
+     },
+     {
+      "descripcion": "RCA 154-2000-IV",
+      "id_seia": "2518",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2518"
+     },
+     {
+      "descripcion": "RCA 11-2002-IV",
+      "id_seia": "3537",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3537"
+     },
+     {
+      "descripcion": "RCA 196-2002-IV",
+      "id_seia": "3964",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3964"
+     },
+     {
+      "descripcion": "RCA 7-2004-IV",
+      "id_seia": "4825",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4825"
+     },
+     {
+      "descripcion": "RCA 104-2004-IV",
+      "id_seia": "348710",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=348710"
+     },
+     {
+      "descripcion": "RCA 302-2008-IV",
+      "id_seia": "2570874",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2570874"
+     },
+     {
+      "descripcion": "RCA 32-2009-IV",
+      "id_seia": "2743936",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2743936"
+     },
+     {
+      "descripcion": "RCA 239-2009-IV",
+      "id_seia": "3475081",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3475081"
+     },
+     {
+      "descripcion": "RCA 77-2012-INTER",
+      "id_seia": "6786315",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6786315"
+     },
+     {
+      "descripcion": "RCA 92-2013-IV",
+      "id_seia": "7540103",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7540103"
+     },
+     {
+      "descripcion": "RCA 115-2014-IV",
+      "id_seia": "2129233665",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129233665"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto de Tranque de Relaves Socorro Nº6 Planta Talcuna",
+      "id_seia": "2518",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2518&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Tranque de Relaves Sector La Higuera-Planta Talcuna",
+      "id_seia": "3537",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3537&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Tranque de Relaves Sector La Tococa - Planta Talcuna",
+      "id_seia": "3964",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3964&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Tranque (Depósito) de Relaves Sector Los Infieles-Planta Talcuna",
+      "id_seia": "4825",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4825&modo=ficha"
+     },
+     {
+      "nombre": "Modificación Proyecto de Tranque de Relaves Socorro Nº 6, Planta Talcuna",
+      "id_seia": "348710",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=348710&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Ampliación Planta Talcuna",
+      "id_seia": "2570874",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2570874&modo=ficha"
+     },
+     {
+      "nombre": "TRANQUE DE RELAVES HUMO CORRAL",
+      "id_seia": "3475081",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3475081&modo=ficha"
+     },
+     {
+      "nombre": "PROYECTO CONDORIACO (Planta de Cianuración para Minerales de Oro y Plata)",
+      "id_seia": "4575438",
+      "estado": "Aprobado",
+      "titular": "Patricio Javier Rendic Lazo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4575438&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación Planta Talcuna Fase II, 120 KTM",
+      "id_seia": "6786315",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6786315&modo=ficha"
+     },
+     {
+      "nombre": "Aumento de Producción en Planta Condoriaco",
+      "id_seia": "7540103",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7540103&modo=ficha"
+     },
+     {
+      "nombre": "MINA SUBTERRÁNEA 21 DE MAYO DE CMSG EN TALCUNA, PRODUCCIÓN A 50 KTM",
+      "id_seia": "2129233665",
+      "estado": "Aprobado",
+      "titular": "Compañía Minera San Gerónimo",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129233665&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-037-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "13-10-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1437",
+      "titular": "COMPAÑIA MINERA SAN GERONIMO",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El tranque de relaves Humo Corral no cuenta con diques o muros de empréstito para confinar la laguna de aguas claras.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "154/2000",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2518"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Los Canales de contorno Norte (Quebrada Los Álamos) y Sur (Quebrada Matancilla) del tranque de relaves Humo Corral no cuentan con obra de descarga consistente en una protección con enrocado de tamaño máximo 4’’.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "104/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=348710"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No se ejecutan conforme fue evaluado las medidas de seguimiento y control de infiltraciones, lo que se evidencia en:\na) No se remiten a través del sistema de seguimiento ambiental de la SMA, los informes del monitoreo de aguas subterráneas de los dos pozos ubicados aguas abajo del muro de arenas del tranque de relaves Humo Corral y los correspondientes resultados de los muestreos realizados para los parámetros físico químicos de la NCh 1.333, desde enero 2013 a la fecha.\nb) No se ejecutan acciones de control de infiltraciones, habiéndose constatado la superación de los parámetros Boro, Conductividad y Sulfatos, en los muestreos semanales de marzo, mayo, junio, julio y agosto de 2016, respecto de la NCh 1.333",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "302/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2570874"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El manejo de emisiones atmosféricas se realiza de manera distinta a lo evaluado, lo que se evidencia en:\na) Los camiones que transportan mineral desde la mina Tugal a la Planta Talcuna no cuentan con cobertura de lona impermeable.\nb) No se realiza regadío en las superficies de los botaderos del Proyecto Tugal.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "32/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2743936"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No contar con la tramitación sectorial del Permiso Ambiental Sectorial 96 del D.S. N° 95 del Ministerio Secretaria General de la Presidencia, Reglamento del sistema de Evaluación de Impacto Ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "32/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2743936"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El diseño y disposición de los botaderos de estériles 1, 2 y Norte, se ejecutó de manera distinta a la evaluada, lo que se evidencia en:\na) El Botadero 2 no cuenta con canal de contorno inferior.\nb) El canal de contorno inferior del Botadero 1 está discontinuo.\nc) Los botaderos 1, 2 y Norte conforman un solo botadero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "239/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3475081"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No se ejecutó de acuerdo a lo evaluado las medidas de compensación de impactos a flora y vegetación del proyecto Tugal, lo que se evidencia en:\na) No se acordó con la Comunidad Agrícola Olla de Caldera la zona donde se realiza la compensación.\nb) No se realizó viverización ni plantación de Porlieria chilensis (guayacán) y Caesalpinia angulata (retamo).\nc) No se realizó relocalización de especies leñosas.\nd) No se verifica un 75% de sobrevivencia en plantación de entre 400 a 500 ejemplares de Balsamocarpon brevifolium (algarrobilla)",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "107/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4575438"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No se ejecuta completamente la medida de reforestación con individuos de guayacán, lo que se evidencia en que:\na) No se verifica viverización de un total de 13 ejemplares de guayacán sacrificados, en proporción de 1:4.\nb) No se verifica adquisición de un total de 60 ejemplares de guayacán de vivero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6786315"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "La piscina de emergencia del área de flotación de proyecto Ampliación Planta Talcuna Fase II no está revestida con lámina de polietileno.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "77/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6786315"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-10-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100014434"
+      },
+      "resolucion": {
+       "nombre": "Res Ex N°189 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2021-01-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700041468"
+      },
+      "ultimo_documento": {
+       "nombre": "Notifica resolución exenta N°189 2021",
+       "tipo": "Otros",
+       "fecha": "2021-02-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200041469"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Vicuña. La más cercana es Andacollo, a 43.2 km. Promedio del último año con norma de referencia: MP10 44.35 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Andacollo.",
+  "estaciones": [
+   {
+    "nombre": "Andacollo",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 43.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/420",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2009-07-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 44.35,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 996 derechos de agua concedidos en Vicuña, por 13.416.481,6 l/s en total (superficial y corriente: 13.409.884,3 l/s, subterránea: 4.427,0 l/s, superficial: 2.141,9 l/s, superficial y detenida: 28,5 l/s). Quienes más tienen: Agrícola La Pirámide Limitada (7.801.221,0 l/s); Luis Orlando Del Rosario Rojas Pereira (1.863.876,2 l/s); Ines Eusebia Leguizamon Rivera (1.503.125,9 l/s). Por uso: riego 1.995,3 l/s; energia hidroeléctrica 1.605,0 l/s; bebida/uso domestico/saneamiento 349,5 l/s.",
+  "agua": {
+   "derechos": 996,
+   "caudal_total_l_s": 13416481.6,
+   "por_tipo_l_s": {
+    "Consuntivo": 13402761.6,
+    "No Consuntivo": 13720.0
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 13409884.26,
+    "Subterranea": 4427.01,
+    "Superficial": 2141.86,
+    "Superficial y Detenida": 28.47
+   },
+   "por_uso_l_s": {
+    "sin informar": 13412307.83,
+    "Riego": 1995.26,
+    "Energia Hidroeléctrica": 1605.0,
+    "Bebida/Uso Domestico/Saneamiento": 349.5,
+    "Uso Minero": 109.0,
+    "Uso Industrial": 65.0,
+    "Otros Usos": 50.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGRÍCOLA LA PIRÁMIDE LIMITADA",
+     "caudal_l_s": 7801221.01
+    },
+    {
+     "titular": "LUIS ORLANDO DEL ROSARIO ROJAS PEREIRA",
+     "caudal_l_s": 1863876.17
+    },
+    {
+     "titular": "INES EUSEBIA LEGUIZAMON RIVERA",
+     "caudal_l_s": 1503125.95
+    },
+    {
+     "titular": "MARCO ELIAS CANCINO RIFFO Y OTROS",
+     "caudal_l_s": 1002083.97
+    },
+    {
+     "titular": "JORGE FERNANDO ARQUEROS PEREZ",
+     "caudal_l_s": 160333.31
+    },
+    {
+     "titular": "HECTOR LEANDRO VERGARA CONTRERAS",
+     "caudal_l_s": 149042.84
+    },
+    {
+     "titular": "REBECA HERMINIA MIRANDA ALVAREZ",
+     "caudal_l_s": 148830.23
+    },
+    {
+     "titular": "SARA MERCEDES GARCIA COLLAO",
+     "caudal_l_s": 125260.5
+    }
+   ],
+   "sin_caudal_convertible": 545,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

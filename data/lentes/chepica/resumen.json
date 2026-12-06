@@ -1,0 +1,217 @@
+{
+ "lente": "chepica",
+ "comuna": "Chépica",
+ "generado": "2026-12-06",
+ "seia": {
+  "proyectos": 36,
+  "por_estado": {
+   "Aprobado": 16,
+   "No Admitido a Tramitación": 14,
+   "Desistido": 5,
+   "Rechazado": 1
+  },
+  "en_calificacion": 0,
+  "ubicados_✔": 7,
+  "ubicados_≈": 29
+ },
+ "sma": {
+  "unidades": 6,
+  "sancionatorios": 0,
+  "fiscalizaciones": 0,
+  "multa_total_uta": 0
+ },
+ "promesa_vs_historial": [],
+ "centroide": [
+  -34.729099500000004,
+  -71.279469
+ ],
+ "aire": {
+  "estaciones_en_comuna": 0,
+  "parametros_medidos_hoy_en_comuna": [],
+  "parametros_que_se_dejaron_de_medir_en_comuna": [],
+  "estaciones": [
+   {
+    "nombre": "Curicó",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 27.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/709",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 32.96,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-07-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.65,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 44
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años."
+ },
+ "censo": {
+  "poblacion": 15668,
+  "hombres": 7737,
+  "mujeres": 7931,
+  "viviendas": 5962,
+  "viviendas_desocupadas": 493,
+  "hogares": 5531,
+  "personas_por_hogar": 2.8,
+  "mayores_de_65": 2896,
+  "pct_mayores_de_65": 18.5
+ },
+ "relaves": {
+  "en_comuna": 0,
+  "cercanos": 0,
+  "radio_km": 10.0,
+  "por_estado": {},
+  "depositos": []
+ },
+ "agua": {
+  "derechos": 460,
+  "caudal_total_l_s": 4152.8,
+  "por_tipo_l_s": {
+   "Consuntivo": 4152.8,
+   "sin informar": 0
+  },
+  "por_naturaleza_l_s": {
+   "Subterranea": 3348.76,
+   "Superficial y Corriente": 403.34,
+   "Superficial": 400.7,
+   "sin informar": 0
+  },
+  "por_uso_l_s": {
+   "Riego": 3382.33,
+   "sin informar": 343.52,
+   "Bebida/Uso Domestico/Saneamiento": 329.14,
+   "Otros Usos": 92.04,
+   "Uso Industrial": 5.77
+  },
+  "titulares_l_s": [
+   {
+    "titular": "MARIA TERESA DEL CARMEN VARGAS MUÑOZ",
+    "caudal_l_s": 364.58
+   },
+   {
+    "titular": "CARLA LORENA RICHASSE URZUA Y OTROS",
+    "caudal_l_s": 213.26
+   },
+   {
+    "titular": "INVERSIONES LAS ENCINAS LIMITADA",
+    "caudal_l_s": 207.0
+   },
+   {
+    "titular": "INMOBILIARIA E INVERSIONES FINIS TERRAE LIMITADA",
+    "caudal_l_s": 154.22
+   },
+   {
+    "titular": "IBES CARDOEN DEL REAL",
+    "caudal_l_s": 150.0
+   },
+   {
+    "titular": "YVES AGUSTIN CARDOEN BALDRICH",
+    "caudal_l_s": 116.0
+   },
+   {
+    "titular": "MARIA VIRGINIA VARGAS MUÑOZ",
+    "caudal_l_s": 104.0
+   },
+   {
+    "titular": "GLADYS URZUA URZUA",
+    "caudal_l_s": 98.0
+   }
+  ],
+  "sin_caudal_convertible": 133,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+ },
+ "conectividad": {
+  "mes": "2026-09",
+  "residenciales": 1093,
+  "totales": 1122,
+  "residenciales_hace_un_ano": 1084,
+  "region": "",
+  "periodo_proveedores": "2026-09",
+  "advertencia": "",
+  "proveedores_region": [
+   {
+    "empresa": "Mundo Pacífico",
+    "pct_region": 40.1,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   },
+   {
+    "empresa": "Movistar",
+    "pct_region": 25.8,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija"
+    ]
+   },
+   {
+    "empresa": "Grupo Claro-VTR",
+    "pct_region": 17.9,
+    "tecnologias": [
+     "Cable (HFC)",
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "Otras alámbricas"
+    ]
+   },
+   {
+    "empresa": "Starlink",
+    "pct_region": 5.5,
+    "tecnologias": [
+     "Satelital"
+    ]
+   },
+   {
+    "empresa": "Entelphone",
+    "pct_region": 4.9,
+    "tecnologias": [
+     "Fibra óptica",
+     "Inalámbrica fija",
+     "ADSL (cobre)"
+    ]
+   },
+   {
+    "empresa": "WOM",
+    "pct_region": 2.3,
+    "tecnologias": [
+     "Fibra óptica"
+    ]
+   }
+  ]
+ },
+ "snifa": {
+  "fichas": 0,
+  "hechos": 0,
+  "por_clasificacion": {
+   "gravísima": 0,
+   "grave": 0,
+   "leve": 0
+  },
+  "hechos_que_infringen_rca": 0,
+  "leido": ""
+ }
+}

@@ -1,0 +1,1029 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Villarrica",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "121200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.97429,
+     -39.27883
+    ]
+   },
+   "properties": {
+    "codigo": "121200",
+    "nombre": "Hospital San Francisco de Pucón (D)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Pendiente",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Uruguay 325",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121121",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.226793,
+     -39.2777
+    ]
+   },
+   "properties": {
+    "codigo": "121121",
+    "nombre": "Hospital de Villarrica",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "San Martín 460",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201161",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.008145,
+     -39.568231
+    ]
+   },
+   "properties": {
+    "codigo": "201161",
+    "nombre": "SAPU Coñaripe",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Las Tepas",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200788",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.50785,
+     -39.54078
+    ]
+   },
+   "properties": {
+    "codigo": "200788",
+    "nombre": "SAPU Malalhue",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Balmaceda 138",
+    "comuna": "Lanco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200153",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.960497,
+     -39.280151
+    ]
+   },
+   "properties": {
+    "codigo": "200153",
+    "nombre": "SAPU Pucón",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Adolfo Kachele",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200162",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.220164,
+     -39.294342
+    ]
+   },
+   "properties": {
+    "codigo": "200162",
+    "nombre": "SAPU Villarica",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Caupolicán 2001",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200157",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.225823,
+     -39.30309
+    ]
+   },
+   "properties": {
+    "codigo": "200157",
+    "nombre": "SAR Los Volcanes",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Segunda Faja al Volcán",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201486",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.824522,
+     -39.234574
+    ]
+   },
+   "properties": {
+    "codigo": "201486",
+    "nombre": "SUR CABURGA",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "Caburga Km. 17,5",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200787",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.341102,
+     -39.568322
+    ]
+   },
+   "properties": {
+    "codigo": "200787",
+    "nombre": "SUR Coñaripe",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Las Tepas",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200940",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.154832,
+     -39.489177
+    ]
+   },
+   "properties": {
+    "codigo": "200940",
+    "nombre": "SUR Lican Ray",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Cacique Marichanquín",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200948",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.247318,
+     -38.986443
+    ]
+   },
+   "properties": {
+    "codigo": "200948",
+    "nombre": "SUR Los Laureles",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Freire",
+    "comuna": "Cunco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201472",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.824486,
+     -39.234533
+    ]
+   },
+   "properties": {
+    "codigo": "201472",
+    "nombre": "CECOSF Caburga \"Kume Felen\"",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caburga Km. 17,5",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121781",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23316,
+     -39.28209
+    ]
+   },
+   "properties": {
+    "codigo": "121781",
+    "nombre": "Centro Comunitario de Salud Familiar 21 de Mayo",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sargento Aldea 970",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200509",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.94065,
+     -39.28244
+    ]
+   },
+   "properties": {
+    "codigo": "200509",
+    "nombre": "Centro Comunitario de Salud Familiar Pucón Oriente",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Río Claro",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121783",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.237385,
+     -39.294536
+    ]
+   },
+   "properties": {
+    "codigo": "121783",
+    "nombre": "Centro Comunitario de Salud Familiar Todos los Santos",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Chile Barrio 910",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200478",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.30788,
+     -39.28339
+    ]
+   },
+   "properties": {
+    "codigo": "200478",
+    "nombre": "Centro Comunitario de Salud Familiar Ñancul",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Juan Contreras, localidad de Ñancul",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121326",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.24732,
+     -38.98644
+    ]
+   },
+   "properties": {
+    "codigo": "121326",
+    "nombre": "Centro de Salud Familiar Andrés Sandoval Calderón",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Marcelino Huichamil, Los Laureles",
+    "comuna": "Cunco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.00839,
+     -39.56825
+    ]
+   },
+   "properties": {
+    "codigo": "122308",
+    "nombre": "Centro de Salud Familiar Coñaripe",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Tepas",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121348",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.15444,
+     -39.489277
+    ]
+   },
+   "properties": {
+    "codigo": "121348",
+    "nombre": "Centro de Salud Familiar Lican Ray",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cacique Marichanquín",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121354",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.22571,
+     -39.30322
+    ]
+   },
+   "properties": {
+    "codigo": "121354",
+    "nombre": "Centro de Salud Familiar Los Volcanes",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Volcanes 800",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.50791,
+     -39.54067
+    ]
+   },
+   "properties": {
+    "codigo": "122311",
+    "nombre": "Centro de Salud Familiar Malalhue",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Balmaceda 138",
+    "comuna": "Lanco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121355",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.96077,
+     -39.28072
+    ]
+   },
+   "properties": {
+    "codigo": "121355",
+    "nombre": "Centro de Salud Familiar Rural Pucón",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Ansorena 662",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121334",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.22014,
+     -39.2941
+    ]
+   },
+   "properties": {
+    "codigo": "121334",
+    "nombre": "Centro de Salud Familiar Villarrica",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caupolicán 2001",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121547",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.40626,
+     -39.29655
+    ]
+   },
+   "properties": {
+    "codigo": "121547",
+    "nombre": "Consultorio Huiscapi",
+    "tipo": "Consultorio General Rural (CGR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pueblo de Huiscapi",
+    "comuna": "Loncoche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121599",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.25672,
+     -39.45836
+    ]
+   },
+   "properties": {
+    "codigo": "121599",
+    "nombre": "Posta de Salud Rural Añilco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Añilco",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122452",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.18072,
+     -39.57424
+    ]
+   },
+   "properties": {
+    "codigo": "122452",
+    "nombre": "Posta de Salud Rural Bocatoma",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Bocatoma",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122427",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.190093,
+     -39.622371
+    ]
+   },
+   "properties": {
+    "codigo": "122427",
+    "nombre": "Posta de Salud Rural Cayumapu",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Cayumapu",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121565",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.448529,
+     -39.080472
+    ]
+   },
+   "properties": {
+    "codigo": "121565",
+    "nombre": "Posta de Salud Rural Coipué (Freire)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Coipué",
+    "comuna": "Freire",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121550",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.3695,
+     -39.39135
+    ]
+   },
+   "properties": {
+    "codigo": "121550",
+    "nombre": "Posta de Salud Rural Copihuelpe",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Copihuelpe",
+    "comuna": "Loncoche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121545",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48432,
+     -39.19627
+    ]
+   },
+   "properties": {
+    "codigo": "121545",
+    "nombre": "Posta de Salud Rural Huellanto Alto",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huellanto Alto",
+    "comuna": "Gorbea",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122421",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.30959,
+     -39.53452
+    ]
+   },
+   "properties": {
+    "codigo": "122421",
+    "nombre": "Posta de Salud Rural Huitag",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Huitag",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121596",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.08632,
+     -39.07479
+    ]
+   },
+   "properties": {
+    "codigo": "121596",
+    "nombre": "Posta de Salud Rural La Esperanza",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío La Esperanza",
+    "comuna": "Cunco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121555",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23668,
+     -39.3804
+    ]
+   },
+   "properties": {
+    "codigo": "121555",
+    "nombre": "Posta de Salud Rural Liumalla",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Liumalla",
+    "comuna": "Villarrica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121556",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.395243,
+     -39.218092
+    ]
+   },
+   "properties": {
+    "codigo": "121556",
+    "nombre": "Posta de Salud Rural Manhue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Manhue",
+    "comuna": "Loncoche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "122413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.442554,
+     -39.580392
+    ]
+   },
+   "properties": {
+    "codigo": "122413",
+    "nombre": "Posta de Salud Rural Melefquén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Melefquén",
+    "comuna": "Panguipulli",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121533",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.459878,
+     -39.088977
+    ]
+   },
+   "properties": {
+    "codigo": "121533",
+    "nombre": "Posta de Salud Rural Millahuín",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Millahuín",
+    "comuna": "Pitrufquén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121490",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.41938,
+     -39.17362
+    ]
+   },
+   "properties": {
+    "codigo": "121490",
+    "nombre": "Posta de Salud Rural Polul Coicoma",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Polul Coicoma",
+    "comuna": "Pitrufquén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121549",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.45175,
+     -39.41369
+    ]
+   },
+   "properties": {
+    "codigo": "121549",
+    "nombre": "Posta de Salud Rural Pulmahue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Pulmahue",
+    "comuna": "Loncoche",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121534",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.35359,
+     -39.13833
+    ]
+   },
+   "properties": {
+    "codigo": "121534",
+    "nombre": "Posta de Salud Rural Puraquina",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Puraquina",
+    "comuna": "Pitrufquén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121494",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.04485,
+     -38.99723
+    ]
+   },
+   "properties": {
+    "codigo": "121494",
+    "nombre": "Posta de Salud Rural Quecheregue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quecheregue",
+    "comuna": "Cunco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121560",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.91999,
+     -39.26109
+    ]
+   },
+   "properties": {
+    "codigo": "121560",
+    "nombre": "Posta de Salud Rural Quelhue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quelhue",
+    "comuna": "Pucón",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121564",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.44215,
+     -39.01472
+    ]
+   },
+   "properties": {
+    "codigo": "121564",
+    "nombre": "Posta de Salud Rural Quetroco",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Quetroco",
+    "comuna": "Freire",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121562",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.38653,
+     -38.98578
+    ]
+   },
+   "properties": {
+    "codigo": "121562",
+    "nombre": "Posta de Salud Rural Radal",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Radal",
+    "comuna": "Freire",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "121202",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.610699,
+     -38.736587
+    ]
+   },
+   "properties": {
+    "codigo": "121202",
+    "nombre": "Clínica Alemana de Temuco",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Senador Estebanez 645",
+    "comuna": "Temuco",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "pucon",
+  "caja": [
+   -72.1603,
+   -39.4385,
+   -71.7098,
+   -39.141
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 8,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.78350431,
+     -39.16677502
+    ]
+   },
+   "properties": {
+    "id": "dga:09417005",
+    "red": "DGA",
+    "cod_bna": "09417005",
+    "nombre": "Lago Caburga En Sector Desague",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pucón",
+    "vigente": true,
+    "desde": "1999-04-21",
+    "hasta": "",
+    "subcuenca": "Rio Pucon",
+    "actualizado": "2022-07-01",
+    "lat": -39.16677502,
+    "lon": -71.78350431,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.9524278,
+     -39.25400673
+    ]
+   },
+   "properties": {
+    "id": "dga:09418001",
+    "red": "DGA",
+    "cod_bna": "09418001",
+    "nombre": "Rio Pucon En Balseadero Quelhue (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pucón",
+    "vigente": true,
+    "desde": "1975-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Pucon",
+    "actualizado": "2022-07-01",
+    "lat": -39.25400673,
+    "lon": -71.9524278,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.99072279,
+     -39.27935154
+    ]
+   },
+   "properties": {
+    "id": "dga:09420007",
+    "red": "DGA",
+    "cod_bna": "09420007",
+    "nombre": "Lago Villarrica En Sector La Poza",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pucón",
+    "vigente": true,
+    "desde": "1986-01-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.27935154,
+    "lon": -71.99072279,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.98203723,
+     -39.27325054
+    ]
+   },
+   "properties": {
+    "id": "dga:09420008",
+    "red": "DGA",
+    "cod_bna": "09420008",
+    "nombre": "Lago Villarrica En Bahia Pucon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pucón",
+    "vigente": false,
+    "desde": "1986-01-01",
+    "hasta": "2020-10-05",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.27325054,
+    "lon": -71.98203723,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09662285,
+     -39.26151094
+    ]
+   },
+   "properties": {
+    "id": "dga:09420010",
+    "red": "DGA",
+    "cod_bna": "09420010",
+    "nombre": "Lago Villarrica En Pelagial Centro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.26151094,
+    "lon": -72.09662285,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.09467826,
+     -39.29706441
+    ]
+   },
+   "properties": {
+    "id": "dga:09420012",
+    "red": "DGA",
+    "cod_bna": "09420012",
+    "nombre": "Lago Villarrica En Litoral Sur",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-06-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.29706441,
+    "lon": -72.09467826,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.97940145,
+     -39.27094884
+    ]
+   },
+   "properties": {
+    "id": "dga:09420013",
+    "red": "DGA",
+    "cod_bna": "09420013",
+    "nombre": "Lago Villarrica En Litoral Pucon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pucón",
+    "vigente": true,
+    "desde": "2011-12-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.27094884,
+    "lon": -71.97940145,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.14217793,
+     -39.21011781
+    ]
+   },
+   "properties": {
+    "id": "dga:09420014",
+    "red": "DGA",
+    "cod_bna": "09420014",
+    "nombre": "Lago Villarrica En Litoral Norte",
+    "medio": "cauce de agua superficial",
+    "comuna": "Villarrica",
+    "vigente": true,
+    "desde": "2011-12-01",
+    "hasta": "",
+    "subcuenca": "Lago Villarica y Tolten Alto",
+    "actualizado": "2022-07-01",
+    "lat": -39.21011781,
+    "lon": -72.14217793,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

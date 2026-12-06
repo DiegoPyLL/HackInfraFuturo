@@ -1,0 +1,272 @@
+[
+ {
+  "pregunta": "Vivo en Los Álamos. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Los Álamos tiene 21.950 habitantes (Censo 2024). En Los Álamos el SEIA registra 61 proyectos desde 1993: 28 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 18 instalaciones en Los Álamos: 3 fiscalizaciones y 2 procedimientos sancionatorios en 2 instalaciones. Abiertos hoy: Planta Abice S.A. (D-020-2020, con un programa de cumplimiento en ejecución); Áridos Rio Trongol (D-047-2024, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 3 hechos (1 gravísimo y 2 graves). Los casos más graves:\n• Áridos Rio Trongol (D-047-2024, gravísimo): «Incumplir los Requerimientos de Información dictados por esta Superintendencia por medio de las actas de inspección de fechas 9 de diciembre de 2020 y 21 de abril de 2021 y por medio de la Resolución Exenta SMA N° 28/2021 de fecha 27 de mayo de 2021».\n• Planta Abice S.A. (D-020-2020, grave): «La obtención, con fecha 3 de junio de 2019, de NPC de 14 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona Rural».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTA ABICE S.A.",
+    "id_sma": "16721",
+    "categoria": "Minería",
+    "subcategoria": "Planta de procesamiento no metálicos",
+    "lat": -37.594357509828626,
+    "lon": -73.31654441698214,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16721",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-020-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "26-02-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2144",
+      "titular": "SERGIO CERVA S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 3 de junio de 2019, de NPC de 14 dB(A), medición efectuada en horario diurno, en condición externa, en un receptor sensible ubicado en Zona Rural.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-02-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100038701"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación frustrada interesado",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2020-08-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000038761"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ÁRIDOS RIO TRONGOL",
+    "id_sma": "18490",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -37.594563,
+    "lon": -73.301389,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18490",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-047-2024",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "06-03-2024",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3612",
+      "titular": "PIETRO RICARDO FRANCO MARI REYES E.I.R.L.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto de extracción de áridos, en un volumen superior a los 50.000 m3 en cuerpo de agua ubicado en la región de Biobío, sin contar con una Resolución de Calificación Ambiental que lo autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplir los Requerimientos de Información dictados por esta Superintendencia por medio de las actas de inspección de fechas 9 de diciembre de 2020 y 21 de abril de 2021 y por medio de la Resolución Exenta SMA N° 28/2021 de fecha 27 de mayo de 2021.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "gravísima"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-03-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100069364"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Anexos RDI",
+       "tipo": "Otros",
+       "fecha": "2026-11-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100973"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Los Álamos. La más cercana es Balneario Curanilahue, a 17.1 km. Promedio del último año con norma de referencia: MP2,5 25.23 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Balneario Curanilahue.",
+  "estaciones": [
+   {
+    "nombre": "Balneario Curanilahue",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 17.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/832",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2013-10-14",
+      "ultimo_anio": "2013",
+      "promedio_ultimo_anio": 80.35,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-01-09",
+      "hasta": "2015-09-30",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 56.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.23,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 377 derechos de agua concedidos en Los Álamos, por 35.008,4 l/s en total (superficial y corriente: 34.875,1 l/s, subterránea: 103,4 l/s, superficial y detenida: 29,8 l/s). Quienes más tienen: Marco Antonio Caceres Ule (11.360,5 l/s); Empresa Electrica El Pinar Spa (8.658,9 l/s); Paula Alejandra Elias Auad (4.783,0 l/s). Por uso: energia hidroeléctrica 17.417,2 l/s; bebida/uso domestico/saneamiento 4.983,1 l/s; riego 57,9 l/s.",
+  "agua": {
+   "derechos": 377,
+   "caudal_total_l_s": 35008.38,
+   "por_tipo_l_s": {
+    "No Consuntivo": 34004.8,
+    "Consuntivo": 1003.58
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 34875.13,
+    "Subterranea": 103.44,
+    "Superficial y Detenida": 29.82
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 17417.22,
+    "sin informar": 12522.27,
+    "Bebida/Uso Domestico/Saneamiento": 4983.07,
+    "Riego": 57.9,
+    "Otros Usos": 27.93
+   },
+   "titulares_l_s": [
+    {
+     "titular": "MARCO ANTONIO CACERES ULE",
+     "caudal_l_s": 11360.5
+    },
+    {
+     "titular": "EMPRESA ELECTRICA EL PINAR SPA",
+     "caudal_l_s": 8658.92
+    },
+    {
+     "titular": "PAULA ALEJANDRA ELIAS AUAD",
+     "caudal_l_s": 4783.0
+    },
+    {
+     "titular": "MIRTA MIRELLA ASTUDILLO BURGOS",
+     "caudal_l_s": 4296.42
+    },
+    {
+     "titular": "FRANCISCO ENRIQUE DIAZ FUENZALIDA",
+     "caudal_l_s": 1760.3
+    },
+    {
+     "titular": "ROLF EDUARDO FIEBIG ZARGES",
+     "caudal_l_s": 1194.67
+    },
+    {
+     "titular": "SOCIEDAD DE HIDROENERGIAS PARA CHILE LIMITADA",
+     "caudal_l_s": 886.42
+    },
+    {
+     "titular": "FRANCISCO OJEDA CHAHIN",
+     "caudal_l_s": 440.25
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

@@ -1,0 +1,629 @@
+[
+ {
+  "pregunta": "Vivo en Linares. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Linares tiene 96.744 habitantes (Censo 2024). En Linares el SEIA registra 271 proyectos desde 1993: 128 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 10. Lo que viene (en calificación): Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 30 millones); Habilitación y Operación de Cementerio Parque Privado Parque Ambrosio (ALMA SpA, DIA, US$ 1 millones).",
+  "en_calificacion": [
+   {
+    "id": "2162859212",
+    "nombre": "Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 29.8784,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162859212&modo=ficha"
+   },
+   {
+    "id": "2167906076",
+    "nombre": "Habilitación y Operación de Cementerio Parque Privado Parque Ambrosio",
+    "titular": "ALMA SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 1.2,
+    "fecha_presentacion": "12/03/2026",
+    "tipologia_descripcion": "Superficie predial a intervenir igual o mayor a veinte mil metros cuadrados (20.000 m²)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167906076&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 10,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 63 instalaciones en Linares: 212 fiscalizaciones y 7 procedimientos sancionatorios en 5 instalaciones. Abiertos hoy: Los Batros Linares (D-035-2021, en curso); Fabrica De Treillage Morales (D-223-2026, en curso); Iglesia Bautista Renacer (D-209-2026, en curso). Terminados: 4 con sanción. Multas registradas en SNIFA: 337,9 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 13 hechos (6 graves y 7 leves); 5 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Los Batros Linares (D-035-2021, grave, incumple la RCA 171/2008): «Deficiente tratamiento de Riles. El sistema de tratamiento carece de estructuras fundamentales opertaivas. En particular».\n• Alimentos Antillal (D-016-2017, grave, multa de 36 UTA): «La obtención, con fecha 19 de octubre de 2016 de Nivel de Presión Sonora Corregido (NPC) nocturno de 47 dB(A) medidos en el receptor L1, ubicado en zona rural con nivel máximo permisible de 45 dB(A); y la obtención con fecha 17 de marzo de 2017 de NPC nocturno de 49 dB(A) medidos en el receptor L1, ubicado en zona…».\nLos otros 5 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "LOS BATROS LINARES",
+    "id_sma": "7643",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Planta de tratamiento de RILes",
+    "lat": -35.835549,
+    "lon": -71.633705,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/7643",
+    "multa_total_uta": 250.3,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 28-2007-VII",
+      "id_seia": "1776624",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1776624"
+     },
+     {
+      "descripcion": "RCA 171-2008-VII",
+      "id_seia": "2713892",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2713892"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Modificación del  Sistema de Disposición de Riles al Suelo, Mediante  Micro Aspersión en la Bodega de Vinos de Comercial los Batros Ltda. Vinos Los Batros",
+      "id_seia": "2713892",
+      "estado": "Aprobado",
+      "titular": "Comercial  Los Batros   Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2713892&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-035-2021",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "08-02-2021",
+      "pdc": "No",
+      "multa_uta": 250.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2465",
+      "titular": "COMERCIAL LOS BATROS LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Deficiente tratamiento de Riles. El sistema de tratamiento carece de estructuras fundamentales opertaivas. En particular:\ni) El filtro parabólico no se encontraba en funcionamiento;\nii) El sistema de neutralización no se encontraba implementado; y\niii) El tranque de acumulación no cuenta con sistema de oxigenación.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "171/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2713892"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no cuenta con un sistema de disposición de Riles implementado en la zona de disposición, y esta no se encuentra plantada con vides, tal como establece la evaluación ambiental.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "171/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2713892"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "La omisión de contar con un sistema de registro de disposición diario de Riles generados y dispuestos en el suelo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "171/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2713892"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La omisión de realizar monitoreos de Riles correspondientes a enero y febrero de 2018.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "171/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2713892"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El titular realiza descargas no autorizadas de residuos líquidos industriales sin tratar, generados en la bodega de vinos, los cuales escurren hacia un cauce de aguas superficiales.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "171/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2713892"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "El titular no ha presentado al Sistema de Seguimiento de la SMA los informes asociados al programa de autocontrol descrito en la RCA N° 171/2008.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "223/2015",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2015/RESOL%20EXENTA%20N%20223%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-02-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100041361"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 12",
+       "tipo": "Otros",
+       "fecha": "2026-12-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200101108"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "ALIMENTOS ANTILLAL",
+    "id_sma": "2964",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -35.8563,
+    "lon": -71.5148,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2964",
+    "multa_total_uta": 84.0,
+    "fiscalizaciones": 5,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-008-2014",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "03-06-2014",
+      "pdc": "No",
+      "multa_uta": 48.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1139",
+      "titular": "SOCIEDAD COMERCIAL ANTILLAL LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La superación del límite de nivel de presión sonora fijado para áreas rurales",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "146/1997",
+          "link": "http://bcn.cl/4tk5"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 48.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Ord. UIPS 659 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-06-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100005062"
+      },
+      "resolucion": {
+       "nombre": "Resolución sanción",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2015-01-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800006286"
+      },
+      "ultimo_documento": {
+       "nombre": "Resuelve reposición",
+       "tipo": "Resolución Reposición",
+       "fecha": "2015-04-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061900006887"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-016-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "05-04-2017",
+      "pdc": "No",
+      "multa_uta": 36.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1520",
+      "titular": "FRIGORIFICO ANTILLAL LIMITADA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 19 de octubre de 2016 de Nivel de Presión Sonora Corregido (NPC) nocturno de 47 dB(A) medidos en el receptor L1, ubicado en zona rural con nivel máximo permisible de 45 dB(A); y la obtención con fecha 17 de marzo de 2017 de NPC nocturno de 49 dB(A) medidos en el receptor L1, ubicado en zona rural con un nivel máximo permisible de 45 dB(A).",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 36.0
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-04-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100016709"
+      },
+      "resolucion": {
+       "nombre": "RESOL 1338 SMA 2018",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800026029"
+      },
+      "ultimo_documento": {
+       "nombre": "Certificado de ejecutoria",
+       "tipo": "Cúmplase Sentencia Tribunal Ambiental",
+       "fecha": "2024-05-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2066800071439"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-086-2021",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "23-09-2021",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2703",
+      "titular": "SOCIEDAD COMERCIAL ANTILLAL LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de la medida provisional ordenada mediante la Res. Ex. N° 997/2018 SMA, lo que se constata en:\ni. No implementación de un muro perimetral de 3 metros, construido con material aislante acústico, con cumbrera, y validado por ingeniero acústico; y\nii. No realización de una medición de NPC en los receptores sensibles, conforme a la metodología establecida en el D.S. N° 38/2011, mediante una ETFA, y con el objeto de verificar la eficacia de la medida de mitigación.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "l) El incumplimiento de las obligaciones derivadas de las medidas provisionales previstas en el artículo 48",
+        "clasificacion": "grave",
+        "sancion": "Clausura Temporal",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Incumplimiento de la medida urgente y transitoria ordenada mediante la Res. Ex. N° 1083/2019 SMA, lo que se constata en:\ni. No presentación de un cronograma de construcción de barrera acústica, conforme a lo solicitado en la Res. Ex. 1083, de 29 de julio de 2019;\nii. No realización de un mejoramiento de las condiciones de aislación acústica de las fuentes generadoras de ruido identificadas en esta presentación, con la construcción de la barrera acústica de masa superficial inferior a 20 Kg/m2, pendiente de construir, con material absorbente hacia las fuentes de ruido, con un deflector inclinado en la parte superior.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Otro",
+          "link": ""
+         }
+        ],
+        "infraccion": "f) Incumplir las medidas adopatadas por la Superintendencia en virtud de lo dispuesto en las letras g) y h) del artículo 3°",
+        "clasificacion": "grave",
+        "sancion": "Clausura Temporal",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2021-09-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100046730"
+      },
+      "resolucion": {
+       "nombre": "RESOL 874 SMA 2022",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2022-06-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800053081"
+      },
+      "ultimo_documento": {
+       "nombre": "Registro notificación Res 698 a titular",
+       "tipo": "Otros",
+       "fecha": "2023-04-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200060110"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "RESTOBAR TACUBAS",
+    "id_sma": "13844",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -35.8461829,
+    "lon": -71.603822,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13844",
+    "multa_total_uta": 3.6,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-039-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "21-06-2017",
+      "pdc": "No",
+      "multa_uta": 3.6,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1570",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 1 de octubre de 2016, de Nivel de Presión Sonora Corregido (NPC) de 47 y 51 dB(A) en el Receptor N° 1, en horario nocturno, medido en un receptor sensible, ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 3.6
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-06-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100020806"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2018-04-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800022874"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación resolución sancionatoria",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2018-04-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500022875"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "FABRICA DE TREILLAGE MORALES",
+    "id_sma": "25488",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta procesadora de Madera (tratamiento / remanofacturación)",
+    "lat": -35.866362,
+    "lon": -71.59694,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/25488",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-223-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "02-10-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4666",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 24 de julio de 2026, de un Nivel de Presión Sonora Corregido (NPC) de 75 dB(A), medición efectuada en horario diurno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-10-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100099068"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación interesada formulación de cargos",
+       "tipo": "Otros",
+       "fecha": "2026-11-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100999"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "IGLESIA BAUTISTA RENACER",
+    "id_sma": "25546",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -35.836261,
+    "lon": -71.602989,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/25546",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-209-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "24-09-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4650",
+      "titular": "CONVENCION BAUTISTA NACIONAL DE CHILE",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 30 de julio de 2026, de un Nivel de Presión Sonora Corregido (NPC) de 53 dB(A), medición efectuada en horario nocturno en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-09-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100098746"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Presentación PDC",
+       "tipo": "PDC Presentación",
+       "fecha": "2026-10-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060200100800"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Linares; hoy se mide MP2,5. Promedio del último año con norma de referencia: MP2,5 24.11 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Linares. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Linares",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 0.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/181",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2015-05-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.11,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 50
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 874 derechos de agua concedidos en Linares, por 3.645.307,9 l/s en total (superficial y corriente: 3.641.013,6 l/s, subterránea: 3.576,6 l/s, superficial: 717,7 l/s). Quienes más tienen: Inversiones Peseta S.A. (2.130.783,5 l/s); Exploraciones, Inversiones Y Asesorias Huturi S.A. (473.289,6 l/s); Jorge Andres Candia Varela (442.880,0 l/s). Por uso: energia hidroeléctrica 2.987.329,8 l/s; riego 27.998,2 l/s; uso industrial 1.491,9 l/s.",
+  "agua": {
+   "derechos": 874,
+   "caudal_total_l_s": 3645307.9,
+   "por_tipo_l_s": {
+    "No Consuntivo": 3605809.97,
+    "Consuntivo": 39497.93
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 3641013.57,
+    "Subterranea": 3576.62,
+    "Superficial": 717.71
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 2987329.82,
+    "sin informar": 627493.43,
+    "Riego": 27998.19,
+    "Uso Industrial": 1491.9,
+    "Otros Usos": 539.33,
+    "Bebida/Uso Domestico/Saneamiento": 455.22
+   },
+   "titulares_l_s": [
+    {
+     "titular": "INVERSIONES PESETA S.A.",
+     "caudal_l_s": 2130783.5
+    },
+    {
+     "titular": "EXPLORACIONES, INVERSIONES Y ASESORIAS HUTURI S.A.",
+     "caudal_l_s": 473289.6
+    },
+    {
+     "titular": "JORGE ANDRES CANDIA VARELA",
+     "caudal_l_s": 442880.0
+    },
+    {
+     "titular": "GESTION DE AGUAS Y GENERACION S.A",
+     "caudal_l_s": 380361.5
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 89296.9
+    },
+    {
+     "titular": "HIDROELECTRICA CENTINELA S.A",
+     "caudal_l_s": 60000.0
+    },
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS - REGION DE ARICA Y PARINACOTA Y OTROS",
+     "caudal_l_s": 60000.0
+    },
+    {
+     "titular": "FISCO, DIRECCION DE RIEGO",
+     "caudal_l_s": 11105.0
+    }
+   ],
+   "sin_caudal_convertible": 216,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

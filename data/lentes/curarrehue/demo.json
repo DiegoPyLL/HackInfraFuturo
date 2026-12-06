@@ -1,0 +1,310 @@
+[
+ {
+  "pregunta": "Vivo en Curarrehue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Curarrehue tiene 7.733 habitantes (Censo 2024). En Curarrehue el SEIA registra 51 proyectos desde 1993: 17 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 13 instalaciones en Curarrehue: 203 fiscalizaciones y 2 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Piscicultura Curarrehue (Reproductores) (F-044-2024, en curso). Terminados: 1 con sanción. Multas registradas en SNIFA: 120,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (7 leves). Los casos más graves:\n• Piscicultura Curarrehue (Reproductores) (F-037-2023, leve, multa de 63 UTA por este hecho (120 UTA en total)): «El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N°3 del artículo 1 numeral 4.2 del D.S. N° 90/2000, para los parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.4 del Anexo 1 de esta Resolución; no configurándose los supuestos señalados en…».\n• Piscicultura Curarrehue (Reproductores) (F-044-2024, leve): «NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PISCICULTURA CURARREHUE (REPRODUCTORES)",
+    "id_sma": "8269",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -39.390477,
+    "lon": -71.680563,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8269",
+    "multa_total_uta": 120.0,
+    "fiscalizaciones": 58,
+    "rca": [
+     {
+      "descripcion": "RCA 1-2007-IX",
+      "id_seia": "1581565",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1581565"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura Reproductores Curarrehue, IX Región",
+      "id_seia": "1581565",
+      "estado": "Aprobado",
+      "titular": "Exportadora Los Fiordos Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1581565&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-037-2023",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "25-09-2023",
+      "pdc": "No",
+      "multa_uta": 120.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3437",
+      "titular": "EXPORTADORA LOS FIORDOS LTDA.",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no reportó, la totalidad de los parámetros de la Tabla N°3 del D.S. N°90/20000, según lo establecía su Programa de Monitoreo [Resolución Exenta SMA N° 1361/2020, de fecha 6 de agosto de 2020], en los siguientes periodos y para los siguientes parámetros, según se detalla en la Tabla N°1.1 del Anexo 1 de la presente Resolución:\n• Febrero de 2022: Coliformes fecales\n• Marzo de 2022: Coliformes fecales\n• Abril de 2022: Coliformes\nSe consigna, además, que, en el mes de abril del año 2021, no se monitorearon los siguientes parámetros correspondientes al control normativo anual de la Tabla N°3 del D.S. N° 90/2000, de acuerdo al numeral 1.7 de la Resolución que establece su Programa de Monitoreo.\n• Abril 2021: Aluminio\n• Abril 2021: Arsénico\n• Abril 2021: Cadmio\n• Abril 2021: Cianuro\n• Abril 2021: Cobre\n• Abril 2021: Cromo Hexavalente\n• Abril 2021: Cromo Total\n• Abril 2021: Estaño\n• Abril 2021: Fluoruro\n• Abril 2021: Hidrocarburos Totales\n• Abril 2021: Hierro Disuelto\n• Abril 2021: índice Fenol\n• Abril 2021: Manganeso\n• Abril 2021: Mercurio\n• Abril 2021: Molibdeno\n• Abril 2021: Níquel\n• Abril 2021: Plomo\n• Abril 2021: SAAM\n• Abril 2021: Selenio\n• Abril 2021: Sólidos Sedimentables\n• Abril 2021: Sulfato\n• Abril 2021: Sulfuro\n• Abril 2021: Zinc",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó la frecuencia de monitoreo exigida en su Programa de Monitoreo [Resolución Exenta SMA N° 1361/2020, de fecha 6 de agosto de 2020] para los siguientes parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.2. del Anexo 1 de la presente Resolución:\n- Aceites y grasas: enero (2021)\n- DBO5: enero (2021)\n- Fósforo: enero (2021)\n-Nitrógeno total: enero (2021)\n- Sólidos suspendidos totales: enero (2021)\n- Temperatura: marzo, mayo (2022)\n- pH: marzo, mayo (2022)",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó información asociada a los remuestreos de los siguientes parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N°1.3 del Anexo 1 de la presente Resolución:\n• DBO5: noviembre, diciembre (2021)\n• Fósforo: diciembre (2021)",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.0
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N°3 del artículo 1 numeral 4.2 del D.S. N° 90/2000, para los parámetros y períodos que a continuación se indican, y que se detallan en la Tabla N° 1.4 del Anexo 1 de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000:\n• Coliformes Fecales o Termotolerantes: julio, agosto, septiembre, octubre (2021); mayo, octubre, noviembre, diciembre (2022)\n• DBO5: febrero, marzo, abril, julio, agosto, septiembre, octubre, noviembre (2021); mayo, junio, agosto, septiembre, octubre, noviembre, diciembre (2022).\n• Fósforo: marzo, abril, mayo, agosto, septiembre, octubre (2021); mayo, junio, septiembre, octubre, noviembre (2022).\n• Nitrógeno Total: febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre (2021); mayo, junio, julio, agosto, septiembre, octubre, noviembre (2022).\n• pH: junio (2022)",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 63.0
+       },
+       {
+        "hecho": "El establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo (Resolución Exenta SMA N° 1361/2020, de fecha 6 de agosto de 2020)\nen los períodos que a continuación se indican y que se detallan en la Tabla N° 1.5 del Anexo 1 de la presente Resolución:\n• 2021: octubre\n• 2022: enero, marzo, abril, julio, agosto, septiembre",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 54.0
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-09-25",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100064896"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-07-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800073003"
+      },
+      "ultimo_documento": {
+       "nombre": "Acredita pago de multa",
+       "tipo": "Otros",
+       "fecha": "2026-06-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097147"
+      },
+      "estado_pago": "Pendiente",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-044-2024",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "17-10-2024",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3852",
+      "titular": "EXPORTADORA LOS FIORDOS LTDA.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-10-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100075770"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "PDC Refundido",
+       "tipo": "PDC Refundido",
+       "fecha": "2025-03-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061300081012"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Curarrehue. La más cercana es Villarrica, a 56.3 km. Promedio del último año con norma de referencia: MP2,5 21.87 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Villarrica.",
+  "estaciones": [
+   {
+    "nombre": "Villarrica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 56.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/906",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2024-03-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.87,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 32
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 666 derechos de agua concedidos en Curarrehue, por 1.181.989,8 l/s en total (superficial y corriente: 1.174.186,2 l/s, superficial: 7.700,0 l/s, subterránea: 103,6 l/s). Quienes más tienen: Carlos Arnoldo Sabugal Del Solar (865.959,6 l/s); Aes Gener S.A. (57.366,7 l/s); Horacio Israel Arratia Villagran Y Otros (46.382,5 l/s). Por uso: energia hidroeléctrica 1.016.696,0 l/s; piscicultura 11.314,6 l/s; uso industrial 4.500,0 l/s.",
+  "agua": {
+   "derechos": 666,
+   "caudal_total_l_s": 1181989.83,
+   "por_tipo_l_s": {
+    "No Consuntivo": 1178750.68,
+    "Consuntivo": 3239.16
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 1174186.25,
+    "Superficial": 7700.0,
+    "Subterranea": 103.59
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 1016695.98,
+    "sin informar": 146631.17,
+    "Piscicultura": 11314.6,
+    "Uso Industrial": 4500.0,
+    "Otros Usos": 1408.14,
+    "Riego": 1299.09,
+    "Bebida/Uso Domestico/Saneamiento": 140.86
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CARLOS ARNOLDO SABUGAL DEL SOLAR",
+     "caudal_l_s": 865959.58
+    },
+    {
+     "titular": "AES GENER S.A.",
+     "caudal_l_s": 57366.7
+    },
+    {
+     "titular": "HORACIO ISRAEL ARRATIA VILLAGRAN Y OTROS",
+     "caudal_l_s": 46382.53
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 37031.7
+    },
+    {
+     "titular": "EXPORTADORA LOS FIORDOS LIMITADA.",
+     "caudal_l_s": 22214.1
+    },
+    {
+     "titular": "INMOBILIARIA E INVERSIONES PICHICULLINCO LIMITADA",
+     "caudal_l_s": 15867.58
+    },
+    {
+     "titular": "RP LOS RAPIDOS ENERGIAS RENOVABLES S. A.",
+     "caudal_l_s": 13219.1
+    },
+    {
+     "titular": "EMPRESA ELECTRICA PUESCO SPA.",
+     "caudal_l_s": 11870.9
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

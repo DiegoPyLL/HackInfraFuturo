@@ -1,0 +1,568 @@
+[
+ {
+  "pregunta": "Vivo en Florida. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Florida tiene 12.958 habitantes (Censo 2024). En Florida el SEIA registra 118 proyectos desde 1993: 58 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 34 instalaciones en Florida: 67 fiscalizaciones y 2 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Relleno Sanitario E Industrial Copiulemu (D-161-2020, con un programa de cumplimiento en ejecución). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 15 hechos (1 grave y 7 leves); 14 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Relleno Sanitario E Industrial Copiulemu (D-161-2020, grave, incumple 4 RCA (360/2006, 71/2012, 81/2000 y 84/2009)): «Inadecuado manejo de lixiviados, al no contar con mecanismos de control, contención y supervisión necesarios, lo que llevó a la contingencia de derrame de fecha 22 y 23 de febrero de 2021, de al menos 300 m3 de lixiviados no tratados en el Estero Chaimávida (Curapalihue), provocando efectos adversos en la calidad de…».\n• Relleno Sanitario E Industrial Copiulemu (F-039-2013, leve, incumple la RCA 84/2009): «B2: EL laboratorio no cuenta con tres salas diferenciadas».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "RELLENO SANITARIO E INDUSTRIAL COPIULEMU",
+    "id_sma": "2442",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -36.857048,
+    "lon": -72.864033,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2442",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 64,
+    "rca": [
+     {
+      "descripcion": "RCA 283-2004-VIII",
+      "id_seia": "424877",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=424877"
+     },
+     {
+      "descripcion": "RCA 360-2006-VIII",
+      "id_seia": "1410449",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1410449"
+     },
+     {
+      "descripcion": "RCA 153-2007-VIII",
+      "id_seia": "1987604",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+     },
+     {
+      "descripcion": "RCA 84-2009-VIII",
+      "id_seia": "3377901",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+     },
+     {
+      "descripcion": "RCA 81-2000-VIII",
+      "id_seia": "2336",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2336"
+     },
+     {
+      "descripcion": "RCA 71-2012-VIII",
+      "id_seia": "5547563",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5547563"
+     },
+     {
+      "descripcion": "RCA 318-2018-VIII",
+      "id_seia": "7764184",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7764184"
+     },
+     {
+      "descripcion": "RCA 202508101158-2025-VIII",
+      "id_seia": "2148027540",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2148027540"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Centro de Almacenamiento y Transferencia Recuperación y Revalorización de Residuos Tratamiento y Disposición de Desechos de Origen Industrial y Domiciliarios",
+      "id_seia": "2336",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2336&modo=ficha"
+     },
+     {
+      "nombre": "Optimización del Manejo de Residuos Industriales en el Relleno Sanitario de Copiulemu S.A.",
+      "id_seia": "1410449",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1410449&modo=ficha"
+     },
+     {
+      "nombre": "Optimización  del Sistema de Tratamiento de Residuos Industriales Líquidos  de Copiulemu S.A.",
+      "id_seia": "1987604",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1987604&modo=ficha"
+     },
+     {
+      "nombre": "Declaración de Impacto Ambiental \"Modificación Punto de Descarga Planta de Tratamiento de RILes Copiulemu\"",
+      "id_seia": "3377901",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3377901&modo=ficha"
+     },
+     {
+      "nombre": "AMPLIACIÓN RELLENO SANITARIO COPIULEMU, ETAPA 4",
+      "id_seia": "5547563",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5547563&modo=ficha"
+     },
+     {
+      "nombre": "Depósito de seguridad, etapa IV, Hidronor Copiulemu S.A",
+      "id_seia": "7764184",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7764184&modo=ficha"
+     },
+     {
+      "nombre": "Continuidad operativa Relleno Sanitario Hidronor Zona Sur",
+      "id_seia": "2148027540",
+      "estado": "Aprobado",
+      "titular": "Hidronor Chile S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2148027540&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-039-2013",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-12-2013",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/80",
+      "titular": "HIDRONOR COPIULEMU S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "A1. La falta de cobertura diaria en talud localizado en el vértice este-noreste del relleno sanitario etapa 2, quedando la basura expuesta y en consecuencia parte de ella es arrastrada por el viento.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "153/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "A2: La existencia de zonas de acumulación de residuos depositados en el vaso del depósito de seguridad 3, consistentes en borras (lodos) de plantas de tratamiento, sin el recubrimiento inmediato requerido, persistiendo residuo a la vista.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B1. El laboratorio habilitado no cuenta con los equipos destinados al análisis instrumental de calidad, a saber: tratabilidad, lixivialidad y ecotoxicidad (EC-50) de los residuos, que corresponde sea realizado de forma previa y posterior al proceso de inertización de éstos. Lo anterior con el objeto, por una parte, de determinar las dosificaciones de los productos a utilizar en la inertización, así como los resultados de ésta, y por otra, de registrar la información de control del sistema de tratamiento de riles. En efecto, se constató que el laboratorio solo dispone de una balanza de precisión para pesar muestras, pHmetro, refrigerados, desecador y estufa.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "153/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "B2: EL laboratorio no cuenta con tres salas diferenciadas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "B3: La omisión de realizar exámenes de tratabilidad, es decir aquellos ensayos que deben realizarse previa aceptación y disposición de residuos en los depósitos y aquellos ensayos post tratamiento de inertización, necesarios para verificar los resultados de ésta, a saber: ensayos de lixiviabilidad y ecotoxicidad (EC-50)",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "153/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "C1. El talud lateral del relleno sanitario localizado al este-noreste del frente de trabajo, presenta una pendiente no uniforme con una relación longitudinal general de 1:!",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "C2. La pendiente del talud lateral del relleno sanitario presenta carcavas, afloramiento de lixiviados y arrastre de basuras por efecto del viento, sin compactación observable.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "153/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "D1. La recepción de riles de terceros en una piscina distinta a aquella establecida en la RCA 153/2007. En efecto se constató que éstos se están recibiendo en la piscina N°4, cuya capacidad alcanza 10000 m3 y no en la piscina 1 cuya capacidad alcanza 2449 m3 aprox",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "D2. La capacidad de la planta de tratamiento de riles es inferior a lo establecido en la RCA 84/2009",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "153/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "E1. Incumplimiento de la condición de cierre de etapa respecto del deposito de seguridad, consistente en la instalación de una cobertura impermeable de geotextil en la parte superior del deposito y sobre esta la disposición de 50 cm de arcilla. Lo anterior quedo en evidencia al constatarse una carcava formada por el arrastre de aguas lluvias, con un afloramiento de material de residuo solido color negro, al centro del talud frontal del deposito.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "F1. Deficiencias en el sistema de captación y/o conducción de biogas a la antorca correspondiente. Especificamente se constato en multiple puntos del sector oeste de la etapa 2 del Relleno Sanitario, la emisión de burbujas de biogas a la atmosfera.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "153/2007",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1987604"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "G1. Omisión de llevar a cabo medidas establecidas en plan de actuación frente accidentes. En efecto, se constataron, por una parte, evidencias de derrame y escurrimiento de lixiviados hacia el canal perimetral de aguas lluvias adyacente al depósito de seguridad n°3 y su posterior vertimiento no controlado de residuos liquidos no tratados hacia el exterior del establecimiento, mediante canal perimetral de aguas lluvias hacia Ruta 0-50. Especificamente se constató la presencia de líquido con contenido de lixiviado en el canal perimetral de aguas lluvias en la parte ubicada frente al depósito de seguridad N°3, asi como marcas de nivel y pozas de lixiviado acumulado en el sector nor-noreste (nne) del depósito de seguridad N°3. Por otra parte, se constat´po que dicha situación se produjo durante los eventos de lluvia extrema ocurridos en junio de 2013, que ocasionaron la contingencia relativa a la piscina N°4, sin haberse constatado oportunamente.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-12-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100001299"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 173 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2017-03-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700016420"
+      },
+      "ultimo_documento": {
+       "nombre": "Memorandum DSC 562 Informa ejecución satisfactoria PDC",
+       "tipo": "Informa ejecución satisfactoria de PDC",
+       "fecha": "2017-03-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061000016419"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-161-2020",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "17-12-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2368",
+      "titular": "HIDRONOR CHILE SA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No contar con mecanismos de contención suficientes que permitan asegurar el correcto manejo y envío oportuno a la planta de tratamiento de osmosis inversa, de los lixiviados y las aguas lluvias con contacto que caen sobre el área del depósito, generando la contingencia de fecha 24 de junio de 2019.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "71/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5547563"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "81/2000",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2336"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Inadecuado manejo de lixiviados, al no contar con mecanismos de control, contención y supervisión necesarios, lo que llevó a la contingencia de derrame de fecha 22 y 23 de febrero de 2021, de al menos 300 m3 de lixiviados no tratados en el Estero Chaimávida (Curapalihue), provocando efectos adversos en la calidad de las aguas y en la fauna íctica del sector.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "360/2006",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1410449"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "71/2012",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5547563"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "81/2000",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2336"
+         },
+         {
+          "sigla": "RCA",
+          "numero": "84/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3377901"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No reportar la frecuencia de monitoreo exigida en su programa de monitoreo:\nEl establecimiento industrial no reportó la frecuencia de monitoreo exigida en la Res. Ex. SISS Nº 3262/09, de fecha 04 de Septiembre de 2009, modificada por la Res. Ex. SISS Nº 1022/10 de fecha 20 de abril de 2010, para todos los puntos de descarga y parámetros señalados en la Tabla N° 1 del Anexo de la presente Resolución, correspondiente a su Programa de Monitoreo mensual asociado al D.S. N° 90/2000, en los periodos de mayo, julio, septiembre y noviembre de 2018, para los parámetros Coliformes fecales, ph y Temperatura en el punto 1 Estero Las Puyas.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-12-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040232"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificacion Res. Ex. 9",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2026-02-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000091326"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Florida. La más cercana es Hualqui, a 26.2 km. Promedio del último año con norma de referencia: SO₂ 1.08 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Hualqui; NO₂ 2.38 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Hualqui; MP10 29.64 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Hualqui; MP2,5 20.56 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Hualqui.",
+  "estaciones": [
+   {
+    "nombre": "Hualqui",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 26.2,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/841",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.08,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.74,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 2.38,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2013-04-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 8.5,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2016-11-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.98,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.64,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-11-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.56,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 28
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 431 derechos de agua concedidos en Florida, por 4.528,7 l/s en total (superficial y corriente: 4.299,9 l/s, subterránea: 228,8 l/s). Quienes más tienen: Duhart Hnos. (2.500,0 l/s); Ana Harismendy Larroulet (1.100,0 l/s); Pablo Grollmus W. (210,0 l/s). Por uso: uso industrial 2.700,8 l/s; riego 1.355,7 l/s; bebida/uso domestico/saneamiento 175,2 l/s.",
+  "agua": {
+   "derechos": 431,
+   "caudal_total_l_s": 4528.74,
+   "por_tipo_l_s": {
+    "No Consuntivo": 2740.0,
+    "Consuntivo": 1788.74
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 4299.93,
+    "Subterranea": 228.8
+   },
+   "por_uso_l_s": {
+    "Uso Industrial": 2700.8,
+    "Riego": 1355.71,
+    "sin informar": 282.79,
+    "Bebida/Uso Domestico/Saneamiento": 175.22,
+    "Otros Usos": 11.82,
+    "SilvoAgropecuario": 2.4
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DUHART HNOS.",
+     "caudal_l_s": 2500.0
+    },
+    {
+     "titular": "ANA HARISMENDY LARROULET",
+     "caudal_l_s": 1100.0
+    },
+    {
+     "titular": "PABLO GROLLMUS W.",
+     "caudal_l_s": 210.0
+    },
+    {
+     "titular": "PABLO ESROLMUS",
+     "caudal_l_s": 200.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 106.17
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 49.0
+    },
+    {
+     "titular": "MARIO MARCELO SOLIS PINO",
+     "caudal_l_s": 40.0
+    },
+    {
+     "titular": "JUAN DOMINGO ANDREOLI GONZALEZ",
+     "caudal_l_s": 30.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

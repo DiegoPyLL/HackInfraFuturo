@@ -1,0 +1,591 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Curacaví",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "110160",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14566,
+     -33.4095
+    ]
+   },
+   "properties": {
+    "codigo": "110160",
+    "nombre": "Hospital de Curacaví",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Ambrosio O'Higgins 500",
+    "comuna": "Curacaví",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110140",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.904125,
+     -33.61001
+    ]
+   },
+   "properties": {
+    "codigo": "110140",
+    "nombre": "Hospital de Peñaflor",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "José Miguel Carrera 214",
+    "comuna": "Peñaflor",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200122",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87153,
+     -33.610078
+    ]
+   },
+   "properties": {
+    "codigo": "200122",
+    "nombre": "SAPU Dr. Fernando Monckeberg",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Concepcion 73",
+    "comuna": "Peñaflor",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "109811",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.876254,
+     -33.285726
+    ]
+   },
+   "properties": {
+    "codigo": "109811",
+    "nombre": "SAPU José Bauzá Frau",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Sargento Aldea 898",
+    "comuna": "Lampa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200132",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.124818,
+     -33.517179
+    ]
+   },
+   "properties": {
+    "codigo": "200132",
+    "nombre": "SAPU María Pinto",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Francisco Costabal 78",
+    "comuna": "María Pinto",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200130",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.895925,
+     -33.608746
+    ]
+   },
+   "properties": {
+    "codigo": "200130",
+    "nombre": "SAPU Peñaflor",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Costa Rica 1000",
+    "comuna": "Peñaflor",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201438",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.854393,
+     -33.402798
+    ]
+   },
+   "properties": {
+    "codigo": "201438",
+    "nombre": "Servicio de Urgencia Rural SUR Irene Frei Montalva",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "Camino Noviciado Km 17",
+    "comuna": "Pudahuel",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.85444,
+     -33.4028
+    ]
+   },
+   "properties": {
+    "codigo": "110410",
+    "nombre": "Centro Comunitario de Salud Familiar Irene Frei Montalva",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino Noviciado Km 17",
+    "comuna": "Pudahuel",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110477",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.02872,
+     -33.45557
+    ]
+   },
+   "properties": {
+    "codigo": "110477",
+    "nombre": "Centro Comunitario de Salud Familiar María Salas",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Batalla San Juan, Sector de Cerrillos",
+    "comuna": "Curacaví",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "111400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.82542,
+     -33.51317
+    ]
+   },
+   "properties": {
+    "codigo": "111400",
+    "nombre": "Centro Comunitario de Salud Familiar Rinconada de Maipú",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Independencia",
+    "comuna": "Maipú",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "109711",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.85303,
+     -33.30489
+    ]
+   },
+   "properties": {
+    "codigo": "109711",
+    "nombre": "Centro Comunitario de Salud Familiar Sol de Septiembre",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Arco Iris 367",
+    "comuna": "Lampa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110760",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12384,
+     -33.39079
+    ]
+   },
+   "properties": {
+    "codigo": "110760",
+    "nombre": "Centro Comunitario de Salud Familiar Valmi Aguirre",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Manuel Rodríguez 1155",
+    "comuna": "Curacaví",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110385",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12501,
+     -33.51714
+    ]
+   },
+   "properties": {
+    "codigo": "110385",
+    "nombre": "Centro de Salud Familiar Adriana Madrid De Costabal",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Francisco Costabal",
+    "comuna": "María Pinto",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110381",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.15045,
+     -33.64985
+    ]
+   },
+   "properties": {
+    "codigo": "110381",
+    "nombre": "Centro de Salud Familiar Alfarera Rosa Reyes Vilches",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Artesana Julita Vera 354",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110369",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87164,
+     -33.60998
+    ]
+   },
+   "properties": {
+    "codigo": "110369",
+    "nombre": "Centro de Salud Familiar Dr. Fernando Monckeberg",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "La Concepción 73",
+    "comuna": "Peñaflor",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "109311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.875532,
+     -33.277449
+    ]
+   },
+   "properties": {
+    "codigo": "109311",
+    "nombre": "Centro de Salud Familiar José Bauza Frau",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Barros Luco 1239",
+    "comuna": "Lampa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.89626,
+     -33.6088
+    ]
+   },
+   "properties": {
+    "codigo": "110308",
+    "nombre": "Centro de Salud Familiar Peñaflor",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Costa Rica 1000",
+    "comuna": "Peñaflor",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110440",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21091,
+     -33.56909
+    ]
+   },
+   "properties": {
+    "codigo": "110440",
+    "nombre": "Posta de Salud Rural Bollenar",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Valparaíso s",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110475",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.256737,
+     -33.503619
+    ]
+   },
+   "properties": {
+    "codigo": "110475",
+    "nombre": "Posta de Salud Rural Chorombo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Chorombo Alto",
+    "comuna": "María Pinto",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "107400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.144169,
+     -33.168029
+    ]
+   },
+   "properties": {
+    "codigo": "107400",
+    "nombre": "Posta de Salud Rural Colliguay",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Colliguay",
+    "comuna": "Quilpué",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110470",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18518,
+     -33.48836
+    ]
+   },
+   "properties": {
+    "codigo": "110470",
+    "nombre": "Posta de Salud Rural Las Mercedes ( María Pinto )",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Las Mercedes",
+    "comuna": "María Pinto",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110445",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11575,
+     -33.56916
+    ]
+   },
+   "properties": {
+    "codigo": "110445",
+    "nombre": "Posta de Salud Rural Pahuilmo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Calle Pahuilmo S/N°, Mallarauco",
+    "comuna": "Melipilla",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "109414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.886852,
+     -33.167423
+    ]
+   },
+   "properties": {
+    "codigo": "109414",
+    "nombre": "Posta de Salud Rural Polpaico",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Estación Principal y Darío Ovalle",
+    "comuna": "Tiltil",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110465",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10237,
+     -33.46678
+    ]
+   },
+   "properties": {
+    "codigo": "110465",
+    "nombre": "Posta de Salud Rural Santa Emilia",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Santa Emilia",
+    "comuna": "María Pinto",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "110276",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.896286,
+     -33.629126
+    ]
+   },
+   "properties": {
+    "codigo": "110276",
+    "nombre": "Fundación Vida Nueva (Clínica Psiquiátrica)",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Berlín A-1 26",
+    "comuna": "Peñaflor",
+    "en_comuna": false
+   }
+  }
+ ]
+}

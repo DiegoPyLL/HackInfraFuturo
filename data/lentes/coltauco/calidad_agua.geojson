@@ -1,0 +1,485 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "coltauco",
+  "caja": [
+   -71.1802,
+   -34.3808,
+   -70.9223,
+   -34.145
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 15,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92297868,
+     -34.18852589
+    ]
+   },
+   "properties": {
+    "id": "dga:06010021",
+    "red": "DGA",
+    "cod_bna": "06010021",
+    "nombre": "Aguacoop Ltda",
+    "medio": "cauce de agua superficial",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18852589,
+    "lon": -70.92297868,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95053178,
+     -34.23814235
+    ]
+   },
+   "properties": {
+    "id": "dga:06012001",
+    "red": "DGA",
+    "cod_bna": "06012001",
+    "nombre": "Rio Cachapoal En Puente Coinco (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "1973-02-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.23814235,
+    "lon": -70.95053178,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.13585013,
+     -34.31792102
+    ]
+   },
+   "properties": {
+    "id": "dga:06012020",
+    "red": "DGA",
+    "cod_bna": "06012020",
+    "nombre": "Apr Idahue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.31792102,
+    "lon": -71.13585013,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.93205481,
+     -34.21775973
+    ]
+   },
+   "properties": {
+    "id": "dga:06012021",
+    "red": "DGA",
+    "cod_bna": "06012021",
+    "nombre": "Apr California",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.21775973,
+    "lon": -70.93205481,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.00561323,
+     -34.26217506
+    ]
+   },
+   "properties": {
+    "id": "dga:06012022",
+    "red": "DGA",
+    "cod_bna": "06012022",
+    "nombre": "Apr El Molino - El Álamo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.26217506,
+    "lon": -71.00561323,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05178525,
+     -34.30896291
+    ]
+   },
+   "properties": {
+    "id": "dga:06012023",
+    "red": "DGA",
+    "cod_bna": "06012023",
+    "nombre": "Apr El Rulo Millahue De Coico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coinco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30896291,
+    "lon": -71.05178525,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01677031,
+     -34.30053724
+    ]
+   },
+   "properties": {
+    "id": "dga:06012024",
+    "red": "DGA",
+    "cod_bna": "06012024",
+    "nombre": "Apr El Rulo Millahue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coinco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30053724,
+    "lon": -71.01677031,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10372026,
+     -34.29276304
+    ]
+   },
+   "properties": {
+    "id": "dga:06012025",
+    "red": "DGA",
+    "cod_bna": "06012025",
+    "nombre": "Apr Idahuillo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.29276304,
+    "lon": -71.10372026,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.00350761,
+     -34.23932559
+    ]
+   },
+   "properties": {
+    "id": "dga:06012026",
+    "red": "DGA",
+    "cod_bna": "06012026",
+    "nombre": "Apr Lo De Cuevas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.23932559,
+    "lon": -71.00350761,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01869626,
+     -34.27659392
+    ]
+   },
+   "properties": {
+    "id": "dga:06012027",
+    "red": "DGA",
+    "cod_bna": "06012027",
+    "nombre": "Apr Monte Grande",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.27659392,
+    "lon": -71.01869626,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07964253,
+     -34.24672212
+    ]
+   },
+   "properties": {
+    "id": "dga:06012028",
+    "red": "DGA",
+    "cod_bna": "06012028",
+    "nombre": "Apr Rinconada De Parral Pozo N°2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coltauco",
+    "vigente": true,
+    "desde": "2014-10-14",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.24672212,
+    "lon": -71.07964253,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94046937,
+     -34.19941312
+    ]
+   },
+   "properties": {
+    "id": "dga:06012030",
+    "red": "DGA",
+    "cod_bna": "06012030",
+    "nombre": "Apr Union Polonia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2018-10-11",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.19941312,
+    "lon": -70.94046937,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9640734,
+     -34.35726894
+    ]
+   },
+   "properties": {
+    "id": "dga:06015013",
+    "red": "DGA",
+    "cod_bna": "06015013",
+    "nombre": "A.P. Quinta De Tilcoco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Quinta de Tilcoco",
+    "vigente": true,
+    "desde": "1969-02-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.35726894,
+    "lon": -70.9640734,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.02678874,
+     -34.35887001
+    ]
+   },
+   "properties": {
+    "id": "dga:06015022",
+    "red": "DGA",
+    "cod_bna": "06015022",
+    "nombre": "Apr La Estacada Alto Del Río Planta N1",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quinta de Tilcoco",
+    "vigente": true,
+    "desde": "2014-10-16",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.35887001,
+    "lon": -71.02678874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01223642,
+     -34.34818235
+    ]
+   },
+   "properties": {
+    "id": "dga:06015028",
+    "red": "DGA",
+    "cod_bna": "06015028",
+    "nombre": "Apr Guacarhue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quinta de Tilcoco",
+    "vigente": true,
+    "desde": "2018-08-21",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.34818235,
+    "lon": -71.01223642,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

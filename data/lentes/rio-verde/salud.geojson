@@ -1,0 +1,134 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Río Verde",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "126100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.896232,
+     -53.12215
+    ]
+   },
+   "properties": {
+    "codigo": "126100",
+    "nombre": "Hospital Clínico de Magallanes Dr. Lautaro Navarro Avaria",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Los Flamencos 1364",
+    "comuna": "Punta Arenas",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201069",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.93044,
+     -53.155217
+    ]
+   },
+   "properties": {
+    "codigo": "201069",
+    "nombre": "SAPU Carlos Ibañez",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Frei 1102",
+    "comuna": "Punta Arenas",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.41302,
+     -52.42827
+    ]
+   },
+   "properties": {
+    "codigo": "126403",
+    "nombre": "Posta de Atención Primaria Fernando Ampuero Cheuquel",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Villa Tehuenches",
+    "comuna": "Laguna Blanca",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.46342,
+     -52.65109
+    ]
+   },
+   "properties": {
+    "codigo": "126402",
+    "nombre": "Posta de Salud Rural Germán Saldivia Teneb",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Río Verde",
+    "comuna": "Río Verde",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "126212",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.91057,
+     -53.164726
+    ]
+   },
+   "properties": {
+    "codigo": "126212",
+    "nombre": "Clínica de Recuperación Hogar de Cristo Juan Pablo II",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Balmaceda 736",
+    "comuna": "Punta Arenas",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

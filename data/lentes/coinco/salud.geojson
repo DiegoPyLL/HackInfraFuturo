@@ -1,0 +1,914 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Coinco",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "115103",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17305,
+     -34.38959
+    ]
+   },
+   "properties": {
+    "codigo": "115103",
+    "nombre": "Hospital Del Salvador de Peumo",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "San Juan de Dios 20",
+    "comuna": "Peumo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115104",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.853259,
+     -34.411325
+    ]
+   },
+   "properties": {
+    "codigo": "115104",
+    "nombre": "Hospital Dr. Ricardo Valenzuela Sáez (Rengo)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Renato Correa Labra 210",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115241",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.77798,
+     -34.13996
+    ]
+   },
+   "properties": {
+    "codigo": "115241",
+    "nombre": "Hospital Penitenciario de Rancagua",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Fuerzas Armadas y de Orden",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "La Gonzalina",
+    "comuna": "Rancagua",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95392,
+     -34.26859
+    ]
+   },
+   "properties": {
+    "codigo": "115102",
+    "nombre": "Hospital de Coínco",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Francisco Díaz Muñoz 157",
+    "comuna": "Coinco",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200147",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.837337,
+     -34.348629
+    ]
+   },
+   "properties": {
+    "codigo": "200147",
+    "nombre": "SAPU Rosario",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "San Ignacio 145",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200562",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.851097,
+     -34.394698
+    ]
+   },
+   "properties": {
+    "codigo": "200562",
+    "nombre": "SAR Dr. Rienzi Valencia",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Arturo Prat 1850",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200854",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08382,
+     -34.287581
+    ]
+   },
+   "properties": {
+    "codigo": "200854",
+    "nombre": "SUR Coltauco",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Arturo Prat",
+    "comuna": "Coltauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200859",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.961128,
+     -34.223273
+    ]
+   },
+   "properties": {
+    "codigo": "200859",
+    "nombre": "SUR Doñihue",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Dr. Sanhueza",
+    "comuna": "Doñihue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200861",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.814625,
+     -34.212979
+    ]
+   },
+   "properties": {
+    "codigo": "200861",
+    "nombre": "SUR Olivar",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Rafael Estrada 200",
+    "comuna": "Olivar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201815",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.964852,
+     -34.352235
+    ]
+   },
+   "properties": {
+    "codigo": "201815",
+    "nombre": "SUR Quinta de Tilcoco",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Jaime Barrientos 302",
+    "comuna": "Quinta de Tilcoco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200863",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.817122,
+     -34.287958
+    ]
+   },
+   "properties": {
+    "codigo": "200863",
+    "nombre": "SUR Requínoa",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Comercio",
+    "comuna": "Requínoa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200485",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.80946,
+     -34.27673
+    ]
+   },
+   "properties": {
+    "codigo": "200485",
+    "nombre": "Centro Comunitario de Salud Familiar Chumaquito",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino El Descanso, sector Chumaquito 21",
+    "comuna": "Requínoa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115712",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0163,
+     -34.35577
+    ]
+   },
+   "properties": {
+    "codigo": "115712",
+    "nombre": "Centro Comunitario de Salud Familiar Guacarhue",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "José María Caro",
+    "comuna": "Quinta de Tilcoco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200931",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.02582,
+     -34.26504
+    ]
+   },
+   "properties": {
+    "codigo": "200931",
+    "nombre": "Centro Comunitario de Salud Familiar Loreto",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Juan Pablo II, sector Loreto. 143",
+    "comuna": "Coltauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96113,
+     -34.22327
+    ]
+   },
+   "properties": {
+    "codigo": "115308",
+    "nombre": "Centro de Salud Familiar Doñihue",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Dr. Sanhueza",
+    "comuna": "Doñihue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115309",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08382,
+     -34.28758
+    ]
+   },
+   "properties": {
+    "codigo": "115309",
+    "nombre": "Centro de Salud Familiar Francisco Labrin de Coltauco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Arturo Prat",
+    "comuna": "Coltauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115321",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88967,
+     -34.19892
+    ]
+   },
+   "properties": {
+    "codigo": "115321",
+    "nombre": "Centro de Salud Familiar Lo Miranda",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Pedro Aguirre Cerda",
+    "comuna": "Doñihue",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115327",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81463,
+     -34.21298
+    ]
+   },
+   "properties": {
+    "codigo": "115327",
+    "nombre": "Centro de Salud Familiar Olivar Alto",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Rafael Estrada 200",
+    "comuna": "Olivar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115312",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96577,
+     -34.35329
+    ]
+   },
+   "properties": {
+    "codigo": "115312",
+    "nombre": "Centro de Salud Familiar Quinta de Tilcoco",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Jaime Barrientos 302",
+    "comuna": "Quinta de Tilcoco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115329",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8506,
+     -34.39435
+    ]
+   },
+   "properties": {
+    "codigo": "115329",
+    "nombre": "Centro de Salud Familiar Rengo",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Arturo Prat 1850",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200632",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.85009,
+     -34.40961
+    ]
+   },
+   "properties": {
+    "codigo": "200632",
+    "nombre": "Centro de Salud Familiar Rengo Consejal Gavino Martinez Maturana",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Quintalba 610",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115310",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81712,
+     -34.28796
+    ]
+   },
+   "properties": {
+    "codigo": "115310",
+    "nombre": "Centro de Salud Familiar Requínoa",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Comercio",
+    "comuna": "Requínoa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115322",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.83763,
+     -34.34891
+    ]
+   },
+   "properties": {
+    "codigo": "115322",
+    "nombre": "Centro de Salud Familiar Rosario",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "San Ignacio",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115418",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78181,
+     -34.39727
+    ]
+   },
+   "properties": {
+    "codigo": "115418",
+    "nombre": "Posta de Salud Rural Cerrillos (Rengo)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bernardo O'Higgins",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.001,
+     -34.40785
+    ]
+   },
+   "properties": {
+    "codigo": "115419",
+    "nombre": "Posta de Salud Rural Corcolén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Corcolén",
+    "comuna": "Malloa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115409",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8528,
+     -34.26923
+    ]
+   },
+   "properties": {
+    "codigo": "115409",
+    "nombre": "Posta de Salud Rural El Abra",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Campo Lindo 1",
+    "comuna": "Requínoa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200225",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.900765,
+     -34.330563
+    ]
+   },
+   "properties": {
+    "codigo": "200225",
+    "nombre": "Posta de Salud Rural Esmeralda",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Camino Rosario – Quinta de Tilcoco, Sector Esmeralda 5891",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115405",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14715,
+     -34.29207
+    ]
+   },
+   "properties": {
+    "codigo": "115405",
+    "nombre": "Posta de Salud Rural Idahue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Idahue",
+    "comuna": "Coltauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115472",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87162,
+     -34.38231
+    ]
+   },
+   "properties": {
+    "codigo": "115472",
+    "nombre": "Posta de Salud Rural Lo Cartagena",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Lo Cartagena",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.99924,
+     -34.2312
+    ]
+   },
+   "properties": {
+    "codigo": "115407",
+    "nombre": "Posta de Salud Rural Lo de Cuevas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Lo de Cuevas",
+    "comuna": "Coltauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115420",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81404,
+     -34.37844
+    ]
+   },
+   "properties": {
+    "codigo": "115420",
+    "nombre": "Posta de Salud Rural Lo de Lobos",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Lo de Lobo",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115411",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78467,
+     -34.22395
+    ]
+   },
+   "properties": {
+    "codigo": "115411",
+    "nombre": "Posta de Salud Rural Los Lirios",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Los Lirios",
+    "comuna": "Requínoa",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115481",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87625,
+     -34.23218
+    ]
+   },
+   "properties": {
+    "codigo": "115481",
+    "nombre": "Posta de Salud Rural Olivar Bajo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Julio Montt",
+    "comuna": "Olivar",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115425",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.167482,
+     -34.427856
+    ]
+   },
+   "properties": {
+    "codigo": "115425",
+    "nombre": "Posta de Salud Rural Pencahue",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Pencahue",
+    "comuna": "San Vicente",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.79195,
+     -34.43388
+    ]
+   },
+   "properties": {
+    "codigo": "115417",
+    "nombre": "Posta de Salud Rural Popeta",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "La Granja, Caserío Popeta",
+    "comuna": "Rengo",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07092,
+     -34.24288
+    ]
+   },
+   "properties": {
+    "codigo": "115406",
+    "nombre": "Posta de Salud Rural Rinconada de Parral",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Rinconada de Parral",
+    "comuna": "Coltauco",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115424",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.099934,
+     -34.364792
+    ]
+   },
+   "properties": {
+    "codigo": "115424",
+    "nombre": "Posta de Salud Rural Zúñiga",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "El Manzano",
+    "comuna": "San Vicente",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201662",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.019509,
+     -34.307975
+    ]
+   },
+   "properties": {
+    "codigo": "201662",
+    "nombre": "Posta de Salud RuralL El Rulo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Callejon la Escuela s/n",
+    "comuna": "Coinco",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "115222",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.743286,
+     -34.166293
+    ]
+   },
+   "properties": {
+    "codigo": "115222",
+    "nombre": "Clínica de Salud Integral",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Cáceres 645",
+    "comuna": "Rancagua",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

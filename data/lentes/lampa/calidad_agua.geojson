@@ -1,0 +1,965 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "lampa",
+  "caja": [
+   -71.0141,
+   -33.4745,
+   -70.6358,
+   -33.0947
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 31,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.78342295,
+     -33.31718111
+    ]
+   },
+   "properties": {
+    "id": "dga:05730010",
+    "red": "DGA",
+    "cod_bna": "05730010",
+    "nombre": "Zanjon De La Aguada En C.Ortuzano (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lampa",
+    "vigente": false,
+    "desde": "1994-03-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.31718111,
+    "lon": -70.78342295,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.81878821,
+     -33.43717611
+    ]
+   },
+   "properties": {
+    "id": "dga:05730011",
+    "red": "DGA",
+    "cod_bna": "05730011",
+    "nombre": "Rio Mapocho En Pte Pudahuel",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pudahuel",
+    "vigente": false,
+    "desde": "1928-12-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.43717611,
+    "lon": -70.81878821,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.6607693,
+     -33.46599729
+    ]
+   },
+   "properties": {
+    "id": "dga:05730044",
+    "red": "DGA",
+    "cod_bna": "05730044",
+    "nombre": "Pozo Parque O'Higgins",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Santiago",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.46599729,
+    "lon": -70.6607693,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.7649165,
+     -33.36302333
+    ]
+   },
+   "properties": {
+    "id": "dga:05730047",
+    "red": "DGA",
+    "cod_bna": "05730047",
+    "nombre": "Pozo Fundo Las Casas Asentamiento Colo Colo",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Quilicura",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.36302333,
+    "lon": -70.7649165,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76521624,
+     -33.36243289
+    ]
+   },
+   "properties": {
+    "id": "dga:05730048",
+    "red": "DGA",
+    "cod_bna": "05730048",
+    "nombre": "Pozo Casas De Colo Colo",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Quilicura",
+    "vigente": true,
+    "desde": "2003-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.36243289,
+    "lon": -70.76521624,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8237098,
+     -33.44723095
+    ]
+   },
+   "properties": {
+    "id": "dga:05730058",
+    "red": "DGA",
+    "cod_bna": "05730058",
+    "nombre": "Rio Mapocho Despues De Junta E.Colina",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pudahuel",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.44723095,
+    "lon": -70.8237098,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.82219237,
+     -33.43331154
+    ]
+   },
+   "properties": {
+    "id": "dga:05730059",
+    "red": "DGA",
+    "cod_bna": "05730059",
+    "nombre": "Apr Casas De Pudahuel",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pudahuel",
+    "vigente": true,
+    "desde": "2015-11-04",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.43331154,
+    "lon": -70.82219237,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.82259044,
+     -33.11356714
+    ]
+   },
+   "properties": {
+    "id": "dga:05732013",
+    "red": "DGA",
+    "cod_bna": "05732013",
+    "nombre": "Apr Punta Peuco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tiltil",
+    "vigente": true,
+    "desde": "2015-10-05",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.11356714,
+    "lon": -70.82259044,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.79149244,
+     -33.10411596
+    ]
+   },
+   "properties": {
+    "id": "dga:05732014",
+    "red": "DGA",
+    "cod_bna": "05732014",
+    "nombre": "Apr Santa Matilde",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tiltil",
+    "vigente": true,
+    "desde": "2015-10-05",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.10411596,
+    "lon": -70.79149244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8872706,
+     -33.16697479
+    ]
+   },
+   "properties": {
+    "id": "dga:05733016",
+    "red": "DGA",
+    "cod_bna": "05733016",
+    "nombre": "Apr Estacion Polpaico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Tiltil",
+    "vigente": true,
+    "desde": "2015-10-05",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.16697479,
+    "lon": -70.8872706,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.77036644,
+     -33.22328942
+    ]
+   },
+   "properties": {
+    "id": "dga:05734013",
+    "red": "DGA",
+    "cod_bna": "05734013",
+    "nombre": "Apr Batuco-Santa Sara",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Lampa",
+    "vigente": true,
+    "desde": "2015-10-07",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.22328942,
+    "lon": -70.77036644,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76203905,
+     -33.21467792
+    ]
+   },
+   "properties": {
+    "id": "dga:05734014",
+    "red": "DGA",
+    "cod_bna": "05734014",
+    "nombre": "Apr Ejemplo Campesino",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-07",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.21467792,
+    "lon": -70.76203905,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8789996,
+     -33.25412475
+    ]
+   },
+   "properties": {
+    "id": "dga:05734015",
+    "red": "DGA",
+    "cod_bna": "05734015",
+    "nombre": "Apr El Lucero",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Lampa",
+    "vigente": true,
+    "desde": "2015-10-30",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.25412475,
+    "lon": -70.8789996,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.84851097,
+     -33.27219421
+    ]
+   },
+   "properties": {
+    "id": "dga:05734016",
+    "red": "DGA",
+    "cod_bna": "05734016",
+    "nombre": "Apr Nuevo Porvenir",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Lampa",
+    "vigente": true,
+    "desde": "2015-10-30",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.27219421,
+    "lon": -70.84851097,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.83224263,
+     -33.19743089
+    ]
+   },
+   "properties": {
+    "id": "dga:05734017",
+    "red": "DGA",
+    "cod_bna": "05734017",
+    "nombre": "Laguna Norte Batuco",
+    "medio": "cauce de agua superficial",
+    "comuna": "Lampa",
+    "vigente": true,
+    "desde": "2020-12-11",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.19743089,
+    "lon": -70.83224263,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.64917605,
+     -33.17779719
+    ]
+   },
+   "properties": {
+    "id": "dga:05735002",
+    "red": "DGA",
+    "cod_bna": "05735002",
+    "nombre": "Canal Colina En Compuerta Vargas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "1968-06-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.17779719,
+    "lon": -70.64917605,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73648102,
+     -33.26884988
+    ]
+   },
+   "properties": {
+    "id": "dga:05735016",
+    "red": "DGA",
+    "cod_bna": "05735016",
+    "nombre": "Apr Estacion Colina",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-07",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.26884988,
+    "lon": -70.73648102,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.67703874,
+     -33.26551762
+    ]
+   },
+   "properties": {
+    "id": "dga:05735017",
+    "red": "DGA",
+    "cod_bna": "05735017",
+    "nombre": "Apr Hermanos Carrera",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-06",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.26551762,
+    "lon": -70.67703874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.72286653,
+     -33.26274452
+    ]
+   },
+   "properties": {
+    "id": "dga:05735018",
+    "red": "DGA",
+    "cod_bna": "05735018",
+    "nombre": "Apr Los Diecisiete",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-30",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.26274452,
+    "lon": -70.72286653,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.67982344,
+     -33.24162621
+    ]
+   },
+   "properties": {
+    "id": "dga:05735019",
+    "red": "DGA",
+    "cod_bna": "05735019",
+    "nombre": "Apr Manuel Rodriguez",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-06",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.24162621,
+    "lon": -70.67982344,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.68898362,
+     -33.17601884
+    ]
+   },
+   "properties": {
+    "id": "dga:05735020",
+    "red": "DGA",
+    "cod_bna": "05735020",
+    "nombre": "Apr Reina Norte",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-07",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.17601884,
+    "lon": -70.68898362,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65675841,
+     -33.20912624
+    ]
+   },
+   "properties": {
+    "id": "dga:05735021",
+    "red": "DGA",
+    "cod_bna": "05735021",
+    "nombre": "Apr Santa Filomena-San Luis",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-30",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.20912624,
+    "lon": -70.65675841,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.69260455,
+     -33.27051027
+    ]
+   },
+   "properties": {
+    "id": "dga:05735022",
+    "red": "DGA",
+    "cod_bna": "05735022",
+    "nombre": "Apr Santa Luisa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.27051027,
+    "lon": -70.69260455,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73205064,
+     -33.23856493
+    ]
+   },
+   "properties": {
+    "id": "dga:05735023",
+    "red": "DGA",
+    "cod_bna": "05735023",
+    "nombre": "Apr Santa Marta De Liray",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-07",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.23856493,
+    "lon": -70.73205064,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.82880085,
+     -33.43660498
+    ]
+   },
+   "properties": {
+    "id": "dga:05736001",
+    "red": "DGA",
+    "cod_bna": "05736001",
+    "nombre": "Estero Lampa Antes Rio Mapocho (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pudahuel",
+    "vigente": true,
+    "desde": "1972-03-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.43660498,
+    "lon": -70.82880085,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.70619974,
+     -33.27235352
+    ]
+   },
+   "properties": {
+    "id": "dga:05736005",
+    "red": "DGA",
+    "cod_bna": "05736005",
+    "nombre": "Pozo Fundo El Algarrobal",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.27235352,
+    "lon": -70.70619974,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.87269971,
+     -33.27828901
+    ]
+   },
+   "properties": {
+    "id": "dga:05736006",
+    "red": "DGA",
+    "cod_bna": "05736006",
+    "nombre": "Pozo Asentamiento Central Lo Vargas",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Lampa",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.27828901,
+    "lon": -70.87269971,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.84882826,
+     -33.36758229
+    ]
+   },
+   "properties": {
+    "id": "dga:05736007",
+    "red": "DGA",
+    "cod_bna": "05736007",
+    "nombre": "Pozo Crucero Peralillo",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Lampa",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.36758229,
+    "lon": -70.84882826,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76555768,
+     -33.36071458
+    ]
+   },
+   "properties": {
+    "id": "dga:05736009",
+    "red": "DGA",
+    "cod_bna": "05736009",
+    "nombre": "Apr Colo Colo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Quilicura",
+    "vigente": true,
+    "desde": "2015-11-03",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.36071458,
+    "lon": -70.76555768,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.69703923,
+     -33.29107484
+    ]
+   },
+   "properties": {
+    "id": "dga:05736010",
+    "red": "DGA",
+    "cod_bna": "05736010",
+    "nombre": "Apr Las Canteras",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Colina",
+    "vigente": true,
+    "desde": "2015-10-06",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.29107484,
+    "lon": -70.69703923,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88148851,
+     -33.39747272
+    ]
+   },
+   "properties": {
+    "id": "dga:05736011",
+    "red": "DGA",
+    "cod_bna": "05736011",
+    "nombre": "Apr Noviciado-Peralito",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Pudahuel",
+    "vigente": true,
+    "desde": "2015-11-03",
+    "hasta": "",
+    "subcuenca": "Mapocho Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -33.39747272,
+    "lon": -70.88148851,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

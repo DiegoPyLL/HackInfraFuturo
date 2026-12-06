@@ -1,0 +1,191 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Pucón",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.160504,
+     -39.487538
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Lican Ray",
+    "tipo_unidad": "Retén",
+    "comuna": "Villarrica",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.70609,
+     -39.347497
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Catripulli",
+    "tipo_unidad": "Retén",
+    "comuna": "Curarrehue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.977659,
+     -39.277521
+    ]
+   },
+   "properties": {
+    "nombre": "9na. Comisaría Pucon",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Pucón",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.555956,
+     -39.534062
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Puesco (F)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Curarrehue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.587532,
+     -39.359463
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Curarrehue (F)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Curarrehue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.474103,
+     -39.116442
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Reigolil (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Curarrehue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.008385,
+     -39.56654
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Conaripe",
+    "tipo_unidad": "Retén",
+    "comuna": "Panguipulli",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.23309,
+     -39.27894
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Villarrica",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "José Miguel Carrera 825, Villarrica",
+    "unidades": [
+     "Brigada de Investigación Criminal Villarrica"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+[
+ {
+  "pregunta": "Vivo en Tiltil. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Tiltil tiene 19.742 habitantes (Censo 2024). En Tiltil el SEIA registra 456 proyectos desde 1993: 207 aprobados y 4 en calificación hoy. En los últimos 5 años se aprobaron 25. Lo que viene (en calificación): Concesión Ruta 5 Santiago - Los Vilos: Tramo 1 Santiago - Tunel El Melón (Sociedad Concesionaria Nueva Aconcagua S.A., EIA, US$ 456 millones); Proyecto Sistema de Almacenamiento BESS Las Bateas y Seccionamiento 220 kV (BESS LAS BATEAS SPA, DIA, US$ 266 millones); Modificación de Línea de Transmisión Eléctrica 220 kV Polpaico ? Confluencia, tramo entre torres E-45 y E-63 (Anglo American Sur S.A, EIA, US$ 10 millones); Continuidad de Explotación Mina Caolín El Guindo (Cemento Polpaico S.A., EIA, inversión no informada).",
+  "en_calificacion": [
+   {
+    "id": "2170028940",
+    "nombre": "Concesión Ruta 5 Santiago - Los Vilos: Tramo 1 Santiago - Tunel El Melón",
+    "titular": "Sociedad Concesionaria Nueva Aconcagua S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 456.1864,
+    "fecha_presentacion": "27/11/2026",
+    "tipologia_descripcion": "Caminos públicos que pueden afectar áreas protegidas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2170028940&modo=ficha"
+   },
+   {
+    "id": "2168785734",
+    "nombre": "Proyecto Sistema de Almacenamiento BESS Las Bateas y Seccionamiento 220 kV",
+    "titular": "BESS LAS BATEAS SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 266.0,
+    "fecha_presentacion": "15/09/2026",
+    "tipologia_descripcion": "Subestaciones",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168785734&modo=ficha"
+   },
+   {
+    "id": "2162890107",
+    "nombre": "Modificación de Línea de Transmisión Eléctrica 220 kV Polpaico ? Confluencia, tramo entre torres E-45 y E-63",
+    "titular": "Anglo American Sur S.A",
+    "presentacion": "EIA",
+    "inversion_mmusd": 10.5,
+    "fecha_presentacion": "04/11/2024",
+    "tipologia_descripcion": "Líneas de transmisión eléctrica de alto voltaje",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162890107&modo=ficha"
+   },
+   {
+    "id": "2165451075",
+    "nombre": "Continuidad de Explotación Mina Caolín El Guindo",
+    "titular": "Cemento Polpaico S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 0.486,
+    "fecha_presentacion": "26/06/2025",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165451075&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 25,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 0 instalaciones en Tiltil: 0 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Tiltil. La más cercana es Quilicura, a 33.9 km. Promedio del último año con norma de referencia: MP10 58.88 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Quilicura; MP2,5 20.28 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Quilicura. Con lo que viene (4 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Quilicura",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 33.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D30",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 58.88,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 11
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-04-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.28,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 0 derechos de agua concedidos en Tiltil. El agua de mar no requiere derechos de la DGA: en el SEIA hay 1 proyectos de desalación (1 aprobados); los más recientes: Incorporación de unidad de osmosis inversa al tratamiento de Riles existente.",
+  "agua": {
+   "derechos": 0,
+   "caudal_total_l_s": 0,
+   "por_tipo_l_s": {},
+   "por_naturaleza_l_s": {},
+   "por_uso_l_s": {},
+   "titulares_l_s": [],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [
+    {
+     "id": "2155284857",
+     "nombre": "Incorporación de unidad de osmosis inversa al tratamiento de Riles existente",
+     "titular": "Envases Impresos SpA",
+     "estado": "Aprobado",
+     "fecha_presentacion": "21/03/2022",
+     "inversion_mmusd": 0.3,
+     "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2155284857&modo=ficha"
+    }
+   ],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

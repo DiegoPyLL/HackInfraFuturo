@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "torres-del-paine",
+  "caja": [
+   -73.2199,
+   -51.3245,
+   -72.8702,
+   -50.9339
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95836286,
+     -51.16199416
+    ]
+   },
+   "properties": {
+    "id": "dga:12281000",
+    "red": "DGA",
+    "cod_bna": "12281000",
+    "nombre": "Rio Paine En Desembocadura Lago Toro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Torres del Paine",
+    "vigente": true,
+    "desde": "2011-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Serrano",
+    "actualizado": "2022-07-01",
+    "lat": -51.16199416,
+    "lon": -72.95836286,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01092999,
+     -51.18816255
+    ]
+   },
+   "properties": {
+    "id": "dga:12287001",
+    "red": "DGA",
+    "cod_bna": "12287001",
+    "nombre": "Rio Grey Antes Junta Serrano",
+    "medio": "cauce de agua superficial",
+    "comuna": "Torres del Paine",
+    "vigente": true,
+    "desde": "1900-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Serrano",
+    "actualizado": "2022-07-01",
+    "lat": -51.18816255,
+    "lon": -73.01092999,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95998708,
+     -51.19260021
+    ]
+   },
+   "properties": {
+    "id": "dga:12289002",
+    "red": "DGA",
+    "cod_bna": "12289002",
+    "nombre": "Rio Serrano En Desague Lago Del Toro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Torres del Paine",
+    "vigente": true,
+    "desde": "1997-04-01",
+    "hasta": "",
+    "subcuenca": "Rio Serrano",
+    "actualizado": "2022-07-01",
+    "lat": -51.19260021,
+    "lon": -72.95998708,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.98319294,
+     -51.21770745
+    ]
+   },
+   "properties": {
+    "id": "dga:12289003",
+    "red": "DGA",
+    "cod_bna": "12289003",
+    "nombre": "Rio Serrano Antes Junta Grey",
+    "medio": "cauce de agua superficial",
+    "comuna": "Torres del Paine",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2002-11-22",
+    "subcuenca": "Rio Serrano",
+    "actualizado": "2022-07-01",
+    "lat": -51.21770745,
+    "lon": -72.98319294,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.99507491,
+     -51.23427056
+    ]
+   },
+   "properties": {
+    "id": "dga:12289004",
+    "red": "DGA",
+    "cod_bna": "12289004",
+    "nombre": "Rio Serrano Pasado El Pueblito Rio Serrano",
+    "medio": "cauce de agua superficial",
+    "comuna": "Torres del Paine",
+    "vigente": true,
+    "desde": "2011-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Serrano",
+    "actualizado": "2022-07-01",
+    "lat": -51.23427056,
+    "lon": -72.99507491,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

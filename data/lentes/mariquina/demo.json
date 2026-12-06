@@ -1,0 +1,678 @@
+[
+ {
+  "pregunta": "Vivo en Mariquina. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Mariquina tiene 22.973 habitantes (Censo 2024). En Mariquina el SEIA registra 168 proyectos desde 1993: 65 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 28 instalaciones en Mariquina: 182 fiscalizaciones y 4 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Celco Valdivia (D-001-2016, en curso); Discoteque La Playa (D-022-2026, en curso); Fundo Las Camelias Spa (F-024-2024, con un programa de cumplimiento en ejecución); Ypf Mariquina (A-003-2022, con un programa de cumplimiento en ejecución). Multas registradas en SNIFA: 6.067,5 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 14 hechos (2 gravísimos, 3 graves y 8 leves); 10 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Celco Valdivia (D-001-2016, gravísimo, incumple la RCA 279/1998): «No informar la contingencia del derrame de licor verde ocurrido el día 17 de enero de 2014 como consecuencia de un trip de caldera, debiendo hacerlo».\n• Fundo Las Camelias Spa (F-024-2024, grave): «Ejecución de un proyecto de extracción industrial de áridos, correspondiendo a una extracción de más de 100.000 m³ totales de material removido durante la vida útil del proyecto el cual abarca una superficie total mayor a 5 hectáreas, sin contar con una Resolución de Calificación Ambiental que lo autorice».\nLos otros 2 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.\n\nCon resolución sancionatoria ya dictada, aunque SNIFA aún los muestra abiertos: D-001-2016 (Resolución Sancionatoria, 15-12-2017); D-022-2026 (Resolución Sancionatoria, 10-11-2026).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "CELCO VALDIVIA",
+    "id_sma": "2564",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta de papeles y cartones",
+    "lat": -39.5609128,
+    "lon": -72.9067624,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2564",
+    "multa_total_uta": 6065.2,
+    "fiscalizaciones": 110,
+    "rca": [
+     {
+      "descripcion": "RCA 763-2005-XIV",
+      "id_seia": "604793",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=604793"
+     },
+     {
+      "descripcion": "RCA 106-2007-XIV",
+      "id_seia": "1207567",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1207567"
+     },
+     {
+      "descripcion": "RCA 40-2008-XIV",
+      "id_seia": "2322657",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2322657"
+     },
+     {
+      "descripcion": "RCA 31-2008-XIV",
+      "id_seia": "2530557",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2530557"
+     },
+     {
+      "descripcion": "RCA 28-2009-XIV",
+      "id_seia": "3251312",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3251312"
+     },
+     {
+      "descripcion": "RCA 76-2009-XIV",
+      "id_seia": "3787574",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3787574"
+     },
+     {
+      "descripcion": "RCA 9-2010-XIV",
+      "id_seia": "4115586",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4115586"
+     },
+     {
+      "descripcion": "RCA 109-2010-XIV",
+      "id_seia": "4390142",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4390142"
+     },
+     {
+      "descripcion": "RCA 110-2010-XIV",
+      "id_seia": "4429487",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4429487"
+     },
+     {
+      "descripcion": "RCA 1-1996-XIV",
+      "id_seia": "1441",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1441"
+     },
+     {
+      "descripcion": "RCA 279-1998-XIV",
+      "id_seia": "891034",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=891034"
+     },
+     {
+      "descripcion": "RCA 70-2008-XIV",
+      "id_seia": "2218812",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2218812"
+     },
+     {
+      "descripcion": "RCA 27-2010-XIV",
+      "id_seia": "3580072",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3580072"
+     },
+     {
+      "descripcion": "RCA 17-2015-XIV",
+      "id_seia": "2129608017",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2129608017"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Valdivia ( Celulosa Arauco y Constitución ) Primera Presentación",
+      "id_seia": "1441",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A..",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1441&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Valdivia (Celulosa Arauco y Constitución S.A.) Segunda Presentación",
+      "id_seia": "891034",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=891034&modo=ficha"
+     },
+     {
+      "nombre": "Obras Definitivas de Laguna de Derrames de Emergencia en Planta Valdivia",
+      "id_seia": "604793",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=604793&modo=ficha"
+     },
+     {
+      "nombre": "Plan de Cierre y Rehabilitación Ambiental de Pozos de Áridos del Predio Traiguén",
+      "id_seia": "1207567",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A..",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1207567&modo=ficha"
+     },
+     {
+      "nombre": "Incorporación de un Sistema de Filtración por Membranas al Tratamiento de Efluentes y Otras Mejoras Ambientales En Planta Valdivia",
+      "id_seia": "2218812",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2218812&modo=ficha"
+     },
+     {
+      "nombre": "Reemplazo de la Laguna de Derrames de Emergencia de Planta Valdivia por Dos Lagunas de Derrames",
+      "id_seia": "2322657",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2322657&modo=ficha"
+     },
+     {
+      "nombre": "Modificación del Consumo de Combustibles para la Producción de Celulosa y Generación Eléctrica en Planta Valdivia Mediante el Uso Combinado de Subproductos Forestales y Petróleo",
+      "id_seia": "2530557",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2530557&modo=ficha"
+     },
+     {
+      "nombre": "Utilización de Pozos para Captación de Aguas Subterráneas en Planta Valdivia Pozos para Captación de Aguas Subterráneas en PV",
+      "id_seia": "3251312",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3251312&modo=ficha"
+     },
+     {
+      "nombre": "Sistema de Conducción y Descarga al mar de Efluentes Tratados de Planta valdivia Sistema de Conducción y Descarga al Mar",
+      "id_seia": "3580072",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3580072&modo=ficha"
+     },
+     {
+      "nombre": "Coincineración de Lodos Terciarios en Planta Valdivia Coincineración de Lodos Terciarios",
+      "id_seia": "3787574",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3787574&modo=ficha"
+     },
+     {
+      "nombre": "Estanque Acumulador de Licor negro Planta Valdivia",
+      "id_seia": "4115586",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4115586&modo=ficha"
+     },
+     {
+      "nombre": "Depósito de Residuos Industriales Sólidos No Peligrosos",
+      "id_seia": "4390142",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4390142&modo=ficha"
+     },
+     {
+      "nombre": "AUMENTO DE CAPACIDAD DE CALDERA DE PODER PLANTA VALDIVIA",
+      "id_seia": "4429487",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4429487&modo=ficha"
+     },
+     {
+      "nombre": "Pulpa Textil",
+      "id_seia": "2129608017",
+      "estado": "Aprobado",
+      "titular": "Celulosa Arauco y Constitución S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2129608017&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-001-2016",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "11-01-2016",
+      "pdc": "No",
+      "multa_uta": 6065.2,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1337",
+      "titular": "CELULOSA ARAUCO Y CONSTITUCION S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No informar la contingencia del derrame de licor verde ocurrido el día 17 de enero de 2014 como consecuencia de un trip de caldera, debiendo hacerlo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "279/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=891034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "No derivar como último recurso al sistema de tratamiento de efluentes el derrame de licor verde ocurrido el día 17 de enero de 2014.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "279/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=891034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "No se ha instalado el sistema de lavador de gases (scrubber) en el incinerador de gases no condensables.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "279/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=891034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "La empresa no ha implementado un registrador con datos de flujo en la obra de rebalse de aguas lluvias del patio de maderas.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "279/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=891034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": ""
+       },
+       {
+        "hecho": "No reportar los parámetros clorito ni dióxido de cloro en la información de Seguimiento del Proyecto Planta Valdivia.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "279/1998",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=891034"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No se ha construido la planta de osmosis inversa según lo establecido en la RCA N° 70/2008.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "70/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2218812"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No se ha construido la bocatoma regulada en la RCA N°70/2008",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "70/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2218812"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "La empresa presenta tardíamente el análisis sobre la calidad de las aguas del Río Cruces que compara la situación antes y después del proyecto, incluyendo parámetros limnológicos, según se detalla en el considerando 34 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "70/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2218812"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superación parámetro sulfatos en carga, para promedio diario y semestral, según se especifica en las Tablas N° 1, 2 y 3 de la presente formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "70/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2218812"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No efectuar remuestreos para los parámetros manganeso, aluminio, arsénico, nitrógeno total y nitrógeno total kjeldahl, según se indica en la Tabla N° 4 de la presente formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar con la frecuencia de monitoreo establecida en la Res. Ex. SISS N° 453/2006 para los parámetros y fechas que se indican Tabla N° 5 de la presente formulación de cargos.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-01-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100011343"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-12-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800020354"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por carta certificada Res. Ex. N° 3031/2026 a interesada",
+       "tipo": "Otros",
+       "fecha": "2026-11-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200100707"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "Discoteque la Playa",
+    "id_sma": "24302",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": null,
+    "lon": null,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24302",
+    "multa_total_uta": 2.3,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-022-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "09-02-2026",
+      "pdc": "No",
+      "multa_uta": 2.3,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4428",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 09 y 10 de agosto y 06 de diciembre, todos de 2025, de unos Niveles de Presión Sonora Corregidos de 12 dB(A), 17 dB(A) y 23 dB(A), respectivamente. Las mediciones se efectuaron en horario diurno y nocturno, en condición externa y en condición interna con ventana abierta, en receptores sensibles ubicados en Zona Rural",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-02-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100091306"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-11-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800100567"
+      },
+      "ultimo_documento": {
+       "nombre": "Recurso de reposición",
+       "tipo": "Presentación de Reposición",
+       "fecha": "2026-11-23",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061800100838"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "FUNDO LAS CAMELIAS SPA",
+    "id_sma": "19068",
+    "categoria": "Minería",
+    "subcategoria": "Minera no metálica",
+    "lat": -39.537633,
+    "lon": -72.93157,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19068",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-024-2024",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "06-08-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3770",
+      "titular": "titular persona natural",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Ejecución de un proyecto de extracción industrial de áridos, correspondiendo a una extracción de más de 100.000 m³ totales de material removido durante la vida útil del proyecto el cual abarca una superficie total mayor a 5 hectáreas, sin contar con una Resolución de Calificación Ambiental que lo autorice",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Res. Ex. N°1 Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-08-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100073535"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación ampliación plazo carga PDC a SPDC",
+       "tipo": "Otros",
+       "fecha": "2026-02-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200091341"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "YPF MARIQUINA",
+    "id_sma": "10192",
+    "categoria": "Equipamiento",
+    "subcategoria": "Estación de servicio",
+    "lat": -39.526468,
+    "lon": -72.856539,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/10192",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [
+     {
+      "descripcion": "RCA 542-2001-XIV",
+      "id_seia": "3363",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3363"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Estación de Servicio YPF de Ruta 5  Km 780  Comuna de Mariquina Provincia de Valdivia Décima  Región",
+      "id_seia": "3363",
+      "estado": "Aprobado",
+      "titular": "Empresa Nacional de Energia ENEX S.A...",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3363&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "A-003-2022",
+      "tipo": "Autodenuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "17-06-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2925",
+      "titular": "EMPRESA NACIONAL DE ENERGIA ENEX S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No dar cumplimiento a la obligación de efectuar monitoreo de napas, en los términos establecidos en el considerando 12.3 de la RCA, desde el año 2015 a la actualidad.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "542/2001",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3363"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-06-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100052379"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación R_E_N5",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2024-01-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000067717"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Mariquina. La más cercana es Valdivia 2, a 40.0 km. Promedio del último año con norma de referencia: MP10 29.33 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Valdivia 2; MP2,5 21.73 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Valdivia 2.",
+  "estaciones": [
+   {
+    "nombre": "Valdivia 2",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 40.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/E08",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2018-09-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.33,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2018-09-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.73,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 40
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 1128 derechos de agua concedidos en Mariquina, por 41.658,0 l/s en total (superficial y corriente: 37.585,1 l/s, subterránea: 3.912,5 l/s, superficial: 158,4 l/s, superficial y detenida: 2,0 l/s). Quienes más tienen: Inmobiliaria, Inversiones Y Comercializadora Zima S.A (23.495,8 l/s); Marcelo Farias Correa (2.519,3 l/s); Fisco De Chile (2.509,3 l/s). Por uso: energia hidroeléctrica 23.647,8 l/s; riego 3.272,8 l/s; piscicultura 2.519,3 l/s.",
+  "agua": {
+   "derechos": 1128,
+   "caudal_total_l_s": 41658.03,
+   "por_tipo_l_s": {
+    "No Consuntivo": 26631.42,
+    "Consuntivo": 15026.61
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 37585.11,
+    "Subterranea": 3912.5,
+    "Superficial": 158.42,
+    "Superficial y Detenida": 2.0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 23647.83,
+    "sin informar": 9087.14,
+    "Riego": 3272.8,
+    "Piscicultura": 2519.33,
+    "Bebida/Uso Domestico/Saneamiento": 2372.81,
+    "Otros Usos": 562.25,
+    "SilvoAgropecuario": 114.03,
+    "Uso Minero": 51.25,
+    "Uso Industrial": 30.6
+   },
+   "titulares_l_s": [
+    {
+     "titular": "INMOBILIARIA, INVERSIONES Y COMERCIALIZADORA ZIMA S.A",
+     "caudal_l_s": 23495.83
+    },
+    {
+     "titular": "MARCELO FARIAS CORREA",
+     "caudal_l_s": 2519.33
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 2509.33
+    },
+    {
+     "titular": "CELULOSA  ARAUCO Y CONSTITUCION  S.A.",
+     "caudal_l_s": 1344.0
+    },
+    {
+     "titular": "SANDRA VERONICA GROB ANGELBECK",
+     "caudal_l_s": 1124.42
+    },
+    {
+     "titular": "COMUNIDAD INDIGENA RAYEN - MAPU",
+     "caudal_l_s": 600.0
+    },
+    {
+     "titular": "AGRICOLA POZO BRUJO LIMITADA",
+     "caudal_l_s": 370.17
+    },
+    {
+     "titular": "ALVARO AWE ESPINOZA",
+     "caudal_l_s": 329.42
+    }
+   ],
+   "sin_caudal_convertible": 3,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

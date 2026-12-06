@@ -1,0 +1,119 @@
+{
+ "comuna": "La Unión",
+ "region_sinca": "XIV",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "La Union",
+   "en_comuna": true,
+   "key": "E04",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Ministerio del Medio Ambiente",
+   "lat_utm": -40.286595,
+   "lon_utm": -67.077206,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/180",
+   "parametros": [
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2017-10-16",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 100,
+      "preliminar": 224,
+      "validado": 2926
+     },
+     "por_anio": {
+      "2017": {
+       "dias": 57,
+       "promedio": 9.7,
+       "max_diario": 18.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2018": {
+       "dias": 362,
+       "promedio": 27.21,
+       "max_diario": 137.0,
+       "dias_sobre_norma_diaria": 59,
+       "sobre_norma_anual": true
+      },
+      "2019": {
+       "dias": 356,
+       "promedio": 24.46,
+       "max_diario": 147.0,
+       "dias_sobre_norma_diaria": 46,
+       "sobre_norma_anual": true
+      },
+      "2020": {
+       "dias": 360,
+       "promedio": 25.32,
+       "max_diario": 114.0,
+       "dias_sobre_norma_diaria": 57,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 365,
+       "promedio": 25.79,
+       "max_diario": 183.0,
+       "dias_sobre_norma_diaria": 54,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 27.46,
+       "max_diario": 160.0,
+       "dias_sobre_norma_diaria": 63,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 20.57,
+       "max_diario": 109.0,
+       "dias_sobre_norma_diaria": 28,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 355,
+       "promedio": 23.74,
+       "max_diario": 149.0,
+       "dias_sobre_norma_diaria": 51,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 334,
+       "promedio": 19.05,
+       "max_diario": 131.0,
+       "dias_sobre_norma_diaria": 25,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 338,
+       "promedio": 22.33,
+       "max_diario": 188.0,
+       "dias_sobre_norma_diaria": 37,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -40.286595,
+   "lon": -67.077206,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 508.790 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 507.2
+  }
+ ],
+ "estaciones_en_comuna": 1,
+ "parametros_medidos_hoy_en_comuna": [
+  "MP2,5"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

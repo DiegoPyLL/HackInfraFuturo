@@ -1,0 +1,524 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Cochamó",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "200336",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.931243,
+     -41.462193
+    ]
+   },
+   "properties": {
+    "codigo": "200336",
+    "nombre": "Hospital de Día Infanto Adolescente Rayen Milla",
+    "tipo": "Hospital de Día Infanto Adolescente",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Quellon 11",
+    "comuna": "Puerto Montt",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201443",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.295777,
+     -41.664237
+    ]
+   },
+   "properties": {
+    "codigo": "201443",
+    "nombre": "SUR COCHAMO - RIO PUELO",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia ambulatoria (SUR)",
+    "direccion": "Santiago Bueras",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124420",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.68656,
+     -42.02333
+    ]
+   },
+   "properties": {
+    "codigo": "124420",
+    "nombre": "Centro Comunitario de Salud Familiar Hualaihué",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Hualaihué Puerto",
+    "comuna": "Hualaihué",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.2958,
+     -41.6641
+    ]
+   },
+   "properties": {
+    "codigo": "124412",
+    "nombre": "Centro de Salud Familiar Cochamó",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Bueras",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124380",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.4689,
+     -41.96271
+    ]
+   },
+   "properties": {
+    "codigo": "124380",
+    "nombre": "Centro de Salud Familiar Río Negro Hornopirén",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Diego Portales 25",
+    "comuna": "Hualaihué",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.664982,
+     -41.627726
+    ]
+   },
+   "properties": {
+    "codigo": "124403",
+    "nombre": "Posta de Salud Rural Chaicas",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea Chaicas",
+    "comuna": "Puerto Montt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124411",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.307398,
+     -41.494152
+    ]
+   },
+   "properties": {
+    "codigo": "124411",
+    "nombre": "Posta de Salud Rural Cochamó",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Cochamó",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124425",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.7007,
+     -41.33979
+    ]
+   },
+   "properties": {
+    "codigo": "124425",
+    "nombre": "Posta de Salud Rural Colonia Río Sur",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Colonia Río Sur",
+    "comuna": "Puerto Varas",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124419",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.72146,
+     -41.80106
+    ]
+   },
+   "properties": {
+    "codigo": "124419",
+    "nombre": "Posta de Salud Rural Contao",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Contao",
+    "comuna": "Hualaihué",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.65837,
+     -41.45321
+    ]
+   },
+   "properties": {
+    "codigo": "124402",
+    "nombre": "Posta de Salud Rural Correntoso",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Correntoso",
+    "comuna": "Puerto Montt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124548",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.73722,
+     -42.24919
+    ]
+   },
+   "properties": {
+    "codigo": "124548",
+    "nombre": "Posta de Salud Rural Hueque",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Hueque",
+    "comuna": "Chaitén",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124401",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.59474,
+     -41.4157
+    ]
+   },
+   "properties": {
+    "codigo": "124401",
+    "nombre": "Posta de Salud Rural Lago Chapo",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Lago Chapo",
+    "comuna": "Puerto Montt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124404",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.689152,
+     -41.604833
+    ]
+   },
+   "properties": {
+    "codigo": "124404",
+    "nombre": "Posta de Salud Rural Lenca",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Aldea de Lenca",
+    "comuna": "Puerto Montt",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124555",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.48408,
+     -41.72217
+    ]
+   },
+   "properties": {
+    "codigo": "124555",
+    "nombre": "Posta de Salud Rural Llaguepe",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Cochamó",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124414",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.938716,
+     -41.871571
+    ]
+   },
+   "properties": {
+    "codigo": "124414",
+    "nombre": "Posta de Salud Rural Llanada Grande",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector de Llanada Grande",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124415",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.864474,
+     -42.076207
+    ]
+   },
+   "properties": {
+    "codigo": "124415",
+    "nombre": "Posta de Salud Rural Paso El Bolsón o Segundo Corral",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Paso El Bolsón o Segundo Corral",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124416",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.85773,
+     -41.503958
+    ]
+   },
+   "properties": {
+    "codigo": "124416",
+    "nombre": "Posta de Salud Rural Paso El León",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Paso El León",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124539",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.332956,
+     -41.494831
+    ]
+   },
+   "properties": {
+    "codigo": "124539",
+    "nombre": "Posta de Salud Rural Pocoihuén",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío Pocoihuén",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124426",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.32793,
+     -41.38861
+    ]
+   },
+   "properties": {
+    "codigo": "124426",
+    "nombre": "Posta de Salud Rural Ralún",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Ralún",
+    "comuna": "Puerto Varas",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124413",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.428896,
+     -41.672807
+    ]
+   },
+   "properties": {
+    "codigo": "124413",
+    "nombre": "Posta de Salud Rural Sotomó",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector de Sotomó",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124543",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.902605,
+     -41.741623
+    ]
+   },
+   "properties": {
+    "codigo": "124543",
+    "nombre": "Posta de Salud Rural Valle El Frío",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Sector Valle El Frío",
+    "comuna": "Cochamó",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "124260",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.90296,
+     -41.48308
+    ]
+   },
+   "properties": {
+    "codigo": "124260",
+    "nombre": "Clínica Andes Salud Puerto Montt",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Bellavista 123",
+    "comuna": "Puerto Montt",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

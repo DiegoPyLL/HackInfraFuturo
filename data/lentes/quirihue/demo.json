@@ -1,0 +1,218 @@
+[
+ {
+  "pregunta": "Vivo en Quirihue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Quirihue tiene 11.746 habitantes (Censo 2024). En Quirihue el SEIA registra 48 proyectos desde 1993: 21 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 1. Lo que viene (en calificación): Parque Eólico El Sauzal (Eolica CQN Uno SpA, EIA, US$ 500 millones); Parque Eólico Loncualhue (Parque Eólico Loncualhue SpA..., DIA, US$ 340 millones); Nueva Subestación Seccionadora Las Delicias y Nueva Subestación Coiquén y Nueva Línea 2x66 kV Las Delicias Coiquén (Empresa de Transmisión Electrica TransEmel S.A., DIA, US$ 30 millones).",
+  "en_calificacion": [
+   {
+    "id": "2164734914",
+    "nombre": "Parque Eólico El Sauzal",
+    "titular": "Eolica CQN Uno SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 500.0,
+    "fecha_presentacion": "07/04/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2164734914&modo=ficha"
+   },
+   {
+    "id": "2163527093",
+    "nombre": "Parque Eólico Loncualhue",
+    "titular": "Parque Eólico Loncualhue SpA...",
+    "presentacion": "DIA",
+    "inversion_mmusd": 340.0,
+    "fecha_presentacion": "07/11/2024",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163527093&modo=ficha"
+   },
+   {
+    "id": "2170187946",
+    "nombre": "Nueva Subestación Seccionadora Las Delicias y Nueva Subestación Coiquén y Nueva Línea 2x66 kV Las Delicias Coiquén",
+    "titular": "Empresa de Transmisión Electrica TransEmel S.A.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 30.0,
+    "fecha_presentacion": "25/11/2026",
+    "tipologia_descripcion": "Líneas de transmisión eléctrica de alto voltaje que conduzcan energía eléctrica con una tensión mayor a 23 kV y cuyo trazado presente una longitud superior a 2 km",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2170187946&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 14 instalaciones en Quirihue: 5 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Lolos Pub - Quirihue (D-092-2024, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 leve). Los casos más graves:\n• Lolos Pub - Quirihue (D-092-2024, leve): «La obtención, con fecha 28 de agosto de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "Lolos Pub - Quirihue",
+    "id_sma": "20504",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -36.283781,
+    "lon": -72.543948,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/20504",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-092-2024",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "30-04-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3659",
+      "titular": "CENTRO DE EVENTOS PUB RESTAURANT-TURISMO Y DISCOTEQUE LOLO'S PUB SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 28 de agosto de 2022, de un Nivel de Presión Sonora Corregido (NPC) de 64 dB(A), medición efectuada en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona III.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-04-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100070806"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación titular Res. Ex. N°3 Aprueba Programa de Cumplimiento",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2025-09-24",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000087050"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Quirihue. La más cercana es Cauquenes Sivica, a 40.6 km. Promedio del último año con norma de referencia: MP10 26.04 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cauquenes Sivica; MP2,5 15.82 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cauquenes Sivica. Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Cauquenes Sivica",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 40.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/714",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.04,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2021-03-19",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.82,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 15
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 345 derechos de agua concedidos en Quirihue, por 2.294,1 l/s en total (superficial y corriente: 2.244,9 l/s, subterránea: 49,3 l/s). Quienes más tienen: Fisco, Direccion De Obras Hidraulicas (1.285,6 l/s); Essbio S.A. (881,0 l/s); Maderas Arauco S.A. (35,0 l/s). Por uso: bebida/uso domestico/saneamiento 889,7 l/s; riego 20,2 l/s.",
+  "agua": {
+   "derechos": 345,
+   "caudal_total_l_s": 2294.12,
+   "por_tipo_l_s": {
+    "Consuntivo": 2294.12
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 2244.86,
+    "Subterranea": 49.27
+   },
+   "por_uso_l_s": {
+    "sin informar": 1382.87,
+    "Bebida/Uso Domestico/Saneamiento": 889.71,
+    "Riego": 20.25,
+    "Otros Usos": 1.3
+   },
+   "titulares_l_s": [
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 1285.64
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 881.0
+    },
+    {
+     "titular": "MADERAS ARAUCO S.A.",
+     "caudal_l_s": 35.0
+    },
+    {
+     "titular": "FILOMENA DEL CARMEN BUSTOS LEÓN",
+     "caudal_l_s": 7.2
+    },
+    {
+     "titular": "VIÑA ALCANCE LIMITADA.",
+     "caudal_l_s": 6.46
+    },
+    {
+     "titular": "JUAN ALBERTO TORRES CONCHA",
+     "caudal_l_s": 4.07
+    },
+    {
+     "titular": "COMERCIALIZADORA DE MADERAS IMPREGNADAS CON CON LTDA",
+     "caudal_l_s": 3.1
+    },
+    {
+     "titular": "GERARDO DEL CARMEN URRUTIA BUSTOS",
+     "caudal_l_s": 2.92
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

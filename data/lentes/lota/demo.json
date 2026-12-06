@@ -1,0 +1,891 @@
+[
+ {
+  "pregunta": "Vivo en Lota. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Lota tiene 39.980 habitantes (Censo 2024). En Lota el SEIA registra 141 proyectos desde 1993: 67 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 3.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 3,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 36 instalaciones en Lota: 63 fiscalizaciones y 5 procedimientos sancionatorios en 4 instalaciones. Abiertos hoy: Iglesia Evangelica Amor Sin Fronteras -Lota (D-256-2026, en curso); Loteo Conjunto Habitacional Ex Fundicion (A-020-2023, en curso); La Casa Del Pan-Lota (D-158-2026, en curso); Tulsa S.A. (F-088-2023, con un programa de cumplimiento en ejecución). Terminados: 1 con absolución.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 9 hechos (1 gravísimo, 2 graves y 6 leves); 1 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Tulsa S.A. (F-088-2023, gravísimo): «No presentar los reportes trimestrales de monitoreo de las emisiones del establecimiento correspondientes a los años 2020, 2021 y 2022».\n• Loteo Conjunto Habitacional Ex Fundicion (A-020-2023, grave, incumple la RCA 242/2014): «Incumplimiento de los compromisos asociados a hallazgos arqueológicos no previstos, por cuanto el titular no dio aviso inmediato al CMN del hallazgo arqueológico “Horno de Secado 1” encontrado el 24 de marzo de 2020 en sector D, interviniendo el mismo, sin contar con las directrices y/o permisos necesarios dispuestos…».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "IGLESIA EVANGELICA AMOR SIN FRONTERAS -LOTA",
+    "id_sma": "23457",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de culto religioso / espiritual",
+    "lat": -37.0782,
+    "lon": -73.15619,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23457",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-266-2025",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Absolución",
+      "inicio": "16-10-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4305",
+      "titular": "titular persona natural",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 11 de abril de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 56 dB(A), medición efectuada en horario Nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-10-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100087725"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 2080 SMA 2026 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2026-07-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800096577"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 2678 SMA 2026 interesado",
+       "tipo": "Otros",
+       "fecha": "2026-10-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200099107"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-256-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "29-10-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4707",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 11 de abril de 2025, de un Nivel de Presión Sonora Corregido (NPC) de 56 dB(A), medición efectuada en horario nocturno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-10-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100099932"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "PDC IGLESIA CENTRO CRISTIANO EVANGELICO AMOR SIN FRONTERAS LOTA",
+       "tipo": "PDC Presentación",
+       "fecha": "2026-11-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060200100349"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "LOTEO CONJUNTO HABITACIONAL EX FUNDICION",
+    "id_sma": "11853",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Conjunto habitacional",
+    "lat": -37.09461,
+    "lon": -73.1624,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11853",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 242-2014-VIII",
+      "id_seia": "8181184",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8181184"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto Loteo Conjunto Habitacional Ex Fundición",
+      "id_seia": "8181184",
+      "estado": "Aprobado",
+      "titular": "Régulo  Valenzuela y Cía. Ltda.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=8181184&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "A-020-2023",
+      "tipo": "Autodenuncia",
+      "estado": "En curso",
+      "inicio": "16-05-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3314",
+      "titular": "SERVICIO REGIONAL DE VIVIENDA Y URBANISMO SERVIU VIII REGION",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Incumplimiento de los compromisos asociados a hallazgos arqueológicos no previstos, por cuanto el titular no dio aviso inmediato al CMN del hallazgo arqueológico “Horno de Secado 1” encontrado el 24 de marzo de 2020 en sector D, interviniendo el mismo, sin contar con las directrices y/o permisos necesarios dispuestos por dicho organismo.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "242/2014",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=8181184"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-05-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100060586"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación RE N°5",
+       "tipo": "Otros",
+       "fecha": "2026-09-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200098924"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "La casa del pan-Lota",
+    "id_sma": "24939",
+    "categoria": "Equipamiento",
+    "subcategoria": "Panadería",
+    "lat": -37.110623,
+    "lon": -73.146209,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24939",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-158-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "06-08-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4589",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 25 de febrero de 2026, de un Nivel de Presión Sonora Corregido (NPC) de 54 dB(A) respectivamente, todas las mediciones efectuadas en horario nocturno, en condición externa y en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2026-08-06",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100097072"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación personal Res. Ex. N°1 Titular",
+       "tipo": "Notificación Formulación de Cargos",
+       "fecha": "2026-11-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063400101009"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TULSA S.A.",
+    "id_sma": "19631",
+    "categoria": "Forestal",
+    "subcategoria": "Aserradero / procesadora de madera",
+    "lat": -37.1074250221401,
+    "lon": -73.1422359471255,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/19631",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 10,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-088-2023",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "28-12-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3559",
+      "titular": "TULSA S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "No presentar los reportes trimestrales de monitoreo de las emisiones del establecimiento correspondientes a los años 2020, 2021 y 2022.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "55/2018",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_SMA_2018/RESOL%20EXENTA%20N%2055%20SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "gravísima"
+       },
+       {
+        "hecho": "Mantener en operación, con fecha 17 de julio de 2023, después de las 18:00 horas, la caldera N° 4, con registro Nº SSCON-118, de potencia térmica de 44.37 MWt, durante un episodio crítico nivel Pre emergencia ambiental por material particulado, dentro del territorio afecto a las medidas de preemergencia.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "6/2018",
+          "link": "https://www.leychile.cl/Navegar?idNorma=1140121"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Haber superado el límite máximo de emisión de MP respecto de la caldera N° 4, con registro N° SSCON-118, para el año 2022, donde se obtuvo una concentración de 380 mg/m?N.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "6/2018",
+          "link": "https://www.leychile.cl/Navegar?idNorma=1140121"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No presentar el informe de muestreo isocinético de la Caldera N° 1 para el año 2022",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "6/2018",
+          "link": "https://www.leychile.cl/Navegar?idNorma=1140121"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No contar con un sistema de monitoreo continuo de emisiones (CEMS) implementado y validado para el parámetro material particulado (MP) y dióxido de azufre (SO2) para las calderas N° 1 y N° 4.",
+        "instrumentos": [
+         {
+          "sigla": "PPDA",
+          "numero": "6/2018",
+          "link": "https://www.leychile.cl/Navegar?idNorma=1140121"
+         }
+        ],
+        "infraccion": "c) El incumplimiento de las medidas e instrumentos previstos en los Planes de Prevención y, o de Descontaminación, normas de calidad y emisión, cuando corresponda.",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "gravísima",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-12-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100067499"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación por carta certificada Res. Ex. N° 7",
+       "tipo": "Notificación de Aprobación de PDC",
+       "fecha": "2025-01-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2064000079814"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "2 estaciones de SINCA en Lota; hoy se mide CO, MP10, MP2,5, NO₂, O₃, SO₂. Promedio del último año con norma de referencia: SO₂ 1.75 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Lota rural; NO₂ 5.89 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Lota rural; MP10 12.2 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Lota rural; MP2,5 10.74 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Lota rural; SO₂ 3.27 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Lota urbana; NO₂ 7.43 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Lota urbana; MP10 20.14 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Lota urbana; MP2,5 18.6 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Lota urbana; SO₂ 1.48 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Coronel Sur; NO₂ 8.51 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Coronel Sur; MP10 34.69 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Coronel Sur; MP10 29.6 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cerro Merquín; MP2,5 13.02 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cerro Merquín; SO₂ 1.8 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en Coronel Norte; NO₂ 6.44 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Coronel Norte; MP10 37.52 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Coronel Norte; MP2,5 30.05 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Coronel Norte. Se dejaron de medir: NO, NOx: no hay datos públicos actuales para compararlos con la norma.",
+  "estaciones": [
+   {
+    "nombre": "Lota rural",
+    "propietario": "Enel Generacion Chile S.A.",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 1.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/135",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2011-06-01",
+      "hasta": "2026-11-26",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.75,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2023-10-20",
+      "ultimo_anio": "2023",
+      "promedio_ultimo_anio": 4.37,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.89,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.51,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 26.24,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2023-10-23",
+      "ultimo_anio": "2023",
+      "promedio_ultimo_anio": 12.03,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.2,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2015-08-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.74,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   },
+   {
+    "nombre": "Lota urbana",
+    "propietario": "Enel Generacion Chile S.A.",
+    "en_comuna": true,
+    "activa": true,
+    "distancia_km": 2.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/170",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2011-06-01",
+      "hasta": "2026-11-28",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 3.27,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2023-10-05",
+      "ultimo_anio": "2023",
+      "promedio_ultimo_anio": 10.73,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 7.43,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.69,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2011-06-01",
+      "hasta": "2023-10-05",
+      "ultimo_anio": "2023",
+      "promedio_ultimo_anio": 20.51,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2011-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2015-08-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.6,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 18
+     }
+    ]
+   },
+   {
+    "nombre": "Coronel Sur",
+    "propietario": "Colbún S.A",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 6.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/816",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2006-11-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.48,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2012-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.0,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2006-11-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 8.51,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2006-11-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.47,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2006-11-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 10.33,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2006-11-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.47,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 34.69,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     }
+    ]
+   },
+   {
+    "nombre": "Cerro Merquín",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 7.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/831",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2010-09-28",
+      "hasta": "2016-10-27",
+      "ultimo_anio": "2016",
+      "promedio_ultimo_anio": 7.75,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2009-10-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.6,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-10-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.02,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 6
+     }
+    ]
+   },
+   {
+    "nombre": "Coronel Norte",
+    "propietario": "Colbún S.A",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 533.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/878",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.8,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.73,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.44,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.55,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.48,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.72,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 37.52,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-11-30",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 30.05,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 56
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 30 derechos de agua concedidos en Lota, por 630,8 l/s en total (superficial y corriente: 618,3 l/s, superficial: 10,0 l/s, subterránea: 2,5 l/s). Quienes más tienen: Essbio S.A. (385,1 l/s); Empresa De Servicios Sanitarios De Magallanes S.A. (96,5 l/s); Salgado  Mella Juan Benedicto (45,0 l/s). Por uso: bebida/uso domestico/saneamiento 93,8 l/s.",
+  "agua": {
+   "derechos": 30,
+   "caudal_total_l_s": 630.8,
+   "por_tipo_l_s": {
+    "Consuntivo": 630.8
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 618.3,
+    "Superficial": 10.0,
+    "Subterranea": 2.5
+   },
+   "por_uso_l_s": {
+    "sin informar": 534.47,
+    "Bebida/Uso Domestico/Saneamiento": 93.82,
+    "Otros Usos": 2.5
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 385.08
+    },
+    {
+     "titular": "EMPRESA DE SERVICIOS SANITARIOS DE MAGALLANES S.A.",
+     "caudal_l_s": 96.5
+    },
+    {
+     "titular": "SALGADO  MELLA JUAN BENEDICTO",
+     "caudal_l_s": 44.96
+    },
+    {
+     "titular": "EMPRESA NACIONAL DEL CARBON S.A.",
+     "caudal_l_s": 36.32
+    },
+    {
+     "titular": "TULSA S.A.",
+     "caudal_l_s": 30.0
+    },
+    {
+     "titular": "CLAUDIA ANGELICA SALGADO ROA",
+     "caudal_l_s": 19.98
+    },
+    {
+     "titular": "JUAN ESTEBAN SALGADO ROA",
+     "caudal_l_s": 14.98
+    },
+    {
+     "titular": "FORESTAL ARAUCO S.A.",
+     "caudal_l_s": 2.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

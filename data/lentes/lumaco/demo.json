@@ -1,0 +1,133 @@
+[
+ {
+  "pregunta": "Vivo en Lumaco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Lumaco tiene 9.253 habitantes (Censo 2024). En Lumaco el SEIA registra 15 proyectos desde 1993: 5 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 5 instalaciones en Lumaco: 2 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Lumaco. La más cercana es Ñielol, a 68.6 km. Promedio del último año con norma de referencia: MP10 24.99 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Ñielol; MP2,5 15.67 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Ñielol.",
+  "estaciones": [
+   {
+    "nombre": "Ñielol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 68.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/905",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2017-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.99,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 2
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2017-05-11",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 15.67,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 195 derechos de agua concedidos en Lumaco, por 11.305,7 l/s en total (superficial y corriente: 10.822,2 l/s, superficial: 407,1 l/s, subterránea: 76,5 l/s). Quienes más tienen: Carlos Bautista Jara Carrasco Y Otros (4.765,3 l/s); Rodrigo Fernandez Cid (1.690,0 l/s); Italo Piccioli Fulgeri (1.003,3 l/s). Por uso: piscicultura 4.765,3 l/s; energia hidroeléctrica 2.683,7 l/s; riego 255,3 l/s.",
+  "agua": {
+   "derechos": 195,
+   "caudal_total_l_s": 11305.72,
+   "por_tipo_l_s": {
+    "No Consuntivo": 9139.05,
+    "Consuntivo": 2166.67
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 10822.18,
+    "Superficial": 407.08,
+    "Subterranea": 76.46
+   },
+   "por_uso_l_s": {
+    "Piscicultura": 4765.33,
+    "sin informar": 3324.65,
+    "Energia Hidroeléctrica": 2683.72,
+    "Riego": 255.3,
+    "Otros Usos": 233.73,
+    "Bebida/Uso Domestico/Saneamiento": 42.98
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CARLOS BAUTISTA JARA CARRASCO Y OTROS",
+     "caudal_l_s": 4765.33
+    },
+    {
+     "titular": "RODRIGO FERNANDEZ CID",
+     "caudal_l_s": 1690.0
+    },
+    {
+     "titular": "ITALO PICCIOLI FULGERI",
+     "caudal_l_s": 1003.3
+    },
+    {
+     "titular": "CENTINELA II SPA",
+     "caudal_l_s": 824.25
+    },
+    {
+     "titular": "FORESTAL MININCO S.A.",
+     "caudal_l_s": 668.85
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 544.58
+    },
+    {
+     "titular": "ENRIQUE PICCIOLI CASTAGNOLI Y OTROS",
+     "caudal_l_s": 313.06
+    },
+    {
+     "titular": "ALFONSO ZANETTI BALLOTA",
+     "caudal_l_s": 311.3
+    }
+   ],
+   "sin_caudal_convertible": 2,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

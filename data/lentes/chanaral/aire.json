@@ -1,0 +1,68 @@
+{
+ "comuna": "Chañaral",
+ "region_sinca": "III",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Chañaral",
+   "en_comuna": true,
+   "key": "334",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -26.335737,
+   "lon_utm": -70.612342,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/305",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2024-04-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 940,
+      "no validado": 3
+     },
+     "por_anio": {
+      "2024": {
+       "dias": 257,
+       "promedio": 29.47,
+       "max_diario": 84.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 360,
+       "promedio": 31.74,
+       "max_diario": 82.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 326,
+       "promedio": 32.98,
+       "max_diario": 111.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -26.335737,
+   "lon": -70.612342,
+   "certeza": "✔",
+   "distancia_km": 1.4
+  }
+ ],
+ "estaciones_en_comuna": 1,
+ "parametros_medidos_hoy_en_comuna": [
+  "MP10"
+ ],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

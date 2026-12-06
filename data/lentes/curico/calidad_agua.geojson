@@ -1,0 +1,995 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "curico",
+  "caja": [
+   -71.346,
+   -35.1717,
+   -71.04,
+   -34.8573
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 32,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.13553532,
+     -34.92054951
+    ]
+   },
+   "properties": {
+    "id": "dga:07105001",
+    "red": "DGA",
+    "cod_bna": "07105001",
+    "nombre": "Estero Comalle Antes Junta Rio Teno (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Romeral",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.92054951,
+    "lon": -71.13553532,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.30500376,
+     -34.92221158
+    ]
+   },
+   "properties": {
+    "id": "dga:07105003",
+    "red": "DGA",
+    "cod_bna": "07105003",
+    "nombre": "Pozo Rauco",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Rauco",
+    "vigente": true,
+    "desde": "2016-10-01",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.92221158,
+    "lon": -71.30500376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22323251,
+     -34.87153779
+    ]
+   },
+   "properties": {
+    "id": "dga:07105005",
+    "red": "DGA",
+    "cod_bna": "07105005",
+    "nombre": "Apr Hacienda Teno-Rincon De Morales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Teno",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.87153779,
+    "lon": -71.22323251,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.29795411,
+     -34.88056034
+    ]
+   },
+   "properties": {
+    "id": "dga:07105006",
+    "red": "DGA",
+    "cod_bna": "07105006",
+    "nombre": "Apr La Palmilla-Curico",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rauco",
+    "vigente": true,
+    "desde": "2017-10-25",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.88056034,
+    "lon": -71.29795411,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.13344619,
+     -34.91722348
+    ]
+   },
+   "properties": {
+    "id": "dga:07106002",
+    "red": "DGA",
+    "cod_bna": "07106002",
+    "nombre": "Rio Teno En Captacion (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Romeral",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.91722348,
+    "lon": -71.13344619,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26889182,
+     -34.95387641
+    ]
+   },
+   "properties": {
+    "id": "dga:07106003",
+    "red": "DGA",
+    "cod_bna": "07106003",
+    "nombre": "Rio Teno En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Curicó",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-03-01",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -34.95387641,
+    "lon": -71.26889182,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10983661,
+     -34.89195083
+    ]
+   },
+   "properties": {
+    "id": "dga:07106017",
+    "red": "DGA",
+    "cod_bna": "07106017",
+    "nombre": "Apr Domingo Mansilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Teno",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.89195083,
+    "lon": -71.10983661,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0634559,
+     -34.92000131
+    ]
+   },
+   "properties": {
+    "id": "dga:07106018",
+    "red": "DGA",
+    "cod_bna": "07106018",
+    "nombre": "Apr El Molino-Ventana Del Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Teno",
+    "vigente": true,
+    "desde": "2017-10-24",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.92000131,
+    "lon": -71.0634559,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27290585,
+     -34.93388705
+    ]
+   },
+   "properties": {
+    "id": "dga:07106020",
+    "red": "DGA",
+    "cod_bna": "07106020",
+    "nombre": "Apr Los Niches-Santa Elena",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rauco",
+    "vigente": true,
+    "desde": "2017-10-30",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.93388705,
+    "lon": -71.27290585,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1799113,
+     -34.88672907
+    ]
+   },
+   "properties": {
+    "id": "dga:07106021",
+    "red": "DGA",
+    "cod_bna": "07106021",
+    "nombre": "Apr Piedra Blanca",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Teno",
+    "vigente": true,
+    "desde": "2017-11-17",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.88672907,
+    "lon": -71.1799113,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12270035,
+     -34.92155883
+    ]
+   },
+   "properties": {
+    "id": "dga:07106022",
+    "red": "DGA",
+    "cod_bna": "07106022",
+    "nombre": "Apr Quilvo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Romeral",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.92155883,
+    "lon": -71.12270035,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08346053,
+     -34.86916389
+    ]
+   },
+   "properties": {
+    "id": "dga:07106024",
+    "red": "DGA",
+    "cod_bna": "07106024",
+    "nombre": "Apr Santa Rebeca-Purisima",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Teno",
+    "vigente": true,
+    "desde": "2017-10-24",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.86916389,
+    "lon": -71.08346053,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07372713,
+     -34.91277626
+    ]
+   },
+   "properties": {
+    "id": "dga:07106025",
+    "red": "DGA",
+    "cod_bna": "07106025",
+    "nombre": "Apr Ventana Del Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Teno",
+    "vigente": true,
+    "desde": "2017-10-24",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.91277626,
+    "lon": -71.07372713,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16234485,
+     -34.91611745
+    ]
+   },
+   "properties": {
+    "id": "dga:07106026",
+    "red": "DGA",
+    "cod_bna": "07106026",
+    "nombre": "Apr Vista Hermosa",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.91611745,
+    "lon": -71.16234485,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24968873,
+     -35.02720165
+    ]
+   },
+   "properties": {
+    "id": "dga:07117001",
+    "red": "DGA",
+    "cod_bna": "07117001",
+    "nombre": "Rio Lontue En Longitudinal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Sagrada Familia",
+    "vigente": true,
+    "desde": "1973-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.02720165,
+    "lon": -71.24968873,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21033202,
+     -35.16527786
+    ]
+   },
+   "properties": {
+    "id": "dga:07117009",
+    "red": "DGA",
+    "cod_bna": "07117009",
+    "nombre": "Apr Bajo L.Romeros (B.L.Romeros-Buena Unión-3 Esq)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.16527786,
+    "lon": -71.21033202,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14654207,
+     -35.12155746
+    ]
+   },
+   "properties": {
+    "id": "dga:07117010",
+    "red": "DGA",
+    "cod_bna": "07117010",
+    "nombre": "Apr Cordillerilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-30",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.12155746,
+    "lon": -71.14654207,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20122612,
+     -35.0611131
+    ]
+   },
+   "properties": {
+    "id": "dga:07117011",
+    "red": "DGA",
+    "cod_bna": "07117011",
+    "nombre": "Apr El Maiten-San Salvador",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.0611131,
+    "lon": -71.20122612,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20456301,
+     -35.07388991
+    ]
+   },
+   "properties": {
+    "id": "dga:07117013",
+    "red": "DGA",
+    "cod_bna": "07117013",
+    "nombre": "Apr Los Castanos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.07388991,
+    "lon": -71.20456301,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21179842,
+     -35.11968955
+    ]
+   },
+   "properties": {
+    "id": "dga:07117014",
+    "red": "DGA",
+    "cod_bna": "07117014",
+    "nombre": "Apr Pichingal",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.11968955,
+    "lon": -71.21179842,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23595886,
+     -35.0522198
+    ]
+   },
+   "properties": {
+    "id": "dga:07117015",
+    "red": "DGA",
+    "cod_bna": "07117015",
+    "nombre": "Apr Pirihuin-Los Canales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.0522198,
+    "lon": -71.23595886,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.19518419,
+     -35.15146305
+    ]
+   },
+   "properties": {
+    "id": "dga:07117016",
+    "red": "DGA",
+    "cod_bna": "07117016",
+    "nombre": "Apr San Jorge De Romeral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Molina",
+    "vigente": true,
+    "desde": "2017-11-03",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.15146305,
+    "lon": -71.19518419,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05734588,
+     -35.01055729
+    ]
+   },
+   "properties": {
+    "id": "dga:07118005",
+    "red": "DGA",
+    "cod_bna": "07118005",
+    "nombre": "Apr El Peumal-San Ramon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Romeral",
+    "vigente": true,
+    "desde": "2017-10-26",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.01055729,
+    "lon": -71.05734588,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.21641023,
+     -35.02172012
+    ]
+   },
+   "properties": {
+    "id": "dga:07118006",
+    "red": "DGA",
+    "cod_bna": "07118006",
+    "nombre": "Apr La Obra",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.02172012,
+    "lon": -71.21641023,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28434875,
+     -35.05144403
+    ]
+   },
+   "properties": {
+    "id": "dga:07119006",
+    "red": "DGA",
+    "cod_bna": "07119006",
+    "nombre": "Rio Seco En Puente Hualemo (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Sagrada Familia",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.05144403,
+    "lon": -71.28434875,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.29866263,
+     -35.03098918
+    ]
+   },
+   "properties": {
+    "id": "dga:07119011",
+    "red": "DGA",
+    "cod_bna": "07119011",
+    "nombre": "Apr El Crucero (Santa Rosa)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Sagrada Familia",
+    "vigente": true,
+    "desde": "2017-11-02",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -35.03098918,
+    "lon": -71.29866263,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27480349,
+     -34.97007399
+    ]
+   },
+   "properties": {
+    "id": "dga:07119013",
+    "red": "DGA",
+    "cod_bna": "07119013",
+    "nombre": "Apr Tutuquen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -34.97007399,
+    "lon": -71.27480349,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33985456,
+     -34.97694178
+    ]
+   },
+   "properties": {
+    "id": "dga:07119014",
+    "red": "DGA",
+    "cod_bna": "07119014",
+    "nombre": "Apr Tutuquen Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -34.97694178,
+    "lon": -71.33985456,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23004055,
+     -34.91822909
+    ]
+   },
+   "properties": {
+    "id": "dga:07341006",
+    "red": "DGA",
+    "cod_bna": "07341006",
+    "nombre": "Apr Santa Olga-Los Guindos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-11-20",
+    "hasta": "",
+    "subcuenca": "Rio Teno",
+    "actualizado": "2022-07-01",
+    "lat": -34.91822909,
+    "lon": -71.23004055,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18536716,
+     -34.97282606
+    ]
+   },
+   "properties": {
+    "id": "dga:07352009",
+    "red": "DGA",
+    "cod_bna": "07352009",
+    "nombre": "Apr Los Cristales (Curico)",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Curicó",
+    "vigente": true,
+    "desde": "2017-10-31",
+    "hasta": "",
+    "subcuenca": "Rio Lontue",
+    "actualizado": "2022-07-01",
+    "lat": -34.97282606,
+    "lon": -71.18536716,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28469654,
+     -35.1597778
+    ]
+   },
+   "properties": {
+    "id": "dga:07372005",
+    "red": "DGA",
+    "cod_bna": "07372005",
+    "nombre": "Apr El Porvenir",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-15",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.1597778,
+    "lon": -71.28469654,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28469654,
+     -35.1597778
+    ]
+   },
+   "properties": {
+    "id": "dga:07372008",
+    "red": "DGA",
+    "cod_bna": "07372008",
+    "nombre": "Apr Porvenir",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Río Claro",
+    "vigente": true,
+    "desde": "2017-11-21",
+    "hasta": "",
+    "subcuenca": "Rio Claro",
+    "actualizado": "2022-07-01",
+    "lat": -35.1597778,
+    "lon": -71.28469654,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,489 @@
+[
+ {
+  "pregunta": "Vivo en Tucapel. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Tucapel tiene 15.729 habitantes (Censo 2024). En Tucapel el SEIA registra 67 proyectos desde 1993: 29 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 2. Lo que viene (en calificación): Parque Eólico Tulipanes (Parque Eolico Tulipanes SpA, EIA, US$ 625 millones); Parque Eólico Las Lilas (Parque Eólico Las Lilas SpA, DIA, US$ 510 millones).",
+  "en_calificacion": [
+   {
+    "id": "2167271570",
+    "nombre": "Parque Eólico Tulipanes",
+    "titular": "Parque Eolico Tulipanes SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 625.0,
+    "fecha_presentacion": "06/01/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167271570&modo=ficha"
+   },
+   {
+    "id": "2168195565",
+    "nombre": "Parque Eólico Las Lilas",
+    "titular": "Parque Eólico Las Lilas SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 510.0,
+    "fecha_presentacion": "10/04/2026",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2168195565&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 24 instalaciones en Tucapel: 278 fiscalizaciones y 3 procedimientos sancionatorios en 3 instalaciones. Terminados: 2 con un programa de cumplimiento cumplido, sin multa; 1 con absolución.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (1 grave y 6 leves); 2 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Plantel De Cerdos Monte Verde Bajo (D-044-2020, grave, incumple la RCA 068/2019): «El efluente utilizado para riego no cumple con las características establecidas en la evaluación ambiental, constatándose superación de los parámetros DBO5 (mg/l)».\n• Piscicultura Polcura (Camino Publico Villa Los Rastrojos) (F-076-2023, leve): «NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO».\nLos otros 1 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PISCICULTURA POLCURA (CAMINO PUBLICO VILLA LOS RASTROJOS)",
+    "id_sma": "13123",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -37.285793,
+    "lon": -71.75896,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13123",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 54,
+    "rca": [
+     {
+      "descripcion": "RCA 297-2011-VIII",
+      "id_seia": "5792941",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5792941"
+     },
+     {
+      "descripcion": "RCA 55-2008-VIII",
+      "id_seia": "2362074",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2362074"
+     },
+     {
+      "descripcion": "RCA -2001-VIII",
+      "id_seia": "3387",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3387"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Piscicultura Polcura",
+      "id_seia": "3387",
+      "estado": "Aprobado",
+      "titular": "Manuel Jesús Jara Figueroa",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3387&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación Piscicultura Polcura Am.Pisc-Polcura",
+      "id_seia": "2362074",
+      "estado": "Aprobado",
+      "titular": "Manuel Jesús Jara Figueroa",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2362074&modo=ficha"
+     },
+     {
+      "nombre": "Regularización Incineración de la Mortalidad en Piscicultura de Polcura IncineraPolcura",
+      "id_seia": "5792941",
+      "estado": "Aprobado",
+      "titular": "Manuel Jesús Jara Figueroa",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5792941&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-076-2023",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Absolución",
+      "inicio": "28-11-2023",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3522",
+      "titular": "SALMONES FRIOAYSEN S.A",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO:\nEl establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo 4918/2012 correspondiente a los períodos que a\ncontinuación se indican y que se detallan en la Tabla N° 1.1 del Anexo N°1 de la presente Resolución:\n• 2020: diciembre.\n• 2021: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre.\n• 2022: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066690"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. 1545 2024 SMA",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2024-09-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800074888"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Titular 1545 2024 SMA",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2024-09-16",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500074890"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PISCICULTURA VALLE DEL LAJA",
+    "id_sma": "8434",
+    "categoria": "Pesca y Acuicultura",
+    "subcategoria": "Centro de cultivo de peces",
+    "lat": -37.318224,
+    "lon": -71.9277135,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8434",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 45,
+    "rca": [
+     {
+      "descripcion": "RCA 298-2011-VIII",
+      "id_seia": "5827707",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5827707"
+     },
+     {
+      "descripcion": "RCA 27-2009-VIII",
+      "id_seia": "2979851",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2979851"
+     },
+     {
+      "descripcion": "RCA -2001-VIII",
+      "id_seia": "3345",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=3345"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Instalación de un Centro de Cultivos de Salmónidos en su Fase de Agua Dulce en la Localidad de Tucapel VIII Región",
+      "id_seia": "3345",
+      "estado": "Aprobado",
+      "titular": "Sociedad AQUA FARMING SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=3345&modo=ficha"
+     },
+     {
+      "nombre": "Ampliación Piscicultura Valle del Laja",
+      "id_seia": "2979851",
+      "estado": "Aprobado",
+      "titular": "Sociedad AQUA FARMING SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2979851&modo=ficha"
+     },
+     {
+      "nombre": "Regularización Incineración de la Mortalidad en Piscicultura de Valle del Laja",
+      "id_seia": "5827707",
+      "estado": "Aprobado",
+      "titular": "Sociedad AQUA FARMING SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5827707&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-095-2020",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "28-12-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2394",
+      "titular": "SALMONES FRIOAYSEN S.A",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "NO REPORTAR LOS MONITOREOS DE AUTOCONTROL DE SU PROGRAMA DE MONITOREO: El establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo (Res. Ex. SMA N°1481/2013) correspondiente a los meses de noviembre y diciembre de 2021; según se detalla en la Tabla N° 1.1 del Anexo N°1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "NO REPORTAR LA FRECUENCIA DE MONITOREO EXIGIDA EN SU PROGRAMA DE MONITOREO: El establecimiento industrial no reportó la frecuencia de monitoreo exigida en la Res. Ex. SMA N°1481/2013, para todos los puntos de descarga señalados en la Tabla N° 1.2 del Anexo N°1 de la presente Resolución, correspondiente a su Programa de Monitoreo mensual asociado al D.S. N° 90/2000, en los meses de: -2019: diciembre. -2020: enero, febrero, marzo, abril, mayo y octubre de 2020. -2021; mayo.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR LOS LÍMITES MÁXIMOS PERMITIDOS PARA LOS PARÁMETROS DE SU PROGRAMA DE MONITOREO: El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1, numeral 4.2 del D.S. N° 90/2000, en relación a su Programa de Monitoreo (Res. Ex. SMA N°1481/2013)para los parámetros que indica la Tabla N° 1.3 del Anexo N°1 de esta Resolución, durante los meses de septiembre y octubre de 2021; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "SUPERAR EL LIMITE MÁXIMO PERMITIDO DE VOLUMEN DE DESCARGA EN SU PROGRAMA DE MONITOREO: El establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo mensual asociado al D.S. N°90/00 (Res. Ex. SMA N°1481/2013) en los meses de abril, agosto, septiembre y octubre de 2021; según se detalla en la Tabla N° 1.4 del Anexo N°1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-12-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100040444"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 285/2025 Declara ejecución satisfactoria de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2025-02-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700080504"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación por correo electrónico Res. Ex. N° 285/2025",
+       "tipo": "Otros",
+       "fecha": "2025-02-20",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200080508"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "PLANTEL DE CERDOS MONTE VERDE BAJO",
+    "id_sma": "8769",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Plantel de cerdos",
+    "lat": -37.26111297405759,
+    "lon": -71.95045932500021,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/8769",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 54,
+    "rca": [
+     {
+      "descripcion": "RCA 016-2008-VIII",
+      "id_seia": "2279232",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2279232"
+     },
+     {
+      "descripcion": "RCA 068-2019-VIII",
+      "id_seia": "2138519139",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2138519139"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Establecimiento Plantel de Cerdos Monte Verde Bajo",
+      "id_seia": "2279232",
+      "estado": "Aprobado",
+      "titular": "Agrícola y Forestal Las Astas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2279232&modo=ficha"
+     },
+     {
+      "nombre": "Mejoramiento del desempeño ambiental del plantel de cerdos Monte Verde, a través de la recuperación de nutrientes para el riego, y el manejo de animales muertos",
+      "id_seia": "2138519139",
+      "estado": "Aprobado",
+      "titular": "Agrícola y Forestal Las Astas S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2138519139&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-044-2020",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "15-04-2020",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2180",
+      "titular": "AGRICOLA Y FORESTAL LAS ASTAS S.A",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El efluente utilizado para riego no cumple con las características establecidas en la evaluación ambiental, constatándose superación de los parámetros DBO5 (mg/l)\nFosforo (mg P/l) y Nitrógeno Total Kjeldhal (mg/l), lo que genera\nuna condición desfavorable por la generación de olores molestos y atracción de vectores.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "068/2019",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2138519139"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No informar el monitoreo del efluente\nsegún lo comprometido en la RCA N° 068/2019.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "068/2019",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2138519139"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2020-04-15",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100034997"
+      },
+      "resolucion": {
+       "nombre": "Resolución final PDC N° 1180",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2024-07-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700072974"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 1180 a interesados",
+       "tipo": "Otros",
+       "fecha": "2024-07-22",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200072976"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Tucapel. La más cercana es Los Ángeles Oriente, a 39.8 km. Promedio del último año con norma de referencia: MP10 28.79 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Los Ángeles Oriente; MP2,5 13.47 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Los Ángeles Oriente. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Los Ángeles Oriente",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 39.8,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/874",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 28.79,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-05-25",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.47,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 10
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 170 derechos de agua concedidos en Tucapel, por 154.495,1 l/s en total (superficial y corriente: 147.396,5 l/s, superficial: 6.599,3 l/s, subterránea: 499,4 l/s). Quienes más tienen: Energia Baquedano Spa (27.117,5 l/s); Catalan Y Cia Ltda (21.379,6 l/s); Pacific Seafoods S.A. (14.000,0 l/s). Por uso: energia hidroeléctrica 89.322,3 l/s; riego 608,9 l/s; bebida/uso domestico/saneamiento 128,7 l/s.",
+  "agua": {
+   "derechos": 170,
+   "caudal_total_l_s": 154495.14,
+   "por_tipo_l_s": {
+    "No Consuntivo": 147301.86,
+    "Consuntivo": 7193.28
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 147396.45,
+    "Superficial": 6599.33,
+    "Subterranea": 499.36
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 89322.33,
+    "sin informar": 64337.08,
+    "Riego": 608.86,
+    "Bebida/Uso Domestico/Saneamiento": 128.66,
+    "Otros Usos": 71.2,
+    "Piscicultura": 27.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ENERGIA BAQUEDANO SPA",
+     "caudal_l_s": 27117.5
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 21379.6
+    },
+    {
+     "titular": "PACIFIC SEAFOODS S.A.",
+     "caudal_l_s": 14000.0
+    },
+    {
+     "titular": "SOCIEDAD HIDROELECTRICA CONO SUR LIMITADA",
+     "caudal_l_s": 12931.4
+    },
+    {
+     "titular": "FISCO DE CHILE",
+     "caudal_l_s": 12102.8
+    },
+    {
+     "titular": "EMPRESA ELECTRICA EL PINAR SPA",
+     "caudal_l_s": 11514.78
+    },
+    {
+     "titular": "DANIEL ANTONIO CÁCERES DÍAZ",
+     "caudal_l_s": 9518.4
+    },
+    {
+     "titular": "RP EL ARROYO ENERGIAS RENOVABLES S.A.",
+     "caudal_l_s": 9424.4
+    }
+   ],
+   "sin_caudal_convertible": 1,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

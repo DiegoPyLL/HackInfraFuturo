@@ -1,0 +1,94 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Colchane",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.601562,
+     -19.854715
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Cancosa (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Pica",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.637933,
+     -19.276383
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Colchane (F)",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Colchane",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.14747,
+     -20.21843
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Barros Arana 1099, Iquique",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Barros Arana 1099, Iquique",
+    "unidades": [
+     "Brigada Investigadora de Lavado de Activos Iquique",
+     "Brigada Investigadora de Robos Iquique",
+     "Brigada de Delitos Económicos Iquique",
+     "Brigada de Investigación Criminal Iquique"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "fuera_del_area": true,
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,610 @@
+[
+ {
+  "pregunta": "Vivo en Maullín. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Maullín tiene 15.063 habitantes (Censo 2024). En Maullín el SEIA registra 117 proyectos desde 1993: 59 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 2. Lo que viene (en calificación): Modificación de Proyecto: Planta de Gasificación Waste To Energy (WTE) y Valorización de Residuos (Rexin SPA, DIA, US$ 25 millones); Ampliación empréstito Cabero (Procesamiento de áridos, DIA, US$ 2 millones).",
+  "en_calificacion": [
+   {
+    "id": "2167253694",
+    "nombre": "Modificación de Proyecto: Planta de Gasificación Waste To Energy (WTE) y Valorización de Residuos",
+    "titular": "Rexin SPA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 25.0,
+    "fecha_presentacion": "18/12/2025",
+    "tipologia_descripcion": "Sistemas de tratamiento, disposición y/o eliminación de residuos industriales sólidos",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2167253694&modo=ficha"
+   },
+   {
+    "id": "2169421677",
+    "nombre": "Ampliación empréstito Cabero",
+    "titular": "Procesamiento de áridos",
+    "presentacion": "DIA",
+    "inversion_mmusd": 2.0,
+    "fecha_presentacion": "03/09/2026",
+    "tipologia_descripcion": "Tratándose de extracciones en pozos o canteras, la extracción de áridos y/o greda sea igual o superior a diez mil metros cúbicos mensuales (10.000 m³/mes), o a cien mil metros cúbicos (100.000 m³) totales de material removido durante la vida útil del proyecto o actividad, o abarca una superficie total igual o mayor a cinco hectáreas (5 ha)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169421677&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 39 instalaciones en Maullín: 155 fiscalizaciones y 5 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Vertedero El Empalme Rexin Ltda. (D-154-2022, con un programa de cumplimiento en ejecución); Emprestito Cabero (D-237-2024, con un programa de cumplimiento en ejecución). Terminados: 2 con absolución; 1 con sanción. Multas registradas en SNIFA: 624,0 UTA.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 14 hechos (9 graves y 5 leves); 11 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Vertedero El Empalme Rexin Ltda. (D-068-2017, grave, incumple la RCA 157/2008, multa de 303 UTA por este hecho (624 UTA en total), pagada): «Recepción de residuos en el vertedero sin adoptar todas las medidas de control y registro requeridas en la autorización ambiental, en específico».\n• Vertedero El Empalme Rexin Ltda. (D-154-2022, grave, incumple la RCA 91/2009): «Haber dispuesto mayor volumen de residuos diarios de lo autorizado entre agosto 2019 y junio 2022».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "VERTEDERO EL EMPALME REXIN LTDA.",
+    "id_sma": "2502",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Relleno sanitario",
+    "lat": -41.5802028567981,
+    "lon": -73.2376955549177,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2502",
+    "multa_total_uta": 624.0,
+    "fiscalizaciones": 24,
+    "rca": [
+     {
+      "descripcion": "RCA 544-2005-X",
+      "id_seia": "452408",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=452408"
+     },
+     {
+      "descripcion": "RCA 331-2007-X",
+      "id_seia": "1281917",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1281917"
+     },
+     {
+      "descripcion": "RCA 157-2008-X",
+      "id_seia": "2264818",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2264818"
+     },
+     {
+      "descripcion": "RCA 273-2008-X",
+      "id_seia": "2789666",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2789666"
+     },
+     {
+      "descripcion": "RCA 91-2009-X",
+      "id_seia": "2941201",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Retiro, Transporte e Instalación de Almacenamiento prolongado de Residuos Peligrosos, Equivalente a Intalación de Eliminación 0",
+      "id_seia": "1281917",
+      "estado": "Aprobado",
+      "titular": "Rexin SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1281917&modo=ficha"
+     },
+     {
+      "nombre": "SISTEMA DE ADECUACION DE LODOS ORGANICOS PARA DISPOSICION FINALEN VERTEDERO DE RESIDUOS SOLIDOS ORGANICOS E INODRGANICOS",
+      "id_seia": "2264818",
+      "estado": "Aprobado",
+      "titular": "Rexin SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2264818&modo=ficha"
+     },
+     {
+      "nombre": "Mejora de las condiciones de operación del vertedero El Empalme; regularización y ampliación.",
+      "id_seia": "2941201",
+      "estado": "Aprobado",
+      "titular": "Rexin SPA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2941201&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-019-2014",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Absolución",
+      "inicio": "26-02-2014",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1103",
+      "titular": "REXIN SPA",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "No informar el cumplimiento del D.S. N° 46/2002 correspondiente a los meses de enero, febrero, marzo, abril, mayo, junio, julio, agosto y septiembre de 2013.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2014-02-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100003768"
+      },
+      "resolucion": {
+       "nombre": "Resolución sanción",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2015-05-11",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800007232"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Carta Certificada",
+       "tipo": "Otros",
+       "fecha": "2015-05-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200010080"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-068-2017",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "31-08-2017",
+      "pdc": "No",
+      "multa_uta": 624.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1610",
+      "titular": "REXIN SPA",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Recepción de residuos en el vertedero sin adoptar todas las medidas de control y registro requeridas en la autorización ambiental, en específico:\ni) sin requerir previa caracterización de lodos de parte de la empresa generadora;\nii) sin registro de tipo de residuo recibido, para el periodo de octubre de 2014 a septiembre de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "157/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2264818"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 303.0
+       },
+       {
+        "hecho": "El manejo de lodos y de sus lixiviados no se realiza conforme fue evaluado, lo que se evidencia en:\ni) zanjas con rotura de geomembrana.\nii) disposición de residuos sólidos en zanjas para lodos.\niii) sistema de encarpado en mal estado o inexistente.\niv) presencia de lodos en toda la extensión de la zanja, inclusive la piscina de acumulación de lixiviados.\nv) inexistencia de sistema de captación de aguas lluvia.\nvi) Tiempo de residencia de lodos en la zanja supera los 20 días.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "157/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2264818"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 29.0
+       },
+       {
+        "hecho": "El manejo de residuos sólidos no se realiza conforme lo evaluado, lo que se evidencia en:\ni) Disposición de residuos que no se realiza conforme al método bóxer.\nii) Disposición de lodos frescos en sector de disposición de residuos sólidos.\niii) Sectores sin utilización de cobertura, y sin compactación adecuada.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "157/2008",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2264818"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 147.0
+       },
+       {
+        "hecho": "No contar con un aparato disparador espanta pájaro.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 40.0
+       },
+       {
+        "hecho": "El manejo de lixiviados no se realiza conforme lo evaluado, lo que se evidencia en:\ni) No contar con pozos impermeabilizados o estanques para acumulación de lixiviados.\nii) Escurrimientos de lixiviados hacia la base del vertedero y en canales de recolección de aguas lluvias.\niii) Apozamientos de lixiviados en distintos sectores del vertedero.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 68.0
+       },
+       {
+        "hecho": "No realizar y reportar los monitoreos de aguas subterráneas conforme fue evaluado, lo que se evidencia en:\ni) No se reportan los monitoreos de 2do semestre de 2016 y 1er semestre de 2017;\nii) Los monitoreos de los años 2014, 2015 y 1er semestre de 2016 no se realizan en enero y junio de cada año.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 10.0
+       },
+       {
+        "hecho": "No realizar y reportar los monitoreos de aguas lluvia conforme fue evaluado, lo que se evidencia en:\ni) No se reporta el monitoreo correspondiente a junio de 2016.\nii) Los monitoreos de los años 2014 y 2015 no se realizan en junio de cada año.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.5
+       },
+       {
+        "hecho": "No realizar estudio de olores correspondiente al año 2015.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 20.0
+       },
+       {
+        "hecho": "El monitoreo de aguas subterráneas correspondiente al 1er semestre de 2016 no incluye antecedentes respecto de profundidad de la muestra, punto de muestreo, metodología, entre otros.",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "233/2013",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_233_SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1.5
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-08-31",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100018842"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1326 de 2019 Resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2019-09-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800031672"
+      },
+      "ultimo_documento": {
+       "nombre": "Presentación titular",
+       "tipo": "Otros",
+       "fecha": "2023-08-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200064147"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-154-2022",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "04-08-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2975",
+      "titular": "REXIN SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Haber dispuesto mayor volumen de residuos diarios de lo autorizado entre agosto 2019 y junio 2022",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Deficiente operación del vertedero en relación a aguas lluvias: escurrimiento de lixiviados hacia estero sin nombre; falta de impermeabilización de canales; ausencia de registro de inspección diaria",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "91/2009",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2941201"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-08-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100053733"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación aprobación PDC titular",
+       "tipo": "Otros",
+       "fecha": "2024-12-05",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200077781"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "EMPRESTITO CABERO",
+    "id_sma": "6451",
+    "categoria": "Minería",
+    "subcategoria": "Minera no metálica",
+    "lat": -41.580488,
+    "lon": -73.247524,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6451",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 126-2011-X",
+      "id_seia": "5083491",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5083491"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Empréstito Cabero para construcción Concesión Ruta 5: Puerto Montt - Pargua",
+      "id_seia": "5083491",
+      "estado": "Aprobado",
+      "titular": "Dragados CVV Constructora S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=5083491&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-237-2024",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "28-10-2024",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3873",
+      "titular": "ARIDOS PUERTO MONTT SPA",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "Modificación de un\nproyecto de extracción de\náridos, consistente en la\nextracción por sobre el\nvolumen máximo\nautorizado por la RCA N°\n126/2011, en más de\n100.000 m3.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "126/2011",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5083491"
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2024-10-28",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100076045"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Interpone recurso de reposición",
+       "tipo": "Presentación de recurso de reposición",
+       "fecha": "2026-11-09",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2066200100469"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "SOCIEDAD DE INVERSIONES CAMPANARIO LTDA. (MAULLIN)",
+    "id_sma": "11423",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Plantas procesadoras de alimentos (no agrícola)",
+    "lat": -41.735457037472,
+    "lon": -73.6964257107001,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11423",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 55,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-047-2017",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Absolución",
+      "inicio": "10-10-2017",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1627",
+      "titular": "SOCIEDAD DE INVERSIONES CAMPANARIO LTDA.",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no informó los reportes de autocontrol de su programa de monitoreo correspondiente a los meses de octubre, noviembre y diciembre del año 2014; enero a diciembre del año 2015; y enero a diciembre del año 2016.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "46/2002",
+          "link": "http://bcn.cl/4uwe"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2017-10-10",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100019395"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2020-07-02",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800036609"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2020-07-08",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500036791"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Maullín. La más cercana es Mirasol, a 55.3 km. Promedio del último año con norma de referencia: MP2,5 19.21 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Mirasol. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Mirasol",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 55.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A07",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2015-05-07",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 38.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 4
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2013-06-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.21,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 29
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 337 derechos de agua concedidos en Maullín, por 6.585,7 l/s en total (superficial y corriente: 6.043,9 l/s, subterránea: 537,5 l/s, superficial corrientes/detenidas: 2,4 l/s, superficial y detenida: 2,0 l/s). Quienes más tienen: Claudio Patricio Retamal Mansilla (2.167,2 l/s); Los Morros Spa (1.097,9 l/s); Juan Luis Peña Rehbein (814,4 l/s). Por uso: piscicultura 3.471,4 l/s; bebida/uso domestico/saneamiento 831,1 l/s; riego 408,8 l/s.",
+  "agua": {
+   "derechos": 337,
+   "caudal_total_l_s": 6585.73,
+   "por_tipo_l_s": {
+    "No Consuntivo": 4751.11,
+    "Consuntivo": 1834.62
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 6043.87,
+    "Subterranea": 537.51,
+    "Superficial Corrientes/Detenidas": 2.35,
+    "Superficial y Detenida": 2.0
+   },
+   "por_uso_l_s": {
+    "Piscicultura": 3471.38,
+    "sin informar": 1206.23,
+    "Bebida/Uso Domestico/Saneamiento": 831.06,
+    "Otros Usos": 595.31,
+    "Riego": 408.75,
+    "Uso Industrial": 73.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "CLAUDIO PATRICIO RETAMAL MANSILLA",
+     "caudal_l_s": 2167.25
+    },
+    {
+     "titular": "LOS MORROS SPA",
+     "caudal_l_s": 1097.92
+    },
+    {
+     "titular": "JUAN LUIS PEÑA REHBEIN",
+     "caudal_l_s": 814.36
+    },
+    {
+     "titular": "SERVICIOS HIDROTRANS LIMITADA",
+     "caudal_l_s": 300.0
+    },
+    {
+     "titular": "VICENTE NELSON GUTIERREZ URIBE",
+     "caudal_l_s": 250.6
+    },
+    {
+     "titular": "FRANCISCO MANUEL SABUGO HENRIQUEZ",
+     "caudal_l_s": 190.96
+    },
+    {
+     "titular": "RICARDO ALBERTO RUIZ GUERRERO",
+     "caudal_l_s": 129.25
+    },
+    {
+     "titular": "CAMILO SEBASTIAN RUIZ ULLOA",
+     "caudal_l_s": 94.5
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

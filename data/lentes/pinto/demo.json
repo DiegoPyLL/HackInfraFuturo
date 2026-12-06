@@ -1,0 +1,132 @@
+[
+ {
+  "pregunta": "Vivo en Pinto. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Pinto tiene 12.502 habitantes (Censo 2024). En Pinto el SEIA registra 51 proyectos desde 1993: 18 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 15 instalaciones en Pinto: 1 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Pinto. La más cercana es Puren, a 62.0 km. Promedio del último año con norma de referencia: MP10 41.02 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puren; MP2,5 25.96 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puren.",
+  "estaciones": [
+   {
+    "nombre": "Puren",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 62.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/873",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 12
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.96,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 47
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 381 derechos de agua concedidos en Pinto, por 4.720.725,5 l/s en total (superficial y corriente: 4.719.420,7 l/s, subterránea: 1.259,8 l/s, superficial: 45,0 l/s). Quienes más tienen: Direccion De Obras Hidraulicas Bio Bio (2.442.420,6 l/s); Magdalena Maria Cox Diaz (1.355.885,6 l/s); Eraslo Segundo Escala Escobar (417.358,9 l/s). Por uso: energia hidroeléctrica 3.309.274,0 l/s; riego 1.948,1 l/s; bebida/uso domestico/saneamiento 263,6 l/s.",
+  "agua": {
+   "derechos": 381,
+   "caudal_total_l_s": 4720725.49,
+   "por_tipo_l_s": {
+    "No Consuntivo": 4717199.3,
+    "Consuntivo": 3526.19
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 4719420.68,
+    "Subterranea": 1259.81,
+    "Superficial": 45.0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 3309273.95,
+    "sin informar": 1409208.58,
+    "Riego": 1948.08,
+    "Bebida/Uso Domestico/Saneamiento": 263.58,
+    "Otros Usos": 31.3
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS BIO BIO",
+     "caudal_l_s": 2442420.6
+    },
+    {
+     "titular": "MAGDALENA MARIA COX DIAZ",
+     "caudal_l_s": 1355885.6
+    },
+    {
+     "titular": "ERASLO SEGUNDO ESCALA ESCOBAR",
+     "caudal_l_s": 417358.9
+    },
+    {
+     "titular": "MANUEL ENRIQUE MADRID ARIS",
+     "caudal_l_s": 383352.8
+    },
+    {
+     "titular": "MARCO ANTONIO CACERES ULE",
+     "caudal_l_s": 27768.1
+    },
+    {
+     "titular": "EMPRESA ELECTRICA HALCONES SPA",
+     "caudal_l_s": 21374.1
+    },
+    {
+     "titular": "COMPAÑIA ELECTRICA MONTEGRANDE LIMITADA",
+     "caudal_l_s": 19562.6
+    },
+    {
+     "titular": "JUNTA DE VIGILANCIA RIO CHILLAN",
+     "caudal_l_s": 14808.3
+    }
+   ],
+   "sin_caudal_convertible": 8,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

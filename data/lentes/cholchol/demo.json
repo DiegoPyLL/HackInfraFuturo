@@ -1,0 +1,203 @@
+[
+ {
+  "pregunta": "Vivo en Cholchol. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Cholchol tiene 13.167 habitantes (Censo 2024). En Cholchol el SEIA registra 12 proyectos desde 1993: 3 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 1.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 1,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 3 instalaciones en Cholchol: 1 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Cholchol. La más cercana es Las Encinas Temuco, a 25.7 km. Promedio del último año con norma de referencia: MP10 29.41 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Las Encinas Temuco; MP2,5 21.88 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Las Encinas Temuco.",
+  "estaciones": [
+   {
+    "nombre": "Las Encinas Temuco",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 25.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/901",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2005-01-01",
+      "hasta": "2014-08-05",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 2.79,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2009-05-13",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 3.97,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2014-08-06",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 10.79,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2004-04-30",
+      "hasta": "2026-12-04",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.32,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2005-01-01",
+      "hasta": "2014-08-05",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 9.46,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2004-04-01",
+      "hasta": "2009-05-19",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 10.4,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2001-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.41,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2009-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.88,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 41
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 442 derechos de agua concedidos en Cholchol, por 5.900,3 l/s en total (superficial y corriente: 5.294,2 l/s, superficial: 535,2 l/s, subterránea: 69,7 l/s, superficial y detenida: 1,2 l/s). Quienes más tienen: Empresa De Servicios Sanitarios San Isidro S.A. (1.800,0 l/s); Sergio Hernan Iglesias Jaña Distribuidora E.I.R.L. (1.165,0 l/s); Raul Quintas Garrido (236,6 l/s). Por uso: riego 1.845,9 l/s; bebida/uso domestico/saneamiento 231,6 l/s; piscicultura 9,2 l/s.",
+  "agua": {
+   "derechos": 442,
+   "caudal_total_l_s": 5900.28,
+   "por_tipo_l_s": {
+    "Consuntivo": 5900.28
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 5294.21,
+    "Superficial": 535.21,
+    "Subterranea": 69.66,
+    "Superficial y Detenida": 1.2
+   },
+   "por_uso_l_s": {
+    "sin informar": 3813.63,
+    "Riego": 1845.92,
+    "Bebida/Uso Domestico/Saneamiento": 231.56,
+    "Piscicultura": 9.17
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA DE SERVICIOS SANITARIOS SAN ISIDRO S.A.",
+     "caudal_l_s": 1800.0
+    },
+    {
+     "titular": "SERGIO HERNAN IGLESIAS JAÑA DISTRIBUIDORA E.I.R.L.",
+     "caudal_l_s": 1164.98
+    },
+    {
+     "titular": "RAUL QUINTAS GARRIDO",
+     "caudal_l_s": 236.58
+    },
+    {
+     "titular": "FRANCISCO TRALMA MARILEO Y OTROS",
+     "caudal_l_s": 231.6
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA LOS OSOS LIMITADA",
+     "caudal_l_s": 170.0
+    },
+    {
+     "titular": "COMUNIDAD INDIGENA TRENG TRENG",
+     "caudal_l_s": 154.0
+    },
+    {
+     "titular": "ROBERTO LUIS CONUS SCHIFFERLI",
+     "caudal_l_s": 150.0
+    },
+    {
+     "titular": "CARLOS MANUEL GREVE ESPINOZA",
+     "caudal_l_s": 135.37
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

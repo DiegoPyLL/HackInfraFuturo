@@ -1,0 +1,594 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "San Vicente",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.024398,
+     -34.307871
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Millahue",
+    "tipo_unidad": "Retén",
+    "comuna": "Coinco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94523,
+     -34.445213
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Malloa",
+    "tipo_unidad": "Retén",
+    "comuna": "Malloa",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.243885,
+     -34.326943
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Las Rosas",
+    "tipo_unidad": "Retén",
+    "comuna": "Peumo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.136648,
+     -34.318711
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Idahue",
+    "tipo_unidad": "Retén",
+    "comuna": "Coltauco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.874302,
+     -34.684618
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Puente Negro (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "San Fernando",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.910447,
+     -34.581855
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Roma",
+    "tipo_unidad": "Retén",
+    "comuna": "San Fernando",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.097914,
+     -34.362849
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Zuniga",
+    "tipo_unidad": "Retén",
+    "comuna": "San Vicente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.97195,
+     -34.221891
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Donihue",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Doñihue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.312722,
+     -34.293654
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Las Cabras",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Las Cabras",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.990651,
+     -34.631505
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Colchagua",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Chimbarongo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.949897,
+     -34.267648
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Coinco",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Coinco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.084461,
+     -34.287957
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Coltauco",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Coltauco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.206373,
+     -34.649918
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Nancagua",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Nancagua",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.896665,
+     -34.464168
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Pelequen",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Malloa",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.278997,
+     -34.361056
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Pichidegua",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Pichidegua",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.964514,
+     -34.354343
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Quinta Tilcoco",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Quinta de Tilcoco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.97995,
+     -34.477486
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Puente Baden",
+    "tipo_unidad": "Retén",
+    "comuna": "San Vicente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.119819,
+     -34.635906
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Placilla Colchagua",
+    "tipo_unidad": "Retén",
+    "comuna": "Placilla",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.236691,
+     -34.412651
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Almahue Viejo",
+    "tipo_unidad": "Retén",
+    "comuna": "Pichidegua",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08095,
+     -34.438597
+    ]
+   },
+   "properties": {
+    "nombre": "6ta. Comisaría San Vicente",
+    "tipo_unidad": "Comisaría",
+    "comuna": "San Vicente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.168814,
+     -34.395861
+    ]
+   },
+   "properties": {
+    "nombre": "5ta. Comisaría Peumo",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Peumo",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 21,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.365071,
+     -34.640928
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Santa Cruz",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Santa Cruz",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 22,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98877,
+     -34.58649
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría San Fernando",
+    "tipo_unidad": "Comisaría",
+    "comuna": "San Fernando",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 23,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.96712,
+     -34.542074
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Angostura",
+    "tipo_unidad": "Retén",
+    "comuna": "San Fernando",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 24,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.375852,
+     -34.522688
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Huique",
+    "tipo_unidad": "Retén",
+    "comuna": "Palmilla",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 25,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.017099,
+     -34.3545
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Guacarhue",
+    "tipo_unidad": "Retén",
+    "comuna": "Quinta de Tilcoco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 26,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36805,
+     -34.64006
+    ]
+   },
+   "properties": {
+    "nombre": "Brigada de Investigación Criminal Santa Cruz",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Calle 21 Mayo 566, Santa Cruz",
+    "unidades": [
+     "Brigada de Investigación Criminal Santa Cruz"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 27,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.99373,
+     -34.58799
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Olegario Lazo 496, San Fernando",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Olegario Lazo 496, San Fernando",
+    "unidades": [
+     "Brigada de Investigación Criminal San Fernando",
+     "Departamento de Extranjería y Policía Internacional San Fernando"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+[
+ {
+  "pregunta": "Vivo en Pemuco. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Pemuco tiene 8.930 habitantes (Censo 2024). En Pemuco el SEIA registra 110 proyectos desde 1993: 55 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 7.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 7,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 10 instalaciones en Pemuco: 71 fiscalizaciones y 2 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Planta Productora De Inulina-Orafti (F-069-2023, en curso). Terminados: 1 con un programa de cumplimiento cumplido, sin multa.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 8 hechos (8 leves). Los casos más graves:\n• Planta Productora De Inulina-Orafti (F-069-2023, leve): «No reportar todos los parámetros de su Programa de Monitoreo».\n• Planta Productora De Inulina-Orafti (F-038-2016, leve): «El establecimiento industrial, no informó el autocontrol correspondiente al mes de julio de 2015».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTA PRODUCTORA DE INULINA-ORAFTI",
+    "id_sma": "2454",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -36.90612125,
+    "lon": -72.34410825,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2454",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 70,
+    "rca": [
+     {
+      "descripcion": "RCA 93-2004-XVI",
+      "id_seia": "293565",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=293565"
+     },
+     {
+      "descripcion": "RCA 173-2006-XVI",
+      "id_seia": "1290346",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=1290346"
+     },
+     {
+      "descripcion": "RCA 32-2013-XVI",
+      "id_seia": "7311861",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7311861"
+     },
+     {
+      "descripcion": "RCA 46-2014-XVI",
+      "id_seia": "2128540134",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2128540134"
+     },
+     {
+      "descripcion": "RCA 8-2018-XVI",
+      "id_seia": "2138336243",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2138336243"
+     },
+     {
+      "descripcion": "RCA 105-2021-XVI",
+      "id_seia": "2148381201",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2148381201"
+     },
+     {
+      "descripcion": "RCA 20221600168-2022-XVI",
+      "id_seia": "2154434487",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2154434487"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "PLANTA PRODUCTORA DE INULINA  ORAFTI CHILE",
+      "id_seia": "293565",
+      "estado": "Aprobado",
+      "titular": "Manuel  Bulnes Cerda",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=293565&modo=ficha"
+     },
+     {
+      "nombre": "Modificación al Sistema de Tratamiento de RILES en Planta Productora de Inulina-ORAFTI CHILE",
+      "id_seia": "1290346",
+      "estado": "Aprobado",
+      "titular": "ORAFTI CHILE S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=1290346&modo=ficha"
+     },
+     {
+      "nombre": "INCORPORACION DE UNA NUEVA CALDERA DE CO-COMBUSTIÓN, ORAFTI CHILE S.A.",
+      "id_seia": "7311861",
+      "estado": "Aprobado",
+      "titular": "ORAFTI CHILE S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=7311861&modo=ficha"
+     },
+     {
+      "nombre": "MODIFICACIÓN DEL PROYECTO INCORPORACION DE UNA NUEVA CALDERA DE CO-COMBUSTIÓN CON RCA N°032, ORAFTI CHILE S.A",
+      "id_seia": "2128540134",
+      "estado": "Aprobado",
+      "titular": "ORAFTI CHILE S.A",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2128540134&modo=ficha"
+     },
+     {
+      "nombre": "Adecuación de los Procesos de Generación de Energía y de la Unidad de Refinería, Planta Productora de Inulina Orafti Chile",
+      "id_seia": "2138336243",
+      "estado": "Aprobado",
+      "titular": "Orafti Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2138336243&modo=ficha"
+     },
+     {
+      "nombre": "Optimización y mejoramiento caldera biomasas, Planta Productora de Inulina Orafti Chile",
+      "id_seia": "2148381201",
+      "estado": "Aprobado",
+      "titular": "Orafti Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2148381201&modo=ficha"
+     },
+     {
+      "nombre": "Optimización y mejoramiento Planta Productora de Inulina Orafti Chile",
+      "id_seia": "2154434487",
+      "estado": "Aprobado",
+      "titular": "Orafti Chile S.A.",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2154434487&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-038-2016",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "26-10-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1448",
+      "titular": "ORAFTI CHILE S.A.",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial, no informó el autocontrol correspondiente al mes de julio de 2015.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial excede el volumen máximo de descarga indicado en su programa de monitoreo durante el período controlado del mes de noviembre y diciembre del año 2015, tal como lo indica la tabla N°3 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no informó los remuestreos del período de control del mes de noviembre del año 2013, junio del año 2014 y junio del año 2015, tal como se indica en la Tabla N° 4 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no cumple con la frecuencia de monitoreo establecida en la Res. Ex. N° 2032/2011 SISS, para los parámetros pH, temperatura y DBO5, tal como lo indica la Tabla N° 5 de la presente resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-10-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100014557"
+      },
+      "resolucion": {
+       "nombre": "Res Ex 1380 Declara ejecución satisfactoria PDC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2018-10-30",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700026248"
+      },
+      "ultimo_documento": {
+       "nombre": "Not Res Ex 1380",
+       "tipo": "Otros",
+       "fecha": "2018-11-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200026249"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "F-069-2023",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "17-11-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3512",
+      "titular": "ORAFTI CHILE S.A.",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No reportar todos los parámetros de su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No reportar la frecuencia de monitoreo exigida en su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superar los límites máximos permitidos en su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Superar el límite máximo permitido de volumen de descarga en su Programa de Monitoreo",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2023-11-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100066412"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N°3 titular",
+       "tipo": "Otros",
+       "fecha": "2025-01-03",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200078790"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Pemuco. La más cercana es Puren, a 39.6 km. Promedio del último año con norma de referencia: MP10 41.02 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Puren; MP2,5 25.96 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Puren.",
+  "estaciones": [
+   {
+    "nombre": "Puren",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 39.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/873",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 41.02,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 12
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2012-03-16",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.96,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 47
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 132 derechos de agua concedidos en Pemuco, por 86.340,1 l/s en total (superficial y corriente: 85.798,3 l/s, subterránea: 541,9 l/s, superficial: 0,0 l/s). Quienes más tienen: Asesorias  E Inversiones As Ltda. (64.648,3 l/s); Margarita Palma Vda. De Serrano (7.500,0 l/s); Juan Evangelista Moncada Jerez (4.659,7 l/s). Por uso: energia hidroeléctrica 73.441,4 l/s; riego 10.857,3 l/s; piscicultura 672,1 l/s.",
+  "agua": {
+   "derechos": 132,
+   "caudal_total_l_s": 86340.15,
+   "por_tipo_l_s": {
+    "No Consuntivo": 74640.25,
+    "Consuntivo": 11699.9
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 85798.29,
+    "Subterranea": 541.86,
+    "Superficial": 0
+   },
+   "por_uso_l_s": {
+    "Energia Hidroeléctrica": 73441.4,
+    "Riego": 10857.31,
+    "sin informar": 1255.83,
+    "Piscicultura": 672.1,
+    "Bebida/Uso Domestico/Saneamiento": 108.36,
+    "Otros Usos": 5.15
+   },
+   "titulares_l_s": [
+    {
+     "titular": "ASESORIAS  E INVERSIONES AS LTDA.",
+     "caudal_l_s": 64648.3
+    },
+    {
+     "titular": "MARGARITA PALMA VDA. DE SERRANO",
+     "caudal_l_s": 7500.0
+    },
+    {
+     "titular": "JUAN EVANGELISTA MONCADA JEREZ",
+     "caudal_l_s": 4659.7
+    },
+    {
+     "titular": "SOCIEDAD DE INGENIERIA E INVERSIONES CABELUX LIMITADA",
+     "caudal_l_s": 4133.4
+    },
+    {
+     "titular": "SILVANO PAGUEGUI",
+     "caudal_l_s": 3000.0
+    },
+    {
+     "titular": "LEONEL ALEJANDRO GARRIDO MENDOZA",
+     "caudal_l_s": 672.1
+    },
+    {
+     "titular": "MARIA GABRIELA MARDONES PALMA",
+     "caudal_l_s": 526.75
+    },
+    {
+     "titular": "JOSE HERNAN CARRASCO SEPULVEDA",
+     "caudal_l_s": 250.0
+    }
+   ],
+   "sin_caudal_convertible": 39,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

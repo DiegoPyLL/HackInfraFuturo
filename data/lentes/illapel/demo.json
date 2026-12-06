@@ -1,0 +1,807 @@
+[
+ {
+  "pregunta": "Vivo en Illapel. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Illapel tiene 32.009 habitantes (Censo 2024). En Illapel el SEIA registra 241 proyectos desde 1993: 101 aprobados y 3 en calificación hoy. En los últimos 5 años se aprobaron 5. Lo que viene (en calificación): Extensión de Vida Útil de Minera Los Pelambres (Minera Los Pelambres, EIA, US$ 2.000 millones); Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM. (Sociedad de Servicios y Transportes Pramax SpA, DIA, US$ 6 millones); Tranque Comunitario Canales Pintacura Alto y Bajo (Comunidad de Aguas Pintacura Alto o SUR, DIA, US$ 5 millones).",
+  "en_calificacion": [
+   {
+    "id": "2163620991",
+    "nombre": "Extensión de Vida Útil de Minera Los Pelambres",
+    "titular": "Minera Los Pelambres",
+    "presentacion": "EIA",
+    "inversion_mmusd": 2000.0,
+    "fecha_presentacion": "26/12/2024",
+    "tipologia_descripcion": "Proyectos de desarrollo minero sobre 5.000 ton/mes",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2163620991&modo=ficha"
+   },
+   {
+    "id": "2165950109",
+    "nombre": "Logística y transporte de Sustancias peligrosas en las Regiones XV, I, II, III, IV, V, VI y RM.",
+    "titular": "Sociedad de Servicios y Transportes Pramax SpA",
+    "presentacion": "DIA",
+    "inversion_mmusd": 6.3,
+    "fecha_presentacion": "14/08/2025",
+    "tipologia_descripcion": "Transporte por medios terrestres de sustancias tóxicas, explosivas, inflamables, corrosivas o reactivas en una cantidad igual o superior a 400 ton/día",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2165950109&modo=ficha"
+   },
+   {
+    "id": "2169887369",
+    "nombre": "Tranque Comunitario Canales Pintacura Alto y Bajo",
+    "titular": "Comunidad de Aguas Pintacura Alto o SUR",
+    "presentacion": "DIA",
+    "inversion_mmusd": 4.6697,
+    "fecha_presentacion": "01/12/2026",
+    "tipologia_descripcion": "Presas cuyo muro tenga una altura superior a cinco metros (5 m) y embalses con una capacidad superior a cincuenta mil metros cúbicos (50.000 m3)",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169887369&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 5,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 53 instalaciones en Illapel: 74 fiscalizaciones y 5 procedimientos sancionatorios en 3 instalaciones. Abiertos hoy: Terraza Choapa (D-069-2025, en curso); Minera Piedras Blancas (D-282-2025, en curso). Terminados: 2 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 2.540,3 UTA (incluye procedimientos aún abiertos).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 22 hechos (15 graves y 6 leves); 17 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Minera Los Pelambres (D-011-2013, grave, incumple la RCA 38/2004, multa de 1.841 UTA por este hecho (2.326 UTA en total), pagada): «A1. No haber construido el Parque Rupestre en el fundo Monte Aranda, con la antelación necesaria para recibir el material arqueologico procedente de».\n• Minera Los Pelambres (D-099-2022, grave, incumple la RCA 38/2004, multa de 206 UTA por este hecho (211,9 UTA en total), pagada): «Deficiencias en control, mantención y vigilancia en sistema de drenaje de líneas y colección de relaves del “Proyecto Integral de Desarrollo”, con consecuencia de derrame de aguas de proceso con fecha 1° de noviembre de 2021, lo que se expresa en: - Falta de condiciones de estanqueidad de las piscinas de emergencia…».\nLos otros 3 procedimientos están en el mapa: toca un pin para ver qué incumplió cada uno.",
+  "promesa_vs_historial": [
+   {
+    "unidad": "MINERA LOS PELAMBRES",
+    "id_sma": "1344",
+    "categoria": "Minería",
+    "subcategoria": "Minera metálica",
+    "lat": -31.7426,
+    "lon": -70.4956,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/1344",
+    "multa_total_uta": 2537.9,
+    "fiscalizaciones": 66,
+    "rca": [
+     {
+      "descripcion": "RCA 38-2004-IV",
+      "id_seia": "6243",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+     },
+     {
+      "descripcion": "RCA 99-2005-IV",
+      "id_seia": "680413",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=680413"
+     },
+     {
+      "descripcion": "RCA 187-2008-IV",
+      "id_seia": "2602972",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2602972"
+     },
+     {
+      "descripcion": "RCA 107-2008-IV",
+      "id_seia": "2649345",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2649345"
+     },
+     {
+      "descripcion": "RCA 206-2008-IV",
+      "id_seia": "2726682",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2726682"
+     },
+     {
+      "descripcion": "RCA 83-1998-IV",
+      "id_seia": "956",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=956"
+     },
+     {
+      "descripcion": "RCA 95-2000-IV",
+      "id_seia": "2288",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2288"
+     },
+     {
+      "descripcion": "RCA 108-2002-IV",
+      "id_seia": "4003",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4003"
+     },
+     {
+      "descripcion": "RCA 198-2002-IV",
+      "id_seia": "5454",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=5454"
+     },
+     {
+      "descripcion": "RCA 119-2007-IV",
+      "id_seia": "2023040",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2023040"
+     },
+     {
+      "descripcion": "RCA 15-2012-IV",
+      "id_seia": "6060181",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6060181"
+     },
+     {
+      "descripcion": "RCA 46-2012-IV",
+      "id_seia": "6329242",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6329242"
+     },
+     {
+      "descripcion": "RCA 71-1997-IV",
+      "id_seia": "328",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=328"
+     },
+     {
+      "descripcion": "RCA 123-2012-IV",
+      "id_seia": "7186265",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=7186265"
+     },
+     {
+      "descripcion": "RCA 0176-2018-IV",
+      "id_seia": "2131029824",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131029824"
+     },
+     {
+      "descripcion": "RCA 0016-2018-IV",
+      "id_seia": "2131421527",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2131421527"
+     },
+     {
+      "descripcion": "RCA 114-2019-IV",
+      "id_seia": "2141908806",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2141908806"
+     },
+     {
+      "descripcion": "RCA 115-2019-IV",
+      "id_seia": "2140982380",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2140982380"
+     },
+     {
+      "descripcion": "RCA 20230400190-2023-IV",
+      "id_seia": "2151393993",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2151393993"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Proyecto de Expansión 85.000 tpd Minera Los Pelambres",
+      "id_seia": "328",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=328&modo=ficha"
+     },
+     {
+      "nombre": "Optimización de la Operación Actual a 114 ktpd (Minera Los Pelambres)",
+      "id_seia": "4003",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4003&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto Integral de Desarrollo",
+      "id_seia": "6243",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6243&modo=ficha"
+     },
+     {
+      "nombre": "Aprovechamiento de Capacidad Instalada",
+      "id_seia": "6329242",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=6329242&modo=ficha"
+     },
+     {
+      "nombre": "Modificación parcial de las actividades de reforestación y enriquecimiento del PID-MLP y creación del Área Protegida Cerro Santa Inés para la conservación de la biodiversidad",
+      "id_seia": "2131029824",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131029824&modo=ficha"
+     },
+     {
+      "nombre": "Infraestructura Complementaria",
+      "id_seia": "2131421527",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131421527&modo=ficha"
+     },
+     {
+      "nombre": "Proyecto de Adaptación Operacional",
+      "id_seia": "2151393993",
+      "estado": "Aprobado",
+      "titular": "Minera Los Pelambres",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2151393993&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-011-2013",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "12-07-2013",
+      "pdc": "No",
+      "multa_uta": 2326.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/27",
+      "titular": "MINERA LOS PELAMBRES",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "A1. No haber construido el Parque Rupestre en el fundo Monte Aranda, con la antelación necesaria para recibir el material arqueologico procedente de",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 1841.0
+       },
+       {
+        "hecho": "A2. No haber habilitado una sala de exhibición con la colección de objetos de origen campesino reunidos en el fundo El Mauro ni haber elaborado trabajos fotograficos para ambiental los objets exhibidos a la fecha, en la etapa de construcción del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 135.0
+       },
+       {
+        "hecho": "A3. No haber habilitado una sala de arqueología y otra sala histórica, con muestras arquelogicas obtenidas en El Mauro y el fundo Monte Aranda o alternativamente haber habilitado una muestra historica con inclusion de elementos arqueologicos en la etapa de cosntrucción.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 33.0
+       },
+       {
+        "hecho": "A4. No habereditado el libro sobre la arqueologia de El Mauro y Monte Aranda , en la etapa de cosntrucción del proyecto",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 122.0
+       },
+       {
+        "hecho": "A5. No haber reeditado ela publicación sobre el valle de Cuncumén con información acerca de excavaciones de sepulturas y una serie de fechas obtenidas por termoluminiscencia, no habiendo incorporado la arqueologia del valle del Manque , especiualmente su arte rupestre, en la etapa de construcción del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 122.0
+       },
+       {
+        "hecho": "A6. No haber elaborado los catalogos, tripticos, ni cualquier tipo de folleteria afin , con el objeto de divulgar los hitos arqueologicos e historicos de las comunidades adyacentes al estero pupio en la etapa de construccion del proyecto.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 73.0
+       },
+       {
+        "hecho": "B. No haber remitido a esta Superintendencia la información solicitada a traves de RE 574",
+        "instrumentos": [
+         {
+          "sigla": "RSMA",
+          "numero": "574/2012",
+          "link": "https://transparencia.sma.gob.cl/doc/resoluciones/RESOL_EXENTA_574_SMA.PDF"
+         }
+        ],
+        "infraccion": "e) El incumplimiento de las normas e instrucciones generales que la Superintendencia imparta en ejercicio de las atribuciones que le confiere la ley",
+        "clasificacion": "",
+        "sancion": "Absolución",
+        "multa_uta": null
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Ord. U.I.P.S. N° 428 a Minera Los Pelambres",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2013-07-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100000407"
+      },
+      "resolucion": {
+       "nombre": "Resolución sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2017-06-01",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800017509"
+      },
+      "ultimo_documento": {
+       "nombre": "Notifica a terceros Res. Ex. N° 602/2017 de la SMA",
+       "tipo": "Otros",
+       "fecha": "2017-07-04",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200017943"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-064-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "13-10-2016",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1438",
+      "titular": "MINERA LOS PELAMBRES",
+      "estado_snifa": "Terminado - PDC Satisfactorio",
+      "hechos": [
+       {
+        "hecho": "Extraer agua de los pozos PRP-1, PRP-2 y PRP-3, no verificándose la condición de obtener valores de monitoreo iguales al 80% de los límites establecidos en la NCh 1.333 Of. 78, para los parámetros SO4, Mo, Cu y pH, sin contar con los derechos de aguas subterráneas respectivos",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No contar con el acuerdo de CONAF, en relación con las especificaciones para la plantación y el respectivo manejo de Palma Chilena (Jubaea chilensis Baillon)",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Cumplimiento deficiente de la medida de compensación consistente en la reforestación de especies de Canelo (Drimys winteri) en la parte baja de la Quebrada Bodega, ubicada en el Fundo Monte Aranda, constatándose alrededor de 30 ejemplares vivos",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Al 29 de julio de 2014, no se encontraba ejecutada la medida de compensación consistente en realizar las plantaciones de ejemplares de Guayacán (Porlieria chilensis) y Algarrobo (Prosopis chilensis), y ejemplares de flora de zona semiárida en el Fundo Monte Aranda",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No comunicar a la SMA dentro de las primeras 24 horas, acerca del incidente ocurrido entre el 12 y 14 de agosto de 2015, consistente en el afloramiento de aguas desde el área industrial hacia el estero Piuquenes",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Modificar la modalidad de entrega de aguas al río Cuncumen, haciéndolo a través del canal de bajos caudales, y modificar la localización del punto de monitoreo de aguas superficiales denominado Nodo 9",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Los Informes Integrados de Monitoreo Ambiental N° XVII y N° XVIII, no contienen los resultados de monitoreos de los siguientes puntos, parámetros y/o periodos:\n- 18 AS: No se reportaron monitoreos durante todo el primer semestre de 2014.\n- QNW1 y QNW2:No se reportaron monitoreos durante el primer y segundo semestre de 2014\n- PEL-1.1: No se reportaron monitoreos de junio 2014, ni durante el segundo semestre 2014.\n- RCH-129: No se reportaron monitoreos durante el primer y segundo semestre 2013; ni tampoco durante el primer y segundo semestre 2014.\n- 22AS, 23AS y 24AS: No se reportaron monitoreos de los parámetros pH y CE, durante todo el segundo semestre 2014.\n- 24 AS: No se reportaron monitoreos para el período enero a marzo de 2014.\n- 25 AS: No se reportó el monitoreo del parámetro caudal, durante el primer semestre 2014.\n- 26 AS: No se reportó el monitoreo de junio de 2014\n- DGA-3: No se reportaron monitoreos durante el primer y segundo semestre 2013; ni tampoco durante el primer y segundo semestre de 2014",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "Existencia de siete pozos construidos en los tranques de relaves Quillayes y el Chinche para extracción de aguas, los cuales no están comprendidos en las resoluciones de calificación ambiental asociadas al proyecto",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "71/1997",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=328"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No entregar información solicitada por la SMA, producto de la contingencia ambiental ocurrida entre el 12 y 14 de agosto de 2015, respecto a datos actualizados de la calidad de aguas en el estero Piuquenes, aguas abajo del afloramiento antes de confluencia con río Pelambres",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-10-13",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100014439"
+      },
+      "resolucion": {
+       "nombre": "Declara ejecución satisfactoria de PdC",
+       "tipo": "Resolución Final PDC",
+       "fecha": "2023-07-17",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060700062817"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación",
+       "tipo": "Otros",
+       "fecha": "2023-07-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200062828"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     },
+     {
+      "expediente": "D-099-2022",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "27-05-2022",
+      "pdc": "No",
+      "multa_uta": 211.9,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2906",
+      "titular": "MINERA LOS PELAMBRES",
+      "estado_snifa": "Terminado - Sanción",
+      "hechos": [
+       {
+        "hecho": "Uso de piscinas de emergencia TK-10 y TK-11 del sistema de drenaje de líneas y colección de derrames del “Proyecto Integral de Desarrollo” (Sistema de Transporte de Relaves y Sistema de Recirculación de Aguas), para una finalidad distinta a la declarada, almacenándose un total de 6.056 m3 de aguas de proceso a partir del 21 de octubre de 2021, en el marco de la construcción del proyecto “Infraestructura Complementaria”.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Absolución",
+        "multa_uta": null
+       },
+       {
+        "hecho": "Deficiencias en control, mantención y vigilancia en sistema de drenaje de líneas y colección de relaves del “Proyecto Integral de Desarrollo”, con consecuencia de derrame de aguas de proceso con fecha 1° de noviembre de 2021, lo que se expresa en: - Falta de condiciones de estanqueidad de las piscinas de emergencia TK-10 y TK-11. - Falta de mantenciones y reparaciones oportunas de las piscinas deemergencia TK-10 y TK-11 y del sistema de detección de fugas. - Falta de mecanismos para detectar fugas y/o cambios de nivel de espejo de agua en las piscinas de emergencia TK-10 y TK-11. - Falta de medidas de prevención para evitar manipulación de las instalaciones por parte de terceros, en particular para prevenir el acceso a la cámara subterránea de inspección del sistema de detección de fugas por parte de terceros.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 206.0
+       },
+       {
+        "hecho": "Deficiencias del procedimiento de clasificación y comunicación de incidentes y contingencias en relación al incidente del 1° de noviembre de 2021, las que se expresan en: - Aviso del incidente a la Superintendencia del Medio Ambiente en un plazo mayor de 24 hrs desde la detección del incidente por parte de MLP. - Falta de comunicación del incidente a Seremi de Minería, Seremi de Medio Ambiente, Directora del SEA y Director DGA, de acuerdo a lo establecido en el Plan de Contingencia vigente de MLP.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "38/2004",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=6243"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve",
+        "sancion": "Multa de una a diez mil U.T.A.",
+        "multa_uta": 5.9
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-05-27",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100051983"
+      },
+      "resolucion": {
+       "nombre": "Resolución Sancionatoria",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2023-02-14",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800058136"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. 865 a Interesada por carta certificada",
+       "tipo": "Otros",
+       "fecha": "2023-06-12",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200061472"
+      },
+      "estado_pago": "Pagada",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "TERRAZA CHOAPA",
+    "id_sma": "23707",
+    "categoria": "Equipamiento",
+    "subcategoria": "Discoteca / pub",
+    "lat": -31.633394,
+    "lon": -71.166042,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23707",
+    "multa_total_uta": 2.4,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-069-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "21-03-2025",
+      "pdc": "No",
+      "multa_uta": 2.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4050",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "La obtención, con fecha 07 de diciembre de 2024, de un Nivel de Presión Sonora Corregido (NPC) de 65 dB(A) efectuada en horario Nocturno, en condición externa, en un receptor sensible ubicado en Zona II.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "38/2011",
+          "link": "http://bcn.cl/lmkm"
+         }
+        ],
+        "infraccion": "h) El incumplimiento de las Normas de Emisión, cuando corresponda",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-03-21",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100089268"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Notificación FdC titular",
+       "tipo": "Notificación Formulación de Cargos",
+       "fecha": "2025-03-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063400081879"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   },
+   {
+    "unidad": "MINERA PIEDRAS BLANCAS",
+    "id_sma": "15432",
+    "categoria": "Minería",
+    "subcategoria": "Minera no metálica",
+    "lat": -31.643523253693,
+    "lon": -71.3828041311356,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15432",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-282-2025",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "29-10-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4332",
+      "titular": "titular persona natural",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "Ejecutar, sin contar con una Resolución de Calificación Ambiental, un proyecto de desarrollo minero, cuyo fin es la extracción de carbonato de calcio y la disposición de estériles con una capacidad de extracción superior a 5.000 t/mes",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "Incumplimiento de requerimiento de ingreso al SEIA efectuado con fecha 23 de agosto de 2021, mediante Resolución Exenta SMA N° 1.876/2021.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2025-10-29",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100088248"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Descargos",
+       "tipo": "Descargos",
+       "fecha": "2025-12-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060500089795"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Illapel. La más cercana es Cuncumen , a 58.9 km. Promedio del último año con norma de referencia: MP10 17.67 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cuncumen ; MP2,5 4.29 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cuncumen . Con lo que viene (3 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Cuncumen ",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 58.9,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/424",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2012-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.67,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2020-02-13",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 4.29,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 704 derechos de agua concedidos en Illapel, por 38.575,0 l/s en total (superficial y corriente: 37.120,5 l/s, subterránea: 1.139,1 l/s, superficial: 309,7 l/s, sin informar: 5,7 l/s, superficial y detenida: 0,0 l/s). Quienes más tienen: Rafael Undurraga (28.000,0 l/s); Fisco, Direccion De Obras Hidraulicas (2.219,7 l/s); Pesquera Pejerrey Limitada (1.500,1 l/s). Por uso: uso industrial 28.021,0 l/s; energia hidroeléctrica 2.700,2 l/s; riego 2.438,1 l/s.",
+  "agua": {
+   "derechos": 704,
+   "caudal_total_l_s": 38574.96,
+   "por_tipo_l_s": {
+    "No Consuntivo": 32410.2,
+    "Consuntivo": 6164.76
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 37120.49,
+    "Subterranea": 1139.09,
+    "Superficial": 309.67,
+    "sin informar": 5.71,
+    "Superficial y Detenida": 0
+   },
+   "por_uso_l_s": {
+    "Uso Industrial": 28021.0,
+    "sin informar": 4235.88,
+    "Energia Hidroeléctrica": 2700.2,
+    "Riego": 2438.14,
+    "Otros Usos": 1005.34,
+    "Bebida/Uso Domestico/Saneamiento": 149.04,
+    "Uso Minero": 25.36
+   },
+   "titulares_l_s": [
+    {
+     "titular": "RAFAEL UNDURRAGA",
+     "caudal_l_s": 28000.0
+    },
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 2219.69
+    },
+    {
+     "titular": "PESQUERA PEJERREY LIMITADA",
+     "caudal_l_s": 1500.1
+    },
+    {
+     "titular": "COOPERATIVA ASIGNATORIA ILLAPEL LIMITADA",
+     "caudal_l_s": 1325.0
+    },
+    {
+     "titular": "RAMON ELORZA",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "JUAN WENKE WILLIAMS Y OTROS",
+     "caudal_l_s": 900.1
+    },
+    {
+     "titular": "HUGO ABRAHAM CORONA GONZALEZ",
+     "caudal_l_s": 835.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA EL PERAL LIMITADA",
+     "caudal_l_s": 288.7
+    }
+   ],
+   "sin_caudal_convertible": 146,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

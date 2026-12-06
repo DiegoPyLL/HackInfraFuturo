@@ -1,0 +1,150 @@
+{
+ "comuna": "Cobquecura",
+ "region_sinca": "XVI",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Cauquenes Sivica",
+   "en_comuna": false,
+   "key": "714",
+   "propietario": "Ministerio del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -35.964507,
+   "lon_utm": -72.317015,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/714",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2021-03-19",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "preliminar": 79,
+      "no validado": 26,
+      "validado": 1968
+     },
+     "por_anio": {
+      "2021": {
+       "dias": 287,
+       "promedio": 33.45,
+       "max_diario": 100.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 364,
+       "promedio": 28.67,
+       "max_diario": 85.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 360,
+       "promedio": 29.39,
+       "max_diario": 187.0,
+       "dias_sobre_norma_diaria": 3,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 26.43,
+       "max_diario": 106.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 23.25,
+       "max_diario": 121.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 339,
+       "promedio": 26.04,
+       "max_diario": 119.0,
+       "dias_sobre_norma_diaria": 0,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2021-03-19",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "no validado": 26,
+      "preliminar": 83,
+      "validado": 1964
+     },
+     "por_anio": {
+      "2021": {
+       "dias": 287,
+       "promedio": 20.81,
+       "max_diario": 82.0,
+       "dias_sobre_norma_diaria": 12,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 362,
+       "promedio": 16.05,
+       "max_diario": 74.0,
+       "dias_sobre_norma_diaria": 8,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 361,
+       "promedio": 17.18,
+       "max_diario": 159.0,
+       "dias_sobre_norma_diaria": 15,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 362,
+       "promedio": 15.62,
+       "max_diario": 82.0,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 362,
+       "promedio": 13.34,
+       "max_diario": 102.0,
+       "dias_sobre_norma_diaria": 7,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 339,
+       "promedio": 15.82,
+       "max_diario": 92.0,
+       "dias_sobre_norma_diaria": 15,
+       "sobre_norma_anual": false
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -35.964507,
+   "lon": -72.317015,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 513 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 46.9
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

@@ -1,0 +1,794 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Molina",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.280043,
+     -35.116015
+    ]
+   },
+   "properties": {
+    "nombre": "4ta. Comisaría Molina",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.091796,
+     -35.306629
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Agua Fria (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.485731,
+     -35.536062
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría San Clemente",
+    "tipo_unidad": "Comisaría",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.242528,
+     -34.989851
+    ]
+   },
+   "properties": {
+    "nombre": "1ra. Comisaría Curico",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.317009,
+     -35.497264
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Bajos De Lircay",
+    "tipo_unidad": "Retén",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.165301,
+     -35.160367
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Buena Paz",
+    "tipo_unidad": "Retén",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.243655,
+     -34.965587
+    ]
+   },
+   "properties": {
+    "nombre": "Subcomisaría Santa Fe",
+    "tipo_unidad": "Subcomisaría",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 7,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24841,
+     -34.996818
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Aguas Negras",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 8,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.469004,
+     -35.67545
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Semilleros",
+    "tipo_unidad": "Retén",
+    "comuna": "Yerbas Buenas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 9,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.201174,
+     -34.934984
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Sarmiento",
+    "tipo_unidad": "Retén",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 10,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.307617,
+     -35.041556
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Santa Rosa Hualemu",
+    "tipo_unidad": "Retén",
+    "comuna": "Sagrada Familia",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 11,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.468023,
+     -35.621658
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Santa Ana Queri",
+    "tipo_unidad": "Retén",
+    "comuna": "Yerbas Buenas",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 12,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.521478,
+     -35.308382
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Rafael",
+    "tipo_unidad": "Retén",
+    "comuna": "San Rafael",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 13,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.588905,
+     -35.557369
+    ]
+   },
+   "properties": {
+    "nombre": "Retén San Jose De Duao",
+    "tipo_unidad": "Retén",
+    "comuna": "Maule",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 14,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.262746,
+     -34.975672
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Tutuquen",
+    "tipo_unidad": "Retén",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 15,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.176866,
+     -34.939166
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Curico",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "Romeral",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 16,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.446237,
+     -35.383324
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Pelarco",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Pelarco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 17,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.075313,
+     -35.203782
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Potrero Grande (F)",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 18,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.257774,
+     -35.281693
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Rio Claro",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Río Claro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 19,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.128997,
+     -34.961062
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Romeral",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Romeral",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.378726,
+     -34.999356
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Sagrada Familia",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Sagrada Familia",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 21,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.406262,
+     -35.696526
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Colbun",
+    "tipo_unidad": "Tenencia",
+    "comuna": "Colbún",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 22,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.5347,
+     -35.315804
+    ]
+   },
+   "properties": {
+    "nombre": "Tenencia Carretera Talca",
+    "tipo_unidad": "Tenencia de carreteras",
+    "comuna": "San Rafael",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 23,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.430693,
+     -35.589978
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Queri",
+    "tipo_unidad": "Retén",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 24,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.260418,
+     -35.077715
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Entre Rios",
+    "tipo_unidad": "Retén",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 25,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.552424,
+     -35.47907
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Sauce",
+    "tipo_unidad": "Retén",
+    "comuna": "Talca",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 26,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.049271,
+     -35.417954
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Radal (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 27,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.287212,
+     -35.161634
+    ]
+   },
+   "properties": {
+    "nombre": "Retén El Porvenir",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Claro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 28,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.423838,
+     -35.220293
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Camarico",
+    "tipo_unidad": "Retén",
+    "comuna": "Río Claro",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 29,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.193537,
+     -35.720527
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Paso Nevado",
+    "tipo_unidad": "Retén",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 30,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.440292,
+     -34.954832
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Vegas Del Flaco",
+    "tipo_unidad": "Retén",
+    "comuna": "San Fernando",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 31,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.421453,
+     -35.529931
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Mariposa",
+    "tipo_unidad": "Retén",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 32,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.8115,
+     -34.999916
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Los Quenes (F)",
+    "tipo_unidad": "Retén",
+    "comuna": "Romeral",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 33,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.148075,
+     -35.077554
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Los Niches",
+    "tipo_unidad": "Retén",
+    "comuna": "Curicó",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 34,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.276326,
+     -35.054364
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Lontue",
+    "tipo_unidad": "Retén",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 35,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.222944,
+     -35.483763
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Las Lomas",
+    "tipo_unidad": "Retén",
+    "comuna": "San Clemente",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 36,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.36349,
+     -35.138533
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Itahue",
+    "tipo_unidad": "Retén",
+    "comuna": "Molina",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 37,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24348,
+     -34.97968
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Rodríguez 1041, Curicó",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Rodríguez 1041, Curicó",
+    "unidades": [
+     "Brigada Antinarcóticos Curicó",
+     "Brigada de Delitos Sexuales y Menores Curicó",
+     "Brigada de Homicidios Curicó",
+     "Brigada de Investigación Criminal Curicó",
+     "Departamento de Extranjería y Policía Internacional Curicó"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

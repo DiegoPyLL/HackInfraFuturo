@@ -1,0 +1,171 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Chanco",
+ "consultado": "2026-12-06",
+ "fuentes": {
+  "carabineros": {
+   "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+   "url": "https://datospararesiliencia.cl/dataset.xhtml?persistentId=doi:10.71578/17RN7A",
+   "responsable": "Carabineros de Chile",
+   "corte": "2024-10-08",
+   "consultado": "2026-12-06",
+   "certeza": "aproximado",
+   "nota": "Copia de terceros (ArcGIS) de la capa oficial de cuarteles: ubicación ≈."
+  },
+  "pdi": {
+   "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+   "url": "https://cead.minsegpublica.gob.cl/localizacion-de-servicios-de-seguridad/",
+   "responsable": "Subsecretaría de Prevención del Delito (CEAD)",
+   "corte": "",
+   "consultado": "2026-12-06",
+   "certeza": "oficial",
+   "nota": "Directorio oficial con coordenadas; no publica su fecha de actualización."
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.309445,
+     -35.966975
+    ]
+   },
+   "properties": {
+    "nombre": "4ta. Comisaría Cauquenes",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Cauquenes",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.534407,
+     -35.734458
+    ]
+   },
+   "properties": {
+    "nombre": "2da. Comisaría Chanco",
+    "tipo_unidad": "Comisaría",
+    "comuna": "Chanco",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.278818,
+     -35.450834
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Villa Santa Olga",
+    "tipo_unidad": "Retén",
+    "comuna": "Constitución",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 3,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.281092,
+     -35.590852
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Empedrado",
+    "tipo_unidad": "Retén",
+    "comuna": "Empedrado",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.633839,
+     -35.844573
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Curanipe",
+    "tipo_unidad": "Retén",
+    "comuna": "Pelluhue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 5,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.573253,
+     -35.811933
+    ]
+   },
+   "properties": {
+    "nombre": "Retén Pelluhue",
+    "tipo_unidad": "Retén",
+    "comuna": "Pelluhue",
+    "institucion": "Carabineros de Chile",
+    "fuente": "Carabineros de Chile · Cuarteles de Carabineros",
+    "certeza": "≈",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 6,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.31484,
+     -35.96303
+    ]
+   },
+   "properties": {
+    "nombre": "Cuartel de la PDI · Carrera 228, Cauquenes",
+    "tipo_unidad": "Cuartel de la PDI",
+    "direccion": "Carrera 228, Cauquenes",
+    "unidades": [
+     "Brigada de Investigación Criminal Cauquenes",
+     "Sección de Extranjería y Policía Internacional Cauquenes"
+    ],
+    "institucion": "Policía de Investigaciones de Chile (PDI)",
+    "fuente": "CEAD · Servicios de seguridad más cercanos (unidades de la PDI)",
+    "certeza": "✔",
+    "en_comuna": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+[
+ {
+  "pregunta": "Vivo en Ninhue. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Ninhue tiene 5.763 habitantes (Censo 2024). En Ninhue el SEIA registra 29 proyectos desde 1993: 12 aprobados y 1 en calificación hoy. En los últimos 5 años se aprobaron 4. Lo que viene (en calificación): Parque Eólico El Sauzal (Eolica CQN Uno SpA, EIA, US$ 500 millones).",
+  "en_calificacion": [
+   {
+    "id": "2164734914",
+    "nombre": "Parque Eólico El Sauzal",
+    "titular": "Eolica CQN Uno SpA",
+    "presentacion": "EIA",
+    "inversion_mmusd": 500.0,
+    "fecha_presentacion": "07/04/2025",
+    "tipologia_descripcion": "Centrales generadoras de energía mayores a 3 MW",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2164734914&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 4 instalaciones en Ninhue: 0 fiscalizaciones y 0 procedimientos sancionatorios en 0 instalaciones.",
+  "promesa_vs_historial": [],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Ninhue. La más cercana es INIA, Chillán, a 34.3 km. Promedio del último año con norma de referencia: MP10 21.58 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en INIA, Chillán; MP2,5 17.36 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en INIA, Chillán. Con lo que viene (1 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "INIA, Chillán",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 34.3,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/810",
+    "parametros": [
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2009-01-07",
+      "hasta": "2009-08-27",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 0.22,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2008-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 1
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-09-13",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.36,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 19
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 533 derechos de agua concedidos en Ninhue, por 845,4 l/s en total (superficial y corriente: 656,1 l/s, subterránea: 189,3 l/s). Quienes más tienen: Direccion De Obras Hidraulicas - Region De Arica Y Parinacota (592,2 l/s); Maria Loreto, Josefina, Ramon Y Pio Herreros Sepulveda (43,0 l/s); Essbio S.A. (20,3 l/s). Por uso: riego 647,4 l/s; bebida/uso domestico/saneamiento 21,8 l/s; uso industrial 2,4 l/s.",
+  "agua": {
+   "derechos": 533,
+   "caudal_total_l_s": 845.42,
+   "por_tipo_l_s": {
+    "Consuntivo": 845.42
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 656.12,
+    "Subterranea": 189.29
+   },
+   "por_uso_l_s": {
+    "Riego": 647.35,
+    "sin informar": 155.98,
+    "Bebida/Uso Domestico/Saneamiento": 21.8,
+    "Otros Usos": 17.9,
+    "Uso Industrial": 2.39
+   },
+   "titulares_l_s": [
+    {
+     "titular": "DIRECCION DE OBRAS HIDRAULICAS - REGION DE ARICA Y PARINACOTA",
+     "caudal_l_s": 592.18
+    },
+    {
+     "titular": "MARIA LORETO, JOSEFINA, RAMON Y PIO HERREROS SEPULVEDA",
+     "caudal_l_s": 43.0
+    },
+    {
+     "titular": "ESSBIO S.A.",
+     "caudal_l_s": 20.3
+    },
+    {
+     "titular": "FUNDACIÓN EMMANUEL",
+     "caudal_l_s": 11.5
+    },
+    {
+     "titular": "DAVID ANTONIO ABELLO SAN MARTIN",
+     "caudal_l_s": 11.4
+    },
+    {
+     "titular": "SOC.COLECTIVA CIVIL BENAVENTE HERMANOS",
+     "caudal_l_s": 10.0
+    },
+    {
+     "titular": "ILUSTRE MUNICIPALIDAD DE NINHUE",
+     "caudal_l_s": 8.25
+    },
+    {
+     "titular": "PEDRO ANTONIO CARTES MATAMALA",
+     "caudal_l_s": 5.2
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

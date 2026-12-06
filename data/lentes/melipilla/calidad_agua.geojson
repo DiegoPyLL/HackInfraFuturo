@@ -1,0 +1,1145 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "melipilla",
+  "caja": [
+   -71.4524,
+   -33.8741,
+   -71.0047,
+   -33.4787
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 37,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01676771,
+     -33.71718644
+    ]
+   },
+   "properties": {
+    "id": "dga:05717004",
+    "red": "DGA",
+    "cod_bna": "05717004",
+    "nombre": "Rio Maipo Antes Rio Mapocho (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Isla de Maipo",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -33.71718644,
+    "lon": -71.01676771,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11049576,
+     -33.70234683
+    ]
+   },
+   "properties": {
+    "id": "dga:05740001",
+    "red": "DGA",
+    "cod_bna": "05740001",
+    "nombre": "Rio Maipo En Chignigue (Juncal)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Melipilla",
+    "vigente": false,
+    "desde": "1968-01-01",
+    "hasta": "1977-07-01",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.70234683,
+    "lon": -71.11049576,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.20010972,
+     -33.70052122
+    ]
+   },
+   "properties": {
+    "id": "dga:05740003",
+    "red": "DGA",
+    "cod_bna": "05740003",
+    "nombre": "Rio Maipo En Pte Melipilla (Pte Marambio)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Melipilla",
+    "vigente": false,
+    "desde": "1969-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.70052122,
+    "lon": -71.20010972,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26301638,
+     -33.73764188
+    ]
+   },
+   "properties": {
+    "id": "dga:05740010",
+    "red": "DGA",
+    "cod_bna": "05740010",
+    "nombre": "Rio Maipo Despues De Junta E.Cholqui",
+    "medio": "cauce de agua superficial",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2016-12-12",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.73764188,
+    "lon": -71.26301638,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.08095057,
+     -33.68775368
+    ]
+   },
+   "properties": {
+    "id": "dga:05740011",
+    "red": "DGA",
+    "cod_bna": "05740011",
+    "nombre": "Apr Chinique",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "El Monte",
+    "vigente": true,
+    "desde": "2015-10-27",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.68775368,
+    "lon": -71.08095057,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.13483745,
+     -33.77608327
+    ]
+   },
+   "properties": {
+    "id": "dga:05740012",
+    "red": "DGA",
+    "cod_bna": "05740012",
+    "nombre": "Apr Cholqui Manantiales",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.77608327,
+    "lon": -71.13483745,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.32595244,
+     -33.74748085
+    ]
+   },
+   "properties": {
+    "id": "dga:05740013",
+    "red": "DGA",
+    "cod_bna": "05740013",
+    "nombre": "Apr Codigua El Esfuerzo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.74748085,
+    "lon": -71.32595244,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28872571,
+     -33.72025275
+    ]
+   },
+   "properties": {
+    "id": "dga:05740014",
+    "red": "DGA",
+    "cod_bna": "05740014",
+    "nombre": "Apr Huechun Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-09",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.72025275,
+    "lon": -71.28872571,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0790134,
+     -33.77024699
+    ]
+   },
+   "properties": {
+    "id": "dga:05740015",
+    "red": "DGA",
+    "cod_bna": "05740015",
+    "nombre": "Apr La Viluma",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.77024699,
+    "lon": -71.0790134,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.01760729,
+     -33.71802033
+    ]
+   },
+   "properties": {
+    "id": "dga:05740016",
+    "red": "DGA",
+    "cod_bna": "05740016",
+    "nombre": "Apr San Antonio De Aguas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Isla de Maipo",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.71802033,
+    "lon": -71.01760729,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17500247,
+     -33.70464487
+    ]
+   },
+   "properties": {
+    "id": "dga:05740017",
+    "red": "DGA",
+    "cod_bna": "05740017",
+    "nombre": "Apr La Vega",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2016-03-16",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.70464487,
+    "lon": -71.17500247,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12504557,
+     -33.51165668
+    ]
+   },
+   "properties": {
+    "id": "dga:05744001",
+    "red": "DGA",
+    "cod_bna": "05744001",
+    "nombre": "Estero Puangue En Maria Pinto (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "María Pinto",
+    "vigente": false,
+    "desde": "1980-06-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.51165668,
+    "lon": -71.12504557,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23790638,
+     -33.49773898
+    ]
+   },
+   "properties": {
+    "id": "dga:05744010",
+    "red": "DGA",
+    "cod_bna": "05744010",
+    "nombre": "Apr Chorombo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49773898,
+    "lon": -71.23790638,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.14627331,
+     -33.50948713
+    ]
+   },
+   "properties": {
+    "id": "dga:05744011",
+    "red": "DGA",
+    "cod_bna": "05744011",
+    "nombre": "Apr El Rosario",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50948713,
+    "lon": -71.14627331,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.26844809,
+     -33.48817547
+    ]
+   },
+   "properties": {
+    "id": "dga:05744012",
+    "red": "DGA",
+    "cod_bna": "05744012",
+    "nombre": "Apr Ibacache",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.48817547,
+    "lon": -71.26844809,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18523657,
+     -33.49139372
+    ]
+   },
+   "properties": {
+    "id": "dga:05744014",
+    "red": "DGA",
+    "cod_bna": "05744014",
+    "nombre": "Apr Las Mercedes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49139372,
+    "lon": -71.18523657,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.07121508,
+     -33.49191007
+    ]
+   },
+   "properties": {
+    "id": "dga:05744016",
+    "red": "DGA",
+    "cod_bna": "05744016",
+    "nombre": "Apr Lo Ovalle",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-20",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49191007,
+    "lon": -71.07121508,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12151376,
+     -33.50940883
+    ]
+   },
+   "properties": {
+    "id": "dga:05744018",
+    "red": "DGA",
+    "cod_bna": "05744018",
+    "nombre": "Apr Maria Pinto Pozo 3",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2015-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50940883,
+    "lon": -71.12151376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12151376,
+     -33.50940883
+    ]
+   },
+   "properties": {
+    "id": "dga:05744021",
+    "red": "DGA",
+    "cod_bna": "05744021",
+    "nombre": "Apr Maria Pinto Pozo 4",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2018-03-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.50940883,
+    "lon": -71.12151376,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.17151854,
+     -33.5685866
+    ]
+   },
+   "properties": {
+    "id": "dga:05745004",
+    "red": "DGA",
+    "cod_bna": "05745004",
+    "nombre": "Apr El Bollenar",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.5685866,
+    "lon": -71.17151854,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.10907176,
+     -33.58833236
+    ]
+   },
+   "properties": {
+    "id": "dga:05745005",
+    "red": "DGA",
+    "cod_bna": "05745005",
+    "nombre": "Apr Mallarauco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-09",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.58833236,
+    "lon": -71.10907176,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.33706842,
+     -33.66144323
+    ]
+   },
+   "properties": {
+    "id": "dga:05746001",
+    "red": "DGA",
+    "cod_bna": "05746001",
+    "nombre": "Estero Puangue En Ruta 78",
+    "medio": "cauce de agua superficial",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "1972-08-01",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.66144323,
+    "lon": -71.33706842,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.30011536,
+     -33.63385162
+    ]
+   },
+   "properties": {
+    "id": "dga:05746002",
+    "red": "DGA",
+    "cod_bna": "05746002",
+    "nombre": "Estero Puangue En La Lumbrera (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Melipilla",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.63385162,
+    "lon": -71.30011536,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0448324,
+     -33.65886176
+    ]
+   },
+   "properties": {
+    "id": "dga:05746004",
+    "red": "DGA",
+    "cod_bna": "05746004",
+    "nombre": "Apr El Paico Alto",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "El Monte",
+    "vigente": true,
+    "desde": "2015-10-28",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.65886176,
+    "lon": -71.0448324,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28316926,
+     -33.65136058
+    ]
+   },
+   "properties": {
+    "id": "dga:05746006",
+    "red": "DGA",
+    "cod_bna": "05746006",
+    "nombre": "Apr La Lumbrera",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.65136058,
+    "lon": -71.28316926,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.31513669,
+     -33.66385783
+    ]
+   },
+   "properties": {
+    "id": "dga:05746007",
+    "red": "DGA",
+    "cod_bna": "05746007",
+    "nombre": "Apr Puangue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.66385783,
+    "lon": -71.31513669,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24734634,
+     -33.79635572
+    ]
+   },
+   "properties": {
+    "id": "dga:05746008",
+    "red": "DGA",
+    "cod_bna": "05746008",
+    "nombre": "Apr Rumay-Campo Lindo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.79635572,
+    "lon": -71.24734634,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23039025,
+     -33.60942258
+    ]
+   },
+   "properties": {
+    "id": "dga:05746009",
+    "red": "DGA",
+    "cod_bna": "05746009",
+    "nombre": "Apr San Jose De Melipilla",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.60942258,
+    "lon": -71.23039025,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25789225,
+     -33.65858757
+    ]
+   },
+   "properties": {
+    "id": "dga:05746010",
+    "red": "DGA",
+    "cod_bna": "05746010",
+    "nombre": "Apr Rosa De Esmeralda",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-08",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.65858757,
+    "lon": -71.25789225,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.41965554,
+     -33.73352513
+    ]
+   },
+   "properties": {
+    "id": "dga:05747007",
+    "red": "DGA",
+    "cod_bna": "05747007",
+    "nombre": "Apr Cuncumen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Antonio",
+    "vigente": true,
+    "desde": "2015-11-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.73352513,
+    "lon": -71.41965554,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.23346461,
+     -33.78913318
+    ]
+   },
+   "properties": {
+    "id": "dga:05747008",
+    "red": "DGA",
+    "cod_bna": "05747008",
+    "nombre": "Apr Culipran",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.78913318,
+    "lon": -71.23346461,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27040362,
+     -33.7885849
+    ]
+   },
+   "properties": {
+    "id": "dga:05747009",
+    "red": "DGA",
+    "cod_bna": "05747009",
+    "nombre": "Apr Las Lomas De Culipran",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.7885849,
+    "lon": -71.27040362,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.29983837,
+     -33.79858871
+    ]
+   },
+   "properties": {
+    "id": "dga:05747010",
+    "red": "DGA",
+    "cod_bna": "05747010",
+    "nombre": "Apr Los Maitenes De Ulmen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.79858871,
+    "lon": -71.29983837,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27178537,
+     -33.82941312
+    ]
+   },
+   "properties": {
+    "id": "dga:05747011",
+    "red": "DGA",
+    "cod_bna": "05747011",
+    "nombre": "Apr Popeta",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.82941312,
+    "lon": -71.27178537,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27955836,
+     -33.76608215
+    ]
+   },
+   "properties": {
+    "id": "dga:05747012",
+    "red": "DGA",
+    "cod_bna": "05747012",
+    "nombre": "Apr San Manuel",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-14",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.76608215,
+    "lon": -71.27955836,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.35347002,
+     -33.77136631
+    ]
+   },
+   "properties": {
+    "id": "dga:05747013",
+    "red": "DGA",
+    "cod_bna": "05747013",
+    "nombre": "Apr San Valentin-La Union",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Melipilla",
+    "vigente": true,
+    "desde": "2015-10-13",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.77136631,
+    "lon": -71.35347002,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18586569,
+     -33.49159001
+    ]
+   },
+   "properties": {
+    "id": "dga:06011030",
+    "red": "DGA",
+    "cod_bna": "06011030",
+    "nombre": "Apr Las Mercedes-El Arrozal",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "María Pinto",
+    "vigente": true,
+    "desde": "2018-10-10",
+    "hasta": "",
+    "subcuenca": "Rio Maipo Bajo (Entre Rio Mapocho y Desembocadura)",
+    "actualizado": "2022-07-01",
+    "lat": -33.49159001,
+    "lon": -71.18586569,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+[
+ {
+  "pregunta": "Vivo en Purén. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Purén tiene 12.184 habitantes (Censo 2024). En Purén el SEIA registra 29 proyectos desde 1993: 10 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 0.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 0,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 6 instalaciones en Purén: 4 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Vertedero Puren (F-001-2019, en curso).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 7 hechos (3 graves y 4 leves); 6 incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó. Los casos más graves:\n• Vertedero Puren (F-001-2019, grave, incumple la RCA 41/2010): «No contar con un sistema de canalización y muestreo de aguas lluvias en el Vertedero Purén, al momento de la inspección ambiental del año 2016».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "VERTEDERO PUREN",
+    "id_sma": "2461",
+    "categoria": "Saneamiento Ambiental",
+    "subcategoria": "Vertedero",
+    "lat": -38.053836,
+    "lon": -73.038747,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/2461",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 41-2010-IX",
+      "id_seia": "4080445",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Plan de Cierre Vertedero Purén",
+      "id_seia": "4080445",
+      "estado": "Aprobado",
+      "titular": "MUNICIPIO DE PUREN",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=4080445&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "F-001-2019",
+      "tipo": "Fiscalización",
+      "estado": "En curso",
+      "inicio": "19-02-2019",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1852",
+      "titular": "ILUSTRE MUNICIPALIDAD DE PUREN",
+      "estado_snifa": "En curso",
+      "hechos": [
+       {
+        "hecho": "No contar con un sistema de canalización y muestreo de aguas lluvias en el Vertedero Purén, al momento de la inspección ambiental del año 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "41/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No contar con pozos de succión de líquidos lixiviados en el Vertedero Purén, al momento de la inspección ambiental del año 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "41/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No contar con chimeneas ni sistema de manejo y monitoreo de biogás del Vertedero Purén, al momento de la inspección ambiental realizada el año 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "41/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "grave"
+       },
+       {
+        "hecho": "No haber reportado en el Sistema de Seguimiento Ambiental de esta Superintendencia, los informes semestrales de monitoreo de aguas superficiales, aguas subterráneas y biogás del Vertedero Purén, en los años 2016, 2017 y 2018, conforme a lo exigido en el Plan de Monitoreo y Control.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "41/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No contar con cierre perimetral en buen estado ni control de acceso en el Vertedero Purén, según consta en la inspección ambiental de 2016.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "41/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber aplicado la cobertura diaria a los residuos dispuestos en el Vertedero Purén ni haber implementado el diseño final del vertedero, consistente en la aplicación de la cobertura final de los residuos y la construcción de una única plataforma.",
+        "instrumentos": [
+         {
+          "sigla": "RCA",
+          "numero": "41/2010",
+          "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=4080445"
+         }
+        ],
+        "infraccion": "a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificación ambiental",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "No haber dado respuesta al requerimiento de información efectuado mediante la Resolución Exenta D.S.C. N° 804, de fecha 6 de julio de 2018, de esta Superintendencia.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Requerimientos de Información",
+          "link": ""
+         }
+        ],
+        "infraccion": "j) El incumplimiento de los requerimientos de información que la Superintendencia dirija a los sujetos fiscalizados, de conformidad a esta ley",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2019-02-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100027859"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Memorandum designación fiscales instructores",
+       "tipo": "Otros",
+       "fecha": "2024-03-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200069386"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Purén. La más cercana es Balneario Curanilahue, a 65.0 km. Promedio del último año con norma de referencia: MP2,5 25.23 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Balneario Curanilahue.",
+  "estaciones": [
+   {
+    "nombre": "Balneario Curanilahue",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 65.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/832",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2009-08-14",
+      "hasta": "2013-10-14",
+      "ultimo_anio": "2013",
+      "promedio_ultimo_anio": 80.35,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 26
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2013-01-09",
+      "hasta": "2015-09-30",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 56.14,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-10-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 25.23,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 46
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 129 derechos de agua concedidos en Purén, por 6.653,1 l/s en total (superficial y corriente: 6.611,6 l/s, subterránea: 26,9 l/s, superficial: 14,7 l/s). Quienes más tienen: Empresa Electrica El Pinar Spa (2.845,9 l/s); Luis Hector Jav  Rebolledo  Figueroa Y Otros (835,4 l/s); Hans Alberto Reske Medina (800,0 l/s). Por uso: energia hidroeléctrica 317,6 l/s; riego 265,0 l/s; bebida/uso domestico/saneamiento 85,7 l/s.",
+  "agua": {
+   "derechos": 129,
+   "caudal_total_l_s": 6653.15,
+   "por_tipo_l_s": {
+    "No Consuntivo": 4046.42,
+    "Consuntivo": 2606.73
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 6611.55,
+    "Subterranea": 26.95,
+    "Superficial": 14.65
+   },
+   "por_uso_l_s": {
+    "sin informar": 5916.73,
+    "Energia Hidroeléctrica": 317.58,
+    "Riego": 264.97,
+    "Bebida/Uso Domestico/Saneamiento": 85.71,
+    "Otros Usos": 68.17
+   },
+   "titulares_l_s": [
+    {
+     "titular": "EMPRESA ELECTRICA EL PINAR SPA",
+     "caudal_l_s": 2845.92
+    },
+    {
+     "titular": "LUIS HECTOR JAV  REBOLLEDO  FIGUEROA Y OTROS",
+     "caudal_l_s": 835.35
+    },
+    {
+     "titular": "HANS ALBERTO RESKE MEDINA",
+     "caudal_l_s": 800.0
+    },
+    {
+     "titular": "JUAN MUSTER SENN Y OTROS",
+     "caudal_l_s": 635.0
+    },
+    {
+     "titular": "CATALAN Y CIA LTDA",
+     "caudal_l_s": 317.58
+    },
+    {
+     "titular": "EMA DEL CARMEN REYES REYES",
+     "caudal_l_s": 210.0
+    },
+    {
+     "titular": "JORGE LUIS TAPIA CARRASCO",
+     "caudal_l_s": 149.25
+    },
+    {
+     "titular": "JUAN RIFO MORA Y OTROS",
+     "caudal_l_s": 120.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

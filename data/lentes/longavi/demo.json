@@ -1,0 +1,238 @@
+[
+ {
+  "pregunta": "Vivo en Longaví. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Longaví tiene 33.299 habitantes (Censo 2024). En Longaví el SEIA registra 192 proyectos desde 1993: 74 aprobados y 2 en calificación hoy. En los últimos 5 años se aprobaron 4. Lo que viene (en calificación): Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán (Sociedad Concesionaria Ruta 5 Talca-Chillán S.A., EIA, US$ 30 millones); DS49 Conjunto Habitacional Longaví Norte (Constructora Malpo SpA., DIA, US$ 16 millones).",
+  "en_calificacion": [
+   {
+    "id": "2162859212",
+    "nombre": "Construcción de Nuevos Puentes en los Subsectores C y D del Sector 1 - Ruta 5 Sur, Concesión Ruta 5 Tramo Talca - Chillán",
+    "titular": "Sociedad Concesionaria Ruta 5 Talca-Chillán S.A.",
+    "presentacion": "EIA",
+    "inversion_mmusd": 29.8784,
+    "fecha_presentacion": "21/08/2024",
+    "tipologia_descripcion": "Ejecución de obras o actividades que puedan significar una alteración física o química a los componentes bióticos, a sus interacciones o a los flujos ecosistémicos de humedales que se encuentran total o parcialmente dentro del límite urbano, y que impliquen su relleno, drenaje, secado, extracción de caudales o de áridos, la alteración de  la barra terminal, de  la vegetación azonal  hídrica  y ripariana,  la extracción de  la cubierta vegetal de turberas o el deterioro, menoscabo, transformación o invasión de la flora y la fauna contenida dentro del humedal, indistintamente de su superficie.",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2162859212&modo=ficha"
+   },
+   {
+    "id": "2169623882",
+    "nombre": "DS49 Conjunto Habitacional Longaví Norte",
+    "titular": "Constructora Malpo SpA.",
+    "presentacion": "DIA",
+    "inversion_mmusd": 15.8656,
+    "fecha_presentacion": "23/09/2026",
+    "tipologia_descripcion": "Que se emplacen en una superficie igual o superior a siete hectáreas (7 ha) o consulten la construcción de trescientas (300) o más viviendas",
+    "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2169623882&modo=ficha"
+   }
+  ],
+  "aprobados_ultimos_5_anios": 4,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 19 instalaciones en Longaví: 58 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Abiertos hoy: Sociedad Agricola El Porvenir S.A. (Longavi) (F-092-2022, con un programa de cumplimiento en ejecución).\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 4 hechos (4 leves). Los casos más graves:\n• Sociedad Agricola El Porvenir S.A. (Longavi) (F-092-2022, leve): «El establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo [Resolución Exenta SISS N° 932, de fecha 6 de marzo de 2008] durante del mes de diciembre del año 2021, según se detallan en la Tabla N° 1.1 del Anexo 1 de la presente Resolución».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "SOCIEDAD AGRICOLA EL PORVENIR S.A. (LONGAVI)",
+    "id_sma": "11382",
+    "categoria": "Agroindustrias",
+    "subcategoria": "Planta procesadora de productos agrícolas",
+    "lat": -36.018386,
+    "lon": -71.616947,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11382",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 55,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "F-092-2022",
+      "tipo": "Fiscalización",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "07-12-2022",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3138",
+      "titular": "SOCIEDAD AGRICOLA EL PORVENIR S.A.",
+      "estado_snifa": "Programa de Cumplimiento en ejecución",
+      "hechos": [
+       {
+        "hecho": "El establecimiento industrial no reportó los monitoreos de autocontrol de su Programa de Monitoreo [Resolución Exenta SISS N° 932, de fecha 6 de marzo de 2008] durante del mes de diciembre del año 2021, según se detallan en la Tabla N° 1.1 del Anexo 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial no reportó información asociada a los remuestreos respecto de los parámetros DBO5 y Sólidos Suspendidos Totales, en el mes de julio del año 2020, según se detalla en la Tabla N° 1.2 del Anexo 1 de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial presentó superación del límite máximo permitido por la Tabla N° 1 del artículo 1 numeral 4.2. D.S. N° 90/2000, respecto de los parámetros DBO5 y Sólidos Suspendidos Totales, en el mes de julio del año 2020, según se detalla en la Tabla N° 1.3 del Anexo 1 de esta Resolución; no configurándose los supuestos señalados en el numeral 6.4.2 del D.S. N° 90/2000.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       },
+       {
+        "hecho": "El establecimiento industrial excedió el límite de volumen de descarga exigido en su Programa de Monitoreo [Resolución Exenta SISS N° 932, de fecha 6 de marzo de 2008], en el mes de julio de 2020 y mes de abril de 2021, según se detalla en la Tabla N° 1.4 del Anexo de la presente Resolución.",
+        "instrumentos": [
+         {
+          "sigla": "NE",
+          "numero": "90/2000",
+          "link": "http://bcn.cl/4r47"
+         }
+        ],
+        "infraccion": "g) El incumplimiento de las leyes, reglamento y demás normas relacionadas con las descargas de residuos líquidos industriales",
+        "clasificacion": "leve"
+       }
+      ],
+      "gravedad_max": "leve",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2022-12-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100056309"
+      },
+      "resolucion": null,
+      "ultimo_documento": {
+       "nombre": "Presentación titular Carga de PDC en SPDC",
+       "tipo": "Otros",
+       "fecha": "2026-08-26",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2061200097838"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Longaví. La más cercana es Linares, a 20.0 km. Promedio del último año con norma de referencia: MP2,5 24.11 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Linares. Con lo que viene (2 proyectos en calificación), lo que cambia en el aire está en cada EIA/DIA (capítulo de emisiones); el chat lo cita del expediente, no lo estima.",
+  "estaciones": [
+   {
+    "nombre": "Linares",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 20.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/713",
+    "parametros": [
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2015-05-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 24.11,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 50
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 806 derechos de agua concedidos en Longaví, por 104.007,4 l/s en total (superficial y corriente: 86.814,8 l/s, subterránea: 16.489,3 l/s, superficial: 523,3 l/s, sin informar: 150,0 l/s, superficial y detenida: 30,0 l/s). Quienes más tienen: Besalco Energia Renovable S.A. (37.133,3 l/s); Sociedad Admin. De Recursos Hidricos Aguas Del Longavi Ltda. (28.883,3 l/s); Inversiones Y Rentas Spa (12.712,1 l/s). Por uso: riego 16.337,5 l/s; energia hidroeléctrica 12.712,1 l/s; bebida/uso domestico/saneamiento 277,7 l/s.",
+  "agua": {
+   "derechos": 806,
+   "caudal_total_l_s": 104007.41,
+   "por_tipo_l_s": {
+    "No Consuntivo": 79927.4,
+    "Consuntivo": 24080.01
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 86814.77,
+    "Subterranea": 16489.31,
+    "Superficial": 523.32,
+    "sin informar": 150.0,
+    "Superficial y Detenida": 30.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 74147.72,
+    "Riego": 16337.46,
+    "Energia Hidroeléctrica": 12712.1,
+    "Otros Usos": 485.55,
+    "Bebida/Uso Domestico/Saneamiento": 277.7,
+    "Uso Industrial": 46.88
+   },
+   "titulares_l_s": [
+    {
+     "titular": "BESALCO ENERGIA RENOVABLE S.A.",
+     "caudal_l_s": 37133.3
+    },
+    {
+     "titular": "SOCIEDAD ADMIN. DE RECURSOS HIDRICOS AGUAS DEL LONGAVI LTDA.",
+     "caudal_l_s": 28883.3
+    },
+    {
+     "titular": "INVERSIONES Y RENTAS SPA",
+     "caudal_l_s": 12712.1
+    },
+    {
+     "titular": "GUMERCINDA ELIANA VERA RIOS",
+     "caudal_l_s": 7800.0
+    },
+    {
+     "titular": "USUARIOS CANAL LIGUAY",
+     "caudal_l_s": 3930.0
+    },
+    {
+     "titular": "MARIA PAULINA JENSEN MAINO",
+     "caudal_l_s": 1158.4
+    },
+    {
+     "titular": "AGRICOLA RIO MELADO LIMITADA",
+     "caudal_l_s": 546.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA  EL PORVENIR S.A.",
+     "caudal_l_s": 507.8
+    }
+   ],
+   "sin_caudal_convertible": 105,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

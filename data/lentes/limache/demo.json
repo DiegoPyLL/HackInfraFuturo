@@ -1,0 +1,269 @@
+[
+ {
+  "pregunta": "Vivo en Limache. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Limache tiene 56.145 habitantes (Censo 2024). En Limache el SEIA registra 157 proyectos desde 1993: 57 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 6.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 6,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 21 instalaciones en Limache: 6 fiscalizaciones y 1 procedimientos sancionatorios en 1 instalaciones. Terminados: 1 con absolución.\n\n**Qué incumplieron, según las fichas de SNIFA:** la SMA consideró 1 hechos (1 grave). Los casos más graves:\n• Planta De Extracción De Áridos Pétreos (D-036-2016, grave): «Extracción de áridos desde un cuerpo o curso de agua, de un volumen de 102.256 m3, sin haber ingresado al Sistema de Evaluación de Impacto Ambiental y obtenido una Resolución de Calificación Ambiental que lo autorice».",
+  "promesa_vs_historial": [
+   {
+    "unidad": "PLANTA DE EXTRACCIÓN DE ÁRIDOS PÉTREOS",
+    "id_sma": "13731",
+    "categoria": "Minería",
+    "subcategoria": "Áridos",
+    "lat": -33.0095283,
+    "lon": -71.25958880000002,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/13731",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 0,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-036-2016",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Absolución",
+      "inicio": "07-07-2016",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1399",
+      "titular": "SOCIEDAD PETREOS S.A.",
+      "estado_snifa": "Terminado - Absolución",
+      "hechos": [
+       {
+        "hecho": "Extracción de áridos desde un cuerpo o curso de agua, de un volumen de 102.256 m3, sin haber ingresado al Sistema de Evaluación de Impacto Ambiental y obtenido una Resolución de Calificación Ambiental que lo autorice.",
+        "instrumentos": [
+         {
+          "sigla": "",
+          "numero": "",
+          "nombre": "Elusión",
+          "link": ""
+         }
+        ],
+        "infraccion": "b) La ejecución de proyectos y el desarrollo de actividades para los que la ley exige Resolución de Calificación Ambiental, sin contar con ella. Asimismo, el incumplimiento del requerimiento efectuado por la Superintendencia según lo previsto en las letras i), j) y k) del artículo 3°",
+        "clasificacion": "grave"
+       }
+      ],
+      "gravedad_max": "grave",
+      "formulacion_cargos": {
+       "nombre": "Formulación de Cargos",
+       "tipo": "Formulación de Cargos",
+       "fecha": "2016-07-07",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060100013391"
+      },
+      "resolucion": {
+       "nombre": "Res. Ex. N° 1846 de 2021 resuelve procedimiento administrativo sancionatorio",
+       "tipo": "Resolución Sancionatoria",
+       "fecha": "2021-08-18",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2060800049354"
+      },
+      "ultimo_documento": {
+       "nombre": "Notificación Res. Ex. N° 1846 de 2021 SMA",
+       "tipo": "Notificación de Resolución Sancionatoria al Titular",
+       "fecha": "2022-01-19",
+       "link": "https://snifa.sma.gob.cl/General/Descargar/2063500049777"
+      },
+      "estado_pago": "",
+      "snifa_leido": "2026-12-06"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia",
+   "snifa_fichas"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "No hay estaciones de SINCA en Limache. La más cercana es San Pedro, a 5.7 km. Promedio del último año con norma de referencia: SO₂ 1.58 µg/m³N en 2026 (norma anual 60 µg/m³N, DS 104/2018 MMA) en San Pedro; NO₂ 6.9 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en San Pedro; MP10 29.91 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en San Pedro; MP2,5 13.01 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en San Pedro.",
+  "estaciones": [
+   {
+    "nombre": "San Pedro",
+    "propietario": "Central Termoelectrica Nehuenco",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 5.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/514",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1998-10-15",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 1.58,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "1998-10-15",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 5.71,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "1998-10-15",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 6.9,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2000-12-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.17,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1998-10-15",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 11.47,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2007-08-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 12.19,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1998-10-15",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 29.91,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2019-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 13.01,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 3
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 795 derechos de agua concedidos en Limache, por 9.747,6 l/s en total (superficial y corriente: 5.851,1 l/s, subterránea: 3.888,4 l/s, sin informar: 7,0 l/s, superficial: 1,0 l/s). Quienes más tienen: Fisco, Direccion De Obras Hidraulicas (3.805,2 l/s); Esval S.A. (1.179,0 l/s); Santa Amelia Inversiones Spa. (1.000,0 l/s). Por uso: riego 1.725,3 l/s; bebida/uso domestico/saneamiento 502,1 l/s; uso industrial 24,6 l/s.",
+  "agua": {
+   "derechos": 795,
+   "caudal_total_l_s": 9747.58,
+   "por_tipo_l_s": {
+    "Consuntivo": 9747.58
+   },
+   "por_naturaleza_l_s": {
+    "Superficial y Corriente": 5851.15,
+    "Subterranea": 3888.43,
+    "sin informar": 7.0,
+    "Superficial": 1.0
+   },
+   "por_uso_l_s": {
+    "sin informar": 7467.01,
+    "Riego": 1725.29,
+    "Bebida/Uso Domestico/Saneamiento": 502.11,
+    "Uso Industrial": 24.56,
+    "Otros Usos": 18.6,
+    "SilvoAgropecuario": 10.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "FISCO, DIRECCION DE OBRAS HIDRAULICAS",
+     "caudal_l_s": 3805.17
+    },
+    {
+     "titular": "ESVAL S.A.",
+     "caudal_l_s": 1179.04
+    },
+    {
+     "titular": "SANTA AMELIA INVERSIONES SPA.",
+     "caudal_l_s": 1000.0
+    },
+    {
+     "titular": "SOCIEDAD AGRICOLA TREBULCO SUR PABELLON LIMITADA.",
+     "caudal_l_s": 374.0
+    },
+    {
+     "titular": "INVERSIONES ARLEQUIN LIMITADA",
+     "caudal_l_s": 183.33
+    },
+    {
+     "titular": "AGRICOLA ARCHIPIELAGO S.A",
+     "caudal_l_s": 126.0
+    },
+    {
+     "titular": "AGRICOLA Y COMERCIAL LAS DICHAS LTDA.",
+     "caudal_l_s": 70.0
+    },
+    {
+     "titular": "SANDRO OSVALDO PEPPI SALAS",
+     "caudal_l_s": 63.8
+    }
+   ],
+   "sin_caudal_convertible": 3,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]

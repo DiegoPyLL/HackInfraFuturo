@@ -1,0 +1,185 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "marchihue",
+  "caja": [
+   -71.8457,
+   -34.5168,
+   -71.3998,
+   -34.2266
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 5,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.39989151,
+     -34.46470582
+    ]
+   },
+   "properties": {
+    "id": "dga:06035008",
+    "red": "DGA",
+    "cod_bna": "06035008",
+    "nombre": "Apr El Barco",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Peralillo",
+    "vigente": true,
+    "desde": "2014-10-23",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.46470582,
+    "lon": -71.39989151,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.42902254,
+     -34.51061284
+    ]
+   },
+   "properties": {
+    "id": "dga:06037015",
+    "red": "DGA",
+    "cod_bna": "06037015",
+    "nombre": "Apr Lihueimo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Palmilla",
+    "vigente": true,
+    "desde": "2014-10-23",
+    "hasta": "",
+    "subcuenca": "Tinguiririca Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.51061284,
+    "lon": -71.42902254,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.43554075,
+     -34.28719948
+    ]
+   },
+   "properties": {
+    "id": "dga:06038001",
+    "red": "DGA",
+    "cod_bna": "06038001",
+    "nombre": "Rio Tinguiririca En Desembocadura (Ca",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pichidegua",
+    "vigente": false,
+    "desde": "1970-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -34.28719948,
+    "lon": -71.43554075,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.55153382,
+     -34.26609496
+    ]
+   },
+   "properties": {
+    "id": "dga:06052005",
+    "red": "DGA",
+    "cod_bna": "06052005",
+    "nombre": "Apr Guadalao",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Estrella",
+    "vigente": true,
+    "desde": "2015-11-02",
+    "hasta": "",
+    "subcuenca": "Rio Rapel",
+    "actualizado": "2022-07-01",
+    "lat": -34.26609496,
+    "lon": -71.55153382,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.78523449,
+     -34.29762093
+    ]
+   },
+   "properties": {
+    "id": "dga:06110000",
+    "red": "DGA",
+    "cod_bna": "06110000",
+    "nombre": "Apr Garzas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Marchihue",
+    "vigente": true,
+    "desde": "2015-11-03",
+    "hasta": "",
+    "subcuenca": "Estero Topocalma",
+    "actualizado": "2022-07-01",
+    "lat": -34.29762093,
+    "lon": -71.78523449,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

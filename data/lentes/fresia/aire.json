@@ -1,0 +1,157 @@
+{
+ "comuna": "Fresia",
+ "region_sinca": "X",
+ "radio_km": 10.0,
+ "estaciones": [
+  {
+   "nombre": "Puerto Varas",
+   "en_comuna": false,
+   "key": "A09",
+   "propietario": "Sub Secretaría del Medio Ambiente",
+   "operador": "Algoritmos y Mediciones Ambientales SpA",
+   "lat_utm": -41.329893,
+   "lon_utm": -72.971119,
+   "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/A09",
+   "parametros": [
+    {
+     "codigo": "PM10",
+     "parametro": "MP10",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2021 MMA",
+      "diaria": 130,
+      "anual": 50
+     },
+     "primer_dato": "2021-02-23",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 1957,
+      "preliminar": 103,
+      "no validado": 23
+     },
+     "por_anio": {
+      "2021": {
+       "dias": 304,
+       "promedio": 44.17,
+       "max_diario": 228.0,
+       "dias_sobre_norma_diaria": 18,
+       "sobre_norma_anual": false
+      },
+      "2022": {
+       "dias": 353,
+       "promedio": 46.07,
+       "max_diario": 258.0,
+       "dias_sobre_norma_diaria": 20,
+       "sobre_norma_anual": false
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 36.15,
+       "max_diario": 217.0,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": false
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 38.22,
+       "max_diario": 274.0,
+       "dias_sobre_norma_diaria": 9,
+       "sobre_norma_anual": false
+      },
+      "2025": {
+       "dias": 359,
+       "promedio": 34.84,
+       "max_diario": 209.0,
+       "dias_sobre_norma_diaria": 11,
+       "sobre_norma_anual": false
+      },
+      "2026": {
+       "dias": 336,
+       "promedio": 36.48,
+       "max_diario": 294.0,
+       "dias_sobre_norma_diaria": 14,
+       "sobre_norma_anual": false
+      }
+     }
+    },
+    {
+     "codigo": "PM25",
+     "parametro": "MP2,5",
+     "unidad": "µg/m³N",
+     "norma": {
+      "decreto": "DS 12/2011 MMA",
+      "diaria": 50,
+      "anual": 20
+     },
+     "primer_dato": "2020-05-01",
+     "ultimo_dato": "2026-12-05",
+     "registros": {
+      "validado": 2260,
+      "no validado": 23,
+      "preliminar": 102
+     },
+     "por_anio": {
+      "2020": {
+       "dias": 245,
+       "promedio": 42.74,
+       "max_diario": 258.0,
+       "dias_sobre_norma_diaria": 67,
+       "sobre_norma_anual": true
+      },
+      "2021": {
+       "dias": 358,
+       "promedio": 31.86,
+       "max_diario": 218.0,
+       "dias_sobre_norma_diaria": 55,
+       "sobre_norma_anual": true
+      },
+      "2022": {
+       "dias": 358,
+       "promedio": 37.19,
+       "max_diario": 249.0,
+       "dias_sobre_norma_diaria": 85,
+       "sobre_norma_anual": true
+      },
+      "2023": {
+       "dias": 365,
+       "promedio": 30.32,
+       "max_diario": 208.0,
+       "dias_sobre_norma_diaria": 61,
+       "sobre_norma_anual": true
+      },
+      "2024": {
+       "dias": 366,
+       "promedio": 31.08,
+       "max_diario": 268.0,
+       "dias_sobre_norma_diaria": 67,
+       "sobre_norma_anual": true
+      },
+      "2025": {
+       "dias": 361,
+       "promedio": 28.25,
+       "max_diario": 208.0,
+       "dias_sobre_norma_diaria": 54,
+       "sobre_norma_anual": true
+      },
+      "2026": {
+       "dias": 332,
+       "promedio": 31.21,
+       "max_diario": 293.0,
+       "dias_sobre_norma_diaria": 60,
+       "sobre_norma_anual": true
+      }
+     }
+    }
+   ],
+   "activa": true,
+   "lat": -41.329893,
+   "lon": -72.971119,
+   "certeza": "✔",
+   "nota_ubicacion": "El mapa en línea de SINCA la ubica a 265 m de la coordenada UTM de su ficha; se usa la de la ficha.",
+   "distancia_km": 42.4
+  }
+ ],
+ "estaciones_en_comuna": 0,
+ "parametros_medidos_hoy_en_comuna": [],
+ "parametros_que_se_dejaron_de_medir_en_comuna": []
+}

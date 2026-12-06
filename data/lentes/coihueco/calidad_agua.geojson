@@ -1,0 +1,1055 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "coihueco",
+  "caja": [
+   -72.0284,
+   -36.8871,
+   -71.3833,
+   -36.4419
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 34,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.52546977,
+     -36.58569697
+    ]
+   },
+   "properties": {
+    "id": "dga:08106002",
+    "red": "DGA",
+    "cod_bna": "08106002",
+    "nombre": "Rio Ñuble En San Fabian N 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "San Fabián",
+    "vigente": true,
+    "desde": "1997-12-01",
+    "hasta": "",
+    "subcuenca": "Ñuble Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.58569697,
+    "lon": -71.52546977,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.81098366,
+     -36.44323861
+    ]
+   },
+   "properties": {
+    "id": "dga:08110004",
+    "red": "DGA",
+    "cod_bna": "08110004",
+    "nombre": "Apr El Sauce",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-13",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.44323861,
+    "lon": -71.81098366,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.86007937,
+     -36.49409731
+    ]
+   },
+   "properties": {
+    "id": "dga:08110005",
+    "red": "DGA",
+    "cod_bna": "08110005",
+    "nombre": "Apr El Torreon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.49409731,
+    "lon": -71.86007937,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.79013559,
+     -36.46779938
+    ]
+   },
+   "properties": {
+    "id": "dga:08110006",
+    "red": "DGA",
+    "cod_bna": "08110006",
+    "nombre": "Apr Muticura-Las Encinas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-13",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.46779938,
+    "lon": -71.79013559,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.76011939,
+     -36.47404034
+    ]
+   },
+   "properties": {
+    "id": "dga:08110009",
+    "red": "DGA",
+    "cod_bna": "08110009",
+    "nombre": "Apr Ribera De Nuble",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-13",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.47404034,
+    "lon": -71.76011939,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.75932098,
+     -36.45908063
+    ]
+   },
+   "properties": {
+    "id": "dga:08110013",
+    "red": "DGA",
+    "cod_bna": "08110013",
+    "nombre": "Apr Tres Esquinas De Cachapoal 2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-19",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.45908063,
+    "lon": -71.75932098,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.73589048,
+     -36.46189149
+    ]
+   },
+   "properties": {
+    "id": "dga:08110014",
+    "red": "DGA",
+    "cod_bna": "08110014",
+    "nombre": "Apr Tres Esquinas De Cachapoal 1",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-12-06",
+    "hasta": "",
+    "subcuenca": "Perquilauquen Alto",
+    "actualizado": "2022-07-01",
+    "lat": -36.46189149,
+    "lon": -71.73589048,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.7667631,
+     -36.5922597
+    ]
+   },
+   "properties": {
+    "id": "dga:08111001",
+    "red": "DGA",
+    "cod_bna": "08111001",
+    "nombre": "Rio Cato Antes Junta Con Niblinto",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coihueco",
+    "vigente": false,
+    "desde": "1996-02-01",
+    "hasta": "2002-07-24",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.5922597,
+    "lon": -71.7667631,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.76580061,
+     -36.58909181
+    ]
+   },
+   "properties": {
+    "id": "dga:08111002",
+    "red": "DGA",
+    "cod_bna": "08111002",
+    "nombre": "Apr Bustamante",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-15",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.58909181,
+    "lon": -71.76580061,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.69934114,
+     -36.66536284
+    ]
+   },
+   "properties": {
+    "id": "dga:08111003",
+    "red": "DGA",
+    "cod_bna": "08111003",
+    "nombre": "Apr Minas Del Prado",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-20",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.66536284,
+    "lon": -71.69934114,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.78860392,
+     -36.61097275
+    ]
+   },
+   "properties": {
+    "id": "dga:08112005",
+    "red": "DGA",
+    "cod_bna": "08112005",
+    "nombre": "Apr Bajo Los Amigos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.61097275,
+    "lon": -71.78860392,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.74897145,
+     -36.64418423
+    ]
+   },
+   "properties": {
+    "id": "dga:08112006",
+    "red": "DGA",
+    "cod_bna": "08112006",
+    "nombre": "Apr Copihual",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-20",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.64418423,
+    "lon": -71.74897145,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.87818908,
+     -36.54365902
+    ]
+   },
+   "properties": {
+    "id": "dga:08113002",
+    "red": "DGA",
+    "cod_bna": "08113002",
+    "nombre": "Pozo Chillan En Fundo Cato",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.54365902,
+    "lon": -71.87818908,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84091313,
+     -36.53829036
+    ]
+   },
+   "properties": {
+    "id": "dga:08113004",
+    "red": "DGA",
+    "cod_bna": "08113004",
+    "nombre": "Apr Chacayal De Cato",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-20",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.53829036,
+    "lon": -71.84091313,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.79807005,
+     -36.63842616
+    ]
+   },
+   "properties": {
+    "id": "dga:08113005",
+    "red": "DGA",
+    "cod_bna": "08113005",
+    "nombre": "Apr El Embalse",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-20",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.63842616,
+    "lon": -71.79807005,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.76171475,
+     -36.54436982
+    ]
+   },
+   "properties": {
+    "id": "dga:08113006",
+    "red": "DGA",
+    "cod_bna": "08113006",
+    "nombre": "Apr Tres Esquinas De Cato",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-15",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.54436982,
+    "lon": -71.76171475,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.97628226,
+     -36.5530272
+    ]
+   },
+   "properties": {
+    "id": "dga:08114003",
+    "red": "DGA",
+    "cod_bna": "08114003",
+    "nombre": "Apr Capilla Cox",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2018-11-20",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.5530272,
+    "lon": -71.97628226,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.89328747,
+     -36.63515864
+    ]
+   },
+   "properties": {
+    "id": "dga:08114004",
+    "red": "DGA",
+    "cod_bna": "08114004",
+    "nombre": "Apr Culenar",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.63515864,
+    "lon": -71.89328747,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84231807,
+     -36.67672312
+    ]
+   },
+   "properties": {
+    "id": "dga:08114005",
+    "red": "DGA",
+    "cod_bna": "08114005",
+    "nombre": "Apr Miraflores",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.67672312,
+    "lon": -71.84231807,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.8740344,
+     -36.5424526
+    ]
+   },
+   "properties": {
+    "id": "dga:08114006",
+    "red": "DGA",
+    "cod_bna": "08114006",
+    "nombre": "Apr Quinquehue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2018-11-16",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.5424526,
+    "lon": -71.8740344,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.00261176,
+     -36.55147073
+    ]
+   },
+   "properties": {
+    "id": "dga:08114007",
+    "red": "DGA",
+    "cod_bna": "08114007",
+    "nombre": "Apr Reloca Santa Raquel",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2018-11-15",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.55147073,
+    "lon": -72.00261176,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.91982624,
+     -36.61159413
+    ]
+   },
+   "properties": {
+    "id": "dga:08114009",
+    "red": "DGA",
+    "cod_bna": "08114009",
+    "nombre": "Apr Talquipen",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.61159413,
+    "lon": -71.91982624,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.02289988,
+     -36.48874519
+    ]
+   },
+   "properties": {
+    "id": "dga:08115004",
+    "red": "DGA",
+    "cod_bna": "08115004",
+    "nombre": "Apr Ninquihue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-14",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.48874519,
+    "lon": -72.02289988,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.66086697,
+     -36.80013924
+    ]
+   },
+   "properties": {
+    "id": "dga:08117006",
+    "red": "DGA",
+    "cod_bna": "08117006",
+    "nombre": "Rio Chillan En Esperanza N 2",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pinto",
+    "vigente": true,
+    "desde": "1997-12-01",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.80013924,
+    "lon": -71.66086697,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.88466736,
+     -36.6959801
+    ]
+   },
+   "properties": {
+    "id": "dga:08117007",
+    "red": "DGA",
+    "cod_bna": "08117007",
+    "nombre": "Rio Chillan En Pinto (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pinto",
+    "vigente": false,
+    "desde": "",
+    "hasta": "2003-01-28",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.6959801,
+    "lon": -71.88466736,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.90938705,
+     -36.65946703
+    ]
+   },
+   "properties": {
+    "id": "dga:08117013",
+    "red": "DGA",
+    "cod_bna": "08117013",
+    "nombre": "Apr Chillinhue",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.65946703,
+    "lon": -71.90938705,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.00895534,
+     -36.63538274
+    ]
+   },
+   "properties": {
+    "id": "dga:08117014",
+    "red": "DGA",
+    "cod_bna": "08117014",
+    "nombre": "Apr El Emboque",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Chillán",
+    "vigente": true,
+    "desde": "2018-11-07",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.63538274,
+    "lon": -72.00895534,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.89164699,
+     -36.68424878
+    ]
+   },
+   "properties": {
+    "id": "dga:08117015",
+    "red": "DGA",
+    "cod_bna": "08117015",
+    "nombre": "Apr Heroes De La Concepcion",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.68424878,
+    "lon": -71.89164699,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.93298762,
+     -36.66182547
+    ]
+   },
+   "properties": {
+    "id": "dga:08117017",
+    "red": "DGA",
+    "cod_bna": "08117017",
+    "nombre": "Apr Las Mariposas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-12",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.66182547,
+    "lon": -71.93298762,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.84344345,
+     -36.70574995
+    ]
+   },
+   "properties": {
+    "id": "dga:08117018",
+    "red": "DGA",
+    "cod_bna": "08117018",
+    "nombre": "Apr Manuel Rofriguez- Sol De Diciembre",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-12",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.70574995,
+    "lon": -71.84344345,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.818874,
+     -36.72862972
+    ]
+   },
+   "properties": {
+    "id": "dga:08117019",
+    "red": "DGA",
+    "cod_bna": "08117019",
+    "nombre": "Apr Talnivoro",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coihueco",
+    "vigente": true,
+    "desde": "2018-11-09",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.72862972,
+    "lon": -71.818874,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.83842933,
+     -36.44923051
+    ]
+   },
+   "properties": {
+    "id": "dga:08118009",
+    "red": "DGA",
+    "cod_bna": "08118009",
+    "nombre": "Apr Las Arboledas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Carlos",
+    "vigente": true,
+    "desde": "2018-11-13",
+    "hasta": "",
+    "subcuenca": "Ñuble Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -36.44923051,
+    "lon": -71.83842933,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.62616538,
+     -36.86581549
+    ]
+   },
+   "properties": {
+    "id": "dga:08130001",
+    "red": "DGA",
+    "cod_bna": "08130001",
+    "nombre": "Rio Renegado En Invernada",
+    "medio": "cauce de agua superficial",
+    "comuna": "Pinto",
+    "vigente": true,
+    "desde": "1966-01-01",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.86581549,
+    "lon": -71.62616538,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.96564049,
+     -36.81485825
+    ]
+   },
+   "properties": {
+    "id": "dga:08134012",
+    "red": "DGA",
+    "cod_bna": "08134012",
+    "nombre": "Apr San Miguel",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "San Ignacio",
+    "vigente": true,
+    "desde": "2018-08-28",
+    "hasta": "",
+    "subcuenca": "Itata Medio",
+    "actualizado": "2022-07-01",
+    "lat": -36.81485825,
+    "lon": -71.96564049,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

@@ -10,6 +10,8 @@ Cada una se arma con scripts/precargar_capitales.py, que corre los mismos pasos 
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import TypedDict
 
 
@@ -99,6 +101,9 @@ GRAN_SANTIAGO: dict[str, Capital] = {
     "san-ramon": {"comuna": "San Ramón", "region": "Metropolitana", "seia": 1372, "cut": "13131", "sinca": "M", "dga": "XIII", "lat": -33.537, "lon": -70.6418, "poblacion": 76002},
 }
 
-GRUPOS = {"capitales": CAPITALES, "gran-santiago": GRAN_SANTIAGO}
+# El resto de las comunas del país, por población: lo arma scripts/generar_resto.py.
+RESTO: dict[str, Capital] = json.loads((Path(__file__).with_name("comunas_resto.json")).read_text(encoding="utf-8"))
+
+GRUPOS = {"capitales": CAPITALES, "gran-santiago": GRAN_SANTIAGO, "resto": RESTO}
 # Todas juntas, para buscar cualquiera por slug (los scripts de capas y el mapa base sin red).
-PRECARGAS: dict[str, Capital] = {**GRAN_SANTIAGO, **CAPITALES}
+PRECARGAS: dict[str, Capital] = {**RESTO, **GRAN_SANTIAGO, **CAPITALES}
