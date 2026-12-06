@@ -147,7 +147,8 @@ function mostrarEnMapa(mapa, { enfocar = false } = {}) {
   for (const [slug, l] of Object.entries(lentes)) {
     botonesLente.append(el("button", {
       type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
-      onclick: () => mostrarEnMapa({ lente: slug, etiqueta: l.titulo }),
+      // Elegir un lugar en el mapa también decide la lente de la próxima pregunta que no nombre la comuna.
+      onclick: () => { ultimaLente = slug; mostrarEnMapa({ lente: slug, etiqueta: l.titulo }); },
     }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
   }
   // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
