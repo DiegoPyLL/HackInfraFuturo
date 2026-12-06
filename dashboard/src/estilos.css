@@ -429,6 +429,84 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .globo-lista { margin: 6px 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
 .globo-lista small { color: var(--texto-2); }
 
+/* ---------- conversación con el agente (ElevenLabs) ---------- */
+.conversacion { width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.inicio-conversando { height: min(720px, 100%); justify-content: flex-end; }
+.inicio-conversando .conversacion { flex: 1; min-height: 0; justify-content: flex-end; }
+.hilo { list-style: none; margin: 0; padding: 4px 2px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; min-height: 0; }
+.inicio .hilo { max-height: 60vh; }
+.conversacion-compacta .hilo { max-height: 34vh; }
+.burbuja { max-width: 86%; padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; animation: aparecer 220ms var(--ease-out) both; }
+.burbuja-agente { align-self: flex-start; background: var(--superficie); box-shadow: var(--sombra-borde); border-bottom-left-radius: 6px; }
+.burbuja-persona { align-self: flex-end; background: var(--acento); color: #fff; border-bottom-right-radius: 6px; }
+.burbuja-pensando { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.burbuja-pensando span { width: 6px; height: 6px; border-radius: 50%; background: var(--texto-2); animation: latido 1.2s ease-in-out infinite; }
+.burbuja-pensando span:nth-child(2) { animation-delay: 150ms; }
+.burbuja-pensando span:nth-child(3) { animation-delay: 300ms; }
+.hilo-evento, .hilo-aviso { align-self: center; font-size: 13px; color: var(--texto-2); padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--superficie) 70%, transparent); animation: aparecer 220ms var(--ease-out) both; }
+.hilo-hallazgo { align-self: flex-start; display: flex; gap: 10px; align-items: flex-start; max-width: 86%; padding: 10px 14px; border-radius: var(--r-tarjeta); background: var(--aviso-suave); color: var(--texto); animation: aparecer 220ms var(--ease-out) both; }
+.hilo-hallazgo-icono { font-size: 18px; line-height: 1.3; }
+.hilo-hallazgo span { display: flex; flex-direction: column; }
+.hilo-hallazgo strong { font-size: 14px; font-weight: 600; }
+.hilo-hallazgo small { font-size: 12.5px; color: var(--texto-2); }
+.conversacion-compacta .caja { border-radius: var(--r-panel); box-shadow: var(--sombra-borde); }
+.conversacion-compacta .caja-texto { min-height: 2.4em; font-size: 15px; }
+.microfono { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 0; background: var(--superficie-2); color: var(--texto); font-size: 14px; font-weight: 600; cursor: pointer; transition-property: scale, background-color, color; transition-duration: 150ms; transition-timing-function: ease-out; }
+.microfono.activo { background: var(--acento); color: #fff; }
+.microfono.activo.en-pausa { background: var(--acento-suave); color: var(--acento); }
+.microfono:not(:disabled):active { scale: .96; }
+@media (hover: hover) { .microfono:not(.activo):hover { background: var(--neutro-suave); } }
+.caja-estado { flex: 1; min-width: 0; font-size: 13px; color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caja-estado-error { color: var(--serio); white-space: normal; }
+.caja-pie .enviar { margin-left: auto; }
+
+/* ---------- tu reporte: lo esencial en un minuto ---------- */
+.reporte { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--sombra-borde); }
+.reporte-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.reporte-cabeza .antetitulo { margin: 0; }
+.reporte-pregunta, .reporte-respuesta { display: flex; flex-direction: column; gap: 4px; }
+.reporte-pregunta .antetitulo, .reporte-respuesta .antetitulo, .reporte-resultados { margin: 0; }
+.reporte-pregunta-texto { margin: 0; align-self: flex-start; max-width: 100%; padding: 8px 12px; border-radius: var(--r-interno); background: var(--acento-suave); color: var(--acento-fuerte); font-size: 14.5px; }
+.reporte-resultados { margin-bottom: -6px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.reporte-frase { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+.cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.cifra { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: var(--r-interno); background: var(--superficie-2); }
+.cifra strong { font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.cifra span { font-size: 12.5px; color: var(--texto-2); line-height: 1.3; }
+.reporte-puntos { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.reporte-frase .reporte-fuente { font-size: 12px; font-weight: 500; letter-spacing: 0; }
+.reporte-fuente-cifras { margin-top: -8px; font-size: 12px; }
+.reporte-fuente { display: inline-block; font-size: 12px; padding: 0 8px; border-radius: 999px; background: var(--bueno-suave); color: var(--bueno); text-decoration: none; white-space: nowrap; vertical-align: 1px; }
+.reporte-fuente.reporte-fuente-prensa { background: var(--neutro-suave); color: var(--texto-2); }
+.reporte-bloque { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.reporte-bloque .antetitulo { margin: 0; }
+.reporte-accion p { margin: 0; font-size: 14.5px; }
+.reporte-accion .boton-secundario, .hallazgo .boton-secundario { align-self: flex-start; }
+.reporte-no-sabemos { padding-top: 10px; border-top: 1px solid var(--borde); }
+.reporte-esperando .esqueleto { margin: 4px 0; }
+.boton-escuchar { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; border: 0; background: var(--acento-suave); color: var(--acento); font-size: 13.5px; font-weight: 600; cursor: pointer; transition-property: scale, background-color; transition-duration: 150ms; transition-timing-function: ease-out; }
+.boton-escuchar[aria-pressed="true"] { background: var(--acento); color: #fff; }
+.boton-escuchar:not(:disabled):active { scale: .96; }
+.boton-escuchar:disabled { opacity: .6; cursor: default; }
+.boton-detalle { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--r-interno); border: 0; background: var(--superficie-2); color: var(--texto); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out; }
+@media (hover: hover) { .boton-detalle:hover { background: var(--neutro-suave); } }
+.hallazgos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hallazgo { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--r-interno); background: var(--aviso-suave); }
+.hallazgo-cabeza { display: flex; gap: 10px; align-items: flex-start; }
+.hallazgo-cabeza > span:last-child { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.hallazgo-cabeza strong { font-size: 14.5px; }
+.hallazgo-icono { font-size: 18px; line-height: 1.3; }
+.hallazgo-texto { margin: 0; font-size: 14px; font-style: italic; }
+.hallazgo-accion { margin: 0; font-size: 13.5px; }
+.hallazgo-accion span { color: var(--texto-2); }
+.hallazgo-botones { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.nota-error { color: var(--serio); }
+.conversacion .directo { align-self: center; }
+@media (prefers-reduced-motion: reduce) {
+  .burbuja-pensando span { animation: none; }
+  .microfono:not(:disabled):active, .boton-escuchar:not(:disabled):active { scale: none; }
+}
+
 /* ---------- pantallas angostas: el panel sube desde abajo ---------- */
 @media (max-width: 760px) {
   .inicio-titulo { font-size: 27px; }
@@ -440,4 +518,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
   .control-aire { max-width: none; right: 12px; bottom: calc(52vh + 24px); padding: 8px 10px; }
   .control-aire .control-leyenda, .control-aire .control-nota { display: none; }
   .control-viento { min-width: 0; flex-basis: 100%; }
+  .microfono span { display: none; }
+  .microfono { padding: 0 10px; }
+  .inicio .hilo { max-height: 50vh; }
 }

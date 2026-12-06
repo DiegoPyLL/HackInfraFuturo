@@ -1,16 +1,20 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
+import { useAgente } from "./agente";
 import { investigar, mapaConfig, salud as pedirSalud } from "./api";
 import { AccionesVista, AclaracionVista } from "./componentes/Acciones";
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
+import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
-import { Inicio } from "./componentes/Inicio";
+import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
 import { Mapa } from "./componentes/Mapa";
 import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
 import { Desplegable, Recorrido } from "./componentes/Recorrido";
+import { Reporte } from "./componentes/Reporte";
 import { Simple } from "./componentes/Simple";
 import { TableroVista } from "./componentes/Tablero";
-import { INICIAL, reducir } from "./estado";
+import { INICIAL, reducir, type Accion, type Estado } from "./estado";
+import { condensar } from "./reporte";
 import type { Consulta, EscenarioId, MapaConfig, Marca, Salud } from "./tipos";
 
 // CesiumJS pesa ~3 MB: el globo se carga aparte, después de la primera pantalla.
@@ -57,26 +61,39 @@ export function App() {
   const [consulta, setConsulta] = useState<Consulta | null>(() => (inicial.lugar && inicial.pregunta ? inicial : null));
   // Lo que precarga la portada: la URL la primera vez; vacío después de «Nueva consulta».
   const [semilla, setSemilla] = useState<Consulta>(inicial);
+  const [perfil, setPerfil] = useState(inicial.perfil || "vivo_aqui");
+  const [detalle, setDetalle] = useState(false);
 
   useEffect(() => {
     pedirSalud().then(setSalud).catch(() => setSinApi(true));
     mapaConfig().then(setConfig).catch(() => setConfig({ proveedor: "osm", google_key: null, cesium_token: null }));
   }, []);
 
-  const buscar = async (consulta: Consulta) => {
+  /** Corre la investigación y entrega el estado final (lo usa la herramienta `investigar` del agente). */
+  const buscar = async (consulta: Consulta): Promise<Estado> => {
     ultima.current = consulta;
     setConsulta(consulta);
     setPanel(true);
+    setDetalle(false);
     setMarca(undefined);
     control.current?.abort();
     control.current = new AbortController();
-    despachar({ tipo: "empezar" });
+    // el mismo reductor, en paralelo, para tener el estado final sin esperar a React
+    let final = INICIAL;
+    const aplicar = (a: Accion) => { final = reducir(final, a); despachar(a); };
+    aplicar({ tipo: "empezar" });
     try {
-      await investigar(consulta, (e) => despachar({ tipo: "evento", e }), control.current.signal);
+      await investigar(consulta, (e) => aplicar({ tipo: "evento", e }), control.current.signal);
     } catch (err) {
-      if ((err as Error).name !== "AbortError") despachar({ tipo: "fallo", mensaje: (err as Error).message });
+      if ((err as Error).name !== "AbortError") aplicar({ tipo: "fallo", mensaje: (err as Error).message });
     }
+    return final;
   };
+
+  const conAgente = !!salud?.voz;
+  const agente = useAgente({ onInvestigar: buscar, perfil: salud?.perfiles[perfil] ?? perfil, comuna: s.lugar?.comuna,
+                             saludo: salud?.agente?.saludo });
+  const condensado = useMemo(() => condensar(s, agente.hallazgos, consulta?.pregunta), [s, agente.hallazgos, consulta]);
 
   const autoCorrida = useRef(false);
   useEffect(() => {
@@ -101,6 +118,8 @@ export function App() {
     setConsulta(null);
     setSemilla({ lugar: "", pregunta: "", perfil: consulta?.perfil ?? "", lente: "" });
     setMarca(undefined);
+    setDetalle(false);
+    agente.reiniciar();
     if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
     despachar({ tipo: "reiniciar" });
   };
@@ -130,6 +149,7 @@ export function App() {
 
   const hayPluma = !!s.afectacion?.fuentes.length;
 
+  const listoReporte = s.fase === "listo" || (s.fase === "error" && !!s.ficha);
   const perfilNombre = consulta?.perfil ? salud?.perfiles[consulta.perfil] : undefined;
   const fuentesListas = Object.values(s.fuentes).length;
 
@@ -154,7 +174,27 @@ export function App() {
 
       {enInicio ? (
         <main className="capa-inicio">
-          <Inicio salud={salud} sinApi={sinApi} inicial={semilla} onBuscar={buscar} />
+          {conAgente ? (
+            <section className={agente.items.length ? "inicio inicio-conversando" : "inicio"} aria-labelledby="titulo-inicio">
+              {!agente.items.length && (
+                <>
+                  {/* AnIA abre la conversación con su pregunta; al escribir, queda como su primer mensaje del hilo */}
+                  <h1 id="titulo-inicio" className="inicio-titulo">{agente.saludo}</h1>
+                  <p className="inicio-bajada">Te ayudo a entender qué pasa en tu casa o tu barrio con datos oficiales. Escríbeme o toca «Hablar».</p>
+                </>
+              )}
+              <Conversacion agente={agente}
+                            onDirecto={(t) => void buscar({ pregunta: t.slice(0, 500), lugar: "", perfil, lente: "" })} />
+              {!agente.items.length && (
+                <>
+                  <Perfiles salud={salud} perfil={perfil} onPerfil={setPerfil} />
+                  <Sugerencias salud={salud} onElegir={(x) => agente.enviar(`Estoy en ${x.lugar}. ${x.pregunta}`)} />
+                </>
+              )}
+            </section>
+          ) : (
+            <Inicio salud={salud} sinApi={sinApi} inicial={semilla} onBuscar={buscar} />
+          )}
         </main>
       ) : (
         <>
@@ -171,13 +211,24 @@ export function App() {
             </button>
             <div className="panel-contenido" hidden={!panel}>
               {sinApi && <p className="aviso">No hay conexión con la API. Corre <code>pnpm dev</code> en <code>dashboard/</code>.</p>}
+              {conAgente && <Conversacion agente={agente} compacta />}
               <Recorrido s={s} aclaracion={s.aclaracion &&
                 <AclaracionVista a={s.aclaracion} onElegir={aclarar} deshabilitado={corriendo && s.aclaracion.bloquea} />} />
               {s.error && <p className="aviso aviso-error">{s.error}</p>}
               {s.fuera && <section className="tarjeta"><p className="antetitulo">Fuera de alcance</p><p>{s.fuera}</p></section>}
-              {!s.fuera && (
+              {!s.fuera && listoReporte && (
+                <Reporte c={condensado} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)}
+                         autoplay={!(agente.voz && agente.estado === "conectado")} onSonando={agente.setNarrando} />
+              )}
+              {!s.fuera && corriendo && s.etapa >= 3 && (
+                <section className="reporte reporte-esperando" aria-busy>
+                  <p className="antetitulo">Armando tu reporte…</p>
+                  <p className="esqueleto" /><p className="esqueleto corto" />
+                </section>
+              )}
+              {!s.fuera && listoReporte && detalle && (
                 <>
-                  {(s.etapa >= 3 || s.respuesta) && <Simple r={s.respuesta} />}
+                  {s.respuesta && <Simple r={s.respuesta} />}
                   {s.acciones && <AccionesVista items={s.acciones} />}
                   {(s.tablero || s.proyectos || s.promesa?.length || s.ficha) && (
                     <div className="pliegues">
