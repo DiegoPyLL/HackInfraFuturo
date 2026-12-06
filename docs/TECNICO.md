@@ -169,6 +169,19 @@ Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `
 - Markip, CChC, UDD y SmartPlus Robotics: no tienen API.
 - Flyra y las APIs gratis de gobierno (datos.gob.cl, Mercado Público, CMF, mindicador) no están en la página. Se pueden sumar con el mismo patrón: una entrada en `config.SPECS` y un módulo en `hif/services/`.
 
+## Cuentas opcionales del chat (hif/cuentas.py)
+
+Las cuentas son opcionales: el chat, el mapa, el globo y `/calle` funcionan igual sin sesión. Con sesión, el servidor guarda cada pregunta del chat y del globo en `data/cuentas.sqlite`. La base se crea sola al arrancar. Las rutas están en `chatbot/cuentas_web.py`.
+
+- **Correo y contraseña:** `hashlib.scrypt` con sal por usuario y mínimo de 10 caracteres. Los errores de entrada no dicen si el correo existe.
+- **Sesión:** cookie firmada con HMAC (`SESION_SECRETO`), `HttpOnly`, `SameSite=Lax` y `Secure` cuando el pedido llega por https. Sin `SESION_SECRETO`, el servidor usa un secreto al azar y las sesiones se pierden al reiniciar.
+- **Google (OpenID Connect):** el botón aparece solo si `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` existen. Para crearlos:
+  1. En [Google Cloud Console](https://console.cloud.google.com/apis/credentials), configura la pantalla de consentimiento (tipo «Externo») con los permisos `openid`, `email` y `profile`.
+  2. Crea un «ID de cliente de OAuth» de tipo «Aplicación web».
+  3. En «URI de redireccionamiento autorizados», agrega `<URL_BASE_PUBLICA>/auth/google/callback`. Por ejemplo, `https://tu-tunel.ngrok-free.dev/auth/google/callback`. Para probar en tu computador, agrega también `http://localhost:8080/auth/google/callback`.
+  4. Copia el ID y el secreto en tu `.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) y define `URL_BASE_PUBLICA` con la URL del túnel, sin `/` final.
+- **Sin red al arrancar:** el servidor solo habla con Google cuando alguien pulsa «Continuar con Google». El ensayo (`scripts/ensayo_lo_que_viene.py`) sigue pasando sin red.
+
 ## Seguridad y créditos
 
 - `.env` y `data/` están en `.gitignore`. Nunca commitees llaves; `.env.example` es solo la plantilla.
@@ -197,6 +210,7 @@ croma/, mistral/      resumen y mecánica de cada proveedor, catálogo y documen
 data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
 laleyclara/           la app (Streamlit): core/, modulos/, data/documentos, tests/
+hif/cuentas.py        cuentas opcionales del chat: usuarios, historial (SQLite), scrypt, sesión y Google
 hif/zona/             agente investigador de zonas: clasificar, recolectar, radar, investigar, lentes, herramientas, contrato, api
 dashboard/            dashboard local del agente de zonas (Vite + React + Leaflet), pnpm dev
 ```
