@@ -30,6 +30,11 @@ Después del reporte, «Toma acción» (hif/zona/actuar.py):
     POST /api/actuar       {lugar, datos, proyectos, hallazgos, sugerido, acciones} → {pasos, emergencias, aviso}
     POST /api/mensaje      {texto, lat?, lon?, lugar?} → mensaje anónimo a los vecinos (capa Calle, no verificado)
 
+Documentación (OpenAPI 3.1, hif/zona/openapi.py):
+
+    GET  /api/openapi.json → la especificación
+    GET  /api/docs         → Swagger UI
+
 Solo escucha en 127.0.0.1: es para uso local.
 """
 
@@ -43,12 +48,12 @@ from typing import Any
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from hif import config
 from hif.zona import (actuar, afectacion, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
-                      metricas, paginas, plan, voz)
+                      metricas, openapi, paginas, plan, voz)
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -331,6 +336,14 @@ async def cielo_imagen(request: Request):
     return FileResponse(ruta, media_type="image/png")
 
 
+async def openapi_json(_: Request) -> JSONResponse:
+    return JSONResponse(openapi.especificacion())
+
+
+async def docs(_: Request) -> HTMLResponse:
+    return HTMLResponse(openapi.SWAGGER_HTML)
+
+
 app = Starlette(routes=[
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
@@ -351,6 +364,8 @@ app = Starlette(routes=[
     Route("/api/comparar", comparar_ruta, methods=["POST"]),
     Route("/api/actuar", actuar_ruta, methods=["POST"]),
     Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
+    Route("/api/openapi.json", openapi_json),
+    Route("/api/docs", docs),
 ])
 
 
