@@ -46,6 +46,7 @@ def registrar_fuente(destino: Path) -> None:
 def precargar(slug: str, anio: int) -> dict:
     destino = RAIZ / "data" / "lentes" / slug
     comuna = json.loads((destino / "resumen.json").read_text(encoding="utf-8"))["comuna"]
+    comuna = {"Calera": "La Calera"}.get(comuna, comuna)  # como la nombra OpenStreetMap
     fechas = luz.fechas_del_anio(anio)
     with httpx.Client(headers=luz.UA, timeout=120, follow_redirects=True) as c:
         try:

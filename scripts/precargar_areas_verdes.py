@@ -200,10 +200,15 @@ def centro(geo: dict) -> tuple[float, float]:
 
 # ---------- armar la precarga ----------
 
+# Nombre de la comuna (INE) ▶ como la escribe OpenStreetMap, cuando no coinciden
+NOMBRE_OSM = {"calera": "La Calera", "san vicente": "San Vicente de Tagua Tagua", "llaillay": "Llay-Llay",
+              "marchihue": "Marchigüe", "trehuaco": "Treguaco", "o'higgins": "O’Higgins"}
+
+
 def limite_comuna(carpeta: Path, comuna: str) -> tuple[dict, str]:
     """(GeoJSON del límite comunal, osm_id) desde adminareas (admin_level=8)."""
     filas, shp, shx = _capa(carpeta, "gis_osm_adminareas_a_free_1")
-    buscada = normal(comuna)
+    buscada = normal(NOMBRE_OSM.get(normal(comuna), comuna))
     for i, f in enumerate(filas):
         if f.get("fclass") == "admin_level8" and normal(f.get("name")) == buscada:
             geo, _, _ = geometria(registro(shp, shx, i))

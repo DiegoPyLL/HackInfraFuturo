@@ -3,7 +3,9 @@
     uv run --with shapely python scripts/generar_resto.py
 
 - Nombre, región y población (Censo 2024): data/comunas/indice.json.
-- Centro: punto interior del límite comunal (data/comunas/limites/), no la plaza de armas.
+- Centro: el lugar poblado con el nombre de la comuna en OpenStreetMap (capa places del extracto de Geofabrik),
+  dentro del límite comunal; si no lo encuentra, el
+  punto interior del límite (data/comunas/limites/), que en comunas grandes puede caer lejos del pueblo.
 - Id del SEIA: la lista de comunas que trae buscarProyecto.php (gratis, sin Firecrawl).
 """
 from __future__ import annotations
@@ -15,7 +17,7 @@ import unicodedata
 from pathlib import Path
 
 import httpx
-from shapely.geometry import shape
+from shapely.geometry import Point, shape
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
@@ -44,6 +46,53 @@ def clave(nombre: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
+DEMO = {"estacion-central", "colina", "mejillones", "calbuco"}  # lentes de la demo, armadas a mano
+
+
+def pueblos() -> list[tuple[str, str, float, float]]:
+    """(nombre normalizado, clase, lat, lon) de los lugares poblados del extracto de Geofabrik (capa places)."""
+    import struct
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import precargar_areas_verdes as av
+    carpeta, capa = RAIZ / "data/geofabrik", "gis_osm_places_free_1"
+    if not (carpeta / f"{capa}.shp").is_file():
+        av.CAPAS = (capa,)
+        (carpeta / "extracto.json").unlink(missing_ok=True)
+        av.bajar_capas(carpeta)
+    filas, shp, shx = av._capa(carpeta, capa)
+    salida = []
+    for i, f in enumerate(filas):
+        if f.get("fclass") in ORDEN_PUEBLO and f.get("name"):
+            pos = int.from_bytes(shx[100 + 8 * i:104 + 8 * i], "big") * 2
+            x, y = struct.unpack("<2d", shp[pos + 12:pos + 28])
+            salida.append((av.normal(f["name"]), f["fclass"], y, x))
+    return salida
+
+
+ORDEN_PUEBLO = ("city", "town", "village", "hamlet", "suburb", "locality")
+# Comunas cuya cabecera no lleva el nombre de la comuna
+CABECERA = {"natales": "Puerto Natales", "aysen": "Puerto Aysén", "cisnes": "Puerto Cisnes", "mostazal":
+            "San Francisco de Mostazal", "mariquina": "San José de la Mariquina", "rio-claro": "Cumpeo",
+            "olivar": "Olivar Alto", "saavedra": "Puerto Saavedra", "puyehue": "Entre Lagos", "tolten": "Nueva Toltén",
+            "canela": "Canela Baja", "hualaihue": "Hornopirén", "san-juan-de-la-costa": "Puaucho",
+            "alhue": "Villa Alhué", "ranquil": "Ñipas", "alto-biobio": "Ralco", "san-fabian": "San Fabián de Alico",
+            "isla-de-pascua": "Hanga Roa", "rio-hurtado": "Samo Alto", "rio-ibanez": "Puerto Ingeniero Ibáñez",
+            "cabo-de-hornos": "Puerto Williams", "guaitecas": "Melinka", "juan-fernandez": "San Juan Bautista",
+            "general-lagos": "Visviri", "tortel": "Caleta Tortel", "primavera": "Cerro Sombrero",
+            "laguna-blanca": "Villa Tehuelches", "san-gregorio": "Punta Delgada", "torres-del-paine": "Cerro Castillo",
+            "timaukel": "Cameron"}
+
+
+def centro_pueblo(lugares, comuna: str, limite) -> tuple[float, float] | None:
+    """El lugar poblado con el nombre de la comuna dentro de su límite (el de mayor rango: ciudad > pueblo > aldea)."""
+    import precargar_areas_verdes as av
+    nombres = {av.normal(comuna), av.normal(av.NOMBRE_OSM.get(av.normal(comuna), comuna)),
+               av.normal(CABECERA.get(clave(comuna), comuna))}
+    hallados = [(ORDEN_PUEBLO.index(c), la, lo) for n, c, la, lo in lugares
+                if n in nombres and limite.contains(Point(lo, la))]
+    return (round(min(hallados)[1], 4), round(min(hallados)[2], 4)) if hallados else None
+
+
 def ids_seia() -> dict[str, int]:
     t = httpx.get(BASE + "buscarProyecto.php", headers={"User-Agent": USER_AGENT}, timeout=60,
                   follow_redirects=True).text
@@ -55,16 +104,18 @@ def main() -> int:
     centros = {}
     for f in sorted((RAIZ / "data/comunas/limites").glob("*.geojson")):
         for feat in json.loads(f.read_text(encoding="utf-8"))["features"]:
-            p = shape(feat["geometry"]).representative_point()
-            centros[feat["properties"]["cut"]] = (round(p.y, 4), round(p.x, 4))
+            centros[feat["properties"]["cut"]] = shape(feat["geometry"])
     seia = ids_seia()
+    if len(seia) < 300:  # el firewall del SEIA a veces devuelve una página de bloqueo: no pisar la tabla
+        raise SystemExit(f"El SEIA devolvió {len(seia)} comunas: no se escribe nada (reintentar más tarde).")
     hechos = {c["cut"] for c in {**CAPITALES, **GRAN_SANTIAGO}.values()}
     resto, sin_seia = {}, []
+    lugares = pueblos()
     for cut, c in sorted(indice.items(), key=lambda kv: -(kv[1].get("poblacion") or 0)):
         if cut in hechos:
             continue
         slug = clave(c["comuna"])
-        if (RAIZ / "data/lentes" / slug).exists():  # lentes de la demo (Estación Central, Colina, Mejillones, Calbuco)
+        if slug in DEMO:
             continue
         id_seia = seia.get(ALIAS_SEIA.get(slug, slug))
         if id_seia is None:
@@ -74,7 +125,9 @@ def main() -> int:
             print("sin límite:", c["comuna"])
             continue
         region, sinca, dga = REGIONES[c["cut_reg"]]
-        lat, lon = centros[cut]
+        limite = centros[cut]
+        p = limite.representative_point()
+        lat, lon = centro_pueblo(lugares, c["comuna"], limite) or (round(p.y, 4), round(p.x, 4))
         resto[slug] = {"comuna": c["comuna"], "region": region, "seia": id_seia, "cut": cut, "sinca": sinca,
                        "dga": dga, "lat": lat, "lon": lon, "poblacion": int(c.get("poblacion") or 0)}
     salida = RAIZ / "hif/lentes/comunas_resto.json"
