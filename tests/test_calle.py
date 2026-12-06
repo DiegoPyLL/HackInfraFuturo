@@ -68,12 +68,36 @@ def test_prefijo_de_palabra():
     assert calle.clasificar("Un vecino salió herido", "ciudad")["gravedad"] == "alta"
 
 
-def test_buscar_proyectos_interfaz():
-    todos = proyectos.buscar_proyectos()
-    assert {p["lente"] for p in todos} == {"ciudad", "industria", "mar"} and all(p["ejemplo"] for p in todos)
-    cerca = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
-    assert cerca and cerca[0]["lente"] == "ciudad"
-    assert proyectos.buscar_proyectos(-33.4536, -70.6904, 1000, lente="mar") == []
+MEJILLONES = (-23.091, -70.411)
+CALBUCO = (-41.780, -73.158)
+
+
+def test_buscar_proyectos_usa_el_motor_del_33():
+    # industria y mar salen de las precargas de data/lentes/ (motor de hif.zona), con ubicación precisa
+    ind = proyectos.buscar_proyectos(*MEJILLONES, 5000)
+    assert ind and all(p["lente"] == "industria" and not p["ejemplo"] for p in ind)
+    assert all(p["id"].split(":")[0] in {"seia", "sma", "subpesca"} for p in ind)
+    d = [proyectos.distancia_m(*MEJILLONES, p["lat"], p["lon"]) for p in ind]
+    assert d == sorted(d) and d[-1] <= 5000  # del más cercano al más lejano, dentro del radio
+    mar = proyectos.buscar_proyectos(*CALBUCO, 3000, lente="mar", limite=5)
+    assert len(mar) == 5 and all(p["lente"] == "mar" for p in mar)
+    assert proyectos.buscar_proyectos(*CALBUCO, 3000, lente="industria") == []
+
+
+def test_buscar_proyectos_solo_ubicacion_precisa():
+    from hif.zona import herramientas, lentes
+    pc = lentes.precargas()["mejillones"]
+    motor = herramientas.buscar_proyectos("industria", *pc["centroide"], 0, comuna=pc["comuna"], permisos=[],
+                                          max_lista=10**6)["proyectos"]
+    aproximados = {p["id"] for p in motor if p.get("certeza") != "✔"}
+    assert aproximados  # en Mejillones hay proyectos ubicados solo en el centro de la comuna…
+    assert not aproximados & {p["id"] for p in proyectos.buscar_proyectos(lente="industria")}  # …y no se usan
+
+
+def test_lente_sin_precarga_usa_ejemplos():
+    ciudad = proyectos.buscar_proyectos(-33.4536, -70.6904, 1000)
+    assert ciudad and all(p["lente"] == "ciudad" and p["ejemplo"] for p in ciudad)
+    assert proyectos.proyecto_por_id(ciudad[0]["id"])["nombre"] == ciudad[0]["nombre"]
 
 
 def test_reporte_gps_toma_lente_del_proyecto(datos_temporales):
