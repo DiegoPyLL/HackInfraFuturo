@@ -118,11 +118,13 @@
   }
 
   // ---------- adaptadores: misma interfaz para Google y Leaflet ----------
-  function mapaGoogle(caja, centro, mapId) {
+  // `central`: el mapa grande del panel (#72). Ahí la rueda del mouse hace zoom; en una tarjeta del chat, no,
+  // para que la rueda siga bajando por la conversación.
+  function mapaGoogle(caja, centro, mapId, central) {
     const g = window.google.maps;
     const m = new g.Map(caja, {
       center: { lat: centro.lat, lng: centro.lon }, zoom: centro.zoom || 16, mapId: mapId || "DEMO_MAP_ID",
-      gestureHandling: "cooperative", streetViewControl: true, mapTypeControl: true, fullscreenControl: true,
+      gestureHandling: central ? "greedy" : "cooperative", streetViewControl: true, mapTypeControl: true, fullscreenControl: true,
     });
     const info = new g.InfoWindow();
     const pin = (color, escala, glifo) => new g.marker.PinElement({
@@ -158,12 +160,13 @@
         puntos.forEach((p) => b.extend({ lat: p.lat, lng: p.lon }));
         m.fitBounds(b, 40);
       },
+      destruir() { /* Google libera el mapa cuando su contenedor sale del DOM */ },
     };
   }
 
-  function mapaLeaflet(caja, centro) {
+  function mapaLeaflet(caja, centro, central) {
     const L = window.L;
-    const m = L.map(caja, { scrollWheelZoom: false }).setView([centro.lat, centro.lon], centro.zoom || 16);
+    const m = L.map(caja, { scrollWheelZoom: Boolean(central) }).setView([centro.lat, centro.lon], centro.zoom || 16);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
     let capa;
     return {
@@ -189,6 +192,7 @@
       encuadrar(puntos) {
         if (puntos.length >= 2) m.fitBounds(puntos.map((p) => [p.lat, p.lon]), { padding: [30, 30] });
       },
+      destruir() { m.remove(); }, // suelta los listeners de Leaflet (resize, teclado) al redibujar el panel
     };
   }
 
@@ -406,7 +410,10 @@
   // Recibe la tarjeta (ya creada por app.js) y el campo `mapa` de la respuesta:
   //   {lat?, lon?, etiqueta?, lente?: "mejillones", puntos?: [Feature GeoJSON | {lat, lon, titulo|nombre, certeza, …}]}
   // Con `lente`, suma los proyectos de data/lentes/<lente>/proyectos.geojson. Sin lat/lon, centra en la lente.
-  async function dibujar(tarjeta, mapa) {
+  // opciones.central: es el mapa grande del panel (#72). La rueda hace zoom y, si no hay qué mostrar, el panel
+  // queda con un aviso en vez de desaparecer. `tarjeta.destruirMapa()` lo suelta antes de redibujar.
+  async function dibujar(tarjeta, mapa, opciones = {}) {
+    const central = Boolean(opciones.central);
     const caja = nodo("div", { class: "mapa", role: "region", "aria-label": `Mapa: ${mapa.etiqueta || "ubicación consultada"}` });
     const zonaLeyenda = nodo("div");
     const zonaFoto = nodo("div");
@@ -428,7 +435,11 @@
     cfgActual = cfg;
     const lente = cfg.lentes?.[mapa.lente];
     const centro = hayPunto ? { lat: mapa.lat, lon: mapa.lon, zoom: 16 } : lente;
-    if (!centro) { tarjeta.remove(); return; } // ni punto ni lente conocida: no hay qué mostrar
+    if (!centro) { // ni punto ni lente conocida: no hay qué mostrar
+      if (central) caja.append(nodo("div", { class: "mapa-falla", text: "Ese lugar todavía no tiene mapa." }));
+      else tarjeta.remove();
+      return;
+    }
     puntos = [...aPuntos(mapa.puntos), ...aPuntos(geoLente)];
     const grupos = agrupar(puntos);
     zonaLeyenda.replaceChildren(leyenda(puntos) || "");
@@ -438,13 +449,14 @@
     try {
       if (cfg.proveedor === "google" && cfg.clave) {
         await cargarGoogle(cfg.clave);
-        adaptador = mapaGoogle(caja, centro, cfg.map_id);
+        adaptador = mapaGoogle(caja, centro, cfg.map_id, central);
         tarjeta.dataset.proveedor = "google";
       } else {
         if (!window.L) throw new Error("sin Leaflet");
-        adaptador = mapaLeaflet(caja, centro);
+        adaptador = mapaLeaflet(caja, centro, central);
         tarjeta.dataset.proveedor = "osm";
       }
+      tarjeta.destruirMapa = () => adaptador?.destruir?.();
     } catch {
       caja.append(nodo("div", { class: "mapa-falla", text: "No se pudo cargar el mapa (sin conexión)." }));
       if (hayPunto) zonaFoto.replaceChildren(fotoCalle(mapa, cfg));
@@ -457,5 +469,5 @@
     adaptador.encuadrar([...(hayPunto ? [mapa] : []), ...grupos.filter((g) => metros(centro, g) <= RADIO_ENCUADRE_M)]);
   }
 
-  window.ChileMapa = { dibujar, normalizar, agrupar, cercanos };
+  window.ChileMapa = { dibujar, normalizar, agrupar, cercanos, config };
 })();
