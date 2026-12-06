@@ -127,3 +127,10 @@ def test_sin_fichas_la_respuesta_queda_como_antes(tmp_path):
     res = json.loads((_lente(tmp_path) / "resumen.json").read_text(encoding="utf-8"))
     assert demo.que_incumplieron(res["promesa_vs_historial"]) == ""
     assert demo.cumplen(res)["fuentes"] == ["sma", "seia"]
+
+
+def test_la_fuente_tiene_el_formato_que_lista_el_chat():
+    """chatbot/demo.py::_fuentes_lente solo muestra fuentes «Nombre (https://…)» con la URL al final."""
+    import re
+    m = re.match(r"^(.*?)\s*\((https?://[^)\s]+)\)\s*$", snifa.FUENTE)
+    assert m and m[2] == "https://snifa.sma.gob.cl/Sancionatorio"
