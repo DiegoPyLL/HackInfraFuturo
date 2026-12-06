@@ -159,7 +159,7 @@ def test_datos_de_la_comuna_calbuco_y_mejillones():
     calbuco = {d.clave: d for d in peritaje.datos_comuna("Calbuco")}
     assert {"censo.agua", "censo.alcantarillado", "censo.internet", "seguridad.comuna", "luminica.norma",
             "indice.comuna"} <= set(calbuco)
-    assert calbuco["calidad_vida.icvu"].certeza == "sin_dato"  # menos de 50 mil habitantes: fuera del ICVU
+    assert calbuco["calidad_vida.icvu"].certeza == "sin_dato"  # no está entre las 99 comunas del ICVU
     assert "satelital" in calbuco["censo.internet"].valor
     assert "no mide victimización" in calbuco["seguridad.comuna"].advertencia
     mejillones = {d.clave: d for d in peritaje.datos_comuna("Mejillones")}

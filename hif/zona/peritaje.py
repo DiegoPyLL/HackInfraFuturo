@@ -547,7 +547,7 @@ def datos_comuna(nombre: str) -> list[Dato]:
         datos.append(Dato("calidad_vida.icvu", etiqueta="Calidad de vida urbana (ICVU 2025)", certeza="sin_dato",
                           **_base_nacional("icvu_comunas"),
                           valor=f"El Índice de Calidad de Vida Urbana 2025 no incluye a {nombre}: cubre 99 comunas "
-                                f"de más de 50 mil habitantes."))
+                                f"(todas las de 50 mil habitantes o más y 9 más chicas)."))
     if v := cercanos.de_comuna("areas_verdes_comunas", nombre):
         base = _base_nacional("areas_verdes_comunas")
         m2 = cercanos.numero(v["m2_por_habitante"])
