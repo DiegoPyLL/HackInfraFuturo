@@ -33,7 +33,7 @@ Una persona habla y otra maneja el computador. Calbuco no se corta. Todas las pr
 
 | Tiempo | Qué se dice | Qué se muestra |
 |---|---|---|
-| 0:00 | **El marco.** «Según el Índice de Calidad de Vida Urbana de la propia Cámara Chilena de la Construcción, 39 comunas de Chile, casi 4 millones de personas, viven en el nivel más bajo. Y en su informe anterior, la dimensión peor evaluada del país fue salud y medioambiente. Pero hay comunas que ni siquiera aparecen en ese índice, porque son demasiado chicas para medirlas. Como Calbuco.» | La portada del chat. **Si no se confirma en el PDF del ICVU 2024 lo de salud y medioambiente, se quita esa frase** (ver «Números») |
+| 0:00 | **El marco.** «Según el Índice de Calidad de Vida Urbana de la propia Cámara Chilena de la Construcción, 39 comunas de Chile, casi 4 millones de personas, viven en el nivel más bajo. Y las que más retroceden son las ciudades intermedias: en diez años, las de nivel bajo pasaron de 12 a 18. Pero hay comunas que ni siquiera aparecen en ese índice: mide 99 de las 346 comunas del país. Calbuco no está.» | La portada del chat |
 | 0:25 | **Calbuco.** «Según el catastro de caletas de Subpesca, en Calbuco hay casi 5 mil pescadores y pescadoras artesanales, en 31 caletas. Su pregunta es una sola: ¿qué le está pasando a nuestro mar? Para responderla tendrían que revisar cuatro portales del Estado. Ningún sindicato tiene tiempo para eso.» Pregunta: «¿Cuántas salmoneras hay cerca de Calbuco y cuáles quieren crecer?» | 45 concesiones de salmón y 4 solicitudes nuevas de salmónidos. El mapa no dibuja las concesiones: mostrar el texto |
 | 0:45 | «¿Alguna ha sido sancionada?» «Juntamos lo que cada empresa prometió con lo que la Superintendencia le fiscalizó.» | El mayor caso: escape masivo de salmones (cita de la ficha SNIFA) y una multa de 8.914 UTA, ya pagada. Se dice «casi 9 mil UTA, unos 7.800 millones de pesos» |
 | 1:00 | «¿Cómo está el fondo marino?» «No hay dato público por centro. El chat no inventa: lo dice y prepara la solicitud a Sernapesca.» | El «sin dato» y la solicitud a Sernapesca, lista para que la persona la envíe |
@@ -50,7 +50,7 @@ Las preguntas de seguimiento («¿Alguna ha sido sancionada?») no nombran la co
 
 Del 5 y 6 de diciembre de 2026. Las cifras de las lentes tienen su fuente en `data/lentes/`.
 
-- **ICVU (CChC y Pontificia Universidad Católica):** en el ICVU 2025, 39 comunas están en nivel bajo, con 3.998.196 habitantes. En el ICVU 2024, salud y medioambiente habría sido la dimensión con peor desempeño (64% de las comunas en nivel medio bajo o bajo): **no verificado en el PDF** (#119, no tiene texto legible), solo en prensa. Revisarlo a mano o quitar la frase. El ICVU solo mide comunas de más de 50.000 habitantes (99 comunas, 79,3% de la población; `docs/INDICE.md`): Mejillones (14 mil) y Calbuco (36 mil) no aparecen. **Llevar el informe a mano** por si el jurado pregunta.
+- **ICVU 2025 (CChC e Instituto de Estudios Urbanos UC, publicado en junio de 2026):** mide 99 de las 346 comunas (14.654.114 habitantes, 79,3% del país). 39 están en nivel bajo, con 3.998.196 habitantes (Figura 11). En las 29 ciudades intermedias, 25 están bajo el promedio y las de nivel bajo pasaron de 12 en 2015 a 18 en 2025 (Tablas 1 y 2, y Conclusiones). El índice incluye todas las comunas de 50 mil habitantes o más y 9 más chicas, la menor Chillán Viejo (32.688, Censo 2024). Mejillones (14.084) y Calbuco (36.474) no están entre las 99: no es por tamaño, porque Calbuco es más grande que Chillán Viejo y Lota. **Llevar el informe a mano** por si el jurado pregunta.
 - **Pescadores de Calbuco:** 1.675 pescadoras y 3.169 pescadores (4.844) en 31 caletas, catastro de Subpesca 2019 (`data/lentes/calbuco/caletas.geojson`).
 - **Calbuco:** 223 concesiones de acuicultura, 45 de salmónidos. 27 solicitudes en trámite, 4 de salmónidos. Multa mayor: Delifish Farming, centro Sur Punta Redonda, expediente D-103-2018: 8.909 UTA por el escape y 8.914 UTA en total del procedimiento (#131), pagada. Son $7.787 millones con la UTA de diciembre ($873.624, SII). Por eso se dice «casi 9 mil UTA». El humedal Caicaén tiene 8 concesiones de salmón a menos de 2 km.
 - **Estación Central:** 181.049 habitantes. 2 proyectos en calificación en el SEIA: Ruta 78 (US$ 915 millones) y Ruta 68 (US$ 570 millones). No hay estación SINCA en la comuna; en Parque O'Higgins, a 3,5 km, el MP10 promedia 64,8 µg/m³N (límite anual: 50) y el MP2,5, 20,7 (límite: 20).
@@ -75,6 +75,8 @@ Del 5 y 6 de diciembre de 2026. Las cifras de las lentes tienen su fuente en `da
 - Que el aire de Mejillones está «saturado»: lo que se mide hoy está bajo la norma. La historia es que el material particulado ya no se mide.
 - Que una empresa es culpable: la sanción es de la SMA.
 - Que el sistema «bloquea cualquier alucinación» o dice «qué normas se incumplen»: verifica citas y números contra la fuente, que es otra cosa.
+- Que Calbuco o Mejillones quedan fuera del ICVU «por ser chicas»: el índice incluye comunas más chicas que Calbuco. Se dice «no están entre las 99».
+- Que salud y medioambiente es la dimensión peor evaluada: venía del ICVU 2024, no se pudo verificar en su PDF y el informe 2025 no lo dice (su factor crítico es conectividad y movilidad).
 - Cifras que no verificamos: «63% en conectividad», «46% en vivienda», «3,47 millones de pobres multidimensionales» (esa cifra es de pobreza por ingresos) y que Mejillones o Calbuco tengan «dolores críticos» en el ICVU (no están en el índice).
 
 ## Calle y Cielo (solo si pasan el ensayo sin red)
@@ -93,7 +95,7 @@ Las dos capas ya están en `main`: reportes de vecinos por voz (#38) e imagen sa
 - [x] Multa en pesos: 8.914 UTA × $873.624 = $7.787 millones
 - [x] Fuentes oficiales del ICVU y de las cifras de cada lente: sección «Fuentes oficiales»
 - [x] Mejillones: se dice solo «ya no se mide», sin el año (como el chat y `DEMO.md`)
-- [ ] Confirmar en el PDF del ICVU 2024 lo de salud y medioambiente, o quitar la frase
+- [x] ICVU contrastado con el documento 2025 (junio de 2026): se quitó la frase de salud y medioambiente (ICVU 2024, sin verificar) y se corrigió el umbral de 50 mil habitantes
 - [ ] Publicar el video o las láminas con **link público** (lo pide la Fase 1, #127; el repo es privado)
 - [x] Láminas en los tres bloques de la Fase 1 (#127)
 - [ ] Grabar el **video demostrativo** de respaldo (ver «Video demostrativo»)
@@ -113,9 +115,13 @@ El pitch de chile-law está en [pitch-chile-law.md](pitch-chile-law.md).
 ## Fuentes oficiales
 
 **Marco de impacto (ICVU, CChC e Instituto de Estudios Urbanos y Territoriales UC)**
-- ICVU 2025: 39 comunas en nivel bajo (39,4%), 3.998.196 habitantes. [Documento ICVU 2025](https://estudiosurbanos.uc.cl/wp-content/uploads/2026/07/DOCUMENTO-ICVU-2025-1.pdf) · [Serie ICVU 2015-2025](https://estudiosurbanos.uc.cl/wp-content/uploads/2026/04/20260423-ICVU-2015_2025-1.pdf)
-- ICVU 2024: salud y medioambiente es la dimensión peor evaluada, con 64% de las comunas en nivel medio bajo o bajo. [Informe ICVU 2024](https://estudiosurbanos.uc.cl/wp-content/uploads/2025/06/Informe-ICVU-2024-1.pdf)
-- Cobertura: el índice mide las comunas de 50.000 habitantes o más. Confirmarlo en el documento 2025 antes de decirlo; la cifra se ha reportado en versiones anteriores del índice.
+- [Documento ICVU 2025](https://estudiosurbanos.uc.cl/wp-content/uploads/2026/07/DOCUMENTO-ICVU-2025-1.pdf) (junio de 2026):
+  - pp. 8-9, Figura 1: 99 de 346 comunas, 14.654.114 habitantes, 79,3% del país.
+  - pp. 16-17, Figura 11: 39 comunas en nivel bajo (39,4%), 3.998.196 habitantes; 72 bajo el promedio (72,7%).
+  - p. 20, Tablas 1 y 2: ciudades intermedias en nivel bajo, 41,4% en 2015 y 62,1% en 2025 (12 y 18 de 29).
+  - Conclusiones (pp. 84-85): 25 de las 29 ciudades intermedias en nivel medio bajo o bajo.
+- [Serie ICVU 2015-2025](https://estudiosurbanos.uc.cl/wp-content/uploads/2026/04/20260423-ICVU-2015_2025-1.pdf): la lista de las 99 comunas, que se cruzó con el [Censo 2024](https://censo2024.ine.gob.cl/estadisticas/) (`scripts/precargar_nacional.py icvu areas_verdes`). Están todas las comunas de 50 mil habitantes o más, y 9 más chicas: Chillán Viejo, Lota, Castro, Constitución, Concón, Molina, Penco, San Javier y San Vicente.
+- El documento no fija un umbral de 50.000 habitantes: solo dice que las ciudades intermedias tienen menos de 250.000.
 
 **Cifras de las lentes** (también en `data/lentes/*/fuentes.json`)
 - Proyectos: [SEIA, buscador de proyectos](https://seia.sea.gob.cl/busqueda/buscarProyecto.php)
