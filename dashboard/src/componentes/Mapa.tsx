@@ -38,8 +38,10 @@ function Encuadre({ lugar, proyectos, capas, puntos, todo }: {
   const mapa = useMap();
   useEffect(() => {
     let caja = L.latLng(lugar.lat, lugar.lon).toBounds(Math.max(lugar.radio_m, proyectos?.radio_m ?? 0) * 2.2);
-    if (proyectos && !proyectos.radio_m && capas.length) {
-      const g = L.geoJSON({ type: "FeatureCollection", features: capas.flatMap((c) => c.geojson.features) } as DatosGeo);
+    // Solo las capas que se abren prendidas: una oculta (las aerovías cruzan decenas de km) no aleja el mapa.
+    const prendidas = capas.filter((c) => c.visible).flatMap((c) => c.geojson.features);
+    if (proyectos && !proyectos.radio_m && prendidas.length) {
+      const g = L.geoJSON({ type: "FeatureCollection", features: prendidas } as DatosGeo);
       if (g.getBounds().isValid()) caja = g.getBounds();
     }
     if (todo) puntos.forEach((p) => caja.extend(L.latLng(p.lat, p.lon)));
@@ -93,7 +95,10 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
                    style={(f) => {
                      const p = (f as unknown as FeatureMapa).properties;
                      const color = colorDe(p, c.color);
-                     return { color, weight: 1.5, fillColor: color, fillOpacity: p.tipo === "area_protegida" ? 0.18 : 0.45 };
+                     const aerovia = p.tipo === "aerovia"; // corredor en altura: punteado
+                     return { color, weight: aerovia ? 2 : 1.5, dashArray: aerovia ? "6 6" : undefined,
+                              fillColor: color,
+                              fillOpacity: p.tipo === "area_protegida" || p.tipo === "zona_drones" ? 0.18 : 0.45 };
                    }}
                    pointToLayer={(f, latlng) => {
                      const p = (f as unknown as FeatureMapa).properties;
