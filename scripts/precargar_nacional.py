@@ -16,6 +16,8 @@ Escribe en data/nacional/:
 - icvu_comunas.csv: nivel del Índice de Calidad de Vida Urbana 2015 y 2025 (CChC e Instituto de Estudios Urbanos UC).
 - areas_verdes_comunas.csv: m² de áreas verdes con mantenimiento por habitante (SINIM, SUBDERE, y Censo 2024).
 - poblacion_comunas.csv: población censada por comuna (Censo 2024).
+- internet_fija_comunas.csv: conexiones de internet fija residenciales por comuna (SUBTEL) y los proveedores con
+  presencia en la región (participación regional por empresa: SUBTEL no publica empresas por comuna).
 - luminica_comunas.csv: comunas declaradas Áreas Astronómicas (D.S. 2/2023 MINCIENCIA), con la exigencia más
   estricta de la norma lumínica (D.S. 1/2022 MMA).
 - fuentes.json: de dónde salió cada archivo (url, fecha de descarga, responsable, filas y notas).
@@ -614,7 +616,45 @@ def luminica(desde: Path | None) -> None:
 
 # ---------- CLI ----------
 
-TAREAS = ("salud", "escuelas", "carabineros", "censo", "areas_verdes", "luminica", "icvu", "retc", "delitos")
+# ---------- Internet fija (SUBTEL, #99) ----------
+
+def internet_fija(desde: Path | None) -> None:
+    from hif.lentes import conectividad
+    ruta = desde or conectividad.descargar(RAIZ / "data" / "cache" / "subtel")
+    datos = conectividad.leer(ruta)
+    ruta_censo = DESTINO / "censo2024_comunas.csv"
+    with ruta_censo.open(encoding="utf-8") as f:
+        censo_por_nombre = {clave(c["comuna"]): c for c in csv.DictReader(f)}
+    filas, sin_cut = [], []
+    for k, serie in sorted(datos["residenciales"].items()):
+        cen = censo_por_nombre.get(clave(serie["comuna"]))
+        c = conectividad.comuna(datos, serie["comuna"], region_nombre=(cen or {}).get("region", ""))
+        if not c or not c["mes"]:
+            continue
+        if not cen:  # «Sin clasificación» y nombres que no calzan con el Censo: no se pueden ubicar
+            sin_cut.append(serie["comuna"])
+            continue
+        filas.append({"cut": (cen or {}).get("cut", ""), "comuna": (cen or {}).get("comuna") or serie["comuna"],
+                      "region": c["region"], "mes": c["mes"], "residenciales": c["residenciales"],
+                      "totales": c["totales"] or "", "residenciales_hace_un_ano": c["residenciales_hace_un_ano"] or "",
+                      "advertencia": c["advertencia"], "periodo_proveedores": c["periodo_proveedores"],
+                      "proveedores_region": json.dumps(c["proveedores_region"], ensure_ascii=False),
+                      "tecnologias_region": json.dumps(c["tecnologias_region"], ensure_ascii=False)})
+    if sin_cut:
+        print(f"  sin comuna del Censo (se omiten): {', '.join(sin_cut)}")
+    escribir("internet_fija_comunas", filas, {
+        "fuente": "SUBTEL · Series de conexiones de internet fija", "url": conectividad.PAGINA,
+        "archivo_origen": conectividad.URL, "responsable": conectividad.RESPONSABLE,
+        "fecha": max(f["mes"] for f in filas) + "-01", "certeza": "✔ conexiones por comuna; ≈ proveedores (regional)",
+        "nota": "Conexiones fijas residenciales informadas por las empresas (hoja 7.11.1) y total (7.11). Las "
+                "empresas y tecnologías solo se publican por región (7.7.1): son «proveedores con presencia en la "
+                "región», no de la comuna. Las empresas pueden asignar conexiones a la comuna de su cabecera: una comuna "
+                "chica puede salir con menos conexiones que hogares conectados según el Censo 2024. Mide internet fija en el hogar, no wifi. Para una dirección exacta: "
+                "Registro Nacional de Conectividad (rnc.subtel.gob.cl, con captcha: solo se enlaza)."})
+
+
+TAREAS = ("salud", "escuelas", "carabineros", "censo", "areas_verdes", "luminica", "icvu", "retc", "delitos",
+          "internet_fija")
 
 
 def main() -> None:

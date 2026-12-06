@@ -178,10 +178,25 @@ function piezaFicha(ficha) {
   const t = el("div", { class: "tarjeta ficha" }, el("p", { class: "tarjeta-titulo", text: ficha.titulo || "Ficha" }));
   ficha.capas.forEach((capa, i) => {
     const d = el("details", i === 0 ? { open: "" } : {}, el("summary", { text: capa.titulo }));
+    const metaDe = (it) => [it.fuente, it.responsable && `responde: ${it.responsable}`, it.fecha].filter(Boolean).join(" · ");
+    // Ítems «chip» (p. ej. proveedores de internet, #99): una lista compacta con una sola línea de fuente.
+    const chips = (capa.items || []).filter((it) => it.chip);
     for (const it of capa.items || []) {
-      const meta = [it.fuente, it.responsable && `responde: ${it.responsable}`, it.fecha].filter(Boolean).join(" · ");
+      if (it.chip) {
+        if (it !== chips[0]) continue;
+        d.append(el("div", { class: "dato" },
+          el("ul", { class: "chips" }, ...chips.map((c) => el("li", { class: "chip", title: c.advertencia || "" },
+            el("strong", { text: c.dato }), ` ${c.valor}`))),
+          el("div", { class: "dato-meta", text: `${metaDe(it)}${it.certeza === "≈" ? " · ≈ dato regional" : ""}` })));
+        continue;
+      }
+      const meta = metaDe(it);
+      const valor = it.enlace && it.url
+        ? el("a", { class: "dato-valor", href: it.url, target: "_blank", rel: "noopener", text: it.enlace })
+        : el("span", { class: "dato-valor", text: it.valor });
       d.append(el("div", { class: "dato" },
-        el("div", { class: "dato-fila" }, el("span", { class: "dato-nombre", text: it.dato }), el("span", { class: "dato-valor", text: it.valor })),
+        el("div", { class: "dato-fila" }, el("span", { class: "dato-nombre", text: it.dato }), valor),
+        it.enlace && it.valor ? el("div", { class: "dato-meta", text: it.valor }) : null,
         meta ? el("div", { class: "dato-meta", text: meta }) : null));
     }
     t.append(d);

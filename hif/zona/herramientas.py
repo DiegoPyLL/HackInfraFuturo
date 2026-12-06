@@ -536,6 +536,8 @@ def indicadores(lente: str, zona: str = "", *, lat: float | None = None, lon: fl
         tablero.append(_celda("conectividad", "Internet en los hogares",
                               solicitud=_solicitud("Subsecretaría de Telecomunicaciones (SUBTEL)",
                                                    f"los accesos a internet fijo por tecnología en {comuna}.")))
+    if d := por.get("conectividad.internet_fija"):  # #99: conexiones fijas residenciales que informan las empresas
+        tablero.append(_de(d, "conectividad", "Conexiones de internet fija en el hogar (SUBTEL)"))
     if d := por.get("contaminacion.ruido"):
         tablero.append(_de(d, "ruido_luz", "Zonificación de ruido (SMA)", estandar="D.S. 38/2011 (ruido de fuentes fijas)"))
     else:
