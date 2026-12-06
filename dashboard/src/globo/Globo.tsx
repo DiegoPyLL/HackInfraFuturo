@@ -1,0 +1,434 @@
+import "cesium/Build/Cesium/Widgets/widgets.css";
+import {
+  BlendOption, BoundingSphere, Cartesian2, Cartesian3, Cartographic, Cesium3DTileset, Color, ColorMaterialProperty,
+  ConstantProperty,
+  createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined, DistanceDisplayCondition,
+  Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate, LabelStyle,
+  Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection,
+  PolylineDashMaterialProperty, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType, Terrain,
+  Transforms, VerticalOrigin, Viewer,
+} from "cesium";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { COLOR_PROTEGIDA, ESTADO, miles } from "../componentes/comun";
+import type {
+  Afectacion, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, Proyectos,
+} from "../tipos";
+import { colorNorma, principal } from "./colores";
+import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
+
+const PARTICULAS = 24000;
+const ACELERACION = 30; // 1 s en pantalla = 30 s de viento
+const ALTO_NORMA = 500; // m: la columna de la norma en cada estación
+const RADIO_AREA: Record<string, number> = { mineria: 250, puerto: 150, sanitaria: 120 };
+const VIENTO_QUIETO: VientoPluma = { vel: 3, dir: 225 };
+
+export type Modo = MapaConfig["proveedor"];
+export type Seleccion =
+  | { tipo: "fuente"; f: FuenteAire }
+  | { tipo: "estacion"; e: EstacionAire }
+  | { tipo: "proyecto"; p: FeatureMapa["properties"] };
+
+interface Props {
+  config: MapaConfig;
+  lugar?: Lugar;
+  proyectos?: Proyectos;
+  afectacion?: Afectacion;
+  escenario: EscenarioId;
+  hora: number;
+  marca?: Marca;
+  precargas: { slug: string; comuna: string; lente: string; centroide?: [number, number] }[];
+  onPrecarga: (slug: string) => void;
+  onModo: (m: Modo) => void;
+  onFallo: (motivo: string) => void;
+}
+
+function rampa(oscuro: boolean): Color[] {
+  const pasos = (oscuro ? RAMPA_OSCURA : RAMPA_CLARA).map((h) => Color.fromCssColorString(h));
+  return Array.from({ length: 24 }, (_, i) => {
+    const c = i / 23, x = c * (pasos.length - 1), j = Math.min(pasos.length - 2, Math.floor(x));
+    const col = Color.lerp(pasos[j], pasos[j + 1], x - j, new Color());
+    col.alpha = 0.3 + 0.65 * c;
+    return col;
+  });
+}
+
+async function alturas(viewer: Viewer, modo: Modo, puntos: { lat: number; lon: number }[]): Promise<number[]> {
+  if (modo === "osm" || !puntos.length) return puntos.map(() => 0);
+  const cartos = puntos.map((p) => Cartographic.fromDegrees(p.lon, p.lat));
+  const muestra = modo === "ion"
+    ? sampleTerrainMostDetailed(viewer.terrainProvider, cartos)
+    : viewer.scene.sampleHeightMostDetailed(cartos);
+  const espera = new Promise<null>((r) => setTimeout(() => r(null), 8000));
+  const r = await Promise.race([muestra.catch(() => null), espera]);
+  return puntos.map((_, i) => (r?.[i]?.height ?? 0));
+}
+
+function etiqueta(texto: string, lejos = 14000) {
+  return {
+    text: texto, font: "600 13px Inter, system-ui, sans-serif", fillColor: Color.WHITE, outlineColor: Color.BLACK,
+    outlineWidth: 3, style: LabelStyle.FILL_AND_OUTLINE, verticalOrigin: VerticalOrigin.BOTTOM,
+    pixelOffset: new Cartesian2(0, -12), showBackground: true, backgroundColor: new Color(0.08, 0.09, 0.1, 0.72),
+    distanceDisplayCondition: new DistanceDisplayCondition(0, lejos), disableDepthTestDistance: Number.POSITIVE_INFINITY,
+  };
+}
+
+function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
+  const h = a?.viento?.horas[Math.min(hora, (a.viento.horas.length || 1) - 1)];
+  return h ? { vel: h.vel_ms, dir: h.dir_grados } : VIENTO_QUIETO;
+}
+
+export default function Globo(props: Props) {
+  const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo } = props;
+  const div = useRef<HTMLDivElement>(null);
+  const [viewer, setViewer] = useState<Viewer>();
+  const [modo, setModo] = useState<Modo>(config.proveedor);
+  const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
+  const viento = useRef<VientoPluma>(VIENTO_QUIETO);
+  const suelos = useRef<{ fuentes: number[]; estaciones: number[] } | null>(null);
+  const pluma = useRef<{ sim: Pluma; puntos: PointPrimitive[]; marcos: Matrix4[]; fuentes: FuenteAire[] } | null>(null);
+  const alElegir = useRef(onPrecarga);
+  alElegir.current = onPrecarga;
+
+  // ---------- el visor, una sola vez ----------
+  useEffect(() => {
+    let cancelado = false;
+    let v: Viewer | undefined;
+    (async () => {
+      let m: Modo = config.proveedor;
+      let google: Cesium3DTileset | undefined;
+      if (m === "google3d") {
+        try {
+          google = await createGooglePhotorealistic3DTileset({ key: config.google_key ?? undefined });
+        } catch {
+          m = config.cesium_token ? "ion" : "osm"; // la llave no tiene Map Tiles API: se sigue sin Google
+        }
+      }
+      if (config.cesium_token) Ion.defaultAccessToken = config.cesium_token;
+      if (cancelado || !div.current) return;
+      try {
+        v = new Viewer(div.current, {
+          animation: false, timeline: false, baseLayerPicker: false, geocoder: false, homeButton: false,
+          sceneModePicker: false, navigationHelpButton: false, infoBox: false, selectionIndicator: false,
+          fullscreenButton: false,
+          globe: m === "google3d" ? false : undefined,
+          baseLayer: m === "google3d" ? false : m === "ion" ? ImageryLayer.fromWorldImagery({})
+            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" })),
+          terrain: m === "ion" ? Terrain.fromWorldTerrain() : undefined,
+        });
+      } catch (err) {
+        onFallo((err as Error).message || "WebGL no disponible");
+        return;
+      }
+      if (google) v.scene.primitives.add(google);
+      if (m === "ion") {
+        v.scene.globe.depthTestAgainstTerrain = true;
+        createOsmBuildingsAsync().then((t) => { if (!v!.isDestroyed()) v!.scene.primitives.add(t); }).catch(() => {});
+      }
+      v.camera.setView({ destination: Cartesian3.fromDegrees(-71.5, -33, 5_200_000) });
+      const clic = new ScreenSpaceEventHandler(v.scene.canvas);
+      clic.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => {
+        const p = v!.scene.pick(e.position);
+        const info = defined(p) && p.id instanceof Entity ? p.id.properties?.getValue(JulianDate.now())?.info : null;
+        if (info?.tipo === "precarga") alElegir.current(info.slug);
+        else setSeleccion(info ?? null);
+      }, ScreenSpaceEventType.LEFT_CLICK);
+      setModo(m);
+      onModo(m);
+      setViewer(v);
+      if (import.meta.env.DEV) (window as unknown as { __globo: Viewer }).__globo = v; // pruebas de punta a punta
+    })();
+    return () => {
+      cancelado = true;
+      if (v && !v.isDestroyed()) v.destroy();
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const oscuro = modo !== "osm";
+  const lut = useMemo(() => rampa(oscuro), [oscuro]);
+
+  // ---------- pines de inicio: las zonas precargadas ----------
+  useEffect(() => {
+    if (!viewer || lugar) return;
+    const ds = new CustomDataSource("inicio");
+    for (const p of precargas) {
+      if (!p.centroide) continue;
+      ds.entities.add({
+        position: Cartesian3.fromDegrees(p.centroide[1], p.centroide[0]),
+        point: { pixelSize: 14, color: Color.fromCssColorString("#f47230"), outlineColor: Color.WHITE, outlineWidth: 3,
+                 heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
+                 disableDepthTestDistance: Number.POSITIVE_INFINITY },
+        label: { ...etiqueta(`${p.comuna} ›`, 9e7), pixelOffset: new Cartesian2(0, -16) },
+        properties: { info: { tipo: "precarga", slug: p.slug } },
+      });
+    }
+    viewer.dataSources.add(ds);
+    return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
+  }, [viewer, lugar, precargas, modo]);
+
+  // ---------- el lugar y los proyectos ----------
+  useEffect(() => {
+    if (!viewer || !lugar) return;
+    const ds = new CustomDataSource("proyectos");
+    const suelo = modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND;
+    ds.entities.add({
+      position: Cartesian3.fromDegrees(lugar.lon, lugar.lat),
+      point: { pixelSize: 12, color: Color.WHITE, outlineColor: Color.BLACK, outlineWidth: 3, heightReference: suelo,
+               disableDepthTestDistance: Number.POSITIVE_INFINITY },
+      label: { ...etiqueta(lugar.nombre, 9e6), pixelOffset: new Cartesian2(0, -14) },
+    });
+    const poligonos: FeatureMapa[] = [];
+    for (const capa of proyectos?.capas ?? []) {
+      if (!capa.visible) continue;
+      for (const f of capa.geojson.features) {
+        if (f.geometry.type !== "Point") { poligonos.push(f); continue; }
+        const [lon, lat] = f.geometry.coordinates as [number, number];
+        const p = f.properties;
+        const color = p.tipo === "area_protegida" ? COLOR_PROTEGIDA : p.estado ? ESTADO[p.estado].color : "#8a8f98";
+        ds.entities.add({
+          position: Cartesian3.fromDegrees(lon, lat),
+          point: { pixelSize: p.tipo === "permiso" ? Math.min(12, 5 + Math.sqrt(p.peso || 1)) : 6,
+                   color: Color.fromCssColorString(color), outlineColor: Color.WHITE, outlineWidth: 1.5,
+                   heightReference: suelo, disableDepthTestDistance: 2000 },
+          properties: { info: { tipo: "proyecto", p } },
+        });
+      }
+    }
+    viewer.dataSources.add(ds);
+    let poly: GeoJsonDataSource | undefined;
+    if (poligonos.length) {
+      GeoJsonDataSource.load({ type: "FeatureCollection", features: poligonos }, { clampToGround: modo !== "osm" })
+        .then((g) => {
+          if (viewer.isDestroyed()) return;
+          for (const ent of g.entities.values) {
+            const p = ent.properties?.getValue(JulianDate.now()) as FeatureMapa["properties"];
+            const color = Color.fromCssColorString(p.tipo === "area_protegida" ? COLOR_PROTEGIDA
+              : p.estado ? ESTADO[p.estado].color : "#8a8f98");
+            if (ent.polygon) {
+              ent.polygon.material = new ColorMaterialProperty(color.withAlpha(p.tipo === "area_protegida" ? 0.2 : 0.5));
+              ent.polygon.outline = new ConstantProperty(false);
+            }
+            ent.properties?.addProperty("info", { tipo: "proyecto", p });
+          }
+          poly = g;
+          viewer.dataSources.add(g);
+        }).catch(() => {});
+    }
+    // primer vuelo: al lugar (la pluma ajusta el encuadre cuando llega)
+    const radio = Math.max(lugar.radio_m, proyectos?.radio_m ?? 0, 3000);
+    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(lugar.lon, lugar.lat), radio), {
+      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: 2,
+    });
+    return () => {
+      if (viewer.isDestroyed()) return;
+      viewer.dataSources.remove(ds, true);
+      if (poly) viewer.dataSources.remove(poly, true);
+    };
+  }, [viewer, lugar, proyectos, modo]);
+
+  // ---------- suelo de fuentes y estaciones, y la pluma ----------
+  const fuentes = afectacion?.fuentes ?? [];
+  const estaciones = afectacion?.aire?.estaciones ?? [];
+  const [suelosListos, setSuelosListos] = useState(0);
+
+  useEffect(() => {
+    if (!viewer || !afectacion) return;
+    let vivo = true;
+    suelos.current = null;
+    (async () => {
+      const [f, e] = await Promise.all([alturas(viewer, modo, fuentes), alturas(viewer, modo, estaciones)]);
+      if (!vivo || viewer.isDestroyed()) return;
+      suelos.current = { fuentes: f, estaciones: e };
+      setSuelosListos((n) => n + 1);
+      // encuadre: las chimeneas y las estaciones, mirando de lado a la pluma
+      const hoy = fuentes.map((x, i) => [x, i] as const).filter(([x]) => x.intensidad.hoy > 0);
+      const pos = [...(hoy.length ? hoy : fuentes.map((x, i) => [x, i] as const))
+                     .map(([x, i]) => Cartesian3.fromDegrees(x.lon, x.lat, f[i])),
+                   ...estaciones.map((x, i) => Cartesian3.fromDegrees(x.lon, x.lat, e[i]))];
+      if (!pos.length) return;
+      const esfera = BoundingSphere.fromPoints(pos);
+      const hacia = (vientoDe(afectacion, afectacion.viento?.ahora ?? 0).dir + 180) % 360;
+      viewer.camera.flyToBoundingSphere(esfera, {
+        offset: new HeadingPitchRange(CMath.toRadians(hacia - 90), CMath.toRadians(-24),
+                                      Math.max(esfera.radius * 1.9, 7000)), duration: 2.5,
+      });
+    })();
+    return () => { vivo = false; };
+  }, [viewer, afectacion, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // la colección de puntos de la pluma (una vez por afectación)
+  useEffect(() => {
+    if (!viewer || !afectacion || !fuentes.length || !suelos.current) return;
+    const s = suelos.current.fuentes;
+    const coleccion = viewer.scene.primitives.add(new PointPrimitiveCollection({ blendOption: BlendOption.TRANSLUCENT }));
+    const puntos = Array.from({ length: PARTICULAS }, () => coleccion.add({ show: false, pixelSize: 3 }) as PointPrimitive);
+    const marcos = fuentes.map((f, i) => Transforms.eastNorthUpToFixedFrame(Cartesian3.fromDegrees(f.lon, f.lat, s[i])));
+    pluma.current = { sim: new Pluma(PARTICULAS), puntos, marcos, fuentes };
+    const local = new Cartesian3(), mundo = new Cartesian3();
+    let antes = performance.now();
+    const quitar = viewer.scene.preRender.addEventListener(() => {
+      const pl = pluma.current;
+      if (!pl) return;
+      const ahora = performance.now();
+      const dt = Math.min(0.1, (ahora - antes) / 1000);
+      antes = ahora;
+      pl.sim.paso(dt * ACELERACION, viento.current);
+      const { sim } = pl;
+      for (let k = 0; k < sim.n; k++) {
+        const p = pl.puntos[k];
+        if (!sim.activa(k)) { if (p.show) p.show = false; continue; }
+        local.x = sim.x[k]; local.y = sim.y[k]; local.z = sim.z[k];
+        Matrix4.multiplyByPoint(pl.marcos[sim.fuente[k]], local, mundo);
+        p.position = mundo;
+        const c = Math.min(1, Math.pow(sim.concentracion(k) * 1.6, 0.6));
+        p.color = lut[Math.round(c * (lut.length - 1))];
+        p.pixelSize = 2.5 + 4 * c;
+        p.show = true;
+      }
+    });
+    viewer.scene.requestRenderMode = false;
+    return () => {
+      quitar();
+      pluma.current = null;
+      if (!viewer.isDestroyed()) {
+        viewer.scene.primitives.remove(coleccion);
+        viewer.scene.requestRenderMode = true;
+      }
+    };
+  }, [viewer, afectacion, suelosListos, lut]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // el escenario reparte las partículas; la hora cambia el viento (la pluma gira sola)
+  useEffect(() => {
+    viento.current = vientoDe(afectacion, hora);
+  }, [afectacion, hora]);
+  useEffect(() => {
+    const pl = pluma.current;
+    if (!pl) return;
+    const config: FuentePluma[] = pl.fuentes.map((f) => ({
+      altura: f.altura_m, ascenso: f.ascenso_m, intensidad: f.intensidad[escenario],
+      radio: RADIO_AREA[f.tipo_fuente] ?? 25,
+    }));
+    const referencia = pl.fuentes.reduce((t, f) => t + f.intensidad.en_tramite, 0);
+    pl.sim.configurar(config, viento.current, referencia);
+  }, [escenario, suelosListos, afectacion, lut]);
+
+  // ---------- chimeneas y estaciones ----------
+  useEffect(() => {
+    if (!viewer || !afectacion || !suelos.current) return;
+    const s = suelos.current;
+    const ds = new CustomDataSource("aire");
+    fuentes.forEach((f, i) => {
+      const activa = f.intensidad[escenario] > 0;
+      const base = Cartesian3.fromDegrees(f.lon, f.lat, s.fuentes[i]);
+      const tope = Cartesian3.fromDegrees(f.lon, f.lat, s.fuentes[i] + f.altura_m);
+      ds.entities.add({
+        position: tope,
+        polyline: { positions: [base, tope], width: activa ? 3 : 2,
+                    material: activa ? Color.WHITE.withAlpha(0.95)
+                      : new PolylineDashMaterialProperty({ color: Color.WHITE.withAlpha(0.6), dashLength: 8 }) },
+        point: { pixelSize: activa ? 6 + 5 * Math.min(1, f.intensidad[escenario]) : 6,
+                 color: activa ? Color.WHITE : Color.WHITE.withAlpha(0.15), outlineColor: Color.BLACK.withAlpha(0.7),
+                 outlineWidth: 2 },
+        label: activa ? etiqueta(f.nombre, 4500) : undefined, // las que aún no emiten se leen al tocarlas
+        properties: { info: { tipo: "fuente", f } },
+      });
+    });
+    estaciones.forEach((e, i) => {
+      const p = principal(e);
+      const suelo = s.estaciones[i];
+      const centro = (alto: number) => Cartesian3.fromDegrees(e.lon, e.lat, suelo + alto / 2);
+      const info = { info: { tipo: "estacion", e } };
+      ds.entities.add({ // la norma: el cilindro vacío que la medición llena
+        position: centro(ALTO_NORMA),
+        cylinder: { length: ALTO_NORMA, topRadius: 110, bottomRadius: 110, fill: !!p,
+                    material: Color.WHITE.withAlpha(0.07), outline: true,
+                    outlineColor: p ? Color.WHITE.withAlpha(0.75) : Color.fromCssColorString("#8a8f98") },
+        properties: info,
+      });
+      const ultimo = Math.max(...e.parametros.map((x) => Number((x.hasta || "0").slice(0, 4))));
+      const texto = p
+        ? `${e.nombre}\n${p.parametro}: ${miles(p.promedio, 1)} ${p.unidad} en ${p.anio} · ${miles((p.razon_norma ?? 0) * 100)}% de la norma (${miles(p.norma_anual)})`
+        : `${e.nombre}\nsin medir desde ${ultimo}`;
+      ds.entities.add({
+        position: p ? centro(Math.max(12, (p.razon_norma ?? 0) * ALTO_NORMA))
+          : Cartesian3.fromDegrees(e.lon, e.lat, suelo + ALTO_NORMA),
+        cylinder: p ? { length: Math.max(12, (p.razon_norma ?? 0) * ALTO_NORMA), topRadius: 90, bottomRadius: 90,
+                        material: Color.fromCssColorString(colorNorma(p.razon_norma ?? 0)).withAlpha(0.9) } : undefined,
+        label: { ...etiqueta(`✔ ${texto}`, 30000), pixelOffset: new Cartesian2(0, p ? -8 : -4) },
+        properties: info,
+      });
+    });
+    viewer.dataSources.add(ds);
+    return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
+  }, [viewer, afectacion, escenario, suelosListos]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- marcar desde el panel ----------
+  useEffect(() => {
+    if (!viewer || !marca) return;
+    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(marca.lon, marca.lat), 200), {
+      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-35), marca.distancia ?? 3500),
+      duration: 1.6,
+    });
+  }, [viewer, marca]);
+
+  return (
+    <>
+      <div ref={div} className="globo-lienzo" />
+      {seleccion && <Ficha s={seleccion} escenario={escenario} onCerrar={() => setSeleccion(null)} />}
+    </>
+  );
+}
+
+function Ficha({ s, escenario, onCerrar }: { s: Seleccion; escenario: EscenarioId; onCerrar: () => void }) {
+  return (
+    <aside className="globo-ficha tarjeta" aria-live="polite">
+      <button type="button" className="globo-cerrar" onClick={onCerrar} aria-label="Cerrar">×</button>
+      {s.tipo === "fuente" && (
+        <>
+          <p className="antetitulo">≈ Fuente simulada · {s.f.tipo_nombre}</p>
+          <h3>{s.f.nombre}</h3>
+          <p className="nota">
+            Emite {s.f.contaminante} a ~{miles(s.f.altura_m)} m.{" "}
+            {s.f.intensidad[escenario] > 0 ? `Intensidad relativa ${miles(s.f.intensidad[escenario], 2)}.`
+              : "En este escenario aún no emite: tiene RCA, pero la SMA no la ha fiscalizado."}
+          </p>
+          <p className="nota">{s.f.fundamento}</p>
+          <ul className="globo-lista">
+            {s.f.proyectos.map((p) => (
+              <li key={p.nombre + p.url}>
+                {p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.nombre}</a> : p.nombre}
+                <small> · {p.escenario === "hoy" ? `fiscalizado ${p.fiscalizaciones} veces` : "RCA aprobada, sin fiscalizar"}</small>
+              </li>
+            ))}
+          </ul>
+          {s.f.total_proyectos > s.f.proyectos.length && <p className="nota">y {s.f.total_proyectos - s.f.proyectos.length} proyectos más en el mismo lugar.</p>}
+          <small className="dato-fuente">{s.f.fuente}</small>
+        </>
+      )}
+      {s.tipo === "estacion" && (
+        <>
+          <p className="antetitulo">✔ Estación SINCA · {s.e.activa ? "activa" : "sin datos recientes"}</p>
+          <h3>{s.e.nombre}</h3>
+          <p className="nota">{s.e.propietario}</p>
+          <ul className="globo-lista">
+            {s.e.parametros.map((p) => (
+              <li key={p.parametro}>
+                <strong>{p.parametro}</strong> {p.promedio !== null ? `${miles(p.promedio, 1)} ${p.unidad}` : "—"} en {p.anio}
+                {p.razon_norma !== null && <small> · {miles(p.razon_norma * 100)}% de la norma anual ({miles(p.norma_anual)})</small>}
+                {!p.vigente && <small> · dejó de medirse en {p.hasta.slice(0, 4)}</small>}
+              </li>
+            ))}
+          </ul>
+          <small className="dato-fuente"><a href={s.e.url} target="_blank" rel="noreferrer">SINCA · MMA</a> · promedios anuales orientativos</small>
+        </>
+      )}
+      {s.tipo === "proyecto" && (
+        <>
+          <p className="antetitulo">{s.p.estado ? ESTADO[s.p.estado].texto : s.p.detalle || s.p.tipo}</p>
+          <h3>{s.p.url ? <a href={s.p.url} target="_blank" rel="noreferrer">{s.p.nombre}</a> : s.p.nombre}</h3>
+          {s.p.titular && <p className="nota">{s.p.titular}</p>}
+          <small className="dato-fuente">{s.p.fuente}{s.p.fecha ? ` · ${s.p.fecha}` : ""}</small>
+        </>
+      )}
+    </aside>
+  );
+}
