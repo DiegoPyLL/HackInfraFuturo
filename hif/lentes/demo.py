@@ -122,6 +122,9 @@ def agua(res: dict) -> dict:
                               for k, v in a["por_naturaleza_l_s"].items()) + "). "
                   + "Quienes más tienen: " + "; ".join(f"{t['titular'].title()} ({l_s(t['caudal_l_s'])})"
                                                       for t in a["titulares_l_s"][:3]) + ".")
+        usos = [(k, v) for k, v in a["por_uso_l_s"].items() if k not in ("sin informar", "Otros Usos")][:3]
+        if usos:
+            texto += " Por uso: " + "; ".join(f"{k.lower()} {l_s(v)}" for k, v in usos) + "."
     else:
         texto += "."
     aprobadas = sorted((d for d in a["desaladoras_seia"] if d["estado"] == "Aprobado"),
