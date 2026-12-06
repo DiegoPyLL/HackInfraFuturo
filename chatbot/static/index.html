@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chile Claro · Pregúntale a tu barrio</title>
+  <meta name="description" content="Pregunta sobre tu barrio, tu terreno o tu comuna. Respuestas solo con fuentes oficiales y citas verificadas.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="preload" href="/static/marca/Geist-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/static/marca/Archivo-ExtraBoldItalic.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <div class="aviso-prototipo" role="note">
+    Prototipo de Hack Infra Futuro 2026 · <strong>No es un sitio oficial del Gobierno de Chile</strong>
+  </div>
+
+  <header class="cabecera">
+    <a class="marca" href="/" aria-label="Chile Claro, inicio">
+      <span class="marca-icono" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 17.5l4.5 4.5L23 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="marca-nombre">Chile Claro</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#fuentes">Fuentes</a>
+      <button class="boton-nuevo" id="nueva" type="button" hidden>Nueva conversación</button>
+    </nav>
+  </header>
+
+  <main id="principal">
+    <!-- Portada: se oculta al enviar la primera pregunta -->
+    <section class="portada" id="portada">
+      <h1 class="saludo">Hola, Chile</h1>
+      <p class="bajada">Lo que necesites saber de tu barrio, empieza aquí.</p>
+
+      <form class="caja" id="form-portada" autocomplete="off">
+        <label class="caja-etiqueta" for="pregunta-portada">Describe lo que necesitas</label>
+        <textarea id="pregunta-portada" class="caja-texto" rows="2" maxlength="2000"
+                  placeholder="Pregunta de ejemplo: ¿Qué pueden construir al lado de mi casa?"></textarea>
+        <div class="caja-pie">
+          <label class="perfil">
+            <span class="sr">Responder para</span>
+            <select id="perfil-portada" aria-label="Responder para">
+              <option value="vecino">Soy vecino/a</option>
+              <option value="municipio">Trabajo en un municipio</option>
+              <option value="profesional">Soy arquitecto/a o inmobiliaria</option>
+            </select>
+          </label>
+          <button class="enviar" type="submit" aria-label="Enviar pregunta">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <div class="ejemplos" aria-label="Preguntas de ejemplo">
+        <button class="ejemplo" type="button" data-pregunta="Vivo cerca del Metro San Alberto Hurtado, en Estación Central. ¿Pueden construir un edificio de 30 pisos al lado?">
+          <span class="ejemplo-icono" aria-hidden="true">🏢</span>
+          <span>Prueba «¿Pueden construir un edificio de 30 pisos al lado de mi casa?»</span>
+        </button>
+        <button class="ejemplo" type="button" data-pregunta="¿Necesito permiso de la municipalidad para ampliar mi casa?">
+          <span class="ejemplo-icono" aria-hidden="true">🔨</span>
+          <span>Prueba «¿Necesito permiso para ampliar mi casa?»</span>
+        </button>
+        <button class="ejemplo" type="button" data-pregunta="¿Qué tiene que aportar al espacio público un proyecto inmobiliario?">
+          <span class="ejemplo-icono" aria-hidden="true">🌳</span>
+          <span>Prueba «¿Qué tiene que aportar un edificio al barrio?»</span>
+        </button>
+        <button class="ejemplo" type="button" data-pregunta="¿Cuándo y cómo puedo opinar sobre un cambio al plan regulador de mi comuna?">
+          <span class="ejemplo-icono" aria-hidden="true">🗳️</span>
+          <span>Prueba «¿Cuándo puedo opinar sobre el plan regulador?»</span>
+        </button>
+      </div>
+
+      <section class="confianza" id="fuentes" aria-labelledby="t-confianza">
+        <h2 id="t-confianza" class="confianza-titulo">Respuestas solo con fuentes oficiales.</h2>
+        <p>Cada cita se compara con el texto vigente antes de mostrarse. Si no está literal en la fuente, no aparece.</p>
+        <ul class="sellos">
+          <li>Ley Chile · BCN</li><li>MINVU</li><li>SII</li><li>INE</li>
+          <li>Contraloría</li><li>Poder Judicial</li><li>Red Movilidad</li>
+        </ul>
+      </section>
+
+      <section class="ventajas" id="como-funciona" aria-label="Cómo funciona">
+        <article>
+          <h3>Decenas de sitios, una sola pregunta.</h3>
+          <p>La ley, el plan regulador, el SII, el INE y Contraloría no se hablan entre sí. Aquí los consultamos juntos por ti.</p>
+        </article>
+        <article>
+          <h3>Citas verificadas, no inventadas.</h3>
+          <p>Un control hecho con código, no con la IA, revisa cada cita contra el texto oficial vigente.</p>
+        </article>
+        <article>
+          <h3>Sabes a quién preguntarle.</h3>
+          <p>Cada dato muestra qué organismo responde por él, y te dejamos la solicitud redactada para que tú decidas si la envías.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- Conversación -->
+    <section class="conversacion" id="conversacion" aria-live="polite" hidden></section>
+  </main>
+
+  <!-- Barra de chat fija, visible durante la conversación -->
+  <form class="dock" id="form-dock" autocomplete="off" hidden>
+    <div class="dock-caja">
+      <textarea id="pregunta-dock" rows="1" maxlength="2000" placeholder="Pregunta lo que quieras…" aria-label="Escribe tu pregunta"></textarea>
+      <select id="perfil-dock" aria-label="Responder para">
+        <option value="vecino">Vecino/a</option>
+        <option value="municipio">Municipio</option>
+        <option value="profesional">Profesional</option>
+      </select>
+      <button class="enviar" type="submit" aria-label="Enviar pregunta">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="dock-nota">Explica y cita la norma; no es asesoría legal ni reemplaza el Certificado de Informaciones Previas. Tu conversación no se guarda.</p>
+  </form>
+
+  <footer class="pie" id="pie">
+    <p><strong>Chile Claro</strong> · Ordenamos la información con que se planifica tu ciudad.</p>
+    <p>Datos de fuentes públicas oficiales. Prototipo hecho en Hack Infra Futuro 2026; no es un sitio del Gobierno de Chile.</p>
+    <p class="pie-firma">Un prototipo de <img src="/static/marca/volutus.svg" alt="Volutus" width="89" height="16"></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/static/mapa.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
