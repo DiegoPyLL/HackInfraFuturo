@@ -1,5 +1,7 @@
 # Idea 2 · «Carga de Barrio»: ¿aguanta tu barrio lo que viene?
 
+> **Integrada en [PropIA · plan maestro](03-propia.md).** Aquí queda la propuesta original.
+
 **Autor:** Rodrigo · **Track:** Sociedad, Ciudades y Territorio
 
 ## La historia

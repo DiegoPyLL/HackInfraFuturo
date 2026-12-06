@@ -6,10 +6,14 @@
 
 ## En corto
 
-**Ficha Territorial** es una webapp. Le das una dirección y te explica en simple tres cosas:
+**Ficha Territorial** es un **chatbot**, al estilo de [America.gov](https://axios.com/2026/09/29/america-gov-trump-ai-website). Le preguntas por una dirección y te explica en simple:
 - qué normas rigen sobre ese terreno;
 - quién vive ahí;
-- cómo está cambiando el barrio.
+- cómo está cambiando el barrio;
+- cómo evoluciona el valor del suelo en la zona (tendencia de plusvalía);
+- qué conectividad a internet tiene la comuna.
+
+El mapa y la ficha aparecen **dentro de la conversación**.
 
 **El problema:** la información con que se planifica la ciudad está repartida entre leyes, planes reguladores y bases de datos públicas, y hoy nadie la puede leer junta.
 
@@ -26,9 +30,12 @@ Se construye sobre lo que ya tenemos: **chile-law** (el MCP) y **La Ley Clara**.
 ## Preguntas prácticas
 
 ### ¿Qué es Ficha Territorial?
-Una webapp con agentes de IA. El usuario busca una dirección o un rol del SII y la app le muestra:
+Un chatbot web con agentes de IA. El usuario escribe una pregunta con una dirección o un rol del SII, y el agente responde en la conversación con:
 - **un mapa** con su terreno;
-- **una ficha** con los datos del terreno en tres capas: territorio, sociedad y ciudad;
+- **una ficha** con los datos del terreno en tres capas:
+  - **territorio:** norma, predio y riesgo;
+  - **sociedad:** quién vive ahí;
+  - **ciudad:** construcción, transporte, valor del suelo y conectividad;
 - **una explicación en simple**, con citas legales verificadas, de lo que eso significa para él.
 
 ### ¿Qué problema viene a solucionar?
@@ -44,6 +51,8 @@ Para saber qué rige sobre un terreno hay que juntar fuentes que no se conectan 
 | Rol, avalúo y destino del predio | SII | Consulta por rol |
 | Población, hogares y edades | INE (Censo 2024) | Bases descargables |
 | Permisos de edificación | INE (con lo que declaran las DOM) | Bases semestrales georreferenciadas |
+| Precio del suelo y de la vivienda | Observatorio del mercado del suelo (MINVU, con datos del SII), Banco Central | Indicadores y series separadas |
+| Conectividad a internet | SUBTEL | Planillas por comuna; consulta por dirección con captcha |
 
 El único documento que reúne esto para un terreno es el **Certificado de Informaciones Previas (CIP)**, del art. 116 de la LGUC. Hay que pedírselo a la Dirección de Obras Municipales (DOM).
 
@@ -64,33 +73,90 @@ Mediante **agentes de IA con herramientas (MCP)** que hacen el trabajo de reunir
 - **Accionan:** redactan la solicitud que corresponda (CIP, transparencia u observación a un plan). La persona la revisa y decide si la envía.
 
 ### ¿Cómo se le muestra al usuario final? ¿Un mapa, una imagen, un texto?
-Combina las tres cosas en una sola pantalla: **mapa interactivo + tarjetas con datos + texto explicativo**.
+Mediante un **chatbot al estilo de America.gov**, la puerta de entrada con IA del gobierno de EE.UU., lanzada el 29-sep-2026. Se usa así:
+- hay un solo cuadro de chat;
+- responde **solo con fuentes oficiales**;
+- **deriva al organismo correcto**.
+
+El mapa, la ficha y los botones aparecen **dentro de la respuesta** del agente.
 
 ```
-┌────────────────────────────┬──────────────────────────┐
-│  🔍 Buscar dirección o rol │  FICHA                   │
-│                            │  ▸ Territorio            │
-│        MAPA                │    Zona PRMS · uso       │
-│   • tu terreno marcado     │    Predio SII · m² · rol │
-│   • zona del plan coloreada│  ▸ Sociedad              │
-│   • permisos cercanos      │    Población · hogares   │
-│   • paraderos              │  ▸ Ciudad                │
-│                            │    Permisos · transporte │
-├────────────────────────────┴──────────────────────────┤
-│ 💬 ¿Qué significa esto para mí?                        │
-│  Explicación en simple con citas [LGUC art. X ✔]       │
-│  [¿A quién le pregunto?] → borrador de solicitud       │
-└───────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│  Ficha Territorial                                       │
+│  Pregunta sobre tu barrio, tu terreno o tu comuna.       │
+│  Respuestas solo con fuentes oficiales y citas verificadas│
+│                                                          │
+│  [¿Qué pueden construir al lado de mi casa?]             │
+│  [¿Está subiendo el valor del suelo en mi barrio?]       │
+│  [¿Qué internet hay en mi comuna?]                       │
+│  [¿Cuándo puedo opinar sobre el plan regulador?]         │
+├──────────────────────────────────────────────────────────┤
+│ 👤 Vivo en Av. X 123, Maipú. ¿Pueden hacer un edificio   │
+│    de 10 pisos al lado?                                  │
+│                                                          │
+│ 🤖 Tu terreno está en la Zona Urbanizable Condicionada   │
+│    del PRMS, de uso habitacional mixto. La altura máxima │
+│    la fija el Plan Regulador Comunal de Maipú…           │
+│    [LGUC art. 43 ✔] [PRMS art. 3.1.1.1 ✔]                │
+│    ┌──────────── mapa ────────────┐ ┌── ficha ─────────┐ │
+│    │ tu terreno · zona · permisos │ │ Territorio ▸     │ │
+│    │ cercanos · paraderos         │ │ Sociedad ▸       │ │
+│    └──────────────────────────────┘ │ Ciudad ▸         │ │
+│                                     │  · plusvalía ▸   │ │
+│                                     │  · internet ▸    │ │
+│                                     └──────────────────┘ │
+│    Fuentes: MINVU (GeoIDE) · SII · INE · SUBTEL · BCN    │
+│    ¿Necesitas certeza? → [Redactar solicitud de CIP a la │
+│    DOM de Maipú]                                         │
+├──────────────────────────────────────────────────────────┤
+│  💬 Escribe tu pregunta…                    [Vecino ▾] ➤ │
+└──────────────────────────────────────────────────────────┘
 ```
 
 | Elemento | Qué muestra |
 |---|---|
-| **Mapa** (la entrada) | El terreno marcado, la zona del plan regulador pintada por colores, los permisos de edificación cercanos y los paraderos |
-| **Ficha** | Tarjetas cortas por capa. Cada dato lleva su **fuente, su fecha y el organismo responsable** |
-| **Texto** | El agente responde en lenguaje simple. Cada cita lleva un ✔ que, al hacer clic, abre el artículo oficial |
-| **Acción** | El botón **«¿A quién le pregunto?»** redacta la solicitud que corresponda (CIP, transparencia u observación) para que el usuario la revise y la envíe |
+| **Chat** (la entrada) | Un solo cuadro de texto, con preguntas de ejemplo para que el vecino no tenga que pensar cómo empezar. El selector de perfil (vecino, municipio o profesional) ajusta el tono y el detalle |
+| **Mapa** (dentro de la respuesta) | Aparece cuando la pregunta trae una dirección: el terreno marcado, la zona del plan regulador por colores, los permisos de edificación cercanos y los paraderos |
+| **Ficha** (dentro de la respuesta) | Tarjetas desplegables por capa. Cada dato lleva su **fuente, su fecha y el organismo responsable** |
+| **Texto** | El agente responde en lenguaje simple. Cada cita lleva un ✔ que, al hacer clic, abre el artículo oficial. Si la pregunta es general («¿qué es un CIP?»), responde solo con texto |
+| **Acción** | La respuesta termina con **«¿A quién le pregunto?»**, que redacta la solicitud que corresponda (CIP, transparencia u observación) para que el usuario la revise y la envíe |
 
-Frase para la presentación: **«Ves tu terreno en el mapa, entiendes qué rige en la ficha y le preguntas lo que quieras al agente.»**
+**Qué tomamos de America.gov y qué mejoramos:**
+
+| America.gov | Ficha Territorial |
+|---|---|
+| ✅ Responde solo con fuentes oficiales | ✅ Igual: BCN, MINVU, SII, INE, SUBTEL |
+| ✅ Deriva a la agencia correcta | ✅ El organismo responsable de cada dato, con la solicitud redactada |
+| ⚠️ La prensa critica que solo da guías «cómo hacer» | ➕ Responde sobre **tu terreno concreto**, con mapa y datos |
+| ⚠️ Recomiendan verificar sus respuestas contra las fuentes | ➕ **Las citas se verifican con código** antes de mostrarse |
+| ✅ No guarda el historial | ✅ Igual; además, la Ley 21.719 ya está vigente |
+| ⚠️ Criticado por compartir la ubicación aproximada con sus proveedores de IA | ➕ La dirección se convierte en zona y datos **en nuestro servidor**; al modelo solo le pasamos la zona y los datos, no la dirección |
+| ✅ No opina en temas partidistas | ✅ Explica la norma, sin opinar ni dar asesoría legal o de inversión |
+
+Fuentes sobre America.gov: [Axios](https://axios.com/2026/09/29/america-gov-trump-ai-website), [GovExec](https://www.govexec.com/technology/2026/09/white-house-launches-ai-powered-americagov-digital-front-door/416323/), [The Register](https://theregister.com/public-sector/2026/09/29/trump-launches-americagov-with-ai-chatbots-at-its-core/5299907), [SAN](https://san.com/cc/we-took-trumps-taxpayer-funded-chatbot-for-a-test-drive-the-rides-a-little-bumpy/).
+
+Frase para la presentación: **«Le preguntas a Ficha Territorial por tu barrio como le preguntarías a un funcionario: te muestra tu terreno en el mapa, te explica qué rige con la ley en la mano y te dice a quién pedirle el resto.»**
+
+### ¿Cómo se ve la proyección de plusvalía?
+El usuario pregunta, por ejemplo, *«¿Está subiendo el valor del suelo en mi barrio?»*, y la tarjeta **Ciudad · Plusvalía** responde con tres cosas:
+1. **Tendencia:** la evolución del precio por m² en la comuna. La fuente es el **observatorio del mercado del suelo urbano**, que el MINVU debe mantener por el **art. 28 undecies letra a) de la LGUC** con datos de las compraventas que informa el SII, sin identificar predios ni propietarios. Se complementa con el Índice de Precios de Vivienda y el Valor de Mercado de la Vivienda del Banco Central.
+2. **Factores que mueven el valor**, cada uno con su fuente:
+   - permisos de edificación recientes cerca (INE);
+   - cambios en trámite al plan regulador o al límite urbano (Portal IPT);
+   - transporte cercano (Red Movilidad);
+   - el avalúo fiscal del predio (SII).
+3. **Proyección simple y transparente:** extrapola la tendencia comunal y muestra un rango, no un número exacto. Va con el aviso **«estimación con datos públicos; no es tasación ni recomendación de inversión»**.
+
+**Cruce con la ley:** si la zona está en un proceso de **ampliación del límite urbano**, el agente explica que la **Ley 21.078** creó un impuesto al aumento de valor por esa ampliación. La base imponible se calcula restando el valor comercial inicial del final (art. 4 del artículo cuarto). Va con cita verificada.
+
+### ¿Cómo se ve la cobertura de internet (SUBTEL)?
+La tarjeta **Ciudad · Conectividad** muestra:
+- **conexiones fijas totales y residenciales de la comuna**, de las series estadísticas de SUBTEL (hojas `7.11` y `7.11.1`, actualizadas a septiembre de 2026);
+- **penetración aproximada**: conexiones residenciales divididas por los hogares del Censo 2024 (cruce SUBTEL–INE);
+- **tecnologías y empresas presentes en la región** (fibra, cable, etc.; hoja `7.7.1`), porque SUBTEL no publica ese desglose por comuna;
+- **qué empresas dan servicio en tu dirección exacta**: SUBTEL tiene una consulta por dirección, el **Registro Nacional de Conectividad** ([rnc.subtel.gob.cl](https://rnc.subtel.gob.cl/)). Como pide captcha, **no se automatiza**: el agente le deja al usuario el enlace y le dice qué datos ingresar.
+
+Sirve para lo mismo que la plusvalía: saber si un barrio está bien servido, que es un factor de calidad de vida y de valor.
 
 ### ¿Para quién es?
 
@@ -130,6 +196,9 @@ Cada dato en pantalla muestra **qué organismo responde por él**. Ningún dato 
 | Ciudad | Permisos de edificación | **INE**, con datos que declaran las DOM | Dinámica de construcción |
 | Ciudad | SIEDU/SIET | **CNDU** con el **INE** | Indicadores urbanos |
 | Ciudad | Transporte | **DTPM / Red Movilidad** | Paraderos y recorridos |
+| Ciudad | Precio del suelo (observatorio del mercado del suelo urbano) | **MINVU**, con datos de compraventas del **SII** (LGUC art. 28 undecies) | Evolución del precio por m² |
+| Ciudad | Índice de precios y valor de mercado de la vivienda | **Banco Central** | Series de precios |
+| Ciudad | Conexiones a internet y Registro Nacional de Conectividad | **SUBTEL** (Subsecretaría de Telecomunicaciones), con datos que informan las empresas | Conectividad por comuna y por dirección |
 | Producto | Ficha y explicación | **Nosotros** | Ordenar, verificar y explicar, sin reemplazar el CIP ni dar asesoría legal |
 
 ✔ Verificado con chile-law el 5-dic-2026 en los arts. 36 y 43 de la LGUC, ambos modificados por la Ley 21.807 (D.O. 16-02-2026).
@@ -156,7 +225,9 @@ Es una oportunidad de producto: la ficha puede mostrar **en qué etapa está el 
 | **Art. 116 LGUC (CIP)** | **No lo reemplaza.** La ficha es orientativa. Para un trámite, el agente prepara la solicitud del CIP |
 | **Planes reguladores (PRM/PRI/PRC)** | Muestra la zona y explica su norma, con un enlace al instrumento oficial |
 | **Ley 21.807 (2026)**, que moderniza la planificación territorial | Exige informes de monitoreo de los planes cada dos años. La vista agregada de una comuna (permisos, población, cambios) sirve de insumo |
-| **Ley 21.078** (transparencia del mercado del suelo) | Va en la misma dirección: hace legible y pública la información del suelo |
+| **Ley 21.078** (transparencia del mercado del suelo e impuesto al aumento de valor por ampliación del límite urbano) | Hace legible y pública la información del suelo. En la tarjeta de plusvalía, explica el impuesto cuando la zona está en una ampliación del límite urbano |
+| **Art. 28 undecies LGUC** (observatorios y portal único) | Base legal de los datos que usamos: precio del suelo (letra a), procesos de los planes (letra b) y estado de los permisos (letra c). Nosotros los ordenamos y explicamos |
+| **Proyección de plusvalía** | Siempre como estimación con datos públicos, con un rango y sus fuentes. **No es tasación ni recomendación de inversión** |
 | **Ley 20.285** (acceso a la información pública) | Cuando un dato no existe, el agente redacta la solicitud de transparencia |
 | **Participación ciudadana en los planes** | Avisa cuándo un plan está en consulta y ayuda a fundamentar las observaciones con citas |
 | **Datos personales** (Ley 19.628, modificada por la **Ley 21.719**, **vigente desde el 1-dic-2026** ✔) | Usa datos agregados (Censo por manzana) y del predio, nunca del propietario. No perfila personas |
@@ -169,7 +240,7 @@ Es una oportunidad de producto: la ficha puede mostrar **en qué etapa está el 
 ### Flujo de una consulta
 Ejemplo: *«Vivo en [dirección]. ¿Pueden construir un edificio de 10 pisos al lado?»*
 
-1. **Interfaz web.** El usuario escribe la dirección o el rol, elige su perfil (vecino, municipio o profesional) y hace su pregunta.
+1. **Chat.** El usuario escribe su pregunta en lenguaje natural, con la dirección o el rol, y elige su perfil (vecino, municipio o profesional). La dirección se convierte en coordenada y comuna **en nuestro servidor**; al modelo no le llega la dirección.
 2. **Agente orquestador.** Interpreta la pregunta y **decide qué herramientas llamar**. No sigue un guion fijo:
    - una pregunta sobre altura lleva a la zona del plan y a la OGUC;
    - una sobre aportes lleva a los arts. 175 a 179 de la LGUC y al transitorio de la Ley 20.958.
@@ -178,7 +249,7 @@ Ejemplo: *«Vivo en [dirección]. ¿Pueden construir un edificio de 10 pisos al 
 5. **Verificador** (código, no el modelo):
    - una cita que no está literal en el texto oficial vigente **no se muestra**;
    - un dato sin fuente ni fecha **no entra a la ficha**.
-6. **Ficha y explicación.** Arma las tres capas y el texto «¿Qué significa esto para mí?», adaptado al perfil.
+6. **Respuesta en el chat.** Escribe la explicación adaptada al perfil e incrusta el mapa y la ficha de tres capas cuando la pregunta trae una dirección.
 7. **Acción («¿A quién le pregunto?»).** Identifica al organismo responsable y **redacta** la solicitud: el CIP a la DOM, una solicitud de transparencia o una observación al plan. **El agente nunca envía nada solo.**
 
 ### Componentes
@@ -192,7 +263,9 @@ Ejemplo: *«Vivo en [dirección]. ¿Pueden construir un edificio de 10 pisos al 
 | `predio` | Rol, avalúo, destino y superficies (SII Mapas vía Croma, 10 créditos por consulta) | 🔨 Por construir |
 | `manzana` | Población, hogares y edades (Censo 2024, prefiltrado a la comuna piloto) | 🔨 Por construir |
 | `entorno` | Permisos de edificación del INE en un radio de 500 m y paraderos (Red Movilidad vía Croma) | 🔨 Por construir |
-| **Página «Ficha Territorial»** | Mapa (folium/pydeck), tarjetas por capa y chat con el agente | 🔨 Por construir |
+| `plusvalia` | Tendencia del precio por m² de la comuna (observatorio MINVU–SII y Banco Central), factores con fuente y un rango simple de proyección | 🔨 Por construir |
+| `conectividad` | Conexiones fijas totales y residenciales por comuna (series SUBTEL, hojas 7.11 y 7.11.1), penetración contra los hogares del Censo, tecnologías y empresas por región, y enlace al RNC | 🔨 Por construir |
+| **Chat «Ficha Territorial»** | Interfaz de chatbot (`st.chat_input` y `st.chat_message`) con el mapa (`st_folium`) y las tarjetas (`st.expander`) dentro de la respuesta | 🔨 Por construir |
 | **«¿A quién le pregunto?»** | Borrador de solicitud según el organismo responsable; reutiliza «Pregúntale al Estado» | 🔨 Adaptar |
 
 ### Abierto a otros agentes
@@ -212,6 +285,11 @@ Las herramientas nuevas se publican en el mismo servidor MCP que chile-law. Cual
 | Ciudad | SIEDU / SIET (CNDU–INE) | Indicadores urbanos por comuna | Web y descarga |
 | Ciudad | INE · permisos de edificación georreferenciados | Construcción reciente, semestral desde 2011 | Geodatos Abiertos INE |
 | Ciudad | Croma · Red Movilidad | Paraderos cerca de un punto | API |
+| Ciudad | Observatorio del mercado del suelo urbano (MINVU, datos del SII; LGUC art. 28 undecies a) | Evolución del precio por m² a nivel nacional, regional y comunal | Portal MINVU. ⚠️ No encontramos una descarga directa en la página del observatorio; confirmar el formato |
+| Ciudad | Banco Central · Índice de Precios de Vivienda y Valor de Mercado de la Vivienda | Precios de vivienda por zona (trimestral desde 2002) y un modelo por comuna (anual) | Base de Datos Estadísticos del Banco Central |
+| Ciudad | SUBTEL · series de conexiones a internet fija (sep. 2026) | Conexiones totales y residenciales **por comuna**; tecnología y empresa **por región** | ✔ XLSX descargable desde subtel.gob.cl, en Estudios y estadísticas → Internet |
+| Ciudad | SUBTEL · series de internet móvil | Conexiones móviles | ✔ XLSX en la misma página (no revisamos su desglose) |
+| Ciudad | SUBTEL · Registro Nacional de Conectividad | Qué empresas dan internet fijo y móvil en una dirección | Consulta web con captcha: **solo un enlace para el usuario, no se automatiza** |
 
 ### GeoIDE PRMS: lo que probamos (5-dic-2026)
 - **Servicio:** `https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer`
@@ -258,13 +336,16 @@ Las herramientas nuevas se publican en el mismo servidor MCP que chile-law. Cual
 **Alcance honesto:** Región Metropolitana (el PRMS está en GeoIDE) y **una comuna piloto**. Los PRC de todo el país quedan como «qué sigue».
 
 ### Imprescindible (MVP)
-- **R1.** Buscar por dirección o rol, obtener la coordenada y la comuna, y mostrar el mapa.
+- **R0.** Interfaz de chatbot al estilo de America.gov: un solo cuadro de chat, preguntas de ejemplo, selector de perfil, y el mapa y la ficha dentro de la respuesta.
+- **R1.** Reconocer la dirección o el rol en el mensaje, obtener la coordenada y la comuna, y mostrar el mapa en la respuesta.
 - **R2.** Territorio: zona del PRMS (GeoIDE) y predio (SII vía Croma).
 - **R3.** Sociedad: indicadores de la manzana a partir del Censo 2024, prefiltrado a la comuna piloto.
 - **R4.** Ciudad: permisos de edificación del INE en un radio de 500 m y paraderos (Croma).
 - **R5.** Explicación con chile-law y La Ley Clara, a partir de la zona y el destino, con citas verificadas.
 - **R6.** Cada dato con fuente, fecha, enlace y organismo responsable.
-- **R7.** Caché y plan B: de 3 a 5 direcciones de la demo precargadas, con respuestas en caché.
+- **R7.** Caché y plan B: de 3 a 5 direcciones de la demo precargadas, con respuestas en caché. Son las mismas preguntas de ejemplo del chat.
+- **R8.** Plusvalía: tendencia comunal del precio por m², factores con fuente y un rango de proyección, con el aviso «no es tasación ni recomendación de inversión».
+- **R9.** Conectividad: conexiones fijas totales y residenciales de la comuna (SUBTEL), penetración contra los hogares del Censo, tecnologías y empresas de la región, y el enlace al RNC para consultar la dirección exacta.
 
 ### Deseable
 - Comparar dos direcciones.
@@ -277,9 +358,16 @@ Las herramientas nuevas se publican en el mismo servidor MCP que chile-law. Cual
 - Calcular la cabida.
 - PRC nacionales.
 - Asesoría legal.
+- Tasaciones, recomendaciones de inversión o predicción exacta del precio.
+- Automatizar la consulta del RNC de SUBTEL (tiene captcha).
 
 ### Stack sugerido
-Agregar una página **«Ficha Territorial»** a la app Streamlit de `laleyclara/`, con folium o pydeck para el mapa. Reutiliza todo lo que existe; un frontend nuevo en 24 horas es un riesgo.
+Agregar una página de chat **«Ficha Territorial»** a la app Streamlit de `laleyclara/`:
+- `st.chat_input` y `st.chat_message` para la conversación;
+- `st_folium` para el mapa dentro del mensaje;
+- `st.expander` para las capas de la ficha.
+
+Reutiliza todo lo que existe; un frontend nuevo en 24 horas es un riesgo.
 
 ---
 
@@ -300,7 +388,10 @@ Agregar una página **«Ficha Territorial»** a la app Streamlit de `laleyclara/
 | Créditos de Croma (SII cuesta 10 por consulta) | Cachear por rol; limitar la demo a la comuna piloto |
 | Geocodificación de direcciones | Permitir también la búsqueda por rol; tener coordenadas precargadas |
 | Que parezca asesoría legal o un CIP | Aviso visible en cada respuesta; enlace a la solicitud del CIP |
-| Datos personales | Solo datos agregados y del predio; nunca del propietario |
+| Datos personales | Solo datos agregados y del predio; nunca del propietario. No guardar el historial del chat; no enviar la dirección al modelo |
+| Que la plusvalía se lea como una promesa | Mostrar un rango con sus fuentes y el aviso «no es tasación ni recomendación de inversión» |
+| Datos del observatorio del suelo sin descarga directa | Confirmar el formato en el portal MINVU; si no hay, usar el Índice de Precios de Vivienda y el Valor de Mercado del Banco Central para la comuna piloto |
+| Conectividad sin desglose por dirección | Usar el nivel comunal de SUBTEL y dejar el enlace al RNC para la dirección exacta |
 
 ## Verificaciones (5-dic-2026)
 
@@ -309,6 +400,9 @@ Agregar una página **«Ficha Territorial»** a la app Streamlit de `laleyclara/
 | Quién aprueba los planes | **PRC:** lo elabora el municipio y lo aprueba el Concejo Municipal, con informe técnico de la Seremi MINVU (art. 43). **PRI/PRM:** lo elabora la Seremi MINVU y lo remite al Gobierno Regional para su aprobación según su ley orgánica (art. 36) | chile-law, `chile_law_read` LGUC arts. 36 y 43 (modificados por la Ley 21.807) |
 | Vigencia de la Ley 21.719 | **Vigente desde el 1-dic-2026.** El art. 1° transitorio dice «entrarán en vigencia el día primero del mes vigésimo cuarto posterior a la publicación» (publicada el 13-dic-2024) | chile-law, `chile_law_search_articles` y `verify_citation` (cita literal ✔) |
 | GeoIDE PRMS | Consulta por punto sin clave; JSON, GeoJSON y PBF. Da la zona general; el detalle está en el PRC | Consulta directa al servicio (chile-law no cubre mapas) |
+| Base legal de los datos de precio del suelo | El art. 28 undecies a) de la LGUC obliga al MINVU a mantener un observatorio con la evolución del precio por m² a nivel nacional, regional y comunal, con datos del SII que no identifiquen predios ni propietarios | chile-law, `chile_law_read` LGUC art. 28 undecies (modificado por las Leyes 21.078 y 21.807) |
+| Impuesto a la plusvalía por ampliación del límite urbano | La Ley 21.078 lo crea; la base imponible se calcula restando el valor comercial inicial del final (art. 4 del artículo cuarto) | chile-law, `chile_law_search_articles` en la Ley 21.078 |
+| Datos de SUBTEL por comuna | La planilla de conexiones fijas (sep. 2026) trae las hojas `7.11 CO_FIJAS_COMUNA` y `7.11.1 CO_FIJAS_RES_COMUNA`; tecnología y empresa solo por región (`7.7.1`). El RNC consulta por dirección, pero con captcha | Descarga directa desde subtel.gob.cl |
 
 ## Referencias
 - Circular DDU 526 (Portal IPT): https://www.minvu.gob.cl/wp-content/uploads/2019/06/DDU-526-.pdf
@@ -316,6 +410,11 @@ Agregar una página **«Ficha Territorial»** a la app Streamlit de `laleyclara/
 - Ley 21.807 (BCN): https://www.bcn.cl/leychile/navegar?idNorma=1221500
 - LGUC (BCN): https://www.bcn.cl/leychile/navegar?idNorma=13560
 - Ley 21.719 (BCN): https://www.bcn.cl/leychile/navegar?idNorma=1209272
+- Ley 21.078 (BCN): https://www.bcn.cl/leychile/navegar?idNorma=1115067
+- Observatorios del mercado de suelo urbano (MINVU): https://www.minvu.gob.cl/observatorios-del-mercado-de-suelo-urbano/
+- Índice de Precios de Vivienda (Banco Central): https://www.bcentral.cl/en/areas/estadisticas/estadisticas-experimentales/ipv
+- SUBTEL, estadísticas de internet: https://www.subtel.gob.cl/estudios-y-estadisticas/internet/
+- SUBTEL, Registro Nacional de Conectividad: https://rnc.subtel.gob.cl/
 - GeoIDE MINVU, PRMS: https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer
 - INE Geodatos Abiertos: https://www.ine.gob.cl/herramientas/portal-de-mapas/geodatos-abiertos
 - INE, permisos de edificación: https://www.ine.cl/estadisticas/economia/edificacion-y-construccion/permisos-de-edificacion
