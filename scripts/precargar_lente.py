@@ -36,6 +36,8 @@ def main() -> int:
                    help="carpeta con UF_Instrumentos.csv, Sancionatorios.csv y Fiscalizaciones.csv")
     p.add_argument("--centro", help="lat,lon para los proyectos sin coordenadas (por defecto, mediana de la SMA)")
     p.add_argument("--destino", type=Path, help="por defecto data/lentes/<slug>/")
+    p.add_argument("--max-km", type=float, default=precarga.MAX_KM_UNIDAD,
+                   help="una unidad SMA más lejos que esto del centro no ubica al proyecto (60; en ciudad, ~10)")
     p.add_argument("--sinca-region", help="id de región en SINCA (II, X, M…; por defecto según la comuna)")
     p.add_argument("--radio-aire", type=float, default=25, help="km para sumar estaciones SINCA cercanas (25)")
     p.add_argument("--sin-aire", action="store_true", help="no consultar SINCA")
@@ -66,7 +68,7 @@ def main() -> int:
     rutas = sma.descargar(args.sma_dir)
     centro = tuple(float(x) for x in args.centro.split(",")) if args.centro else None
 
-    res = precarga.escribir(destino, args.slug, args.comuna, crudos, rutas, centro)
+    res = precarga.escribir(destino, args.slug, args.comuna, crudos, rutas, centro, args.max_km)
     print(json.dumps({k: res[k] for k in ("seia", "sma", "centroide")}, ensure_ascii=False, indent=1))
     print("Promesa vs. historial (unidades SMA con sancionatorios):")
     for u in res["promesa_vs_historial"]:
