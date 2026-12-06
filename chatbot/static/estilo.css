@@ -266,6 +266,19 @@ body.con-mapa .lienzo-mapa { min-height: 55dvh; }
   outline: 1px solid var(--contorno-imagen); outline-offset: -1px;
 }
 .mapa-calle-pie { font-size: 13px; padding-top: 8px; }
+/* Capa Calle (#81): reportes de vecinos. Globo de diálogo (distinto de los pines redondos de proyectos) con color
+   por gravedad; el blanco sobre esos fondos supera 4.5:1. */
+.mapa-reporte {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px 8px 8px 2px; background: #475467;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(11, 22, 38, .35); color: #fff; font: 400 12px/1 var(--fuente-datos);
+}
+.mapa-reporte.gravedad-media { background: #b54708; }
+.mapa-reporte.gravedad-alta { background: #b42318; }
+.mapa-reporte-mini { display: inline-grid; width: 18px; height: 18px; font-size: 10px; border-width: 1px; vertical-align: middle; }
+.mapa-capa-reportes { display: flex; align-items: center; gap: 6px; padding: 8px 16px 0; font-size: 13px; color: var(--tinta-2); cursor: pointer; }
+.mapa-reporte-texto { font-style: italic; color: var(--tinta-2); }
+.mapa-reporte-aviso { font-size: 12px; color: #8a5a00; }
+.mapa-popup-vecinos { font-size: 13px; padding: 6px 8px; border-radius: 6px; background: var(--aviso); }
 .mapa-popup { font: 14px/1.4 var(--fuente); color: var(--tinta); max-width: 240px; }
 .mapa-popup-certeza { font-size: 13px; color: var(--tinta-2); margin: 2px 0 4px; }
 .mapa-popup { max-height: 300px; overflow-y: auto; }
