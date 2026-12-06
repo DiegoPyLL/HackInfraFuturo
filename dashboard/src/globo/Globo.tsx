@@ -708,6 +708,7 @@ export default function Globo(props: Props) {
     let antes = 0;
     let pendiente = 0;
     const ordenar = () => { if (!viewer.isDestroyed() && ordenarEtiquetas(viewer)) viewer.scene.requestRender(); };
+    if (import.meta.env.DEV) (window as unknown as { __ordenarEtiquetas: () => boolean }).__ordenarEtiquetas = () => ordenarEtiquetas(viewer);
     const quitar = viewer.scene.postRender.addEventListener(() => {
       const ahora = performance.now();
       if (ahora - antes >= 150) { antes = ahora; ordenar(); return; }
