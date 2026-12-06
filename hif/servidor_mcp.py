@@ -375,6 +375,19 @@ def investigar_zona(pregunta: str, lugar: str = "", perfil: str = "") -> dict[st
     return _con_presupuesto(investigar)
 
 
+@servidor.tool()
+def reportes_vecinos(lat: float | None = None, lon: float | None = None, radio_m: float = 1000, lente: str = "",
+                     id_proyecto: str = "") -> dict[str, Any]:
+    """Neighbor reports near a point or project: voice, anonymized, NOT verified. / Reportes de vecinos (Capa Calle).
+
+    lente: ciudad | industria | mar. id_proyecto: "seia:891" or "sma:15996". Returns topic, severity and date of each
+    report (newest first, up to 20) plus a summary by topic and severity. Present them as reports, never as facts.
+    """
+    from hif import calle
+    r = calle.reportes_vecinos(lat, lon, radio_m, lente or None, id_proyecto or None)
+    return {**r, "reportes": r["reportes"][:20]}
+
+
 # ---------- arranque ----------
 
 def app_http():
