@@ -868,5 +868,63 @@
   "radio_km": 25,
   "por_estado": {},
   "depositos": []
+ },
+ "agua": {
+  "derechos": 405,
+  "caudal_total_l_s": 5155.41,
+  "por_tipo_l_s": {
+   "Consuntivo": 3731.41,
+   "No Consuntivo": 1424.0
+  },
+  "por_naturaleza_l_s": {
+   "Superficial y Corriente": 2720.41,
+   "Subterranea": 2372.47,
+   "Superficial y Detenida": 62.53
+  },
+  "por_uso_l_s": {
+   "Bebida/Uso Domestico/Saneamiento": 1363.13,
+   "Piscicultura": 1186.08,
+   "sin informar": 1116.89,
+   "Otros Usos": 1079.15,
+   "Riego": 235.67,
+   "Uso Industrial": 174.49
+  },
+  "titulares_l_s": [
+   {
+    "titular": "INVERMAR S.A.",
+    "caudal_l_s": 587.92
+   },
+   {
+    "titular": "SEALAND AQUACULTURE S.A.",
+    "caudal_l_s": 578.5
+   },
+   {
+    "titular": "EXTRACTOS NATURALES GELYMAR S.A.",
+    "caudal_l_s": 470.0
+   },
+   {
+    "titular": "FISCO DE CHILE",
+    "caudal_l_s": 460.0
+   },
+   {
+    "titular": "CULTIVOS ACUICOLAS EL VOLCAN LTDA.",
+    "caudal_l_s": 320.0
+   },
+   {
+    "titular": "BIOMAR CHILE S.A.",
+    "caudal_l_s": 296.42
+   },
+   {
+    "titular": "ESSAL S.A.",
+    "caudal_l_s": 220.0
+   },
+   {
+    "titular": "FRANCISCO MANUEL SABUGO HENRIQUEZ",
+    "caudal_l_s": 171.5
+   }
+  ],
+  "sin_caudal_convertible": 0,
+  "desaladoras_seia": [],
+  "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
  }
 }
