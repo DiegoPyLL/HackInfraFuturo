@@ -2,6 +2,17 @@
 
 Actualizado: 6-dic-2026, ~00:15. Rama `feat/arcade-bots`, worktree `../HackInfraFuturo-arcade`.
 
+## Actualización 6-dic ~06:05: TAS
+
+- **Nueva marca: 5.233 ms (314 ticks)**, enviada como `volutus-cl` (antes 5.983 → 5.666 → 5.233).
+- Herramienta: los `tas-*.mjs` (búsqueda por haz con vuelos pasivos, paleta exacta, modo objetivo,
+  búsqueda local `from=` y loop sin IA). Cómo usarla: [TAS-BREAKOUT.md](TAS-BREAKOUT.md).
+- **Cada cuenta tiene su propia semilla** y cambia a las 21:00 (lo dice la página del leaderboard).
+  Esta semilla (3462220754) da cápsulas life, life, así que se juega con una sola pelota.
+  Revisando todo saque + 1 toque (ángulos cada 0,02°), al tick 184 (3,066 s, el 1.º) caben a lo más
+  23/30 golpes: empatar al top no se ve posible con esta semilla; la chance es la semilla de las 21:00.
+- La historia de abajo es del traspaso anterior (00:15).
+
 ## Dónde estamos
 
 - **Ranking:** Volutus tiene **5.983 ms** (359 ticks) en Breakout. El top 10 va de 3.066 a 4.500 ms; para entrar hay que bajar de 4.500 ms (270 ticks).

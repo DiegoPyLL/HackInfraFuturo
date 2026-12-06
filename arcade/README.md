@@ -1,5 +1,8 @@
 # Hack Infra Futuro — Arcade bots
 
+> **Breakout, para el equipo:** cómo correr el TAS en tu cuenta (semilla propia, cambia a
+> las 21:00) está en [TAS-BREAKOUT.md](TAS-BREAKOUT.md). Mejor marca: 5,233 s.
+
 Bots for the Hack Infra Futuro arcade (Runner and Breakout). Each game ships a
 deterministic engine in `kit/extracted/`; a bot drives that engine, builds the
 byte **replay** the server expects, verifies it with the kit's own replay
