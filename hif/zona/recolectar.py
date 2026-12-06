@@ -1,7 +1,8 @@
 """Etapa 2a: recolección automática, sin IA. Cada recolector consulta un servicio público en vivo y devuelve `Dato`s.
 
 Todos los servicios son abiertos (sin llave): OpenStreetMap (Nominatim), GeoIDE del MINVU, el servicio de permisos
-de edificación del INE y el catastro de relaves de Sernageomin. Una fuente que falla no bota a las demás: el
+de edificación del INE y el catastro de relaves de Sernageomin. Los recolectores del peritaje ciudadano (tsunami,
+volcanes, agua, contaminación, servicios cercanos y datos de la comuna) están en `hif.zona.peritaje`. Una fuente que falla no bota a las demás: el
 orquestador (`hif.zona.investigar`) la registra como error y sigue.
 """
 
@@ -390,13 +391,22 @@ def patrimonio(lugar: Lugar) -> list[Dato]:
 
 # ---------- 5. alertas: riesgo y relaves (datos oficiales del radar) ----------
 
+# Las cuatro clases de área de riesgo de la OGUC (art. 2.1.17), más incendios. El orden importa: un área «de
+# inundación por quebradas» es inundación (lo dice el plan), una «quebrada» sola es remoción (aluvión). Lo que no
+# calza queda sin tema: sale en la ficha, pero no enciende un tema del radar que el plan no dice.
+_TEMAS_RIESGO = (
+    ("incendios", r"incend"),
+    ("tsunami", r"tsunami|maremoto"),
+    ("volcanico", r"volcan|lava|lahar|piroclast|falla geol"),
+    ("inundacion", r"inund|anegamiento|\bcauces?\b|\bnapas?\b|\brios?\b|\besteros?\b|\blecho"),
+    ("remocion", r"remocion|aluvi|desliz|rodado|avalancha|erosion|ladera|quebrada|derrumbe"),
+    ("industrial", r"antropic|peligros|industri|intervencion humana|relleno|vertedero"),
+)
+
+
 def _tema_riesgo(texto: str) -> str:
     t = _sin_tildes(texto).lower()
-    if "incend" in t:
-        return "incendios"
-    if any(p in t for p in ("inund", "cauce", "quebrada", "remocion", "aluvi", "desliz", "anegamiento")):
-        return "inundacion"
-    return "industrial" if any(p in t for p in ("antropic", "peligros", "industri")) else "inundacion"
+    return next((tema for tema, patron in _TEMAS_RIESGO if re.search(patron, t)), "")
 
 
 def riesgo(lugar: Lugar) -> list[Dato]:
@@ -416,7 +426,7 @@ def riesgo(lugar: Lugar) -> list[Dato]:
     base = dict(capa="alertas", fuente="GeoIDE MINVU · Áreas de riesgo de los planes reguladores", url=url,
                 responsable="MINVU · municipios y SEREMI MINVU (planes reguladores)")
     if not cerca:
-        return [Dato("riesgo.cercano", etiqueta="Áreas de riesgo", tema="inundacion", **base,
+        return [Dato("riesgo.cercano", etiqueta="Áreas de riesgo", **base,
                      valor=f"Los planes reguladores publicados en GeoIDE no definen áreas de riesgo a menos de "
                            f"{_distancia_txt(RADIO_RIESGO_M)} del lugar.",
                      advertencia="Que no haya un área de riesgo en el plan no significa que no haya riesgo.")]
@@ -476,6 +486,15 @@ class Recolector:
     funcion: Callable[[Lugar], list[Dato]]
 
 
+def _de_peritaje(nombre: str) -> Callable[[Lugar], list[Dato]]:
+    """Recolectores de `hif.zona.peritaje`: se buscan al llamarlos (peritaje importa este módulo)."""
+    def llamar(lugar: Lugar) -> list[Dato]:
+        from hif.zona import peritaje
+        return getattr(peritaje, nombre)(lugar)
+    llamar.__name__ = nombre
+    return llamar
+
+
 RECOLECTORES = (
     Recolector("plan_comunal", "Plan regulador comunal (GeoIDE MINVU)", plan_comunal),
     Recolector("plan_intercomunal", "Plan intercomunal (GeoIDE MINVU)", plan_intercomunal),
@@ -483,6 +502,16 @@ RECOLECTORES = (
     Recolector("patrimonio", "Patrimonio (GeoIDE MINVU)", patrimonio),
     Recolector("riesgo", "Áreas de riesgo (GeoIDE MINVU)", riesgo),
     Recolector("relaves", "Relaves mineros (Sernageomin)", relaves),
+    Recolector("tsunami", "Tsunami (SENAPRED · SHOA)", _de_peritaje("tsunami")),
+    Recolector("volcan", "Peligro volcánico (SENAPRED · Sernageomin)", _de_peritaje("volcan")),
+    Recolector("quebradas", "Quebradas y cauces cercanos (OpenStreetMap)", _de_peritaje("quebradas")),
+    Recolector("agua", "Agua: escasez, acuíferos y sanitaria (DGA · SISS · DOH)", _de_peritaje("agua")),
+    Recolector("contaminacion", "Zona saturada y ruido (MMA · SMA)", _de_peritaje("contaminacion")),
+    Recolector("emisiones", "Emisiones industriales (RETC · MMA)", _de_peritaje("emisiones")),
+    Recolector("servicios", "Colegios, salud y Carabineros (MINEDUC · MINSAL · Carabineros)",
+               _de_peritaje("servicios")),
+    Recolector("comuna", "La comuna: Censo 2024, CEAD, SINIM, ICVU, norma lumínica e índice comparativo",
+               _de_peritaje("comuna")),
 )
 
 
