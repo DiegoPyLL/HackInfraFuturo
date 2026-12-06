@@ -47,12 +47,13 @@ Las dependencias (`pystac-client` y `rasterio`) van en `[project.optional-depend
 |---|---|---|---|---|---|---|
 | Industria (#35) | **Terminal de Graneles en Complejo Portuario Mejillones**, SEIA 2131976603, RCA 0369/2017 | `proyectos.geojson` (SEIA + SMA); unidad SMA 534 con 14 fiscalizaciones entre 2016 y 2026 | **≈** recuadro de 500 × 500 m sobre el punto de la unidad SMA 534, que es todo el complejo y no el terminal | 2018-09-29 (0%) → 2025-12-21 (0%) | brillo RGB | baja en el 35% del recuadro, unas 8,7 ha |
 | Mar (#36) | **8 concesiones de salmón cerca del humedal urbano Caicaén** (las de la acción de la demo, `acciones.json`) | `concesiones_acuicultura.geojson` (SUBPESCA) | **✔** polígonos oficiales de las concesiones | 2019-03-30 (0%) → 2026-01-02 (0%) | brillo del infrarrojo (nir) | sube en el 6%, unas 2,3 ha (cambio localizado): en 2026 se ven módulos de balsas que en 2019 no estaban |
-| Ciudad (#34) | **Pendiente** | — | — | — | — | No hay datos de la lente Ciudad en el repo: sin un proyecto aprobado y construido con fuente, no hay candidato honesto |
+| Ciudad (#34) | **Edificio Conde del Maule 4181**, SEIA 2140899836, RCA 347/2019 | `proyectos.geojson` (SEIA + SMA); unidad SMA 19716, fiscalizada en 2022 por la norma de ruido | **≈** recuadro de 200 × 200 m sobre el punto de la unidad SMA 19716 | 2018-09-16 (0%) → 2025-10-26 (0%) | brillo RGB | sube en el 35% del recuadro, unas 1,4 ha: techos claros nuevos y bloques de sombra |
 
 **Por qué estos sitios y qué tan firmes son:**
 - **Mejillones.** Se eligió un proyecto aprobado con evidencia de operación (fiscalizaciones). Los parques solares aprobados (Lince, Angamos) se verían mucho mejor, pero no tienen fiscalizaciones, así que en el repo no hay prueba de que estén construidos. El recuadro es aproximado e incluye otras instalaciones del complejo y agua de la bahía: la lectura vale como **indicio de que el sitio cambió**, no como medida del terminal.
 - **Calbuco.** Todas las concesiones son anteriores a Sentinel-2. El antes y el después no muestra una obra nueva: muestra si hay balsas en el agua en cada fecha (ciclos de cultivo y descansos sanitarios). Se diría: «en enero de 2026 había balsas donde en marzo de 2019 no se veían».
-- **Las dos fechas.** La colección armonizada (`c1`) parte a mediados de 2018 en ambos sitios, y en 2022 tiene un hueco. Se usó `c1` en las dos fechas para que la radiometría sea comparable, aunque el «antes» de Mejillones puede mostrar la obra ya iniciada.
+- **Estación Central.** Tiene RCA de 2019 y una fiscalización de ruido en 2022, típica de una obra en curso, así que el «antes» de 2018 debería ser previo a la obra. Es el único edificio aprobado con coordenadas propias y evidencia de fiscalización. **Hallazgo para #34:** los otros edificios aprobados marcados ✔ comparten una coordenada genérica de la SMA (-33.4590774, -70.6990045; 12 unidades distintas), así que en el mapa de la lente aparecen todos en el mismo punto. Deberían ir como ≈.
+- **Las dos fechas.** La colección armonizada (`c1`) parte a mediados de 2018 en los tres sitios, y en 2022 tiene un hueco. Se usó `c1` en las dos fechas para que la radiometría sea comparable, aunque el «antes» de Mejillones puede mostrar la obra ya iniciada.
 
 ## Dónde está conectada
 
@@ -67,6 +68,5 @@ Cada imagen trae `imagen` (ruta en el repo) y `url` (la ruta que sirve la API). 
 
 ## Qué falta
 
-- **Estación Central:** #34 ya precargó `data/lentes/estacion-central/`. Falta elegir un edificio aprobado y terminado entre 2019 y 2025, completar `sitio.json` (polígono o recuadro ≈, ventanas) y correr el script.
 - **Chatbot:** dibujar `cielo.antes.url` y `cielo.despues.url` lado a lado, o sobre el mapa con `limites_imagen`, con la etiqueta «Inferencia satelital, indicativa», separada de los datos oficiales (✔) y de los reportes de vecinos.
 - **Proyecto arbitrario (opcional):** `cielo_stac.preparar` ya acepta cualquier polígono. Para «cualquier proyecto de Chile» falta un sitio generado al vuelo con un recuadro ≈ alrededor del punto SEIA/SMA, con la misma advertencia que Mejillones. Cada consulta en vivo tarda de 15 a 25 s.
