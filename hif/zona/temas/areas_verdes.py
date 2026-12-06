@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from hif.zona import herramientas
+from hif.zona import temas
 from hif.zona.temas import Zona
 
 ARCHIVO = "areas_verdes.geojson"
@@ -20,7 +21,6 @@ CLASES = {"park": "Parque o plaza", "playground": "Juegos infantiles"}
 FUENTE = "OpenStreetMap · plazas y parques (extracto de Chile de Geofabrik)"
 URL = "https://download.geofabrik.de/south-america/chile/"
 RESPONSABLE = "OpenStreetMap contribuidores (licencia ODbL)"
-MARGEN_M = 300  # con radio: entra la plaza cuyo centro queda a menos de radio + 300 m
 
 
 def _url_osm(lat: float, lon: float) -> str:
@@ -28,20 +28,17 @@ def _url_osm(lat: float, lon: float) -> str:
 
 
 def capas(z: Zona) -> list[dict[str, Any]]:
-    datos = herramientas._leer(z.slug, ARCHIVO) if z.slug else None
-    if not datos or not datos.get("features"):
+    todas = temas.features_grupo(z, ARCHIVO)  # la comuna y, en el Gran Santiago, toda la ciudad
+    if not todas:
         return []
-    from hif.zona.recolectar import distancia_m
+    datos = herramientas._leer(z.slug, ARCHIVO) or todas[0][1]
     meta = datos.get("metadata") or {}
     base = {"fuente": meta.get("fuente") or FUENTE, "url": meta.get("url") or URL, "responsable": RESPONSABLE}
     fecha = meta.get("fecha_corte") or meta.get("fecha_consulta") or z.fecha
     feats = []
-    for f in datos["features"]:
+    for _, _, f in todas:
         p = f.get("properties") or {}
         lat, lon = p.get("lat"), p.get("lon")
-        if z.radio_m and z.lat is not None and z.lon is not None and lat is not None and lon is not None \
-                and distancia_m(z.lat, z.lon, lat, lon) > z.radio_m + MARGEN_M:
-            continue
         clase = CLASES.get(p.get("clase"), "Área verde")
         m2 = p.get("superficie_m2")
         feats.append(herramientas._feature(

@@ -14,6 +14,7 @@ from typing import Any
 from hif.zona import herramientas as h
 from hif.zona import lentes
 from hif.zona.recolectar import distancia_m
+from hif.zona import temas
 from hif.zona.temas import Zona
 
 ARCHIVO = "calidad_agua.geojson"
@@ -68,7 +69,7 @@ def capas(z: Zona) -> list[dict[str, Any]]:
     if datos is None:
         return []
     feats = []
-    for f in datos.get("features") or []:
+    for _, _, f in temas.features_grupo(z, ARCHIVO):  # la comuna y, en el Gran Santiago, toda la ciudad
         p = f["properties"]
         feats.append(h._feature(f["geometry"], id=p["id"], nombre=p["nombre"], tipo="calidad_agua", estado=None,
                                 detalle=_detalle(p), fuente=p["fuente"], url=p["url"], certeza=p["certeza"],
@@ -80,6 +81,8 @@ def capas(z: Zona) -> list[dict[str, Any]]:
             "transparencia).")
     if not feats:
         nota = f"La DGA no tiene estaciones de calidad de aguas en {z.comuna} ni a su alrededor."
+    elif temas.grupo(z):
+        nota += " Se muestran las estaciones de todo el Gran Santiago."
     return [h._capa("calidad_agua", "Calidad del agua: estaciones de medición (DGA · POAL)", "calidad_agua", DGA,
                     dga.get("fecha_consulta", ""), feats, visible=False, nota=nota, color=SIN_RESULTADO)]
 
