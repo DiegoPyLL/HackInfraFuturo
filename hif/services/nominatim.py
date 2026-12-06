@@ -5,7 +5,7 @@
 
 Política de uso (https://operations.osmfoundation.org/policies/nominatim/): máximo 1 consulta por
 segundo, User-Agent que identifique la aplicación, guardar los resultados en caché y atribuir
-«© OpenStreetMap». El límite se aplica aquí; la caché está en chatbot/mapa.py.
+«© OpenStreetMap». El límite se aplica aquí; la caché, si hace falta, va en quien llama.
 """
 
 from __future__ import annotations

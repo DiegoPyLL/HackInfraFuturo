@@ -6,8 +6,9 @@
 Por qué: en el evento puede fallar el wifi, y el fondo del mapa (las teselas de OpenStreetMap) viene de internet.
 La política de uso de tile.openstreetmap.org prohíbe descargar teselas en masa para usarlas sin conexión, así que
 no se copian. En cambio, se piden a la API Overpass los datos de OpenStreetMap del área de cada lente (una consulta
-por lente) y se guardan como GeoJSON en data/lentes/<slug>/base.geojson. El mapa (chatbot/static/mapa.js) los dibuja
-debajo de las teselas: con red no se notan; sin red, son el fondo.
+por lente) y se guardan como GeoJSON en data/lentes/<slug>/base.geojson. Hoy lo leen los temas de agua: la caja de
+búsqueda (hif/lentes/calidad_agua.py, scripts/precargar_territorio_sanitario.py) y si la comuna tiene costa
+(hif/zona/temas/calidad_agua.py).
 
 - Área: los proyectos de la lente a menos de 40 km de su centro (lo que encuadra el mapa) más un margen.
 - Tierra: la costa (`natural=coastline`) parte el área en caras. En OpenStreetMap la costa deja la tierra a su
@@ -35,10 +36,17 @@ sys.stdout.reconfigure(encoding="utf-8")
 OVERPASS = "https://overpass-api.de/api/interpreter"
 UA = {"User-Agent": "HackInfraFuturo-lo-que-viene/1.0 (mapa base sin red de una demo; una consulta por lente)"}
 ATRIBUCION = "© OpenStreetMap contribuidores (ODbL)"
-RADIO_KM = 40          # el mismo radio con que mapa.js encuadra la vista inicial (#69)
+RADIO_KM = 40          # el radio con que el mapa encuadraba la vista inicial de cada lente (#69)
 MARGEN_GRADOS = 0.04   # ~4 km alrededor de los proyectos
 SIMPLIFICAR = 0.00025  # ~25 m: suficiente para zoom 10 a 15 y deja archivos chicos
 URBANA_KM = 20         # un área más chica que esto se trata como ciudad: suma calles terciarias y barrios
+# Centro de cada lente precargada (data/lentes/<slug>/).
+LENTES = {
+    "estacion-central": {"lat": -33.4535, "lon": -70.6905},
+    "mejillones": {"lat": -23.0910, "lon": -70.4114},
+    "calbuco": {"lat": -41.7730, "lon": -73.1300},
+    "colina": {"lat": -33.2900, "lon": -70.7000},
+}
 
 
 def km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -181,10 +189,8 @@ def armar(slug: str, centro: tuple[float, float], servidor: str = OVERPASS) -> P
 
 
 def main() -> None:
-    from chatbot.mapa import LENTES
-
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lentes", nargs="*", help="slugs (por defecto, todas las de chatbot/mapa.py)")
+    ap.add_argument("lentes", nargs="*", help="slugs (por defecto, todas las de LENTES)")
     ap.add_argument("--overpass", default=OVERPASS,
                     help="servidor Overpass (si el principal no responde, por ejemplo https://maps.mail.ru/osm/tools/overpass/api/interpreter)")
     args = ap.parse_args()

@@ -160,17 +160,6 @@ def test_lentes_tienen_conectividad_con_fuente_y_fecha(slug):
     assert f["fecha_corte"] and f["leido"] and f["certeza"] and f["url"]
 
 
-def test_ficha_de_la_demo_trae_capa_conectividad():
-    from chatbot import demo
-    _, res, leido = demo._datos_lente("mejillones")
-    capas = {c["titulo"]: c["items"] for c in demo._ficha_lente("Mejillones", res, leido)["capas"]}
-    items = capas["Conectividad"]
-    assert items[0]["dato"] == "Internet fija en el hogar" and items[0]["fecha"]
-    chips = [i for i in items if i.get("chip")]
-    assert chips and all(i["certeza"] == "≈" and i["responsable"] == "SUBTEL" and i["fecha"] for i in chips)
-    assert items[-1]["url"] == conectividad.RNC  # solo se enlaza: el RNC tiene captcha
-
-
 def test_ficha_del_agente_suma_la_capa_conectividad_al_final():
     from hif.zona import contrato
     ficha = {"datos": [

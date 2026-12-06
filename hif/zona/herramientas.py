@@ -1,4 +1,4 @@
-"""Las herramientas del agente (#33). Son las mismas para el motor, el chatbot y otros agentes (por MCP):
+"""Las herramientas del agente (#33). Son las mismas para el motor, la API y otros agentes (por MCP):
 
 - `buscar_proyectos(lente, lat, lon, radio_m)`: proyectos, concesiones y permisos cerca, cada uno con su estado
   (aprobado, en trámite, en construcción, sancionado), y las capas GeoJSON del mapa.
