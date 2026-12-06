@@ -17,6 +17,12 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/reportes?lente=mar&zona=Calbuco      (reportes de vecinos, no verificados: capa Calle)
     GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
 
+El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rutas le dan lo que necesita:
+
+    GET  /api/voz/sesion   → {signed_url}  (503 si falta ELEVENLABS_API_KEY o ELEVENLABS_AGENT_ID)
+    POST /api/voz/leer     {frases: [{tono, texto}]} → audio/mpeg (voz a7NxsR5B1mpwgpVa10g3, eleven_v4)
+    POST /api/hallazgo     {tipo, descripcion, lugar?, guardar?} → tarjeta con a quién acudir y el borrador
+
 Solo escucha en 127.0.0.1: es para uso local.
 """
 
@@ -30,11 +36,11 @@ from typing import Any
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import afectacion, contrato, herramientas, investigar, lentes, llm, paginas, plan
+from hif.zona import afectacion, contrato, hallazgos, herramientas, investigar, lentes, llm, paginas, plan, voz
 
 log = logging.getLogger("hif.zona.api")
 LARGO_MAXIMO = 500
@@ -67,7 +73,9 @@ def configuracion_mapa() -> dict[str, Any]:
 
 async def salud(_: Request) -> JSONResponse:
     return JSONResponse({"ok": True, "ia": llm.disponible(), "firecrawl": paginas.disponible(),
-                         "globo": configuracion_mapa()["proveedor"],
+                         "globo": configuracion_mapa()["proveedor"], "voz": voz.disponible(),
+                         "narrar": voz.puede_narrar(),
+                         "agente": {"nombre": voz.NOMBRE_AGENTE, "saludo": voz.PRIMER_MENSAJE},
                          "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
                          "tipos": plan.NOMBRES, "perfiles": plan.PERFILES, "lentes": lentes.LENTES,
                          "precargas": lentes.precargas(), "estados": herramientas.ESTADOS, "ejemplos": EJEMPLOS})
@@ -164,6 +172,65 @@ async def fiscalizacion_ruta(request: Request) -> JSONResponse:
     return JSONResponse(herramientas.fiscalizacion(proyecto, request.query_params.get("zona", "")))
 
 
+async def voz_sesion(_: Request) -> JSONResponse:
+    if not voz.disponible():
+        return JSONResponse({"error": "El agente de voz no está configurado (ELEVENLABS_API_KEY y ELEVENLABS_AGENT_ID "
+                                      "en .env.local; el agente se crea con scripts/crear_agente_voz.py)."},
+                            status_code=503)
+    try:
+        url = await run_in_threadpool(voz.sesion)
+    except Exception as exc:  # noqa: BLE001
+        log.exception("no se pudo abrir la sesión del agente")
+        return JSONResponse({"error": f"ElevenLabs no abrió la conversación: {exc}"}, status_code=502)
+    return JSONResponse({"signed_url": url}, headers={"Cache-Control": "no-store"})
+
+
+async def voz_leer(request: Request) -> Response:
+    if not voz.puede_narrar():
+        return JSONResponse({"error": "Falta ELEVENLABS_API_KEY para leer en voz alta."}, status_code=503)
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    frases = cuerpo.get("frases") if isinstance(cuerpo, dict) else None
+    if not isinstance(frases, list) or not voz.texto_narrado([f for f in frases if isinstance(f, dict)]):
+        return JSONResponse({"error": "No hay nada que leer."}, status_code=400)
+    try:
+        audio = await run_in_threadpool(voz.narrar, [f for f in frases if isinstance(f, dict)])
+    except Exception as exc:  # noqa: BLE001  (por ejemplo, el modelo eleven_v4 no está en la cuenta)
+        log.exception("no se pudo narrar")
+        return JSONResponse({"error": f"ElevenLabs no pudo leer el reporte: {exc}"}, status_code=502)
+    return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+
+
+async def hallazgo_ruta(request: Request) -> JSONResponse:
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    descripcion = str(cuerpo.get("descripcion") or "").strip()
+    if not descripcion:
+        return JSONResponse({"error": "Falta la descripción del hallazgo."}, status_code=400)
+    lugar = str(cuerpo.get("lugar") or "").strip()[:200]
+    h = hallazgos.hallazgo(str(cuerpo.get("tipo") or ""), descripcion, comuna=lugar)
+    if cuerpo.get("guardar") is True:  # solo si la persona lo pidió: reporte de vecino anónimo (capa Calle)
+        from hif import calle
+        lat, lon = cuerpo.get("lat"), cuerpo.get("lon")
+        try:
+            r = await run_in_threadpool(lambda: calle.procesar_reporte(
+                texto=f"{h['etiqueta']}: {h['descripcion']}",
+                lat=float(lat) if isinstance(lat, (int, float)) else None,
+                lon=float(lon) if isinstance(lon, (int, float)) else None,
+                direccion=lugar))
+            h["guardado"] = r.get("id")
+        except calle.ReporteInvalido as exc:
+            h["error_guardar"] = str(exc)
+        except Exception:  # noqa: BLE001
+            log.exception("no se pudo guardar el hallazgo")
+            h["error_guardar"] = "No pudimos guardarlo ahora. Intenta de nuevo en un momento."
+    return JSONResponse(h)
+
+
 async def reportes_ruta(request: Request) -> JSONResponse:
     """Reportes de vecinos (capa Calle, #38): resumen, lista y la capa GeoJSON del mapa. No verificados."""
     from hif import calle
@@ -207,6 +274,9 @@ app = Starlette(routes=[
     Route("/api/herramientas/afectacion", afectacion_ruta),
     Route("/api/herramientas/reportes", reportes_ruta),
     Route("/api/mapa/config", mapa_config),
+    Route("/api/voz/sesion", voz_sesion),
+    Route("/api/voz/leer", voz_leer, methods=["POST"]),
+    Route("/api/hallazgo", hallazgo_ruta, methods=["POST"]),
 ])
 
 
@@ -214,9 +284,15 @@ def main() -> None:
     import uvicorn
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--recargar", action="store_true",
+                   help="reinicia la API cuando cambia el código de hif/ y vuelve a leer el .env (lo usa pnpm dev)")
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO)
-    uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="info")
+    if a.recargar:  # sin esto, una API levantada antes de un cambio sigue con el código viejo hasta reiniciarla
+        uvicorn.run("hif.zona.api:app", host="127.0.0.1", port=a.port, log_level="info", reload=True,
+                    reload_dirs=[str(config.ROOT / "hif")])
+    else:
+        uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="info")
 
 
 if __name__ == "__main__":

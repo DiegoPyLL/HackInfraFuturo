@@ -1,8 +1,9 @@
 """Almacén central de llaves API.
 
 Es el único módulo que lee credenciales. Las toma del archivo `.env` en la raíz
-del repo (lo crea `scripts/set_keys.py`) o de variables ya exportadas en la
-shell, que tienen prioridad. `SPECS` declara qué variables usa cada servicio.
+del repo (lo crea `scripts/set_keys.py`), de `.env.local` (llaves personales que
+no se comparten; gana sobre `.env`) o de variables ya exportadas en la shell, que
+tienen prioridad sobre ambos. `SPECS` declara qué variables usa cada servicio.
 De ahí salen el chequeo, el script de llaves y `.env.example`.
 """
 
@@ -17,7 +18,10 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
+ENV_LOCAL = ROOT / ".env.local"
 
+# Primero .env.local: con override=False, lo que ya quedó cargado no lo pisa .env (ni lo exportado en la shell).
+load_dotenv(ENV_LOCAL, override=False)
 load_dotenv(ENV_FILE, override=False)
 
 
@@ -107,6 +111,12 @@ SPECS: dict[str, ServiceSpec] = {
         signup="https://elevenlabs.io/app/settings/api-keys",
         vars=(
             Var("ELEVENLABS_API_KEY", "Llave (header xi-api-key)"),
+            Var(
+                "ELEVENLABS_AGENT_ID",
+                "Agente de voz del globo (lo crea scripts/crear_agente_voz.py; vacío: el globo busca sin agente)",
+                secret=False,
+                required=False,
+            ),
             Var(
                 "ELEVENLABS_VOICE_ID",
                 "Voz para La Ley Clara (vacía: la primera voz en español de la cuenta)",
