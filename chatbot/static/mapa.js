@@ -100,6 +100,21 @@
     return lentesCargadas.get(slug);
   }
 
+  // Mapa base sin red (#72): data/lentes/<slug>/base.geojson, de scripts/precargar_base_offline.py. 404 = no hay.
+  const basesCargadas = new Map();
+  function cargarBase(slug) {
+    if (!basesCargadas.has(slug)) {
+      basesCargadas.set(slug, fetch(`/api/mapa/base/${encodeURIComponent(slug)}`)
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    }
+    return basesCargadas.get(slug);
+  }
+  const BASE = {
+    tierra: "#eef0ea", mar: "#cfe2ee", ruta: "#c4bfb3",
+    ancho: { motorway: 3, trunk: 3, primary: 2.5, secondary: 1.8, tertiary: 1.1 },
+    tamano: { city: "grande", town: "grande" }, // el resto (village, suburb, neighbourhood) va chico
+  };
+
   let googleListo;
   function cargarGoogle(clave) {
     googleListo ??= new Promise((ok, falla) => {
@@ -184,6 +199,33 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
     let capa;
     return {
+      // Mapa base sin red (#72), en un pane bajo las teselas (tilePane va en z-index 200). Con internet las teselas
+      // lo tapan; sin internet no cargan (Leaflet deja ocultas las que fallan) y este queda de fondo.
+      dibujarBase(geo) {
+        if (!m.getPane("base")) m.createPane("base").style.zIndex = 150;
+        const renderer = L.canvas({ pane: "base" });
+        const [o, s, e, n] = Array.isArray(geo.bbox) ? geo.bbox : [];
+        if (geo.costa && [o, s, e, n].every(Number.isFinite)) {
+          L.rectangle([[s, o], [n, e]], { renderer, stroke: false, fillColor: BASE.mar, fillOpacity: 1, interactive: false }).addTo(m);
+        }
+        L.geoJSON(geo, {
+          renderer, interactive: false,
+          filter: (f) => f.properties?.tipo === "tierra" || f.properties?.tipo === "ruta",
+          style: (f) => (f.properties.tipo === "tierra"
+            ? { stroke: false, fillColor: BASE.tierra, fillOpacity: 1 }
+            : { color: BASE.ruta, weight: BASE.ancho[f.properties.clase] || 1, opacity: 1 }),
+        }).addTo(m);
+        for (const f of geo.features || []) {
+          if (f.properties?.tipo !== "lugar" || f.geometry?.type !== "Point") continue;
+          const [lon, lat] = f.geometry.coordinates;
+          if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+          // el nombre entra con textContent; la clase sale de la tabla BASE, nunca de los datos
+          const nombre = nodo("span", { text: f.properties.nombre || "" });
+          L.marker([lat, lon], { pane: "base", interactive: false, keyboard: false, icon: L.divIcon({
+            className: `mapa-base-etiqueta ${BASE.tamano[f.properties.clase] || "chica"}`, html: nombre, iconSize: null,
+          }) }).addTo(m);
+        }
+      },
       marcarPrincipal(p) {
         capa?.remove();
         capa = L.layerGroup().addTo(m);
@@ -589,13 +631,22 @@
     await new Promise(requestAnimationFrame);
     try {
       if (cfg.proveedor === "google" && cfg.clave) {
-        await cargarGoogle(cfg.clave);
-        adaptador = mapaGoogle(caja, centro, cfg.map_id, central);
-        tarjeta.dataset.proveedor = "google";
-      } else {
+        // Sin internet (o con la llave rechazada) Google no carga: entonces se usa Leaflet, que viene en el repo (#72).
+        try {
+          await cargarGoogle(cfg.clave);
+          adaptador = mapaGoogle(caja, centro, cfg.map_id, central);
+          tarjeta.dataset.proveedor = "google";
+        } catch { adaptador = null; }
+      }
+      if (!adaptador) {
         if (!window.L) throw new Error("sin Leaflet");
         adaptador = mapaLeaflet(caja, centro, central);
         tarjeta.dataset.proveedor = "osm";
+        // Se puede destruir desde ya: mientras espera el mapa base, otra respuesta puede reemplazar el panel.
+        tarjeta.destruirMapa = () => adaptador?.destruir?.();
+        const geoBase = mapa.lente ? await cargarBase(mapa.lente) : null;
+        if (!tarjeta.isConnected) { adaptador.destruir?.(); return; } // el panel ya muestra otro mapa
+        if (geoBase) adaptador.dibujarBase(geoBase);
       }
       tarjeta.destruirMapa = () => adaptador?.destruir?.();
     } catch {
