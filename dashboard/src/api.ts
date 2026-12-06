@@ -1,4 +1,4 @@
-import type { Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
+import type { ComunasMapa, Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
 
 // Prefijo de la API: "/api" en desarrollo; "/globo/api" cuando el chat sirve el dashboard compilado (pnpm build:globo).
 const API = `${import.meta.env.BASE_URL}api`;
@@ -12,6 +12,13 @@ export async function salud(): Promise<Salud> {
 /** Qué globo usar: Google 3D, Cesium ion u OSM (solo llaves de navegador). */
 export async function mapaConfig(): Promise<MapaConfig> {
   const r = await fetch(`${API}/mapa/config`);
+  if (!r.ok) throw new Error(`La API respondió ${r.status}`);
+  return r.json();
+}
+
+/** Comunas comparadas (#128): las de la región de `comuna`, las de una región («02») o las de todo Chile («todas»). */
+export async function comunas(q: { comuna?: string; region?: string }): Promise<ComunasMapa> {
+  const r = await fetch(`${API}/comunas?${new URLSearchParams(q as Record<string, string>)}`);
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
   return r.json();
 }

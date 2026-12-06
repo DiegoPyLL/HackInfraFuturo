@@ -62,11 +62,12 @@ def valores() -> dict[str, dict[str, Any]]:
     """Valor crudo de cada indicador por comuna (clave: código CUT). None = sin dato."""
     censo, delitos = _por_cut("censo2024_comunas"), _por_cut("delitos_comunas")
     verdes, poblacion = _por_cut("areas_verdes_comunas"), _por_cut("poblacion_comunas")
-    mp25: dict[str, float] = {}
+    # Una base que no está (no se precargó o la fuente no respondió) es «sin dato» en todas las comunas, no un 0.
+    mp25: dict[str, float] | None = {} if cercanos.tabla("emisiones_retc") else None
     for f in cercanos.tabla("emisiones_retc"):
         mp25[f["cut"]] = mp25.get(f["cut"], 0.0) + cercanos.numero(f["mp25_t"])
-    aps = _conteo_por_cut("salud", lambda f: f["categoria"] in ("aps", "urgencia"))
-    colegios = _conteo_por_cut("escuelas")
+    aps = _conteo_por_cut("salud", lambda f: f["categoria"] in ("aps", "urgencia")) if cercanos.tabla("salud") else None
+    colegios = _conteo_por_cut("escuelas") if cercanos.tabla("escuelas") else None
     salida: dict[str, dict[str, Any]] = {}
     for cut, c in censo.items():
         n = {k: cercanos.numero(v) for k, v in c.items() if k not in ("cut", "comuna", "region")}
@@ -83,11 +84,11 @@ def valores() -> dict[str, dict[str, Any]]:
             "violentos": cercanos.numero(d["tasa_violentos"]) if d and d.get("tasa_violentos") else None,
             # Sin industrias que declaren en la comuna, la emisión declarada es 0 (no «sin dato»): el RETC es un
             # registro obligatorio para las fuentes reguladas.
-            "mp25": 1e4 * mp25.get(cut, 0.0) / pob if pob else None,
+            "mp25": 1e4 * mp25.get(cut, 0.0) / pob if pob and mp25 is not None else None,
             "areas_verdes": (cercanos.numero(v["m2_por_habitante"])
                              if v and v.get("m2_por_habitante") and v.get("dudoso") != "True" else None),
-            "salud_aps": 1e4 * aps.get(cut, 0) / pob if pob else None,
-            "colegios": 1e4 * colegios.get(cut, 0) / pob if pob else None,
+            "salud_aps": 1e4 * aps.get(cut, 0) / pob if pob and aps is not None else None,
+            "colegios": 1e4 * colegios.get(cut, 0) / pob if pob and colegios is not None else None,
             "areas_verdes_dudoso": bool(v and v.get("dudoso") == "True"),
         }
     return salida
