@@ -105,6 +105,19 @@ function vientoDe(a: Afectacion | undefined, hora: number): VientoPluma {
   return h ? { vel: h.vel_ms, dir: h.dir_grados } : VIENTO_QUIETO;
 }
 
+/**
+ * Las estaciones de aire que entran al encuadre de la pluma: las que están hasta 5 km más lejos del lugar que la fuente
+ * más lejana; si ninguna, la más cercana. Las estaciones de una comuna sin medición propia pueden estar en otra ciudad
+ * (las de Colina, en Santiago, a 17–33 km): sin este filtro, el encuadre se va a esa ciudad y el lugar queda en el borde.
+ */
+function estacionesCercanas(centro: Cartesian3 | null, fuentes: Cartesian3[], estaciones: Cartesian3[]): Cartesian3[] {
+  if (!centro || !estaciones.length) return estaciones;
+  const alcance = Math.max(0, ...fuentes.map((p) => Cartesian3.distance(centro, p))) + 5000;
+  const cerca = estaciones.filter((p) => Cartesian3.distance(centro, p) <= alcance);
+  if (cerca.length) return cerca;
+  return [estaciones.reduce((a, b) => (Cartesian3.distance(centro, b) < Cartesian3.distance(centro, a) ? b : a))];
+}
+
 export default function Globo(props: Props) {
   const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
           lugares, onLugar, encuadre, apagadas = NINGUNA, comunas } = props;
@@ -420,11 +433,13 @@ export default function Globo(props: Props) {
       if (!vivo || viewer.isDestroyed()) return;
       suelos.current = { fuentes: f, estaciones: e };
       setSuelosListos((n) => n + 1);
-      // encuadre: las chimeneas y las estaciones, mirando de lado a la pluma
+      // encuadre: el lugar, las chimeneas y las estaciones cercanas, mirando de lado a la pluma
       const hoy = fuentes.map((x, i) => [x, i] as const).filter(([x]) => x.intensidad.hoy > 0);
-      const pos = [...(hoy.length ? hoy : fuentes.map((x, i) => [x, i] as const))
-                     .map(([x, i]) => Cartesian3.fromDegrees(x.lon, x.lat, f[i])),
-                   ...estaciones.map((x, i) => Cartesian3.fromDegrees(x.lon, x.lat, e[i]))];
+      const posFuentes = (hoy.length ? hoy : fuentes.map((x, i) => [x, i] as const))
+        .map(([x, i]) => Cartesian3.fromDegrees(x.lon, x.lat, f[i]));
+      const posEstaciones = estaciones.map((x, i) => Cartesian3.fromDegrees(x.lon, x.lat, e[i]));
+      const centro = lugar ? Cartesian3.fromDegrees(lugar.lon, lugar.lat) : null;
+      const pos = [...(centro ? [centro] : []), ...posFuentes, ...estacionesCercanas(centro, posFuentes, posEstaciones)];
       if (!pos.length) return;
       const esfera = BoundingSphere.fromPoints(pos);
       const hacia = (vientoDe(afectacion, afectacion.viento?.ahora ?? 0).dir + 180) % 360;
