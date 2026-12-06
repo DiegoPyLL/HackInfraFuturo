@@ -11,7 +11,10 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/proyectos?lente=mar&lat=-41.77&lon=-73.13&radio=10000
     GET /api/herramientas/indicadores?lente=industria&zona=Mejillones
     GET /api/herramientas/fiscalizacion?proyecto=seia:891
+    GET /api/herramientas/imagen_satelital?zona=Calbuco      (o ?proyecto=seia:2131976603)
+    GET /api/cielo/calbuco/antes.png                         (miniaturas de la capa Cielo, #39)
     GET /api/herramientas/afectacion?lente=industria&zona=Mejillones
+    GET /api/herramientas/reportes?lente=mar&zona=Calbuco      (reportes de vecinos, no verificados: capa Calle)
     GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
 
 El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rutas le dan lo que necesita:
@@ -33,7 +36,7 @@ from typing import Any
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import JSONResponse, Response, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Route
 
 from hif import config
@@ -228,6 +231,37 @@ async def hallazgo_ruta(request: Request) -> JSONResponse:
     return JSONResponse(h)
 
 
+async def reportes_ruta(request: Request) -> JSONResponse:
+    """Reportes de vecinos (capa Calle, #38): resumen, lista y la capa GeoJSON del mapa. No verificados."""
+    from hif import calle
+
+    lente = request.query_params.get("lente") or None
+    if lente is not None and lente not in calle.LENTES:
+        return JSONResponse({"error": "La lente debe ser ciudad, industria o mar."}, status_code=400)
+    lat, lon = _numero(request, "lat"), _numero(request, "lon")
+    zona = request.query_params.get("zona", "")
+    if (lat is None or lon is None) and zona and (p := lentes.precarga_para(zona)):
+        lat, lon = p["centroide"]
+    r = await run_in_threadpool(calle.reportes_vecinos, lat, lon, _numero(request, "radio") or calle.RADIO_M, lente,
+                                request.query_params.get("proyecto") or None)
+    return JSONResponse({**r, "capa": calle.capa_reportes(r)})
+
+
+async def imagen_satelital_ruta(request: Request) -> JSONResponse:
+    proyecto, zona = request.query_params.get("proyecto", "").strip(), request.query_params.get("zona", "").strip()
+    if not (proyecto or zona):
+        return JSONResponse({"error": "Falta proyecto (id SEIA, nombre o lugar) o zona."}, status_code=400)
+    return JSONResponse(await run_in_threadpool(herramientas.imagen_satelital, proyecto, zona))
+
+
+async def cielo_imagen(request: Request):
+    from hif.lentes import cielo
+    ruta = cielo.ruta_imagen(request.path_params["lugar"], request.path_params["archivo"])
+    if not ruta:
+        return JSONResponse({"error": "No hay esa imagen."}, status_code=404)
+    return FileResponse(ruta, media_type="image/png")
+
+
 app = Starlette(routes=[
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
@@ -235,7 +269,10 @@ app = Starlette(routes=[
     Route("/api/herramientas/proyectos", proyectos_ruta),
     Route("/api/herramientas/indicadores", indicadores_ruta),
     Route("/api/herramientas/fiscalizacion", fiscalizacion_ruta),
+    Route("/api/herramientas/imagen_satelital", imagen_satelital_ruta),
+    Route("/api/cielo/{lugar}/{archivo}", cielo_imagen),
     Route("/api/herramientas/afectacion", afectacion_ruta),
+    Route("/api/herramientas/reportes", reportes_ruta),
     Route("/api/mapa/config", mapa_config),
     Route("/api/voz/sesion", voz_sesion),
     Route("/api/voz/leer", voz_leer, methods=["POST"]),

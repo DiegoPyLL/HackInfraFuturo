@@ -17,7 +17,8 @@ En `/calle` (enlace «Reportar»), una persona elige su territorio (ciudad, indu
 
 - **Temas por lente:** ciudad (ruido, faena, vereda cerrada, falta de agua; los de obra pública van aquí), industria (polvo, olor, camiones) y mar (mortandad, basura de centros de cultivo, olor, marea roja). La lente es la que eligió la persona; si no eligió, la del proyecto asociado; si no hay proyecto, la que sugieren las palabras.
 - **Clasificación por palabras clave, sin IA:** es gratis, instantánea y muestra por qué clasificó así. Gravedad alta (daño a personas o algo masivo), media (dura o se repite) o baja.
-- **Proyectos:** salen de `hif.proyectos.buscar_proyectos`, conectada al motor del #33 (`hif.zona.herramientas.buscar_proyectos`), que lee las precargas de `data/lentes/` (SEIA, SMA y SUBPESCA). Solo se usan los proyectos con ubicación precisa (✔) y no se consultan los permisos del INE en vivo. Una lente sin precarga (hoy, ciudad: falta `data/lentes/estacion-central/`) usa [ejemplos ilustrativos](../hif/proyectos_demo.json), marcados como tales. La página pide los proyectos cercanos a tu ubicación o, sin GPS, al territorio de la lente (hasta 300 en el mapa y los 60 más cercanos en la lista).
+- **Proyectos:** salen del motor del #33 (`hif.zona.herramientas.buscar_proyectos`), que lee las precargas de `data/lentes/` (SEIA, SMA y SUBPESCA) de Estación Central, Mejillones y Calbuco. Solo se asocian los proyectos con ubicación precisa (✔) y no se consultan los permisos del INE en vivo (`calle.proyectos_cercanos`). Fuera de esas precargas, el reporte queda en el mapa sin proyecto asociado.
+- **En el mapa común:** los reportes son una capa más del motor (`calle.capa_reportes`, `tipo: reporte_vecino`, con «Reporte ciudadano, no verificado» en `detalle`). La suman la investigación de zonas (`proyectos.capas` y `mapa.capas` del contrato), `GET /api/herramientas/reportes` y la herramienta MCP `reportes_vecinos`.
 - **Privacidad (Ley 21.719):** el audio se transcribe y se descarta; la dirección se geocodifica (Nominatim, con caché solo en memoria) y se descarta; se guarda solo lat/lon redondeadas (~100 m) y el texto sin RUT, correos ni teléfonos (`hif.privacidad.ocultar_datos`). No se pide nombre ni contacto. Archivo: `data/processed/reportes_vecinos.jsonl`.
 - **No verificado:** la herramienta `reportes_vecinos` y la página dicen siempre que son relatos de vecinos, no hechos comprobados.
 - **En `--demo`** no se llama a ElevenLabs: un audio sin texto recibe una transcripción de ejemplo, marcada en pantalla.
@@ -32,7 +33,7 @@ python scripts/cargar_audios.py audios/reportes.csv             # transcribe con
 
 | Ruta | Qué hace |
 |---|---|
-| `GET /api/proyectos[?lente&lat&lon&radio_m&limite]` | Proyectos cercanos, del más cercano al más lejano (máximo 300 por respuesta) |
+| `GET /api/proyectos?lat&lon[&lente&radio_m&limite]` | Proyectos ✔ cercanos, del más cercano al más lejano (máximo 300 por respuesta) |
 | `GET /api/reportes[?lat&lon&radio_m&lente&proyecto]` | Herramienta `reportes_vecinos`: reportes del más nuevo al más antiguo, con resumen por tema y gravedad y el aviso de que no están verificados |
 | `POST /api/reportes` | Formulario multipart: `audio` (archivo) o `texto`; `lat` + `lon`, `direccion` o `proyecto`; `lente` opcional. Responde 201 con el reporte |
 
@@ -49,7 +50,7 @@ python scripts/cargar_audios.py audios/reportes.csv             # transcribe con
 
 ## Contrato de `POST /api/preguntar`
 
-Entrada: `{"pregunta": str, "perfil": "vecino" | "municipio" | "profesional"}`
+Entrada: `{"pregunta": str, "perfil": "vecino" | "municipio" | "profesional", "lente"?: str}`. `lente` es la de la respuesta anterior (`mapa.lente`): en `--demo`, una pregunta que no nombra la comuna («¿Alguna ha sido sancionada?») sigue en esa lente.
 
 Salida (la interfaz dibuja cada pieza solo si viene):
 
@@ -62,12 +63,13 @@ Salida (la interfaz dibuja cada pieza solo si viene):
 | `mapa` `{lat, lon, etiqueta}` | Mapa (Leaflet + OpenStreetMap) con el punto y un radio de 500 m |
 | `ficha` `{titulo, capas[{titulo, items[{dato, valor, fuente, responsable, fecha}]}]}` | Tarjetas desplegables por capa (Territorio, Sociedad, Ciudad) |
 | `accion` `{titulo, destinatario, borrador}` | «¿A quién le pregunto?» con el borrador editable y un botón para copiarlo |
+| `mapa.cielo` `{lectura, antes{fecha, url}, despues{fecha, url}, limites, atribucion, …}` | Capa Cielo (#39): bloque plegable «Satélite antes y después» bajo el mapa (funciona sin red) y botones para superponer cada imagen en el mapa. Siempre con la etiqueta «Inferencia satelital, indicativa». Ver `docs/CIELO.md` |
 
 Hoy el agente real devuelve `respuesta`, `citas`, `advertencias` y `fuentes`. `mapa`, `ficha` y `accion` se ven en `--demo`. Para que salgan con datos reales, el agente tiene que sumar esas herramientas (GeoIDE, SII, INE, Red Movilidad); la interfaz no necesita cambios.
 
 ## Pendientes
 
-- Cada pregunta va sola: el agente todavía no recibe el historial de la conversación.
+- El agente real todavía no recibe el historial de la conversación; en `--demo` solo se recuerda la lente.
 - El mapa y las teselas vienen de internet (unpkg y OpenStreetMap). Sin red, la tarjeta del mapa avisa y el resto funciona.
 - Antes se llamó «Chile Claro». El nombre está en `index.html`, `calle.html` y `app.js` (#72).
 - No usa colores, escudos ni marcas del Gobierno de Chile, y la barra superior avisa que no es un sitio oficial.

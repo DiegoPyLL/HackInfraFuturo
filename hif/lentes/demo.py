@@ -103,7 +103,7 @@ def _lista(partes: list[str]) -> str:
     return partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1]
 
 
-def que_incumplieron(pvh: list[dict], maximo: int = 3) -> str:
+def que_incumplieron(pvh: list[dict], maximo: int = 2) -> str:
     """«Promesa vs. historial» con contenido: los hechos que la SMA consideró (fichas SNIFA, hif.lentes.snifa).
 
     Vacío si la lente no tiene sancionatorios_snifa.json (precargar_snifa.py no se ha corrido).
@@ -119,8 +119,9 @@ def que_incumplieron(pvh: list[dict], maximo: int = 3) -> str:
     texto += (f"; {con_rca} incumplen una RCA, es decir, lo que el proyecto se comprometió a hacer cuando se aprobó."
               if con_rca else ".")
 
+    # gravedad, luego si incumple una RCA, luego la multa y, a igualdad, primero lo abierto (lo que sigue pasando)
     orden = sorted(casos, key=lambda c: (-snifa.GRAVEDAD.get(c[2]["clasificacion"], 0), not snifa.infringe_rca(c[2]),
-                                         -(c[2].get("multa_uta") or 0)))
+                                         -(c[2].get("multa_uta") or 0), not sma.abierto(c[1]["estado"])))
     vistos, destacados = set(), []
     for u, s, h in orden:  # un hecho por procedimiento
         if s["expediente"] not in vistos:
@@ -139,6 +140,9 @@ def que_incumplieron(pvh: list[dict], maximo: int = 3) -> str:
             extra.append(f"multa de {_uta(h['multa_uta'])} UTA" + (", pagada" if s.get("estado_pago") == "Pagada" else ""))
         frases.append(f"{u['unidad'].title()} ({s['expediente']}, {', '.join(extra)}): «{_corto(h['hecho'])}»")
     texto += " Los casos más graves:" + "".join(f"\n• {f}." for f in frases)
+    if len(destacados) > maximo:  # el chat es angosto: el resto, en el popup de cada pin (chatbot/static/mapa.js)
+        texto += (f"\nLos otros {len(destacados) - maximo} procedimientos están en el mapa: toca un pin para ver qué "
+                  "incumplió cada uno.")
 
     resueltos = [s for u in pvh for s in u["sancionatorios"]
                  if sma.abierto(s["estado"]) and (s.get("resolucion") or {}).get("tipo") == "Resolución Sancionatoria"]
@@ -216,6 +220,9 @@ def respuestas(destino: Path, anio_actual: int) -> list[dict]:
               {"pregunta": PREGUNTAS[2]} | aire(res, viene["en_calificacion"], anio_actual)]
     if res.get("agua"):
         salida.append({"pregunta": PREGUNTA_AGUA} | agua(res))
+    if res.get("data_centers") and (destino / "data_centers.json").is_file():  # #79
+        from hif.lentes import datacenters
+        salida.append(datacenters.entrada_demo(json.loads((destino / "data_centers.json").read_text(encoding="utf-8"))))
     if res.get("censo", {}).get("poblacion"):
         c = res["censo"]
         salida[0]["texto"] = (f"{res['comuna']} tiene {c['poblacion']:,} habitantes (Censo 2024). ".replace(",", ".")
