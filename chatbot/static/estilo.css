@@ -152,6 +152,14 @@ button { -webkit-tap-highlight-color: transparent; }
   .msg { animation: aparecer 300ms ease-out both; }
 }
 @keyframes aparecer { from { opacity: 0; filter: blur(4px); transform: translateY(12px); } to { opacity: 1; filter: none; transform: none; } }
+/* Con «reducir movimiento», el mensaje entra con un fundido de opacidad, sin moverse ni desenfocarse (better-ui).
+   La regla del final apaga toda animación con `* { animation: none !important }`; esta gana porque, con
+   !important en ambos lados, manda el selector más específico (.msg sobre *), no el orden. Va aquí y no al
+   final para no chocar con lo que agrega la capa Calle (#64) en las últimas líneas. */
+@media (prefers-reduced-motion: reduce) {
+  .msg { animation: desvanecer 200ms ease-out both !important; }
+}
+@keyframes desvanecer { from { opacity: 0; } to { opacity: 1; } }
 
 .msg-usuario { display: flex; justify-content: flex-end; }
 .msg-usuario .burbuja {
