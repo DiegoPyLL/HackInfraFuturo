@@ -223,9 +223,15 @@ def _verificar_puntos(puntos: Any, registro: Registro) -> tuple[list[dict], list
     return buenos, fallas
 
 
+# Lo que ve la persona cuando no hay explicación. El motivo técnico va solo al log: es para el equipo.
+SIN_EXPLICACION = ("La explicación en lenguaje simple no está disponible ahora. "
+                   "La ficha de abajo trae los datos, cada uno con su fuente.")
+
+
 def explicar(c: Clasificacion, ficha: Ficha, uso: llm.Uso | None = None) -> dict[str, Any]:
     if not llm.disponible():
-        return {"disponible": False, "motivo": "Falta MISTRAL_API_KEY en .env: la ficha sale igual, sin la explicación."}
+        log.warning("Falta MISTRAL_API_KEY en .env: la ficha sale igual, sin la explicación.")
+        return {"disponible": False, "motivo": SIN_EXPLICACION}
     registro = Registro()
     for f in ficha.fuentes():
         registro.agregar(f)
@@ -348,7 +354,8 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
     try:
         respuesta = explicar(c, ficha, uso)
     except (ServiceError, ValueError, KeyError) as exc:
-        respuesta = {"disponible": False, "motivo": f"La explicación no se pudo generar ({exc}). La ficha sigue válida."}
+        log.warning("La explicación no se pudo generar (%s). La ficha sigue válida.", exc)
+        respuesta = {"disponible": False, "motivo": SIN_EXPLICACION}
     yield _evento("respuesta", **respuesta)
     yield _evento("fin", segundos=round(time.monotonic() - t0, 1), uso=asdict(uso))
 
