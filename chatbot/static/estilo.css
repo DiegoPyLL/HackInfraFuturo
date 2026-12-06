@@ -163,6 +163,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .lente-nombre { font-weight: 600; font-size: 15px; }
 .lente-caso { font-size: 12px; color: var(--tinta-3); }
+.lente-capitales {
+  font: inherit; font-size: 15px; padding: 6px 12px; border: 1px solid transparent; border-radius: 12px;
+  background: var(--papel); box-shadow: var(--sombra-borde); cursor: pointer; max-width: 100%;
+}
+.lente-capitales.activa { background: var(--acento-suave); box-shadow: 0 0 0 1px var(--acento), var(--sombra-borde); }
 .lente-boton[aria-pressed="true"] { background: var(--acento-suave); box-shadow: 0 0 0 1px var(--acento), var(--sombra-borde); }
 @media (hover: hover) { .lente-boton:hover { box-shadow: 0 0 0 1px var(--acento), var(--sombra-borde-hover); } }
 @media (prefers-reduced-motion: no-preference) { .lente-boton:active, .ver-en-mapa:active { scale: 0.96; } }

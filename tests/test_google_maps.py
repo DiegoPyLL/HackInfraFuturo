@@ -102,7 +102,9 @@ def test_config_no_expone_la_llave_de_servidor(monkeypatch):
     monkeypatch.setenv("GOOGLE_MAPS_BROWSER_KEY", "llave-navegador")
     d = c.get("/api/mapa/config").json()
     assert d["proveedor"] == "google" and d["clave"] == "llave-navegador" and d["map_id"] == "DEMO_MAP_ID"
-    assert set(d["lentes"]) == {"estacion-central", "mejillones", "calbuco", "colina"}  # slugs de data/lentes/
+    demo = {"estacion-central", "mejillones", "calbuco", "colina"}  # slugs de data/lentes/
+    assert demo <= set(d["lentes"])
+    assert all(d["lentes"][s].get("grupo") == "capital" for s in set(d["lentes"]) - demo)  # capitales regionales
 
 
 def test_demo_usa_osm_y_busquedas_de_ejemplo(monkeypatch):
