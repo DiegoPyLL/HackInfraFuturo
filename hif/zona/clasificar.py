@@ -38,11 +38,13 @@ def _sin_tildes(texto: str) -> str:
 
 
 def _lugar_en(pregunta: str) -> str:
-    """Sin IA: una comuna conocida (precargas y planes) o lo que sigue a «en» / «de» con mayúscula."""
+    """Sin IA: una comuna conocida (precargas y planes) o lo que sigue a «en» / «de» con mayúscula. Si nombra varias,
+    manda la que aparece primero: en «Vitacura, Santiago» la comuna es Vitacura."""
     t = _sin_tildes(pregunta)
     conocidas = [p["comuna"] for p in lentes.precargas().values()] + [p.comuna for p in territorio.planes().values()]
-    if nombre := next((n for n in conocidas if re.search(rf"\b{re.escape(_sin_tildes(n))}\b", t)), ""):
-        return nombre
+    hallados = [(m.start(), -len(n), n) for n in conocidas if (m := re.search(rf"\b{re.escape(_sin_tildes(n))}\b", t))]
+    if hallados:
+        return min(hallados)[2]
     m = re.search(r"\b(?:en|de|cerca de)\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+(?:de\s+)?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)*)", pregunta)
     return m.group(1) if m else ""
 

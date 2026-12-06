@@ -96,6 +96,25 @@ def limite_comunal(slug: str, comuna: str) -> dict:
     return {"cut": p["cut_com"], "comuna": p["comuna"], "region": p["region"], "geometry": f["geometry"]}
 
 
+CACHE = RAIZ / "data" / "cache" / "subtel_cobertura"
+CACHE_HORAS = 12  # la capa nacional es la misma para toda comuna: una precarga de muchas lentes la baja una vez
+
+
+def nacional_en_cache(operador: str, tecnologia: str) -> tuple[list, str, bool]:
+    """(polígonos, fecha de publicación, ¿se bajó?) de la capa nacional, reusando la copia de data/cache/ si tiene
+    menos de CACHE_HORAS. Cada comuna corre en un proceso aparte, así que la copia en memoria no alcanza."""
+    ruta = CACHE / f"{operador}_{tecnologia}.json"
+    if ruta.is_file() and time.time() - ruta.stat().st_mtime < CACHE_HORAS * 3600:
+        d = json.loads(ruta.read_text(encoding="utf-8"))
+        return d["poligonos"], d["fecha"], False
+    poligonos, fecha = cobertura_nacional(operador, tecnologia), publicado(operador, tecnologia)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    parcial = ruta.with_suffix(".parcial")  # otro proceso nunca lee una copia a medias
+    parcial.write_text(json.dumps({"poligonos": poligonos, "fecha": fecha}), encoding="utf-8")
+    parcial.replace(ruta)
+    return poligonos, fecha, True
+
+
 def cobertura_nacional(operador: str, tecnologia: str) -> list:
     """Los polígonos (coordenadas GeoJSON) de la capa nacional, generalizados en el servidor."""
     datos = pedir(f"{servicio(operador, tecnologia)}/0/query", where="1=1", outFields="objectid", outSR=4326,
@@ -231,9 +250,10 @@ def main() -> None:
     for tecnologia in TECNOLOGIAS:  # cada capa nacional se baja una sola vez para todas las lentes
         for operador in OPERADORES:
             print(f"Bajando {OPERADORES[operador]}_{tecnologia} (polígono nacional)…", flush=True)
-            nacionales[operador, tecnologia] = cobertura_nacional(operador, tecnologia)
-            fechas[operador, tecnologia] = publicado(operador, tecnologia)
-            time.sleep(2)  # servicio público compartido: una capa a la vez, con pausa
+            poligonos, fecha, bajada = nacional_en_cache(operador, tecnologia)
+            nacionales[operador, tecnologia], fechas[operador, tecnologia] = poligonos, fecha
+            if bajada:
+                time.sleep(2)  # servicio público compartido: una capa a la vez, con pausa
     for slug in slugs:
         armar(slug, nacionales, fechas)
 
