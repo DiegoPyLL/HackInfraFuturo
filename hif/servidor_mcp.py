@@ -27,7 +27,7 @@ Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industr
 - reportes_vecinos            reportes de vecinos por voz (capa Calle, #38): anonimizados y NO verificados
 
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,
-tope de peticiones por IP. Ver .plans/producto-final-demo-spec.md.
+tope de peticiones por IP. Ver docs/TECNICO.md.
 """
 
 from __future__ import annotations

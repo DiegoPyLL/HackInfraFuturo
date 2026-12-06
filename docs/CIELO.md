@@ -1,6 +1,6 @@
 # Capa Cielo (#39): Sentinel-2 antes y después
 
-Capa **extra** de [Lo que viene](../ideas/04-lo-que-viene.md), tomada de la idea de Jorge, con un sitio por lente. Todo lo que entrega es **inferencia satelital, indicativa** (certeza ≈). Nunca se presenta como dato oficial ni como prueba de avance o de incumplimiento.
+Capa **extra** de [Lo que viene](DISENO.md), tomada de la idea de Jorge, con un sitio por lente. Todo lo que entrega es **inferencia satelital, indicativa** (certeza ≈). Nunca se presenta como dato oficial ni como prueba de avance o de incumplimiento.
 
 ## Decisiones (Jorge, 2026-12-05)
 

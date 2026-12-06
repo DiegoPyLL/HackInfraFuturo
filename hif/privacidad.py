@@ -1,7 +1,6 @@
 """Oculta datos personales (RUT, correos, teléfonos y nombres de personas) antes de guardar un texto.
 
-Lo usan los reportes de vecinos de la capa Calle (`hif/calle.py`) y los votos de La Ley Clara
-(`laleyclara/core/votos.py`).
+Lo usan los reportes de vecinos de la capa Calle (`hif/calle.py`).
 """
 
 from __future__ import annotations

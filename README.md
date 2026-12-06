@@ -49,7 +49,7 @@ Fuentes que usa hoy: SEIA y SMA (SNIFA), Censo 2024 (INE), DGA (derechos de agua
 
 ## Probar la demo
 
-Requiere Python 3.11 o superior, y Node con pnpm.
+Requiere Python 3.11 o superior, y Node con pnpm. Requisitos completos y qué hace cada módulo: [docs/MODULOS.md](docs/MODULOS.md).
 
 ```bash
 uv sync                                           # o: python -m venv .venv && pip install -e ".[dev]"
@@ -104,8 +104,9 @@ Guía para publicarlo: [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
 
 | | |
 |---|---|
-| [docs/TECNICO.md](docs/TECNICO.md) | Instalación completa, agente de zonas, agente de normativa, chile-law, La Ley Clara y servicios |
-| [ideas/04-lo-que-viene.md](ideas/04-lo-que-viene.md) | El diseño del producto y qué tomó de cada idea del equipo |
+| [docs/MODULOS.md](docs/MODULOS.md) | **Requisitos, la lógica de punta a punta y qué hace cada módulo** |
+| [docs/TECNICO.md](docs/TECNICO.md) | Instalación completa, agente de zonas, agente de normativa, chile-law y servicios |
+| [docs/DISENO.md](docs/DISENO.md) | El diseño del producto y qué tomó de cada idea del equipo |
 | [docs/FLUJOS.md](docs/FLUJOS.md) | Cómo funciona la app: la investigación por etapas, AnIA, «Toma acción» y el globo |
 | [docs/BASES.md](docs/BASES.md) | Bases del evento |
 
@@ -113,8 +114,12 @@ Guía para publicarlo: [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
 hif/zona/       motor: lentes, herramientas, contrato de respuesta, API
 hif/lentes/     precarga de datos por lente (SEIA, SMA, Censo, DGA, SINCA…)
 hif/            agente, verificación de citas, servidor MCP, clientes de servicios
-data/lentes/    datos precargados de Estación Central, Mejillones y Calbuco
+data/lentes/    datos precargados por comuna (las 4 de la demo, capitales regionales y Gran Santiago)
+data/comunas/   índices por comuna para comparar; data/grupos/: polígonos del Gran Santiago
 dashboard/      la app: búsqueda sobre el globo 3D (Vite + React + Cesium), pnpm dev
-laleyclara/     La Ley Clara: la app de la idea anterior, base de las citas verificadas
+prompts/        instrucciones del modelo (las lee hif/prompts.py)
+scripts/        precargas de datos, chequeos y utilidades
+docs/           documentación, láminas del pitch (PDF) y bases
+Pantallas/      capturas de la app para el jurado
 tests/          pruebas (pytest)
 ```

@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location("redactar_solicitud_sernapesca",
 rs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rs)
 
-YAML = (RAIZ / "laleyclara" / "config" / "transparencia.yaml").read_text(encoding="utf-8")
+YAML = (RAIZ / "tests" / "fixtures" / "transparencia.yaml").read_text(encoding="utf-8")
 PUNTO = {"type": "Point", "coordinates": [-73.13, -41.77]}
 
 

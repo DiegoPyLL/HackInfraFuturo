@@ -26,5 +26,4 @@
 ## Herramientas
 
 - **jmo-skills**: skills de Claude Code para hackatones. Ya están en el repo, en [.claude/skills/](../.claude/skills/README.md) (`/interview`, `/ste`, `/codex`, `/better-ui`, `/animate`). Original: https://github.com/23jmo/jmo-skills
-- **Paradev**: varios agentes en paralelo, cada uno en su worktree. https://paradev.com/
 - **Wispr Flow**: dictado para programar (3 meses Pro por el evento). https://wisprflow.ai
