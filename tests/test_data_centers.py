@@ -5,7 +5,6 @@ from datetime import date
 
 import pytest
 
-from chatbot import demo
 from hif.lentes import datacenters
 from hif.zona import clasificar, lentes
 
@@ -87,18 +86,3 @@ def test_sin_planilla_el_decreto_va_a_no_sabemos():
     dc = _dc(None)
     assert dc["no_sabemos"][0]["dato"].startswith("Decreto de escasez")
     assert "No pudimos leer" in datacenters.texto(dc)
-
-
-@pytest.mark.skipif(not (lentes.DATOS / "colina" / "data_centers.json").is_file(), reason="sin precarga de Colina")
-def test_chat_demo_responde_la_pregunta_de_data_centers():
-    r = demo.responder(PREGUNTA, "vecino")
-    assert r["mapa"]["lente"] == "colina"
-    assert r["respuesta"].startswith("**Proyectos (SEIA, dato oficial):**")
-    assert "Agua" in r["respuesta"] and "Ruido" in r["respuesta"]
-    assert r["accion"]["destinatario"].startswith("Servicio de Evaluación Ambiental")
-    assert r["no_sabemos"] and all(n["solicitud"] for n in r["no_sabemos"])
-    titulos = [c["titulo"] for c in r["ficha"]["capas"]]
-    assert "Data centers" in titulos and "No sabemos (y a quién pedirlo)" in titulos
-    assert any("escasez" in f["titulo"] for f in r["fuentes"])
-    # La pregunta por el agua sola sigue respondiendo la entrada del agua
-    assert demo.responder("¿Y el agua en Colina?", "vecino")["respuesta"].startswith("La DGA registra")

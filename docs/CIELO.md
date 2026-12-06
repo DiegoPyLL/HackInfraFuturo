@@ -61,10 +61,9 @@ Las dependencias (`pystac-client` y `rasterio`) van en `[project.optional-depend
 | Dónde | Cómo | En vivo |
 |---|---|---|
 | Agente de zonas (`hif/zona/investigar.py`) | Si la lente tiene sitio con caché, emite el evento `cielo` después de `acciones` | No: solo caché, para no sumarle 20 s a la respuesta |
-| Contrato del chatbot (`hif/zona/contrato.py`) | Campo `cielo` (o `null`), **aparte** de la ficha, las fuentes y las citas | No |
+| Contrato de respuesta (`hif/zona/contrato.py`) | Campo `cielo` (o `null`), **aparte** de la ficha, las fuentes y las citas | No |
 | Mapa del contrato (`mapa.capas[]`) | Capa `cielo` (tipo `imagen_satelital`, certeza `indicativo`), **apagada**: no entra en `encender`. Trae `geojson` con el área del sitio, como las otras capas, y además `imagenes.antes/despues.url`, `limites` ([[sur, oeste], [norte, este]], para un `imageOverlay` de Leaflet) y `atribucion` | No |
 | API de zonas (`hif/zona/api.py`) | `GET /api/herramientas/imagen_satelital?zona=Calbuco` (o `?proyecto=seia:2131976603`) y `GET /api/cielo/<lugar>/{antes,despues}.png` | Sí, si falta la caché |
-| Chat «Chile Claro» en `--demo` (`chatbot/`) | `mapa.cielo` desde la caché, sin red ni llaves. Bloque plegable «Satélite antes y después» con las dos miniaturas, la lectura, la etiqueta y la atribución: se ve aunque el mapa no cargue. Con mapa, botones para superponer el antes o el después (Leaflet o Google). El servidor del chat sirve `/api/cielo/<lugar>/{antes,despues}.png` | No |
 | Servidor MCP (`hif/servidor_mcp.py`) | Herramienta `imagen_satelital(proyecto, zona)`; la descripción obliga a presentarla como indicativa | Sí, si falta la caché |
 
 Cada imagen trae `imagen` (ruta en el repo) y `url` (la ruta que sirve la API). La explicación con Mistral **no** recibe la capa Cielo: no se cita como dato.

@@ -1,6 +1,6 @@
 import type { ComunasMapa, Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
 
-// Prefijo de la API: "/api" en desarrollo; "/globo/api" cuando el chat sirve el dashboard compilado (pnpm build:globo).
+// Prefijo de la API: "/api", que Vite pasa a la API local en Python (hif/zona/api.py).
 const API = `${import.meta.env.BASE_URL}api`;
 
 export async function salud(): Promise<Salud> {

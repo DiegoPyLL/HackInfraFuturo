@@ -1,12 +1,14 @@
 # Demo en la mesa · «Lo que viene»
 
+> ⚠️ **El chat «Lo que viene» se quitó el 6-dic-2026: la demo ahora es la búsqueda sobre el globo** (`dashboard/`). El guion de 3 minutos y las respuestas esperadas de abajo se escribieron para el chat en `--demo`, con respuestas precalculadas. La app investiga en vivo y puede mostrar otras cifras y otro orden. **Vuelve a ensayar el guion en la app antes de la mesa** y corrige las cifras que cambien.
+
 Track 01 · Sociedad, Ciudades y Territorio. El jurado evalúa en la mesa, con el software funcionando: **la demo es el pitch**. Este documento sigue el guion y los números de [PITCH.md](PITCH.md) (PR #65). Todos los datos son del 5 de diciembre de 2026 y vienen de los archivos de `data/lentes/`.
 
-> **«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta en un chat con mapa, con la fuente de cada número.»**
+> **«¿Qué viene a mi territorio y cómo me cambia la vida? La respuesta está repartida en siete organismos del Estado. Lo que viene la junta sobre un globo, con la fuente de cada número.»**
 
 ## Qué mostramos
 
-Mostramos un **chat con mapa**. Cada respuesta mueve el mapa al lugar de la pregunta. Cada número muestra su fuente, su fecha y su nivel de certeza (✔ ≈ ?).
+Mostramos una **búsqueda sobre un globo 3D**. Cada consulta lleva el globo al lugar de la pregunta. Cada número muestra su fuente, su fecha y su nivel de certeza (✔ ≈ ?).
 
 Es **un motor con tres lentes**. Una lente es un territorio con sus propias fuentes y capas del mapa. El flujo de la conversación y las reglas sobre los datos son iguales en las tres.
 
@@ -32,29 +34,16 @@ El jurado también puede consultar estos datos desde su propio Claude, por **MCP
 
 Hazlo en el computador que presenta, en este orden:
 
-1. **Levanta el chat** en una terminal y déjala abierta:
+1. **Levanta la app** en una terminal y déjala abierta:
    ```sh
-   uv run python -m chatbot.servidor --demo     # datos precargados: sin llaves ni créditos
+   cd dashboard && npx pnpm install && npx pnpm dev   # API en 127.0.0.1:8765 + web en http://localhost:5173
    ```
-   Abre http://localhost:8080. Con `--demo`, el chat responde al instante con los datos de `data/lentes/` y no llama al modelo. Sin `--demo` responde el agente real (Claude + Croma), que gasta créditos. Más detalles en [chatbot/README.md](../chatbot/README.md).
-2. **Corre el ensayo automático** en otra terminal:
-   ```sh
-   uv run python scripts/ensayo_lo_que_viene.py
-   ```
-   El ensayo levanta su propio chat en `--demo`, en un puerto libre (nunca el 8080), y bloquea la red. Después envía las 15 preguntas precargadas de las tres lentes. Al final imprime una tabla con una fila por lente y pregunta, y estas columnas:
-   - **llega**: el chat responde sin error;
-   - **texto**: la respuesta es la de esa pregunta, no la de otra;
-   - **fuentes**: la respuesta trae al menos una fuente con enlace;
-   - **mapa**: el mapa va a la lente y muestra sus proyectos;
-   - **ms**: el tiempo de respuesta en milisegundos.
-
-   Termina con «Todo listo para la mesa» solo si las 15 preguntas pasan y el chat no intentó salir a la red. Si no aparece esa frase, no empieces la mesa: arregla la falla o pasa al plan B.
-
-   **Requisito:** el ensayo pasa solo con los PR #75 (Calbuco responde según la pregunta y el chat recuerda la comuna) y #86 (mapa sin red) fusionados en `main`. El script está en la rama `feat/ensayo-lo-que-viene`.
+   Abre http://localhost:5173. Con `MISTRAL_API_KEY` en `.env` suma la búsqueda web y la explicación en simple; sin la llave, la ficha sale igual. Con `ELEVENLABS_API_KEY` y `ELEVENLABS_AGENT_ID`, la portada es la conversación con AnIA.
+2. **Haz una consulta de prueba** por lente (Calbuco, Estación Central y Mejillones) y revisa que lleguen los 4 pasos y la respuesta.
 3. **Publica el MCP**, si no está arriba: `scripts/publicar_mcp.sh`, y deja esa terminal abierta. En otra terminal, `uv run python scripts/probar_mcp_publico.py https://rekindle-backtrack-prancing.ngrok-free.dev/mcp` tiene que terminar en `Todo OK`. La instalación y los detalles están en [PUBLICAR_MCP.md](PUBLICAR_MCP.md).
 4. **Ten a mano el QR del conector**, impreso o en el celular: [docs/demo/qr-conector-chile-law.png](demo/qr-conector-chile-law.png). El QR abre `https://rekindle-backtrack-prancing.ngrok-free.dev/mcp`.
 5. **Prepara el hotspot del celular**: datos móviles encendidos y la red guardada en el computador. Así te cambias en segundos si falla el wifi del evento.
-6. **Deja la pantalla lista**: el chat en la portada y en pantalla completa, y el video de respaldo abierto en otra ventana.
+6. **Deja la pantalla lista**: la app en la portada y en pantalla completa, y el video de respaldo abierto en otra ventana.
 
 ## Guion de 3 minutos
 
@@ -121,8 +110,6 @@ Estas son las preguntas exactas de `demo.json` (y de `demo_mar.json` en Calbuco)
 | ¿Cómo está el aire y qué cambia con lo que viene? | Hoy solo se miden óxidos de nitrógeno, bajo la norma; CO, MP10, O₃ y SO₂ se dejaron de medir |
 | ¿Y el agua? ¿Quién la usa? | 3 derechos de agua de la DGA (9,6 l/s); en el SEIA hay 9 proyectos de desalación |
 
-**Ojo con las preguntas que no nombran la comuna.** Sin el PR #75, el chat no sabe a qué lente pertenece una pregunta como «¿Alguna ha sido sancionada?» y responde con un mensaje genérico. En ese caso, nombra la comuna en cada pregunta: «¿Alguna salmonera de Calbuco ha sido sancionada?». Con el PR #75 fusionado, el chat usa la comuna de la respuesta anterior, y Calbuco responde cada pregunta según su tema.
-
 **Preguntas sugeridas para el jurado en su Claude**, por MCP. No están probadas contra el MCP publicado: ensáyalas antes en un Claude propio.
 - «¿Qué proyectos hay cerca del centro de Mejillones y alguno tiene sanciones de la SMA?» (herramientas `buscar_proyectos` y `fiscalizacion`)
 - «¿Qué prometió la salmonera de Punta Redonda, en Calbuco, y qué le fiscalizó la SMA?» (`fiscalizacion`)
@@ -132,8 +119,8 @@ Estas son las preguntas exactas de `demo.json` (y de `demo_mar.json` en Calbuco)
 
 | Falla | Plan B |
 |---|---|
-| Se cae la red | El modo `--demo` no necesita internet para responder: los datos están precargados en `data/lentes/`. Cámbiate al hotspot del celular. En `main`, el mapa base (OpenStreetMap y la biblioteca Leaflet) se descarga de internet: sin red no carga, la tarjeta del mapa lo avisa y el resto de la respuesta funciona. El PR #86 deja el mapa funcionando sin red. |
-| El modelo no responde | La demo usa `--demo`, que no llama al modelo: las respuestas salen de los datos precargados. Si levantaste el agente real, reinicia con `uv run python -m chatbot.servidor --demo`. |
+| Se cae la red | La app consulta fuentes en vivo (GeoIDE, INE, Sernageomin) y el globo baja sus imágenes de internet: sin red, la investigación queda incompleta. Cámbiate al hotspot del celular. |
+| El modelo no responde | Sin Mistral, la ficha sale igual, con la clasificación por reglas, pero sin la explicación en simple. Sigue con la ficha y los pliegues del detalle. |
 | El túnel de ngrok no responde | Corre de nuevo `scripts/publicar_mcp.sh`: la URL no cambia. Si el túnel no vuelve, muestra el MCP desde Claude Code local: `claude mcp add chile-law -- uv run python -m hif.servidor_mcp`. |
 | Fallan todos los anteriores | Muestra **el video grabado** de la demo completa (ver abajo), que ya está abierto en otra ventana. |
 
@@ -143,16 +130,16 @@ Estas son las preguntas exactas de `demo.json` (y de `demo_mar.json` en Calbuco)
 
 - **OBS Studio** (Linux): una escena con la ventana del navegador, en 1080p y sin audio del sistema. Agrega el micrófono si alguien narra. Graba en MP4 o MKV.
 - **Grabador de GNOME**: `Ctrl+Shift+Alt+R` abre la herramienta de captura. Elige grabar la pantalla o una ventana. Para detener, usa el botón rojo de la barra superior. El video queda en formato WebM en la carpeta `Screencasts`, dentro de Vídeos. Prueba antes con una grabación corta.
-- Sigue el guion de arriba con el chat en `--demo`, para que no haya esperas. El video dura entre 2,5 y 3 minutos.
+- Sigue el guion de arriba en la app. La investigación puede tardar de 30 a 45 s por lugar: corta las esperas al editar. El video dura entre 2,5 y 3 minutos.
 - Guarda el video en `out/` (esa carpeta no va al repo) y súbelo donde lo pida la entrega.
 
 ## Preguntas probables del jurado
 
 - **¿De dónde salen los datos del SEIA y de la SMA?** Del SEIA, el buscador público de proyectos del SEA (`seia.sea.gob.cl`), que entrega los datos en JSON sin clave. De la SMA, los datos abiertos de SNIFA (`snifa.sma.gob.cl/DatosAbiertos`): las instalaciones fiscalizadas con su ubicación, las fiscalizaciones y los procedimientos sancionatorios con su multa en UTA. El código unifica las dos fuentes con el identificador de cada proyecto en el SEIA. Lo que incumplió cada centro sale de la ficha de su procedimiento. Leímos todo el 5 de diciembre de 2026, y cada respuesta enlaza a su fuente.
-- **¿Qué pasa con un dato sin fuente?** No se muestra. Cada número sale con su fuente, su fecha y el organismo responsable. Si no hay dato público, el chat lo dice y prepara una solicitud al organismo. Ejemplo: Sernapesca no publica el estado del fondo marino de cada centro en Calbuco, y el chat ofrece el borrador para pedírselo. «Sin dato» nunca significa «sin riesgo».
+- **¿Qué pasa con un dato sin fuente?** No se muestra. Cada número sale con su fuente, su fecha y el organismo responsable. Si no hay dato público, la app lo dice y prepara una solicitud al organismo. Ejemplo: Sernapesca no publica el estado del fondo marino de cada centro en Calbuco, y la app ofrece el borrador para pedírselo. «Sin dato» nunca significa «sin riesgo».
 - **¿Qué significa la certeza ✔ ≈ ?** ✔ es un dato oficial del lugar y vigente. ≈ es un dato aproximado: de una zona general, de una capa antigua o leído de un PDF. ? significa que no hay dato público. En el mapa, ✔ marca la ubicación oficial de la SMA y ≈ una ubicación aproximada. Ejemplo: en Mejillones, 179 proyectos tienen ubicación ✔ y 471 ≈, porque el SEIA no publica coordenadas.
 - **¿Por qué no usar el SEIA directamente?** Cada servicio publica solo sus datos, y ninguno permite buscar por dirección. Nosotros juntamos esos datos.
-- **¿Y los edificios de Estación Central?** No pasan por el SEIA: los permisos los da la Dirección de Obras Municipales. El chat lo dice y ofrece pedir el Certificado de Informaciones Previas.
+- **¿Y los edificios de Estación Central?** No pasan por el SEIA: los permisos los da la Dirección de Obras Municipales. La app lo dice y ofrece pedir el Certificado de Informaciones Previas.
 - **¿Sirve para frenar proyectos?** No. También muestra quién cumplió: en Mejillones, 6 casos terminaron sin multa. En Calbuco, una salmonera terminó su procedimiento sin multa porque cumplió un programa de cumplimiento.
 - **¿Por qué no un chat de IA cualquiera?** Un chat de IA general inventa números. Aquí el código calcula cada número desde la fuente.
 - **¿Cuánto es la multa en pesos?** 8.914 UTA × $873.624 (UTA de diciembre, según el SII) = unos $7.787 millones.
