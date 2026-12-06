@@ -298,3 +298,81 @@ def test_portada_con_boton_discreto(cliente):
     html = cliente.get("/").text
     assert 'id="cuenta-boton"' in html and "/static/cuenta.js" in html
     assert cliente.get("/static/cuenta.js").status_code == 200
+
+
+# ---------- toma de cuenta anticipada: registrar el correo de otra persona antes que ella entre con Google ----------
+
+def test_vincular_google_borra_la_contrasena_del_atacante(cliente, google):
+    atacante = cliente
+    assert registrar(atacante, correo="ana@ejemplo.cl", contrasena="clave del atacante").status_code == 201
+    victima = TestClient(cliente.app)
+    state = ir_a_google(victima, google)  # Google dice que ana@ejemplo.cl es de verdad de Ana
+    assert victima.get(f"/auth/google/callback?code=abc&state={state}",
+                       follow_redirects=False).headers["location"] == "/?cuenta=google"
+    r = TestClient(cliente.app).post("/api/cuenta/entrar",
+                                     json={"correo": "ana@ejemplo.cl", "contrasena": "clave del atacante"})
+    assert r.status_code == 401 and r.json() == {"error": cuentas.MENSAJE_ENTRAR}
+
+
+def test_cookie_anterior_a_la_vinculacion_no_lee_ni_escribe(cliente, google, ruta_db, monkeypatch):
+    from hif.zona import contrato
+
+    monkeypatch.setattr(contrato, "preguntar", lambda *a: {"respuesta": "ok"})
+    atacante = cliente
+    registrar(atacante, correo="ana@ejemplo.cl", contrasena="clave del atacante")
+    victima = TestClient(cliente.app)
+    state = ir_a_google(victima, google)
+    victima.get(f"/auth/google/callback?code=abc&state={state}", follow_redirects=False)
+    victima.post("/api/preguntar", json={"pregunta": PREGUNTA})
+
+    # La cookie del atacante es de antes de la vinculación: no ve la cuenta ni el historial de Ana.
+    assert atacante.get("/api/cuenta").json()["sesion"] is False
+    assert atacante.get("/api/cuenta/consultas").status_code == 401
+    assert atacante.delete("/api/cuenta/consultas").status_code == 401
+    assert atacante.request("DELETE", "/api/cuenta", json={"confirmar": True}).status_code == 401
+    # Y tampoco escribe en ella, ni desde el chat ni desde el globo (las respuestas siguen saliendo).
+    assert atacante.post("/api/preguntar", json={"pregunta": "¿Qué hay cerca en Calbuco?"}).status_code == 200
+    assert atacante.post("/globo/api/preguntar", json={"pregunta": "¿Cómo está el aire?"}).status_code == 200
+    preguntas = [x["pregunta"] for x in victima.get("/api/cuenta/consultas").json()["consultas"]]
+    assert preguntas == [PREGUNTA]
+
+
+def test_flujos_normales_no_cambian_con_la_generacion(cliente, google):
+    # Entrar con contraseña varias veces: cada cookie sigue valiendo (no cambian las credenciales).
+    registrar(cliente)
+    primera = cliente.cookies[cuentas.COOKIE_SESION]
+    otro = TestClient(cliente.app)
+    assert otro.post("/api/cuenta/entrar", json={"correo": "ana@ejemplo.cl", "contrasena": CONTRASENA}).status_code == 200
+    cliente.post("/api/preguntar", json={"pregunta": PREGUNTA})
+    assert len(otro.get("/api/cuenta/consultas").json()["consultas"]) == 1
+    assert cliente.cookies[cuentas.COOKIE_SESION] == primera
+
+    # Volver a entrar con la misma cuenta de Google no invalida la sesión de Google anterior.
+    g1 = TestClient(cliente.app)
+    state = ir_a_google(g1, google)
+    g1.get(f"/auth/google/callback?code=abc&state={state}", follow_redirects=False)
+    google["token"] = lambda nonce: id_token(nonce, sub="google-456", email="beto@ejemplo.cl")
+    beto1 = TestClient(cliente.app)
+    state = ir_a_google(beto1, google)
+    beto1.get(f"/auth/google/callback?code=abc&state={state}", follow_redirects=False)
+    beto2 = TestClient(cliente.app)
+    state = ir_a_google(beto2, google)
+    beto2.get(f"/auth/google/callback?code=abc&state={state}", follow_redirects=False)
+    assert beto1.get("/api/cuenta").json()["usuario"]["correo"] == "beto@ejemplo.cl"
+    assert beto2.get("/api/cuenta/consultas").status_code == 200
+
+
+def test_iniciar_agrega_la_columna_a_una_base_antigua(ruta_db):
+    import sqlite3
+
+    con = sqlite3.connect(ruta_db)
+    con.executescript(cuentas.ESQUEMA.replace("    sesion_gen INTEGER NOT NULL DEFAULT 0,\n", ""))
+    con.execute("INSERT INTO usuarios (correo, hash_contrasena) VALUES (?, ?)",
+                ("ana@ejemplo.cl", cuentas.hash_contrasena(CONTRASENA)))
+    con.commit()
+    con.close()
+    db = cuentas.Cuentas(ruta_db)
+    db.iniciar()
+    db.iniciar()  # dos veces no falla
+    u = db.entrar("ana@ejemplo.cl", CONTRASENA)
+    assert u and u.gen == 0 and db.sesion(u.id, 0)
