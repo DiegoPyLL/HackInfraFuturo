@@ -1,4 +1,4 @@
-import type { ComunasMapa, Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
+import type { ClimaMapa, ComunasMapa, Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
 
 // Prefijo de la API: "/api", que Vite pasa a la API local en Python (hif/zona/api.py).
 const API = `${import.meta.env.BASE_URL}api`;
@@ -19,6 +19,13 @@ export async function mapaConfig(): Promise<MapaConfig> {
 /** Comunas comparadas (#128): las de la región de `comuna`, las de una región («02») o las de todo Chile («todas»). */
 export async function comunas(q: { comuna?: string; region?: string }): Promise<ComunasMapa> {
   const r = await fetch(`${API}/comunas?${new URLSearchParams(q as Record<string, string>)}`);
+  if (!r.ok) throw new Error(`La API respondió ${r.status}`);
+  return r.json();
+}
+
+/** Pronóstico de 7 días por comuna, de todo Chile (Open-Meteo, con caché de 3 horas en la API). */
+export async function clima(): Promise<ClimaMapa> {
+  const r = await fetch(`${API}/clima`);
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
   return r.json();
 }

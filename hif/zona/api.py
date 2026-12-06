@@ -17,6 +17,7 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/reportes?lente=mar&zona=Calbuco      (reportes de vecinos, no verificados: capa Calle)
     GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
     GET /api/comunas?comuna=Mejillones  (o ?region=02 | ?region=todas) → comunas comparadas, para el globo (#128)
+    GET /api/clima                      → pronóstico de 7 días por comuna (Open-Meteo, caché 3 h), filtro «Clima»
     GET /api/indice/metodo?comuna=Calbuco → cómo se calcula el índice, su validación con el ICVU y el ejemplo (/indice)
 
 El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rutas le dan lo que necesita:
@@ -48,7 +49,7 @@ from starlette.responses import FileResponse, JSONResponse, Response, StreamingR
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import (actuar, afectacion, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
+from hif.zona import (actuar, afectacion, clima, comparar, comunas, contrato, hallazgos, herramientas, investigar, lentes, llm,
                       metodo, metricas, paginas, plan, voz)
 
 log = logging.getLogger("hif.zona.api")
@@ -155,6 +156,10 @@ async def proyectos_ruta(request: Request) -> JSONResponse:
 async def comunas_ruta(request: Request) -> JSONResponse:
     q = request.query_params
     return JSONResponse(await run_in_threadpool(comunas.mapa, q.get("region", ""), q.get("comuna", "")))
+
+
+async def clima_ruta(request: Request) -> JSONResponse:
+    return JSONResponse(await run_in_threadpool(clima.mapa))
 
 
 async def metodo_ruta(request: Request) -> JSONResponse:
@@ -350,6 +355,7 @@ app = Starlette(routes=[
     Route("/api/herramientas/reportes", reportes_ruta),
     Route("/api/mapa/config", mapa_config),
     Route("/api/comunas", comunas_ruta),
+    Route("/api/clima", clima_ruta),
     Route("/api/metricas", metricas_ruta),
     Route("/api/indice/metodo", metodo_ruta),
     Route("/api/voz/sesion", voz_sesion),

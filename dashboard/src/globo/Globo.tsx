@@ -10,6 +10,7 @@ import {
 } from "cesium";
 import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { nombreDia, SEMANA, textoClima, valorClima } from "../clima";
 import { enlaceIndice, lectura } from "../comunas";
 import { COLOR_PROTEGIDA, ESTADO, miles } from "../componentes/comun";
 import { CAPAS_AIRE } from "../componentes/ControlCapas";
@@ -758,6 +759,9 @@ function TooltipComuna({ p, c }: { p: PropsComuna; c: CapaComunas }) {
       <strong>{p.comuna}</strong>
       <small>{e?.valor ?? "Sin dato"}{e?.percentil !== null && e?.percentil !== undefined ? ` · percentil ${miles(e.percentil)}` : ""}</small>
       {e?.puesto && <small>{e.puesto}° de {e.de} en {c.ambito}</small>}
+      {c.clima && c.clima.dia >= 0 && c.clima.mapa.comunas[p.cut]?.cielo[c.clima.dia] && (
+        <small>{c.clima.mapa.comunas[p.cut].cielo[c.clima.dia]}</small>
+      )}
     </>
   );
 }
@@ -810,7 +814,11 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
           <small className="dato-fuente"><a href={s.e.url} target="_blank" rel="noreferrer">SINCA · MMA</a> · promedios anuales orientativos</small>
         </>
       )}
-      {s.tipo === "comuna" && comuna && comunas && (() => {
+      {s.tipo === "comuna" && comuna && comunas?.clima && (
+        <FichaClima cut={comuna.cut} nombre={comuna.comuna} region={comuna.region} propia={comuna.cut === comunas.propia}
+                    clima={comunas.clima} />
+      )}
+      {s.tipo === "comuna" && comuna && comunas && !comunas.clima && (() => {
         const e = comunas.estilo[comuna.cut];
         const ind = comunas.indicador;
         const porHabitante = ind.unidad.includes("hab") || ind.id === "dim:seguridad";
@@ -850,5 +858,38 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
         </>
       )}
     </aside>
+  );
+}
+
+/** Ficha de una comuna con la capa «Clima»: el día elegido y los 7 días, con su fuente. */
+function FichaClima({ cut, nombre, region, propia, clima }: {
+  cut: string; nombre: string; region: string; propia: boolean; clima: NonNullable<CapaComunas["clima"]>;
+}) {
+  const { mapa, dia, variable } = clima;
+  const c = mapa.comunas[cut];
+  if (!c) return <><h3>{nombre}</h3><p className="nota">Sin pronóstico para esta comuna.</p></>;
+  const serie = (id: string) => (c[id] as (number | null)[] | undefined) ?? [];
+  const grados = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${miles(x, 0)}°`);
+  return (
+    <>
+      <p className="antetitulo">≈ Pronóstico · {region}</p>
+      <h3>{nombre}{propia ? " · tu comuna" : ""}</h3>
+      <p className="nota">
+        <strong>{variable.nombre}, {nombreDia(mapa.fechas, dia).toLowerCase()}: {textoClima(valorClima(c, variable, dia), variable)}</strong>
+        {dia !== SEMANA && c.cielo[dia] ? ` · ${c.cielo[dia]}` : ""}
+      </p>
+      <ul className="globo-lista">
+        {mapa.fechas.map((f, i) => (
+          <li key={f} className={i === dia ? "clima-dia activo" : "clima-dia"}>
+            <strong>{nombreDia(mapa.fechas, i)}</strong> · {c.cielo[i] ?? "—"} · {grados(serie("temp_min")[i])} / {grados(serie("temp_max")[i])}
+            {(serie("lluvia_prob")[i] ?? 0) > 0 && <> · lluvia {miles(serie("lluvia_prob")[i]!, 0)} %{(serie("lluvia_mm")[i] ?? 0) > 0 ? ` (${miles(serie("lluvia_mm")[i]!, 1)} mm)` : ""}</>}
+            {(serie("nieve")[i] ?? 0) > 0 && <> · nieve {miles(serie("nieve")[i]!, 1)} cm</>}
+          </li>
+        ))}
+      </ul>
+      <small className="dato-fuente"><a href={mapa.url} target="_blank" rel="noreferrer">{mapa.fuente}</a> · {mapa.licencia} ·
+        punto: {c.origen} ({miles(c.lat, 2)}, {miles(c.lon, 2)})</small>
+      <small className="dato-advertencia">{mapa.nota}</small>
+    </>
   );
 }

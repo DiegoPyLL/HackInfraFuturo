@@ -9,6 +9,7 @@ import {
 import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas, LeyendaCapas } from "./componentes/ControlCapas";
+import { ControlClima } from "./componentes/ControlClima";
 import { ControlComunas } from "./componentes/ControlComunas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
@@ -75,8 +76,14 @@ export function App() {
   // Capas del globo: cada capa parte como dice `visible`; lo que la persona cambia vale solo para esos proyectos.
   const [ajustesCapas, setAjustesCapas] = useState<{ de?: Proyectos; cambios: Record<string, boolean> }>({ cambios: {} });
   // Paneles del globo: «Capas» o «Comunas» (#128), uno abierto a la vez; y las comunas pintadas, si están activas.
-  const [panelGlobo, setPanelGlobo] = useState<"capas" | "comunas" | null>(null);
+  const [panelGlobo, setPanelGlobo] = useState<"capas" | "comunas" | "clima" | null>(null);
   const [capaComunas, setCapaComunas] = useState<CapaComunas | null>(null);
+  // «Clima» pinta las mismas comunas: si las dos están activas, se ve la que se tocó al último.
+  const [capaClima, setCapaClima] = useState<CapaComunas | null>(null);
+  const [ultimaCapa, setUltimaCapa] = useState<"comunas" | "clima">("comunas");
+  const alCapaComunas = useCallback((c: CapaComunas | null) => { setCapaComunas(c); if (c) setUltimaCapa("comunas"); }, []);
+  const alCapaClima = useCallback((c: CapaComunas | null) => { setCapaClima(c); if (c) setUltimaCapa("clima"); }, []);
+  const capaPintada = ultimaCapa === "clima" ? capaClima ?? capaComunas : capaComunas ?? capaClima;
   // En la portada: «Ver el mapa» oculta el chat para explorar el globo y tocar las ciudades; «Volver al chat» lo trae.
   const [verMapa, setVerMapa] = useState(false);
 
@@ -338,7 +345,7 @@ export function App() {
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
                    onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} explorando={enInicio && verMapa}
                    lugares={pines} onLugar={enfocarLugar} encuadre={encuadre}
-                   apagadas={apagadas} comunas={capaComunas} />
+                   apagadas={apagadas} comunas={capaPintada} />
           </Suspense>
         )}
         {sinGlobo && (
@@ -489,7 +496,9 @@ export function App() {
           <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa}
                         abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
           <ControlComunas comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
-                          onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={setCapaComunas} onIr={marcar} />
+                          onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={alCapaComunas} onIr={marcar} />
+          <ControlClima comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "clima"}
+                        onAbrir={(a) => setPanelGlobo(a ? "clima" : null)} onCapa={alCapaClima} onIr={marcar} />
           <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />
         </div>
       )}
