@@ -1,9 +1,9 @@
-"""El contrato de respuesta del chatbot (#33), armado desde la investigación de zona.
+"""El contrato de respuesta de `POST /api/preguntar` (#33), armado desde la investigación de zona.
 
-El chat «Lo que viene» (`chatbot/`) ya dibuja `respuesta`, `citas`, `advertencias`, `fuentes`, `mapa`, `ficha` y `accion`. Este
-módulo entrega esas mismas piezas y suma las de «Lo que viene»: `lente`, `mapa.capas[]` (GeoJSON por tipo y estado,
+Entrega `respuesta`, `citas`, `advertencias`, `fuentes`, `mapa`, `ficha` y `accion` (el formato del chat «Lo que viene»,
+ya quitado) y suma las de «Lo que viene»: `lente`, `mapa.capas[]` (GeoJSON por tipo y estado,
 con fuente y fecha), `tablero`, `escenarios`, `promesa_vs_historial`, `no_sabemos[]` con la solicitud sugerida,
-`acciones[]` y `aclaracion`. El chatbot puede llamar `POST /api/preguntar` sin cambiar nada.
+`acciones[]` y `aclaracion`. Lo usan la API (`hif/zona/api.py`) y la herramienta `investigar_zona` del MCP.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from typing import Any
 
 from hif.zona import herramientas, investigar, lentes, plan
 
-# Perfiles del chatbot ▶ perfiles del motor.
+# Perfiles del contrato (vecino, municipio, profesional) ▶ perfiles del motor.
 PERFIL_CHATBOT = {"vecino": "vivo_aqui", "municipio": "municipio", "profesional": "construyo"}
 CERTEZA = {"oficial": "✔", "aproximado": "≈", "sin_dato": "?"}
 TITULO_CAPA = {"norma": "Qué dice la norma", "construccion": "Qué se construye", "entorno": "Entorno",
@@ -207,6 +207,6 @@ def construir(salida: dict[str, Any]) -> dict[str, Any]:
 
 
 def preguntar(pregunta: str, perfil: str = "", lugar: str = "", lente: str = "") -> dict[str, Any]:
-    """Lo que responde `POST /api/preguntar`: la investigación completa, en el contrato del chatbot."""
+    """Lo que responde `POST /api/preguntar`: la investigación completa, en este contrato."""
     perfil = PERFIL_CHATBOT.get(perfil, perfil)
     return construir(investigar.investigar_todo(pregunta, lugar, perfil, lente=lente if lente in lentes.LENTES else ""))

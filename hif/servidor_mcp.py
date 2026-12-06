@@ -23,7 +23,7 @@ Lo que viene (#33), las herramientas del agente de zonas (lentes ciudad, industr
 - indicadores                 tablero de calidad de vida y escenarios (hoy, con aprobados, con en trámite)
 - fiscalizacion               lo que prometió un proyecto (RCA) frente a fiscalizaciones y sanciones de la SMA
 - imagen_satelital            Sentinel-2 antes y después del sitio de una lente, con índice de cambio (indicativo)
-- investigar_zona             la investigación completa de una zona, en el contrato del chatbot (usa Mistral)
+- investigar_zona             la investigación completa de una zona, en el contrato de respuesta (usa Mistral)
 - reportes_vecinos            reportes de vecinos por voz (capa Calle, #38): anonimizados y NO verificados
 
 Público con límites: tope diario de créditos de Croma y de gasto en Claude (hif/normativa/presupuesto.py) y, en HTTP,

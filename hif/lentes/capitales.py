@@ -100,10 +100,5 @@ GRAN_SANTIAGO: dict[str, Capital] = {
 }
 
 GRUPOS = {"capitales": CAPITALES, "gran-santiago": GRAN_SANTIAGO}
-# Todas juntas. El Gran Santiago va primero: «Puente Alto, Santiago» es Puente Alto, no la comuna de Santiago.
+# Todas juntas, para buscar cualquiera por slug (los scripts de capas y el mapa base sin red).
 PRECARGAS: dict[str, Capital] = {**GRAN_SANTIAGO, **CAPITALES}
-
-
-def grupo(slug: str) -> str:
-    """«gran-santiago» o «capital»: cómo se agrupa la lente en el selector del mapa."""
-    return "gran-santiago" if slug in GRAN_SANTIAGO else "capital"

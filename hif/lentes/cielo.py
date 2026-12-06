@@ -285,7 +285,7 @@ def imagen_satelital(proyecto: str, base: Path | None = None, en_vivo: bool = Tr
                          "mensaje": "La imagen satelital de este sitio no está disponible. Dilo así: «sin dato» no "
                                     "es «sin cambios»."}
 
-    rel = Path("data", "lentes", lugar, "cielo")  # ruta que sirve el chatbot
+    rel = Path("data", "lentes", lugar, "cielo")  # ruta que sirve la API (/api/cielo/<lugar>/…)
     indice = r["indice"]
     advertencias = [ADVERTENCIA_BASE] + list(sitio.get("advertencias") or [])
     if vieja:
