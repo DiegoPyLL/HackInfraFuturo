@@ -108,20 +108,12 @@ function piezaCitas(citas) {
 }
 
 function piezaMapa(mapa) {
-  if (!mapa || typeof mapa.lat !== "number" || typeof mapa.lon !== "number") return null;
-  const caja = el("div", { class: "mapa", role: "img", "aria-label": `Mapa: ${mapa.etiqueta || "ubicación consultada"}` });
-  const tarjeta = el("div", { class: "tarjeta" }, caja);
-  // Leaflet necesita el contenedor ya en el DOM: se inicia en el siguiente cuadro.
-  requestAnimationFrame(() => {
-    if (!window.L) { caja.append(el("div", { class: "mapa-falla", text: "No se pudo cargar el mapa (sin conexión)." })); return; }
-    const m = L.map(caja, { scrollWheelZoom: false }).setView([mapa.lat, mapa.lon], 16);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, attribution: "© OpenStreetMap",
-    }).addTo(m);
-    const marca = L.circleMarker([mapa.lat, mapa.lon], { radius: 9, color: "#0a5c52", fillColor: "#0e7a6d", fillOpacity: .9 }).addTo(m);
-    if (mapa.etiqueta) marca.bindTooltip(mapa.etiqueta, { permanent: true, direction: "top", offset: [0, -8] });
-    L.circle([mapa.lat, mapa.lon], { radius: 500, color: "#0e7a6d", weight: 1, fillOpacity: .06 }).addTo(m);
-  });
+  const conPunto = typeof mapa?.lat === "number" && typeof mapa?.lon === "number";
+  if (!mapa || (!conPunto && !mapa.lente)) return null;
+  const tarjeta = el("div", { class: "tarjeta tarjeta-mapa" });
+  // mapa.js elige Google Maps o OpenStreetMap según la llave que entregue el servidor (#43).
+  if (window.ChileMapa) window.ChileMapa.dibujar(tarjeta, mapa);
+  else tarjeta.append(el("div", { class: "mapa-falla", text: "No se pudo cargar el mapa." }));
   return tarjeta;
 }
 
