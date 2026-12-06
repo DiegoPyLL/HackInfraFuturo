@@ -222,6 +222,10 @@ export interface Frase { tono: "calma" | "serio" | "cercano" | "enfasis"; texto:
 export interface IndicadorComunas {
   id: string; tipo: "total" | "dimension" | "indicador"; nombre: string; unidad: string; fuente: string; url: string;
   fecha: string; dimension?: string; sentido?: number; advertencia?: string;
+  /** «precio»: precio de la vivienda (hif/zona/precios.py), eje aparte que no entra al puntaje del índice */
+  grupo?: "precio";
+  /** «secuencial»: el percentil no es mejor ni peor (más alto = más cara), se pinta con una sola rampa */
+  escala?: "divergente" | "secuencial";
 }
 
 export interface PropsComuna {

@@ -14,6 +14,28 @@ export const ESCALA = {
 } as const;
 export const RANGOS = ["0–20", "20–40", "40–60", "60–80", "80–100"] as const;
 
+/**
+ * Escala secuencial del precio de la vivienda: un solo tono (naranjo, el segundo de la paleta categórica, porque el
+ * azul ya lo usa la escala divergente), de más barata (claro) a más cara (oscuro). L en OKLCH en pasos iguales, tono
+ * de #f47230. Validado con dataviz/scripts/validate_palette.js --ordinal en claro (borde 2,1:1 sobre #ffffff) y en
+ * oscuro (2,4:1 sobre #191919), donde la rampa se invierte para que lo caro sea lo que más resalta. Entre pasos
+ * vecinos el ΔE es de unos 11: los nombres en el globo y la lista de comunas acompañan al color.
+ */
+export const ESCALA_PRECIO = {
+  claro: ["#ef9d79", "#e1713b", "#c74800", "#a02d00", "#7f0000"],
+  oscuro: ["#a02d00", "#c94a00", "#e5743e", "#f4a27d", "#f7d2c2"],
+} as const;
+
+export function escalaDe(ind: IndicadorComunas | undefined, oscuro: boolean): readonly string[] {
+  if (ind?.escala === "secuencial") return oscuro ? ESCALA_PRECIO.oscuro : ESCALA_PRECIO.claro;
+  return oscuro ? ESCALA.oscuro : ESCALA.claro;
+}
+
+/** Cómo leer el percentil del indicador elegido. */
+export function lectura(ind: IndicadorComunas | undefined): string {
+  return ind?.escala === "secuencial" ? "más alto, más cara" : "más es mejor";
+}
+
 export type Delimitar = "todas" | "mejores" | "peores" | "rango";
 export const CUANTAS = 5;
 
@@ -43,12 +65,16 @@ export function textoValor(p: PropsComuna, ind: IndicadorComunas): string {
   const v = valor(p, ind);
   if (v === null || v === undefined) return "Sin dato";
   if (ind.unidad === "%") return `${miles(v, 1)} %`;
+  if (ind.unidad.startsWith("$/")) return `$${miles(v, 0)}${ind.unidad.slice(1)}`;
+  if (ind.unidad === "puntos") return `${v > 0 ? "+" : ""}${miles(v, 0)} puntos`;
   if (ind.tipo !== "indicador") return `${miles(v, 0)} de 100`;
   return `${miles(v, Math.abs(v) < 100 ? 1 : 0)} ${ind.unidad}`;
 }
 
 /** «más seguras / menos seguras» cuando el indicador es de seguridad; si no, «mejor / peor ubicadas». */
 export function palabras(ind: IndicadorComunas): { mejor: string; peor: string } {
+  if (ind.escala === "secuencial") return { mejor: "más caras", peor: "más baratas" };
+  if (ind.id === "calidad_precio") return { mejor: "que más rinden por su precio", peor: "que menos rinden por su precio" };
   const seguridad = ind.id === "dim:seguridad" || ind.dimension === "seguridad";
   return seguridad ? { mejor: "más seguras", peor: "menos seguras" } : { mejor: "mejor ubicadas", peor: "peor ubicadas" };
 }
@@ -78,7 +104,7 @@ export interface Resultado {
 /** Color, lugar en el ámbito y si cada comuna queda dentro del filtro («delimitar»). */
 export function estilos(features: FeatureComuna[], ind: IndicadorComunas, delimitar: Delimitar,
                         rango: [number, number], oscuro: boolean): Resultado {
-  const escala = oscuro ? ESCALA.oscuro : ESCALA.claro;
+  const escala = escalaDe(ind, oscuro);
   const props = features.map((f) => f.properties);
   const orden = props.filter((p) => percentil(p, ind) !== null)
     .sort((a, b) => percentil(b, ind)! - percentil(a, ind)! || a.comuna.localeCompare(b.comuna, "es"));

@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from hif.zona import cercanos
+from hif.zona import cercanos, precios
 from hif.zona.indice import DIMENSIONES, INDICADORES, _percentiles
 
 CARPETA = Path(__file__).resolve().parents[2] / "data" / "comunas"
@@ -99,7 +99,7 @@ def indicadores() -> list[dict[str, Any]]:
         salida.append({"id": ind, "tipo": "indicador", "nombre": nombre, "dimension": dim, "sentido": sentido,
                        "unidad": UNIDADES[ind], **f,
                        "advertencia": ADVERTENCIA_DELITOS if ind in ("delitos", "violentos") else ""})
-    return salida
+    return salida + precios.indicadores()   # «Precio de la vivienda»: eje aparte, no entra al puntaje
 
 
 def mapa(region: str = "", comuna: str = "") -> dict[str, Any]:
@@ -122,9 +122,11 @@ def mapa(region: str = "", comuna: str = "") -> dict[str, Any]:
             d = datos.get(cut)
             if not d:
                 continue
+            pv, pp = precios.valores().get(cut, {}), precios.percentiles().get(cut, {})
             features.append({"type": "Feature", "geometry": f["geometry"], "properties": {
                 "cut": cut, "comuna": d["comuna"], "cut_reg": cut_reg, "region": d["region"],
-                "poblacion": d.get("poblacion"), "valores": d["valores"], "percentiles": d["percentiles"],
+                "poblacion": d.get("poblacion"), "valores": {**d["valores"], **pv},
+                "percentiles": {**d["percentiles"], **pp},
                 "dimensiones": d["dimensiones"], "puntaje": d["puntaje"], "lugar": d.get("lugar"), "de": d.get("de"),
                 "rangos": _rangos().get(cut, {}),
                 "areas_verdes_dudoso": d.get("areas_verdes_dudoso", False)}})

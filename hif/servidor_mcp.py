@@ -367,9 +367,11 @@ def comparar_comunas(comunas: list[str]) -> dict[str, Any]:
     seguridad, medio ambiente, salud y educación cercanas, conectividad digital), the raw value of each indicator
     (Censo 2024, CEAD 2025, RETC 2025, SINIM, MINSAL, MINEDUC) and what is missing («faltan»). «validacion» says how
     well the index orders the 99 ICVU communes (Spearman rho, mean score per ICVU level) and where they disagree.
-    The index does not measure jobs, income, business or housing, which the ICVU does.
+    The index does not measure jobs, income, business or housing, which the ICVU does. «precio» is a separate axis,
+    not part of the score: price per m² in listings (Aguila, CC BY 4.0), % of tax-exempt properties (SII) and quality
+    of life against price (index percentile minus price percentile).
     """
-    from hif.zona import indice
+    from hif.zona import indice, precios
 
     def comparar():
         filas = []
@@ -378,7 +380,8 @@ def comparar_comunas(comunas: list[str]) -> dict[str, Any]:
             filas.append({"comuna": nombre, "sin_dato": True} if r is None else
                          {k: v for k, v in r.items() if k != "valores"} | {
                              "valores": {k: (round(v, 2) if isinstance(v, float) else v)
-                                         for k, v in r["valores"].items()}})
+                                         for k, v in r["valores"].items()}} | {
+                             "precio": precios.texto_comuna(nombre) or "sin dato"})
         return {"comunas": filas, "indicadores": [{"id": i, "nombre": n, "dimension": d, "icvu": e}
                                                   for i, n, d, _, e in indice.INDICADORES],
                 "validacion": indice.validar_icvu()}
