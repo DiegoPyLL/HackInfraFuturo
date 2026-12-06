@@ -257,4 +257,25 @@ export interface EstiloComuna {
 export interface CapaComunas {
   features: FeatureComuna[]; estilo: Record<string, EstiloComuna>; indicador: IndicadorComunas; propia: string;
   ambito: string; palabras: { mejor: string; peor: string }; dimensiones: { clave: string; nombre: string }[];
+  /** Si viene, la capa es el clima (botón «Clima»): la ficha muestra el pronóstico de la comuna y no percentiles. */
+  clima?: { mapa: ClimaMapa; dia: number; variable: VariableClima };
 }
+
+/** Una variable del pronóstico que se puede pintar (hif/zona/clima.py): cortes de sus 5 clases y su escala. */
+export interface VariableClima {
+  id: string; nombre: string; unidad: string; cortes: number[];
+  escala: "lluvia" | "temperatura" | "viento" | "nieve" | "uv";
+}
+
+/** Pronóstico de 7 días por comuna (GET /api/clima). Cada variable es una lista por día; null = sin dato. */
+export interface ClimaComuna {
+  comuna: string; lat: number; lon: number; origen: string; cielo: (string | null)[];
+  [variable: string]: (number | null)[] | (string | null)[] | string | number;
+}
+
+export interface ClimaMapa {
+  disponible: boolean; generado: string; fechas: string[]; desactualizado: boolean; aviso: string;
+  variables: VariableClima[]; fuente: string; url: string; licencia: string; nota: string;
+  comunas: Record<string, ClimaComuna>;
+}
+

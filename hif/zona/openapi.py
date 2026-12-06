@@ -316,6 +316,19 @@ PATHS: dict[str, dict[str, Any]] = {
         mcp="comparar_comunas", errores=(),
         parametros=[_q("comuna", _s(), "Una comuna (devuelve su región).", ejemplo="Mejillones"),
                     _q("region", _s(), "Código CUT de región (`02`) o `todas`.")])},
+    "/api/clima": {"get": _op(
+        "Comunas y métricas", "Pronóstico del tiempo por comuna",
+        "Pronóstico diario de 7 días (lluvia, temperatura, ráfagas, nieve, UV y estado del cielo) en el lugar poblado "
+        "principal de cada comuna, de Open-Meteo (CC BY 4.0). Caché de 3 horas; sin red devuelve el último guardado "
+        "con `desactualizado: true`. Es lo que pinta el filtro «Clima» del globo.",
+        _json(_obj({"disponible": {"type": "boolean"}, "generado": _s(), "fechas": _lista(_s()),
+                    "desactualizado": {"type": "boolean"}, "aviso": _s(),
+                    "variables": _lista(_obj({"id": _s(), "nombre": _s(), "unidad": _s(),
+                                              "cortes": _lista(_n()), "escala": _s()})),
+                    "fuente": _s(), "url": _s(), "licencia": _s(), "nota": _s(),
+                    "comunas": {"type": "object", "description": "Por CUT: comuna, lat, lon, origen, cielo y una "
+                                                                 "lista de 7 valores por variable."}})),
+        errores=())},
     "/api/metricas": {"get": _op(
         "Comunas y métricas", "Inventario de lo precargado",
         "Todo lo que hay listo, sin red: por comuna (población, proyectos SEIA por estado, unidades SMA, "

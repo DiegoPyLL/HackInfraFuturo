@@ -502,6 +502,10 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .campo-comunas select { font: inherit; font-size: 13.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--texto); padding: 7px 10px; border-radius: var(--r-interno); border: 1px solid var(--borde); background: var(--superficie); }
 .control-comunas .segmentos { flex-wrap: wrap; }
 .control-comunas .segmento:disabled { opacity: .5; cursor: default; }
+.segmentos-dias .segmento { padding: 5px 9px; font-size: 12.5px; }
+.clima-tuya { margin: 0; }
+.globo-lista .clima-dia { font-variant-numeric: tabular-nums; }
+.globo-lista .clima-dia.activo { font-weight: 600; }
 .rango-comunas { display: grid; gap: 6px; font-size: 12.5px; color: var(--texto-2); }
 .rango-comunas label { display: grid; gap: 2px; }
 .rango-comunas strong { color: var(--texto); font-variant-numeric: tabular-nums; }
