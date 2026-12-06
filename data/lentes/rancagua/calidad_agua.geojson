@@ -1,0 +1,965 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "rancagua",
+  "caja": [
+   -70.9585,
+   -34.3215,
+   -70.5909,
+   -33.9817
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 31,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73548567,
+     -34.020536
+    ]
+   },
+   "properties": {
+    "id": "dga:05713003",
+    "red": "DGA",
+    "cod_bna": "05713003",
+    "nombre": "Estero Codegua En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Mostazal",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Rio Maipo Medio",
+    "actualizado": "2022-07-01",
+    "lat": -34.020536,
+    "lon": -70.73548567,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.60402072,
+     -34.25607037
+    ]
+   },
+   "properties": {
+    "id": "dga:06010001",
+    "red": "DGA",
+    "cod_bna": "06010001",
+    "nombre": "Canal Sauzal Antes Rio Cachapoal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Machalí",
+    "vigente": false,
+    "desde": "1972-10-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.25607037,
+    "lon": -70.60402072,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.70232408,
+     -34.22002849
+    ]
+   },
+   "properties": {
+    "id": "dga:06010002",
+    "red": "DGA",
+    "cod_bna": "06010002",
+    "nombre": "Canal Entrada Planta Las Rosas (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1971-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.22002849,
+    "lon": -70.70232408,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.70232408,
+     -34.22002849
+    ]
+   },
+   "properties": {
+    "id": "dga:06010003",
+    "red": "DGA",
+    "cod_bna": "06010003",
+    "nombre": "Canal Salida Planta Las Rosas (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1971-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.22002849,
+    "lon": -70.70232408,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.70232408,
+     -34.22002849
+    ]
+   },
+   "properties": {
+    "id": "dga:06010004",
+    "red": "DGA",
+    "cod_bna": "06010004",
+    "nombre": "Estero Cauquenes Antesd Rio Cachapoal (C",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1967-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.22002849,
+    "lon": -70.70232408,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.73116439,
+     -34.21201427
+    ]
+   },
+   "properties": {
+    "id": "dga:06010005",
+    "red": "DGA",
+    "cod_bna": "06010005",
+    "nombre": "Rio Cachapoal En Bocatoma Canales (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": true,
+    "desde": "1975-02-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.21201427,
+    "lon": -70.73116439,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.65214118,
+     -34.28721652
+    ]
+   },
+   "properties": {
+    "id": "dga:06010006",
+    "red": "DGA",
+    "cod_bna": "06010006",
+    "nombre": "Estero Cauquenes Antes Tranque Parron",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.28721652,
+    "lon": -70.65214118,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66881317,
+     -34.27054335
+    ]
+   },
+   "properties": {
+    "id": "dga:06010007",
+    "red": "DGA",
+    "cod_bna": "06010007",
+    "nombre": "Tranque Parron (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.27054335,
+    "lon": -70.66881317,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66881317,
+     -34.27054335
+    ]
+   },
+   "properties": {
+    "id": "dga:06010008",
+    "red": "DGA",
+    "cod_bna": "06010008",
+    "nombre": "Filtraciones Tranque Parron (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.27054335,
+    "lon": -70.66881317,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66881317,
+     -34.27054335
+    ]
+   },
+   "properties": {
+    "id": "dga:06010009",
+    "red": "DGA",
+    "cod_bna": "06010009",
+    "nombre": "Junta Salida Y Filtraciones Tranque Parron",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1973-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.27054335,
+    "lon": -70.66881317,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66882065,
+     -34.2538796
+    ]
+   },
+   "properties": {
+    "id": "dga:06010010",
+    "red": "DGA",
+    "cod_bna": "06010010",
+    "nombre": "Tranque Relave Colihues (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1977-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.2538796,
+    "lon": -70.66882065,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.6735092,
+     -34.24496986
+    ]
+   },
+   "properties": {
+    "id": "dga:06010011",
+    "red": "DGA",
+    "cod_bna": "06010011",
+    "nombre": "Salida Tranque Colihues (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1977-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.24496986,
+    "lon": -70.6735092,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.66882065,
+     -34.2538796
+    ]
+   },
+   "properties": {
+    "id": "dga:06010012",
+    "red": "DGA",
+    "cod_bna": "06010012",
+    "nombre": "Canal Salida Tranque Parron (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.2538796,
+    "lon": -70.66882065,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.75437775,
+     -34.19301904
+    ]
+   },
+   "properties": {
+    "id": "dga:06010013",
+    "red": "DGA",
+    "cod_bna": "06010013",
+    "nombre": "Rio Cachapoal En Panamericana (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Rancagua",
+    "vigente": false,
+    "desde": "1966-01-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.19301904,
+    "lon": -70.75437775,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.68630834,
+     -34.23776109
+    ]
+   },
+   "properties": {
+    "id": "dga:06010020",
+    "red": "DGA",
+    "cod_bna": "06010020",
+    "nombre": "Pozo Minera Valle Central",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Requínoa",
+    "vigente": false,
+    "desde": "2000-01-01",
+    "hasta": "2021-02-24",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.23776109,
+    "lon": -70.68630834,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.92297868,
+     -34.18852589
+    ]
+   },
+   "properties": {
+    "id": "dga:06010021",
+    "red": "DGA",
+    "cod_bna": "06010021",
+    "nombre": "Aguacoop Ltda",
+    "medio": "cauce de agua superficial",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2016-03-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18852589,
+    "lon": -70.92297868,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71560311,
+     -34.19985247
+    ]
+   },
+   "properties": {
+    "id": "dga:06010024",
+    "red": "DGA",
+    "cod_bna": "06010024",
+    "nombre": "Apr San Joaquin De Los Mayos Planta N°2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Machalí",
+    "vigente": true,
+    "desde": "2014-10-13",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.19985247,
+    "lon": -70.71560311,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.83204849,
+     -34.18136072
+    ]
+   },
+   "properties": {
+    "id": "dga:06010025",
+    "red": "DGA",
+    "cod_bna": "06010025",
+    "nombre": "Apr Punta De Cortes",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rancagua",
+    "vigente": true,
+    "desde": "2018-10-11",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18136072,
+    "lon": -70.83204849,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.86282065,
+     -34.22142805
+    ]
+   },
+   "properties": {
+    "id": "dga:06010026",
+    "red": "DGA",
+    "cod_bna": "06010026",
+    "nombre": "Apr Olivar Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Olivar",
+    "vigente": true,
+    "desde": "2018-10-17",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.22142805,
+    "lon": -70.86282065,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.84589924,
+     -34.18714031
+    ]
+   },
+   "properties": {
+    "id": "dga:06011001",
+    "red": "DGA",
+    "cod_bna": "06011001",
+    "nombre": "Estero De La Cadena Antes Junta Rio Cachapoal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Rancagua",
+    "vigente": true,
+    "desde": "1968-01-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.18714031,
+    "lon": -70.84589924,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.72050743,
+     -34.10623052
+    ]
+   },
+   "properties": {
+    "id": "dga:06011002",
+    "red": "DGA",
+    "cod_bna": "06011002",
+    "nombre": "Estero La Cadena En Puente Panamericana",
+    "medio": "cauce de agua superficial",
+    "comuna": "Rancagua",
+    "vigente": false,
+    "desde": "1974-06-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.10623052,
+    "lon": -70.72050743,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.64870671,
+     -34.07915338
+    ]
+   },
+   "properties": {
+    "id": "dga:06011025",
+    "red": "DGA",
+    "cod_bna": "06011025",
+    "nombre": "Apr El Carmen Bajo",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Codegua",
+    "vigente": true,
+    "desde": "2015-11-06",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.07915338,
+    "lon": -70.64870671,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.71732863,
+     -34.11414707
+    ]
+   },
+   "properties": {
+    "id": "dga:06011026",
+    "red": "DGA",
+    "cod_bna": "06011026",
+    "nombre": "Apr La Palma",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rancagua",
+    "vigente": true,
+    "desde": "2014-10-13",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.11414707,
+    "lon": -70.71732863,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.74981236,
+     -34.10693458
+    ]
+   },
+   "properties": {
+    "id": "dga:06011027",
+    "red": "DGA",
+    "cod_bna": "06011027",
+    "nombre": "Apr Tuniche",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Graneros",
+    "vigente": true,
+    "desde": "2014-10-13",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.10693458,
+    "lon": -70.74981236,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.69431346,
+     -34.14353844
+    ]
+   },
+   "properties": {
+    "id": "dga:06011029",
+    "red": "DGA",
+    "cod_bna": "06011029",
+    "nombre": "Apr Los Molinos Quemados",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Rancagua",
+    "vigente": true,
+    "desde": "2018-10-10",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.14353844,
+    "lon": -70.69431346,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95053178,
+     -34.23814235
+    ]
+   },
+   "properties": {
+    "id": "dga:06012001",
+    "red": "DGA",
+    "cod_bna": "06012001",
+    "nombre": "Rio Cachapoal En Puente Coinco (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "1973-02-01",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.23814235,
+    "lon": -70.95053178,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.93205481,
+     -34.21775973
+    ]
+   },
+   "properties": {
+    "id": "dga:06012021",
+    "red": "DGA",
+    "cod_bna": "06012021",
+    "nombre": "Apr California",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2015-10-26",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.21775973,
+    "lon": -70.93205481,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94046937,
+     -34.19941312
+    ]
+   },
+   "properties": {
+    "id": "dga:06012030",
+    "red": "DGA",
+    "cod_bna": "06012030",
+    "nombre": "Apr Union Polonia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Doñihue",
+    "vigente": true,
+    "desde": "2018-10-11",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.19941312,
+    "lon": -70.94046937,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.80547086,
+     -34.30051649
+    ]
+   },
+   "properties": {
+    "id": "dga:06014011",
+    "red": "DGA",
+    "cod_bna": "06014011",
+    "nombre": "Apr Santa Amalia",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Requínoa",
+    "vigente": true,
+    "desde": "2018-10-29",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.30051649,
+    "lon": -70.80547086,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.76890568,
+     -34.31896662
+    ]
+   },
+   "properties": {
+    "id": "dga:06014012",
+    "red": "DGA",
+    "cod_bna": "06014012",
+    "nombre": "Apr Los Boldos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Requínoa",
+    "vigente": true,
+    "desde": "2018-10-29",
+    "hasta": "",
+    "subcuenca": "Cachapoal Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -34.31896662,
+    "lon": -70.76890568,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.88343637,
+     -34.03386786
+    ]
+   },
+   "properties": {
+    "id": "dga:06042002",
+    "red": "DGA",
+    "cod_bna": "06042002",
+    "nombre": "Efluente Tranque Caren (Ca)",
+    "medio": "cauce de agua superficial",
+    "comuna": "Alhué",
+    "vigente": false,
+    "desde": "1995-02-01",
+    "hasta": "2003-01-28",
+    "subcuenca": "Estero Alhue",
+    "actualizado": "2022-07-01",
+    "lat": -34.03386786,
+    "lon": -70.88343637,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

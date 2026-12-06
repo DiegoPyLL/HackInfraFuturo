@@ -1,0 +1,660 @@
+{
+ "type": "FeatureCollection",
+ "comuna": "Arica",
+ "consultado": "2026-12-06",
+ "fuente": {
+  "fuente": "MINSAL · Establecimientos de salud de Chile (febrero 2026)",
+  "url": "https://geoportal.cl/geoportal/catalog/37171/Establecimientos%20de%20salud%20de%20Chile%20Febrero%202026",
+  "responsable": "Ministerio de Salud (DEIS)",
+  "corte": "2026-02-12",
+  "consultado": "2026-12-06",
+  "certeza": "oficial",
+  "nota": "Solo hospitales, clínicas, atención primaria (CESFAM, CECOSF, postas) y urgencias (SAPU, SAR, SUR) vigentes."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "101215",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.250049,
+     -18.544416
+    ]
+   },
+   "properties": {
+    "codigo": "101215",
+    "nombre": "Complejo Penitenciario",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Fuerzas Armadas y de Orden",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cuesta de Acha",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.248665,
+     -18.548566
+    ]
+   },
+   "properties": {
+    "codigo": "201017",
+    "nombre": "Complejo Penitenciario Femenino de Arica",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Fuerzas Armadas y de Orden",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cuesta de Ancha Ruta A 5KM",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.312948,
+     -18.482478
+    ]
+   },
+   "properties": {
+    "codigo": "101100",
+    "nombre": "Hospital Regional Dr. Juan Noé Crevani (Arica)",
+    "tipo": "Hospital",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "18 de Septiembre 1000",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200601",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.313964,
+     -18.482428
+    ]
+   },
+   "properties": {
+    "codigo": "200601",
+    "nombre": "Hospital de Día Adulto Arica",
+    "tipo": "Hospital de Dia Adulto",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Arturo Gallo, interior Hospital Regional Dr. Juan Noé Crevanni",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.310259,
+     -18.483883
+    ]
+   },
+   "properties": {
+    "codigo": "201559",
+    "nombre": "Hospital de Día Infanto Adolescente (Arica)",
+    "tipo": "Hospital de Día Infanto Adolescente",
+    "categoria": "hospital",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "18 de Sepriembre 1210",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "201855",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.309107,
+     -18.499557
+    ]
+   },
+   "properties": {
+    "codigo": "201855",
+    "nombre": "SAPU CORTO Matrona Rosa Vascope Zarzola",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Volcán Guallatire 1070",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200094",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.290758,
+     -18.437478
+    ]
+   },
+   "properties": {
+    "codigo": "200094",
+    "nombre": "SAPU Marco Antonio Carvajal Moreno",
+    "tipo": "Servicio de Atención Primaria de Urgencia (SAPU)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAPU)",
+    "direccion": "Cancha Rayada 4149",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200095",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.282275,
+     -18.483845
+    ]
+   },
+   "properties": {
+    "codigo": "200095",
+    "nombre": "SAR E.U. Iris Véliz Hume",
+    "tipo": "Servicio de Atención Primaria de Urgencia de Alta Resolutividad (SAR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SAR)",
+    "direccion": "Barros Luco 2345",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200849",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.557384,
+     -18.197592
+    ]
+   },
+   "properties": {
+    "codigo": "200849",
+    "nombre": "SUR Putre",
+    "tipo": "Servicio de Urgencia Rural (SUR)",
+    "categoria": "urgencia",
+    "prestador": "Público",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Ambulatoria (SUR)",
+    "direccion": "Baquedano 121",
+    "comuna": "Putre",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101704",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.31259,
+     -18.49486
+    ]
+   },
+   "properties": {
+    "codigo": "101704",
+    "nombre": "Centro Comunitario de Salud Familiar Cerro La Cruz",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Rafael Sotomayor 1496",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101702",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28904,
+     -18.43587
+    ]
+   },
+   "properties": {
+    "codigo": "101702",
+    "nombre": "Centro Comunitario de Salud Familiar Dr. Miguel Massa Sassi",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Francisco Urzúa 4241",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101703",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28075,
+     -18.45908
+    ]
+   },
+   "properties": {
+    "codigo": "101703",
+    "nombre": "Centro Comunitario de Salud Familiar Dr. René García Valenzuela",
+    "tipo": "Centro Comunitario de Salud Familiar (CECOSF)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Capitán Ávalos 1462",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101302",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29081,
+     -18.43766
+    ]
+   },
+   "properties": {
+    "codigo": "101302",
+    "nombre": "Centro de Salud Familiar Dr. Amador Neghme de Arica",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Cancha Rayada 4149",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101303",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.28242,
+     -18.48392
+    ]
+   },
+   "properties": {
+    "codigo": "101303",
+    "nombre": "Centro de Salud Familiar E.U. Iris Veliz Hume (Ex Oriente)",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Las Torres 2699",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29055,
+     -18.42689
+    ]
+   },
+   "properties": {
+    "codigo": "101307",
+    "nombre": "Centro de Salud Familiar Eugenio Petruccelli Astudillo (ex Punta Norte)",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Linderos Poniente 4752",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200866",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.3088,
+     -18.49939
+    ]
+   },
+   "properties": {
+    "codigo": "200866",
+    "nombre": "Centro de Salud Familiar Matrona Rosa Vascopé Zarzola",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Volcán Guallatire",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.55734,
+     -18.19761
+    ]
+   },
+   "properties": {
+    "codigo": "101304",
+    "nombre": "Centro de Salud Familiar Putre",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Baquedano 261",
+    "comuna": "Putre",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101305",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.30818,
+     -18.48023
+    ]
+   },
+   "properties": {
+    "codigo": "101305",
+    "nombre": "Centro de Salud Familiar Remigio Sapunar Marín",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Silva Arriagada 1020",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.29603,
+     -18.47684
+    ]
+   },
+   "properties": {
+    "codigo": "101300",
+    "nombre": "Centro de Salud Familiar Víctor Bertín Soto",
+    "tipo": "Centro de Salud Familiar (CESFAM)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Belén 1635",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.51474,
+     -18.4681
+    ]
+   },
+   "properties": {
+    "codigo": "101402",
+    "nombre": "Posta de Salud Rural Belén (Putre)",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Belén",
+    "comuna": "Putre",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101406",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.74486,
+     -18.83323
+    ]
+   },
+   "properties": {
+    "codigo": "101406",
+    "nombre": "Posta de Salud Rural Codpa",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Codpa",
+    "comuna": "Camarones",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101401",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.06734,
+     -18.45246
+    ]
+   },
+   "properties": {
+    "codigo": "101401",
+    "nombre": "Posta de Salud Rural Poconchile",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Valle de Lluta, Km. 38",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101400",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.17858,
+     -18.51829
+    ]
+   },
+   "properties": {
+    "codigo": "101400",
+    "nombre": "Posta de Salud Rural San Miguel de Azapa",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Valle de Azapa, Km. 2",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.05582,
+     -18.57422
+    ]
+   },
+   "properties": {
+    "codigo": "101408",
+    "nombre": "Posta de Salud Rural Sobraya",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Valle de Azapa, Km. 27",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101407",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.4944,
+     -18.58171
+    ]
+   },
+   "properties": {
+    "codigo": "101407",
+    "nombre": "Posta de Salud Rural Ticnamar",
+    "tipo": "Posta de Salud Rural (PSR)",
+    "categoria": "aps",
+    "prestador": "Público",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Caserío de Tignamar",
+    "comuna": "Putre",
+    "en_comuna": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "200559",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.301056,
+     -18.469418
+    ]
+   },
+   "properties": {
+    "codigo": "200559",
+    "nombre": "Clínica Fleming Arica",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "Argentina 2249",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101212",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.315702,
+     -18.481642
+    ]
+   },
+   "properties": {
+    "codigo": "101212",
+    "nombre": "Clínica San Agustín",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": false,
+    "tipo_urgencia": "No Aplica",
+    "direccion": "21 de Mayo 720",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "101213",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.306769,
+     -18.483417
+    ]
+   },
+   "properties": {
+    "codigo": "101213",
+    "nombre": "Clínica San José",
+    "tipo": "Clínica",
+    "categoria": "clinica",
+    "prestador": "Privado",
+    "urgencia": true,
+    "tipo_urgencia": "Urgencia Hospitalaria (UEH)",
+    "direccion": "Juan Noé 1370",
+    "comuna": "Arica",
+    "en_comuna": true
+   }
+  }
+ ]
+}

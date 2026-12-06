@@ -1,0 +1,755 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "la-serena",
+  "caja": [
+   -71.4091,
+   -30.1642,
+   -70.9463,
+   -29.5831
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 24,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.27827138,
+     -29.62838197
+    ]
+   },
+   "properties": {
+    "id": "dga:04200011",
+    "red": "DGA",
+    "cod_bna": "04200011",
+    "nombre": "Apr Caleta De Hornos",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Higuera",
+    "vigente": true,
+    "desde": "2016-10-12",
+    "hasta": "",
+    "subcuenca": "Costeras entre Rio Los Choros y Rio Elqui",
+    "actualizado": "2022-07-01",
+    "lat": -29.62838197,
+    "lon": -71.27827138,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.9692842,
+     -29.96310977
+    ]
+   },
+   "properties": {
+    "id": "dga:04323015",
+    "red": "DGA",
+    "cod_bna": "04323015",
+    "nombre": "Apr Marquesa-Nueva Talcuna",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "2016-10-04",
+    "hasta": "",
+    "subcuenca": "R. Elqui Medio",
+    "actualizado": "2022-07-01",
+    "lat": -29.96310977,
+    "lon": -70.9692842,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.94942734,
+     -29.97296853
+    ]
+   },
+   "properties": {
+    "id": "dga:04323016",
+    "red": "DGA",
+    "cod_bna": "04323016",
+    "nombre": "Apr El Molle - Polla Alta",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "2016-10-04",
+    "hasta": "",
+    "subcuenca": "R. Elqui Medio",
+    "actualizado": "2022-07-01",
+    "lat": -29.97296853,
+    "lon": -70.94942734,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.98908005,
+     -29.99562492
+    ]
+   },
+   "properties": {
+    "id": "dga:04330002",
+    "red": "DGA",
+    "cod_bna": "04330002",
+    "nombre": "Apr La Calera",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Vicuña",
+    "vigente": true,
+    "desde": "2016-10-18",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.99562492,
+    "lon": -70.98908005,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.0847079,
+     -29.96260531
+    ]
+   },
+   "properties": {
+    "id": "dga:04331001",
+    "red": "DGA",
+    "cod_bna": "04331001",
+    "nombre": "Rio Elqui En Punta De Piedra",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Serena",
+    "vigente": false,
+    "desde": "1972-01-01",
+    "hasta": "1965-05-01",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.96260531,
+    "lon": -71.0847079,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.00733417,
+     -29.98748073
+    ]
+   },
+   "properties": {
+    "id": "dga:04331019",
+    "red": "DGA",
+    "cod_bna": "04331019",
+    "nombre": "Apr Pelícana",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-11",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.98748073,
+    "lon": -71.00733417,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.05491493,
+     -29.97444093
+    ]
+   },
+   "properties": {
+    "id": "dga:04331020",
+    "red": "DGA",
+    "cod_bna": "04331020",
+    "nombre": "Apr Las Rojas",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-06",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.97444093,
+    "lon": -71.05491493,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.11590338,
+     -29.93809236
+    ]
+   },
+   "properties": {
+    "id": "dga:04331021",
+    "red": "DGA",
+    "cod_bna": "04331021",
+    "nombre": "Apr Coquimbo Altovalsol",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-06",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.93809236,
+    "lon": -71.11590338,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.09193729,
+     -29.98028129
+    ]
+   },
+   "properties": {
+    "id": "dga:04331022",
+    "red": "DGA",
+    "cod_bna": "04331022",
+    "nombre": "Apr Gabriela Mistral",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-13",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.98028129,
+    "lon": -71.09193729,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.95350418,
+     -29.63632571
+    ]
+   },
+   "properties": {
+    "id": "dga:04332000",
+    "red": "DGA",
+    "cod_bna": "04332000",
+    "nombre": "Apr Almirante La Torre",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-16",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.63632571,
+    "lon": -70.95350418,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.18686545,
+     -29.89537207
+    ]
+   },
+   "properties": {
+    "id": "dga:04334003",
+    "red": "DGA",
+    "cod_bna": "04334003",
+    "nombre": "Apr Islon",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-17",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.89537207,
+    "lon": -71.18686545,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.1203731,
+     -29.83760975
+    ]
+   },
+   "properties": {
+    "id": "dga:04334004",
+    "red": "DGA",
+    "cod_bna": "04334004",
+    "nombre": "Apr Lambert",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-17",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.83760975,
+    "lon": -71.1203731,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.12088624,
+     -29.87948909
+    ]
+   },
+   "properties": {
+    "id": "dga:04334005",
+    "red": "DGA",
+    "cod_bna": "04334005",
+    "nombre": "Apr El Romero",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-17",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.87948909,
+    "lon": -71.12088624,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25275551,
+     -29.8958416
+    ]
+   },
+   "properties": {
+    "id": "dga:04335001",
+    "red": "DGA",
+    "cod_bna": "04335001",
+    "nombre": "Rio Elqui En La Serena",
+    "medio": "cauce de agua superficial",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "1970-01-01",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.8958416,
+    "lon": -71.25275551,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.25542868,
+     -29.87018465
+    ]
+   },
+   "properties": {
+    "id": "dga:04335011",
+    "red": "DGA",
+    "cod_bna": "04335011",
+    "nombre": "Pozo Parcela 164 Vega Norte A-2",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.87018465,
+    "lon": -71.25542868,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2693302,
+     -29.91907554
+    ]
+   },
+   "properties": {
+    "id": "dga:04335012",
+    "red": "DGA",
+    "cod_bna": "04335012",
+    "nombre": "Pozo Parcela 484 Esquina C-13",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -29.91907554,
+    "lon": -71.2693302,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.16376725,
+     -29.92462183
+    ]
+   },
+   "properties": {
+    "id": "dga:04335013",
+    "red": "DGA",
+    "cod_bna": "04335013",
+    "nombre": "Pozo Alfalfares C-14",
+    "medio": "pozo de agua subterránea",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "R. Elqui Bajo",
+    "actualizado": "2022-07-01",
+    "lat": -29.92462183,
+    "lon": -71.16376725,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.28833232,
+     -29.98054115
+    ]
+   },
+   "properties": {
+    "id": "dga:04400001",
+    "red": "DGA",
+    "cod_bna": "04400001",
+    "nombre": "Estero Culebron En El Sifon",
+    "medio": "cauce de agua superficial",
+    "comuna": "Coquimbo",
+    "vigente": true,
+    "desde": "",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -29.98054115,
+    "lon": -71.28833232,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.22329516,
+     -29.97200298
+    ]
+   },
+   "properties": {
+    "id": "dga:04400043",
+    "red": "DGA",
+    "cod_bna": "04400043",
+    "nombre": "Apr Huachalalume",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "La Serena",
+    "vigente": true,
+    "desde": "2016-10-03",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -29.97200298,
+    "lon": -71.22329516,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.233507,
+     -30.10118392
+    ]
+   },
+   "properties": {
+    "id": "dga:04400045",
+    "red": "DGA",
+    "cod_bna": "04400045",
+    "nombre": "Apr Captacion El Peñon Aguas Del Valle Pozo 1",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coquimbo",
+    "vigente": true,
+    "desde": "2019-06-19",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -30.10118392,
+    "lon": -71.233507,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2328273,
+     -30.1027922
+    ]
+   },
+   "properties": {
+    "id": "dga:04400046",
+    "red": "DGA",
+    "cod_bna": "04400046",
+    "nombre": "Apr Captacion El Peñon Aguas Del Valle Pozo 2",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coquimbo",
+    "vigente": true,
+    "desde": "2019-06-19",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -30.1027922,
+    "lon": -71.2328273,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2355177,
+     -30.1024758
+    ]
+   },
+   "properties": {
+    "id": "dga:04400047",
+    "red": "DGA",
+    "cod_bna": "04400047",
+    "nombre": "Apr Captacion El Peñon Aguas Del Valle Pozo 3",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coquimbo",
+    "vigente": true,
+    "desde": "2019-06-19",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -30.1024758,
+    "lon": -71.2355177,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.2449887,
+     -30.08451576
+    ]
+   },
+   "properties": {
+    "id": "dga:04400048",
+    "red": "DGA",
+    "cod_bna": "04400048",
+    "nombre": "Apr Captacion El Peñon Aguas Del Valle Ferro 10",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coquimbo",
+    "vigente": true,
+    "desde": "2019-06-19",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -30.08451576,
+    "lon": -71.2449887,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.24612957,
+     -30.08221394
+    ]
+   },
+   "properties": {
+    "id": "dga:04410004",
+    "red": "DGA",
+    "cod_bna": "04410004",
+    "nombre": "Apr Captacion El Peñon Aguas Del Valle Ferronor 9",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Coquimbo",
+    "vigente": true,
+    "desde": "2019-06-19",
+    "hasta": "",
+    "subcuenca": " E.  El Culebron - Q. El Romeral (Incl.)",
+    "actualizado": "2022-07-01",
+    "lat": -30.08221394,
+    "lon": -71.24612957,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

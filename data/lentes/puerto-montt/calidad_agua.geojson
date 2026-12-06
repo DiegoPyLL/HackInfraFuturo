@@ -1,0 +1,515 @@
+{
+ "type": "FeatureCollection",
+ "metadatos": {
+  "slug": "puerto-montt",
+  "caja": [
+   -73.2158,
+   -41.6947,
+   -72.6995,
+   -41.2929
+  ],
+  "generado": "2026-12-06",
+  "fuentes": [
+   {
+    "id": "dga_calidad",
+    "nombre": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer/0",
+    "responsable": "Dirección General de Aguas (DGA, MOP)",
+    "fecha_corte": "2022-07-01",
+    "fecha_consulta": "2026-12-06",
+    "certeza": "✔",
+    "registros": 16,
+    "nota": "Ubicación y vigencia de las estaciones. Los resultados de laboratorio están en el Banco Nacional de Aguas (https://snia.mop.gob.cl/BNAConsultas/reportes), que pide un captcha: no se descargan; se piden a la DGA."
+   }
+  ],
+  "normas": {
+   "coliformes fecales": {
+    "limite": 1000.0,
+    "unidad": "NMP/100 ml",
+    "norma": "NCh 1333 (recreación con contacto directo)"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.1196959,
+     -41.41914578
+    ]
+   },
+   "properties": {
+    "id": "dga:10410016",
+    "red": "DGA",
+    "cod_bna": "10410016",
+    "nombre": "Pozo Apr El Tepual Las Quemas 2",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2016-04-08",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.41914578,
+    "lon": -73.1196959,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.93328662,
+     -41.30498188
+    ]
+   },
+   "properties": {
+    "id": "dga:10410019",
+    "red": "DGA",
+    "cod_bna": "10410019",
+    "nombre": "Lago Llanquihue Puerto Varas 2 Litoral",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2018-06-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.30498188,
+    "lon": -72.93328662,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.97917401,
+     -41.31361503
+    ]
+   },
+   "properties": {
+    "id": "dga:10410021",
+    "red": "DGA",
+    "cod_bna": "10410021",
+    "nombre": "Canal Puerto Varas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2020-11-30",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.31361503,
+    "lon": -72.97917401,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96111784,
+     -41.3252848
+    ]
+   },
+   "properties": {
+    "id": "dga:10410023",
+    "red": "DGA",
+    "cod_bna": "10410023",
+    "nombre": "Quebrada Honda Sector De Descarga Del Humedal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2021-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.3252848,
+    "lon": -72.96111784,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.96112237,
+     -41.32667196
+    ]
+   },
+   "properties": {
+    "id": "dga:10410024",
+    "red": "DGA",
+    "cod_bna": "10410024",
+    "nombre": "Quebrada Honda Ingreso Del Cauce Al Humedal",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2021-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.32667196,
+    "lon": -72.96112237,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.95834147,
+     -41.32389353
+    ]
+   },
+   "properties": {
+    "id": "dga:10410025",
+    "red": "DGA",
+    "cod_bna": "10410025",
+    "nombre": "Quebrada Honda En Desembocadura Al Lago Llanquihu",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2021-10-21",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.32389353,
+    "lon": -72.95834147,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.0670386,
+     -41.39117994
+    ]
+   },
+   "properties": {
+    "id": "dga:10411002",
+    "red": "DGA",
+    "cod_bna": "10411002",
+    "nombre": "Rio Negro En Las Lomas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "1997-05-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.39117994,
+    "lon": -73.0670386,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.12847803,
+     -41.41791996
+    ]
+   },
+   "properties": {
+    "id": "dga:10411005",
+    "red": "DGA",
+    "cod_bna": "10411005",
+    "nombre": "Pozo Km 13,7 Puerto Montt-Areopuerto El Tepual",
+    "medio": "pozo de agua subterránea",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2000-01-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.41791996,
+    "lon": -73.12847803,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.0499406,
+     -41.36097917
+    ]
+   },
+   "properties": {
+    "id": "dga:10411008",
+    "red": "DGA",
+    "cod_bna": "10411008",
+    "nombre": "Rio Maullin Ante Junta Rio Negro",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2014-08-07",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.36097917,
+    "lon": -73.0499406,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.02543724,
+     -41.3386922
+    ]
+   },
+   "properties": {
+    "id": "dga:10411009",
+    "red": "DGA",
+    "cod_bna": "10411009",
+    "nombre": "Rio Maullin Camino A Nueva Braunau",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2014-08-07",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.3386922,
+    "lon": -73.02543724,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.01806011,
+     -41.48635972
+    ]
+   },
+   "properties": {
+    "id": "dga:10411012",
+    "red": "DGA",
+    "cod_bna": "10411012",
+    "nombre": "Apr Alto Bonito",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2020-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.48635972,
+    "lon": -73.01806011,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.0751491,
+     -41.32502426
+    ]
+   },
+   "properties": {
+    "id": "dga:10412000",
+    "red": "DGA",
+    "cod_bna": "10412000",
+    "nombre": "Apr Nueva Braunau",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "2020-08-27",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.32502426,
+    "lon": -73.0751491,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.19619296,
+     -41.39449372
+    ]
+   },
+   "properties": {
+    "id": "dga:10414001",
+    "red": "DGA",
+    "cod_bna": "10414001",
+    "nombre": "Rio Maullin En Las Quemas",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Varas",
+    "vigente": true,
+    "desde": "1995-12-01",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.39449372,
+    "lon": -73.19619296,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.1170992,
+     -41.50066986
+    ]
+   },
+   "properties": {
+    "id": "dga:10414002",
+    "red": "DGA",
+    "cod_bna": "10414002",
+    "nombre": "Apr Las Quemas San Antonio",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2020-09-07",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.50066986,
+    "lon": -73.1170992,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.09590325,
+     -41.52567499
+    ]
+   },
+   "properties": {
+    "id": "dga:10415000",
+    "red": "DGA",
+    "cod_bna": "10415000",
+    "nombre": "Apr Trapen Chinquihue Paitao",
+    "medio": "fuente de agua potable rural (APR)",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "2020-08-31",
+    "hasta": "",
+    "subcuenca": "Rio Maullin",
+    "actualizado": "2022-07-01",
+    "lat": -41.52567499,
+    "lon": -73.09590325,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -72.83960772,
+     -41.48859158
+    ]
+   },
+   "properties": {
+    "id": "dga:10432001",
+    "red": "DGA",
+    "cod_bna": "10432001",
+    "nombre": "Rio Chamiza En Puente Chamiza",
+    "medio": "cauce de agua superficial",
+    "comuna": "Puerto Montt",
+    "vigente": true,
+    "desde": "1997-05-01",
+    "hasta": "",
+    "subcuenca": "Rio Chamiza",
+    "actualizado": "2022-07-01",
+    "lat": -41.48859158,
+    "lon": -72.83960772,
+    "mediciones": [],
+    "razon_norma": null,
+    "fuente": "DGA · Red Hidrométrica Nacional, estaciones de calidad de aguas",
+    "url": "https://snia.mop.gob.cl/BNAConsultas/reportes",
+    "certeza": "✔"
+   }
+  }
+ ]
+}

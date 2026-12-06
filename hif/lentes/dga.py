@@ -32,9 +32,11 @@ def descargar(region: str, directorio: Path) -> Path:
         with httpx.stream("GET", URL.format(region=region), headers={"User-Agent": USER_AGENT}, follow_redirects=True,
                           timeout=httpx.Timeout(600.0, connect=15.0)) as r:
             r.raise_for_status()
-            with ruta.open("wb") as f:
+            parcial = ruta.with_suffix(".parcial")  # si la bajada se corta, no queda una planilla a medias en la caché
+            with parcial.open("wb") as f:
                 for trozo in r.iter_bytes():
                     f.write(trozo)
+            parcial.replace(ruta)
     return ruta
 
 

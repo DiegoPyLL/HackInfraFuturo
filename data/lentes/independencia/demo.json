@@ -1,0 +1,871 @@
+[
+ {
+  "pregunta": "Vivo en Independencia. ¿Qué proyectos hay cerca de mi casa y cuáles vienen?",
+  "texto": "Independencia tiene 116.943 habitantes (Censo 2024). En Independencia el SEIA registra 236 proyectos desde 1993: 118 aprobados y 0 en calificación hoy. En los últimos 5 años se aprobaron 2.",
+  "en_calificacion": [],
+  "aprobados_ultimos_5_anios": 2,
+  "mapa": "proyectos.geojson (filtrar por distancia a la dirección geocodificada)",
+  "fuentes": [
+   "seia",
+   "censo2024"
+  ]
+ },
+ {
+  "pregunta": "¿Esas empresas cumplen lo que prometieron?",
+  "texto": "La SMA fiscaliza 69 instalaciones en Independencia: 42 fiscalizaciones y 11 procedimientos sancionatorios en 9 instalaciones. Abiertos hoy: Jardines De Alvarado (D-148-2023, en curso); Centro De Diálisis Nephorocare - Independencia (D-240-2024, en curso); Polideportivo Enrique Soro (D-016-2026, con un programa de cumplimiento en ejecución); Fabrica De Alimentos Spagnolia - Independencia (D-077-2026, en curso); Fabrica De Plasticos Jaime Valdivieso- Independencia (D-126-2026, en curso); Hipódromo Chile - Independencia (D-146-2025, suspendido); Polideportivo Mirador Viejo - Independencia (D-035-2025, con un programa de cumplimiento en ejecución). Terminados: 3 con sanción; 1 con un programa de cumplimiento cumplido, sin multa. Multas registradas en SNIFA: 135,0 UTA (incluye procedimientos aún abiertos).",
+  "promesa_vs_historial": [
+   {
+    "unidad": "JARDINES DE ALVARADO",
+    "id_sma": "18112",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Edificio Habitacional",
+    "lat": -33.40483456680689,
+    "lon": -70.67323113531909,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18112",
+    "multa_total_uta": 60.0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 255-2020-XIII",
+      "id_seia": "2144162634",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2144162634"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Jardines de Alvarado y Las Araucarias I y II",
+      "id_seia": "2144162634",
+      "estado": "Aprobado",
+      "titular": "Maestra Don Rodrigo SpA",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2144162634&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-148-2023",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "14-06-2023",
+      "pdc": "No",
+      "multa_uta": 60.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3344"
+     }
+    ]
+   },
+   {
+    "unidad": "TOTTUS VIVACETA",
+    "id_sma": "16896",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro comercial",
+    "lat": -33.41901270531046,
+    "lon": -70.66436290740967,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/16896",
+    "multa_total_uta": 39.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-236-2021",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "02-11-2021",
+      "pdc": "No",
+      "multa_uta": 39.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/2737"
+     }
+    ]
+   },
+   {
+    "unidad": "CENTRO DE DIÁLISIS NEPHOROCARE - INDEPENDENCIA",
+    "id_sma": "22138",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de salud humana",
+    "lat": -33.40179,
+    "lon": -70.67554,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/22138",
+    "multa_total_uta": 30.0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-240-2024",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "30-10-2024",
+      "pdc": "No",
+      "multa_uta": 30.0,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3880"
+     }
+    ]
+   },
+   {
+    "unidad": "POLIDEPORTIVO ENRIQUE SORO",
+    "id_sma": "15486",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.4174108,
+    "lon": -70.67114959999998,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/15486",
+    "multa_total_uta": 6.0,
+    "fiscalizaciones": 3,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-116-2018",
+      "tipo": "Denuncia",
+      "estado": "Terminado - Sanción",
+      "inicio": "29-11-2018",
+      "pdc": "No",
+      "multa_uta": 2.6,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/1830"
+     },
+     {
+      "expediente": "F-024-2023",
+      "tipo": "Fiscalización",
+      "estado": "Terminado - Sanción",
+      "inicio": "08-06-2023",
+      "pdc": "No",
+      "multa_uta": 3.4,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3338"
+     },
+     {
+      "expediente": "D-016-2026",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "27-01-2026",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4421"
+     }
+    ]
+   },
+   {
+    "unidad": "EDIFICIO SANTOS DUMONT",
+    "id_sma": "18398",
+    "categoria": "Vivienda e Inmobiliarios",
+    "subcategoria": "Edificio Habitacional",
+    "lat": -33.421275967985075,
+    "lon": -70.6507574886132,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/18398",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 2,
+    "rca": [
+     {
+      "descripcion": "RCA 270/2019-2019-XIII",
+      "id_seia": "2141515098",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2141515098"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "Edificio Santos Dumont",
+      "id_seia": "2141515098",
+      "estado": "Aprobado",
+      "titular": "Socoicsa",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2141515098&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-014-2023",
+      "tipo": "Denuncia",
+      "estado": "Terminado - PDC Satisfactorio",
+      "inicio": "20-01-2023",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/3176"
+     }
+    ]
+   },
+   {
+    "unidad": "FABRICA DE ALIMENTOS SPAGNOLIA - INDEPENDENCIA",
+    "id_sma": "24019",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Plantas procesadoras de alimentos (no agrícola)",
+    "lat": -33.409668,
+    "lon": -70.671997,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/24019",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-077-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "08-05-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4500"
+     }
+    ]
+   },
+   {
+    "unidad": "FABRICA DE PLASTICOS JAIME VALDIVIESO- INDEPENDENCIA",
+    "id_sma": "6872",
+    "categoria": "Instalación fabril",
+    "subcategoria": "Planta de Polímeros sintéticos (Producción / tratamiento / reciclaje)",
+    "lat": -33.415615,
+    "lon": -70.666885,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/6872",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [
+     {
+      "descripcion": "RCA 356-2008-XIII",
+      "id_seia": "2414516",
+      "link": "http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2414516"
+     }
+    ],
+    "proyectos_seia": [
+     {
+      "nombre": "FABRICA DE ENVASES PLASTICOS",
+      "id_seia": "2414516",
+      "estado": "Aprobado",
+      "titular": "Jaime Valdivieso Zapata-Vera",
+      "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2414516&modo=ficha"
+     }
+    ],
+    "sancionatorios": [
+     {
+      "expediente": "D-126-2026",
+      "tipo": "Denuncia",
+      "estado": "En curso",
+      "inicio": "06-07-2026",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4554"
+     }
+    ]
+   },
+   {
+    "unidad": "Hipódromo Chile - Independencia",
+    "id_sma": "23882",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro de eventos",
+    "lat": -33.406475,
+    "lon": -70.664687,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/23882",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-146-2025",
+      "tipo": "Denuncia",
+      "estado": "Suspendido",
+      "inicio": "06-06-2025",
+      "pdc": "No",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4148"
+     }
+    ]
+   },
+   {
+    "unidad": "POLIDEPORTIVO MIRADOR VIEJO - INDEPENDENCIA",
+    "id_sma": "21546",
+    "categoria": "Equipamiento",
+    "subcategoria": "Centro deportivo / gimnasio",
+    "lat": -33.4115,
+    "lon": -70.67431,
+    "link_sma": "http://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/21546",
+    "multa_total_uta": 0,
+    "fiscalizaciones": 1,
+    "rca": [],
+    "proyectos_seia": [],
+    "sancionatorios": [
+     {
+      "expediente": "D-035-2025",
+      "tipo": "Denuncia",
+      "estado": "Programa de Cumplimiento en ejecución",
+      "inicio": "14-02-2025",
+      "pdc": "Sí",
+      "multa_uta": null,
+      "link": "https://snifa.sma.gob.cl/Sancionatorio/Ficha/4021"
+     }
+    ]
+   }
+  ],
+  "fuentes": [
+   "sma",
+   "seia"
+  ]
+ },
+ {
+  "pregunta": "¿Cómo está el aire y qué cambia con lo que viene?",
+  "texto": "1 estaciones de SINCA en Independencia; hoy se mide nada. Promedio del último año con norma de referencia: NO₂ 20.66 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Parque O'Higgins; MP10 64.66 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Parque O'Higgins; MP2,5 20.6 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Parque O'Higgins; NO₂ 19.15 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Cerro Navia; MP10 64.58 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cerro Navia; MP2,5 23.48 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cerro Navia; NO₂ 19.15 ppbv en 2026 (norma anual 53 ppbv, DS 114/2002 MINSEGPRES) en Pudahuel (Acreditada); MP10 59.18 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Pudahuel (Acreditada); MP2,5 23.44 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Pudahuel (Acreditada); MP10 66.68 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Cerrillos II; MP2,5 21.93 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Cerrillos II; MP10 58.88 µg/m³N en 2026 (norma anual 50 µg/m³N, DS 12/2021 MMA) en Quilicura; MP2,5 20.28 µg/m³N en 2026 (norma anual 20 µg/m³N, DS 12/2011 MMA) en Quilicura. Se dejaron de medir: CO, MP10, MP2,5, NO, NOx, NO₂, O₃, SO₂: no hay datos públicos actuales para compararlos con la norma.",
+  "estaciones": [
+   {
+    "nombre": "Independencia",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": true,
+    "activa": false,
+    "distancia_km": 1.1,
+    "certeza": "≈",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/id/272",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-06-20",
+      "hasta": "2014-09-22",
+      "ultimo_anio": "2014",
+      "promedio_ultimo_anio": 3.25,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2021-08-01",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 40.23,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2021-08-01",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 33.51,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-05",
+      "hasta": "2021-08-01",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 0.86,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-02",
+      "hasta": "2021-06-26",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 16.7,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2021-08-01",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 74.2,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-02",
+      "hasta": "2021-07-29",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 71.87,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 14
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-09",
+      "hasta": "2021-07-29",
+      "ultimo_anio": "2021",
+      "promedio_ultimo_anio": 28.97,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 29
+     }
+    ]
+   },
+   {
+    "nombre": "Parque O'Higgins",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 5.1,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D14",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-07-19",
+      "hasta": "2015-09-27",
+      "ultimo_anio": "2015",
+      "promedio_ultimo_anio": 1.17,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.19,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.66,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-08",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.33,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 17.36,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-26",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 51.92,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-02",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 64.66,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 18
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.6,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 22
+     }
+    ]
+   },
+   {
+    "nombre": "Cerro Navia",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 6.7,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D18",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "2001-03-24",
+      "hasta": "2009-03-18",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 1.87,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2009-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 31.98,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2009-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.15,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "2001-03-24",
+      "hasta": "2026-10-10",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.52,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "2001-04-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.21,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2009-03-21",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 50.56,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2001-03-27",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 64.58,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 25
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2008-05-10",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.48,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 41
+     }
+    ]
+   },
+   {
+    "nombre": "Pudahuel (Acreditada)",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 8.5,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D15",
+    "parametros": [
+     {
+      "parametro": "SO₂",
+      "unidad": "µg/m³N",
+      "desde": "1997-07-29",
+      "hasta": "2009-03-02",
+      "ultimo_anio": "2009",
+      "promedio_ultimo_anio": 2.84,
+      "norma_anual": 60,
+      "norma_diaria": 150,
+      "decreto": "DS 104/2018 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 0
+     },
+     {
+      "parametro": "NO",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-11-09",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 33.6,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NO₂",
+      "unidad": "ppbv",
+      "desde": "2004-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 19.15,
+      "norma_anual": 53,
+      "norma_diaria": null,
+      "decreto": "DS 114/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "CO",
+      "unidad": "ppmv",
+      "desde": "1997-04-10",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 0.57,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 115/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "O₃",
+      "unidad": "ppbv",
+      "desde": "1997-06-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 18.53,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": "DS 112/2002 MINSEGPRES",
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "NOx",
+      "unidad": "ppbv",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 46.18,
+      "norma_anual": null,
+      "norma_diaria": null,
+      "decreto": null,
+      "dias_sobre_norma_diaria_ultimo_anio": null
+     },
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "1997-04-04",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 59.18,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 20
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2000-01-01",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 23.44,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 38
+     }
+    ]
+   },
+   {
+    "nombre": "Cerrillos II",
+    "propietario": "Ministerio del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 9.0,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D35",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2022-04-07",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 66.68,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 21
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2022-04-12",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 21.93,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 27
+     }
+    ]
+   },
+   {
+    "nombre": "Quilicura",
+    "propietario": "Sub Secretaría del Medio Ambiente",
+    "en_comuna": false,
+    "activa": true,
+    "distancia_km": 9.6,
+    "certeza": "✔",
+    "url": "https://sinca.mma.gob.cl/index.php/estacion/index/key/D30",
+    "parametros": [
+     {
+      "parametro": "MP10",
+      "unidad": "µg/m³N",
+      "desde": "2016-02-05",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 58.88,
+      "norma_anual": 50,
+      "norma_diaria": 130,
+      "decreto": "DS 12/2021 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 11
+     },
+     {
+      "parametro": "MP2,5",
+      "unidad": "µg/m³N",
+      "desde": "2016-04-22",
+      "hasta": "2026-12-05",
+      "ultimo_anio": "2026",
+      "promedio_ultimo_anio": 20.28,
+      "norma_anual": 20,
+      "norma_diaria": 50,
+      "decreto": "DS 12/2011 MMA",
+      "dias_sobre_norma_diaria_ultimo_anio": 24
+     }
+    ]
+   }
+  ],
+  "advertencia": "Los promedios anuales son orientativos: se calculan con datos diarios, incluidos los aún no validados, y la norma se evalúa con promedios de tres años.",
+  "fuentes": [
+   "sinca"
+  ]
+ },
+ {
+  "pregunta": "¿Y el agua? ¿Quién la usa?",
+  "texto": "La DGA registra 25 derechos de agua concedidos en Independencia, por 367,3 l/s en total (subterránea: 361,1 l/s, superficial y corriente: 6,2 l/s). Quienes más tienen: Aguas Andinas S.A. (135,0 l/s); Cemento Cerro Blanco De Polpaico S.A. (100,0 l/s); Sociedad Hipodromo Chile S.A. (40,0 l/s). Por uso: bebida/uso domestico/saneamiento 147,2 l/s; riego 138,2 l/s; uso industrial 40,0 l/s.",
+  "agua": {
+   "derechos": 25,
+   "caudal_total_l_s": 367.34,
+   "por_tipo_l_s": {
+    "Consuntivo": 339.34,
+    "No Consuntivo": 28.0
+   },
+   "por_naturaleza_l_s": {
+    "Subterranea": 361.15,
+    "Superficial y Corriente": 6.19
+   },
+   "por_uso_l_s": {
+    "Bebida/Uso Domestico/Saneamiento": 147.15,
+    "Riego": 138.19,
+    "Uso Industrial": 40.0,
+    "Otros Usos": 38.0,
+    "sin informar": 4.0
+   },
+   "titulares_l_s": [
+    {
+     "titular": "AGUAS ANDINAS S.A.",
+     "caudal_l_s": 135.0
+    },
+    {
+     "titular": "CEMENTO CERRO BLANCO DE POLPAICO S.A.",
+     "caudal_l_s": 100.0
+    },
+    {
+     "titular": "SOCIEDAD HIPODROMO CHILE S.A.",
+     "caudal_l_s": 40.0
+    },
+    {
+     "titular": "ESTABLECIMIENTOS NOBIS S.A.I.",
+     "caudal_l_s": 20.0
+    },
+    {
+     "titular": "SOCIEDAD UNION DEPORTIVA ESPADOLA",
+     "caudal_l_s": 15.0
+    },
+    {
+     "titular": "CURTIEMBRE RUFINO MELERO S.A.",
+     "caudal_l_s": 10.0
+    },
+    {
+     "titular": "TEXTIL INDUSTRIAL SOCIEDAD ANONIMA TEXTINSA",
+     "caudal_l_s": 9.0
+    },
+    {
+     "titular": "ILUSTRE MUNICIPALIDAD DE INDEPENDENCIA.",
+     "caudal_l_s": 8.0
+    }
+   ],
+   "sin_caudal_convertible": 0,
+   "desaladoras_seia": [],
+   "nota": "Las desaladoras usan agua de mar y no requieren derechos de la DGA; se listan desde el SEIA."
+  },
+  "fuentes": [
+   "dga",
+   "seia"
+  ]
+ }
+]
