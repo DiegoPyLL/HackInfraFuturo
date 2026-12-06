@@ -59,17 +59,25 @@ Para ver cómo juega un replay (saque, toques de paleta, golpes por tick):
 
 ## Dejarlo corriendo solo: el loop
 
-Después del paso 1, `tas-loop.mjs` repite búsquedas con distintas configuraciones y cada
-una solo busca algo más rápido que lo mejor ya encontrado. Node puro, sin IA; se detiene
-con Ctrl+C.
+Después del paso 1, `tas-loop.mjs` hace los pasos 3, 4 y 5 solo, una y otra vez. Node puro,
+sin IA; se detiene con Ctrl+C.
+
+- **Alterna dos tipos de búsqueda:** una **local** alrededor de la mejor línea encontrada
+  (lo mismo que el paso 4, que fue lo que nos bajó de 5,666 a 5,233 s) y una **desde cero**
+  con otra configuración. Cada una solo acepta algo más rápido que lo mejor ya encontrado.
+- La primera vez no hay línea previa, así que parte con una desde cero.
 
 ```powershell
-node tas-loop.mjs                    # solo busca y guarda
-node tas-loop.mjs submit=<tu-nombre> # además envía cada mejora, una vez
+node tas-loop.mjs submit=volutus-cl beam=400 runtime=1800   # PC normal: busca y envía cada mejora
+node tas-loop.mjs submit=volutus-cl                          # PC potente (16+ hilos)
+node tas-loop.mjs                                            # solo busca y guarda, sin enviar
 ```
 
-- `replays/tas-results.csv`: una fila por búsqueda (configuración, resultado, si mejoró
-  y si se envió).
+`beam` y `runtime` ajustan las búsquedas desde cero (más chico = más rápido); las locales
+se ajustan con `lbeam`, `ltstep` y `lper`, y `local=0` las apaga.
+
+- `replays/tas-results.csv`: una fila por búsqueda (configuración, resultado, si mejoró,
+  si se envió y si fue local o desde cero).
 - `replays/tas-best-<semilla>.json`: el mejor replay; `submit-file.mjs` lo acepta.
 - Si el token vence (HTTP 401) o cambia la semilla (nuevo día), deja de enviar y sigue
   buscando.
