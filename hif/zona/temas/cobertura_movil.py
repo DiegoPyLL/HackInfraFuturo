@@ -28,8 +28,8 @@ OPERADORES = {"Claro": ("#e60000", "rojo"), "Entel": ("#005ce6", "azul"), "Movis
               "WOM": ("#a900e6", "morado")}
 TECNOLOGIAS = ("4G", "5G")
 INDICADOR = "Cobertura móvil declarada (SUBTEL)"
-DECLARADA = ("Es cobertura declarada por las operadoras ante SUBTEL, no señal medida ni garantizada: puede no haber "
-             "señal dentro de una casa o un edificio.")
+DECLARADA = ("Es cobertura declarada por las operadoras ante SUBTEL, no señal medida ni garantizada: la señal real "
+             "puede variar, por ejemplo dentro de edificios.")
 DIRECCION = f"Para una dirección exacta, consulta el Registro Nacional de Conectividad de SUBTEL ({RNC})."
 
 
@@ -128,7 +128,7 @@ def celdas(z: Zona) -> list[dict[str, Any]]:
     partes = [f"{t} de {_lista(sorted(hay[t]))}" for t in tecnologias if hay[t]]
     nadie = [t for t in tecnologias if not hay[t]]
     if partes:
-        valor = f"{donde} hay cobertura declarada {' y '.join(partes)}."
+        valor = f"{donde} hay cobertura declarada {'; '.join(partes)}."
         if nadie:
             valor += f" Ninguna operadora declara {' ni '.join(nadie)} ahí."
     else:
