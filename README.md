@@ -1,5 +1,7 @@
 # Lo que viene
 
+> *No voy a dejar que no ganar un premio apague mis ideas. Lo que busco es ganar en conocimiento y disfrutar esta experiencia.*
+
 **¿Qué proyectos vienen cerca de mi casa y cómo cambia mi calidad de vida?**
 
 Una búsqueda sobre un globo 3D que responde esa pregunta, para cualquier lugar de Chile, con fuentes oficiales chilenas. Junta lo que hoy está repartido en el SEIA, la Superintendencia del Medio Ambiente, el Censo, la DGA, SUBPESCA y Ley Chile. Contrasta lo que prometió cada proyecto con lo que el Estado le ha fiscalizado, y termina en un borrador para participar o reclamar a tiempo.
