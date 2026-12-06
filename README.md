@@ -8,6 +8,8 @@ Base para el agente que vamos a presentar en [Hack Infra Futuro](https://hackinf
 
 4. **La app: [La Ley Clara](laleyclara/)** (antes Fuente Clara), montada sobre esta plantilla. Explica cualquier ley chilena en lenguaje claro con citas verificadas por código, compara cadenas y posts con el texto oficial y prepara solicitudes de transparencia.
 
+5. **[El agente investigador de zonas](#agente-investigador-de-zonas-dashboard)** ([hif/zona/](hif/zona/) + [dashboard/](dashboard/)). Responde «¿qué pasa en mi zona?» para cualquier lugar de Chile en cuatro etapas: identifica la consulta, investiga en fuentes públicas en vivo, muestra la ficha y la explica en simple con citas verificadas. Caso de partida: una persona en Buin que quiere saber qué se va a construir.
+
 Links del evento, APIs y herramientas: [docs/LINKS.md](docs/LINKS.md). Skills de Claude Code del equipo (`/interview`, `/ste`, `/codex`…): [.claude/skills/](.claude/skills/README.md).
 
 El agente (loop de herramientas y demo) es lo siguiente. El fine-tuning de un modelo propio está en el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2).
@@ -34,6 +36,45 @@ pytest                       # tests (incluye el vector oficial de la firma Payk
 ```
 
 `set_keys.py croma payku` carga solo esos servicios. `fetch.py --docs-only` funciona sin ninguna llave.
+
+## Agente investigador de zonas (dashboard)
+
+```bash
+cd dashboard && pnpm install && pnpm dev   # API en 127.0.0.1:8765 + web en http://localhost:5173
+python scripts/zona.py "Buin" "¿Qué van a construir cerca de mi casa?" --perfil vivo_aqui   # lo mismo en la terminal
+```
+
+Solo necesita `MISTRAL_API_KEY` en `.env`. Sin la llave, la ficha sale igual (clasificación por reglas, sin búsqueda web ni explicación). Con `FIRECRAWL_API_KEY` se suman dos recolectores para las páginas que no tienen API ([hif/zona/paginas.py](hif/zona/paginas.py)): el estado del plan regulador en la web municipal, que entra como extracto literal para citarlo y verificarlo, y, en comunas sin precarga, las fichas del SEIA, con estado, titular y fecha extraídos de la propia ficha (≈). Hacen una búsqueda por recolector y leen hasta 3 fichas, con caché de un día. `ZONA_FIRECRAWL=0` los apaga. Un enlace como `http://localhost:5173/?lugar=Buin&pregunta=¿Qué van a construir?&perfil=vivo_aqui` corre la consulta al abrirlo.
+
+| Etapa | Qué hace | Con qué |
+|---|---|---|
+| 1. Identificar | Tipo de consulta (qué viene, qué se puede construir, riesgos, participación…), perfil y lugar | `mistral-small-latest`, JSON ([prompts/zona/clasificar.md](prompts/zona/clasificar.md)); reglas si falla |
+| 2. Investigar | En paralelo: plan regulador comunal e intercomunal, áreas de riesgo y patrimonio (GeoIDE MINVU), permisos de edificación (INE), relaves (Sernageomin), ubicación (OpenStreetMap) y dos búsquedas web: el radar de problemas recientes y una según el tipo (SEIA, plan regulador…) | Servicios públicos sin llave · `web_search` de Mistral (Conversations API) |
+| 3. Ficha | Cada dato con fuente, fecha, responsable y certeza (✔ oficial, ≈ aproximado, ? sin dato). Radar: incendios, inundaciones, relaves, vertederos y quemas, agua. La prensa siempre va marcada como no oficial | [hif/zona/recolectar.py](hif/zona/recolectar.py), [hif/zona/radar.py](hif/zona/radar.py) |
+| 4. En simple | Respuesta, 2 a 4 puntos según el perfil, lo que no sabemos y un siguiente paso con borrador. Cada punto se cita contra la ficha y se verifica con `hif/verify.py`: «807 viviendas» pasa, «870» no | `mistral-medium-latest` ([prompts/zona/explicar.md](prompts/zona/explicar.md)) |
+
+Funciona en todo Chile: la región decide qué servicios de GeoIDE se consultan ([hif/zona/territorio.py](hif/zona/territorio.py), que lee el registro de fuentes [fuentes.csv](hif/zona/fuentes.csv) y el de planes reguladores conocidos [planes.csv](hif/zona/planes.csv); sumar un territorio es agregar una fila). La API ([hif/zona/api.py](hif/zona/api.py)) entrega cada etapa como un evento NDJSON, para mostrar el avance en vivo. Tests sin red con respuestas reales guardadas: `pytest tests/test_zona.py tests/test_zona_lentes.py`.
+
+### Lo que viene (#33): lentes, contrato del chatbot y herramientas
+
+Un solo motor para el dashboard y para el chat «Lo que viene» ([chatbot/](chatbot/)):
+
+- **Lentes** ([hif/zona/lentes.py](hif/zona/lentes.py)): ciudad 🏙️, industria y minería ⛏️, mar y acuicultura 🐟. Primero manda la pregunta, después los datos precargados del lugar ([data/lentes/](data/lentes/): Mejillones, Calbuco) y, si no hay nada, ciudad.
+- **Herramientas** ([hif/zona/herramientas.py](hif/zona/herramientas.py)), las mismas en la API, el MCP y el motor:
+  - `buscar_proyectos(lente, lat, lon, radio)`: proyectos del SEIA, unidades de la SMA, concesiones y solicitudes de acuicultura (SUBPESCA) y permisos del INE. Cada uno trae su estado: aprobado, en trámite, sancionado o fiscalizado. Lo que tiene ubicación aproximada (≈) se cuenta, pero no se dibuja.
+  - `indicadores(lente, zona)`: tablero de calidad de vida con Aire, Agua, Verde y ecosistema, Servicios, Trabajo, Fiscalización y Riesgos. Trae escenarios «hoy · con lo aprobado · con lo que está en trámite» (por ejemplo, Calbuco: 223 ▶ 250 concesiones). «Sin dato» nunca se muestra como «no hay»: cada falta trae el borrador de la solicitud de transparencia.
+  - `fiscalizacion(proyecto)`: lo que prometió (su RCA) frente a las fiscalizaciones y sanciones de la SMA.
+- **Contrato del chatbot**: `POST /api/preguntar {"pregunta", "perfil": vecino|municipio|profesional, "lugar"?, "lente"?}` ([hif/zona/contrato.py](hif/zona/contrato.py)). Devuelve lo que el chat ya dibuja (`respuesta`, `citas`, `fuentes`, `mapa`, `ficha`, `accion`) y además:
+  - `lente`;
+  - `mapa.capas[]`: GeoJSON con tipo, estado, fuente y fecha, junto con `encender` y `marcar`;
+  - `tablero` y `escenarios`;
+  - `promesa_vs_historial`;
+  - `no_sabemos[{dato, solicitud}]`;
+  - `acciones[]` («¿A quién le pregunto?»: observación SEIA, denuncia SMA y transparencia; solo borradores);
+  - `aclaracion`: si falta el lugar, lo pregunta; si falta el perfil, ofrece elegirlo sin detener la búsqueda.
+- **Herramientas sueltas por HTTP**: `GET /api/herramientas/{proyectos,indicadores,fiscalizacion}`. **Por MCP**: `buscar_proyectos`, `indicadores`, `fiscalizacion` e `investigar_zona` en `chile-law`.
+- **Perfiles como prompts** ([prompts/zona/perfiles/](prompts/zona/perfiles/)): busco dónde vivir, vivo aquí, trabajo aquí, construyo o invierto, y municipio. La ficha es la misma; cambian el orden y el siguiente paso.
+- **Verificador**: un dato sin fuente no entra a la ficha. Un dato en vivo sin fecha lleva la de la consulta. Una cita que no es literal no se muestra. Por eso los datos precargados se escriben en frases cortas, fáciles de citar tal cual.
 
 ## Agente de normativa (issues #6 y #7)
 
@@ -168,4 +209,6 @@ croma/, mistral/      resumen y mecánica de cada proveedor, catálogo y documen
 data/                 datos de cada cuenta (no se commitea)
 tests/                firma Payku y configuración
 laleyclara/           la app (Streamlit): core/, modulos/, data/documentos, tests/
+hif/zona/             agente investigador de zonas: clasificar, recolectar, radar, investigar, lentes, herramientas, contrato, api
+dashboard/            dashboard local del agente de zonas (Vite + React + Leaflet), pnpm dev
 ```
