@@ -121,10 +121,15 @@ def test_estaciones_de_la_comuna_y_calibracion():
         def get(self, _):
             return type("R", (), {"text": html})()
     assert sinca.estaciones_comuna(C(), "II", "mejillones") == [{"id": "1", "nombre": "Jardín Infantil"}]
-    est = [{"key": "209", "lat_utm": -23.1024, "lon_utm": -70.4445}, {"key": "252", "lat_utm": -23.1052, "lon_utm": -70.4418}]
-    sinca.ubicar(est, {"209": {"latitud": -23.0988, "longitud": -70.4427}})
-    assert est[0]["certeza"] == "✔" and est[0]["lat"] == -23.0988
-    assert est[1]["certeza"] == "≈" and abs(est[1]["lat"] - (-23.1052 + 0.0036)) < 1e-6
+    # La UTM de la ficha manda (calza con el terreno); el mapa en línea de SINCA corre Mejillones ~440 m al noreste.
+    est = [{"key": "209", "lat_utm": -23.1024, "lon_utm": -70.4445}, {"key": "252", "lat_utm": -23.1052, "lon_utm": -70.4418},
+           {"key": "300", "lat_utm": None, "lon_utm": None}, {"key": "400", "lat_utm": None, "lon_utm": None}]
+    sinca.ubicar(est, {"209": {"latitud": -23.0988, "longitud": -70.4427}, "300": {"latitud": -33.45, "longitud": -70.66}})
+    assert est[0]["certeza"] == "✔" and (est[0]["lat"], est[0]["lon"]) == (-23.1024, -70.4445)
+    assert "se usa la de la ficha" in est[0]["nota_ubicacion"]          # el mapa la ponía ~440 m más allá
+    assert est[1]["certeza"] == "✔" and est[1]["lat"] == -23.1052 and "nota_ubicacion" not in est[1]
+    assert est[2]["certeza"] == "≈" and est[2]["lat"] == -33.45          # sin UTM: el mapa, aproximado
+    assert est[3]["certeza"] == "?" and est[3]["lat"] is None
 
 
 def _xlsx(ruta, filas):

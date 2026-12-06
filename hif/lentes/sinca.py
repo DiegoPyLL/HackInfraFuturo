@@ -157,19 +157,27 @@ def resumir(codigo: str, filas: list[tuple[str, float, str]]) -> dict:
 
 
 def ubicar(estaciones: list[dict], en_mapa: dict[str, dict]) -> None:
-    """lat/lon de cada estación: las del mapa de SINCA (WGS84) son ✔; las demás salen de la UTM de su ficha,
-    corrida con el desfase medio de las que están en ambos (el datum de la ficha no es WGS84, ~400 m), y son ≈."""
-    desfases = [(en_mapa[e["key"]]["latitud"] - e["lat_utm"], en_mapa[e["key"]]["longitud"] - e["lon_utm"])
-                for e in estaciones if e["key"] in en_mapa and e["lat_utm"] is not None]
-    dlat = statistics.fmean(d[0] for d in desfases) if desfases else 0.0
-    dlon = statistics.fmean(d[1] for d in desfases) if desfases else 0.0
+    """lat/lon de cada estación: la UTM de su ficha (huso 19, WGS84), que calza con el terreno, es ✔.
+
+    El mapa en línea de SINCA no siempre: en Mejillones corre las cuatro estaciones ~440 m al noreste (dos quedaban en
+    el mar), mientras la UTM de la ficha de «Compañía de Bomberos» cae a ~50 m del Cuartel General de Bomberos
+    (OpenStreetMap). En Santiago, Calbuco y Colina las dos fuentes difieren menos de 10 m. Por eso la ficha manda, el
+    mapa solo se usa si la ficha no trae UTM (≈), y si las dos difieren más de 150 m queda anotado en la estación.
+    """
     for e in estaciones:
-        if e["key"] in en_mapa:
-            e["lat"], e["lon"] = en_mapa[e["key"]]["latitud"], en_mapa[e["key"]]["longitud"]
+        m = en_mapa.get(e["key"])
+        if e.get("lat_utm") is not None:
+            e["lat"], e["lon"] = e["lat_utm"], e["lon_utm"]
             e["certeza"] = "✔"
-        elif e["lat_utm"] is not None:
-            e["lat"], e["lon"] = round(e["lat_utm"] + dlat, 6), round(e["lon_utm"] + dlon, 6)
+            if m:
+                d = distancia_km((e["lat"], e["lon"]), (m["latitud"], m["longitud"]))
+                if d > 0.15:
+                    e["nota_ubicacion"] = (f"El mapa en línea de SINCA la ubica a {round(d * 1000):,} m de la "
+                                           f"coordenada UTM de su ficha; se usa la de la ficha.").replace(",", ".")
+        elif m:
+            e["lat"], e["lon"] = m["latitud"], m["longitud"]
             e["certeza"] = "≈"
+            e["nota_ubicacion"] = "La ficha de SINCA no trae coordenada UTM: ubicación del mapa en línea, aproximada."
         else:
             e["lat"] = e["lon"] = None
             e["certeza"] = "?"
