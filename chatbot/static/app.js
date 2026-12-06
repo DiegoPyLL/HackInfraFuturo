@@ -22,6 +22,8 @@ const conversacion = $("#conversacion");
 const dock = $("#form-dock");
 const botonNuevo = $("#nueva");
 let enviando = false;
+// Lente de la última respuesta con mapa: en --demo, una pregunta que no nombra la comuna sigue en esa lente.
+let ultimaLente = null;
 
 // ---------- placeholder que rota en la portada ----------
 (() => {
@@ -145,7 +147,8 @@ function mostrarEnMapa(mapa, { enfocar = false } = {}) {
   for (const [slug, l] of Object.entries(lentes)) {
     botonesLente.append(el("button", {
       type: "button", class: "lente-boton", "data-lente": slug, "aria-pressed": "false",
-      onclick: () => mostrarEnMapa({ lente: slug, etiqueta: l.titulo }),
+      // Elegir un lugar en el mapa también decide la lente de la próxima pregunta que no nombre la comuna.
+      onclick: () => { ultimaLente = slug; mostrarEnMapa({ lente: slug, etiqueta: l.titulo }); },
     }, el("span", { class: "lente-nombre", text: l.titulo }), el("span", { class: "lente-caso", text: CASOS[l.caso] || "" })));
   }
   // ?lente=<slug> elige el lugar con que abre el mapa (útil para la demo); si no, Calbuco, el centro del guion.
@@ -238,6 +241,20 @@ function agregarPensando() {
   return { msg, parar: () => clearInterval(t) };
 }
 
+// Enlaces a otras vistas (por ejemplo, el globo 3D de afectación del aire en /globo/).
+// Solo rutas del mismo sitio ("/…") o http(s); se abren en otra pestaña para no perder la conversación.
+function piezaEnlaces(enlaces) {
+  const validos = (enlaces || []).filter((e) => e?.url && (e.url.startsWith("/") || urlSegura(e.url)));
+  if (!validos.length) return null;
+  const t = el("div", { class: "tarjeta" }, el("p", { class: "tarjeta-titulo", text: "Ver más" }));
+  for (const e of validos) {
+    t.append(el("div", { class: "accion" },
+      e.descripcion ? el("p", { class: "para", text: e.descripcion }) : null,
+      el("a", { class: "boton", href: e.url, target: "_blank", rel: "noopener", text: e.titulo || "Abrir" })));
+  }
+  return t;
+}
+
 function pintarRespuesta(msg, r) {
   msg.querySelector(".pensando")?.remove();
   for (const a of r.advertencias || []) msg.append(el("div", { class: "advertencia", text: a }));
@@ -247,6 +264,7 @@ function pintarRespuesta(msg, r) {
     piezaMapa(r.mapa) || "",
     piezaFicha(r.ficha) || "",
     piezaAccion(r.accion) || "",
+    piezaEnlaces(r.enlaces) || "",
     piezaFuentes(r.fuentes) || "",
   );
 }
@@ -279,12 +297,16 @@ async function enviar(pregunta, perfil) {
   bajar();
   try {
     const res = await fetch("/api/preguntar", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pregunta, perfil }),
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pregunta, perfil, lente: ultimaLente }),
     });
     const datos = await res.json().catch(() => ({}));
     parar();
     if (!res.ok) pintarError(msg, datos.error || "No pudimos responder ahora.");
-    else pintarRespuesta(msg, datos);
+    else {
+      if (datos.mapa?.lente) ultimaLente = datos.mapa.lente;
+      pintarRespuesta(msg, datos);
+    }
   } catch {
     parar();
     pintarError(msg, "No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.");

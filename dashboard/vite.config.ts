@@ -4,7 +4,11 @@ import { defineConfig } from "vite";
 // /api va a la API local en Python (hif/zona/api.py), que levanta `pnpm dev` junto con Vite.
 const API = `http://127.0.0.1:${process.env.ZONA_API_PORT ?? "8765"}`;
 
-export default defineConfig({
+// `vite build --mode globo` (pnpm build:globo) compila para servirlo desde el chat en /globo/
+// (chatbot/globo.py). La base va aquí y no como --base /globo/ porque Git Bash en Windows
+// convierte ese argumento en una ruta de disco.
+export default defineConfig(({ mode }) => ({
+  base: mode === "globo" ? "/globo/" : "/",
   plugins: [react()],
   server: { port: 5173, proxy: { "/api": { target: API, changeOrigin: true } } },
-});
+}));
