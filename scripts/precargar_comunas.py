@@ -4,6 +4,7 @@ data/comunas/ (versionado: la demo no sale a la red).
     uv run python scripts/precargar_comunas.py                 # índice + límites de las 16 regiones
     uv run python scripts/precargar_comunas.py --solo-indice
     uv run python scripts/precargar_comunas.py --solo-limites
+    uv run python scripts/precargar_comunas.py --solo-icvu    # nivel ICVU 2025 de 99 comunas (página /indice)
 
 - data/comunas/indice.json: por comuna, el valor y el percentil nacional de cada indicador, el puntaje de cada
   dimensión y el lugar en el país, tal como los calcula hif/zona/indice.py (#119), con la fuente y la fecha de cada
@@ -153,16 +154,57 @@ def precargar_indice(regiones: dict[str, dict[str, str]]) -> Path:
     return ruta
 
 
+ICVU_FUENTE = "ICVU 2025 · Índice de Calidad de Vida Urbana (CChC e Instituto de Estudios Urbanos UC)"
+
+
+def precargar_icvu() -> Path:
+    """data/comunas/icvu.json: nivel del ICVU 2015 y 2025 por código CUT, para validar el índice en la página /indice
+    sin data/nacional/. Necesita data/nacional/icvu_comunas.csv (scripts/precargar_nacional.py icvu)."""
+    import csv
+    origen = RAIZ / "data" / "nacional" / "icvu_comunas.csv"
+    if not origen.is_file():
+        raise SystemExit("Falta data/nacional/icvu_comunas.csv: corre scripts/precargar_nacional.py icvu")
+    indice_json = json.loads((CARPETA / "indice.json").read_text(encoding="utf-8"))["comunas"]
+    cuts = {cercanos.clave(c["comuna"]): cut for cut, c in indice_json.items()}
+    comunas, sin_cut = {}, []
+    with origen.open(encoding="utf-8") as f:
+        for fila in csv.DictReader(f):
+            cut = cuts.get(cercanos.clave(fila["comuna"]))
+            if not cut:
+                sin_cut.append(fila["comuna"])
+                continue
+            comunas[cut] = {"comuna": indice_json[cut]["comuna"], "nivel_2015": fila["nivel_2015"] or None,
+                            "nivel_2025": fila["nivel_2025"]}
+    f = cercanos.fuente("icvu_comunas")
+    salida = {"generado": date.today().isoformat(),
+              "fuente": {"fuente": ICVU_FUENTE, "url": f["url"], "fecha": f["fecha"],
+                         "responsable": "Cámara Chilena de la Construcción e Instituto de Estudios Urbanos UC",
+                         "nota": ("Nivel general (alto, medio alto, medio bajo o bajo) de 99 comunas. Es un estudio "
+                                  "académico y gremial, no una estadística oficial del Estado.")},
+              "niveles": ["Bajo", "Medio bajo", "Medio alto", "Alto"],
+              "comunas": dict(sorted(comunas.items()))}
+    ruta = CARPETA / "icvu.json"
+    ruta.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"  icvu.json: {len(comunas)} comunas" + (f"; sin código CUT: {', '.join(sin_cut)}" if sin_cut else ""))
+    return ruta
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     g = p.add_mutually_exclusive_group()
     g.add_argument("--solo-indice", action="store_true")
     g.add_argument("--solo-limites", action="store_true")
+    g.add_argument("--solo-icvu", action="store_true")
     a = p.parse_args()
     CARPETA.mkdir(parents=True, exist_ok=True)
+    if a.solo_icvu:
+        precargar_icvu()
+        return
     regiones = _regiones_guardadas() if a.solo_indice else precargar_limites()
     if not a.solo_limites:
         precargar_indice(regiones)
+        if (RAIZ / "data" / "nacional" / "icvu_comunas.csv").is_file():
+            precargar_icvu()
 
 
 if __name__ == "__main__":

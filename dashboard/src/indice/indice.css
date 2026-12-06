@@ -1,0 +1,41 @@
+/* /indice: usa los estilos de /metricas (met-*) y suma los pasos, las fórmulas y los pesos */
+.ind .met-tile-valor small { font-size: 14px; font-weight: 500; color: var(--texto-2); }
+.ind h3 { font-size: 15px; margin: 0 0 6px; }
+.ind h4 { font-size: 13.5px; margin: 0 0 6px; }
+.ind p { margin: 0; }
+.ind a { color: var(--acento); }
+
+.ind-pasos { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 22px; }
+.ind-pasos > li { padding-left: 4px; font-size: 14px; }
+.ind-pasos > li > * + * { margin-top: 8px; }
+.ind-pasos > li::marker { font-weight: 650; font-size: 15px; color: var(--acento); }
+.ind-ejemplo { padding: 10px 12px; border-radius: var(--r-interno); background: var(--superficie-2); font-size: 14px; max-width: 80ch; }
+
+.ind-formulas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ind-formulas li { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 10px; align-items: baseline; font-size: 14px; }
+.ind code { font-family: inherit; font-variant-numeric: tabular-nums; background: var(--superficie-2); padding: 3px 8px; border-radius: 6px; }
+.ind-formula { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.ind-formula span { color: var(--texto-2); font-size: 14px; }
+
+.ind-pesos-caja { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.3fr); gap: 20px; }
+.ind-pesos { display: flex; flex-direction: column; gap: 10px; }
+.ind-peso { display: grid; grid-template-columns: minmax(140px, 1fr) 1.2fr 48px; gap: 10px; align-items: center; font-size: 14px; }
+.ind-peso input[type="range"] { width: 100%; accent-color: var(--acento); }
+.ind-peso-valor { text-align: right; font-variant-numeric: tabular-nums; color: var(--texto-2); }
+.ind-pesos .boton-secundario { align-self: flex-start; margin-top: 4px; }
+.ind-resultado { display: flex; flex-direction: column; gap: 12px; }
+.ind-ranking { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ind-ranking ol { margin: 0; padding-left: 20px; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
+.ind-ranking li span:first-child { display: inline-block; min-width: 9em; }
+.ind-ranking li .num { font-variant-numeric: tabular-nums; color: var(--texto-2); }
+.ind-ranking li.propia { font-weight: 650; }
+
+.ind-rho .met-barra-nombre { white-space: normal; }
+.ind .aviso { font-size: 13.5px; }
+.ind-razones { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; max-width: 85ch; }
+.ind-nuestro td { background: var(--acento-suave); }
+
+@media (max-width: 760px) {
+  .ind-pesos-caja, .ind-ranking { grid-template-columns: 1fr; }
+  .ind-formulas li { grid-template-columns: 1fr; gap: 2px; }
+}

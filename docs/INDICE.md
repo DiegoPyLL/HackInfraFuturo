@@ -15,6 +15,8 @@ python scripts/validar_textos.py            # textos, índice vs. ICVU y lo que 
 
 ## 1. El índice comparativo
 
+La página **`/indice`** de la app explica este cálculo paso a paso con los datos reales de la comuna que se elija, muestra el parecido de cada indicador con el ICVU y deja cambiar el peso de cada dimensión en el navegador. Se abre desde el panel «Comunas» y desde la ficha de cada comuna en el globo. Los datos salen de `GET /api/indice/metodo` (`hif/zona/metodo.py`), que lee `data/comunas/indice.json`, `icvu.json` y `precios.json`.
+
 Cada comuna recibe un percentil de 0 a 100 en cada indicador, frente a las 346 comunas del país. Más alto es mejor. El percentil de una dimensión es el promedio de sus indicadores, y el puntaje de la comuna es el promedio de sus dimensiones.
 
 | Indicador | Dimensión | Fuente | Equivalente en el ICVU |

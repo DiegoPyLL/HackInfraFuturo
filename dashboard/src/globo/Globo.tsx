@@ -10,7 +10,7 @@ import {
 } from "cesium";
 import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { lectura } from "../comunas";
+import { enlaceIndice, lectura } from "../comunas";
 import { COLOR_PROTEGIDA, ESTADO, miles } from "../componentes/comun";
 import { CAPAS_AIRE } from "../componentes/ControlCapas";
 import type {
@@ -832,7 +832,8 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
                 <li key={d.clave}>{d.nombre}: {comuna.rangos[d.clave] !== undefined ? <>percentil {miles(comuna.rangos[d.clave])}</>
                   : <span className="sin-dato">sin dato</span>}</li>
               ))}
-              {comuna.lugar && comuna.de && <li>Índice comparativo: lugar {comuna.lugar} de {comuna.de} en el país</li>}
+              {comuna.lugar && comuna.de && <li>Índice comparativo: lugar {comuna.lugar} de {comuna.de} en el país ·{" "}
+                <a href={enlaceIndice(comuna.comuna)} target="_blank" rel="noreferrer">cómo se calcula</a></li>}
             </ul>
             <small className="dato-fuente">{ind.fuente}{ind.fecha ? ` · ${ind.fecha}` : ""} · percentil frente a las comunas con
               dato ({lectura(ind)})</small>
