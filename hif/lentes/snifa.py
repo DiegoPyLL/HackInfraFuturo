@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable
 
-FUENTE = "SMA · SNIFA, fichas de procedimientos sancionatorios (https://snifa.sma.gob.cl/Sancionatorio), vía Firecrawl"
+FUENTE = "SMA · SNIFA, fichas de procedimientos sancionatorios, leídas con Firecrawl (https://snifa.sma.gob.cl/Sancionatorio)"
 URL_FICHA = "https://snifa.sma.gob.cl/Sancionatorio/Ficha/{}"
 ARCHIVO = "sancionatorios_snifa.json"
 GRAVEDAD = {"gravísima": 3, "grave": 2, "leve": 1}
