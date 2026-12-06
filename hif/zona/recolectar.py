@@ -2,7 +2,8 @@
 
 Todos los servicios son abiertos (sin llave): OpenStreetMap (Nominatim), GeoIDE del MINVU, el servicio de permisos
 de edificación del INE y el catastro de relaves de Sernageomin. Los recolectores del peritaje ciudadano (tsunami,
-volcanes, agua, contaminación, servicios cercanos y datos de la comuna) están en `hif.zona.peritaje`. Una fuente que falla no bota a las demás: el
+volcanes, agua, contaminación, servicios cercanos y datos de la comuna) están en `hif.zona.peritaje`; los de aeródromos,
+helipuertos y aerovías de la DGAC, en `hif.zona.aereo`. Una fuente que falla no bota a las demás: el
 orquestador (`hif.zona.investigar`) la registra como error y sigue.
 """
 
@@ -495,6 +496,18 @@ def _de_peritaje(nombre: str) -> Callable[[Lugar], list[Dato]]:
     return llamar
 
 
+def aereo(lugar: Lugar) -> list[Dato]:
+    """Aeródromos, helipuertos y aerovías de la DGAC. `hif.zona.aereo` importa este módulo: se busca al llamarlo."""
+    from hif.zona import aereo as modulo
+    return modulo.datos(lugar)
+
+
+def mineria(lugar: Lugar) -> list[Dato]:
+    """Instalaciones, pasivos y exploración de Sernageomin (`hif.zona.mineria`, que importa este módulo)."""
+    from hif.zona import mineria as modulo
+    return modulo.datos(lugar)
+
+
 RECOLECTORES = (
     Recolector("plan_comunal", "Plan regulador comunal (GeoIDE MINVU)", plan_comunal),
     Recolector("plan_intercomunal", "Plan intercomunal (GeoIDE MINVU)", plan_intercomunal),
@@ -502,11 +515,13 @@ RECOLECTORES = (
     Recolector("patrimonio", "Patrimonio (GeoIDE MINVU)", patrimonio),
     Recolector("riesgo", "Áreas de riesgo (GeoIDE MINVU)", riesgo),
     Recolector("relaves", "Relaves mineros (Sernageomin)", relaves),
+    Recolector("mineria", "Minería: instalaciones, pasivos y exploración SIGEX (Sernageomin)", mineria),
     Recolector("tsunami", "Tsunami (SENAPRED · SHOA)", _de_peritaje("tsunami")),
     Recolector("volcan", "Peligro volcánico (SENAPRED · Sernageomin)", _de_peritaje("volcan")),
     Recolector("quebradas", "Quebradas y cauces cercanos (OpenStreetMap)", _de_peritaje("quebradas")),
     Recolector("agua", "Agua: escasez, acuíferos y sanitaria (DGA · SISS · DOH)", _de_peritaje("agua")),
     Recolector("contaminacion", "Zona saturada y ruido (MMA · SMA)", _de_peritaje("contaminacion")),
+    Recolector("aereo", "Aeródromos, helipuertos y rutas aéreas (DGAC)", aereo),
     Recolector("emisiones", "Emisiones industriales (RETC · MMA)", _de_peritaje("emisiones")),
     Recolector("servicios", "Colegios, salud y Carabineros (MINEDUC · MINSAL · Carabineros)",
                _de_peritaje("servicios")),
