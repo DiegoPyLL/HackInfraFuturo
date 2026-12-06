@@ -155,7 +155,7 @@ export default function Globo(props: Props) {
           fullscreenButton: false,
           globe: m === "google3d" ? false : undefined,
           baseLayer: m === "google3d" ? false : m === "ion" ? ImageryLayer.fromWorldImagery({})
-            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" })),
+            : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 })),
           terrain: m === "ion" ? Terrain.fromWorldTerrain() : undefined,
         });
       } catch (err) {
