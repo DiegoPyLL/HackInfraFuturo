@@ -285,7 +285,8 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
         yield _evento("aclaracion", campo="lugar", bloquea=True,
                       pregunta="¿Dónde? Escribe una dirección, un sector o una comuna.",
                       opciones=[{"valor": p["comuna"], "etiqueta": f"{lentes.LENTES[p['lente']]['icono']} {p['comuna']}"}
-                                for p in lentes.precargas().values()])
+                                for s, p in lentes.precargas().items()
+                                if s in lentes.LENTE_DE_PRECARGA])  # las de la demo; las otras 48 se escriben
         yield _evento("fin", segundos=round(time.monotonic() - t0, 1), uso=asdict(uso))
         return
     if c.perfil == "no_dice":
