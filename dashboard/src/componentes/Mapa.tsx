@@ -11,6 +11,14 @@ type ObjetoGeo = Exclude<DatosGeo, unknown[]>;
 // Los relaves llevan forma de rombo (codificación secundaria): su naranjo queda cerca del rojo de «sancionado».
 const ROMBO = L.divIcon({ className: "rombo", html: `<span style="background:${COLOR_RELAVE}"></span>`, iconSize: [14, 14] });
 
+// Servicios y emisiones cercanos de la ficha (hif/zona/peritaje.py): un color por tipo, con su leyenda.
+const SERVICIOS: Record<string, { color: string; texto: string }> = {
+  escuela: { color: "#6c5ce7", texto: "Colegios y jardines (MINEDUC)" },
+  salud: { color: "#00a3a3", texto: "Salud: hospital, consultorio y urgencia (MINSAL)" },
+  comisaria: { color: "#34495e", texto: "Carabineros" },
+  emision: { color: "#8d6e63", texto: "Industrias que declaran emisiones (RETC)" },
+};
+
 function colorDe(p: FeatureMapa["properties"], capa?: string): string {
   if (p.color) return p.color;
   if (p.tipo === "area_protegida") return COLOR_PROTEGIDA;
@@ -57,6 +65,8 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
   const visibles = useMemo(() => capas.filter((c) => !apagadas[c.id] && c.total), [capas, apagadas]);
   // Los permisos ya vienen como capa: de la ficha solo quedan los relaves y los proyectos sueltos.
   const puntos = useMemo(() => (ficha?.datos ?? []).flatMap((d) => d.puntos).filter((p) => p.tipo === "relave"), [ficha]);
+  const servicios = useMemo(() => (ficha?.datos ?? []).flatMap((d) => d.puntos).filter((p) => p.tipo in SERVICIOS), [ficha]);
+  const tiposServicio = [...new Set(servicios.map((p) => p.tipo))];
   const [todo, setTodo] = useState(false);
   if (!lugar) {
     return <div className="tarjeta mapa mapa-vacio"><p>El mapa aparece apenas ubicamos el lugar.</p></div>;
@@ -99,6 +109,12 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
         {puntos.map((p, i) => (
           <Marker key={i} position={[p.lat, p.lon]} icon={ROMBO}><Tooltip>Relave: {p.etiqueta}</Tooltip></Marker>
         ))}
+        {servicios.map((p, i) => (
+          <CircleMarker key={`s${i}`} center={[p.lat, p.lon]} radius={p.tipo === "emision" ? 5 : 6}
+                        pathOptions={{ color: "#ffffff", weight: 1.5, fillColor: SERVICIOS[p.tipo].color, fillOpacity: 0.9 }}>
+            <Tooltip>{p.etiqueta}</Tooltip>
+          </CircleMarker>
+        ))}
         <CircleMarker center={[lugar.lat, lugar.lon]} radius={8}
                       pathOptions={{ color: "#ffffff", weight: 3, fillColor: COLOR_LUGAR, fillOpacity: 1 }}>
           <Tooltip direction="top" offset={[0, -8]}>{lugar.nombre}</Tooltip>
@@ -115,6 +131,9 @@ export function Mapa({ lugar, ficha, proyectos, marca }: {
           <li><span className="punto" style={{ background: COLOR_LUGAR }} />{lugar.nombre} · comuna de {lugar.comuna}</li>
           {[...estados].map((e) => (
             <li key={e}><span className="punto" style={{ background: ESTADO[e].color }} />{ESTADO[e].texto}</li>
+          ))}
+          {tiposServicio.map((tipo) => (
+            <li key={tipo}><span className="punto" style={{ background: SERVICIOS[tipo].color }} />{SERVICIOS[tipo].texto}</li>
           ))}
           {puntos.length > 0 && (
             <li>

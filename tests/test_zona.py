@@ -54,6 +54,11 @@ def falso_get(servicio, url, params):
         return fx("ine_stats_buin.json" if "outStatistics" in params else "ine_radio_buin.json")
     if "Catastro_Relaves" in url:
         return fx("relaves_buin.json")
+    if any(s in url for s in ("Amenaza_por_Tsunami", "AMENAZA_VOLC", "SIIT/Tsunamis", "Monitoreo_ambiental",
+                              "rest-sit.mop.gob.cl", "Territorios_Operacionales")):
+        return {"features": []}  # el peritaje se prueba con sus propios datos en test_peritaje.py
+    if "overpass" in url:
+        return {"elements": []}
     raise AssertionError(f"URL no simulada: {url}")
 
 
