@@ -168,3 +168,11 @@ def test_entre_los_sancionados_se_elige_el_de_mayor_multa():
     chico = {"nombre": "Alumbrado público", "estado": "sancionado", "multa_uta": 0, "procedimientos": 1}
     grande = {"nombre": "Termoeléctrica", "estado": "sancionado", "multa_uta": 1500, "procedimientos": 2}
     assert "Termoeléctrica" in _por_id(_plan(proyectos=[chico, grande]), "sma_sancionado")["titulo"]
+
+
+def test_los_tipos_del_peritaje_van_a_su_organismo():
+    canal = {t: _plan(hallazgos=[{"tipo": t, "descripcion": "Pasa todas las noches"}])["pasos"][0]["canal"]["id"]
+             for t in ("alcantarillado", "ruido", "luz", "seguridad")}
+    assert canal == {"alcantarillado": "siss", "ruido": "sma", "luz": "sma", "seguridad": "transparencia"}
+    ruido = _plan(hallazgos=[{"tipo": "ruido", "descripcion": "Una faena hace ruido de noche"}])["pasos"][0]
+    assert "D.S. 38/2011" in ruido["borrador"] and "133" in ruido["nota"]

@@ -3,7 +3,10 @@
 export type Certeza = "oficial" | "aproximado" | "sin_dato";
 export type Capa = "norma" | "construccion" | "entorno" | "alertas";
 
-export interface Punto { lat: number; lon: number; tipo: "permiso" | "relave" | "proyecto"; etiqueta: string; peso: number }
+export interface Punto {
+  lat: number; lon: number; etiqueta: string; peso: number;
+  tipo: "permiso" | "relave" | "proyecto" | "escuela" | "salud" | "comisaria" | "emision";
+}
 
 export interface Dato {
   clave: string; capa: Capa; etiqueta: string; valor: string; fuente: string; url: string; fecha: string;
@@ -89,7 +92,12 @@ export interface Promesa {
   multa_total_uta: number; fuente: string; fecha: string;
 }
 
-export interface AccionLente { titulo: string; canal: string; destinatario: string; url: string; borrador: string }
+/** Un documento del checklist del predio (hif/zona/lentes.py, documentos_predio). */
+export interface DocumentoPredio { nombre: string; donde: string; para_que: string; url: string }
+
+export interface AccionLente {
+  titulo: string; canal: string; destinatario: string; url: string; borrador: string; documentos?: DocumentoPredio[];
+}
 
 export interface Aclaracion {
   campo: "lugar" | "perfil"; bloquea: boolean; pregunta: string; opciones: { valor: string; etiqueta: string }[];

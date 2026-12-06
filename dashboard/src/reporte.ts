@@ -22,10 +22,41 @@ export interface Condensado {
   accion?: { titulo: string; destinatario: string; borrador: string; url?: string };
   hallazgos: Hallazgo[];
   noSabemos: string[];
+  /** Lo principal del tablero de calidad de vida (riesgos, agua, servicios, seguridad…), cada uno con su fuente. */
+  tablero: string[];
+  /** Los temas del tablero sin dato: se dicen, no se callan. */
+  tableroSinDato: string[];
+  /** El checklist de documentos del predio, si la persona compra o construye. */
+  documentos: string[];
   oficial: boolean; // ¿hay explicación con citas verificadas? (sin IA quedan solo los datos)
 }
 
 const MAX_CIFRAS = 3;
+const MAX_TABLERO = 8;
+const MAX_FILA = 240;
+// Qué le importa más a quien pregunta por un lugar: primero los riesgos y el agua, después servicios y seguridad.
+const PRIORIDAD = ["riesgos", "agua", "servicios", "seguridad", "calidad_vida", "aire", "verde", "conectividad",
+  "ruido_luz", "fiscalizacion", "trabajo"];
+
+function corta(t: string): string {
+  if (t.length <= MAX_FILA) return t;
+  const corte = t.slice(0, MAX_FILA);
+  const fin = corte.lastIndexOf(". ");
+  return fin > 60 ? corte.slice(0, fin + 1) : `${corte.trimEnd()}…`;
+}
+
+function resumenTablero(s: Estado): { tablero: string[]; sinDato: string[] } {
+  const celdas = s.tablero?.tablero ?? [];
+  const con = celdas.filter((c) => c.certeza !== "sin_dato")
+    .sort((a, b) => PRIORIDAD.indexOf(a.dimension) - PRIORIDAD.indexOf(b.dimension));
+  const primeras = PRIORIDAD.map((d) => con.find((c) => c.dimension === d)).filter((c) => c !== undefined);
+  const resto = con.filter((c) => !primeras.includes(c));
+  const elegidas = [...primeras, ...resto].slice(0, MAX_TABLERO);
+  return {
+    tablero: elegidas.map((c) => `${c.indicador}: ${corta(c.valor)} (${c.fuente})`),
+    sinDato: celdas.filter((c) => c.certeza === "sin_dato").map((c) => c.indicador),
+  };
+}
 const MAX_PUNTOS = 3;
 const MAX_RESPUESTA = 360; // caracteres: la respuesta es de una o dos frases; si viene más larga, se corta en una frase
 const n = (x: number) => x.toLocaleString("es-CL");
@@ -87,7 +118,10 @@ export function condensar(s: Estado, hallazgos: Hallazgo[] = [], pregunta = ""):
     ? { titulo: paso.accion, destinatario: paso.destinatario, borrador: paso.borrador }
     : primera ? { titulo: primera.titulo, destinatario: primera.destinatario, borrador: primera.borrador, url: primera.url }
     : undefined;
+  const { tablero, sinDato } = resumenTablero(s);
+  const documentos = (s.acciones ?? []).flatMap((a) => a.documentos ?? []).map((d) => `${d.nombre} (${d.donde})`);
   return {
+    tablero, tableroSinDato: sinDato, documentos,
     lugar: s.lugar?.nombre ?? s.clasificacion?.lugar ?? "",
     pregunta: (pregunta || s.clasificacion?.pregunta || "").trim(),
     respuesta, respuestaCitas: igual?.citas ?? [], cifras: lista, fuenteCifras: lista.length ? fuenteCifras(s) : "",
@@ -114,7 +148,13 @@ export function textoAgente(c: Condensado, s: Estado): string {
   if (c.hallazgos.length) {
     lineas.push(`Lo que declaró la persona (no verificado): ${c.hallazgos.map((h) => `${h.etiqueta}: ${h.descripcion}`).join("; ")}.`);
   }
+  if (c.tablero.length) {
+    lineas.push("Calidad de vida y entorno (fuentes oficiales; los datos de la comuna son de toda la comuna, no de la "
+      + `calle): ${c.tablero.join(" | ")}`);
+  }
+  if (c.tableroSinDato.length) lineas.push(`Sin dato (dilo si te preguntan): ${c.tableroSinDato.join("; ")}.`);
   if (c.accion) lineas.push(`Acción sugerida: ${c.accion.titulo} → ${c.accion.destinatario}.`);
+  if (c.documentos.length) lineas.push(`Documentos para revisar antes de comprar o construir: ${c.documentos.join("; ")}.`);
   if (c.noSabemos.length) lineas.push(`Lo que no sabemos: ${c.noSabemos.join("; ")}.`);
   lineas.push("La pregunta, la respuesta y los resultados también quedan en la tarjeta «Tu reporte» del panel.");
   return lineas.join("\n");

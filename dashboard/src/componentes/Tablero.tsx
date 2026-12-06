@@ -84,7 +84,7 @@ export function TableroVista({ t, onAire }: { t: Tablero; onAire?: () => void })
         {conDato} de {t.tablero.length} indicadores con dato y fuente. «Sin dato» no quiere decir «no hay»: te dejamos la
         solicitud para pedirlo.
       </p>
-      <ul className="celdas">{t.tablero.map((c) => <CeldaVista key={c.dimension} c={c} onAire={onAire} />)}</ul>
+      <ul className="celdas">{t.tablero.map((c) => <CeldaVista key={`${c.dimension}:${c.indicador}`} c={c} onAire={onAire} />)}</ul>
       {t.escenarios.length > 0 && <Escenarios es={t.escenarios} />}
     </section>
   );

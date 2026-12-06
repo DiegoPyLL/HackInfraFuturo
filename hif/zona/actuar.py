@@ -331,6 +331,38 @@ def _por_hallazgo(h: dict[str, str], comuna: str, i: int) -> dict[str, Any] | No
                      asunto=f"Agua en {lugar}",
                      borrador=(f"Solicito, conforme a la Ley 20.285, información sobre [derechos de agua otorgados / "
                                f"calidad del agua potable / cortes de suministro] en {lugar}. Motivo: {d}"), **base)
+    if tipo == "alcantarillado":
+        return _paso(f"h{i}", tipo="reclamo", titulo="Reclamar por el alcantarillado a la sanitaria y a la SISS",
+                     canal_id="siss", asunto=f"Reclamo por alcantarillado en {lugar}",
+                     borrador=(f"Reclamo por el servicio de alcantarillado en [dirección o sector], comuna de {lugar}: {d}. "
+                               f"Ocurre desde [fecha]. Solicito que la SISS revise si el sector está dentro del territorio "
+                               f"operacional de una sanitaria, si tiene factibilidad de alcantarillado y, si corresponde, que "
+                               f"ordene a la empresa [nombre de la sanitaria] regularizar el servicio."), **base)
+    if tipo == "ruido":
+        return _paso(f"h{i}", tipo="denuncia", titulo="Denunciar el ruido ante la Superintendencia del Medio Ambiente",
+                     canal_id="sma", asunto=f"Denuncia por ruido en {lugar}",
+                     borrador=(f"Denuncio ruido proveniente de [nombre o tipo de fuente: faena, local, industria], ubicada "
+                               f"en [dirección o sector] de {lugar}, que se escucha en [horario y días]: {d}. Solicito una "
+                               f"medición conforme al D.S. 38/2011 del Ministerio del Medio Ambiente y que se me informe "
+                               f"del resultado."),
+                     nota="La SMA fiscaliza el ruido de fuentes fijas (empresas, faenas, locales). Si es ruido de vecinos o "
+                          "de una fiesta, acude a la municipalidad o a Carabineros (133).", **base)
+    if tipo == "luz":
+        return _paso(f"h{i}", tipo="denuncia", titulo="Denunciar luz que incumple la norma lumínica", canal_id="sma",
+                     asunto=f"Denuncia por norma lumínica en {lugar}",
+                     borrador=(f"Denuncio luminarias o avisos de [nombre o tipo: faena, empresa, letrero] en [dirección o "
+                               f"sector] de {lugar}, que emiten luz hacia el cielo o hacia las viviendas: {d}. Solicito que "
+                               f"se fiscalice el cumplimiento del D.S. 1/2022 del Ministerio del Medio Ambiente (norma "
+                               f"lumínica) y que se me informe del resultado."), **{**base, "urgencia": "media"})
+    if tipo == "seguridad":
+        return _paso(f"h{i}", tipo="solicitud", titulo="Pedir el plan de seguridad para tu sector",
+                     canal_id="transparencia", destinatario=f"Municipalidad de {lugar} (Dirección de Seguridad Pública)",
+                     asunto=f"Seguridad en {lugar}",
+                     borrador=(f"Solicito, conforme a la Ley 20.285, el plan comunal de seguridad pública de {lugar} y las "
+                               f"medidas previstas o ejecutadas para el sector de [dirección o sector] (patrullajes, "
+                               f"luminarias, cámaras). Motivo: {d}"),
+                     nota="Si ocurre un delito o una emergencia, llama a Carabineros (133) o a la PDI (134).",
+                     **{**base, "urgencia": "media"})
     if tipo == "obra":
         return _paso(f"h{i}", tipo="denuncia", titulo="Preguntar por el permiso de la obra y denunciarla si no lo tiene",
                      canal_id="dom", asunto=f"Obra en [dirección], {lugar}",
