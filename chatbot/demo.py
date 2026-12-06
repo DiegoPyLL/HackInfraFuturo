@@ -36,6 +36,18 @@ def _ficha_estacion_central() -> dict:
     }
 
 
+def _proyectos_estacion_central() -> list[dict]:
+    """Proyectos ilustrativos alrededor del punto, uno por nivel de certeza (✔ ≈ ?)."""
+    return [
+        {"lat": -33.4522, "lon": -70.6889, "titulo": "Edificio de 30 pisos (ejemplo)", "certeza": "✔",
+         "detalle": "Permiso de edificación otorgado · DOM Estación Central"},
+        {"lat": -33.4551, "lon": -70.6931, "titulo": "Conjunto de 3 torres (ejemplo)", "certeza": "≈",
+         "detalle": "Anteproyecto aprobado, sin permiso todavía"},
+        {"lat": -33.4508, "lon": -70.6941, "titulo": "Terreno en venta (ejemplo)", "certeza": "?",
+         "detalle": "Solo un aviso de venta: nada aprobado"},
+    ]
+
+
 def responder(pregunta: str, perfil: str) -> dict:
     q = pregunta.lower()
     base = {"advertencias": [AVISO], "costo_usd": 0.0}
@@ -60,7 +72,8 @@ def responder(pregunta: str, perfil: str) -> dict:
                 {"titulo": "GeoIDE MINVU · PRMS", "url": "https://geoide.minvu.cl/server/rest/services/IPT/PRMS/MapServer",
                  "oficial": True, "vigencia": ""},
             ],
-            "mapa": {"lat": -33.4535, "lon": -70.6905, "etiqueta": "Metro San Alberto Hurtado"},
+            "mapa": {"lat": -33.4535, "lon": -70.6905, "etiqueta": "Metro San Alberto Hurtado",
+                     "puntos": _proyectos_estacion_central()},
             "ficha": _ficha_estacion_central(),
             "accion": {
                 "titulo": "Pedir el Certificado de Informaciones Previas",

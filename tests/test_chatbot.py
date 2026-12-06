@@ -13,7 +13,7 @@ def test_portada_y_estaticos():
     c = cliente()
     assert c.get("/").status_code == 200
     assert "Hola, Chile" in c.get("/").text
-    for f in ("estilo.css", "app.js"):
+    for f in ("estilo.css", "app.js", "mapa.js"):
         assert c.get(f"/static/{f}").status_code == 200
 
 

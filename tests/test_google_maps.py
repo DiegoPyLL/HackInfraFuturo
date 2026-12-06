@@ -1,0 +1,124 @@
+"""Google Maps (#43): cliente de geocoding y Street View, y rutas del mapa del chatbot. Sin red ni llaves reales."""
+
+import httpx
+import pytest
+from starlette.testclient import TestClient
+
+from chatbot import mapa
+from chatbot.servidor import crear_app
+from hif.http import ServiceError
+from hif.services import google_maps
+
+MONEDA = {
+    "formatted_address": "Moneda S/N, Santiago, Región Metropolitana, Chile",
+    "place_id": "abc",
+    "geometry": {"location": {"lat": -33.4429, "lng": -70.6539}, "location_type": "ROOFTOP"},
+    "address_components": [
+        {"long_name": "Santiago", "types": ["administrative_area_level_3", "political"]},
+        {"long_name": "Región Metropolitana", "types": ["administrative_area_level_1", "political"]},
+    ],
+}
+LEJOS = {**MONEDA, "geometry": {"location": {"lat": 40.4, "lng": -3.7}, "location_type": "ROOFTOP"}}
+
+
+@pytest.fixture
+def google(monkeypatch):
+    """Simula maps.googleapis.com. `respuestas[path]` es un dict (JSON) o bytes (imagen)."""
+    monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "llave-servidor-de-prueba")
+    llamadas, respuestas = [], {}
+
+    def manejar(req: httpx.Request) -> httpx.Response:
+        llamadas.append(req)
+        r = respuestas[req.url.path]
+        if isinstance(r, bytes):
+            return httpx.Response(200, content=r, headers={"content-type": "image/jpeg"})
+        return httpx.Response(200, json=r)
+
+    monkeypatch.setattr(google_maps, "_http", lambda: httpx.Client(
+        base_url=google_maps.BASE_URL, transport=httpx.MockTransport(manejar)))
+    mapa._buscar_google.cache_clear()
+    mapa._foto.cache_clear()
+    return llamadas, respuestas
+
+
+def test_geocodificar_acota_a_chile(google):
+    llamadas, respuestas = google
+    respuestas["/maps/api/geocode/json"] = {"status": "OK", "results": [LEJOS, MONEDA]}
+    lugares = google_maps.geocodificar("La Moneda")
+    assert [l.comuna for l in lugares] == ["Santiago"]  # el resultado fuera de Chile se descarta
+    assert lugares[0].precision == "ROOFTOP" and lugares[0].region == "Región Metropolitana"
+    p = llamadas[0].url.params
+    assert p["components"] == "country:CL" and p["region"] == "cl" and p["key"] == "llave-servidor-de-prueba"
+
+
+def test_geocodificar_errores(google):
+    _, respuestas = google
+    respuestas["/maps/api/geocode/json"] = {"status": "ZERO_RESULTS", "results": []}
+    assert google_maps.geocodificar("asdfgh") == []
+    assert google_maps.geocodificar("   ") == []
+    respuestas["/maps/api/geocode/json"] = {"status": "REQUEST_DENIED", "error_message": "API key no válida"}
+    with pytest.raises(ServiceError, match="REQUEST_DENIED"):
+        google_maps.geocodificar("La Moneda")
+
+
+def test_street_view_revisa_metadata_antes_de_pagar(google):
+    llamadas, respuestas = google
+    respuestas["/maps/api/streetview/metadata"] = {"status": "ZERO_RESULTS"}
+    assert google_maps.street_view_imagen(-33.45, -70.69) is None
+    assert [r.url.path for r in llamadas] == ["/maps/api/streetview/metadata"]  # no pidió la imagen
+
+    respuestas["/maps/api/streetview/metadata"] = {"status": "OK", "pano_id": "p1", "date": "2024-03",
+                                                   "location": {"lat": -33.45, "lng": -70.69}}
+    respuestas["/maps/api/streetview"] = b"\xff\xd8jpeg"
+    assert google_maps.street_view_imagen(-33.45, -70.69, ancho=2000) == b"\xff\xd8jpeg"
+    assert llamadas[-1].url.params["size"] == "640x320"  # tope del plan estándar
+
+
+def test_config_no_expone_la_llave_de_servidor(monkeypatch):
+    monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "secreta-servidor")
+    monkeypatch.delenv("GOOGLE_MAPS_BROWSER_KEY", raising=False)
+    c = TestClient(crear_app(modo_demo=False))
+    d = c.get("/api/mapa/config").json()
+    assert d["proveedor"] == "osm" and d["clave"] is None and d["streetview"] is True
+    assert "secreta-servidor" not in c.get("/api/mapa/config").text
+
+    monkeypatch.setenv("GOOGLE_MAPS_BROWSER_KEY", "llave-navegador")
+    d = c.get("/api/mapa/config").json()
+    assert d["proveedor"] == "google" and d["clave"] == "llave-navegador" and d["map_id"] == "DEMO_MAP_ID"
+    assert set(d["lentes"]) == {"ciudad", "industria", "mar"}
+
+
+def test_demo_usa_osm_y_busquedas_de_ejemplo(monkeypatch):
+    monkeypatch.setenv("GOOGLE_MAPS_BROWSER_KEY", "llave-navegador")
+    c = TestClient(crear_app(modo_demo=True))
+    assert c.get("/api/mapa/config").json()["proveedor"] == "osm"  # el demo no gasta cuota
+    d = c.get("/api/mapa/buscar", params={"q": "Metro San Alberto Hurtado"}).json()
+    assert d["ejemplo"] and d["lugares"][0]["comuna"] == "Estación Central"
+    assert c.get("/api/mapa/streetview", params={"lat": -33.45, "lon": -70.69}).status_code == 404
+
+
+def test_rutas_con_google(google):
+    _, respuestas = google
+    respuestas["/maps/api/geocode/json"] = {"status": "OK", "results": [MONEDA]}
+    respuestas["/maps/api/streetview/metadata"] = {"status": "OK", "location": {"lat": -33.44, "lng": -70.65}}
+    respuestas["/maps/api/streetview"] = b"\xff\xd8jpeg"
+    c = TestClient(crear_app(modo_demo=False))
+    assert c.get("/api/mapa/buscar", params={"q": "La Moneda"}).json()["lugares"][0]["lat"] == -33.4429
+    img = c.get("/api/mapa/streetview", params={"lat": -33.44, "lon": -70.65})
+    assert img.status_code == 200 and img.headers["content-type"] == "image/jpeg"
+
+
+def test_rutas_validan(google):
+    c = TestClient(crear_app(modo_demo=False))
+    assert c.get("/api/mapa/buscar").status_code == 400
+    assert c.get("/api/mapa/buscar", params={"q": "x" * 201}).status_code == 400
+    assert c.get("/api/mapa/streetview", params={"lat": 40.4, "lon": -3.7}).status_code == 400  # fuera de Chile
+    assert c.get("/api/mapa/streetview", params={"lat": "a", "lon": "b"}).status_code == 400
+
+
+def test_demo_trae_proyectos_con_certeza():
+    r = TestClient(crear_app(modo_demo=True)).post(
+        "/api/preguntar", json={"pregunta": "¿Pueden construir 30 pisos en Estación Central?"})
+    puntos = r.json()["mapa"]["puntos"]
+    assert {p["certeza"] for p in puntos} == {"✔", "≈", "?"}
+    assert all(google_maps.en_chile(p["lat"], p["lon"]) for p in puntos)
