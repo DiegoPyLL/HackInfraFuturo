@@ -27,7 +27,8 @@ _REGLAS = (
     ("que_se_puede_construir", r"cuantos pisos|se puede construir|puedo construir|altura|densidad|uso de suelo"),
     ("impacto_entorno", r"trafico|sombra|ruido|colegio|consultorio|area verde|plaza|congestion|transporte|escuela|"
                         r"jardin infantil|hospital|cesfam|posta|comisaria|carabineros|internet|wifi|starlink|satelital|"
-                        r"alcantarillado|agua potable|luz|luminica|calidad de vida|parque|zonas? verdes?"),
+                        r"alcantarillado|agua potable|luz|luminica|calidad de vida|parque|zonas? verdes?|"
+                        r"avion|aeropuerto|aerodromo|aerovia|helicoptero|helipuerto|\bvuelos?\b|\bdron(es)?\b"),
     ("que_viene", r"van a construir|construccion|proyecto|edificio|futuro|nuevo|viene|inmobiliari"),
 )
 
