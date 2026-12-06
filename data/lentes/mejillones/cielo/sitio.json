@@ -1,0 +1,76 @@
+{
+ "lugar": "mejillones",
+ "lente": "industria",
+ "issue_lente": 35,
+ "proyecto": {
+  "id": "2131976603",
+  "nombre": "Terminal de Graneles en Complejo Portuario Mejillones",
+  "titular": "COMPLEJO PORTUARIO MEJILLONES",
+  "estado": "Aprobado",
+  "rca": "RCA 0369/2017",
+  "link": "https://seia.sea.gob.cl/expediente/expediente.php?id_expediente=2131976603&modo=ficha"
+ },
+ "por_que": "Aprobado (RCA 0369/2017) y en operación: la unidad fiscalizable SMA 534, que lo incluye, tiene 14 fiscalizaciones entre 2016 y 2026. Los parques solares aprobados (Lince, Angamos) se verían mejor pero no tienen fiscalizaciones: no hay prueba en el repo de que estén construidos.",
+ "fuentes": [
+  "data/lentes/mejillones/proyectos.geojson (SEIA + SMA)",
+  "https://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/534"
+ ],
+ "certeza_poligono": "≈",
+ "origen_poligono": "Recuadro de 500 × 500 m centrado en las coordenadas de la unidad fiscalizable SMA 534 («Complejo Portuario Mejillones»). Es el punto de todo el complejo, no el área del terminal: el SEIA no publica su polígono en datos abiertos.",
+ "punto": {
+  "lon": -70.37805266666668,
+  "lat": -23.066034000000002,
+  "radio_m": 250
+ },
+ "poligono": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -70.38049358658202,
+     -23.063773070667608
+    ],
+    [
+     -70.37561174675133,
+     -23.063773070667608
+    ],
+    [
+     -70.37561174675133,
+     -23.068294929332396
+    ],
+    [
+     -70.38049358658202,
+     -23.068294929332396
+    ],
+    [
+     -70.38049358658202,
+     -23.063773070667608
+    ]
+   ]
+  ]
+ },
+ "indice": "brillo",
+ "bandas": [
+  "blue",
+  "green",
+  "red"
+ ],
+ "antes": {
+  "ventana": [
+   "2018-09-01",
+   "2018-12-31"
+  ]
+ },
+ "despues": {
+  "ventana": [
+   "2025-09-01",
+   "2025-12-31"
+  ]
+ },
+ "max_nubes_escena": 40,
+ "margen_m": 300,
+ "advertencias": [
+  "La colección armonizada (c1) parte a mediados de 2018 en este sitio: si la obra empezó antes, el «antes» ya la muestra en parte.",
+  "El recuadro incluye otras instalaciones del complejo portuario y agua de la bahía."
+ ]
+}

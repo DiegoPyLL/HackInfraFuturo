@@ -11,6 +11,8 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/herramientas/proyectos?lente=mar&lat=-41.77&lon=-73.13&radio=10000
     GET /api/herramientas/indicadores?lente=industria&zona=Mejillones
     GET /api/herramientas/fiscalizacion?proyecto=seia:891
+    GET /api/herramientas/imagen_satelital?zona=Calbuco      (o ?proyecto=seia:2131976603)
+    GET /api/cielo/calbuco/antes.png                         (miniaturas de la capa Cielo, #39)
     GET /api/herramientas/afectacion?lente=industria&zona=Mejillones
     GET /api/mapa/config                → {proveedor: google3d | ion | osm, cesium_token, google_key}
 
@@ -27,7 +29,7 @@ from typing import Any
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
-from starlette.responses import JSONResponse, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, StreamingResponse
 from starlette.routing import Route
 
 from hif import config
@@ -161,6 +163,21 @@ async def fiscalizacion_ruta(request: Request) -> JSONResponse:
     return JSONResponse(herramientas.fiscalizacion(proyecto, request.query_params.get("zona", "")))
 
 
+async def imagen_satelital_ruta(request: Request) -> JSONResponse:
+    proyecto, zona = request.query_params.get("proyecto", "").strip(), request.query_params.get("zona", "").strip()
+    if not (proyecto or zona):
+        return JSONResponse({"error": "Falta proyecto (id SEIA, nombre o lugar) o zona."}, status_code=400)
+    return JSONResponse(await run_in_threadpool(herramientas.imagen_satelital, proyecto, zona))
+
+
+async def cielo_imagen(request: Request):
+    from hif.lentes import cielo
+    ruta = cielo.ruta_imagen(request.path_params["lugar"], request.path_params["archivo"])
+    if not ruta:
+        return JSONResponse({"error": "No hay esa imagen."}, status_code=404)
+    return FileResponse(ruta, media_type="image/png")
+
+
 app = Starlette(routes=[
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
@@ -168,6 +185,8 @@ app = Starlette(routes=[
     Route("/api/herramientas/proyectos", proyectos_ruta),
     Route("/api/herramientas/indicadores", indicadores_ruta),
     Route("/api/herramientas/fiscalizacion", fiscalizacion_ruta),
+    Route("/api/herramientas/imagen_satelital", imagen_satelital_ruta),
+    Route("/api/cielo/{lugar}/{archivo}", cielo_imagen),
     Route("/api/herramientas/afectacion", afectacion_ruta),
     Route("/api/mapa/config", mapa_config),
 ])

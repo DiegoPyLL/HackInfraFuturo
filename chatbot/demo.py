@@ -7,6 +7,7 @@ no se usan en la demo ante el jurado.
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -359,7 +360,40 @@ def _mejillones(q: str) -> dict:  # nombre anterior
     return _lente("mejillones", q)
 
 
+CIELO_RADIO_M = 2000  # como en el agente de zonas: el sitio satelital se muestra si queda cerca del punto
+
+
+def _cielo(mapa: dict) -> dict | None:
+    """La capa Cielo (#39) del sitio de la lente, desde la caché de data/lentes/<lugar>/cielo/: sin red ni llaves.
+    Es inferencia satelital, indicativa. None si la lente no tiene sitio o si queda lejos del punto del mapa."""
+    from hif.lentes import cielo  # Python puro: no necesita el extra `cielo`
+    if not mapa.get("lente"):
+        return None
+    r = cielo.imagen_satelital(mapa["lente"], base=LENTES, en_vivo=False)
+    if r.get("estado") != "listo":
+        return None
+    c = r.get("centro")
+    if c and isinstance(mapa.get("lat"), (int, float)) and isinstance(mapa.get("lon"), (int, float)):
+        dy = (c["lat"] - mapa["lat"]) * 110_574
+        dx = (c["lon"] - mapa["lon"]) * 111_320 * math.cos(math.radians(mapa["lat"]))
+        if math.hypot(dx, dy) > CIELO_RADIO_M:
+            return None
+    return {"titulo": "Satélite antes y después", "tipo_dato": r["tipo_dato"], "lectura": r["lectura"],
+            "proyecto": (r.get("proyecto") or {}).get("nombre"), "certeza_poligono": r.get("certeza_poligono"),
+            "origen_poligono": r.get("origen_poligono"), "limites": r.get("limites_imagen"),
+            "antes": {k: r["antes"].get(k) for k in ("fecha", "url")},
+            "despues": {k: r["despues"].get(k) for k in ("fecha", "url")},
+            "atribucion": r.get("atribucion"), "advertencias": r.get("advertencias") or []}
+
+
 def responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
+    r = _responder(pregunta, perfil, lente)
+    if isinstance(r.get("mapa"), dict) and (c := _cielo(r["mapa"])):
+        r["mapa"] = {**r["mapa"], "cielo": c}
+    return r
+
+
+def _responder(pregunta: str, perfil: str, lente: str | None = None) -> dict:
     """`lente` es la de la respuesta anterior (la manda la interfaz): una pregunta de seguimiento que no nombra
     la comuna («¿Alguna ha sido sancionada?») se responde con esa lente."""
     q = pregunta.lower()

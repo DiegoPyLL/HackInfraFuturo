@@ -169,6 +169,13 @@
         });
         mk.addListener("click", () => { info.setContent(contenido()); info.open({ map: m, anchor: mk }); });
       },
+      imagen(url, [[sur, oeste], [norte, este]]) {
+        const capa = new g.GroundOverlay(url, { north: norte, south: sur, east: este, west: oeste }, { opacity: 0.9, clickable: false });
+        return {
+          mostrar() { capa.setMap(m); m.fitBounds({ north: norte, south: sur, east: este, west: oeste }, 20); },
+          ocultar() { capa.setMap(null); },
+        };
+      },
       encuadrar(puntos) {
         if (puntos.length < 2) return;
         const b = new g.LatLngBounds();
@@ -244,6 +251,13 @@
               html: `<span style="background:${color}">${Number(n)}</span>` }) })
           : L.circleMarker([grupo.lat, grupo.lon], { radius: 7, color: "#fff", weight: 2, fillColor: color, fillOpacity: 1 });
         capaPunto.bindPopup(() => contenido(), { maxWidth: 300 }).addTo(m);
+      },
+      imagen(url, limites) {
+        const capa = L.imageOverlay(url, limites, { opacity: 0.9, interactive: false });
+        return {
+          mostrar() { capa.addTo(m); m.fitBounds(limites, { padding: [20, 20] }); },
+          ocultar() { capa.remove(); },
+        };
       },
       encuadrar(puntos) {
         if (puntos.length >= 2) m.fitBounds(puntos.map((p) => [p.lat, p.lon]), { padding: [30, 30] });
@@ -589,8 +603,50 @@
   }
 
   // ---------- punto de entrada ----------
+  // ---------- capa Cielo (#39): Sentinel-2 antes y después, desde la caché del repo (funciona sin red) ----------
+  // Solo miniaturas servidas por nosotros: /api/cielo/<lugar>/antes.png o despues.png.
+  const urlCielo = (s) => (typeof s === "string" && /^\/api\/cielo\/[a-z0-9-]+\/(antes|despues)\.png$/.test(s) ? s : null);
+  const limitesValidos = (l) => Array.isArray(l) && l.length === 2 && l.flat().length === 4 && l.flat().every(Number.isFinite);
+
+  // Plegado por defecto: es inferencia satelital, indicativa, y va aparte de los datos oficiales.
+  // Con `adaptador` (el mapa cargó), cada imagen se puede superponer en el mapa; sin red, quedan las miniaturas.
+  function panelCielo(c, adaptador) {
+    if (!c || !urlCielo(c.antes?.url) || !urlCielo(c.despues?.url)) return null;
+    const panel = nodo("details", { class: "cielo" });
+    panel.append(nodo("summary", {},
+      nodo("span", { class: "cielo-titulo", text: `🛰️ ${c.titulo || "Satélite antes y después"}` }),
+      nodo("span", { class: "cielo-etiqueta", text: "Inferencia satelital, indicativa" })));
+    const figura = (m, nombre) => nodo("figure", {},
+      nodo("img", { src: urlCielo(c[m].url), alt: `Imagen satelital ${nombre.toLowerCase()}, ${c[m].fecha || "sin fecha"}`, loading: "lazy" }),
+      nodo("figcaption", { text: `${nombre} · ${c[m].fecha || "sin fecha"}` }));
+    panel.append(nodo("div", { class: "cielo-par" }, figura("antes", "Antes"), figura("despues", "Después")));
+    if (c.lectura) panel.append(nodo("p", { class: "cielo-lectura", text: c.lectura }));
+    const sitio = [c.proyecto, c.certeza_poligono === "≈" ? "área aproximada (≈)" : c.certeza_poligono === "✔" ? "polígono oficial (✔)" : ""]
+      .filter(Boolean).join(" · ");
+    if (sitio) panel.append(nodo("p", { class: "cielo-nota", text: sitio, title: c.origen_poligono || "" }));
+    if (adaptador?.imagen && limitesValidos(c.limites)) {
+      const capas = { antes: adaptador.imagen(urlCielo(c.antes.url), c.limites), despues: adaptador.imagen(urlCielo(c.despues.url), c.limites) };
+      const botones = nodo("div", { class: "cielo-botones", role: "group", "aria-label": "Imagen satelital en el mapa" });
+      const opciones = [["antes", "Antes en el mapa"], ["despues", "Después en el mapa"], ["", "Quitar del mapa"]];
+      const elegirCapa = (cual) => {
+        Object.entries(capas).forEach(([k, capa]) => (k === cual ? capa.mostrar() : capa.ocultar()));
+        botones.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.capa === cual && cual !== "")));
+      };
+      for (const [cual, texto] of opciones) {
+        const b = nodo("button", { type: "button", text: texto, "aria-pressed": "false" });
+        b.dataset.capa = cual;
+        b.addEventListener("click", () => elegirCapa(cual));
+        botones.append(b);
+      }
+      panel.append(botones);
+    }
+    if (c.atribucion) panel.append(nodo("p", { class: "cielo-atribucion", text: c.atribucion }));
+    return panel;
+  }
+
   // Recibe la tarjeta (ya creada por app.js) y el campo `mapa` de la respuesta:
-  //   {lat?, lon?, etiqueta?, lente?: "mejillones", puntos?: [Feature GeoJSON | {lat, lon, titulo|nombre, certeza, …}]}
+  //   {lat?, lon?, etiqueta?, lente?: "mejillones", puntos?: [Feature GeoJSON | {lat, lon, titulo|nombre, certeza, …}],
+  //    cielo?: {lectura, antes: {fecha, url}, despues: {fecha, url}, limites, atribucion, …}}
   // Con `lente`, suma los proyectos de data/lentes/<lente>/proyectos.geojson. Sin lat/lon, centra en la lente.
   // opciones.central: es el mapa grande del panel (#72). La rueda hace zoom y, si no hay qué mostrar, el panel
   // queda con un aviso en vez de desaparecer. `tarjeta.destruirMapa()` lo suelta antes de redibujar.
@@ -598,7 +654,9 @@
     const central = Boolean(opciones.central);
     const caja = nodo("div", { class: "mapa", role: "region", "aria-label": `Mapa: ${mapa.etiqueta || "ubicación consultada"}` });
     const zonaLeyenda = nodo("div");
+    const zonaCielo = nodo("div");
     const zonaFoto = nodo("div");
+    const pintarCielo = (adaptador) => zonaCielo.replaceChildren(panelCielo(mapa.cielo, adaptador) || "");
     const hayPunto = Number.isFinite(mapa.lat) && Number.isFinite(mapa.lon);
     let adaptador;
     let cfgActual = { proveedor: "osm" };
@@ -612,7 +670,8 @@
       zonaFoto.replaceChildren(fotoCalle({ ...p, etiqueta: p.titulo }, cfgActual));
       zonaFoto.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
     };
-    tarjeta.append(caja, zonaLeyenda, buscador(elegir), zonaFoto);
+    tarjeta.append(caja, zonaLeyenda, zonaCielo, buscador(elegir), zonaFoto);
+    pintarCielo(null); // las miniaturas no dependen del mapa: se ven aunque no haya red
 
     const [cfg, geoLente] = await Promise.all([config(), mapa.lente ? cargarLente(mapa.lente) : null]);
     cfgActual = cfg;
@@ -649,6 +708,7 @@
         if (geoBase) adaptador.dibujarBase(geoBase);
       }
       tarjeta.destruirMapa = () => adaptador?.destruir?.();
+      pintarCielo(adaptador);
     } catch {
       caja.append(nodo("div", { class: "mapa-falla", text: "No se pudo cargar el mapa (sin conexión)." }));
       if (hayPunto) zonaFoto.replaceChildren(fotoCalle(mapa, cfg));
