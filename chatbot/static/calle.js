@@ -186,7 +186,7 @@ function pintarResultado(r, conAudio) {
   const cerca = r.proyecto && r.ubicacion === "proyecto"
     ? `Lo asociamos a «${r.proyecto.nombre}», el proyecto que elegiste.`
     : r.proyecto
-    ? `Lo asociamos a «${r.proyecto.nombre}», ${r.proyecto.distancia_m < 100 ? "a menos de 100 m" : `a unos ${r.proyecto.distancia_m} m`}.`
+    ? `Lo asociamos a «${r.proyecto.nombre}», ${r.proyecto.distancia_m < (r.precision_m || 100) ? `a menos de ${r.precision_m || 100} m` : `a unos ${r.proyecto.distancia_m} m`}.`
     : "No hay un proyecto registrado a menos de 1 km: queda en el mapa como reporte suelto.";
   const caja = el("div", { class: "tarjeta resultado" },
     el("p", { class: "tarjeta-titulo", text: "Reporte recibido. ¡Gracias!" }),
@@ -201,9 +201,9 @@ function pintarResultado(r, conAudio) {
         el("span", { class: `dato-valor gravedad-${r.gravedad}`, text: r.gravedad }))),
     r.motivo?.length ? el("p", { class: "dato-meta", text: `Por qué: dijiste «${r.motivo.join("», «")}».` }) : null,
     el("p", { text: r.ubicacion === "proyecto"
-      ? `${cerca} Guardamos un punto aproximado (~100 m).`
-      : `${cerca} Ubicado según ${ETIQUETA_UBICACION[r.ubicacion] || "lo que indicaste"}; guardamos un punto aproximado (~100 m), no tu dirección.` }),
-    el("p", { class: "dato-meta", text: "El texto se guardó sin RUT, correos ni teléfonos. Tu audio no se guardó." }));
+      ? `${cerca} Guardamos un punto aproximado (a unos ${r.precision_m || 100} m).`
+      : `${cerca} Ubicado según ${ETIQUETA_UBICACION[r.ubicacion] || "lo que indicaste"}; guardamos un punto aproximado (a unos ${r.precision_m || 100} m), no tu dirección.` }),
+    el("p", { class: "dato-meta", text: "Guardamos el texto sin RUT, correos, teléfonos ni nombres de personas. Nosotros no guardamos tu audio. Lo borramos a los 90 días." }));
   $("#resultado").replaceChildren(caja);
   mapa?.setView([r.lat, r.lon], 16);
 }
