@@ -5,7 +5,8 @@
     uv run python scripts/encargo.py "…" --comuna Buin --json          # la respuesta completa, en JSON
     uv run python scripts/encargo.py --modelo                          # qué modelo lo movería, sin gastar
 
-GASTA tokens del modelo (Claude si hay credenciales; si no, Mistral) y, si el agente lee leyes, créditos de Croma.
+GASTA tokens del modelo (Claude si hay credenciales; si no, Cerebras o Mistral) y, si el agente lee leyes, créditos
+de Croma.
 Los topes por defecto son 10 pasos y US$ 0,50 (AGENTE_MAX_PASOS, AGENTE_MAX_USD).
 """
 
@@ -34,7 +35,7 @@ def main() -> None:
     if a.modelo or not a.encargo:
         proveedor = cerebros.disponible()
         print(f"Modelo del agente: {cerebros.elegir().modelo} ({proveedor})" if proveedor else
-              "No hay modelo: falta ANTHROPIC_API_KEY (o `ant auth login`) o MISTRAL_API_KEY.")
+              "No hay modelo: falta ANTHROPIC_API_KEY (o `ant auth login`), CEREBRAS_API_KEY o MISTRAL_API_KEY.")
         if not a.encargo and not a.modelo:
             p.print_usage()
         return

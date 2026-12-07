@@ -175,7 +175,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [almacen.py](../hif/almacen.py) | El almacén: cada página que leemos de la web queda guardada, con sus versiones, y se puede buscar. Lleva la bitácora de qué cambió. |
 | [zona/agente.py](../hif/zona/agente.py) | El agente investigador: un modelo elige herramientas del MCP, sigue pistas y responde solo lo que pasa el verificador. Con topes de pasos y de gasto. |
 | [zona/verificador.py](../hif/zona/verificador.py) | Revisa con código cada hallazgo del agente contra lo que leyó: cifras, cita literal, enlaces y certeza. |
-| [zona/cerebros.py](../hif/zona/cerebros.py) | Los modelos que pueden mover el agente (Claude o Mistral), detrás de una misma interfaz, con su costo. |
+| [zona/cerebros.py](../hif/zona/cerebros.py) | Los modelos que pueden mover el agente (Claude, Cerebras, Mistral o cualquier servicio con el formato de OpenAI), detrás de una misma interfaz, con su costo. |
 | [monitores.py](../hif/monitores.py) | Trae al almacén lo que detectan los monitores de Firecrawl (SEIA diario, SNIFA semanal): el texto y el cambio, con el juicio de si importa. |
 | [http.py](../hif/http.py) | Cliente HTTP compartido y errores comunes de los servicios externos. |
 | [mcp.py](../hif/mcp.py) | Los sponsors por MCP: un cliente local que habla con el servidor MCP de cada uno. |

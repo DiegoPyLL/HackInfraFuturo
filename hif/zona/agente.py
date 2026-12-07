@@ -19,7 +19,8 @@ Tres piezas, ninguna de un framework:
   y cada hallazgo se revisa con código contra lo leído (cifras, citas, enlaces, certeza). Lo que no pasa vuelve al
   modelo una vez para que lo corrija; si vuelve a fallar, se elimina y la respuesta lo dice.
 
-El modelo lo pone hif/zona/cerebros.py: Claude si hay credenciales; si no, Mistral.
+El modelo lo pone hif/zona/cerebros.py: Claude si hay credenciales; si no, Cerebras, Mistral u otro servicio
+compatible.
 """
 
 from __future__ import annotations
@@ -302,7 +303,9 @@ def investigar(encargo: str, comuna: str = "", *, max_pasos: int | None = None, 
             return _armar(entrega=final[0], revision=final[1], correcciones=correcciones, **listo)
 
         aviso = ""
-        if not cerrando and (paso >= max_pasos or cuenta["usd"] >= max_usd * 0.75):
+        # Un modelo de contexto chico (65 mil tokens en la prueba de Cerebras) deja de leer antes de llenarlo.
+        lleno = bool(getattr(cerebro, "contexto", 0)) and turno.entrada >= 0.6 * cerebro.contexto
+        if not cerrando and (paso >= max_pasos or cuenta["usd"] >= max_usd * 0.75 or lleno):
             cerrando = True
             aviso = ("Se acabó el presupuesto de pasos y de gasto de esta investigación. No pidas más lecturas: "
                      "responde ahora con `responder`, con lo que ya leíste, y deja en no_sabemos lo que faltó.")

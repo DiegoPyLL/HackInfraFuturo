@@ -404,12 +404,25 @@ consulta.
 **El modelo** está detrás de una interfaz ([hif/zona/cerebros.py](../hif/zona/cerebros.py)), porque el bucle, las
 herramientas y el verificador no dependen de él:
 
-| Modelo | Cuándo | Precio (entrada / salida por millón de tokens) |
+| Modelo | Credencial | Precio (entrada / salida por millón de tokens) |
 |---|---|---|
-| Claude Opus 5.5 (`claude-opus-5-5`) | Si hay credenciales de Claude: `ant auth login`, o `ANTHROPIC_API_KEY` | US$ 4 / 20, con caché de prompts |
-| Mistral Large (`mistral-large-latest`) | Si no hay Claude y está `MISTRAL_API_KEY` | US$ 0,70 / 2,10 |
+| Claude Opus 5.5 (`claude-opus-5-5`) | `ant auth login`, o `ANTHROPIC_API_KEY` | US$ 4 / 20, con caché de prompts |
+| Cerebras (`gpt-oss-120b`; `CEREBRAS_MODEL` lo cambia) | `CEREBRAS_API_KEY` | US$ 0,35 / 0,75. No es gratis: da US$ 5 de crédito por 30 días y pide un medio de pago |
+| Mistral Large (`mistral-large-latest`) | `MISTRAL_API_KEY` | US$ 0,70 / 2,10 |
+| Otro servicio con el formato de OpenAI (OpenRouter, Groq, GitHub Models, Ollama en el equipo) | `AGENTE_COMPATIBLE_URL`, `AGENTE_COMPATIBLE_MODELO` y, si hace falta, `AGENTE_COMPATIBLE_LLAVE` | No lo sabemos: el costo sale en 0 y el tope que frena es el de pasos |
 
-`AGENTE_MODELO=claude|mistral` fuerza uno. `GET /api/salud` dice cuál se usaría (`investigador`).
+Se usa el primero de esa lista que tenga credencial; `AGENTE_MODELO=claude|cerebras|mistral|compatible` fuerza uno.
+`GET /api/salud` dice cuál se usaría (`investigador`).
+
+Dos cosas del plan de prueba de Cerebras que el agente ya considera: admite 5 consultas por minuto con
+`gpt-oss-120b` (si responde «demasiadas consultas», el agente espera y reintenta hasta cuatro veces), y su contexto es
+de unos 65 mil tokens (el agente deja de leer cuando la conversación llega al 60 % de eso).
+
+**Sobre los modelos gratis** (revisado el 7 de diciembre de 2026): ninguno de los que miramos es gratis sin letra
+chica. Cerebras pide medio de pago. OpenRouter da 50 consultas al día en sus modelos `:free` (unos 4 o 5 encargos).
+Google AI Studio es gratis, pero fuera de Europa usa lo que recibe para mejorar sus modelos, y el agente lee páginas
+del almacén que nombran personas: con ese servicio habría que quitarle las herramientas del almacén. Un modelo en el
+propio equipo (Ollama) es gratis y privado, pero con 8 GB de tarjeta de video solo entran modelos chicos.
 
 **Cómo usarlo:**
 
@@ -428,12 +441,12 @@ certeza, su cita y las lecturas en que se apoya), `descartados`, `no_sabemos`, `
 leyó, en orden), `verificacion` (cuántos hallazgos y cifras se revisaron) y `costo_usd`. En el MCP es la herramienta
 `encargo`. No corre en el sitio público.
 
-**Estado al 7 de diciembre de 2026: no se ha probado con un modelo real.** Las 43 pruebas usan un modelo de guion (sin
+**Estado al 7 de diciembre de 2026: no se ha probado con un modelo real.** Las 48 pruebas usan un modelo de guion (sin
 red), con las herramientas de verdad. La corrida real quedó pendiente porque la cuenta de Mistral del proyecto no
 tiene saldo (responde 402 en todos los modelos; eso también deja sin explicación a `preguntar`) y en el equipo donde
-se construyó no había credenciales de Claude. Hasta hacer esa corrida no sabemos cómo se comporta el modelo con estas
-herramientas: cuántos pasos usa, cuánto cuesta un encargo típico y cuántos hallazgos le devuelve el verificador. El
-adaptador de Mistral, en particular, no ha recibido ninguna respuesta de la API.
+se construyó no había credenciales de Claude ni de Cerebras. Hasta hacer esa corrida no sabemos cómo se comporta el modelo con estas
+herramientas: cuántos pasos usa, cuánto cuesta un encargo típico y cuántos hallazgos le devuelve el verificador. Los
+adaptadores de Mistral, Cerebras y los servicios compatibles, en particular, no han recibido ninguna respuesta real.
 
 **Lo que no hace todavía:** no tiene pantalla (se usa por la API, el MCP o el script); no decide solo entre el camino
 rápido y el encargo (lo elige quien llama); no recuerda encargos anteriores ni hace seguimiento, que es la fase 4.

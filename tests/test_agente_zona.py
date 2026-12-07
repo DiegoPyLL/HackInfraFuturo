@@ -315,15 +315,23 @@ def test_mistral_habla_function_calling_y_cuenta_el_costo():
 
 
 def test_que_modelo_mueve_el_agente(monkeypatch, tmp_path):
-    for nombre in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ZONA_PUBLICO", "AGENTE_MODELO"):
+    for nombre in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ZONA_PUBLICO", "AGENTE_MODELO",
+                   "AGENTE_COMPATIBLE_URL", "AGENTE_COMPATIBLE_MODELO", "AGENTE_COMPATIBLE_LLAVE", "CEREBRAS_MODEL"):
         monkeypatch.delenv(nombre, raising=False)
     monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path / "no-existe"))
     monkeypatch.setenv("MISTRAL_API_KEY", "")
+    monkeypatch.setenv("CEREBRAS_API_KEY", "")
     assert cerebros.disponible() == ""
     with pytest.raises(cerebros.SinModelo):
         cerebros.elegir()
+    monkeypatch.setenv("AGENTE_COMPATIBLE_URL", "http://localhost:11434/v1")
+    assert cerebros.disponible() == ""  # falta decir qué modelo
+    monkeypatch.setenv("AGENTE_COMPATIBLE_MODELO", "qwen-local")
+    assert cerebros.disponible() == "compatible" and cerebros.elegir().modelo == "qwen-local"
     monkeypatch.setenv("MISTRAL_API_KEY", "llave")
     assert cerebros.disponible() == "mistral" and isinstance(cerebros.elegir(), cerebros.Mistral)
+    monkeypatch.setenv("CEREBRAS_API_KEY", "llave")
+    assert cerebros.disponible() == "cerebras" and cerebros.elegir().modelo == "gpt-oss-120b"
     monkeypatch.setenv("ANTHROPIC_API_KEY", "llave")
     assert cerebros.disponible() == "claude" and isinstance(cerebros.elegir(), cerebros.Claude)
     monkeypatch.setenv("AGENTE_MODELO", "mistral")
@@ -499,3 +507,100 @@ def test_mcp_encargo(datos, monkeypatch, tmp_path):
     monkeypatch.setenv("ZONA_PUBLICO", "1")
     assert servidor_mcp.encargo("Mejillones", "¿Qué viene?")["error"]["code"] == "not_in_public_site"
     assert "encargo" not in agente.PERMITIDAS  # el agente no se llama a sí mismo
+
+
+# ---------- Cerebras y los servicios compatibles ----------
+
+def _respuesta_chat(llamadas=(), texto="", entrada=1000, salida=100):
+    return {"choices": [{"finish_reason": "tool_calls" if llamadas else "stop", "message": {
+        "content": texto, "tool_calls": [{"id": i, "type": "function", "function": {"name": n, "arguments": json.dumps(a)}}
+                                         for i, n, a in llamadas]}}],
+        "usage": {"prompt_tokens": entrada, "completion_tokens": salida}}
+
+
+def test_cerebras_usa_su_formato_y_espera_cuando_lo_limitan(monkeypatch):
+    from hif.http import ServiceError
+    pedidos, esperas = [], []
+    monkeypatch.setattr(cerebros, "_esperar", esperas.append)
+    monkeypatch.delenv("CEREBRAS_MODEL", raising=False)
+
+    def chat(**cuerpo):
+        pedidos.append(cuerpo)
+        if len(pedidos) < 3:
+            raise ServiceError("cerebras", "HTTP 429: rate limit", 429)  # 5 consultas por minuto en la prueba
+        return _respuesta_chat([("c1", "comuna", {"comuna": "Buin"})], entrada=20_000, salida=1000)
+
+    c = cerebros.Cerebras(chat=chat)
+    c.empezar("instrucciones", agente.herramientas(), "encargo")
+    t = c.turno()
+    assert esperas == [5.0, 10.0] and t.llamadas == [Llamada("c1", "comuna", {"comuna": "Buin"})]
+    assert t.usd == pytest.approx((20_000 * 0.35 + 1000 * 0.75) / 1e6)
+    p = pedidos[-1]
+    assert p["model"] == "gpt-oss-120b" and p["max_completion_tokens"] == 8000 and "max_tokens" not in p
+    assert "prompt_cache_key" not in p and p["tool_choice"] == "auto"
+    assert p["tools"][-1]["function"]["strict"] is True and "strict" not in p["tools"][0]["function"]
+    assert c.contexto == 65_000
+
+
+def test_si_el_limite_no_cede_se_dice(monkeypatch):
+    from hif.http import ServiceError
+    monkeypatch.setattr(cerebros, "_esperar", lambda s: None)
+    c = cerebros.Cerebras(chat=lambda **k: (_ for _ in ()).throw(ServiceError("cerebras", "HTTP 429", 429)))
+    c.empezar("i", [], "e")
+    with pytest.raises(cerebros.ModeloNoResponde, match="Cerebras está limitando"):
+        c.turno()
+
+
+def test_un_modelo_de_contexto_chico_deja_de_leer_antes_de_llenarlo(datos):
+    class Chico(Guion):
+        contexto = 65_000
+
+        def turno(self):
+            t = super().turno()
+            t.entrada = 20_000 * (4 - len(self.turnos))  # la conversación crece: 20, 40 mil tokens…
+            return t
+
+    c = Chico([LEER, LEER, LEER, [responder("Hay 2 proyectos.", [BUENO])]])
+    r = agente.investigar("¿Qué viene?", "Mejillones", cerebro=c)
+    assert c.recibido[0][1] == "" and "responde ahora" in c.recibido[1][1]  # a los 40 mil (60 % de 65 mil)
+    assert len(r["lecturas"]) == 2 and r["estado"] == "verificado"
+
+
+def test_un_servicio_compatible_se_configura_por_el_entorno(monkeypatch):
+    monkeypatch.setenv("AGENTE_COMPATIBLE_MODELO", "openai/gpt-oss-120b:free")
+    monkeypatch.setenv("AGENTE_COMPATIBLE_CONTEXTO", "32000")
+    pedidos = []
+    c = cerebros.Compatible(chat=lambda **k: pedidos.append(k) or _respuesta_chat(texto="hola"))
+    c.empezar("i", agente.herramientas(), "e")
+    t = c.turno()
+    assert t.texto == "hola" and t.usd == 0 and c.contexto == 32_000  # precio desconocido: no se inventa
+    assert pedidos[0]["model"] == "openai/gpt-oss-120b:free" and pedidos[0]["max_tokens"] == 8000
+    assert "strict" not in pedidos[0]["tools"][-1]["function"]
+
+
+def test_el_servicio_cerebras_arma_bien_la_peticion(monkeypatch):
+    from hif.services import cerebras
+    visto = {}
+
+    class Cliente:
+        timeout = 60
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def post(self, ruta, json):
+            visto.update(ruta=ruta, cuerpo=json)
+            return json
+
+    monkeypatch.setenv("CEREBRAS_API_KEY", "llave-de-prueba")
+    monkeypatch.delenv("CEREBRAS_MODEL", raising=False)
+    monkeypatch.setattr(cerebras, "client", lambda base, cabeceras: visto.update(base=base, cabeceras=cabeceras) or Cliente())
+    monkeypatch.setattr(cerebras, "json_or_raise", lambda _s, r: r)
+    cerebras.chat([{"role": "user", "content": "ok"}], max_completion_tokens=16)
+    assert visto["base"] == "https://api.cerebras.ai/v1" and visto["ruta"] == "/chat/completions"
+    assert visto["cabeceras"] == {"Authorization": "Bearer llave-de-prueba"}
+    assert visto["cuerpo"] == {"model": "gpt-oss-120b", "messages": [{"role": "user", "content": "ok"}],
+                               "max_completion_tokens": 16}

@@ -79,6 +79,21 @@ SPECS: dict[str, ServiceSpec] = {
             ),
         ),
     ),
+    "cerebras": ServiceSpec(
+        label="Cerebras",
+        required=False,
+        signup="https://cloud.cerebras.ai → API keys (pide un medio de pago; da US$ 5 de crédito por 30 días)",
+        vars=(
+            Var("CEREBRAS_API_KEY", "Llave de Cerebras Inference (Authorization: Bearer)"),
+            Var(
+                "CEREBRAS_MODEL",
+                "Modelo por defecto (gpt-oss-120b, qwen-3.8-27b)",
+                secret=False,
+                required=False,
+                default="gpt-oss-120b",
+            ),
+        ),
+    ),
     "payku": ServiceSpec(
         label="Payku",
         required=True,
