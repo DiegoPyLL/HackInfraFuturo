@@ -15,7 +15,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+# Lo que necesita la suite completa. La integración continua instala esto con `pip install -e ".[dev]"`: sin
+# schemathesis ni openapi-spec-validator, pytest se caía al cargar los tests y no corría ninguno.
+dev = ["pytest>=8", "openapi-spec-validator>=0.7", "schemathesis>=4"]
 # Capa Cielo (#39): Sentinel-2 en vivo desde Earth Search (STAC + COG en AWS, sin cuenta). uv sync --extra cielo
 cielo = ["pystac-client>=0.8", "rasterio>=1.3"]
 
