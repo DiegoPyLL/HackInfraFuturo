@@ -217,6 +217,9 @@ CERTEZA = "✔ conexiones de la comuna; ≈ proveedores (dato regional)"
 def escribir(destino: Path, c: dict[str, Any], leido: str = "") -> dict[str, Any]:
     """conectividad.json + resumen.json["conectividad"] + la fuente en fuentes.json (con fecha de corte y certeza)."""
     from hif.lentes import precarga
+    # la fecha de lectura se guarda con el dato: sin eso, `reaplicar` la perdía y ponía la de hoy
+    leido = leido or c.get("leido") or date.today().isoformat()
+    c = {**c, "leido": leido}
     r = resumen(c)
     precarga.agregar(destino, FUENTE_ID, FUENTE, ARCHIVO, c, "conectividad", r,
                      {"comuna": c["comuna"], "proveedores_region": len(c.get("proveedores_region") or [])})
@@ -224,8 +227,7 @@ def escribir(destino: Path, c: dict[str, Any], leido: str = "") -> dict[str, Any
     fuentes = json.loads(ruta.read_text(encoding="utf-8"))
     for f in fuentes:
         if f["id"] == FUENTE_ID:
-            f.update({"url": URL, "fecha_corte": f"{c['mes']}-01", "leido": leido or c.get("leido") or
-                      date.today().isoformat(), "certeza": CERTEZA})
+            f.update({"url": URL, "fecha_corte": f"{c['mes']}-01", "leido": leido, "certeza": CERTEZA})
     ruta.write_text(json.dumps(fuentes, ensure_ascii=False, indent=1), encoding="utf-8")
     return r
 
