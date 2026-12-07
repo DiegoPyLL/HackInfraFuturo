@@ -175,7 +175,7 @@ def traer(*, solo: str | None = None, releer: bool = False, max_revisiones: int 
         from hif.services import firecrawl as cliente
     solo = prefijo() if solo is None else solo
     total = {"paginas": 0, "guardadas": 0, "cambios": 0, "importantes": 0, "sin_texto": 0, "releidas": 0}
-    salida: dict[str, Any] = {"activo": True, "monitores": [], "revisiones": 0, **total}
+    salida: dict[str, Any] = {"activo": True, "solo": solo, "monitores": [], "revisiones": 0, **total}
     for m in cliente.monitores():
         nombre = str(m.get("name") or "")
         if m.get("status") == "deleted" or (solo and not nombre.startswith(solo)):
@@ -205,6 +205,10 @@ def resumen(r: dict[str, Any]) -> str:
     """El resultado de `traer()` en una línea, para el log."""
     if not r.get("activo", True):
         return str(r.get("nota") or "almacén apagado")
+    if not r.get("monitores"):
+        # Los monitores viven en la cuenta de Firecrawl que los creó: con la llave de otra cuenta no aparece ninguno.
+        return (f"la cuenta de Firecrawl de esta llave no tiene monitores «{r.get('solo', '')}…»: están en la cuenta "
+                "que los creó (FIRECRAWL_API_KEY)")
     if not r.get("revisiones"):
         return f"sin revisiones nuevas ({len(r.get('monitores') or [])} monitores)"
     return (f"{r['revisiones']} revisiones nuevas de {len(r['monitores'])} monitores: {r['paginas']} páginas, "

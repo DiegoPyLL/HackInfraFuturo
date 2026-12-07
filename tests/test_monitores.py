@@ -96,6 +96,8 @@ def test_traer_dos_veces_no_repite_ni_vuelve_a_pedir(fc):
     r = monitores.traer(cliente=fc)
     assert r["revisiones"] == 0 and fc.pedidas == pedidas and almacen.pagina(BUSCADOR)["lecturas"] == 1
     assert "sin revisiones nuevas" in monitores.resumen(r)
+    fc.lista = []  # la llave de otra cuenta de Firecrawl: no ve nuestros monitores, y se dice
+    assert "no tiene monitores «Lo que viene…»" in monitores.resumen(monitores.traer(cliente=fc))
 
 
 def test_un_cambio_queda_con_su_juicio_sus_lineas_y_el_proyecto_que_nombra(fc):

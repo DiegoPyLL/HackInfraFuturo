@@ -333,7 +333,7 @@ ya hizo: **no gasta créditos**, y traer dos veces lo mismo no duplica.
 Ejemplo real, del 7 de diciembre: el buscador de Mejillones cambió y el monitor lo juzgó como ruido, porque solo
 avanzó el contador de días de dos proyectos. Queda anotado con `importa: false`, y `?importantes=true` lo deja fuera.
 
-**Tres límites de los monitores:**
+**Cuatro límites de los monitores:**
 
 1. Firecrawl conserva el *texto* de cada lectura cerca de un día, y el *cambio* (líneas y juicio) entre 30 y 90 días.
    Si pasa más de un día sin traerlos, el cambio se anota igual, pero sin el texto completo de esa versión
@@ -343,6 +343,9 @@ avanzó el contador de días de dos proyectos. Queda anotado con `importa: false
    (cada página revisada cuesta un crédito por revisión).
 3. El juicio de «importa» lo hace el modelo de Firecrawl contra el objetivo escrito, y su razón viene en inglés. Es
    una ayuda para ordenar, no una verdad: lo descartado se guarda igual y se puede revisar.
+4. Los monitores viven en la cuenta de Firecrawl que los creó. Con la llave de otra cuenta en `FIRECRAWL_API_KEY`
+   no aparece ninguno y no llega nada (el script y el registro de la app lo dicen). Una llave exportada en la shell
+   le gana a la del `.env`.
 
 Un monitor y la app pueden leer la misma página con opciones distintas, y entonces el texto sale con otro formato.
 Eso no cuenta como cambio: cada versión guarda qué lector la produjo, y un cambio se mide contra lo que vio ese mismo
