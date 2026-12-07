@@ -200,6 +200,7 @@ Siguen igual. Esta es su correspondencia con el MCP:
 | `POST /api/hallazgo` | `reclamar` | — |
 | `POST /api/actuar` | `plan_de_accion` | — |
 | `POST /api/comparar` | **falta** | Mistral |
+| `POST /v1/comunas/{comuna}/encargo` | `encargo` | Claude o Mistral, Croma |
 | `POST /api/mensaje` | — (no se ofrece a agentes: escribe en el mapa público) | — |
 | — | `chile_law_*` (8 herramientas) | Croma, Claude (`ask_chile_law`) |
 | `/api/salud`, `/api/mapa/config`, `/api/voz/*`, `/api/cielo/*` | — (solo pantalla) | ElevenLabs (voz) |
@@ -251,7 +252,7 @@ Cuatro encargos que el flujo fijo no puede hacer:
 |---|---|---|
 | 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API, con `afectacion`, `inventario` y `plan_de_accion`; el servidor se llama `lo-que-viene` | Que todo lo que hace la app lo pueda hacer un agente |
 | 2 | ✔ **Almacén** ([hif/almacen.py](../hif/almacen.py), sección 6): cada página leída con Firecrawl queda guardada con su fecha, sus versiones y un índice de búsqueda. `/v1/almacen/*` y, en el MCP, `buscar_paginas`, `cambios_paginas` y `leer_pagina`. ✔ Lo que detectan los monitores de Firecrawl llega solo al almacén ([hif/monitores.py](../hif/monitores.py)), con el juicio de si importa | Dejar de perder lo que se scrapea y poder ver qué cambió |
-| 3 | **Bucle del agente**: el modelo con *tool use* sobre las herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. El flujo fijo queda como camino rápido para preguntas simples | Que siga pistas y cruce fuentes por su cuenta |
+| 3 | ✔ **Bucle del agente** ([hif/zona/agente.py](../hif/zona/agente.py), sección 7): el modelo con *tool use* sobre 16 herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. `POST /v1/comunas/{comuna}/encargo` y, en el MCP, `encargo`. El flujo fijo (`preguntar`) queda como camino rápido para preguntas simples. Falta: probarlo con un modelo real (sección 7) y mostrarlo en la pantalla | Que siga pistas y cruce fuentes por su cuenta |
 | 4 | **Casos y vigilancia**: un caso guarda el lugar, el proyecto, las acciones tomadas y sus plazos, y los monitores despiertan al agente cuando algo cambia | Que actúe por iniciativa propia y haga seguimiento |
 
 Lo que no haría:
@@ -354,3 +355,86 @@ lector la vez anterior.
 **Lo que no hace todavía:** no hay búsqueda semántica, es por palabras. Nadie recibe un aviso cuando un monitor
 detecta algo importante: queda en la bitácora para quien pregunte (el aviso es parte de la fase 4). `ALMACEN=0` apaga
 el almacén y `ALMACEN_DB` cambia el archivo.
+
+## 7. El agente investigador: un encargo, no una pregunta
+
+`preguntar` es un flujo fijo: siempre los mismos pasos. Sirve para una pregunta y es rápido. Un **encargo** es otra
+cosa: «¿qué proyectos están en calificación y qué historial tienen sus titulares?» necesita que alguien decida qué
+leer según lo que va encontrando. Eso hace [hif/zona/agente.py](../hif/zona/agente.py).
+
+```mermaid
+flowchart LR
+    E[Encargo<br/>+ comuna] --> M{Modelo}
+    M -->|pide| H[16 herramientas del MCP<br/>comuna · consultar · proyecto · fiscalizacion<br/>almacén · ley · reclamar · plan]
+    H -->|resultado f1, f2…| M
+    M -->|responder| V[Verificador<br/>por código]
+    V -->|no calza: una corrección| M
+    V -->|calza| R[Hallazgos verificados<br/>con su lectura y su certeza]
+    V -->|sigue sin calzar| D[Se elimina<br/>y se dice]
+```
+
+**Las tres piezas** (unas 800 líneas en total, sin ningún framework de agentes):
+
+| Pieza | Qué hace | Dónde |
+|---|---|---|
+| Herramientas | Las mismas del servidor MCP, con el esquema que ve un agente de afuera, su presupuesto diario y sus reglas de privacidad. Quedan fuera las que son otro agente (`investigar_zona`, `ask_chile_law`) y `verify_citation`: verificar no es trabajo del modelo | `PERMITIDAS` en [agente.py](../hif/zona/agente.py) |
+| Topes | 10 turnos para leer y US$ 0,50 de gasto del modelo (`AGENTE_MAX_PASOS`, `AGENTE_MAX_USD`; el encargo puede pedir menos). Al llegar al tope de pasos, o al 75 % del de gasto, deja de leer y responde con lo que tiene. Al 125 % no hay un turno más. El gasto también cuenta en el presupuesto diario (`MCP_TOPE_USD`) | [agente.py](../hif/zona/agente.py) |
+| Verificador | La única forma de responder es la herramienta `responder`, y cada hallazgo se revisa con código | [verificador.py](../hif/zona/verificador.py) |
+
+**Qué revisa el verificador, hallazgo por hallazgo:**
+
+1. Que cite al menos una lectura de esta investigación, y que no sea un error de herramienta. Solo se afirma lo leído.
+2. Que **cada cifra** esté en esas lecturas: un monto, una fecha, un id, un porcentaje. Acepta otro separador de
+   miles y el redondeo a los decimales con que se escribe; no acepta sumas ni promedios que la lectura no traiga.
+3. Que la **cita** literal, si trae una, esté en la lectura (sin contar tildes, mayúsculas ni signos de formato).
+4. Que cada **enlace** esté en la lectura.
+5. Que la **certeza** no supere la de la fuente: un reporte de vecinos nunca sale como «oficial», y la afectación del
+   aire, que es un modelo, sale como «aproximado».
+
+Lo que no pasa vuelve al modelo **una vez**, con el detalle, para que lo corrija. Si vuelve a fallar se elimina, queda
+en `descartados` con el motivo y la respuesta lo avisa. El resumen se revisa igual; si no pasa, se reemplaza por los
+hallazgos verificados.
+
+**Lo que el verificador no ve**, y hay que decirlo: no revisa el razonamiento. Si el modelo junta dos datos ciertos en
+una conclusión que no se sigue, pasa. Tampoco revisa los números chicos escritos en palabras («tres proyectos»), y un
+número chico en cifras («3») casi siempre calza con algo. Atrapa cifras, citas y enlaces inventados, que es el error
+que más daño hace; para lo demás, cada hallazgo muestra las lecturas en que se apoya, y con ellas se puede repetir la
+consulta.
+
+**El modelo** está detrás de una interfaz ([hif/zona/cerebros.py](../hif/zona/cerebros.py)), porque el bucle, las
+herramientas y el verificador no dependen de él:
+
+| Modelo | Cuándo | Precio (entrada / salida por millón de tokens) |
+|---|---|---|
+| Claude Opus 5.5 (`claude-opus-5-5`) | Si hay credenciales de Claude: `ant auth login`, o `ANTHROPIC_API_KEY` | US$ 4 / 20, con caché de prompts |
+| Mistral Large (`mistral-large-latest`) | Si no hay Claude y está `MISTRAL_API_KEY` | US$ 0,70 / 2,10 |
+
+`AGENTE_MODELO=claude|mistral` fuerza uno. `GET /api/salud` dice cuál se usaría (`investigador`).
+
+**Cómo usarlo:**
+
+```bash
+uv run python scripts/encargo.py --modelo        # qué modelo lo movería, sin gastar
+uv run python scripts/encargo.py "¿Qué proyectos están en calificación y qué historial tienen?" --comuna Mejillones
+```
+
+```http
+POST /v1/comunas/mejillones/encargo
+{"encargo": "¿Qué proyectos están en calificación y qué historial tienen?", "max_pasos": 8, "max_usd": 0.30}
+```
+
+La respuesta trae `estado` (`verificado`, `parcial` o `sin_respuesta`), `respuesta`, `hallazgos` (cada uno con su
+certeza, su cita y las lecturas en que se apoya), `descartados`, `no_sabemos`, `acciones`, `lecturas` (todo lo que
+leyó, en orden), `verificacion` (cuántos hallazgos y cifras se revisaron) y `costo_usd`. En el MCP es la herramienta
+`encargo`. No corre en el sitio público.
+
+**Estado al 7 de diciembre de 2026: no se ha probado con un modelo real.** Las 43 pruebas usan un modelo de guion (sin
+red), con las herramientas de verdad. La corrida real quedó pendiente porque la cuenta de Mistral del proyecto no
+tiene saldo (responde 402 en todos los modelos; eso también deja sin explicación a `preguntar`) y en el equipo donde
+se construyó no había credenciales de Claude. Hasta hacer esa corrida no sabemos cómo se comporta el modelo con estas
+herramientas: cuántos pasos usa, cuánto cuesta un encargo típico y cuántos hallazgos le devuelve el verificador. El
+adaptador de Mistral, en particular, no ha recibido ninguna respuesta de la API.
+
+**Lo que no hace todavía:** no tiene pantalla (se usa por la API, el MCP o el script); no decide solo entre el camino
+rápido y el encargo (lo elige quien llama); no recuerda encargos anteriores ni hace seguimiento, que es la fase 4.
+

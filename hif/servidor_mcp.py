@@ -766,6 +766,32 @@ def leer_pagina(url: str, diferencia: bool = False) -> dict[str, Any]:
     return _almacen_o_error(leer)
 
 
+# ---------- el agente investigador (hif/zona/agente.py) ----------
+
+@servidor.tool()
+def encargo(comuna: str, encargo: str, max_pasos: int = 0) -> dict[str, Any]:
+    """Hand a research task about a commune to our investigator agent. / Encargo al agente investigador.
+
+    It chooses among these same tools, follows leads (a project → its inspections → the stored sanction file → the
+    article of the law) and returns only findings CHECKED BY CODE: every figure, literal quote and link must be in
+    what it read, and certainty never exceeds the source's. `hallazgos[].fuentes` says which tool calls back each
+    finding, `descartados` what was removed, `lecturas` everything it read, `costo_usd` what the model spent.
+    Costs model tokens and takes 30 s to 2 min; max_pasos (1-15, default 10) bounds it. If you are an agent you can
+    do the same with the other tools: use this when you want the verified report. Not available on the public site.
+    """
+    from hif.zona import agente, cerebros, publico
+    if publico.activo():
+        return {"error": {"code": "not_in_public_site", "message": "The investigator agent does not run on the "
+                          "public site.", "mensaje": "El agente investigador no corre en el sitio público."}}
+    try:
+        return agente.encargar(encargo[:1000], comuna[:80], max_pasos=min(max(max_pasos, 0), 15) or None)
+    except cerebros.SinModelo as exc:
+        return {"error": {"code": "no_model", "message": "No model is configured for the agent.", "mensaje": str(exc)}}
+    except cerebros.ModeloNoResponde as exc:
+        return {"error": {"code": "model_unavailable", "message": "The model did not answer.",
+                          "mensaje": f"El modelo no respondió. {exc}"}}
+
+
 @servidor.resource("comuna://{comuna}/{recurso}", mime_type="application/json",
                    description="Un recurso de una comuna (lo mismo que GET /v1/comunas/{comuna}/{recurso}).")
 def recurso_de_comuna(comuna: str, recurso: str) -> str:

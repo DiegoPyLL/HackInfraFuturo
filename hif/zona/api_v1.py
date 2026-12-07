@@ -120,6 +120,14 @@ class PreguntarIn(Entrada):
     lente: Lente | None = None
 
 
+class EncargoIn(Entrada):
+    encargo: TextoLibre = Field(min_length=1, max_length=1000, pattern=VISIBLE, examples=[
+        "¿Qué proyectos están en calificación ambiental y qué historial de sanciones tienen sus titulares?"])
+    max_pasos: int | None = Field(None, ge=1, le=15, description="Turnos del modelo para leer (por defecto 10).")
+    max_usd: float | None = Field(None, gt=0, le=2, description="Tope de gasto del modelo, en dólares (por defecto "
+                                                                "0,50).")
+
+
 class ReclamarIn(Entrada):
     descripcion: TextoLibre = Field(min_length=1, max_length=500, pattern=VISIBLE,
                                     examples=["Una obra trabaja con maquinaria de noche"])
@@ -289,6 +297,69 @@ class Reclamo(BaseModel):
     accion: AccionReclamo
 
 
+class LecturaRef(BaseModel):
+    id: str = Field(description="`f1`, `f2`…: el orden en que el agente leyó.")
+    herramienta: str
+    argumentos: dict[str, Any]
+
+
+class HallazgoVerificado(BaseModel):
+    texto: str
+    certeza: Literal["oficial", "aproximado", "sin_confirmar", ""] = Field(
+        description="La del dato. Nunca mayor que la que declara la fuente.")
+    cita: str = Field("", description="Texto literal de la lectura, comprobado.")
+    fuentes: list[LecturaRef] = Field(description="Las lecturas en que se apoya: con ellas se puede repetir la consulta.")
+
+
+class HallazgoDescartado(BaseModel):
+    texto: str
+    motivos: list[str]
+
+
+class LecturaHecha(LecturaRef):
+    error: bool = False
+    caracteres: int = 0
+
+
+class VerificacionAgente(BaseModel):
+    hallazgos: int
+    verificados: int
+    descartados: int
+    cifras: int = Field(description="Cifras de los hallazgos que se comprobaron contra lo leído.")
+    correcciones: int = Field(description="1 si el verificador devolvió la respuesta al modelo para corregirla.")
+
+
+class ModeloAgente(BaseModel):
+    proveedor: str
+    modelo: str
+
+
+class TokensAgente(BaseModel):
+    entrada: int
+    salida: int
+    cache: int
+
+
+class Investigacion(BaseModel):
+    estado: Literal["verificado", "parcial", "sin_respuesta"] = Field(
+        description="`verificado`: todo pasó. `parcial`: se eliminó algo que no calzaba (ver `descartados` y "
+                    "`avisos`). `sin_respuesta`: se acabaron los pasos o el gasto antes de responder.")
+    encargo: str
+    comuna: str
+    respuesta: str
+    hallazgos: list[HallazgoVerificado]
+    descartados: list[HallazgoDescartado]
+    no_sabemos: list[str]
+    acciones: list[str]
+    avisos: list[str]
+    lecturas: list[LecturaHecha] = Field(description="Todo lo que el agente leyó, en orden.")
+    verificacion: VerificacionAgente
+    modelo: ModeloAgente
+    pasos: int
+    tokens: TokensAgente
+    costo_usd: float
+
+
 class Plan(BaseModel):
     model_config = ConfigDict(extra="allow")
     pasos: list[dict[str, Any]]
@@ -408,6 +479,37 @@ async def preguntar(request: Request, comuna: ComunaPath, cuerpo: Annotated[Preg
     except Exception:
         log.exception("preguntar falló")
         raise NoEncontrado("Algo falló en la investigación. Intenta de nuevo en un momento.", status=500) from None
+
+
+@router.post("/comunas/{comuna}/encargo", tags=[TAG_COMUNA], response_model=Investigacion,
+             summary="Encargo al agente investigador (IA)", openapi_extra=_extra("claude, mistral, croma", "encargo"),
+             responses={403: {"model": ErrorV1, "description": "No disponible en el sitio público"},
+                        502: {"model": ErrorV1, "description": "El modelo no respondió (sin saldo, sin conexión…)"},
+                        503: {"model": ErrorV1, "description": "No hay modelo configurado o se alcanzó el presupuesto "
+                                                               "diario"}, **DEMASIADAS})
+async def encargo(request: Request, comuna: ComunaPath, cuerpo: Annotated[EncargoIn, Body()]) -> dict[str, Any]:
+    """Un encargo que el flujo fijo de `preguntar` no puede hacer: el agente decide qué leer, sigue pistas (un proyecto
+    ▸ su fiscalización ▸ el expediente guardado ▸ el artículo de la ley) y responde con **hallazgos verificados por
+    código**: cada cifra, cita y enlace tiene que estar en lo que leyó, y la certeza no supera la de la fuente. Lo
+    que no calza vuelve una vez al modelo y, si vuelve a fallar, se elimina (queda en `descartados`).
+
+    Usa las mismas herramientas del MCP. Tiene tope de pasos y de gasto, y tarda de 30 s a 2 min. No corre en el sitio
+    público. `lecturas` muestra todo lo que leyó; `costo_usd`, lo que gastó el modelo."""
+    from hif.zona import agente, cerebros
+    _frenar(request)
+    c = _resolver(comuna)
+    if publico.activo():
+        raise NoEncontrado("El agente investigador no corre en el sitio público.", status=403)
+    try:
+        r = await run_in_threadpool(lambda: agente.encargar(cuerpo.encargo, c["nombre"], max_pasos=cuerpo.max_pasos,
+                                                            max_usd=cuerpo.max_usd))
+    except cerebros.SinModelo as exc:
+        raise NoEncontrado(str(exc), status=503) from None
+    except cerebros.ModeloNoResponde as exc:
+        raise NoEncontrado(f"El modelo no respondió. {exc}", status=502) from None
+    if "error" in r:  # el presupuesto diario
+        raise NoEncontrado(r["error"].get("mensaje") or "Se alcanzó el presupuesto diario.", status=503)
+    return r
 
 
 @router.post("/comunas/{comuna}/reclamar", tags=[TAG_COMUNA], response_model=Reclamo,

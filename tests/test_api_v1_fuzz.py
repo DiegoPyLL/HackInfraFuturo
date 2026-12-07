@@ -1,7 +1,7 @@
 """Schemathesis: peticiones generadas desde la especificación OpenAPI contra las rutas /v1, válidas e inválidas.
 
 Comprueba que ninguna responda 500, que los códigos, tipos de contenido y cuerpos calcen con lo documentado y que lo
-inválido se rechace. Quedan fuera `preguntar` (gasta Mistral) y `satelite` (puede salir a la red).
+inválido se rechace. Quedan fuera `preguntar` y `encargo` (gastan el modelo) y `satelite` (puede salir a la red).
 """
 
 import pytest
@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(not (recursos.LENTES_DIR / "nunoa" / "salud.geoj
 
 esquema = (schemathesis.openapi.from_asgi("/api/openapi.json", api.app)
            .include(path_regex=r"^/v1/")
-           .exclude(path_regex=r"/(preguntar|satelite)$"))
+           .exclude(path_regex=r"/(preguntar|encargo|satelite)$"))
 
 
 @esquema.parametrize()

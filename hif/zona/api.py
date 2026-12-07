@@ -80,9 +80,9 @@ from starlette.responses import JSONResponse as _JSONResponse
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import (actuar, afectacion, alturas, api_v1, clima, comparar, comunas, contrato, cuadra, edificios,
-                      hallazgos, herramientas, interpretar, investigar, lentes, llm, metodo, metricas, norma, openapi,
-                      paginas, plan, publico, salud_datos, simular, voz)
+from hif.zona import (actuar, afectacion, alturas, api_v1, cerebros, clima, comparar, comunas, contrato, cuadra,
+                      edificios, hallazgos, herramientas, interpretar, investigar, lentes, llm, metodo, metricas, norma,
+                      openapi, paginas, plan, publico, salud_datos, simular, voz)
 
 log = logging.getLogger("hif.zona.api")
 
@@ -131,6 +131,7 @@ async def salud(_: Request) -> JSONResponse:
                          "globo": configuracion_mapa()["proveedor"], "voz": voz.disponible(),
                          "narrar": voz.puede_narrar(),
                          "agente": {"nombre": voz.NOMBRE_AGENTE, "saludo": voz.PRIMER_MENSAJE},
+                         "investigador": cerebros.disponible(),  # qué modelo mueve el agente: claude, mistral o ""
                          "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
                          "tipos": plan.NOMBRES, "perfiles": plan.PERFILES, "lentes": lentes.LENTES,
                          "precargas": lentes.precargas(), "estados": herramientas.ESTADOS, "ejemplos": EJEMPLOS})
