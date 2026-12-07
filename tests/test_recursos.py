@@ -173,3 +173,28 @@ def test_vivienda_en_todas_las_comunas_con_precio():
 def test_catalogo():
     c = cliente.get("/v1/recursos").json()
     assert {r["id"] for r in c["recursos"]} == set(recursos.CATALOGO)
+
+
+def test_en_el_sitio_publico_preguntar_tiene_tope_por_ip(monkeypatch):
+    from hif.zona import contrato, publico
+
+    monkeypatch.setenv("ZONA_PUBLICO", "1")
+    monkeypatch.setenv("ZONA_TOPE_IP", "2")
+    monkeypatch.setattr(contrato, "preguntar", lambda *a, **k: {"respuesta": "ok", "titular": "Juan Pérez Soto"})
+    publico.reiniciar()
+    cuerpo = {"pregunta": "¿Qué viene?"}
+    primeras = [cliente.post("/v1/comunas/nunoa/preguntar", json=cuerpo) for _ in range(2)]
+    assert [r.status_code for r in primeras] == [200, 200]
+    assert primeras[0].json()["titular"] == PERSONA_NATURAL  # y los titulares salen sin nombre
+    tercera = cliente.post("/v1/comunas/nunoa/preguntar", json=cuerpo)
+    assert tercera.status_code == 429 and tercera.json()["error"]
+    publico.reiniciar()
+
+
+def test_el_indice_de_proyectos_no_guarda_las_filas():
+    """El servidor público tiene 512 MB: el índice guarda solo id ▶ comuna y la caché de archivos está acotada."""
+    recursos.proyecto("seia:308")
+    archivos = list(recursos.LENTES_DIR.glob("*/proyectos.geojson"))
+    firma = (len(archivos), max(a.stat().st_mtime for a in archivos))
+    assert all(isinstance(v, str) for v in list(recursos._donde(firma).values())[:50])
+    assert recursos._json_cache.cache_info().maxsize <= 64

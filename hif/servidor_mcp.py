@@ -56,10 +56,11 @@ antes de citar. Nunca muestres una cita que verify_citation no haya aceptado. La
 Places in Chile (Lo que viene): comuna → consultar(comuna, recurso) for any topic (hospitales, proyectos, sanciones,
 derechos-agua, comisarias, delitos, aire, internet, censo, indice…), proyecto(id) → fiscalizacion(id). Every answer
 carries sources, dates and certainty (oficial · aproximado · sin_confirmar) and `avisos`: show them with the data.
-Lugares de Chile: comuna → consultar(comuna, recurso); proyecto(id) → fiscalizacion(id). Muestra fuentes, certeza y
+Lugares de Chile: inventario → comuna → consultar(comuna, recurso); proyecto(id) → fiscalizacion(id);
+plan_de_accion para pasar de lo encontrado a qué hacer. Muestra fuentes, certeza y
 avisos junto con los datos."""
 
-servidor = FastMCP("chile-law", instructions=INSTRUCCIONES)
+servidor = FastMCP("lo-que-viene", instructions=INSTRUCCIONES)  # ley chilena (chile_law_*) y lugares
 MAX_ARTICULOS_LECTURA = 25
 MAX_CARACTERES_LECTURA = 40_000
 
@@ -74,6 +75,13 @@ def _fuente_caida(exc: Exception) -> dict:
                       "mensaje": "La fuente no respondió. Intenta en un momento.", "detail": str(exc)[:200]}}
 
 
+def _publico(resultado: Any) -> Any:
+    """En el sitio público (ZONA_PUBLICO=1, hif/zona/publico.py), los titulares personas naturales salen sin nombre,
+    igual que en la API."""
+    from hif.zona import publico
+    return publico.anonimizar(resultado) if publico.activo() else resultado
+
+
 def _con_presupuesto(funcion, *args, ia: bool = False, **kwargs) -> Any:
     """Ejecuta una herramienta dentro del presupuesto diario; errores de la fuente vuelven como error estructurado."""
     tope = presupuesto.excedido(necesita_ia=ia)
@@ -84,7 +92,7 @@ def _con_presupuesto(funcion, *args, ia: bool = False, **kwargs) -> Any:
             resultado = funcion(*args, **kwargs)
             if isinstance(resultado, dict) and "_costo_usd" in resultado:
                 gasto.usd += resultado.pop("_costo_usd") or 0.0
-            return resultado
+            return _publico(resultado)
     except ServiceError as exc:
         return _fuente_caida(exc)
 
@@ -499,7 +507,7 @@ def consultar(comuna: str, recurso: str, filtros: dict[str, str] | None = None, 
     censo, indicadores, indice, vivienda, reportes. filtros: exact matches on the fields listed in `filtros_posibles`
     (e.g. {"estado": "en_tramite"} for proyectos). cercanos: include what the preload has from neighboring communes.
     lat/lon: sort by distance (radio in meters limits it). Paginate with limite/desde. Titulares that are not a company
-    or public body come as «Persona natural (no se muestra)»: never try to identify them. Show `avisos` with the data.
+    or public body come as «titular persona natural»: never try to identify them. Show `avisos` with the data.
     """
     from hif.zona import recursos
     return _recursos_o_error(recursos.consultar, comuna, recurso, filtros=filtros or {}, cercanos_=cercanos, q=q,
@@ -540,6 +548,82 @@ def reclamar(comuna: str, descripcion: str, tipo: str = "") -> dict[str, Any]:
     def reclamo():
         return hallazgos.hallazgo(tipo, descripcion[:500], comuna=recursos.resolver(comuna)["nombre"])
     return _recursos_o_error(reclamo)
+
+
+@servidor.tool()
+def plan_de_accion(comuna: str, hallazgos: list[dict[str, str]] | None = None,
+                   proyectos: list[dict[str, Any]] | None = None,
+                   datos: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """What a person can do about what was found: who to go to, channel, legal deadline and a draft. / Plan de acción.
+
+    hallazgos: [{tipo, descripcion}] (tipo: agua, aire, ruido, obra, riesgo, alcantarillado, luz, seguridad, otro…).
+    proyectos: rows from `consultar(comuna, "proyectos")` or `proyecto` ({nombre, estado, url, titular, multa_uta,
+    procedimientos}). datos: [{clave, etiqueta, valor, fuente, url, fecha}]. Returns up to 8 steps ordered by urgency,
+    with the agency, the channel, the legal basis and deadline, and drafts with no personal data. Nothing is sent:
+    the person reviews and sends it. Los borradores no llevan datos personales y nada se envía.
+    """
+    from hif.zona import actuar, recursos
+
+    def plan():
+        nombre = recursos.resolver(comuna)["nombre"]
+        try:
+            entrada = actuar.normalizar({"lugar": {"comuna": nombre}, "hallazgos": (hallazgos or [])[:12],
+                                         "proyectos": (proyectos or [])[:40], "datos": (datos or [])[:80]})
+        except actuar.EntradaInvalida as exc:
+            return {"error": {"code": "invalid_input", "message": str(exc), "mensaje": str(exc)}}
+        return actuar.plan(entrada)
+    return _recursos_o_error(plan)
+
+
+@servidor.tool()
+def afectacion(comuna: str, lat: float | None = None, lon: float | None = None, radio: int = 0) -> dict[str, Any]:
+    """Air: where emissions come from, where the wind takes them and what stations measure. / Afectación del aire.
+
+    INDICATIVE MODEL, NOT A MEASUREMENT: emission sources near a point (today, approved, under review) with pollutant
+    and intensity, hourly wind (queried live, free) and SINCA stations. lat/lon default to the commune's center; radio
+    in meters (0 = whole commune). Present it apart from official measurements. Es un modelo indicativo.
+    """
+    from hif.zona import afectacion as modulo
+    from hif.zona import recursos
+
+    def calcular():
+        c = recursos.resolver(comuna)
+        centro = c.get("centroide") or (None, None)
+        la, lo = (lat, lon) if lat is not None and lon is not None else centro
+        if la is None or lo is None:
+            return {"error": {"code": "no_data", "message": f"No preloaded data for {c['nombre']}.",
+                              "mensaje": f"No hay datos precargados de {c['nombre']}."}}
+        r = modulo.afectacion(c.get("lente") or "industria", la, lo, radio, comuna=c["slug"])
+        return {**r, "fuentes": [{k: v for k, v in f.items() if k != "geometria"} for f in r.get("fuentes") or []][:60]}
+    return _recursos_o_error(calcular)
+
+
+@servidor.tool()
+def inventario(comuna: str = "") -> dict[str, Any]:
+    """What data exists: totals for the whole country, sources with record counts and action channels. / Inventario.
+
+    Without comuna: national totals (projects, SMA units, sanctions, fines, population covered), every source with its
+    record count and read date, and the 12 action channels with legal deadline and basis. With comuna: that commune's
+    row (population, SEIA projects by status, SMA units, sanctions, water rights). No network, no AI.
+    """
+    from hif.zona import metricas, recursos
+
+    def leer():
+        m = metricas.metricas()
+        filas = m.get("lentes") or []
+        if comuna:
+            slug = recursos.resolver(comuna)["slug"]
+            fila = next((f for f in filas if f.get("slug") == slug), None)
+            return {"comuna": fila, "generado": m.get("generado")} if fila else {
+                "error": {"code": "no_data", "message": "No preloaded data for that commune.",
+                          "mensaje": "Esa comuna no tiene datos precargados."}}
+        claves = ("poblacion", "seia_proyectos", "seia_aprobados", "en_calificacion", "sma_unidades", "sancionatorios",
+                  "sancionatorios_en_curso", "fiscalizaciones", "multa_uta", "acciones_abiertas", "registros")
+        return {"generado": m.get("generado"), "comunas_con_datos": len(filas),
+                "comunas_con_indice": m.get("comunas_con_indice"),
+                "totales": {k: round(sum((f.get(k) or 0) for f in filas), 1) for k in claves},
+                "fuentes": m.get("fuentes"), "canales": m.get("canales"), "grupos": m.get("grupos")}
+    return _recursos_o_error(leer)
 
 
 @servidor.resource("comuna://{comuna}/{recurso}", mime_type="application/json",

@@ -50,7 +50,7 @@ class RecursoDesconocido(LookupError):
 
 # ---------- lectura con caché (se invalida si cambia el archivo) ----------
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=32)  # acotada: el servidor público tiene 512 MB y hay más de 7.000 archivos
 def _json_cache(ruta: str, _mtime: float) -> Any:
     return json.loads(Path(ruta).read_text(encoding="utf-8"))
 
@@ -581,29 +581,43 @@ def geojson(respuesta: dict[str, Any]) -> dict[str, Any]:
 # ---------- proyectos ----------
 
 @lru_cache(maxsize=1)
-def _proyectos_cache(_firma: tuple) -> dict[str, tuple[str, dict[str, Any]]]:
-    salida: dict[str, tuple[str, dict[str, Any]]] = {}
-    for c in _todas().values():
-        if not c["precargada"]:
-            continue
-        for fila in _proyectos(LENTES_DIR / c["slug"], c)[0]:
-            salida.setdefault(fila["id"], (c["slug"], fila))
-        for fila in _unidades(LENTES_DIR / c["slug"], c)[0]:
-            salida.setdefault(fila["id"], (c["slug"], fila))
+def _donde(_firma: tuple) -> dict[str, str]:
+    """id del proyecto o de la unidad ▶ slug de su comuna. Solo eso: guardar las filas de todas las comunas ocupa
+    unos 140 MB, y el servidor público tiene 512. Lee los archivos sin pasar por la caché, para no llenarla."""
+    salida: dict[str, str] = {}
+    for carpeta in sorted(d for d in LENTES_DIR.iterdir() if d.is_dir()):
+        ruta = carpeta / "proyectos.geojson"
+        if ruta.is_file():
+            for f in json.loads(ruta.read_text(encoding="utf-8")).get("features") or []:
+                p = f.get("properties") or {}
+                if p.get("tipo") == "proyecto_seia" and p.get("id") is not None:
+                    salida.setdefault(f"seia:{p['id']}", carpeta.name)
+        ruta = carpeta / "sma_unidades.json"
+        if ruta.is_file():
+            for u in json.loads(ruta.read_text(encoding="utf-8")) or []:
+                if u.get("id") is not None:
+                    salida.setdefault(f"sma:{u['id']}", carpeta.name)
     return salida
 
 
 def proyecto(id_: str) -> dict[str, Any] | None:
     """Un proyecto SEIA (`seia:891`) o una unidad SMA (`sma:10522`), con la comuna donde está precargado."""
-    firma = tuple(sorted((p.name, p.stat().st_mtime) for p in LENTES_DIR.glob("*/proyectos.geojson")))
+    archivos = list(LENTES_DIR.glob("*/proyectos.geojson"))
+    firma = (len(archivos), max((a.stat().st_mtime for a in archivos), default=0.0))
     id_ = id_.strip()
     if ":" not in id_ and id_.isdigit():
         id_ = f"seia:{id_}"
-    x = _proyectos_cache(firma).get(id_)
-    if not x:
+    slug = _donde(firma).get(id_)
+    if not slug:
         return None
-    slug, fila = x
-    return {"proyecto": fila, "comuna": _comuna_publica(resolver(slug)),
+    c = next((x for x in _todas().values() if x["slug"] == slug), None)
+    if c is None:
+        return None
+    leer = _proyectos if id_.startswith("seia:") else _unidades
+    fila = next((f for f in leer(LENTES_DIR / slug, c)[0] if f["id"] == id_), None)
+    if fila is None:
+        return None
+    return {"proyecto": fila, "comuna": _comuna_publica(c),
             "relacionados": {"fiscalizacion": f"/v1/proyectos/{id_}/fiscalizacion",
                              "satelite": f"/v1/proyectos/{id_}/satelite"}}
 

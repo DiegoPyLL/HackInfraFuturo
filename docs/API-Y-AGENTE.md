@@ -70,7 +70,7 @@ Límites que hay que decir siempre:
 - **Muchas ubicaciones son aproximadas (≈).** En las primeras 52 comunas fue el 47 % de los datos. Cada fila trae su
   certeza, y lo que no tiene coordenadas exactas se cuenta, pero no se filtra por distancia.
 - **Datos personales.** El SEIA, SUBPESCA y la DGA traen a personas naturales como titulares. La API `/v1` muestra
-  solo los titulares que se reconocen como empresa u organismo; los demás salen como «Persona natural (no se muestra)»
+  solo los titulares que se reconocen como empresa u organismo; los demás salen como «titular persona natural»
   (`privacidad.titular_publico`). En Calbuco, por ejemplo, se ocultan 135 de 200 titulares de derechos de agua. Nunca
   se cruza ni se busca por persona ([PRIVACIDAD.md](PRIVACIDAD.md)).
 
@@ -127,7 +127,8 @@ recurso basta una entrada en `CATALOGO` de [hif/zona/recursos.py](../hif/zona/re
 Swagger y en el MCP.
 
 **En el MCP** (`https://<host>/mcp`, en la misma app que la API), el mismo árbol: la herramienta `comuna` (ficha), la herramienta `consultar(comuna, recurso, filtros…)`,
-`proyecto`, `comparar_con`, `reclamar`, y la plantilla de recursos `comuna://{comuna}/{recurso}`. Son pocas
+`proyecto`, `comparar_con`, `reclamar`, `plan_de_accion`, `afectacion`, `inventario`, y la plantilla de recursos
+`comuna://{comuna}/{recurso}`. Son pocas
 herramientas genéricas que el agente puede explorar, en vez de una por tema.
 
 ### Cómo se construye y se valida
@@ -153,7 +154,7 @@ Lo que hace `/v1` con cada petición, antes de tocar los datos ([hif/zona/api_v1
 - **Las respuestas se validan contra su modelo**: lo que no está declarado no sale.
 - **Los errores no repiten lo que mandó el cliente** y tienen siempre la forma `{"error", "sugerencias"}` o
   `{"error", "detalle": [{campo, problema}]}`.
-- **Titulares**: los que no son empresa u organismo salen como «Persona natural (no se muestra)».
+- **Titulares**: los que no son empresa u organismo salen como «titular persona natural».
 
 Schemathesis encontró 4 problemas reales mientras armábamos esto, y quedaron corregidos:
 
@@ -163,6 +164,21 @@ Schemathesis encontró 4 problemas reales mientras armábamos esto, y quedaron c
 4. Un texto de solo espacios cumplía la especificación, pero quedaba vacío al limpiarlo.
 
 Corre con 30 casos por endpoint en la suite normal; se probó también con 150.
+
+### En el sitio público
+
+Con `ZONA_PUBLICO=1` (el despliegue de [DESPLIEGUE.md](DESPLIEGUE.md)), `/v1` y `/mcp` siguen las mismas reglas que el
+globo ([hif/zona/publico.py](../hif/zona/publico.py)):
+
+- No se usa Mistral, Firecrawl ni ElevenLabs: `preguntar` e `investigar_zona` entregan la ficha sin la explicación.
+- `preguntar` y `satelite` tienen el tope por IP de `ZONA_TOPE_IP`; `/mcp`, el de `MCP_TOPE_IP_HORA`.
+- Los titulares que son personas naturales salen como «titular persona natural», con un solo criterio en la API, en
+  `/v1` y en el MCP.
+- Memoria: el índice de proyectos guarda solo en qué comuna está cada uno y la caché de archivos está acotada. Con el
+  índice cargado la API ocupa unos 110 MB (antes, más de 240), dentro de los 512 MB del servidor.
+- Las herramientas de ley (`chile_law_*`, `ask_chile_law`) no dependen de este modo: usan Croma y Claude solo si sus
+  llaves están en el servidor, y entonces las limita el presupuesto diario de
+  [presupuesto.py](../hif/normativa/presupuesto.py).
 
 ### Las rutas `/api/*` (las del globo)
 
@@ -175,20 +191,19 @@ Siguen igual. Esta es su correspondencia con el MCP:
 | `GET /api/herramientas/proyectos` | `buscar_proyectos` | — |
 | `GET /api/herramientas/indicadores` | `indicadores` | — |
 | `GET /api/herramientas/fiscalizacion` | `fiscalizacion` | — |
-| `GET /api/herramientas/afectacion` | **falta** | — |
+| `GET /api/herramientas/afectacion` | `afectacion` | — |
 | `GET /api/herramientas/imagen_satelital` | `imagen_satelital` | — |
 | `GET /api/herramientas/reportes` | `reportes_vecinos` | — |
 | `GET /api/comunas` | `comparar_con` | — |
-| `GET /api/metricas` | **falta** | — |
+| `GET /api/metricas` | `inventario` | — |
 | `POST /api/hallazgo` | `reclamar` | — |
-| `POST /api/actuar` | **falta** | — |
+| `POST /api/actuar` | `plan_de_accion` | — |
 | `POST /api/comparar` | **falta** | Mistral |
 | `POST /api/mensaje` | — (no se ofrece a agentes: escribe en el mapa público) | — |
 | — | `chile_law_*` (8 herramientas) | Croma, Claude (`ask_chile_law`) |
 | `/api/salud`, `/api/mapa/config`, `/api/voz/*`, `/api/cielo/*` | — (solo pantalla) | ElevenLabs (voz) |
 
-Estas rutas no tienen modelos Pydantic, así que se describen a mano en [hif/zona/openapi.py](../hif/zona/openapi.py) y se juntan con lo que genera FastAPI en una sola especificación (`/api/openapi.json`, `/api/docs`, `/api/redoc`). Cada operación lleva `x-gasto` y, si existe, `x-mcp`. El servidor MCP se llama hoy `chile-law` y mezcla los
-dos productos; hay que renombrarlo o separarlo.
+Estas rutas no tienen modelos Pydantic, así que se describen a mano en [hif/zona/openapi.py](../hif/zona/openapi.py) y se juntan con lo que genera FastAPI en una sola especificación (`/api/openapi.json`, `/api/docs`, `/api/redoc`). Cada operación lleva `x-gasto` y, si existe, `x-mcp`.
 
 ## 5. De la búsqueda a la solución agéntica
 
@@ -233,7 +248,7 @@ Cuatro encargos que el flujo fijo no puede hacer:
 
 | Fase | Qué | Por qué |
 |---|---|---|
-| 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API. Falta: `afectacion`, `metricas` y `actuar` en el MCP; renombrar el servidor | Que todo lo que hace la app lo pueda hacer un agente |
+| 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API, con `afectacion`, `inventario` y `plan_de_accion`; el servidor se llama `lo-que-viene` | Que todo lo que hace la app lo pueda hacer un agente |
 | 2 | **Almacén** (SQLite + búsqueda de texto FTS5): cada página leída con Firecrawl o por monitor se guarda con su fecha y hash, más una tabla de versiones y entidades enlazadas (proyecto ▸ unidad SMA ▸ sanción) | Dejar de perder lo que se scrapea; herramientas `cambios(desde)` y `buscar_en_lo_recolectado` |
 | 3 | **Bucle del agente**: el modelo con *tool use* sobre las herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. El flujo fijo queda como camino rápido para preguntas simples | Que siga pistas y cruce fuentes por su cuenta |
 | 4 | **Casos y vigilancia**: un caso guarda el lugar, el proyecto, las acciones tomadas y sus plazos, y los monitores despiertan al agente cuando algo cambia | Que actúe por iniciativa propia y haga seguimiento |

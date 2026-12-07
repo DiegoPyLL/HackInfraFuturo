@@ -282,6 +282,7 @@ PATHS: dict[str, dict[str, Any]] = {
                     "viento": {"type": ["object", "null"], "description": "Viento por hora (solo si hay fuentes)."},
                     "aire": {"type": "object", "description": "Estaciones SINCA y lo que miden."},
                     "nota": _s()})),
+        mcp="afectacion",
         parametros=[_q("lente", LENTE, "Lente (por defecto industria).", ejemplo="industria"), LAT, LON, RADIO,
                     ZONA])},
     "/api/herramientas/imagen_satelital": {"get": _op(
@@ -337,12 +338,12 @@ PATHS: dict[str, dict[str, Any]] = {
         _json(_obj({"generado": _s(), "grupos": _lista(_s()), "lentes": _lista({"type": "object"}),
                     "fuentes": _lista({"type": "object"}), "canales": _lista({"type": "object"}),
                     "vecinos": {"type": "object"}, "comunas_con_indice": _i(), "indice_fuentes": _i(),
-                    "pruebas": {"type": ["object", "null"]}})), errores=())},
+                    "pruebas": {"type": ["object", "null"]}})), mcp="inventario", errores=())},
     "/api/hallazgo": {"post": _op(
         "Acción", "Registrar un hallazgo y saber a quién acudir",
         "Lo que la persona declara (agua turbia, ruido de noche, una obra sin letrero) ▶ el organismo competente, el "
         "canal y un borrador listo. Si `guardar` es true, además queda como reporte anónimo en el mapa.",
-        _json(HALLAZGO),
+        _json(HALLAZGO), mcp="reclamar",
         cuerpo=_cuerpo(_obj({"tipo": _s("agua, aire, ruido, obra, basura, otro…"), "descripcion": _s(),
                              "lugar": _s(maxLength=200), "guardar": {"type": "boolean", "default": False},
                              "lat": _n(), "lon": _n()}, ["descripcion"]),
@@ -354,7 +355,7 @@ PATHS: dict[str, dict[str, Any]] = {
         "Contraloría…), por qué canal, en qué plazo legal y con qué fundamento, con borradores. Sin datos "
         "personales: la carta se firma en el navegador.",
         _json(_obj({"pasos": _lista({"type": "object"}), "emergencias": _lista({"type": "object"}),
-                    "aviso": _s()})),
+                    "aviso": _s()})), mcp="plan_de_accion",
         cuerpo=_cuerpo(_obj({"lugar": _obj({"comuna": _s()}),
                              "datos": _lista(_obj({"clave": _s(), "etiqueta": _s(), "valor": _s(), "fuente": _s(),
                                                    "url": _s(), "fecha": _s(), "hallazgo": {"type": "boolean"}})),
@@ -424,7 +425,7 @@ PATHS: dict[str, dict[str, Any]] = {
             "MCP", "Servidor MCP (streamable HTTP)",
             "JSON-RPC 2.0 del protocolo MCP, sin sesiones: `initialize`, `tools/list`, `tools/call`, "
             "`resources/templates/list`, `resources/read`… Herramientas: `comuna`, `consultar`, `proyecto`, "
-            "`comparar_con`, `reclamar`, las de zona y las de ley chilena (`chile_law_*`). Plantilla de recursos: "
+            "`comparar_con`, `reclamar`, `plan_de_accion`, `inventario`, las de zona y las de ley chilena (`chile_law_*`). Plantilla de recursos: "
             "`comuna://{comuna}/{recurso}`.\n\nNo se usa desde Swagger: se conecta un cliente MCP. En claude.ai: "
             "Settings → Connectors → Add custom connector → `https://<host>/mcp`. En Claude Code: `claude mcp add "
             "--transport http lo-que-viene https://<host>/mcp`. Tope de peticiones por IP por hora "

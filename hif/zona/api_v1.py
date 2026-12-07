@@ -45,7 +45,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from hif.privacidad import ocultar_datos
-from hif.zona import hallazgos, recursos
+from hif.zona import hallazgos, publico, recursos
 
 log = logging.getLogger("hif.zona.api_v1")
 
@@ -318,6 +318,7 @@ def _no_encontrado(exc: LookupError, que: str) -> NoEncontrado:
     return NoEncontrado(texto, sugerencias)
 
 
+DEMASIADAS = {429: {"model": ErrorV1, "description": "Demasiadas consultas desde esta IP (solo en el sitio público)"}}
 ERRORES = {400: {"model": ErrorV1, "description": "El cuerpo no es JSON válido"},
            404: {"model": ErrorV1, "description": "No existe (con sugerencias)"},
            422: {"model": ErrorValidacion, "description": "Parámetros inválidos"}}
@@ -328,6 +329,13 @@ TAG_COMUNA, TAG_PROYECTO = "Por comuna (v1)", "Proyectos (v1)"
 
 def _extra(gasto: str = "ninguno", mcp: str | None = None) -> dict[str, Any]:
     return {"x-gasto": gasto, **({"x-mcp": mcp} if mcp else {})}
+
+
+def _frenar(request: Request) -> None:
+    """En el sitio público (ZONA_PUBLICO=1), el mismo tope por IP que /api/preguntar para lo que consulta servicios
+    públicos en vivo."""
+    if publico.limitado(request):
+        raise NoEncontrado(publico.DEMASIADAS, status=429)
 
 
 def _resolver(comuna: str) -> dict[str, Any]:
@@ -378,17 +386,18 @@ async def ficha(comuna: ComunaPath) -> dict[str, Any]:
 
 @router.post("/comunas/{comuna}/preguntar", tags=[TAG_COMUNA], summary="Preguntar sobre la comuna (IA)",
              response_model=dict[str, Any], openapi_extra=_extra("mistral, firecrawl", "investigar_zona"),
-             responses={500: {"model": ErrorV1, "description": "Falló la investigación"}})
-async def preguntar(comuna: ComunaPath, cuerpo: Annotated[PreguntarIn, Body()]) -> Any:
+             responses={500: {"model": ErrorV1, "description": "Falló la investigación"}, **DEMASIADAS})
+async def preguntar(request: Request, comuna: ComunaPath, cuerpo: Annotated[PreguntarIn, Body()]) -> Any:
     """La investigación completa, acotada a la comuna: clasifica, recolecta (también fuentes en vivo), explica en
     simple y verifica cada cifra y cita con código. Tarda de 10 a 60 s. Responde en el contrato de `POST
-    /api/preguntar`."""
+    /api/preguntar`. En el sitio público no usa IA (la ficha sale sin la explicación) y tiene tope por IP."""
     from hif.zona import contrato
+    _frenar(request)
     c = _resolver(comuna)
     lugar = f"{cuerpo.lugar}, {c['nombre']}" if cuerpo.lugar else c["nombre"]
     try:
-        return await run_in_threadpool(contrato.preguntar, cuerpo.pregunta, cuerpo.perfil or "", lugar,
-                                       cuerpo.lente or c.get("lente") or "")
+        return publico.anonimizar(await run_in_threadpool(
+            contrato.preguntar, cuerpo.pregunta, cuerpo.perfil or "", lugar, cuerpo.lente or c.get("lente") or ""))
     except Exception:
         log.exception("preguntar falló")
         raise NoEncontrado("Algo falló en la investigación. Intenta de nuevo en un momento.", status=500) from None
@@ -450,7 +459,7 @@ async def recurso(comuna: ComunaPath, recurso: RecursoPath,
                   consulta: Annotated[ConsultaRecurso, Query()]) -> Any:  # type: ignore[valid-type]
     """Lo precargado de la comuna sobre un tema, con fuente, fecha y certeza en cada fila. Por defecto, solo lo que
     está dentro de la comuna (`resumen.fuera_de_la_comuna` dice cuánto hay cerca). Los titulares que no son empresa u
-    organismo salen como «Persona natural (no se muestra)»."""
+    organismo salen como «titular persona natural»."""
     rec = recursos.CATALOGO.get(recurso)
     filtros = {f: getattr(consulta, f) for f in (rec.filtros if rec else ()) if getattr(consulta, f)}
     try:
@@ -490,19 +499,22 @@ async def fiscalizacion(id: IdProyecto) -> dict[str, Any]:
     base = await run_in_threadpool(recursos.proyecto, id)
     if base is None:
         raise NoEncontrado(f"No encontré «{id}» en lo precargado. Usa seia:<id> o sma:<id>.")
-    return await run_in_threadpool(herramientas.fiscalizacion, base["proyecto"]["id"], base["comuna"]["slug"])
+    return publico.anonimizar(await run_in_threadpool(herramientas.fiscalizacion, base["proyecto"]["id"],
+                                                     base["comuna"]["slug"]))
 
 
 @router.get("/proyectos/{id}/satelite", tags=[TAG_PROYECTO], response_model=dict[str, Any],
-            summary="Imagen satelital antes y después", openapi_extra=_extra(mcp="imagen_satelital"))
-async def satelite(id: IdProyecto) -> dict[str, Any]:
+            summary="Imagen satelital antes y después", openapi_extra=_extra(mcp="imagen_satelital"),
+            responses=DEMASIADAS)
+async def satelite(request: Request, id: IdProyecto) -> dict[str, Any]:
     """Sentinel-2 con índice de cambio. Indicativo (≈): nunca es prueba de avance ni de incumplimiento. Si la imagen
     no está guardada, se consulta Earth Search (gratis, sin cuenta)."""
     from hif.zona import herramientas
+    _frenar(request)
     base = await run_in_threadpool(recursos.proyecto, id)
     if base is None:
         raise NoEncontrado(f"No encontré «{id}» en lo precargado. Usa seia:<id> o sma:<id>.")
-    return await run_in_threadpool(herramientas.imagen_satelital, base["proyecto"]["id"], "")
+    return publico.anonimizar(await run_in_threadpool(herramientas.imagen_satelital, base["proyecto"]["id"], ""))
 
 
 # ---------- instalación en la app ----------

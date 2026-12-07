@@ -63,7 +63,7 @@ def ocultar_nombres(texto: str) -> str:
 # Titulares de proyectos, derechos de agua y sancionatorios (SEIA, DGA, SMA): muchos son personas naturales. La API
 # muestra solo los que se reconocen como empresa u organismo; el resto sale como PERSONA_NATURAL. Es deliberadamente
 # conservador: una empresa sin forma jurídica reconocible queda oculta, nunca al revés.
-PERSONA_NATURAL = "Persona natural (no se muestra)"
+PERSONA_NATURAL = "titular persona natural"  # la misma etiqueta que hif.lentes.snifa.PERSONA y el sitio público
 _JURIDICA = re.compile(
     r"\b(s\.?\s?a\.?|s\.?p\.?a\.?|spa|ltda\.?|limitada|e\.?i\.?r\.?l\.?|s\.?a\.?c\.?|sociedad|soc\.|empresa|compa[nñ][ií]a|"
     r"cia\.?|corporaci[oó]n|fundaci[oó]n|cooperativa|asociaci[oó]n|comunidad|municipalidad|ilustre|ministerio|"
@@ -78,4 +78,7 @@ def titular_publico(nombre: Any) -> str:
     texto = str(nombre or "").strip()
     if not texto:
         return ""
-    return texto if _JURIDICA.search(texto) else PERSONA_NATURAL
+    from hif.lentes.snifa import (
+        EMPRESA,  # el criterio del sitio público (hif/zona/publico.py): se muestra lo mismo
+    )
+    return texto if _JURIDICA.search(texto) or EMPRESA.search(texto) else PERSONA_NATURAL
