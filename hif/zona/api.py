@@ -511,10 +511,22 @@ async def cielo_imagen(request: Request):
 
 @contextlib.asynccontextmanager
 async def _ciclo(_app):
-    """Arranca el servidor MCP montado en /mcp (hif/servidor_mcp.py) junto con la API."""
-    from hif import servidor_mcp
-    async with servidor_mcp.ciclo_http():
-        yield
+    """Arranca el servidor MCP montado en /mcp (hif/servidor_mcp.py) junto con la API y, si hay llave de Firecrawl,
+    trae al almacén lo que detectan los monitores (hif/monitores.py): al partir y cada `MONITORES_CADA_H` horas."""
+    import asyncio
+    import contextlib
+
+    from hif import monitores, servidor_mcp
+    horas = monitores.cada_horas()
+    vigia = asyncio.create_task(monitores.vigilar(horas)) if horas else None
+    try:
+        async with servidor_mcp.ciclo_http():
+            yield
+    finally:
+        if vigia is not None:
+            vigia.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await vigia
 
 
 def _ruta_mcp():

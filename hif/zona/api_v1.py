@@ -563,20 +563,43 @@ class BusquedaAlmacen(BaseModel):
     resultados: list[PaginaRef]
 
 
+class CambioDeFondo(BaseModel):
+    tipo: str = Field("", description="`added`, `removed` o `changed`.")
+    antes: str = ""
+    despues: str = ""
+    razon: str = ""
+
+
 class CambioRef(BaseModel):
     url: str
     fuente: str
     comuna: str = ""
     entidad: str = ""
     titulo: str = ""
-    primera: str
-    cambio: str
-    versiones: int
+    primera: str = Field("", description="Primera vez que se leyó la página (vacío si no tenemos su texto).")
+    cambio: str = Field(description="Cuándo se vio el cambio.")
+    versiones: int = 0
+    estado: Literal["cambio", "nueva", "quitada"] = "cambio"
+    detectado_por: Literal["lectura", "monitor"] = Field(
+        "lectura", description="`lectura`: lo vimos al volver a leer la página. `monitor`: lo detectó un monitor de "
+                               "Firecrawl, que revisa la página con un horario.")
+    monitor: str = Field("", description="El nombre del monitor que lo detectó.")
+    importa: bool | None = Field(None, description="El juicio del monitor contra su objetivo: `false` es ruido (un "
+                                                   "contador que avanza, un cambio de formato). `null`: nadie lo juzgó.")
+    confianza: str = Field("", description="`high`, `medium` o `low`.")
+    razon: str = Field("", description="Por qué importa o no, según el monitor (en inglés, tal como lo entrega).")
+    cambios_de_fondo: list[CambioDeFondo] = []
+    lineas: list[str] = Field([], description="Las líneas quitadas (-) y agregadas (+), literales.")
+    menciona: list[str] = Field([], description="Las entidades (`seia:<id>`…) que nombran esas líneas.")
+    con_texto: bool = Field(False, description="Si guardamos el texto de la versión nueva (se ve con `/v1/almacen/"
+                                               "diferencia`).")
 
 
 class CambiosAlmacen(BaseModel):
     desde: str
     total: int
+    descartados: int = Field(0, description="Con `importantes=true`: cuántos cambios quedaron fuera por ser ruido "
+                                            "según el monitor.")
     cambios: list[CambioRef]
 
 
@@ -624,7 +647,17 @@ class FuenteAlmacenFila(BaseModel):
     hasta: str
 
 
+class MonitoresAlmacen(BaseModel):
+    revisiones: int = Field(0, description="Revisiones de los monitores de Firecrawl ya traídas al almacén.")
+    ultima_revision: str = ""
+    traida: str = Field("", description="Cuándo se trajeron por última vez.")
+    novedades: int = Field(0, description="Cambios que anotaron los monitores.")
+    importantes: int = 0
+    descartadas: int = Field(0, description="Los que el monitor juzgó como ruido.")
+
+
 class EstadoAlmacen(BaseModel):
+    monitores: MonitoresAlmacen = MonitoresAlmacen()
     existe: bool
     megas: float = 0
     paginas: int
@@ -667,12 +700,18 @@ async def almacen_buscar(q: Annotated[TextoLibre, Query(max_length=200, descript
             responses=NO_PUBLICO, openapi_extra=_extra(mcp="cambios_paginas"))
 async def almacen_cambios(desde: FechaAlmacen = None,
                           fuente: FuenteAlmacen = None, comuna: ComunaAlmacen = None, entidad: EntidadAlmacen = None,
-                          limite: Annotated[int, Query(ge=1, le=200)] = 50) -> dict[str, Any]:
-    """Las páginas cuyo texto cambió entre dos lecturas, lo más reciente primero. Con `/v1/almacen/diferencia` se ve
-    qué líneas cambiaron."""
+                          limite: Annotated[int, Query(ge=1, le=200)] = 50,
+                          importantes: Annotated[bool, Query(description="Dejar fuera lo que un monitor juzgó como "
+                                                                         "ruido (`importa: false`).")] = False,
+                          ) -> dict[str, Any]:
+    """La bitácora de cambios, lo más reciente primero: una fila por cambio visto. Un cambio lo vemos nosotros al
+    volver a leer una página, o lo detecta un monitor de Firecrawl (hoy: el buscador del SEIA de Calbuco y Mejillones,
+    cada día, y siete sancionatorios graves del SNIFA, cada semana), que además dice si importa y por qué, y entrega
+    las líneas que cambiaron. `entidad` también encuentra los cambios que nombran ese proyecto en un listado. Con
+    `/v1/almacen/diferencia` se ven las líneas de una página cuyo texto guardamos."""
     a = _almacen()
-    return await run_in_threadpool(lambda: a.cambios(desde or "", fuente=fuente or "",
-                                                     comuna=comuna or "", entidad=entidad or "", limite=limite))
+    return await run_in_threadpool(lambda: a.cambios(desde or "", fuente=fuente or "", comuna=comuna or "",
+                                                     entidad=entidad or "", limite=limite, importantes=importantes))
 
 
 @router.get("/almacen/pagina", tags=[TAG_ALMACEN], response_model=PaginaAlmacen, summary="Una página guardada",

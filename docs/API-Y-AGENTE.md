@@ -65,8 +65,9 @@ antes y qué puede hacer al respecto, con cada dato comprobable.**
 | ¿Qué dicen los vecinos? | Todavía no: hay 0 reportes reales | `reportes` |
 
 Límites que hay que decir siempre:
-- **Foto del 6 de diciembre.** Lo precargado no se actualiza solo, salvo dos monitores de Firecrawl (SEIA diario y
-  SNIFA semanal), y lo que traen esos monitores no se guarda todavía. Ver la fase 2 en la sección 5.
+- **Foto del 6 de diciembre.** Lo precargado no se actualiza solo. Lo único que se vigila son dos monitores de
+  Firecrawl (el buscador del SEIA de Calbuco y Mejillones, cada día, y siete sancionatorios del SNIFA, cada semana);
+  lo que detectan queda en el almacén (sección 6), pero no corrige los datos precargados.
 - **Muchas ubicaciones son aproximadas (≈).** En las primeras 52 comunas fue el 47 % de los datos. Cada fila trae su
   certeza, y lo que no tiene coordenadas exactas se cuenta, pero no se filtra por distancia.
 - **Datos personales.** El SEIA, SUBPESCA y la DGA traen a personas naturales como titulares. La API `/v1` muestra
@@ -249,7 +250,7 @@ Cuatro encargos que el flujo fijo no puede hacer:
 | Fase | Qué | Por qué |
 |---|---|---|
 | 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API, con `afectacion`, `inventario` y `plan_de_accion`; el servidor se llama `lo-que-viene` | Que todo lo que hace la app lo pueda hacer un agente |
-| 2 | ✔ **Almacén** ([hif/almacen.py](../hif/almacen.py), sección 6): cada página leída con Firecrawl queda guardada con su fecha, sus versiones y un índice de búsqueda. `/v1/almacen/*` y, en el MCP, `buscar_paginas`, `cambios_paginas` y `leer_pagina`. Falta: traer al almacén lo que detectan los monitores de Firecrawl | Dejar de perder lo que se scrapea y poder ver qué cambió |
+| 2 | ✔ **Almacén** ([hif/almacen.py](../hif/almacen.py), sección 6): cada página leída con Firecrawl queda guardada con su fecha, sus versiones y un índice de búsqueda. `/v1/almacen/*` y, en el MCP, `buscar_paginas`, `cambios_paginas` y `leer_pagina`. ✔ Lo que detectan los monitores de Firecrawl llega solo al almacén ([hif/monitores.py](../hif/monitores.py)), con el juicio de si importa | Dejar de perder lo que se scrapea y poder ver qué cambió |
 | 3 | **Bucle del agente**: el modelo con *tool use* sobre las herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. El flujo fijo queda como camino rápido para preguntas simples | Que siga pistas y cruce fuentes por su cuenta |
 | 4 | **Casos y vigilancia**: un caso guarda el lugar, el proyecto, las acciones tomadas y sus plazos, y los monitores despiertan al agente cuando algo cambia | Que actúe por iniciativa propia y haga seguimiento |
 
@@ -280,6 +281,8 @@ que hacer nada.
 | `paginas` | La URL, la fuente (`snifa`, `seia`, `municipio:…`, `gob:…`, `web:…`), la comuna, la entidad (`snifa:2491`, `seia:308`, `sma:17971`, sacada de la URL), cuándo se leyó por primera y por última vez y cuándo cambió |
 | `versiones` | El texto de cada versión distinta, comprimido. Leer dos veces lo mismo no duplica; un texto distinto es una versión nueva |
 | `texto` | Índice de búsqueda (FTS5) sobre la versión vigente: sin tildes ni mayúsculas, y «ruido» encuentra «ruidos» |
+| `novedades` | La bitácora de cambios: una fila por cambio visto, con quién lo detectó (una lectura nuestra o un monitor), si importa, por qué, y las líneas que cambiaron |
+| `revisiones` | Qué revisiones de los monitores ya se trajeron, para no repetirlas |
 
 **Para qué sirve:**
 
@@ -288,6 +291,8 @@ que hacer nada.
 | ¿En qué sancionatorios se habla de olores, riles o ruido nocturno? | `GET /v1/almacen/buscar?q=…&comuna=…` · MCP `buscar_paginas` |
 | ¿Qué páginas tenemos de este proyecto? | `GET /v1/almacen/buscar?entidad=seia:308` (también en `relacionados.paginas` de `/v1/proyectos/{id}`) |
 | ¿Qué cambió desde el lunes? | `GET /v1/almacen/cambios?desde=2026-12-01` · MCP `cambios_paginas` |
+| ¿Qué cambió que importe, sin el ruido? | `GET /v1/almacen/cambios?importantes=true` (en el MCP es lo que viene por defecto) |
+| ¿Qué cambió de este proyecto? | `GET /v1/almacen/cambios?entidad=seia:2169918270`: también encuentra el cambio visto en el listado de la comuna |
 | ¿Qué líneas cambiaron en esta ficha? | `GET /v1/almacen/diferencia?url=…` · MCP `leer_pagina(url, diferencia=True)` |
 | ¿Qué decía la fuente, literal, para citarla? | `GET /v1/almacen/pagina?url=…` · MCP `leer_pagina` |
 
@@ -306,7 +311,43 @@ uv run python scripts/importar_almacen.py --estado   # qué hay guardado
 confiable, así que el almacén **no se consulta en el sitio público** (`ZONA_PUBLICO=1` responde 403) y la búsqueda es
 por tema, lugar o proyecto, nunca para ubicar a una persona. El archivo no va al repo ni a la imagen de Docker.
 
-**Lo que no hace todavía:** no guarda lo que detectan los monitores de Firecrawl (SEIA diario, SNIFA semanal), que
-viven en la cuenta de Firecrawl; hasta que eso se conecte, los cambios aparecen cuando alguien vuelve a leer la página
-(una investigación, una precarga con `--refrescar`). Tampoco hay búsqueda semántica: es por palabras. `ALMACEN=0` lo
-apaga y `ALMACEN_DB` cambia el archivo.
+### Los monitores: los cambios llegan solos
+
+Un monitor de Firecrawl es una lista de páginas que Firecrawl vuelve a leer con un horario. En cada revisión dice qué
+páginas cambiaron y, contra el objetivo que le escribimos, si el cambio importa. Hay dos, en la cuenta de Firecrawl
+del proyecto:
+
+| Monitor | Qué mira | Cada cuánto | Qué le pedimos que avise |
+|---|---|---|---|
+| SEIA: proyectos nuevos | El buscador del SEIA de Calbuco y de Mejillones (2 páginas) | Todos los días, 08:00 | Un proyecto nuevo o un cambio de estado. Que ignore el contador de días legales |
+| SNIFA: casos abiertos graves | 7 fichas de sancionatorios de esas dos comunas | Los domingos | Un documento nuevo, un cambio de estado o una multa |
+
+[hif/monitores.py](../hif/monitores.py) baja las revisiones que faltan y deja en el almacén **el texto** que leyó el
+monitor (una versión más de la página) y **el cambio** en la bitácora: las líneas quitadas y agregadas, si importa
+(`importa`), por qué (`razon`) y qué proyectos nombran esas líneas (`menciona`). Es solo lectura de lo que el monitor
+ya hizo: **no gasta créditos**, y traer dos veces lo mismo no duplica.
+
+- **Solo:** la app lo hace al partir y cada 6 horas (`MONITORES_CADA_H`; `0` lo apaga). No corre en el sitio público.
+- **A mano:** `uv run python scripts/traer_monitores.py --cambios`.
+
+Ejemplo real, del 7 de diciembre: el buscador de Mejillones cambió y el monitor lo juzgó como ruido, porque solo
+avanzó el contador de días de dos proyectos. Queda anotado con `importa: false`, y `?importantes=true` lo deja fuera.
+
+**Tres límites de los monitores:**
+
+1. Firecrawl conserva el *texto* de cada lectura cerca de un día, y el *cambio* (líneas y juicio) entre 30 y 90 días.
+   Si pasa más de un día sin traerlos, el cambio se anota igual, pero sin el texto completo de esa versión
+   (`con_texto: false`). `scripts/traer_monitores.py --releer` lo recupera leyendo la página de nuevo, a un crédito
+   por página.
+2. Vigilan dos comunas y siete expedientes, no las 345 comunas. Agregar páginas es editar el monitor en Firecrawl
+   (cada página revisada cuesta un crédito por revisión).
+3. El juicio de «importa» lo hace el modelo de Firecrawl contra el objetivo escrito, y su razón viene en inglés. Es
+   una ayuda para ordenar, no una verdad: lo descartado se guarda igual y se puede revisar.
+
+Un monitor y la app pueden leer la misma página con opciones distintas, y entonces el texto sale con otro formato.
+Eso no cuenta como cambio: cada versión guarda qué lector la produjo, y un cambio se mide contra lo que vio ese mismo
+lector la vez anterior.
+
+**Lo que no hace todavía:** no hay búsqueda semántica, es por palabras. Nadie recibe un aviso cuando un monitor
+detecta algo importante: queda en la bitácora para quien pregunte (el aviso es parte de la fase 4). `ALMACEN=0` apaga
+el almacén y `ALMACEN_DB` cambia el archivo.

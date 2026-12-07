@@ -21,3 +21,4 @@ def solo_precargas_base(monkeypatch):
 def almacen_de_prueba(tmp_path, monkeypatch):
     """Cada prueba escribe en su propio almacén (hif/almacen.py), nunca en data/almacen.sqlite."""
     monkeypatch.setenv("ALMACEN_DB", str(tmp_path / "almacen.sqlite"))
+    monkeypatch.setenv("MONITORES_CADA_H", "0")  # la app no sale a Firecrawl a traer los monitores (hif/monitores.py)

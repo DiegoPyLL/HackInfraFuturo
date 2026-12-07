@@ -52,7 +52,7 @@ Los proyectos, fiscalizaciones y sanciones vienen de fuentes públicas oficiales
 
 ## Páginas guardadas de la web
 
-Las páginas públicas que la app lee con Firecrawl (fichas del SNIFA, expedientes del SEIA, sitios municipales) quedan guardadas en un archivo local (`data/almacen.sqlite`, [hif/almacen.py](../hif/almacen.py)) para poder buscarlas y ver qué cambió. Al guardar se quitan RUT, correos y teléfonos. Esas páginas pueden nombrar a personas naturales (un titular, un denunciante), y un nombre no se puede quitar de forma confiable; por eso el archivo no se publica en el repositorio ni en el sitio, la búsqueda no está disponible en el sitio público y se usa para buscar por tema, lugar o proyecto, nunca para ubicar a una persona.
+Las páginas públicas que la app lee con Firecrawl (fichas del SNIFA, expedientes del SEIA, sitios municipales), y los cambios que detectan en ellas los monitores de Firecrawl, quedan guardados en un archivo local (`data/almacen.sqlite`, [hif/almacen.py](../hif/almacen.py)) para poder buscarlas y ver qué cambió. Al guardar se quitan RUT, correos y teléfonos. Esas páginas pueden nombrar a personas naturales (un titular, un denunciante), y un nombre no se puede quitar de forma confiable; por eso el archivo no se publica en el repositorio ni en el sitio, la búsqueda no está disponible en el sitio público y se usa para buscar por tema, lugar o proyecto, nunca para ubicar a una persona.
 
 ## Límites
 

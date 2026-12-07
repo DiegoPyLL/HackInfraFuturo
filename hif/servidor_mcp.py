@@ -733,16 +733,21 @@ def buscar_paginas(q: str = "", fuente: str = "", comuna: str = "", entidad: str
 
 
 @servidor.tool()
-def cambios_paginas(desde: str = "", fuente: str = "", comuna: str = "", entidad: str = "",
-                    limite: int = 50) -> dict[str, Any]:
-    """Collected pages whose text changed between two reads, most recent first. / Qué cambió.
+def cambios_paginas(desde: str = "", fuente: str = "", comuna: str = "", entidad: str = "", limite: int = 50,
+                    importantes: bool = True) -> dict[str, Any]:
+    """Change log of the collected pages, most recent first: one row per change seen. / Qué cambió.
 
-    desde: ISO date ("2026-12-01"). A change means the source published something different (a sanction moved from
-    «en curso» to «terminado», a project changed status): check it with `leer_pagina(url, diferencia=True)`.
+    desde: ISO date ("2026-12-01"). A change is seen by one of our own re-reads (`detectado_por: "lectura"`) or by a
+    Firecrawl monitor (`"monitor"`: the SEIA project search of Calbuco and Mejillones, daily; seven serious SNIFA
+    sanction files, weekly). A monitor also judges the change against its goal: `importa` true/false (null: nobody
+    judged it), `razon`, `cambios_de_fondo`, and `lineas`, the literal lines removed (-) and added (+).
+    importantes=True (default) leaves out what a monitor judged as noise (a day counter moving, a format change);
+    `descartados` says how many. entidad ("seia:2169918270") also matches changes whose lines name that project in a
+    listing. If `con_texto` is true, `leer_pagina(url, diferencia=True)` shows the stored difference.
     """
     from hif import almacen
     return _almacen_o_error(almacen.cambios, desde[:25], fuente=fuente, comuna=comuna, entidad=entidad,
-                            limite=min(max(limite, 1), 100))
+                            limite=min(max(limite, 1), 100), importantes=bool(importantes))
 
 
 @servidor.tool()

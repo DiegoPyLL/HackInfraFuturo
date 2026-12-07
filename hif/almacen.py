@@ -7,7 +7,9 @@ Antes, lo que traía Firecrawl en una investigación se usaba y se perdía. Ahor
   por última vez, y cuándo cambió;
 - **sus versiones** (`versiones`): el texto de cada versión distinta, por hash y comprimido. Leer dos veces lo mismo
   no duplica;
-- **un índice de texto** (`texto`, FTS5): búsqueda por palabras sin tildes ni mayúsculas, sobre la versión vigente.
+- **un índice de texto** (`texto`, FTS5): búsqueda por palabras sin tildes ni mayúsculas, sobre la versión vigente;
+- **la bitácora de cambios** (`novedades`): una fila por cambio visto, sea porque volvimos a leer la página o porque
+  lo detectó un monitor de Firecrawl (hif/monitores.py), que además dice si importa y qué líneas cambiaron.
 
 Es un archivo SQLite (`data/almacen.sqlite`, fuera de git; `ALMACEN_DB` lo cambia y `ALMACEN=0` lo apaga). No necesita
 servidor ni dependencias.
@@ -31,6 +33,7 @@ import contextlib
 import contextvars
 import difflib
 import hashlib
+import json
 import logging
 import os
 import re
@@ -69,13 +72,54 @@ CREATE TABLE IF NOT EXISTS versiones (
     hash  TEXT NOT NULL,
     leido TEXT NOT NULL,
     cuerpo BLOB NOT NULL,
+    origen TEXT NOT NULL DEFAULT '',
     UNIQUE (url, hash)
 );
 CREATE VIRTUAL TABLE IF NOT EXISTS texto USING fts5 (url UNINDEXED, titulo, cuerpo,
                                                       tokenize = 'unicode61 remove_diacritics 2');
+CREATE TABLE IF NOT EXISTS novedades (
+    id        INTEGER PRIMARY KEY,
+    clave     TEXT NOT NULL UNIQUE,
+    url       TEXT NOT NULL,
+    visto     TEXT NOT NULL,
+    origen    TEXT NOT NULL DEFAULT '',
+    monitor   TEXT NOT NULL DEFAULT '',
+    estado    TEXT NOT NULL,
+    fuente    TEXT NOT NULL DEFAULT '',
+    comuna    TEXT NOT NULL DEFAULT '',
+    entidad   TEXT NOT NULL DEFAULT '',
+    menciona  TEXT NOT NULL DEFAULT '',
+    titulo    TEXT NOT NULL DEFAULT '',
+    de        TEXT NOT NULL DEFAULT '',
+    a         TEXT NOT NULL DEFAULT '',
+    importa   INTEGER,
+    confianza TEXT NOT NULL DEFAULT '',
+    razon     TEXT NOT NULL DEFAULT '',
+    fondo     TEXT NOT NULL DEFAULT '',
+    lineas    TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS novedades_visto ON novedades (visto);
+CREATE INDEX IF NOT EXISTS novedades_url ON novedades (url);
+CREATE TABLE IF NOT EXISTS revisiones (
+    id        TEXT PRIMARY KEY,
+    monitor   TEXT NOT NULL,
+    nombre    TEXT NOT NULL DEFAULT '',
+    terminada TEXT NOT NULL DEFAULT '',
+    traida    TEXT NOT NULL,
+    paginas   INTEGER NOT NULL DEFAULT 0,
+    novedades INTEGER NOT NULL DEFAULT 0,
+    con_texto INTEGER NOT NULL DEFAULT 0
+);
 """
+# `novedades` es la bitácora de «qué cambió»: una fila por cambio visto, sea porque nosotros volvimos a leer la página
+# (origen '') o porque lo detectó un monitor de Firecrawl (origen 'monitor', con su juicio: `importa`, `razon`).
+# `revisiones` anota qué revisiones de los monitores ya se trajeron (hif/monitores.py), para no repetirlas.
+# `versiones.origen` dice qué lector produjo el texto: dos lectores (la app y un monitor, con opciones distintas)
+# entregan textos distintos de la misma página, y esa diferencia no es un cambio de la fuente.
 MAX_TEXTO = 400_000       # una página más larga se corta: es casi siempre un PDF entero o un listado
 MAX_DIFERENCIA = 200      # líneas de diferencia que se devuelven
+MAX_LINEAS = 40           # líneas que se guardan de un cambio detectado por un monitor
+MAX_LINEA = 700
 FUENTES = {"snifa.sma.gob.cl": "snifa", "seia.sea.gob.cl": "seia", "www.sea.gob.cl": "seia",
            "www.bcn.cl": "bcn", "www.leychile.cl": "bcn", "sinca.mma.gob.cl": "sinca", "dga.mop.gob.cl": "dga",
            "www.siss.gob.cl": "siss", "www.sma.gob.cl": "sma", "www.contraloria.cl": "contraloria"}
@@ -107,7 +151,16 @@ def _conectar() -> sqlite3.Connection:
     con = sqlite3.connect(r, timeout=10)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA journal_mode=WAL")
+    viejo = con.execute("SELECT 1 FROM sqlite_master WHERE name = 'versiones'").fetchone() is not None and \
+        "origen" not in {c[1] for c in con.execute("PRAGMA table_info(versiones)")}
     con.executescript(ESQUEMA)
+    if viejo:  # un almacén de antes de los monitores: le faltan el lector de cada versión y la bitácora
+        with contextlib.suppress(sqlite3.OperationalError):  # otro proceso lo migró recién
+            con.execute("ALTER TABLE versiones ADD COLUMN origen TEXT NOT NULL DEFAULT ''")
+        con.execute("INSERT OR IGNORE INTO novedades (clave, url, visto, estado, fuente, comuna, entidad, titulo, a) "
+                    "SELECT 'lectura|' || url || '|' || hash || '|' || cambio, url, cambio, 'cambio', fuente, comuna, "
+                    "entidad, titulo, hash FROM paginas WHERE versiones > 1")
+        con.commit()
     return con
 
 
@@ -210,8 +263,17 @@ def _ahora() -> str:
 # ---------- guardar ----------
 
 def guardar(url: str, markdown: str, *, fuente: str = "", comuna: str = "", entidad: str = "", titulo: str = "",
-            leido: str = "") -> dict[str, Any]:
-    """Guarda una lectura. Devuelve `estado`: `nueva`, `igual` (mismo texto que la última vez) o `cambio`."""
+            leido: str = "", origen: str = "", anotar_cambio: bool = True) -> dict[str, Any]:
+    """Guarda una lectura. Devuelve `estado`:
+
+    - `nueva`: no teníamos la página;
+    - `igual`: mismo texto que la última vez;
+    - `cambio`: este lector (`origen`: '' la app, 'monitor' un monitor de Firecrawl) ve un texto distinto del que vio
+      la vez anterior. Queda anotado en la bitácora (`cambios`), salvo `anotar_cambio=False` (quien llama lo anota
+      con más detalle);
+    - `base`: es la primera lectura de este lector y el texto difiere del que guardó otro. Se guarda como versión,
+      pero no es un cambio de la fuente: dos lectores entregan la misma página con formato distinto.
+    """
     url = (url or "").strip()
     cuerpo = _normal(markdown)
     if not url.startswith(("http://", "https://")) or not cuerpo:
@@ -220,42 +282,153 @@ def guardar(url: str, markdown: str, *, fuente: str = "", comuna: str = "", enti
     fuente = fuente or ctx.get("fuente") or fuente_de(url)
     comuna = _slug(comuna or ctx.get("comuna", ""))
     entidad = entidad or ctx.get("entidad") or entidad_de(url)
+    origen = origen or ctx.get("origen", "")
     titulo = " ".join(ocultar_datos(titulo or "").split())[:300]
     leido = leido or _ahora()
     marca = hashlib.sha256(cuerpo.encode("utf-8")).hexdigest()[:16]
+    antes = ""
     with _db() as con:
-        fila = con.execute("SELECT hash, versiones, comuna, entidad, titulo FROM paginas WHERE url = ?", (url,)).fetchone()
+        fila = con.execute("SELECT hash, versiones, fuente, comuna, entidad, titulo FROM paginas WHERE url = ?",
+                           (url,)).fetchone()
         if fila is None:
             con.execute("INSERT INTO paginas (url, fuente, comuna, entidad, titulo, hash, primera, ultima, cambio) "
                         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         (url, fuente, comuna, entidad, titulo, marca, leido, leido, leido))
             estado, versiones = "nueva", 1
-        elif fila["hash"] == marca:
-            con.execute("UPDATE paginas SET ultima = max(ultima, ?), lecturas = lecturas + 1, "
-                        "comuna = CASE WHEN comuna = '' THEN ? ELSE comuna END, "
-                        "entidad = CASE WHEN entidad = '' THEN ? ELSE entidad END WHERE url = ?",
-                        (leido, comuna, entidad, url))
-            return {"estado": "igual", "url": url, "hash": marca, "versiones": fila["versiones"]}
         else:
+            previa = con.execute("SELECT hash FROM versiones WHERE url = ? AND origen = ? ORDER BY leido DESC, id DESC "
+                                 "LIMIT 1", (url, origen)).fetchone()
+            if fila["hash"] == marca or (previa is not None and previa["hash"] == marca):
+                # Lo mismo que la última vez (o lo mismo que este lector vio la última vez, aunque el texto vigente
+                # sea de otro lector).
+                con.execute("UPDATE paginas SET ultima = max(ultima, ?), lecturas = lecturas + 1, "
+                            "comuna = CASE WHEN comuna = '' THEN ? ELSE comuna END, "
+                            "entidad = CASE WHEN entidad = '' THEN ? ELSE entidad END WHERE url = ?",
+                            (leido, comuna, entidad, url))
+                return {"estado": "igual", "url": url, "hash": marca, "versiones": fila["versiones"]}
             ya = con.execute("SELECT 1 FROM versiones WHERE url = ? AND hash = ?", (url, marca)).fetchone()
             versiones = fila["versiones"] + (0 if ya else 1)
-            con.execute("UPDATE paginas SET hash = ?, ultima = max(ultima, ?), cambio = ?, lecturas = lecturas + 1, "
+            # El cambio se mide contra lo que vio este mismo lector la vez anterior, no contra el texto de otro.
+            estado, antes = ("base", fila["hash"]) if previa is None else ("cambio", previa["hash"])
+            con.execute("UPDATE paginas SET hash = ?, ultima = max(ultima, ?), lecturas = lecturas + 1, "
+                        "cambio = CASE WHEN ? THEN ? ELSE cambio END, "
                         "versiones = ?, titulo = CASE WHEN ? = '' THEN titulo ELSE ? END, "
                         "comuna = CASE WHEN comuna = '' THEN ? ELSE comuna END, "
                         "entidad = CASE WHEN entidad = '' THEN ? ELSE entidad END WHERE url = ?",
-                        (marca, leido, leido, versiones, titulo, titulo, comuna, entidad, url))
-            estado = "cambio"
-        con.execute("INSERT OR IGNORE INTO versiones (url, hash, leido, cuerpo) VALUES (?, ?, ?, ?)",
-                    (url, marca, leido, _comprimir(cuerpo)))
+                        (marca, leido, estado == "cambio", leido, versiones, titulo, titulo, comuna, entidad, url))
+            if estado == "cambio" and anotar_cambio:
+                _anotar(con, clave=f"lectura|{url}|{marca}|{leido}", url=url, visto=leido, estado="cambio",
+                        origen=origen, fuente=fila["fuente"], comuna=fila["comuna"] or comuna,
+                        entidad=fila["entidad"] or entidad, titulo=titulo or fila["titulo"], de=antes, a=marca)
+        con.execute("INSERT OR IGNORE INTO versiones (url, hash, leido, cuerpo, origen) VALUES (?, ?, ?, ?, ?)",
+                    (url, marca, leido, _comprimir(cuerpo), origen))
         con.execute("DELETE FROM texto WHERE url = ?", (url,))
         con.execute("INSERT INTO texto (url, titulo, cuerpo) VALUES (?, ?, ?)",
                     (url, titulo or (fila["titulo"] if fila else ""), cuerpo))
-    return {"estado": estado, "url": url, "hash": marca, "versiones": versiones}
+    return {"estado": estado, "url": url, "hash": marca, "versiones": versiones, "antes": antes}
+
+
+def _anotar(con: sqlite3.Connection, **f: Any) -> bool:
+    campos = list(f)
+    antes = con.total_changes
+    con.execute(f"INSERT OR IGNORE INTO novedades ({', '.join(campos)}) VALUES ({', '.join('?' * len(campos))})",
+                [f[c] for c in campos])
+    return con.total_changes > antes
+
+
+_ENLACE = re.compile(r"https?://[^\s)\]>\"']+")
+_IMAGEN = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_VINCULO = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def _linea(texto: str) -> str:
+    """Una línea de un cambio, legible: sin imágenes, con los enlaces reducidos a su texto y sin datos de contacto."""
+    limpia = _VINCULO.sub(r"\1", _IMAGEN.sub("", texto))
+    return " ".join(ocultar_datos(limpia).split())[:MAX_LINEA]
+
+
+def anotar(url: str, *, clave: str, visto: str = "", estado: str = "cambio", origen: str = "monitor", monitor: str = "",
+           comuna: str = "", titulo: str = "", de: str = "", a: str = "", importa: bool | None = None,
+           confianza: str = "", razon: str = "", fondo: list[dict[str, Any]] | None = None,
+           lineas: list[str] | None = None) -> bool:
+    """Anota en la bitácora un cambio que detectó otro (un monitor de Firecrawl), con su juicio y las líneas que
+    cambiaron. `clave` lo identifica: anotar dos veces lo mismo no duplica. Devuelve si era nuevo.
+
+    `estado`: `cambio`, `nueva` (una página que apareció) o `quitada`. `importa`: lo que juzgó el monitor contra su
+    objetivo (None si nadie lo juzgó). De las líneas se sacan las entidades que nombran (`seia:<id>`…), para poder
+    preguntar «qué cambió de este proyecto» aunque el cambio se haya visto en un listado.
+    """
+    crudas = [ln for ln in (lineas or []) if ln.strip()]
+    nombradas = sorted({e for ln in crudas for u in _ENLACE.findall(ln) if (e := entidad_de(u))})
+    limpias = [_linea(ln) for ln in crudas[:MAX_LINEAS]]
+    hechos = [{"tipo": str(h.get("type") or h.get("tipo") or ""), "antes": _linea(str(h.get("before") or h.get("antes") or "")),
+               "despues": _linea(str(h.get("after") or h.get("despues") or "")),
+               "razon": _linea(str(h.get("reason") or h.get("razon") or ""))}
+              for h in (fondo or [])[:20] if isinstance(h, dict)]
+    with _db() as con:
+        p = con.execute("SELECT fuente, comuna, entidad, titulo FROM paginas WHERE url = ?", (url,)).fetchone()
+        return _anotar(
+            con, clave=clave, url=url, visto=visto or _ahora(), estado=estado, origen=origen, monitor=monitor[:200],
+            fuente=p["fuente"] if p else fuente_de(url), comuna=(p["comuna"] if p else "") or _slug(comuna),
+            entidad=(p["entidad"] if p else "") or entidad_de(url),
+            menciona=(" " + " ".join(nombradas) + " ") if nombradas else "",
+            titulo=(p["titulo"] if p else "") or " ".join(ocultar_datos(titulo or "").split())[:300], de=de, a=a,
+            importa=None if importa is None else int(bool(importa)), confianza=confianza[:20], razon=_linea(razon),
+            fondo=json.dumps(hechos, ensure_ascii=False) if hechos else "",
+            lineas=json.dumps(limpias, ensure_ascii=False) if limpias else "")
+
+
+def visto(url: str, leido: str = "") -> bool:
+    """Alguien volvió a mirar la página y estaba igual: solo se anota la fecha. Devuelve si la teníamos."""
+    if not ruta().is_file():
+        return False
+    with _db() as con:
+        antes = con.total_changes
+        con.execute("UPDATE paginas SET ultima = max(ultima, ?), lecturas = lecturas + 1 WHERE url = ?",
+                    (leido or _ahora(), url))
+        return con.total_changes > antes
+
+
+def tiene(url: str, origen: str | None = None) -> bool:
+    """Si hay alguna versión guardada de la página (de ese lector, si se indica)."""
+    if not ruta().is_file():
+        return False
+    with _db() as con:
+        if origen is None:
+            return con.execute("SELECT 1 FROM versiones WHERE url = ? LIMIT 1", (url,)).fetchone() is not None
+        return con.execute("SELECT 1 FROM versiones WHERE url = ? AND origen = ? LIMIT 1",
+                           (url, origen)).fetchone() is not None
+
+
+def revisada(revision: str) -> bool:
+    """Si esa revisión de un monitor ya se trajo."""
+    if not ruta().is_file():
+        return False
+    with _db() as con:
+        return con.execute("SELECT 1 FROM revisiones WHERE id = ?", (revision,)).fetchone() is not None
+
+
+def registrar_revision(revision: str, *, monitor: str, nombre: str = "", terminada: str = "", paginas: int = 0,
+                       novedades: int = 0, con_texto: int = 0) -> None:
+    with _db() as con:
+        con.execute("INSERT OR REPLACE INTO revisiones (id, monitor, nombre, terminada, traida, paginas, novedades, "
+                    "con_texto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (revision, monitor, nombre[:200], terminada, _ahora(), paginas, novedades, con_texto))
+
+
+@contextlib.contextmanager
+def sin_capturar():
+    """Dentro, lo que lea Firecrawl no se guarda solo: quien llama lo guarda a su manera (hif/monitores.py)."""
+    marca = _contexto.set({**_contexto.get(), "capturar": "no"})
+    try:
+        yield
+    finally:
+        _contexto.reset(marca)
 
 
 def capturar(datos: Any, url: str = "") -> None:
     """Lo que devuelve Firecrawl (una página, o los resultados de una búsqueda con contenido). Nunca lanza."""
-    if not activo():
+    if not activo() or _contexto.get().get("capturar") == "no":
         return
     try:
         for d in (datos if isinstance(datos, list) else [datos]):
@@ -330,18 +503,49 @@ def buscar(q: str, *, fuente: str = "", comuna: str = "", entidad: str = "", lim
             "resultados": [_fila(f) for f in filas]}
 
 
-def cambios(desde: str = "", *, fuente: str = "", comuna: str = "", entidad: str = "",
-            limite: int = 50) -> dict[str, Any]:
-    """Páginas cuyo texto cambió entre dos lecturas (desde una fecha ISO, si se indica), lo más reciente primero."""
+def cambios(desde: str = "", *, fuente: str = "", comuna: str = "", entidad: str = "", limite: int = 50,
+            importantes: bool = False) -> dict[str, Any]:
+    """La bitácora de cambios (desde una fecha ISO, si se indica), lo más reciente primero: una fila por cambio visto.
+
+    Un cambio lo ve una lectura nuestra (`detectado_por: "lectura"`) o un monitor de Firecrawl (`"monitor"`), que
+    además lo juzga contra su objetivo: `importa` (true, false, o null si nadie lo juzgó), `razon`, los cambios de
+    fondo y las líneas quitadas (-) y agregadas (+). `importantes=True` deja fuera lo que un monitor descartó como
+    ruido (`descartados` dice cuántos). `entidad` también encuentra los cambios que nombran esa entidad en sus líneas.
+    """
     if not ruta().is_file():
-        return {"desde": desde, "total": 0, "cambios": []}
-    extra, args = _filtros(fuente, comuna, entidad)
+        return {"desde": desde, "total": 0, "descartados": 0, "cambios": []}
+    donde, args = ["n.visto >= ?"], [desde or ""]
+    if fuente:
+        donde.append("(n.fuente = ? OR n.fuente LIKE ?)")
+        args += [fuente, fuente + ":%"]
+    if comuna:
+        donde.append("n.comuna = ?")
+        args.append(_slug(comuna))
+    if entidad:
+        donde.append("(n.entidad = ? OR n.menciona LIKE ?)")
+        args += [entidad, f"% {entidad} %"]
+    filtro = " AND ".join(donde)
     with _db() as con:
+        ruido = con.execute(f"SELECT count(*) FROM novedades n WHERE {filtro} AND n.importa = 0", args).fetchone()[0]
         filas = con.execute(
-            "SELECT p.url, p.fuente, p.comuna, p.entidad, p.titulo, p.primera, p.cambio, p.versiones FROM paginas p "
-            f"WHERE p.versiones > 1 AND p.cambio >= ?{extra} ORDER BY p.cambio DESC LIMIT ?",
-            [desde or "", *args, max(1, min(int(limite), 200))]).fetchall()
-    return {"desde": desde, "total": len(filas), "cambios": [_fila(f) for f in filas]}
+            "SELECT n.url, n.fuente, n.comuna, n.entidad, n.titulo, coalesce(p.primera, '') AS primera, "
+            "n.visto AS cambio, coalesce(p.versiones, 0) AS versiones, n.estado, n.origen, n.monitor, n.importa, "
+            "n.confianza, n.razon, n.fondo, n.lineas, n.menciona, n.de, n.a "
+            f"FROM novedades n LEFT JOIN paginas p ON p.url = n.url WHERE {filtro}"
+            + (" AND (n.importa IS NULL OR n.importa = 1)" if importantes else "")
+            + " ORDER BY n.visto DESC, n.id DESC LIMIT ?", [*args, max(1, min(int(limite), 200))]).fetchall()
+    salida = []
+    for f in filas:
+        d = _fila(f)
+        d["detectado_por"] = "monitor" if d.pop("origen") == "monitor" else "lectura"
+        d["importa"] = None if d["importa"] is None else bool(d["importa"])
+        d["cambios_de_fondo"] = json.loads(d.pop("fondo") or "[]")
+        d["lineas"] = json.loads(d["lineas"] or "[]")
+        d["menciona"] = d["menciona"].split()
+        d["con_texto"] = bool(d.pop("a"))  # si guardamos el texto de esa versión (se puede ver con `diferencia`)
+        d.pop("de")
+        salida.append(d)
+    return {"desde": desde, "total": len(salida), "descartados": ruido if importantes else 0, "cambios": salida}
 
 
 def pagina(url: str, *, con_texto: bool = True, max_caracteres: int = 20_000) -> dict[str, Any] | None:
@@ -373,18 +577,33 @@ def de_entidad(entidad: str) -> list[dict[str, Any]]:
 
 
 def diferencia(url: str, de: str = "", a: str = "") -> dict[str, Any] | None:
-    """Qué cambió entre dos versiones (por defecto, las dos últimas): líneas quitadas (-) y agregadas (+)."""
+    """Qué cambió entre dos versiones: líneas quitadas (-) y agregadas (+). Sin indicar cuáles, las del último cambio
+    anotado; si no hay ninguno, las dos últimas versiones del mismo lector (dos lectores distintos no se comparan:
+    entregan la misma página con otro formato)."""
     if not ruta().is_file():
         return None
     with _db() as con:
-        vs = con.execute("SELECT hash, leido, cuerpo FROM versiones WHERE url = ? ORDER BY leido, id", (url,)).fetchall()
+        vs = con.execute("SELECT hash, leido, cuerpo, origen FROM versiones WHERE url = ? ORDER BY leido, id",
+                         (url,)).fetchall()
+        ultimo = con.execute("SELECT de, a FROM novedades WHERE url = ? AND estado = 'cambio' AND de != '' AND a != '' "
+                             "ORDER BY visto DESC, id DESC LIMIT 1", (url,)).fetchone()
     if not vs:
         return None
     por_hash = {v["hash"]: v for v in vs}
+    if not de and not a and ultimo and ultimo["de"] in por_hash and ultimo["a"] in por_hash:
+        de, a = ultimo["de"], ultimo["a"]
     nueva = por_hash.get(a) or vs[-1]
-    vieja = por_hash.get(de) or (vs[-2] if len(vs) > 1 else None)
+    if de:
+        vieja = por_hash.get(de)
+    else:
+        anteriores = [v for v in vs if v["origen"] == nueva["origen"] and (v["leido"], v["hash"]) <
+                      (nueva["leido"], nueva["hash"]) and v["hash"] != nueva["hash"]]
+        vieja = anteriores[-1] if anteriores else None
     if vieja is None:
-        return {"url": url, "versiones": 1, "cambios": [], "nota": "Solo hay una versión guardada."}
+        return {"url": url, "versiones": len(vs), "cambios": [],
+                "nota": "Solo hay una versión guardada." if len(vs) == 1 else
+                        "Las versiones guardadas vienen de lectores distintos (la app y un monitor): tienen otro "
+                        "formato y no muestran un cambio de la fuente."}
     lineas = [ln for ln in difflib.unified_diff(_texto(vieja["cuerpo"]).splitlines(),
                                                 _texto(nueva["cuerpo"]).splitlines(),
                                                 lineterm="", n=0) if not ln.startswith(("---", "+++", "@@"))]
@@ -402,9 +621,15 @@ def estado() -> dict[str, Any]:
         return {"existe": False, "ruta": str(r), "paginas": 0, "versiones": 0, "fuentes": []}
     with _db() as con:
         fuentes = con.execute("SELECT fuente, count(*) AS paginas, sum(versiones) AS versiones, sum(lecturas) AS lecturas, "
-                              "sum(versiones > 1) AS con_cambios, min(primera) AS desde, max(ultima) AS hasta "
+                              "(SELECT count(DISTINCT n.url) FROM novedades n WHERE n.fuente = paginas.fuente) "
+                              "AS con_cambios, min(primera) AS desde, max(ultima) AS hasta "
                               "FROM paginas GROUP BY fuente ORDER BY paginas DESC").fetchall()
+        m = con.execute("SELECT count(*) AS revisiones, coalesce(max(terminada), '') AS ultima_revision, "
+                        "coalesce(max(traida), '') AS traida FROM revisiones").fetchone()
+        n = con.execute("SELECT count(*) AS novedades, coalesce(sum(importa = 1), 0) AS importantes, "
+                        "coalesce(sum(importa = 0), 0) AS descartadas FROM novedades WHERE origen = 'monitor'").fetchone()
     filas = [_fila(f) for f in fuentes]
     return {"existe": True, "ruta": str(r), "megas": round(r.stat().st_size / 1e6, 1),
             "paginas": sum(f["paginas"] for f in filas), "versiones": sum(f["versiones"] for f in filas),
-            "con_cambios": sum(f["con_cambios"] for f in filas), "fuentes": filas}
+            "con_cambios": sum(f["con_cambios"] for f in filas), "fuentes": filas,
+            "monitores": {**_fila(m), **_fila(n)}}
