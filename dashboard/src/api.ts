@@ -1,4 +1,7 @@
-import type { ClimaMapa, ComunasMapa, Consulta, Evento, Frase, Hallazgo, MapaConfig, Salud } from "./tipos";
+import type {
+  AlturasCuadra, ClimaMapa, ComunasMapa, Consulta, Cuadra, EdificiosCuadra, EntradaSimulacion, Evento, Frase, Hallazgo,
+  InterpretacionCuadra, MapaConfig, NormaCuadra, Salud, Simulacion,
+} from "./tipos";
 
 // Prefijo de la API: "/api", que Vite pasa a la API local en Python (hif/zona/api.py).
 const API = `${import.meta.env.BASE_URL}api`;
@@ -92,6 +95,59 @@ export async function anotarHallazgo(h: { tipo: string; descripcion: string; lug
 /** El resumen comparativo del reporte conjunto: sus cifras se revisan con código en la API (hif/zona/comparar.py). */
 export async function comparar(cuerpo: unknown, senal?: AbortSignal): Promise<{ resumen: string; con_ia: boolean; motivo?: string }> {
   const r = await fetch(`${API}/comparar`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: senal,
+  });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+/** «Tu cuadra»: lo que hay alrededor de un punto exacto (manzanas del Censo 2024, proyectos y servicios). */
+export async function cuadra(lat: number, lon: number, radio: number, senal?: AbortSignal): Promise<Cuadra> {
+  const r = await fetch(`${API}/cuadra?${new URLSearchParams({ lat: String(lat), lon: String(lon), radio: String(radio) })}`,
+                        { signal: senal });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+/** Edificios de OpenStreetMap alrededor del punto, con sus pisos cuando están anotados. */
+export async function edificiosCuadra(lat: number, lon: number, radio: number, senal?: AbortSignal): Promise<EdificiosCuadra> {
+  const r = await fetch(`${API}/cuadra/edificios?${new URLSearchParams({ lat: String(lat), lon: String(lon), radio: String(radio) })}`,
+                        { signal: senal });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+/** Simula un edificio en el punto: sombra, gente que llega, traslados y plazas. */
+export async function simularEdificio(entrada: EntradaSimulacion, senal?: AbortSignal): Promise<Simulacion> {
+  const r = await fetch(`${API}/cuadra/simular`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entrada), signal: senal,
+  });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+const punto = (lat: number, lon: number, radio: number) =>
+  new URLSearchParams({ lat: String(lat), lon: String(lon), radio: String(radio) });
+
+/** La altura que permite el plan regulador en el punto, donde el MINVU la publica. */
+export async function normaCuadra(lat: number, lon: number, radio: number, senal?: AbortSignal): Promise<NormaCuadra> {
+  const r = await fetch(`${API}/cuadra/norma?${punto(lat, lon, radio)}`, { signal: senal });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+/** Altura estimada desde satélite y año en que aparece cada edificio (Google Open Buildings 2.5D). */
+export async function alturasCuadra(lat: number, lon: number, radio: number, senal?: AbortSignal): Promise<AlturasCuadra> {
+  const r = await fetch(`${API}/cuadra/alturas?${punto(lat, lon, radio)}`, { signal: senal });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
+
+/** Qué significa lo encontrado en el punto y qué pasos dar (denuncia, observación, solicitud), con su borrador. */
+export async function interpretarCuadra(cuerpo: { lat: number; lon: number; radio: number; permiso?: string;
+                                                  simulacion?: Omit<EntradaSimulacion, "lat" | "lon" | "radio"> },
+                                        senal?: AbortSignal): Promise<InterpretacionCuadra> {
+  const r = await fetch(`${API}/cuadra/interpretar`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: senal,
   });
   if (!r.ok) throw await error(r);

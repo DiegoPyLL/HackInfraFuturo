@@ -57,6 +57,8 @@ interface Opciones {
   onMostrar: (lugar: string) => string;
   /** «Toma acción»: abre los pasos (o uno, con los detalles para la carta) y devuelve lo que se le dice al agente. */
   onAccion: (p: { lugar: string; paso: string; detalles: string }) => Promise<string>;
+  /** «Tu cuadra»: lee lo que hay alrededor de un punto exacto y devuelve lo que se le dice al agente. */
+  onCuadra: (p: { lugar: string; pisos?: number; viviendas?: number }) => Promise<string>;
   /** Las investigaciones de la conversación, en una línea por lugar. */
   resumenLugares: () => string;
   /** Se entregó un aviso: el globo va a ese lugar mientras AnIA lo cuenta. */
@@ -277,7 +279,16 @@ export function useAgente(opciones: Opciones) {
         return `No pude abrir los pasos: ${(e as Error).message}. Dile que los tiene en «Toma acción», bajo el reporte.`;
       }
     },
+    revisar_cuadra: async (p: Record<string, unknown>) => {
+      const entero = (v: unknown) => (Number.isFinite(Number(v)) && String(v ?? "").trim() !== "" ? Math.round(Number(v)) : undefined);
+      try {
+        return await ref.current.onCuadra({ lugar: String(p.lugar ?? "").trim(), pisos: entero(p.pisos), viviendas: entero(p.viviendas) });
+      } catch (e) {
+        return `No pude leer la cuadra: ${(e as Error).message}. Dile que puede verla con el botón «Tu cuadra» del mapa.`;
+      }
+    },
   });
+  if (import.meta.env.DEV) (window as unknown as { __anIA: unknown }).__anIA = herramientas.current; // pruebas de punta a punta
 
   const abrir = useCallback(async (conVoz: boolean) => {
     setEstado("conectando");

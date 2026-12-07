@@ -626,6 +626,87 @@ def inventario(comuna: str = "") -> dict[str, Any]:
     return _recursos_o_error(leer)
 
 
+# ---------- «Tu cuadra»: un punto exacto, no toda la comuna (hif/zona/cuadra.py y simular.py) ----------
+
+@servidor.tool()
+def tu_cuadra(lat: float, lon: float, radio: int = 500) -> dict[str, Any]:
+    """What is around an exact point, not the whole commune: people, projects, health, police, parks. / Tu cuadra.
+
+    Sums the 2024 Census blocks (INE, official) whose center falls within `radio` meters (100 to 1500): people,
+    dwellings, households, ages and how workers commute. From preloaded data: SEIA/SMA projects with their own
+    coordinates, nearest health centers and police station, parks, people enrolled in the health center whose
+    territory contains the point (MINSAL), school vacancies within 1 km (MINEDUC), and `norma`: the zoning plan's
+    maximum building height where MINVU publishes it (otherwise `sin_dato` with the zone and the decree to read).
+    Each figure carries source and certainty. Live sources are free, need no key and are cached; if one does not
+    answer, that figure comes as `sin_dato`. Aggregated figures only: never identify a person or a household.
+    """
+    from hif.zona import cuadra, norma
+
+    def leer():
+        la, lo, r = cuadra.validar(lat, lon, radio)
+        datos = cuadra.resumen(la, lo, r)
+        try:
+            regla = norma.norma(la, lo, 0)
+            datos["norma"] = {k: regla.get(k) for k in ("certeza", "zona", "decreto", "aviso")}
+            datos["datos"] = [*datos["datos"], *regla["datos"]]
+        except cuadra.SinServicio:
+            datos["norma"] = {"certeza": "sin_dato", "motivo": "GeoIDE (MINVU) no respondió."}
+        return {**{k: v for k, v in datos.items() if k != "manzanas"}, "manzanas_contadas": len(datos["manzanas"]["features"])}
+    try:
+        return leer()
+    except ValueError as exc:
+        return {"error": {"code": "invalid_input", "message": str(exc), "mensaje": str(exc)}}
+
+
+@servidor.tool()
+def simular_edificio(lat: float, lon: float, pisos: int = 20, viviendas: int = 200, frente_m: float = 30,
+                     fondo_m: float = 30, altura_m: float | None = None, radio: int = 500) -> dict[str, Any]:
+    """Simulate a new building at a point: winter shadow, people arriving, commutes, park area. / Simular un edificio.
+
+    A SIMULATION, NOT PROJECT DATA (certainty ≈): shadow on June 21 (every 30 min while the sun is above 10°), how
+    many people live where that shadow lasts one hour or more, people arriving (dwellings × persons per household of
+    the surrounding 2024 Census blocks), their ages and commute modes, park m² per person before and after, growth of
+    the local health center's enrolled list, nearby school vacancies and, where MINVU publishes it, whether it exceeds
+    the zoning plan's maximum height. Each sentence says how it was computed (`como`). `no_sabemos` lists what open
+    data cannot answer. Say it is a simulation and never present it as the project's own study.
+    """
+    from hif.zona import simular
+
+    try:
+        r = simular.simular({"lat": lat, "lon": lon, "pisos": pisos, "viviendas": viviendas, "frente_m": frente_m,
+                             "fondo_m": fondo_m, "altura_m": altura_m, "radio": radio})
+    except simular.EntradaInvalida as exc:
+        return {"error": {"code": "invalid_input", "message": str(exc), "mensaje": str(exc)}}
+    sombra = {k: v for k, v in r["sombra"].items() if k not in ("pasos", "planta")}
+    sombra["horas"] = [{k: p[k] for k in ("hora", "elevacion", "azimut", "largo_m")} for p in r["sombra"]["pasos"]]
+    return {**{k: v for k, v in r.items() if k not in ("manzanas", "sombra")}, "sombra": sombra}
+
+
+@servidor.tool()
+def interpretar_cuadra(lat: float, lon: float, radio: int = 500, pisos: int | None = None,
+                       viviendas: int | None = None, permiso: str = "") -> dict[str, Any]:
+    """From data to action at an exact point: what it means and where to file a complaint. / Interpretar y canalizar.
+
+    Reads what `tu_cuadra` collects (and a building simulation if `pisos` and `viviendas` are given) and returns:
+    `senales` (rule-based findings with source: projects still open to public comment, facilities sanctioned by the
+    environmental regulator, a building above the zoning height, little park area per person), `plan.pasos` (for each:
+    agency, official channel, legal deadline and a draft the person edits and sends herself: complaint, citizen
+    observation or transparency request) and `interpretacion` (plain-language text; written by an LLM when available
+    with every figure checked against the data, otherwise built from the findings: see `con_ia`). `permiso`: the INE
+    building permit the simulation comes from, which enables the steps before the municipal works office. It never
+    says something is illegal and never sends anything on the person's behalf. No es asesoría legal.
+    """
+    from hif.zona import interpretar
+
+    cuerpo: dict[str, Any] = {"lat": lat, "lon": lon, "radio": radio, "permiso": permiso}
+    if pisos and viviendas is not None:
+        cuerpo["simulacion"] = {"pisos": pisos, "viviendas": viviendas}
+    try:
+        return interpretar.interpretar(cuerpo)
+    except interpretar.EntradaInvalida as exc:
+        return {"error": {"code": "invalid_input", "message": str(exc), "mensaje": str(exc)}}
+
+
 # ---------- el almacén: lo recolectado de la web (hif/almacen.py) ----------
 
 def _almacen_o_error(funcion, *args, **kwargs) -> Any:

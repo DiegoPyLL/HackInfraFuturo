@@ -58,14 +58,14 @@ def ip(request: Request) -> str:
     return request.client.host if request.client else "?"
 
 
-def permitir(clave: str, ahora: float | None = None) -> bool:
-    """¿Le queda cupo a esta IP? Si le queda, cuenta la consulta."""
+def permitir(clave: str, ahora: float | None = None, veces: int = 1) -> bool:
+    """¿Le queda cupo a esta IP? Si le queda, cuenta la consulta. `veces` multiplica el tope (consultas baratas)."""
     ahora = time.monotonic() if ahora is None else ahora
     with _candado:
         cola = _consultas.setdefault(clave, deque())
         while cola and ahora - cola[0] > VENTANA_S:
             cola.popleft()
-        if len(cola) >= tope_por_ip():
+        if len(cola) >= tope_por_ip() * max(1, veces):
             return False
         cola.append(ahora)
         if len(_consultas) > 10_000:  # que la tabla no crezca sin fin
@@ -74,9 +74,10 @@ def permitir(clave: str, ahora: float | None = None) -> bool:
         return True
 
 
-def limitado(request: Request) -> bool:
-    """True si hay que rechazar la consulta (solo en modo público)."""
-    return activo() and not permitir(ip(request))
+def limitado(request: Request, grupo: str = "", veces: int = 1) -> bool:
+    """True si hay que rechazar la consulta (solo en modo público). Con `grupo`, la cuenta va aparte de la de las
+    preguntas: explorar «Tu cuadra» (datos abiertos, sin gasto) no le quita a nadie su cupo de preguntas."""
+    return activo() and not permitir(f"{grupo}:{ip(request)}" if grupo else ip(request), veces=veces)
 
 
 CAMPOS_TITULAR = ("titular", "TITULAR")

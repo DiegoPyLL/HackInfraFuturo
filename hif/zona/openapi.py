@@ -333,6 +333,127 @@ PATHS: dict[str, dict[str, Any]] = {
                     "comunas": {"type": "object", "description": "Por CUT: comuna, lat, lon, origen, cielo y una "
                                                                  "lista de 7 valores por variable."}})),
         errores=())},
+    "/api/cuadra": {"get": _op(
+        "Herramientas", "Tu cuadra: lo que hay alrededor de un punto",
+        "Un punto exacto del mapa en vez de toda la comuna. Suma las manzanas del Censo 2024 (INE) cuyo centro cae "
+        "dentro del radio (personas, viviendas, hogares, edades y cómo van a trabajar) y cuenta, de lo precargado, "
+        "los proyectos del SEIA y la SMA con coordenadas propias, la salud, Carabineros y las plazas. Suma las "
+        "personas inscritas en el consultorio a cuyo territorio pertenece el punto (MINSAL) y las vacantes que "
+        "ofrecieron los colegios con aporte del Estado a menos de 1 km (MINEDUC, Sistema de Admisión Escolar). Las "
+        "manzanas y el consultorio se consultan en vivo, sin llave, y quedan en caché. Si el INE no responde, la "
+        "población va como `sin_dato`.",
+        _json(_obj({"punto": _obj({"lat": _n(), "lon": _n()}), "radio_m": _i(),
+                    "comuna": {"type": ["object", "null"], "description": "cut, comuna y región del punto."},
+                    "poblacion": _obj({"certeza": CERTEZA, "totales": {"type": ["object", "null"]}, "motivo": _s()}),
+                    "datos": _lista(_obj({"clave": _s(), "etiqueta": _s(), "valor": _s(), "detalle": _s(),
+                                          "certeza": CERTEZA, "fuente": _s(), "url": _s(), "fecha": _s(), "nota": _s()}),
+                                    "Cada cifra, lista para mostrar, con su fuente."),
+                    "proyectos": _obj({"total": _i(), "por_estado": {"type": "object"}, "lista": _lista({"type": "object"})}),
+                    "puntos": _lista({"type": "object"}, "Los servicios más cercanos, para marcarlos en el mapa."),
+                    "manzanas": {"type": "object", "description": "FeatureCollection con las manzanas y sus personas."},
+                    "aviso": _s()})),
+        parametros=[_q("lat", _n(), "Latitud (WGS84).", True, ejemplo=-33.452),
+                    _q("lon", _n(), "Longitud (WGS84).", True, ejemplo=-70.683),
+                    _q("radio", _i(), "Radio en metros, de 100 a 1.500. Por defecto, 500.", ejemplo=500)],
+        mcp="tu_cuadra")},
+    "/api/cuadra/edificios": {"get": _op(
+        "Herramientas", "Edificios alrededor de un punto",
+        "La planta de cada edificio de OpenStreetMap (ODbL) dentro del radio, con sus pisos o su altura cuando están "
+        "anotados, para dibujarlos en 3D. La mayoría de los edificios de Chile no trae altura: aquí van sin ella. "
+        "Para estimarla desde satélite, `GET /api/cuadra/alturas`; para la altura que permite el plan regulador, "
+        "`GET /api/cuadra/norma`.",
+        _json(_obj({"total": _i(), "con_altura": _i(), "mas_alto": {"type": ["object", "null"]},
+                    "altura_piso_m": _n("Metros por piso que se suponen cuando solo se sabe el número de pisos."),
+                    "geojson": {"type": "object", "description": "FeatureCollection de polígonos."},
+                    "fuente": _s(), "url": _s(), "licencia": _s(), "certeza": CERTEZA, "nota": _s()})),
+        errores=(400, 502),
+        parametros=[_q("lat", _n(), "Latitud (WGS84).", True, ejemplo=-33.452),
+                    _q("lon", _n(), "Longitud (WGS84).", True, ejemplo=-70.683),
+                    _q("radio", _i(), "Radio en metros, de 100 a 600. Por defecto, 300.", ejemplo=300)])},
+    "/api/cuadra/alturas": {"get": _op(
+        "Herramientas", "Altura estimada y año en que aparece cada edificio",
+        "Para los edificios de OpenStreetMap del radio: la altura estimada en 2023 y, si en 2016 no estaba o era mucho "
+        "más bajo, desde qué año se ve. Sale de Open Buildings 2.5D Temporal de Google Research (CC BY 4.0), que "
+        "estima presencia y altura desde imágenes Sentinel-2 para cada año de 2016 a 2023. **Es una estimación de un "
+        "modelo, no una medición**: en la prueba contra pisos anotados, la mitad quedó a menos de 4 m. Si el servidor "
+        "no tiene instalado el lector de imágenes (extra `cielo`), responde `disponible: false`.",
+        _json(_obj({"disponible": {"type": "boolean"}, "anio": _i(), "total": _i(), "con_estimacion": _i(), "nuevos": _i(),
+                    "estimadas": {"type": "object", "description": "Por id del edificio: altura_m, pisos, desde (año) y "
+                                                                   "cambio (`nuevo` o `crecio`)."},
+                    "fuente": _s(), "licencia": _s(), "url": _s(), "certeza": CERTEZA, "nota": _s()})),
+        errores=(400, 502),
+        parametros=[_q("lat", _n(), "Latitud (WGS84).", True, ejemplo=-33.452),
+                    _q("lon", _n(), "Longitud (WGS84).", True, ejemplo=-70.683),
+                    _q("radio", _i(), "Radio en metros, de 100 a 600. Por defecto, 300.", ejemplo=300)])},
+    "/api/cuadra/norma": {"get": _op(
+        "Herramientas", "Altura que permite el plan regulador en un punto",
+        "La zona del plan regulador comunal en el punto (GeoIDE, MINVU). Donde el MINVU publica las normas por zona "
+        "(las comunas que han actualizado su plan desde 2025), entrega la **altura máxima de edificación**, la "
+        "constructibilidad y la densidad, y los polígonos de las zonas del radio con su altura. Donde no, va como "
+        "`sin_dato` con la zona, el decreto que aprobó el plan y su enlace en Ley Chile (buscado por número y fecha): "
+        "no se lee de ordenanzas antiguas, porque han sido modificadas. Siempre se confirma con el Certificado de "
+        "Informaciones Previas de la Dirección de Obras.",
+        _json(_obj({"certeza": CERTEZA, "zona": {"type": ["object", "null"]}, "decreto": {"type": ["object", "null"]},
+                    "datos": _lista({"type": "object"}, "La fila lista para mostrar, con su fuente."),
+                    "zonas": {"type": ["object", "null"], "description": "FeatureCollection de las zonas con altura "
+                                                                         "máxima (`altura_max_m`), si está publicada."},
+                    "aviso": _s()})),
+        errores=(400, 502),
+        parametros=[_q("lat", _n(), "Latitud (WGS84).", True, ejemplo=-33.398),
+                    _q("lon", _n(), "Longitud (WGS84).", True, ejemplo=-71.693),
+                    _q("radio", _i(), "Radio en metros para los polígonos de las zonas. Por defecto, 300.", ejemplo=300)])},
+    "/api/cuadra/simular": {"post": _op(
+        "Herramientas", "Simular un edificio en un punto",
+        "Qué le cambia al barrio un edificio de esos pisos y esas viviendas: la sombra el 21 de junio (cada 30 "
+        "minutos, con el sol a más de 10°), a cuántas personas les quita una hora o más de sol, cuánta gente "
+        "llegaría, cómo se movería, cuántos m² de plaza quedarían por persona, cuánto crecería la lista de inscritos "
+        "del consultorio, las vacantes de los colegios cercanos y, donde está publicada, si supera la altura que "
+        "permite el plan regulador. Es una **simulación** (≈) con lo que "
+        "la persona escribe y con las manzanas del Censo 2024: cada frase dice cómo se calculó. No es un dato del "
+        "proyecto ni reemplaza su estudio de sombras o de impacto vial.",
+        _json(_obj({"entrada": {"type": "object"}, "certeza": CERTEZA,
+                    "frases": _lista(_obj({"clave": _s(), "texto": _s(), "certeza": CERTEZA, "como": _s("Cómo se calculó."),
+                                           "fuente": _s(), "url": _s()})),
+                    "sombra": {"type": "object", "description": "Un polígono por cada media hora, el área y las "
+                                                                "personas con 1 hora o más de sombra, y los supuestos."},
+                    "gente": {"type": "object"}, "manzanas": {"type": "object"},
+                    "no_sabemos": _lista(_s()), "aviso": _s()})),
+        cuerpo=_cuerpo(_obj({"lat": _n(), "lon": _n(), "pisos": _i("De 1 a 80. Por defecto, 20."),
+                             "viviendas": _i("De 0 a 5.000. Por defecto, 200."),
+                             "frente_m": _n("Ancho de la planta, de este a oeste. Por defecto, 30."),
+                             "fondo_m": _n("Largo de la planta, de norte a sur. Por defecto, 30."),
+                             "altura_m": _n("Altura real, si se conoce. Si falta: pisos × 2,7 m."),
+                             "giro": _n("Grados que la planta está girada en el sentido del reloj."),
+                             "radio": _i("Radio en metros para contar a los vecinos. Por defecto, 500.")}, ["lat", "lon"]),
+                       {"lat": -33.452, "lon": -70.683, "pisos": 20, "viviendas": 300}),
+        mcp="simular_edificio")},
+    "/api/cuadra/interpretar": {"post": _op(
+        "Acción", "Interpretar lo encontrado en un punto y canalizarlo",
+        "De los datos a la acción. Con lo recolectado en «Tu cuadra» (y la simulación, si viene), entrega: "
+        "**señales** (lo que conviene mirar: proyectos en evaluación donde todavía se puede opinar, instalaciones con "
+        "sanción de la SMA, un edificio que supera la altura que permite el plan, poca plaza por persona), sacadas con "
+        "reglas en código y cada una con su fuente; **pasos** con el organismo, el canal, el plazo y el borrador "
+        "(denuncia, observación ciudadana o solicitud de transparencia); y una **interpretación** en simple. La "
+        "interpretación la escribe Mistral si está disponible, y el código revisa que cada cifra esté en los datos; si "
+        "no, se arma con una plantilla (`con_ia: false`). No decide si algo es ilegal y nunca envía nada por la persona.",
+        _json(_obj({"comuna": _s(), "radio_m": _i(),
+                    "interpretacion": _obj({"texto": _s(), "con_ia": {"type": "boolean"}, "motivo": _s()}),
+                    "senales": _lista(_obj({"clave": _s(), "gravedad": _s("alta · media · info"), "titulo": _s(),
+                                            "texto": _s(), "certeza": CERTEZA, "fuente": _s(), "url": _s()})),
+                    "plan": _obj({"pasos": _lista({"type": "object"}, "Como en `POST /api/actuar`: título, "
+                                                                      "destinatario, canal, plazo y borrador."),
+                                  "emergencias": _lista({"type": "object"}), "aviso": _s()}),
+                    "con_accion": _i("Cuántos de los pasos salen de una señal (los demás son generales)."),
+                    "aviso": _s()})),
+        gasto="mistral",
+        cuerpo=_cuerpo(_obj({"lat": _n(), "lon": _n(), "radio": _i(),
+                             "simulacion": {"type": "object", "description": "pisos, viviendas, frente_m, fondo_m y "
+                                                                             "altura_m, como en `/api/cuadra/simular`."},
+                             "permiso": _s("El permiso de edificación del INE del que viene la simulación, si viene "
+                                           "de uno: habilita los pasos ante la Dirección de Obras.")}, ["lat", "lon"]),
+                       {"lat": -33.398, "lon": -71.693, "radio": 300, "simulacion": {"pisos": 8, "viviendas": 60},
+                        "permiso": "2023 · Edificio · 60 unidades · 8 pisos"}),
+        mcp="interpretar_cuadra")},
     "/api/metricas": {"get": _op(
         "Comunas y métricas", "Inventario de lo precargado",
         "Todo lo que hay listo, sin red: por comuna (población, proyectos SEIA por estado, unidades SMA, "

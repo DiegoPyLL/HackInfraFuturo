@@ -20,6 +20,9 @@ import type {
 } from "../tipos";
 import { configurarControles, duracion, volarAEsfera } from "./camara";
 import { colorNorma, principal } from "./colores";
+import { Cuadra, type PedidoCuadra } from "./Cuadra";
+import { Division } from "./Division";
+import { escribirEnlace, leerEnlace } from "./enlace";
 import { ordenarEtiquetas } from "./etiquetas";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
@@ -64,6 +67,13 @@ interface Props {
   apagadas?: Record<string, boolean>;
   /** Comunas comparadas (#128): polígonos pintados por percentil, con el filtro ya aplicado en `estilo`. */
   comunas?: CapaComunas | null;
+  /** Donde van los botones «Tu cuadra» y «Antes y después»: la fila de controles del globo (la arma App). */
+  ranura?: HTMLElement | null;
+  /** Cuál de los paneles de la fila de controles está abierto (uno a la vez) y cómo abrir otro. */
+  panel?: string | null;
+  onPanel?: (panel: "cuadra" | "antes" | null) => void;
+  /** AnIA pidió revisar una cuadra: «Tu cuadra» se abre en ese punto. `n` cambia en cada pedido. */
+  pedidoCuadra?: PedidoCuadra;
 }
 
 export interface PinLugar { id: string; nombre: string; lat: number; lon: number; listo: boolean }
@@ -125,7 +135,7 @@ function estacionesCercanas(centro: Cartesian3 | null, fuentes: Cartesian3[], es
 
 export default function Globo(props: Props) {
   const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
-          explorando, lugares, onLugar, encuadre, apagadas = NINGUNA, comunas } = props;
+          explorando, lugares, onLugar, encuadre, apagadas = NINGUNA, comunas, ranura, panel, onPanel } = props;
   const div = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
@@ -149,6 +159,18 @@ export default function Globo(props: Props) {
   alElegir.current = onPrecarga;
   const alLugar = useRef(onLugar);
   alLugar.current = onLugar;
+  // «Tu cuadra»: mientras la persona elige un punto, el clic no abre fichas ni lanza consultas.
+  const capturando = useRef(false);
+  const [pedidoCuadra, setPedidoCuadra] = useState<PedidoCuadra>();
+  // el pedido también puede venir de afuera (AnIA): vale el último, venga de la ficha o de la conversación
+  useEffect(() => { if (props.pedidoCuadra) setPedidoCuadra(props.pedidoCuadra); }, [props.pedidoCuadra?.n]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Los edificios de Cesium (modo ion) se esconden mientras «Tu cuadra» dibuja los suyos, pintados por pisos.
+  const edificiosCesium = useRef<Cesium3DTileset | null>(null);
+  // El enlace recuerda la cámara y el punto de «Tu cuadra» (#v=…&p=…): se lee una vez, al abrir.
+  const [enlace] = useState(leerEnlace);
+  const respetarVista = useRef(!!enlace.vista);
+  const explorable = useRef(false);
+  explorable.current = !inactivo || !!explorando;
 
   // ---------- el visor, una sola vez ----------
   useEffect(() => {
@@ -183,12 +205,29 @@ export default function Globo(props: Props) {
       if (google) v.scene.primitives.add(google);
       if (m === "ion") {
         v.scene.globe.depthTestAgainstTerrain = true;
-        createOsmBuildingsAsync().then((t) => { if (!v!.isDestroyed()) v!.scene.primitives.add(t); }).catch(() => {});
+        createOsmBuildingsAsync().then((t) => {
+          if (v!.isDestroyed()) return;
+          edificiosCesium.current = v!.scene.primitives.add(t);
+        }).catch(() => {});
       }
-      v.camera.setView({ destination: CHILE });
+      if (enlace.vista) { // el enlace traía la cámara: se abre mirando lo mismo
+        const c = enlace.vista;
+        v.camera.setView({ destination: Cartesian3.fromDegrees(c.lon, c.lat, c.alto),
+                           orientation: { heading: CMath.toRadians(c.rumbo), pitch: CMath.toRadians(c.inclinacion), roll: 0 } });
+      } else {
+        v.camera.setView({ destination: CHILE });
+      }
       configurarControles(v);
+      // cada vez que la cámara se detiene, el enlace guarda dónde quedó (solo mientras el globo se explora)
+      v.camera.moveEnd.addEventListener(() => {
+        if (!explorable.current || v!.isDestroyed()) return;
+        const g = v!.camera.positionCartographic;
+        escribirEnlace({ vista: { lat: CMath.toDegrees(g.latitude), lon: CMath.toDegrees(g.longitude), alto: g.height,
+                                  rumbo: CMath.toDegrees(v!.camera.heading), inclinacion: CMath.toDegrees(v!.camera.pitch) } });
+      });
       const clic = new ScreenSpaceEventHandler(v.scene.canvas);
       clic.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => {
+        if (capturando.current) return; // «Tu cuadra» está eligiendo un punto
         const p = v!.scene.pick(e.position);
         const info = defined(p) && p.id instanceof Entity ? p.id.properties?.getValue(JulianDate.now())?.info : null;
         if (info?.tipo === "precarga") alElegir.current(info.slug);
@@ -209,7 +248,7 @@ export default function Globo(props: Props) {
   // ---------- quién manda la cámara (#132) ----------
   // Si la persona ya movió el mapa, los encuadres automáticos (la pluma, las comunas) no vuelan: quedan como un botón
   // «Encuadrar …». Tocar el mapa también corta un vuelo automático que esté en curso.
-  const movio = useRef(false);
+  const movio = useRef(!!enlace.vista);
   const [pendiente, setPendiente] = useState<{ texto: string; ir: () => void } | null>(null);
   const encuadrar = (texto: string, volar: () => void) => {
     if (!movio.current) { volar(); return; }
@@ -383,7 +422,13 @@ export default function Globo(props: Props) {
     // persona no ha movido el mapa (la pluma ajusta el encuadre cuando llega).
     const radio = Math.max(lugar.radio_m, proyectos?.radio_m ?? 0, 3000);
     const clave = `${lugar.lat.toFixed(5)},${lugar.lon.toFixed(5)}`;
-    const nuevo = lugarVolado.current?.clave !== clave;
+    let nuevo = lugarVolado.current?.clave !== clave;
+    if (nuevo && respetarVista.current) {
+      // el enlace traía la cámara: la primera consulta no la mueve (queda el botón «Volver a …»)
+      respetarVista.current = false;
+      lugarVolado.current = { clave, radio };
+      nuevo = false;
+    }
     if (nuevo) { movio.current = false; setPendiente(null); }
     if (nuevo || (!movio.current && radio > (lugarVolado.current?.radio ?? 0))) {
       lugarVolado.current = { clave, radio };
@@ -746,8 +791,20 @@ export default function Globo(props: Props) {
           )}
         </div>
       )}
+      {viewer && (
+        <>
+          <Cuadra viewer={viewer} modo={modo} ranura={(!inactivo || explorando) && ranura ? ranura : null} lugar={lugar}
+                  abierto={panel === "cuadra"} onAbrir={(a) => onPanel?.(a ? "cuadra" : null)}
+                  onCapturar={(c) => { capturando.current = c; if (c) setSeleccion(null); }}
+                  onEdificios={(propios) => { if (edificiosCesium.current) edificiosCesium.current.show = !propios; }}
+                  inicial={enlace.punto} sinVuelo={!!enlace.vista} pedido={pedidoCuadra} />
+          <Division viewer={viewer} modo={modo} ranura={(!inactivo || explorando) && ranura ? ranura : null}
+                    abierto={panel === "antes"} onAbrir={(a) => onPanel?.(a ? "antes" : null)} />
+        </>
+      )}
       {seleccion && <Ficha s={seleccion} escenario={escenario} comunas={comunas} comunaPorCut={comunaPorCut}
-                           onCerrar={() => setSeleccion(null)} />}
+                           onCerrar={() => setSeleccion(null)}
+                           onCuadra={(pedido) => { setSeleccion(null); setPedidoCuadra({ ...pedido, n: Date.now() }); }} />}
     </>
   );
 }
@@ -766,9 +823,11 @@ function TooltipComuna({ p, c }: { p: PropsComuna; c: CapaComunas }) {
   );
 }
 
-function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
+function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar, onCuadra }: {
   s: Seleccion; escenario: EscenarioId; comunas?: CapaComunas | null; comunaPorCut: Map<string, PropsComuna>;
   onCerrar: () => void;
+  /** «Ver su cuadra»: lleva la herramienta «Tu cuadra» al punto del proyecto. */
+  onCuadra?: (pedido: Omit<PedidoCuadra, "n">) => void;
 }) {
   const comuna = s.tipo === "comuna" ? comunaPorCut.get(s.cut) : undefined;
   if (s.tipo === "comuna" && (!comuna || !comunas)) return null;
@@ -855,6 +914,20 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar }: {
           <h3>{s.p.url ? <a href={s.p.url} target="_blank" rel="noreferrer">{s.p.nombre}</a> : s.p.nombre}</h3>
           {s.p.titular && <p className="nota">{s.p.titular}</p>}
           <small className="dato-fuente">{s.p.fuente}{s.p.fecha ? ` · ${s.p.fecha}` : ""}</small>
+          {onCuadra && typeof s.p.lat === "number" && typeof s.p.lon === "number" && (() => {
+            // un permiso de edificación del INE dice sus unidades y sus pisos: la simulación parte con esos números
+            const pisos = s.p.tipo === "permiso" ? Number(/(\d+) pisos/.exec(s.p.nombre ?? "")?.[1]) : NaN;
+            const unidades = s.p.tipo === "permiso" ? Number(/([\d.]+) unidades/.exec(s.p.nombre ?? "")?.[1]?.replace(/\./g, "")) : NaN;
+            const conDatos = pisos >= 1 && unidades >= 1;
+            // las «unidades» de un comercio, una bodega o una oficina no son viviendas: ahí no llega gente a vivir
+            const habitacional = /casa|vivienda|departamento|edificio o bloque|habitacional/i.test(s.p.nombre ?? "");
+            return (
+              <button type="button" className="boton-secundario ficha-cuadra"
+                      onClick={() => onCuadra({ lat: s.p.lat!, lon: s.p.lon!, ...(conDatos ? { pisos, viviendas: habitacional ? unidades : 0, nombre: s.p.nombre } : {}) })}>
+                {conDatos ? "Simular este edificio: vecinos y sombra" : "Ver su cuadra: quién vive alrededor"}
+              </button>
+            );
+          })()}
         </>
       )}
     </aside>

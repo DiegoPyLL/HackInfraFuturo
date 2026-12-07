@@ -20,13 +20,19 @@ def test_config_del_agente_voz_modelo_y_herramientas():
     assert agente["language"] == "es"
     assert agente["first_message"] == voz.PRIMER_MENSAJE == "¡Hola! Soy AnIA, ¿en qué te puedo ayudar?"
     nombres = {t["name"]: t for t in agente["prompt"]["tools"]}
-    assert set(nombres) == {"anotar_hallazgo", "investigar", "reporte_conjunto", "mostrar_lugar", "tomar_accion"}
+    assert set(nombres) == {"anotar_hallazgo", "investigar", "reporte_conjunto", "mostrar_lugar", "tomar_accion",
+                            "revisar_cuadra"}
     assert all(t["type"] == "client" and t["expects_response"] for t in nombres.values())
     # el navegador responde al tiro y lo largo llega como aviso: sin muletillas ni conversación bloqueada
     assert all(t["pre_tool_speech"] == "off" and t["response_timeout_secs"] <= 20 for t in nombres.values())
     assert "una vez por lugar" in nombres["investigar"]["description"]
     assert "Nunca envía nada" in nombres["tomar_accion"]["description"]
     assert set(nombres["tomar_accion"]["parameters"]["properties"]) == {"lugar", "paso", "detalles"}
+    # «Tu cuadra»: un punto exacto, con o sin edificio simulado; nada es obligatorio (usa el punto marcado)
+    cuadra = nombres["revisar_cuadra"]
+    assert set(cuadra["parameters"]["properties"]) == {"lugar", "pisos", "viviendas"} and not cuadra["parameters"]["required"]
+    assert "Nunca envía nada" in cuadra["description"] and "simulación" in cuadra["description"]
+    assert "revisar_cuadra" in agente["prompt"]["prompt"] and "Nunca digas que algo es ilegal" in agente["prompt"]["prompt"]
     assert set(nombres["anotar_hallazgo"]["parameters"]["properties"]["tipo"]["enum"]) == set(hallazgos.TIPOS)
     assert "anotar_hallazgo" in agente["prompt"]["prompt"]
     assert voz.AVISO in agente["prompt"]["prompt"] and "skip_turn" in agente["prompt"]["prompt"]

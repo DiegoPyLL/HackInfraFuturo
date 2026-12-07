@@ -55,6 +55,8 @@ export interface FeatureMapa {
   geometry: { type: string; coordinates: unknown };
   properties: { id: string; nombre: string; tipo: string; estado: EstadoProyecto | null; fuente: string; fecha: string;
                 url?: string; certeza?: string; titular?: string; detalle?: string; peso?: number;
+                /** el punto del proyecto, cuando lo tiene (los polígonos no) */
+                lat?: number; lon?: number;
                 /** pinta solo este feature (temas de hif/zona/temas, #104) */
                 color?: string };
 }
@@ -279,3 +281,97 @@ export interface ClimaMapa {
   comunas: Record<string, ClimaComuna>;
 }
 
+
+// ---------- «Tu cuadra» (hif/zona/cuadra.py, simular.py y edificios.py) ----------
+
+export interface DatoCuadra {
+  clave: string; etiqueta: string; valor: string; detalle: string; certeza: Certeza; fuente: string; url: string;
+  fecha: string; nota: string;
+}
+
+export interface ProyectoCuadra {
+  id: string; nombre: string; titular: string; estado: EstadoProyecto; fecha: string; url: string; lat: number; lon: number;
+  fuente: string; distancia_m: number;
+}
+
+export interface GeoManzanas {
+  type: "FeatureCollection";
+  features: {
+    type: "Feature";
+    geometry: { type: "MultiPolygon"; coordinates: number[][][][] };
+    /** `sombra` (parte de la manzana, 0 a 1) y `pierden_sol` solo vienen en una simulación. */
+    properties: { id: string; personas: number | null; viviendas: number | null; sombra?: number; pierden_sol?: number };
+  }[];
+}
+
+export interface Cuadra {
+  punto: { lat: number; lon: number }; radio_m: number;
+  comuna: { cut: string; comuna: string; region: string } | null;
+  poblacion: { certeza: Certeza; totales: Record<string, number> | null; motivo: string };
+  datos: DatoCuadra[];
+  proyectos: { total: number; por_estado: Record<string, number>; lista: ProyectoCuadra[]; fecha: string };
+  puntos: { lat: number; lon: number; tipo: string; nombre: string }[];
+  manzanas: GeoManzanas; aviso: string;
+}
+
+export interface EdificiosCuadra {
+  total: number; con_altura: number; altura_piso_m: number;
+  mas_alto: { nombre: string; pisos: number | null; altura_m: number; distancia_m: number } | null;
+  tramos: { hasta: number; texto: string }[];
+  geojson: {
+    features: {
+      geometry: { type: "Polygon"; coordinates: number[][][] };
+      properties: { id: string; nombre: string; pisos: number | null; altura_m: number | null; origen_altura: string; uso: string };
+    }[];
+  };
+  fuente: string; url: string; licencia: string; nota: string;
+}
+
+export interface PasoSombra { hora: string; elevacion: number; azimut: number; largo_m: number; poligono: [number, number][] }
+
+export interface EntradaSimulacion { lat: number; lon: number; radio?: number; pisos: number; viviendas: number; frente_m: number; fondo_m: number }
+
+export interface Simulacion {
+  entrada: { lat: number; lon: number; radio_m: number; pisos: number; altura_m: number; altura_supuesta: boolean;
+             viviendas: number; frente_m: number; fondo_m: number; giro: number };
+  frases: { clave: string; texto: string; certeza: Certeza; como: string; fuente: string; url: string }[];
+  sombra: { certeza: Certeza; fecha: string; desde?: string; hasta?: string; area_m2: number; personas: number | null;
+            planta?: [number, number][]; pasos: PasoSombra[]; supuestos?: string[]; fuente?: string; url?: string;
+            motivo?: string };
+  gente: { hoy: number | null; nuevas: number | null; personas_por_hogar: number | null; radio_m: number };
+  manzanas: GeoManzanas; no_sabemos: string[]; aviso: string;
+}
+
+/** Altura que permite el plan regulador (hif/zona/norma.py): oficial donde el MINVU la publica; si no, zona y decreto. */
+export interface NormaCuadra {
+  certeza: Certeza;
+  zona: { codigo: string; nombre: string; altura_max_m: number | null } | null;
+  decreto: { tipo: string; numero: string; publicado: string; url: string } | null;
+  datos: DatoCuadra[];
+  zonas: {
+    type: "FeatureCollection";
+    features: { geometry: { type: "MultiPolygon"; coordinates: number[][][][] };
+                properties: { zona: string; nombre: string; altura_max_m: number } }[];
+  } | null;
+  aviso: string;
+}
+
+/** Altura estimada desde satélite y año en que aparece cada edificio (hif/zona/alturas.py). Siempre ≈. */
+export interface AlturaEstimada { altura_m: number | null; pisos: number | null; desde: number | null; cambio: "" | "nuevo" | "crecio" }
+export interface AlturasCuadra {
+  disponible: boolean; anio?: number; anios?: [number, number]; total?: number; con_estimacion?: number; nuevos?: number;
+  estimadas: Record<string, AlturaEstimada>; fuente: string; licencia: string; url: string; nota: string;
+}
+
+/** De los datos a la acción en un punto (hif/zona/interpretar.py): señales, pasos con borrador y explicación. */
+export interface SenalCuadra {
+  clave: string; gravedad: "alta" | "media" | "info"; titulo: string; texto: string; certeza: Certeza; fuente: string; url: string;
+}
+export interface InterpretacionCuadra {
+  comuna: string; radio_m: number;
+  interpretacion: { texto: string; con_ia: boolean; motivo: string };
+  senales: SenalCuadra[];
+  plan: { pasos: import("./actuar").Paso[]; aviso: string };
+  /** Cuántos de los pasos salen de una señal; los que siguen son generales (reunión, OIRS). */
+  con_accion: number; aviso: string;
+}

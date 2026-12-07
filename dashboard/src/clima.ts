@@ -10,7 +10,7 @@ import type { ClimaComuna, ClimaMapa, EstiloComuna, FeatureComuna, VariableClima
  * - Temperatura: la escala divergente de las comunas al revés (frío azul, templado gris, calor rojo).
  * - Viento y UV: la rampa naranja del precio de la vivienda (ya validada), de menos a más.
  */
-const AZUL = { claro: ["#84b9f3", "#519ced", "#2370cd", "#1757ac", "#0e3d7e"],
+export const AZUL = { claro: ["#84b9f3", "#519ced", "#2370cd", "#1757ac", "#0e3d7e"],
                oscuro: ["#1757ac", "#2370cd", "#519ced", "#84b9f3", "#cce3fd"] } as const;
 
 export function escalaClima(v: VariableClima, oscuro: boolean): readonly string[] {

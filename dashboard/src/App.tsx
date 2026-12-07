@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useAgente, type Agente } from "./agente";
-import { comparar, mapaConfig, salud as pedirSalud } from "./api";
+import { comparar, interpretarCuadra, mapaConfig, salud as pedirSalud } from "./api";
 import { AclaracionVista } from "./componentes/Acciones";
 import { Actuar, type PedidoAccion } from "./componentes/Actuar";
 import {
@@ -13,6 +13,7 @@ import { ControlClima } from "./componentes/ControlClima";
 import { ControlComunas } from "./componentes/ControlComunas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
+import { Guia } from "./componentes/Guia";
 import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
 import { Mapa } from "./componentes/Mapa";
 import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
@@ -24,12 +25,15 @@ import { TableroVista } from "./componentes/Tablero";
 import {
   armarConjunto, claveConjunto, cuerpoComparar, frasesConjunto, textoAgenteConjunto, unir, type FilaConjunto,
 } from "./conjunto";
+import { textoCuadraAgente } from "./cuadra";
 import { INICIAL, type Estado } from "./estado";
 import {
   CONJUNTO, conReporte, etiquetaLugar, hallazgosDe, MAX_EN_CURSO, mismoLugar, terminada, useInvestigaciones,
   type Investigacion, type Investigaciones,
 } from "./investigaciones";
 import { condensar, frasesNarracion, textoAgente } from "./reporte";
+import type { PedidoCuadra } from "./globo/Cuadra";
+import { leerEnlace } from "./globo/enlace";
 import type { CapaComunas, Consulta, EscenarioId, MapaConfig, Marca, Proyectos, Salud } from "./tipos";
 import { encolar } from "./voces";
 
@@ -78,7 +82,11 @@ export function App() {
   // Capas del globo: cada capa parte como dice `visible`; lo que la persona cambia vale solo para esos proyectos.
   const [ajustesCapas, setAjustesCapas] = useState<{ de?: Proyectos; cambios: Record<string, boolean> }>({ cambios: {} });
   // Paneles del globo: «Capas» o «Comunas» (#128), uno abierto a la vez; y las comunas pintadas, si están activas.
-  const [panelGlobo, setPanelGlobo] = useState<"capas" | "comunas" | "clima" | null>(null);
+  const [panelGlobo, setPanelGlobo] = useState<"capas" | "comunas" | "clima" | "cuadra" | "antes" | null>(null);
+  // Donde el globo pone «Tu cuadra» y «Antes y después» (dashboard/src/globo/Cuadra.tsx y Division.tsx).
+  const [ranura, setRanura] = useState<HTMLElement | null>(null);
+  // AnIA pidió revisar una cuadra: el globo abre «Tu cuadra» en ese punto (y simula el edificio, si lo pidió).
+  const [pedidoCuadra, setPedidoCuadra] = useState<PedidoCuadra>();
   const [capaComunas, setCapaComunas] = useState<CapaComunas | null>(null);
   // «Clima» pinta las mismas comunas: si las dos están activas, se ve la que se tocó al último.
   const [capaClima, setCapaClima] = useState<CapaComunas | null>(null);
@@ -87,7 +95,8 @@ export function App() {
   const alCapaClima = useCallback((c: CapaComunas | null) => { setCapaClima(c); if (c) setUltimaCapa("clima"); }, []);
   const capaPintada = ultimaCapa === "clima" ? capaClima ?? capaComunas : capaComunas ?? capaClima;
   // En la portada: «Ver el mapa» oculta el chat para explorar el globo y tocar las ciudades; «Volver al chat» lo trae.
-  const [verMapa, setVerMapa] = useState(false);
+  // Un enlace que trae la cámara o un punto (#v=…&p=…) abre directo en el mapa.
+  const [verMapa, setVerMapa] = useState(() => { const e = leerEnlace(); return !!(e.vista || e.punto); });
 
   // ?lugar=Buin&pregunta=…&perfil=vivo_aqui&lente=mar abre la consulta ya escrita y la corre (enlaces para la demo).
   const [inicial] = useState<Consulta>(() => {
@@ -232,6 +241,30 @@ export function App() {
       return textoPasoAgente(elegido, carta(elegido, datos, x.s.lugar?.comuna ?? "", hoyIso(), detalles,
                                               sectorDe(x.s.lugar, datos)), !!detalles);
     },
+    onCuadra: async ({ lugar, pisos, viviendas }) => {
+      const lista = inv.actual();
+      const nombrado = lugar ? lista.find((y) => mismoLugar(lugar, y)) : undefined;
+      if (lugar && !nombrado?.s.lugar) {
+        return `No tengo «${lugar}» ubicado en el mapa (${resumenLugares() || "todavía no hay lugares"}). Para revisar esa `
+          + "cuadra, primero usa investigar con ese lugar, o pídele que marque el punto con el botón «Tu cuadra».";
+      }
+      // el punto: el lugar que nombró; si no, el que marcó con «Tu cuadra»; si no, el lugar que se está mirando
+      const marcado = leerEnlace().punto;
+      const mirando = lista.find((y) => y.id === inv.foco)?.s.lugar;
+      const de = nombrado?.s.lugar ?? (marcado ? undefined : mirando);
+      const punto = de ? { lat: de.lat, lon: de.lon, radio: 500 } : marcado;
+      if (!punto) {
+        return "Falta el punto. Pídele que toque «Tu cuadra» en el mapa y marque el lugar que le importa, o que te diga la "
+          + "comuna para investigarla primero.";
+      }
+      const conEdificio = !!pisos && viviendas !== undefined;
+      setPedidoCuadra({ lat: punto.lat, lon: punto.lon, n: Date.now(), leer: true, ...(conEdificio ? { pisos, viviendas } : {}) });
+      const r = await interpretarCuadra({
+        lat: punto.lat, lon: punto.lon, radio: punto.radio,
+        ...(conEdificio ? { simulacion: { pisos: pisos!, viviendas: viviendas!, frente_m: 30, fondo_m: 30 } } : {}),
+      });
+      return textoCuadraAgente(r, de ? `del centro de ${de.nombre || de.comuna}` : "del punto que marcó en el mapa", conEdificio);
+    },
     resumenLugares,
     // AnIA empieza a contar un lugar: el globo va ahí (salvo que la persona esté mirando el reporte conjunto)
     onAvisoEntregado: (a) => {
@@ -347,7 +380,8 @@ export function App() {
                    escenario={escenario} hora={hora} marca={marca} precargas={precargas} onPrecarga={elegirPrecarga}
                    onModo={setModo} onFallo={setSinGlobo} inactivo={enInicio} explorando={enInicio && verMapa}
                    lugares={pines} onLugar={enfocarLugar} encuadre={encuadre}
-                   apagadas={apagadas} comunas={capaPintada} />
+                   apagadas={apagadas} comunas={capaPintada}
+                   ranura={ranura} panel={panelGlobo} onPanel={setPanelGlobo} pedidoCuadra={pedidoCuadra} />
           </Suspense>
         )}
         {sinGlobo && (
@@ -500,17 +534,24 @@ export function App() {
         </>
       )}
 
-      {!enInicio && !enConjunto && config && !sinGlobo && (
-        <div className="controles-globo">
-          <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa}
-                        abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
-          <ControlComunas comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
-                          onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={alCapaComunas} onIr={marcar} />
-          <ControlClima comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "clima"}
-                        onAbrir={(a) => setPanelGlobo(a ? "clima" : null)} onCapa={alCapaClima} onIr={marcar} />
-          <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />
+      {(enInicio ? verMapa : !enConjunto) && config && !sinGlobo && (
+        <div className={enInicio ? "controles-globo controles-portada" : "controles-globo"}>
+          {!enInicio && (
+            <>
+              <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa}
+                            abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
+              <ControlComunas comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
+                              onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={alCapaComunas} onIr={marcar} />
+              <ControlClima comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "clima"}
+                            onAbrir={(a) => setPanelGlobo(a ? "clima" : null)} onCapa={alCapaClima} onIr={marcar} />
+            </>
+          )}
+          {/* «Tu cuadra» y «Antes y después» los dibuja el globo aquí: necesitan su cámara y sus capas */}
+          <div className="ranura-herramientas" ref={setRanura} />
+          {!enInicio && <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />}
         </div>
       )}
+      {(enInicio ? verMapa : !enConjunto) && config && !sinGlobo && <Guia />}
 
       {!enInicio && !enConjunto && hayPluma && s.afectacion && (
         <ControlAfectacion a={s.afectacion} escenario={escenario} onEscenario={setEscenario} hora={hora} onHora={setHora}

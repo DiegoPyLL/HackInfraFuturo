@@ -60,20 +60,27 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [actuar.py](../hif/zona/actuar.py) | «Toma acción»: después del reporte, qué puede hacer la persona, ante quién, por qué canal y en qué plazo. |
 | [aereo.py](../hif/zona/aereo.py) | Aeródromos, helipuertos, rutas aéreas (aerovías) y zonas sin drones de la DGAC cerca de un lugar. |
 | [afectacion.py](../hif/zona/afectacion.py) | Afectación (#45): de dónde sale lo que se respira, hacia dónde lo lleva el viento y qué miden las estaciones. |
+| [alturas.py](../hif/zona/alturas.py) | Altura estimada desde satélite de cada edificio y desde qué año se ve (Google Open Buildings 2.5D, ≈). Necesita el extra `cielo`. |
 | [api.py](../hif/zona/api.py) | API local del agente de zonas, para el dashboard (`dashboard/`, `pnpm dev`). |
+| [capacidad.py](../hif/zona/capacidad.py) | Colegios cercanos con sus cupos y vacantes (MINEDUC, SAE) y personas inscritas en el consultorio del territorio (MINSAL). |
 | [cercanos.py](../hif/zona/cercanos.py) | Archivos nacionales precargados (data/nacional/, scripts/precargar_nacional.py): colegios, salud, Carabineros, emisiones del RETC y datos por comuna (Censo 2024, CEAD, ICVU, norma lumínica). |
 | [clasificar.py](../hif/zona/clasificar.py) | Etapa 1: identificar el tipo de consulta, el perfil y el lugar. Mistral rápido con salida JSON. |
 | [comparar.py](../hif/zona/comparar.py) | El resumen comparativo del reporte conjunto: varios lugares ya investigados, en 3 a 5 frases. |
 | [comunas.py](../hif/zona/comunas.py) | Comunas comparadas (#128): el índice comparativo de las 346 comunas (hif/zona/indice.py, #119) sobre sus límites oficiales, para pintarlas en el globo y ver cuáles están mejor y peor en cada indicador. |
+| [cuadra.py](../hif/zona/cuadra.py) | «Tu cuadra»: lo que hay alrededor de un punto exacto (manzanas del Censo 2024, proyectos, salud, Carabineros y plazas), cada cifra con su fuente. Ver [CUADRA.md](CUADRA.md). |
 | [contrato.py](../hif/zona/contrato.py) | El contrato de respuesta de `POST /api/preguntar` (#33), armado desde la investigación de zona. |
+| [edificios.py](../hif/zona/edificios.py) | Edificios de OpenStreetMap alrededor de un punto, con pisos o altura cuando están anotados, para verlos en 3D. |
+| [geo.py](../hif/zona/geo.py) | Geometría plana mínima en Python puro: metros alrededor de un punto, punto dentro de un polígono, área y envolvente convexa. |
 | [hallazgos.py](../hif/zona/hallazgos.py) | Lo que la persona declara mientras conversa con el agente del globo: hallazgos. |
 | [herramientas.py](../hif/zona/herramientas.py) | Las herramientas del agente (#33). Son las mismas para el motor, la API y otros agentes (por MCP): |
 | [indice.py](../hif/zona/indice.py) | Índice comparativo de comunas, armado con las mismas bases oficiales que usa la búsqueda, y su validación contra el ICVU 2025 (CChC e Instituto de Estudios Urbanos UC), un índice independiente. |
+| [interpretar.py](../hif/zona/interpretar.py) | De los datos de «Tu cuadra» a la acción: señales (reglas), pasos con canal, plazo y borrador, y una explicación en simple (IA con cifras verificadas, o plantilla). |
 | [investigar.py](../hif/zona/investigar.py) | El agente investigador de zonas, en cuatro etapas que se emiten como eventos (para mostrarlas en vivo): |
 | [lentes.py](../hif/zona/lentes.py) | Las tres lentes de «Lo que viene» (#33): ciudad, industria y minería, mar y acuicultura. |
 | [llm.py](../hif/zona/llm.py) | Las dos llamadas a Mistral del agente de zonas: JSON (clasificar, explicar) y búsqueda web (Conversations API). |
 | [metricas.py](../hif/zona/metricas.py) | Métricas de todo lo que «Lo que viene» tiene listo (ruta `/api/metricas`, página `/metricas`). |
 | [mineria.py](../hif/zona/mineria.py) | Minería cerca de un lugar, de Sernageomin: instalaciones mineras, pasivos ambientales mineros y proyectos de exploración (SIGEX). |
+| [norma.py](../hif/zona/norma.py) | La altura que permite el plan regulador en un punto, donde el MINVU la publica; si no, la zona y el decreto del plan. |
 | [paginas.py](../hif/zona/paginas.py) | Firecrawl en la recolección de datos: leer las páginas que no tienen API. |
 | [peritaje.py](../hif/zona/peritaje.py) | Peritaje ciudadano: lo que revisa un perito, además de la norma y los proyectos, con fuentes oficiales. |
 | [plan.py](../hif/zona/plan.py) | Qué hace el agente según el tipo de consulta: qué buscar en la web además del radar y qué mostrar primero. |
@@ -82,6 +89,8 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [referencia.py](../hif/zona/referencia.py) | Lugares relativos: «Quilicura cerca del aeropuerto», «frente a la plaza de Buin». |
 | [referencias.py](../hif/zona/referencias.py) | Puntos de referencia y distancias en el lugar que dice la persona. |
 | [salud_datos.py](../hif/zona/salud_datos.py) | Salud de los datos: qué sabemos de cada comuna, qué falta traer y qué no está en línea (ruta `/api/salud-datos`, página `/salud-datos`). |
+| [simular.py](../hif/zona/simular.py) | Simular un edificio en un punto: sombra el 21 de junio, gente que llega, traslados y plazas, con las cuentas a la vista (≈). |
+| [sol.py](../hif/zona/sol.py) | Posición del sol (fórmulas de la NOAA) y la sombra de un edificio sobre suelo plano. |
 | [territorio.py](../hif/zona/territorio.py) | Qué fuentes aplican a cada lugar, leídas del registro de fuentes (`fuentes.csv`) y del registro de planes reguladores conocidos (`planes.csv`). Sumar un territorio o una fuente es agregar una fila: no hay que programar. |
 | [tipos.py](../hif/zona/tipos.py) | Tipos del agente investigador de zonas. |
 | [validar.py](../hif/zona/validar.py) | Validación de los textos de la búsqueda contra la base real de donde salen. |
@@ -187,6 +196,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [componentes/ControlComunas.tsx](../dashboard/src/componentes/ControlComunas.tsx) | Botón «Comunas»: compara las comunas por el índice nacional y las pinta en el globo. |
 | [componentes/Conversacion.tsx](../dashboard/src/componentes/Conversacion.tsx) | La conversación con AnIA en pantalla (mensajes, micrófono, lugares que menciona). |
 | [componentes/FichaVista.tsx](../dashboard/src/componentes/FichaVista.tsx) | Muestra la ficha de la zona: datos con su fuente y su nivel de certeza. |
+| [componentes/Guia.tsx](../dashboard/src/componentes/Guia.tsx) | Guía de tres pasos, la primera vez que la persona llega al mapa. |
 | [componentes/Inicio.tsx](../dashboard/src/componentes/Inicio.tsx) | Portada: perfiles (busco vivir, construyo, municipio), sugerencias de preguntas y buscador. |
 | [componentes/Mapa.tsx](../dashboard/src/componentes/Mapa.tsx) | Mapa 2D del lugar con los proyectos y la marca seleccionada. |
 | [componentes/Proyectos.tsx](../dashboard/src/componentes/Proyectos.tsx) | Lista de proyectos que vienen y «lo prometido vs. el historial» de fiscalización. |
@@ -199,10 +209,14 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [comunas.ts](../dashboard/src/comunas.ts) | Escala divergente de las comunas (#128): percentil nacional en 5 clases, de peor (rojo) a mejor (azul), con gris al medio («cerca de la mediana»). Azul: rampa secuencial documentada de la skill dataviz (pasos 250 y 550).… |
 | [conjunto.ts](../dashboard/src/conjunto.ts) | Reporte conjunto: compara varios lugares ya investigados en una tabla de métricas. |
 | [estado.ts](../dashboard/src/estado.ts) | Estado de la consulta (fase, etapa, fuentes) y su reductor. |
+| [cuadra.ts](../dashboard/src/cuadra.ts) | Lo que AnIA recibe cuando revisa «Tu cuadra»: señales, pasos y las reglas para contarlo. |
+| [globo/Cuadra.tsx](../dashboard/src/globo/Cuadra.tsx) | «Tu cuadra» en el globo: elegir un punto, sus datos, los edificios en 3D pintados por pisos y la simulación de un edificio con su sombra. |
+| [globo/Division.tsx](../dashboard/src/globo/Division.tsx) | «Antes y después»: el mapa partido por una línea que se arrastra, con el mosaico Sentinel-2 de un año a cada lado. |
 | [globo/Globo.tsx](../dashboard/src/globo/Globo.tsx) | El globo 3D (Cesium): capas, lentes precargadas, pluma de afectación y encuadres. |
 | [globo/Navegacion.tsx](../dashboard/src/globo/Navegacion.tsx) | Controles de navegación del globo (acercar, girar, volver). |
 | [globo/camara.ts](../dashboard/src/globo/camara.ts) | Más cerca de esto la cámara se mete en el suelo; más lejos, Chile ya cabe entero (#132). */ |
 | [globo/colores.ts](../dashboard/src/globo/colores.ts) | Colores de estado (bueno · aviso · serio), siempre con su etiqueta de % de la norma. Sin Cesium: van al bundle inicial. */ |
+| [globo/enlace.ts](../dashboard/src/globo/enlace.ts) | El enlace recuerda la cámara del globo y el punto de «Tu cuadra» (`#v=…&p=…`). |
 | [globo/etiquetas.ts](../dashboard/src/globo/etiquetas.ts) | Etiquetas que no se pisan: si dos chocan en pantalla, se ve la de más prioridad (y, a igual prioridad, la más cercana a la cámara). Las demás se esconden hasta que haya espacio; su dato sigue en la ficha al tocarlas. En … |
 | [globo/pluma.ts](../dashboard/src/globo/pluma.ts) | Pluma de partículas (modelo lagrangiano simple, ≈ ilustrativo). Sin Cesium: posiciones en metros en el marco local de cada fuente (x este, y norte, z altura sobre el suelo de la fuente). Cada partícula sale de una chimen… |
 | [investigaciones.ts](../dashboard/src/investigaciones.ts) | Varias investigaciones en paralelo (hasta 3) y el reporte conjunto. |
@@ -236,6 +250,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [precargar_capitales.py](../scripts/precargar_capitales.py) | Precarga las capitales regionales y el Gran Santiago como lentes, de la más poblada a la menos. |
 | [precargar_cobertura.py](../scripts/precargar_cobertura.py) | Precarga la cobertura móvil 4G y 5G que declaran las operadoras ante SUBTEL, recortada a la comuna de cada lente (#111). |
 | [precargar_comisarias.py](../scripts/precargar_comisarias.py) | Cuarteles de Carabineros y de la PDI de cada lente, para la capa «comisarias» del globo (#109). |
+| [precargar_sae.py](../scripts/precargar_sae.py) | Cupos y vacantes de cada colegio, del Sistema de Admisión Escolar del MINEDUC, a `data/comunas/sae.csv`. |
 | [precargar_comunas.py](../scripts/precargar_comunas.py) | Comunas comparadas en el globo (#128): el índice comparativo de las 346 comunas y sus límites oficiales, en data/comunas/ (versionado: la demo no sale a la red). |
 | [precargar_conectividad.py](../scripts/precargar_conectividad.py) | Precarga la internet fija en el hogar (SUBTEL, #99) en una o más lentes. |
 | [precargar_grupos.py](../scripts/precargar_grupos.py) | Une las capas de polígonos de las comunas de una ciudad en un solo archivo por capa (data/grupos/<grupo>/). |

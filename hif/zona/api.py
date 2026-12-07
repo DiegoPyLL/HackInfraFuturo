@@ -20,6 +20,18 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET /api/clima                      → pronóstico de 7 días por comuna (Open-Meteo, caché 3 h), filtro «Clima»
     GET /api/indice/metodo?comuna=Calbuco → cómo se calcula el índice, su validación con el ICVU y el ejemplo (/indice)
 
+«Tu cuadra» (hif/zona/cuadra.py): un punto exacto del mapa en vez de toda la comuna, con datos abiertos y sin gasto:
+
+    GET  /api/cuadra?lat=-33.452&lon=-70.683&radio=500   → población del Censo 2024 por manzana, proyectos y servicios
+    GET  /api/cuadra/edificios?lat=…&lon=…&radio=300     → edificios de OpenStreetMap con sus pisos, para verlos en 3D
+    GET  /api/cuadra/alturas?lat=…&lon=…&radio=300       → altura estimada desde satélite y año en que aparece cada uno
+    GET  /api/cuadra/norma?lat=…&lon=…&radio=300         → altura que permite el plan regulador, donde el MINVU la publica
+    POST /api/cuadra/simular  {lat, lon, pisos, viviendas, frente_m?, fondo_m?, altura_m?, radio?}
+                                                         → sombra el 21 de junio, gente que llega, traslados y plazas
+    POST /api/cuadra/interpretar  {lat, lon, radio?, simulacion?, permiso?}
+                                                         → qué significa lo encontrado y qué pasos dar (denuncia,
+                                                           observación, solicitud), con su canal, plazo y borrador
+
 El agente de ElevenLabs (hif/zona/voz.py) conversa desde el navegador; estas rutas le dan lo que necesita:
 
     GET  /api/voz/sesion   → {signed_url}  (503 si falta ELEVENLABS_API_KEY o ELEVENLABS_AGENT_ID)
@@ -68,8 +80,9 @@ from starlette.responses import JSONResponse as _JSONResponse
 from starlette.routing import Route
 
 from hif import config
-from hif.zona import (actuar, afectacion, api_v1, clima, comparar, comunas, contrato, hallazgos, herramientas,
-                      investigar, lentes, llm, metodo, metricas, openapi, paginas, plan, publico, salud_datos, voz)
+from hif.zona import (actuar, afectacion, alturas, api_v1, clima, comparar, comunas, contrato, cuadra, edificios,
+                      hallazgos, herramientas, interpretar, investigar, lentes, llm, metodo, metricas, norma, openapi,
+                      paginas, plan, publico, salud_datos, simular, voz)
 
 log = logging.getLogger("hif.zona.api")
 
@@ -196,6 +209,103 @@ async def comunas_ruta(request: Request) -> JSONResponse:
 
 async def clima_ruta(request: Request) -> JSONResponse:
     return JSONResponse(await run_in_threadpool(clima.mapa))
+
+
+# ---------- «Tu cuadra»: un punto exacto del mapa ----------
+
+VECES_CUADRA = 4  # datos abiertos y con caché: cuatro veces el tope de las preguntas, en una cuenta aparte
+
+
+async def cuadra_ruta(request: Request) -> JSONResponse:
+    """Lo que hay alrededor de un punto: manzanas del Censo 2024, proyectos, salud, Carabineros y plazas."""
+    if publico.limitado(request, "cuadra", VECES_CUADRA):
+        return _demasiadas()
+    q = request.query_params
+    try:
+        lat, lon, radio = cuadra.validar(q.get("lat"), q.get("lon"), q.get("radio"))
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse(await run_in_threadpool(cuadra.resumen, lat, lon, radio))
+
+
+async def cuadra_edificios(request: Request) -> JSONResponse:
+    """Edificios de OpenStreetMap alrededor de un punto, con pisos o altura cuando están anotados."""
+    if publico.limitado(request, "cuadra", VECES_CUADRA):
+        return _demasiadas()
+    q = request.query_params
+    try:
+        lat, lon, radio = cuadra.validar(q.get("lat"), q.get("lon"), q.get("radio") or 300)
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    try:
+        return JSONResponse(await run_in_threadpool(edificios.edificios, lat, lon, radio))
+    except edificios.SinServicio:
+        log.warning("Overpass no respondió para %s,%s", lat, lon)
+        return JSONResponse({"error": "OpenStreetMap no respondió ahora. Prueba de nuevo en un momento."}, status_code=502)
+
+
+async def cuadra_alturas(request: Request) -> JSONResponse:
+    """Altura estimada desde satélite (Google Open Buildings 2.5D) y año en que aparece cada edificio. Es ≈."""
+    if publico.limitado(request, "cuadra", VECES_CUADRA):
+        return _demasiadas()
+    q = request.query_params
+    try:
+        lat, lon, radio = cuadra.validar(q.get("lat"), q.get("lon"), q.get("radio") or 300)
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    try:
+        return JSONResponse(await run_in_threadpool(alturas.estimar, lat, lon, radio))
+    except cuadra.SinServicio:
+        log.warning("No se pudieron estimar alturas para %s,%s", lat, lon)
+        return JSONResponse({"error": "No pudimos leer las alturas estimadas ahora. Prueba de nuevo en un momento."},
+                            status_code=502)
+
+
+async def cuadra_norma(request: Request) -> JSONResponse:
+    """La zona del plan regulador en el punto y su altura máxima, donde el MINVU la publica."""
+    if publico.limitado(request, "cuadra", VECES_CUADRA):
+        return _demasiadas()
+    q = request.query_params
+    try:
+        lat, lon, radio = cuadra.validar(q.get("lat"), q.get("lon"), q.get("radio") or 300)
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    try:
+        return JSONResponse(await run_in_threadpool(norma.norma, lat, lon, min(radio, edificios.RADIO_MAXIMO)))
+    except cuadra.SinServicio:
+        log.warning("GeoIDE no respondió para %s,%s", lat, lon)
+        return JSONResponse({"error": "GeoIDE (MINVU) no respondió ahora. Prueba de nuevo en un momento."}, status_code=502)
+
+
+async def cuadra_simular(request: Request) -> JSONResponse:
+    """Simula un edificio en un punto: sombra, gente que llega, traslados y plazas. No es un dato del proyecto."""
+    if publico.limitado(request, "cuadra", VECES_CUADRA):
+        return _demasiadas()
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    try:
+        entrada = simular.normalizar(cuerpo)
+    except simular.EntradaInvalida as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse(await run_in_threadpool(simular.simular, entrada))
+
+
+async def cuadra_interpretar(request: Request) -> JSONResponse:
+    """Qué significa lo recolectado en el punto y qué puede hacer la persona: señales, pasos con borrador y una
+    explicación en simple (con IA si hay; si no, armada con las señales). Nunca se envía nada por ella."""
+    if publico.limitado(request, "cuadra", VECES_CUADRA):
+        return _demasiadas()
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    try:
+        entrada = interpretar.normalizar(cuerpo)
+    except interpretar.EntradaInvalida as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse(await run_in_threadpool(interpretar.interpretar, entrada))
 
 
 async def metodo_ruta(request: Request) -> JSONResponse:
@@ -429,6 +539,12 @@ app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url=
     Route("/api/mapa/config", mapa_config),
     Route("/api/comunas", comunas_ruta),
     Route("/api/clima", clima_ruta),
+    Route("/api/cuadra", cuadra_ruta),
+    Route("/api/cuadra/edificios", cuadra_edificios),
+    Route("/api/cuadra/alturas", cuadra_alturas),
+    Route("/api/cuadra/norma", cuadra_norma),
+    Route("/api/cuadra/simular", cuadra_simular, methods=["POST"]),
+    Route("/api/cuadra/interpretar", cuadra_interpretar, methods=["POST"]),
     Route("/api/metricas", metricas_ruta),
     Route("/api/indice/metodo", metodo_ruta),
     Route("/api/salud-datos", salud_datos_ruta),

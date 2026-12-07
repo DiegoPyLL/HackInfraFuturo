@@ -5,6 +5,7 @@
                                                           · investigar       → POST /api/investigar (las 4 etapas)
                                                           · reporte_conjunto → POST /api/comparar (hif/zona/comparar.py)
                                                           · mostrar_lugar    → el globo y el panel
+                                                          · revisar_cuadra   → POST /api/cuadra/interpretar («Tu cuadra»)
 
 - Las herramientas responden al tiro: lo largo (una investigación, el resumen comparativo) sigue en el navegador y,
   al terminar, la pantalla se lo cuenta al agente con un mensaje que empieza con «[Aviso de la app» (`AVISO`). Así
@@ -156,6 +157,26 @@ def _herramientas() -> list[dict[str, Any]]:
                                  "description": ("Lo que la persona contó para la carta, en sus palabras: qué pasa, dónde "
                                                  "y desde cuándo. Sin nombre, RUT, correo ni teléfono: esos los escribe "
                                                  "ella en la pantalla.")},
+                },
+            }),
+        _herramienta(
+            "revisar_cuadra",
+            ("Lee lo que hay alrededor de UN punto exacto (no de toda la comuna) y dice qué significa y qué puede "
+             "hacer la persona: cuánta gente vive ahí, proyectos en evaluación o con sanción cerca, la altura que "
+             "permite el plan regulador donde está publicada, plazas, consultorio y colegios; y los pasos para "
+             "actuar (denuncia, observación ciudadana o pregunta formal) con ante quién y en qué plazo. Abre «Tu "
+             "cuadra» en el mapa. Úsala cuando la persona pregunte por su cuadra, su esquina o un punto que marcó, o "
+             "qué pasaría si ahí se construye un edificio. Sin `lugar`, usa el punto que la persona marcó en el mapa "
+             "o el lugar que se está mirando. Con `pisos` y `viviendas`, simula ese edificio: es una simulación, no "
+             "un dato de un proyecto. Nunca envía nada: la persona revisa el borrador y lo envía ella."),
+            {
+                "type": "object", "required": [],
+                "properties": {
+                    "lugar": {"type": "string",
+                              "description": "Un lugar ya investigado en esta conversación. Vacío: el punto marcado en el "
+                                             "mapa o el lugar que se está mirando."},
+                    "pisos": {"type": "integer", "description": "Pisos del edificio que la persona quiere simular."},
+                    "viviendas": {"type": "integer", "description": "Viviendas de ese edificio."},
                 },
             }),
     ]

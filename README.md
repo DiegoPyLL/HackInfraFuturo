@@ -36,8 +36,9 @@ Datos precargados el 5-dic-2026 en [data/lentes/](data/lentes/). Cada cifra llev
 3. **Proyectos:** lo que viene en la zona, con su estado: aprobado, en trámite, sancionado o fiscalizado.
 4. **Promesa vs. historial:** lo que comprometió cada proyecto en su resolución ambiental (RCA, en el SEIA) frente a lo que la SMA le fiscalizó y sancionó.
 5. **Calle:** reportes y mensajes anónimos de vecinos, siempre marcados como no verificados. La capa **Cielo** (imágenes satelitales de antes y después) está en desarrollo.
-6. **Respuesta en simple:** texto, globo con capas, ficha, citas verificadas y **lo que no sabemos**.
-7. **Acción:** «¿A quién le pregunto?» redacta una observación en el SEIA, una denuncia a la SMA o una solicitud de transparencia. Es solo un borrador: la persona lo revisa y lo envía ella.
+6. **Tu cuadra:** la persona toca un punto del mapa y ve cuánta gente vive alrededor (manzanas del Censo 2024), qué proyectos hay, cuántas personas tiene inscritas su consultorio, cuántas vacantes ofrecen los colegios cercanos y la altura que permite el plan regulador donde el MINVU la publica. Ve los edificios en 3D, pintados por pisos, por el año en que aparecen o contra lo permitido, y puede simular un edificio: la sombra el día con menos sol y la gente que llegaría. Lo simulado y lo estimado van marcados ≈ y dicen cómo se calcularon. **Antes y después** parte el mapa en dos años de imágenes de satélite. Ver [docs/CUADRA.md](docs/CUADRA.md).
+7. **Respuesta en simple:** texto, globo con capas, ficha, citas verificadas y **lo que no sabemos**.
+8. **Acción:** «¿A quién le pregunto?» redacta una observación en el SEIA, una denuncia a la SMA o una solicitud de transparencia. Es solo un borrador: la persona lo revisa y lo envía ella.
 
 ## Fuentes y nivel de certeza
 
