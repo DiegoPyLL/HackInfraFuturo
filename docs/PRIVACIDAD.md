@@ -50,6 +50,10 @@ El modo demostración (`--demo`) no envía la pregunta a ningún modelo de IA y 
 
 Los proyectos, fiscalizaciones y sanciones vienen de fuentes públicas oficiales (SEIA, SMA, DGA, SUBPESCA, INE) y llevan su fuente y fecha. Un reporte de vecino es lo que alguien cuenta, no un hecho comprobado, y la app lo muestra así. La imagen satelital es una inferencia indicativa.
 
+## Páginas guardadas de la web
+
+Las páginas públicas que la app lee con Firecrawl (fichas del SNIFA, expedientes del SEIA, sitios municipales) quedan guardadas en un archivo local (`data/almacen.sqlite`, [hif/almacen.py](../hif/almacen.py)) para poder buscarlas y ver qué cambió. Al guardar se quitan RUT, correos y teléfonos. Esas páginas pueden nombrar a personas naturales (un titular, un denunciante), y un nombre no se puede quitar de forma confiable; por eso el archivo no se publica en el repositorio ni en el sitio, la búsqueda no está disponible en el sitio público y se usa para buscar por tema, lugar o proyecto, nunca para ubicar a una persona.
+
 ## Límites
 
 - **Nombres:** la app oculta un nombre solo cuando viene después de un tratamiento («don», «sra.», «dr.») o de un rol («el capataz», «la vecina»). Un nombre suelto («Juan Pérez nos gritó») o escrito en minúsculas pasa. Por eso el formulario pide no decir nombres.

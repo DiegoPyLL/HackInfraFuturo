@@ -41,6 +41,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | `data/salud/` | Salud de los datos: estado de cada dato en cada comuna (`estado.json`) y una línea por medición (`historial.jsonl`) | `scripts/medir_salud_datos.py` (sin red; correrlo después de cada precarga) |
 | `data/grupos/` | Polígonos unidos del Gran Santiago | `scripts/precargar_grupos.py` |
 | `data/nacional/` | Colegios, salud, Carabineros, etc. (no se versiona) | `scripts/precargar_nacional.py` |
+| `data/almacen.sqlite` | Las páginas leídas de la web, con versiones y búsqueda (no se versiona) | Se llena solo al leer con Firecrawl; `scripts/importar_almacen.py` carga las fichas del SNIFA ya bajadas |
 | `prompts/` | Instrucciones del modelo, en Markdown | Se editan a mano: cambiar el comportamiento es editar texto, no código |
 
 ## Cómo agregar algo
@@ -162,6 +163,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [calle.py](../hif/calle.py) | Capa Calle de «Lo que viene» (issue #38): reportes de vecinos por voz, en el mapa, junto al proyecto más cercano. |
 | [config.py](../hif/config.py) | Almacén central de llaves API. |
 | [fuentes.py](../hif/fuentes.py) | Registro de las fuentes que el agente leyó en una consulta (#7). |
+| [almacen.py](../hif/almacen.py) | El almacén: cada página que leemos de la web queda guardada, con sus versiones, y se puede buscar. |
 | [http.py](../hif/http.py) | Cliente HTTP compartido y errores comunes de los servicios externos. |
 | [mcp.py](../hif/mcp.py) | Los sponsors por MCP: un cliente local que habla con el servidor MCP de cada uno. |
 | [privacidad.py](../hif/privacidad.py) | Oculta datos personales (RUT, correos, teléfonos y nombres de personas) antes de guardar un texto. |

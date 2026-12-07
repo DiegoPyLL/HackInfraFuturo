@@ -10,7 +10,7 @@ from typing import Any
 
 import httpx
 
-from hif import config
+from hif import almacen, config
 from hif.http import client, json_or_raise
 from hif.services.base import CheckResult
 
@@ -24,13 +24,17 @@ def _http() -> httpx.Client:
 def scrape(url: str, formats: tuple[str, ...] = ("markdown",), **options: Any) -> dict[str, Any]:
     """Una página a markdown (u otros formatos: html, links, summary, json…)."""
     with _http() as h:
-        return json_or_raise("firecrawl", h.post("/scrape", json={"url": url, "formats": list(formats), **options}))["data"]
+        datos = json_or_raise("firecrawl", h.post("/scrape", json={"url": url, "formats": list(formats), **options}))["data"]
+    almacen.capturar(datos, url)  # toda página leída queda guardada, con sus versiones (hif/almacen.py)
+    return datos
 
 
 def search(query: str, limit: int = 5, **options: Any) -> dict[str, Any]:
     """Búsqueda web. Con `scrapeOptions={"formats": ["markdown"]}` también trae el contenido."""
     with _http() as h:
-        return json_or_raise("firecrawl", h.post("/search", json={"query": query, "limit": limit, **options}))["data"]
+        datos = json_or_raise("firecrawl", h.post("/search", json={"query": query, "limit": limit, **options}))["data"]
+    almacen.capturar(datos.get("web") if isinstance(datos, dict) else datos)  # los resultados que traen contenido
+    return datos
 
 
 def credit_usage() -> dict[str, Any]:

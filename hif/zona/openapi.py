@@ -35,6 +35,9 @@ TAGS = [
                                                "cada respuesta: datos, fuentes, certeza, cobertura y lo que no sabemos."},
     {"name": "Proyectos (v1)", "description": "Un proyecto del SEIA o una unidad de la SMA, su fiscalización y su "
                                               "imagen satelital."},
+    {"name": "Almacén (v1)", "description": "Las páginas que leímos de la web, guardadas con sus versiones: buscar "
+                                            "por palabras, ver qué cambió y leer el texto literal. No está en el "
+                                            "sitio público."},
     {"name": "Agente", "description": "La investigación completa de un lugar: pregunta en lenguaje natural ▶ "
                                       "reporte con fuentes, certezas, mapa y acciones. Usa IA."},
     {"name": "Herramientas", "description": "Las piezas que usa el agente, sueltas y sin IA: proyectos, indicadores, "

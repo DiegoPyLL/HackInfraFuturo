@@ -14,12 +14,13 @@ El gasto está acotado: una búsqueda por recolector, hasta 3 fichas del SEIA po
 
 from __future__ import annotations
 
+import functools
 import os
 import re
 from typing import Any
 from urllib.parse import urlparse
 
-from hif import config
+from hif import almacen, config
 from hif.http import ServiceError
 from hif.services import firecrawl
 from hif.zona import lentes, publico, territorio
@@ -147,6 +148,16 @@ def _municipal(url: str, comuna: str) -> int:
                  or d.endswith("gob.cl")) else 1
 
 
+def _con_comuna(funcion):
+    """Lo que se lea adentro queda en el almacén (hif/almacen.py) con la comuna del lugar."""
+    @functools.wraps(funcion)
+    def envuelta(lugar: Lugar, *args: Any, **kwargs: Any):
+        with almacen.contexto(comuna=lugar.comuna or ""):
+            return funcion(lugar, *args, **kwargs)
+    return envuelta
+
+
+@_con_comuna
 def plan_web(lugar: Lugar) -> list[Dato]:
     plan = territorio.plan_conocido(lugar.comuna)
     if plan and plan.url and not plan.url.lower().endswith(".pdf"):
@@ -182,6 +193,7 @@ def _id_expediente(url: str) -> str:
     return m.group(1) if m else ""
 
 
+@_con_comuna
 def seia_web(lugar: Lugar) -> list[Dato]:
     """Fichas del SEIA de la comuna (solo donde no hay precarga: ahí ya está el SEIA completo)."""
     if lentes.precarga_para(lugar.comuna):

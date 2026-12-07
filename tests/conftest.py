@@ -15,3 +15,9 @@ def solo_precargas_base(monkeypatch):
     base = {s: p for s, p in todas.items() if s in PRECARGAS_BASE}
     monkeypatch.setattr(lentes, "precargas", lambda: base)
     return base
+
+
+@pytest.fixture(autouse=True)
+def almacen_de_prueba(tmp_path, monkeypatch):
+    """Cada prueba escribe en su propio almacén (hif/almacen.py), nunca en data/almacen.sqlite."""
+    monkeypatch.setenv("ALMACEN_DB", str(tmp_path / "almacen.sqlite"))

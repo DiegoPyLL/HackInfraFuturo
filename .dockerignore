@@ -8,6 +8,8 @@
 !data
 # 400+ MB de descargas para las precargas: la API no los lee
 data/cache
+# Las páginas guardadas de la web pueden nombrar personas: no van al sitio (hif/almacen.py)
+data/almacen.sqlite*
 **/__pycache__
 **/*.pyc
 .env*

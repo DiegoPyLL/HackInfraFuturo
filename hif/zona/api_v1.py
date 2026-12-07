@@ -60,18 +60,24 @@ def _limpiar(texto: str) -> str:
 
 
 TextoLibre = Annotated[str, AfterValidator(_limpiar)]
-VISIBLE = r"[^\s\x00-\x1f\x7f]"  # al menos un carácter visible: lo que el esquema puede exigir antes de limpiar
-NombreComuna = Annotated[str, Field(min_length=1, max_length=60, pattern=r"^[\w.'’-][\w .'’-]*$",
+# Los patrones usan clases explícitas y no \w, \d ni \s: esas significan cosas distintas en Python y en JSON Schema
+# (la especificación), y Schemathesis encuentra la diferencia.
+LETRAS = "A-Za-zÀ-ÿ0-9_"  # letras con tildes y ñ, números y guion bajo
+PATRON_COMUNA = rf"^[{LETRAS}.'’-][{LETRAS} .'’-]*$"       # empieza con algo visible
+PATRON_COMUNA_RUTA = rf"^[{LETRAS} .'’-]+$"
+PATRON_FILTRO = rf"^[{LETRAS}.,'’()/-][{LETRAS} .,'’()/-]*$"
+VISIBLE = r"[A-Za-zÀ-ÿ0-9]"  # al menos una letra o un número: lo que el esquema puede exigir antes de limpiar
+NombreComuna = Annotated[str, Field(min_length=1, max_length=60, pattern=PATRON_COMUNA,
                                     description="Nombre con o sin tildes (`ñuñoa`, `Ñuñoa`, `nunoa`), slug o CUT.",
                                     examples=["ñuñoa"])]
-IdProyecto = Annotated[str, Path(pattern=r"^((seia|sma):)?\d{1,12}$", max_length=17,
+IdProyecto = Annotated[str, Path(pattern=r"^((seia|sma):)?[0-9]{1,12}$", max_length=17,
                                  description="`seia:<id>` (proyecto del SEIA), `sma:<id>` (unidad fiscalizable) o "
                                              "solo el número (SEIA).", examples=["seia:308"])]
 Lente = Literal["ciudad", "industria", "mar"]
 Perfil = Literal["vecino", "municipio", "profesional", "busco_vivir", "vivo_aqui", "trabajo_aqui", "construyo"]
 TipoHallazgo = Literal[tuple(hallazgos.TIPOS)]  # type: ignore[valid-type]
 
-ComunaPath = Annotated[str, Path(min_length=1, max_length=60, pattern=r"^[\w .'’-]+$",
+ComunaPath = Annotated[str, Path(min_length=1, max_length=60, pattern=PATRON_COMUNA_RUTA,
                                  description="Nombre con o sin tildes (`ñuñoa`, `Ñuñoa`, `nunoa`), slug o código CUT "
                                              "(`13120`).", examples=["ñuñoa"])]
 RecursoPath = Annotated[str, Path(min_length=1, max_length=40, pattern=r"^[a-z-]+$",
@@ -101,13 +107,14 @@ class _ConsultaBase(Entrada):
 
 ConsultaRecurso = create_model(  # los filtros exactos de todos los recursos; cada respuesta dice cuáles aplican
     "ConsultaRecurso", __base__=_ConsultaBase,
-    **{f: (str | None, Field(None, min_length=1, max_length=80, pattern=r"^[\w.,'’()/-][\w .,'’()/-]*$",
+    **{f: (str | None, Field(None, min_length=1, max_length=80, pattern=PATRON_FILTRO,
                              description="Filtro exacto, sin importar tildes ni mayúsculas. Solo en los recursos que "
                                          "lo listan en `filtros_posibles`.")) for f in FILTROS})
 
 
 class PreguntarIn(Entrada):
-    pregunta: TextoLibre = Field(min_length=1, max_length=500, pattern=VISIBLE, examples=["¿Qué edificios vienen cerca del estadio?"])
+    pregunta: TextoLibre = Field(min_length=1, max_length=500, pattern=VISIBLE,
+                                 examples=["¿Qué edificios vienen cerca del estadio?"])
     lugar: TextoLibre | None = Field(None, max_length=200, description="Dirección o referencia dentro de la comuna.")
     perfil: Perfil | None = None
     lente: Lente | None = None
@@ -515,6 +522,180 @@ async def satelite(request: Request, id: IdProyecto) -> dict[str, Any]:
     if base is None:
         raise NoEncontrado(f"No encontré «{id}» en lo precargado. Usa seia:<id> o sma:<id>.")
     return publico.anonimizar(await run_in_threadpool(herramientas.imagen_satelital, base["proyecto"]["id"], ""))
+
+
+# ---------- almacén: lo recolectado de la web (hif/almacen.py) ----------
+
+TAG_ALMACEN = "Almacén (v1)"
+FECHA = r"^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+FuenteAlmacen = Annotated[str | None, Query(max_length=60, pattern=rf"^[{LETRAS}.:-]+$",
+                                            description="`snifa`, `seia`, `bcn`, `municipio`, `gob`, `web`… (un "
+                                                        "prefijo como `municipio` incluye todos sus sitios).")]
+ComunaAlmacen = Annotated[str | None, Query(max_length=60, pattern=PATRON_COMUNA,
+                                            description="Comuna, con o sin tildes.")]
+EntidadAlmacen = Annotated[str | None, Query(max_length=20, pattern=r"^(seia|sma|snifa):[0-9]{1,12}$",
+                                             description="`seia:<id>`, `sma:<id>` o `snifa:<id>`.")]
+UrlAlmacen = Annotated[str, Query(min_length=10, max_length=2000, pattern=r"^https?://[!#-;=?-~À-ÿ]+$",
+                                  description="La URL de la página, tal como aparece en una búsqueda.")]
+FechaAlmacen = Annotated[str | None, Query(pattern=FECHA, description="Solo los cambios vistos desde esta fecha "
+                                                                    "(AAAA-MM-DD).", examples=["2026-12-01"])]
+NO_PUBLICO = {403: {"model": ErrorV1, "description": "No disponible en el sitio público"}}
+
+
+class PaginaRef(BaseModel):
+    url: str
+    fuente: str
+    comuna: str = ""
+    entidad: str = ""
+    titulo: str = ""
+    leido: str = Field(description="Última vez que se leyó.")
+    cambio: str = Field(description="Cuándo se vio por última vez un texto distinto.")
+    versiones: int
+    extracto: str = Field("", description="Texto literal de la página; «…» marca las palabras buscadas.")
+
+
+class BusquedaAlmacen(BaseModel):
+    consulta: str
+    total: int
+    desde: int = 0
+    palabras: Literal["todas", "alguna"] = Field("todas", description="`alguna`: ninguna página tenía todas las "
+                                                                       "palabras, así que se muestran las que tienen alguna.")
+    resultados: list[PaginaRef]
+
+
+class CambioRef(BaseModel):
+    url: str
+    fuente: str
+    comuna: str = ""
+    entidad: str = ""
+    titulo: str = ""
+    primera: str
+    cambio: str
+    versiones: int
+
+
+class CambiosAlmacen(BaseModel):
+    desde: str
+    total: int
+    cambios: list[CambioRef]
+
+
+class VersionRef(BaseModel):
+    hash: str
+    leido: str
+
+
+class PaginaAlmacen(BaseModel):
+    url: str
+    fuente: str
+    comuna: str = ""
+    entidad: str = ""
+    titulo: str = ""
+    hash: str
+    primera: str
+    ultima: str
+    cambio: str
+    lecturas: int
+    versiones: int
+    historial: list[VersionRef]
+    texto: str = Field("", description="El texto vigente, literal: se puede citar con su URL y su fecha.")
+    texto_cortado: bool = False
+
+
+class DiferenciaAlmacen(BaseModel):
+    url: str
+    versiones: int
+    de: VersionRef | None = None
+    a: VersionRef | None = None
+    quitadas: int = 0
+    agregadas: int = 0
+    cambios: list[str] = Field(description="Líneas quitadas (-) y agregadas (+).")
+    cortado: bool = False
+    nota: str = ""
+
+
+class FuenteAlmacenFila(BaseModel):
+    fuente: str
+    paginas: int
+    versiones: int
+    lecturas: int
+    con_cambios: int
+    desde: str
+    hasta: str
+
+
+class EstadoAlmacen(BaseModel):
+    existe: bool
+    megas: float = 0
+    paginas: int
+    versiones: int
+    con_cambios: int = 0
+    fuentes: list[FuenteAlmacenFila]
+
+
+def _almacen():
+    """El almacén, o un 403 en el sitio público: el texto guardado puede nombrar personas."""
+    from hif import almacen
+    if not almacen.consultable():
+        raise NoEncontrado("El almacén de páginas no se consulta en el sitio público.", status=403)
+    return almacen
+
+
+@router.get("/almacen", tags=[TAG_ALMACEN], response_model=EstadoAlmacen, summary="Qué hay guardado",
+            responses=NO_PUBLICO, openapi_extra=_extra())
+async def almacen_estado() -> dict[str, Any]:
+    """Cuántas páginas, versiones y cambios hay por fuente, y entre qué fechas se leyeron."""
+    return await run_in_threadpool(_almacen().estado)
+
+
+@router.get("/almacen/buscar", tags=[TAG_ALMACEN], response_model=BusquedaAlmacen,
+            summary="Buscar en lo recolectado", responses=NO_PUBLICO, openapi_extra=_extra(mcp="buscar_paginas"))
+async def almacen_buscar(q: Annotated[TextoLibre, Query(max_length=200, description="Palabras: tienen que estar "
+                                                                                      "todas. Sin tildes ni mayúsculas.")] = "",
+                         fuente: FuenteAlmacen = None, comuna: ComunaAlmacen = None, entidad: EntidadAlmacen = None,
+                         limite: Annotated[int, Query(ge=1, le=50)] = 10,
+                         desde: Annotated[int, Query(ge=0, le=100_000)] = 0) -> dict[str, Any]:
+    """Las páginas que leímos de la web (fichas del SNIFA, expedientes del SEIA, sitios municipales…) que contienen
+    las palabras, con un extracto literal, su URL y la fecha en que se leyó. Sin palabras pero con algún filtro, lista
+    lo guardado. Es para buscar por tema, lugar o proyecto: nunca para ubicar a una persona."""
+    a = _almacen()
+    return await run_in_threadpool(lambda: a.buscar(q, fuente=fuente or "", comuna=comuna or "",
+                                                    entidad=entidad or "", limite=limite, desde=desde))
+
+
+@router.get("/almacen/cambios", tags=[TAG_ALMACEN], response_model=CambiosAlmacen, summary="Qué cambió",
+            responses=NO_PUBLICO, openapi_extra=_extra(mcp="cambios_paginas"))
+async def almacen_cambios(desde: FechaAlmacen = None,
+                          fuente: FuenteAlmacen = None, comuna: ComunaAlmacen = None, entidad: EntidadAlmacen = None,
+                          limite: Annotated[int, Query(ge=1, le=200)] = 50) -> dict[str, Any]:
+    """Las páginas cuyo texto cambió entre dos lecturas, lo más reciente primero. Con `/v1/almacen/diferencia` se ve
+    qué líneas cambiaron."""
+    a = _almacen()
+    return await run_in_threadpool(lambda: a.cambios(desde or "", fuente=fuente or "",
+                                                     comuna=comuna or "", entidad=entidad or "", limite=limite))
+
+
+@router.get("/almacen/pagina", tags=[TAG_ALMACEN], response_model=PaginaAlmacen, summary="Una página guardada",
+            responses=NO_PUBLICO, openapi_extra=_extra(mcp="leer_pagina"))
+async def almacen_pagina(url: UrlAlmacen) -> dict[str, Any]:
+    """El texto vigente de la página (literal, hasta 20.000 caracteres), sus fechas y la lista de versiones."""
+    a = _almacen()
+    r = await run_in_threadpool(a.pagina, url)
+    if r is None:
+        raise NoEncontrado("Esa página no está en el almacén. Búscala con /v1/almacen/buscar.")
+    return r
+
+
+@router.get("/almacen/diferencia", tags=[TAG_ALMACEN], response_model=DiferenciaAlmacen,
+            summary="Qué líneas cambiaron en una página", responses=NO_PUBLICO,
+            openapi_extra=_extra(mcp="leer_pagina"))
+async def almacen_diferencia(url: UrlAlmacen) -> dict[str, Any]:
+    """Las líneas quitadas y agregadas entre las dos últimas versiones guardadas."""
+    a = _almacen()
+    r = await run_in_threadpool(a.diferencia, url)
+    if r is None:
+        raise NoEncontrado("Esa página no está en el almacén. Búscala con /v1/almacen/buscar.")
+    return r
 
 
 # ---------- instalación en la app ----------

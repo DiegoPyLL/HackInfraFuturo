@@ -57,8 +57,8 @@ Places in Chile (Lo que viene): comuna → consultar(comuna, recurso) for any to
 derechos-agua, comisarias, delitos, aire, internet, censo, indice…), proyecto(id) → fiscalizacion(id). Every answer
 carries sources, dates and certainty (oficial · aproximado · sin_confirmar) and `avisos`: show them with the data.
 Lugares de Chile: inventario → comuna → consultar(comuna, recurso); proyecto(id) → fiscalizacion(id);
-plan_de_accion para pasar de lo encontrado a qué hacer. Muestra fuentes, certeza y
-avisos junto con los datos."""
+plan_de_accion para pasar de lo encontrado a qué hacer; buscar_paginas y cambios_paginas para lo recolectado de
+la web. Muestra fuentes, certeza y avisos junto con los datos."""
 
 servidor = FastMCP("lo-que-viene", instructions=INSTRUCCIONES)  # ley chilena (chile_law_*) y lugares
 MAX_ARTICULOS_LECTURA = 25
@@ -624,6 +624,60 @@ def inventario(comuna: str = "") -> dict[str, Any]:
                 "totales": {k: round(sum((f.get(k) or 0) for f in filas), 1) for k in claves},
                 "fuentes": m.get("fuentes"), "canales": m.get("canales"), "grupos": m.get("grupos")}
     return _recursos_o_error(leer)
+
+
+# ---------- el almacén: lo recolectado de la web (hif/almacen.py) ----------
+
+def _almacen_o_error(funcion, *args, **kwargs) -> Any:
+    from hif import almacen
+    if not almacen.consultable():
+        return {"error": {"code": "not_in_public_site", "message": "The page store is not available on the public site.",
+                          "mensaje": "El almacén de páginas no se consulta en el sitio público."}}
+    return _con_presupuesto(funcion, *args, **kwargs)
+
+
+@servidor.tool()
+def buscar_paginas(q: str = "", fuente: str = "", comuna: str = "", entidad: str = "", limite: int = 10,
+                   desde: int = 0) -> dict[str, Any]:
+    """Search the web pages we have collected (SNIFA sanction files, SEIA records, municipal sites). / Buscar páginas.
+
+    q: words, all required, accents and case ignored. fuente: snifa, seia, bcn, municipio, gob, web. comuna: commune
+    name. entidad: "seia:308", "sma:17971" or "snifa:2491" (use it with an empty q to list everything stored about a
+    project). Each result has a literal excerpt, its URL and the date it was read: quote it with both. Then
+    `leer_pagina` for the full text. Search by topic, place or project: NEVER to locate a person.
+    """
+    from hif import almacen
+    return _almacen_o_error(almacen.buscar, q[:200], fuente=fuente, comuna=comuna, entidad=entidad,
+                            limite=min(max(limite, 1), 25), desde=max(desde, 0))
+
+
+@servidor.tool()
+def cambios_paginas(desde: str = "", fuente: str = "", comuna: str = "", entidad: str = "",
+                    limite: int = 50) -> dict[str, Any]:
+    """Collected pages whose text changed between two reads, most recent first. / Qué cambió.
+
+    desde: ISO date ("2026-12-01"). A change means the source published something different (a sanction moved from
+    «en curso» to «terminado», a project changed status): check it with `leer_pagina(url, diferencia=True)`.
+    """
+    from hif import almacen
+    return _almacen_o_error(almacen.cambios, desde[:25], fuente=fuente, comuna=comuna, entidad=entidad,
+                            limite=min(max(limite, 1), 100))
+
+
+@servidor.tool()
+def leer_pagina(url: str, diferencia: bool = False) -> dict[str, Any]:
+    """A collected page: its current literal text, read dates and versions; or what changed. / Leer una página guardada.
+
+    The text is what the source said on the `ultima` date, not necessarily today. With diferencia=True returns the
+    lines removed (-) and added (+) between the two latest versions instead of the text.
+    """
+    from hif import almacen
+
+    def leer():
+        r = almacen.diferencia(url) if diferencia else almacen.pagina(url, max_caracteres=30_000)
+        return r or {"error": {"code": "not_found", "message": "That page is not in the store. Use buscar_paginas.",
+                               "mensaje": "Esa página no está en el almacén. Búscala con buscar_paginas."}}
+    return _almacen_o_error(leer)
 
 
 @servidor.resource("comuna://{comuna}/{recurso}", mime_type="application/json",

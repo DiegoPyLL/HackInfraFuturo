@@ -619,7 +619,8 @@ def proyecto(id_: str) -> dict[str, Any] | None:
         return None
     return {"proyecto": fila, "comuna": _comuna_publica(c),
             "relacionados": {"fiscalizacion": f"/v1/proyectos/{id_}/fiscalizacion",
-                             "satelite": f"/v1/proyectos/{id_}/satelite"}}
+                             "satelite": f"/v1/proyectos/{id_}/satelite",
+                             "paginas": f"/v1/almacen/buscar?entidad={id_}"}}
 
 
 # ---------- acciones ----------

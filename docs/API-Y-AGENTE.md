@@ -249,7 +249,7 @@ Cuatro encargos que el flujo fijo no puede hacer:
 | Fase | Qué | Por qué |
 |---|---|---|
 | 1 | ✔ API `/v1` por comuna y recurso, con `comuna`, `consultar`, `proyecto`, `comparar_con`, `reclamar` y `comuna://` en el MCP. ✔ Montado en `/mcp` de la misma API, con `afectacion`, `inventario` y `plan_de_accion`; el servidor se llama `lo-que-viene` | Que todo lo que hace la app lo pueda hacer un agente |
-| 2 | **Almacén** (SQLite + búsqueda de texto FTS5): cada página leída con Firecrawl o por monitor se guarda con su fecha y hash, más una tabla de versiones y entidades enlazadas (proyecto ▸ unidad SMA ▸ sanción) | Dejar de perder lo que se scrapea; herramientas `cambios(desde)` y `buscar_en_lo_recolectado` |
+| 2 | ✔ **Almacén** ([hif/almacen.py](../hif/almacen.py), sección 6): cada página leída con Firecrawl queda guardada con su fecha, sus versiones y un índice de búsqueda. `/v1/almacen/*` y, en el MCP, `buscar_paginas`, `cambios_paginas` y `leer_pagina`. Falta: traer al almacén lo que detectan los monitores de Firecrawl | Dejar de perder lo que se scrapea y poder ver qué cambió |
 | 3 | **Bucle del agente**: el modelo con *tool use* sobre las herramientas del MCP, con tope de pasos y de gasto, y el verificador como paso obligatorio antes de responder. El flujo fijo queda como camino rápido para preguntas simples | Que siga pistas y cruce fuentes por su cuenta |
 | 4 | **Casos y vigilancia**: un caso guarda el lugar, el proyecto, las acciones tomadas y sus plazos, y los monitores despiertan al agente cuando algo cambia | Que actúe por iniciativa propia y haga seguimiento |
 
@@ -265,3 +265,48 @@ Lo que no haría:
 Por ahora, lo que se puede abrir sin llave es todo lo marcado `x-gasto: ninguno`, que lee datos precargados. Lo que usa
 Mistral, Firecrawl o Claude va con tope diario (hoy [presupuesto.py](../hif/normativa/presupuesto.py) cubre Croma y
 Claude; falta sumar Mistral y Firecrawl) y, en público, con llave por cliente.
+
+## 6. El almacén: lo que leemos de la web no se pierde
+
+Antes, lo que traía Firecrawl en una investigación se usaba y se perdía, y las fichas del SNIFA quedaban como archivos
+sueltos. Ahora toda lectura pasa por [hif/almacen.py](../hif/almacen.py): el cliente de Firecrawl
+([hif/services/firecrawl.py](../hif/services/firecrawl.py)) guarda cada página que lee, sin que quien la pidió tenga
+que hacer nada.
+
+**Qué guarda** (un archivo SQLite, `data/almacen.sqlite`, fuera de git; sin servidor ni dependencias):
+
+| Tabla | Qué tiene |
+|---|---|
+| `paginas` | La URL, la fuente (`snifa`, `seia`, `municipio:…`, `gob:…`, `web:…`), la comuna, la entidad (`snifa:2491`, `seia:308`, `sma:17971`, sacada de la URL), cuándo se leyó por primera y por última vez y cuándo cambió |
+| `versiones` | El texto de cada versión distinta, comprimido. Leer dos veces lo mismo no duplica; un texto distinto es una versión nueva |
+| `texto` | Índice de búsqueda (FTS5) sobre la versión vigente: sin tildes ni mayúsculas, y «ruido» encuentra «ruidos» |
+
+**Para qué sirve:**
+
+| Pregunta | Cómo |
+|---|---|
+| ¿En qué sancionatorios se habla de olores, riles o ruido nocturno? | `GET /v1/almacen/buscar?q=…&comuna=…` · MCP `buscar_paginas` |
+| ¿Qué páginas tenemos de este proyecto? | `GET /v1/almacen/buscar?entidad=seia:308` (también en `relacionados.paginas` de `/v1/proyectos/{id}`) |
+| ¿Qué cambió desde el lunes? | `GET /v1/almacen/cambios?desde=2026-12-01` · MCP `cambios_paginas` |
+| ¿Qué líneas cambiaron en esta ficha? | `GET /v1/almacen/diferencia?url=…` · MCP `leer_pagina(url, diferencia=True)` |
+| ¿Qué decía la fuente, literal, para citarla? | `GET /v1/almacen/pagina?url=…` · MCP `leer_pagina` |
+
+Cada resultado trae el extracto **literal**, la URL y la fecha de lectura, que es lo que necesita el verificador de
+citas. Si ninguna página tiene todas las palabras, se muestran las que tienen alguna y la respuesta lo dice
+(`palabras: "alguna"`).
+
+**Cargar lo que ya estaba en disco** (las 3.537 fichas del SNIFA, sin gastar créditos ni salir a la red):
+
+```bash
+uv run python scripts/importar_almacen.py            # data/cache/snifa ▸ data/almacen.sqlite (~65 MB, 1 a 2 minutos)
+uv run python scripts/importar_almacen.py --estado   # qué hay guardado
+```
+
+**Datos personales.** Al guardar se quitan RUT, correos y teléfonos. Los nombres no se pueden quitar de forma
+confiable, así que el almacén **no se consulta en el sitio público** (`ZONA_PUBLICO=1` responde 403) y la búsqueda es
+por tema, lugar o proyecto, nunca para ubicar a una persona. El archivo no va al repo ni a la imagen de Docker.
+
+**Lo que no hace todavía:** no guarda lo que detectan los monitores de Firecrawl (SEIA diario, SNIFA semanal), que
+viven en la cuenta de Firecrawl; hasta que eso se conecte, los cambios aparecen cuando alguien vuelve a leer la página
+(una investigación, una precarga con `--refrescar`). Tampoco hay búsqueda semántica: es por palabras. `ALMACEN=0` lo
+apaga y `ALMACEN_DB` cambia el archivo.
