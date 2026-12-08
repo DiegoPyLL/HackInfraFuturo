@@ -29,7 +29,7 @@ from typing import Any
 
 from hif import calle, config
 from hif.lentes.capitales import CAPITALES, GRAN_SANTIAGO
-from hif.zona import actuar
+from hif.zona import actuar, lentes
 
 LENTES_DIR = config.ROOT / "data" / "lentes"
 INDICE_COMUNAS = config.ROOT / "data" / "comunas" / "indice.json"
@@ -170,6 +170,7 @@ def _lente(carpeta: Path) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
     en_curso = _en_curso(r.get("promesa_vs_historial") or [])
     fila = {
         "slug": carpeta.name, "comuna": r.get("comuna") or carpeta.name, "grupo": _grupo(carpeta.name),
+        "lente": lentes.LENTE_DE_PRECARGA.get(carpeta.name, "ciudad"),  # lo mismo que lentes.precargas(), sin releer el disco
         "region": _region(carpeta.name, r.get("comuna") or ""), "ciudad": _ciudad(carpeta.name, r.get("comuna") or carpeta.name),
         "certeza": _certezas_al_dia(carpeta),
         "generado": r.get("generado", ""), "poblacion": int(censo.get("poblacion") or 0),
@@ -181,6 +182,9 @@ def _lente(carpeta: Path) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
         "multa_uta": round(float(sma.get("multa_total_uta") or 0), 1),
         "acciones_abiertas": en_calificacion + en_curso,
         "fuentes": len(fuentes), "registros": sum(_registros(f.get("registros")) for f in fuentes),
+        "viviendas": int(censo.get("viviendas") or 0), "viviendas_desocupadas": int(censo.get("viviendas_desocupadas") or 0),
+        "agua_derechos": int((r.get("agua") or {}).get("derechos") or 0),
+        "agua_caudal_l_s": round(float((r.get("agua") or {}).get("caudal_total_l_s") or 0), 1),
     }
     return fila, fuentes
 

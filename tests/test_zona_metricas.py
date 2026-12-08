@@ -45,3 +45,23 @@ def test_grupos_y_filas_completas():
     for fila in d["lentes"]:
         assert set(fila["certeza"]) == {"verificado", "aproximado", "sin_confirmar"}, fila["slug"]
         assert fila["region"] != "Sin región" and fila["ciudad"], fila["slug"]
+
+
+def test_cada_comuna_trae_todo_lo_que_la_pagina_declara():
+    """La página /metricas (Metricas.tsx) declara en `interface Lente` los datos que espera de cada comuna. Si la API
+    deja de mandar uno, la página queda en blanco o muestra «NaN»: ya pasó dos veces, por mezclas que se quedaron con
+    la página y perdieron la parte de la API."""
+    import re
+
+    from hif import config
+
+    pagina = (config.ROOT / "dashboard" / "src" / "metricas" / "Metricas.tsx").read_text(encoding="utf-8")
+    cuerpo = re.search(r"interface Lente \{(.*?)\n\}", pagina, re.S).group(1)
+    esperados = set(re.findall(r"(\w+)\??:", cuerpo))
+    assert len(esperados) > 15
+    filas = {fila["slug"]: fila for fila in metricas.calcular()["lentes"]}
+    for fila in filas.values():
+        assert not esperados - set(fila), (fila["slug"], esperados - set(fila))
+    assert filas["estacion-central"]["viviendas"] > filas["estacion-central"]["viviendas_desocupadas"] > 0
+    assert filas["colina"]["agua_derechos"] > 0 and filas["colina"]["agua_caudal_l_s"] > 0
+    assert filas["calbuco"]["lente"] == "mar" and filas["algarrobo"]["lente"] == "ciudad"
