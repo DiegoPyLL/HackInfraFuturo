@@ -123,7 +123,9 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
           {mapa?.disponible && indicador && resultado && (
             <>
               <label className="campo-comunas">
-                <span>Indicador</span>
+                <span>Qué comparar</span>
+                {/* el selector se ve como un botón: en el celular pasaba por un campo de texto y no se notaba que se podía cambiar */}
+                <span className="selector">
                 <select value={indicador.id} onChange={(e) => setIndicadorId(e.target.value)}>
                   {grupos.map(([titulo, lista]) => lista.length > 0 && (
                     <optgroup key={titulo} label={titulo}>
@@ -131,6 +133,11 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
                     </optgroup>
                   ))}
                 </select>
+                  <span className="selector-accion" aria-hidden>
+                    Cambiar
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
+                </span>
               </label>
               <div className="segmentos" role="radiogroup" aria-label="Ámbito">
                 {([["region", nombreRegion || "Región"], ["todas", "Todo Chile"]] as const).map(([id, texto]) => (

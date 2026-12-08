@@ -122,9 +122,15 @@ export function ControlClima({ comuna, oscuro, abierto, onAbrir, onCapa, onIr }:
             <>
               <label className="campo-comunas">
                 <span>Qué ver</span>
+                <span className="selector">
                 <select value={variable.id} onChange={(e) => elegirVariable(e.target.value)}>
                   {pronostico.variables.map((v) => <option key={v.id} value={v.id}>{v.nombre}{v.unidad && v.unidad !== "%" ? ` (${v.unidad})` : ""}</option>)}
                 </select>
+                  <span className="selector-accion" aria-hidden>
+                    Cambiar
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
+                </span>
               </label>
               <div className="segmentos segmentos-dias" role="radiogroup" aria-label="Día del pronóstico">
                 {[...pronostico.fechas.map((_, i) => i), SEMANA].map((i) => (

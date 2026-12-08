@@ -889,6 +889,12 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .app-globo:has(.pestanas) .controles-globo { top: 104px; }
 .app-globo:has(.pestanas) .globo-ficha { top: 152px; }
 .hoja-ampliar { display: none; }
+
+/* un selector que se ve como lo que es: se toca y cambia (el de «Comunas» y el de «Clima») */
+.selector { position: relative; display: block; }
+.campo-comunas .selector select { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; padding: 0 108px 0 14px; border: 1.5px solid var(--acento-borde); border-radius: var(--r-interno); background: var(--acento-suave); color: var(--texto); font-size: 15px; font-weight: 600; text-overflow: ellipsis; cursor: pointer; }
+.campo-comunas .selector select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.selector-accion { position: absolute; top: 50%; right: 6px; translate: 0 -50%; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 12px; border-radius: 999px; background: var(--acento); color: #fff; font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; pointer-events: none; }
 .asa-hoja { display: none; } /* la cabecera de las hojas del celular */
 
 /* Celulares y tabletas: sin fondos difuminados sobre el mapa. El desenfoque se recalcula en cada cuadro que el mapa
@@ -946,6 +952,10 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
     padding: 16px 14px calc(14px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--superficie);
     animation-name: entrar-abajo;
   }
+
+  .campo-comunas { font-size: 12.5px; gap: 6px; }
+  .campo-comunas .selector select { height: 52px; font-size: 17px; } /* 16 px o más: el teléfono no hace zoom al tocarlo */
+  .selector-accion { height: 38px; font-size: 14px; }
 
   /* su cabecera: el asa para bajarla con el dedo y la × (se queda arriba aunque la hoja se deslice por dentro) */
   .asa-hoja { position: sticky; top: -16px; z-index: 1; flex: none; display: flex; align-items: center; justify-content: center; height: 40px; margin: -16px -14px -6px; border-radius: 20px 20px 0 0; background: var(--superficie); touch-action: none; cursor: grab; }
