@@ -324,9 +324,9 @@ almacén dice qué documento entró (`/v1/almacen/diferencia`, `/v1/almacen/camb
 
 - **Orden.** Primero los proyectos en trámite, que es donde todavía se puede opinar; después los estudios (EIA) antes
   que las declaraciones (DIA), y lo más nuevo primero. `--tope` es obligatorio y la corrida se puede cortar y retomar.
-- **Las páginas se llenan solas después de abrirse** (la lista de documentos siempre; la ficha, a veces). Se leen
-  esperándolas. Si una llega a medias, se reintenta una vez y, si sigue así, no se guarda: quedaría como una versión y
-  la lectura siguiente parecería un cambio.
+- **Las páginas se llenan solas después de abrirse** (la lista de documentos siempre; la ficha, a veces). No se espera
+  un tiempo fijo: se espera a que aparezca el elemento que trae el contenido. Si una llega a medias, se reintenta una
+  vez y, si sigue así, no se guarda: quedaría como una versión y la lectura siguiente parecería un cambio.
 - **Lo que no se guarda.** Los menús, la firma electrónica de la página (cambia sin que cambie el expediente), los
   datos de contacto del titular, su representante y su consultor, y el nombre de la persona encargada en el SEA. En la
   lista de documentos, quien remite o recibe queda con su nombre solo si es un organismo o una empresa; si no, como

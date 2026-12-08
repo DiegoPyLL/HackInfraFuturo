@@ -12,10 +12,11 @@ el aviso de participación ciudadana). Al volver a leer, el almacén dice qué l
 
 Tres cuidados:
 
-- **Las páginas se llenan solas después de abrirse** (la lista de documentos siempre; la ficha, a veces). Se leen
-  esperando `ESPERA_MS`; si aun así no traen lo suyo (documentos, o el estado del proyecto), se reintenta una vez con
-  el doble y, si siguen vacías, **no se guardan**: una página a medias quedaría como versión y la lectura siguiente
-  se vería como un cambio que no ocurrió.
+- **Las páginas se llenan solas después de abrirse** (la lista de documentos siempre; la ficha, a veces), y tardan
+  distinto cada vez. No se espera un tiempo fijo: se espera a que aparezca el elemento que trae el contenido
+  (`ESPERA`). Si aun así no traen lo suyo (documentos, o el estado del proyecto), se reintenta una vez con unos
+  segundos más y, si siguen a medias, **no se guardan**: quedarían como versión y la lectura siguiente se vería como
+  un cambio que no ocurrió.
 - **La firma de la página no es contenido.** El expediente lleva un identificador y una hora de firma electrónica que
   no dependen de sus documentos: se quitan para que el texto solo cambie cuando cambia el expediente.
 - **Personas.** No se guardan los datos de contacto del titular, su representante ni su consultor, ni el nombre de la
@@ -43,7 +44,9 @@ URL = {"ficha": seia.URL_FICHA,
        "expediente": "https://seia.sea.gob.cl/expediente/expedientesEvaluacion.php?modo=ficha&id_expediente={id}"}
 PAGINAS = tuple(URL)
 EN_TRAMITE = ("En Calificación", "En Admisión")
-ESPERA_MS = {"ficha": 3000, "expediente": 6000}  # lo que tarda en aparecer el contenido de cada página
+# El elemento de cada página que aparece cuando su contenido ya cargó (selector CSS).
+ESPERA = {"ficha": ".sg-row-file-data", "expediente": "#tbldocumentos tbody tr"}
+REINTENTO_MS = 8000  # lo que se espera de más en el segundo intento
 TIMEOUT_MS = 90000
 QUIEN = "persona natural"
 
@@ -211,8 +214,11 @@ def leer(elegidos: list[dict[str, Any]], *, tope: int, dias: int = 7, solo: Iter
             cuenta["creditos"] += 1
             return True
 
-    def pedir(tipo: str, url: str, espera: int) -> str:
-        opciones: dict[str, Any] = {"timeout": TIMEOUT_MS, "maxAge": 0, "waitFor": espera}
+    def pedir(tipo: str, url: str, de_mas: int = 0) -> str:
+        pasos: list[dict[str, Any]] = [{"type": "wait", "selector": ESPERA[tipo]}]
+        if de_mas:
+            pasos.append({"type": "wait", "milliseconds": de_mas})
+        opciones: dict[str, Any] = {"timeout": TIMEOUT_MS, "maxAge": 0, "actions": pasos}
         with almacen.sin_capturar():  # se guarda aquí, ya limpia; no la página cruda
             datos = snifa._con_reintentos(lambda u: scrape(u, formats=("markdown",), **opciones), url)
         return str((datos or {}).get("markdown") or "")
@@ -224,9 +230,9 @@ def leer(elegidos: list[dict[str, Any]], *, tope: int, dias: int = 7, solo: Iter
                 cuenta["sin_cupo"] += 1
             return
         try:
-            md = pedir(tipo, url, ESPERA_MS[tipo])
-            if not _sirve(md, tipo) and pagar():  # no alcanzó a cargar: una vez más, esperando el doble
-                md = pedir(tipo, url, ESPERA_MS[tipo] * 2)
+            md = pedir(tipo, url)
+            if not _sirve(md, tipo) and pagar():  # no alcanzó a cargar: una vez más, con unos segundos de más
+                md = pedir(tipo, url, REINTENTO_MS)
         except Exception as e:  # noqa: BLE001  (una página que falla no detiene las demás)
             with candado:
                 cuenta["fallidas"] += 1

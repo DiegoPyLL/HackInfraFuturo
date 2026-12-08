@@ -183,9 +183,11 @@ def test_leer_guarda_las_dos_paginas_limpias(monkeypatch):
     assert (exp["fuente"], exp["comuna"], exp["titulo"]) == ("seia", "alto-hospicio",
                                                                "SEIA · expediente · Extensión de la Faena Minera")
     assert "Estudio de impacto ambiental" in exp["texto"] and "docId" not in exp["texto"] and "Moreira" not in exp["texto"]
-    # las dos se piden esperando a que carguen y sin caché
+    # las dos se piden sin caché y esperando a que aparezca su contenido
     opciones = {("ficha" if "fichaPrincipal" in u else "expediente"): o for u, o in fc.llamadas}
-    assert {t: o["waitFor"] for t, o in opciones.items()} == se.ESPERA_MS
+    assert {t: o["actions"] for t, o in opciones.items()} == {
+        "ficha": [{"type": "wait", "selector": ".sg-row-file-data"}],
+        "expediente": [{"type": "wait", "selector": "#tbldocumentos tbody tr"}]}
     assert all(o["maxAge"] == 0 for o in opciones.values())
     assert almacen.buscar("impacto ambiental", fuente="seia")
 
@@ -216,7 +218,7 @@ def test_una_lista_que_no_cargo_se_reintenta_y_si_sigue_vacia_no_se_guarda():
     fc = Firecrawl(expedientes=[vacia, expediente()])  # la segunda vez sí carga
     cuenta = se.leer([proyecto()], tope=10, solo=("expediente",), scrape=fc, hilos=1, aviso=lambda _: None)
     assert (cuenta["nuevas"], cuenta["creditos"]) == (1, 2)
-    assert fc.llamadas[1][1]["waitFor"] == se.ESPERA_MS["expediente"] * 2
+    assert fc.llamadas[1][1]["actions"][-1] == {"type": "wait", "milliseconds": se.REINTENTO_MS}
 
     otro = proyecto(id="42")
     fc = Firecrawl(expedientes=[vacia])
@@ -235,7 +237,7 @@ def test_una_ficha_a_medias_tambien_se_reintenta():
     fc = AMedias()
     cuenta = se.leer([proyecto()], tope=10, solo=("ficha",), scrape=fc, hilos=1, aviso=lambda _: None)
     assert (cuenta["nuevas"], cuenta["creditos"]) == (1, 2)
-    assert [o["waitFor"] for _, o in fc.llamadas] == [se.ESPERA_MS["ficha"], se.ESPERA_MS["ficha"] * 2]
+    assert [len(o["actions"]) for _, o in fc.llamadas] == [1, 2]
 
 
 def test_el_tope_detiene_la_lectura():
