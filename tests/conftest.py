@@ -22,3 +22,8 @@ def almacen_de_prueba(tmp_path, monkeypatch):
     """Cada prueba escribe en su propio almacén (hif/almacen.py), nunca en data/almacen.sqlite."""
     monkeypatch.setenv("ALMACEN_DB", str(tmp_path / "almacen.sqlite"))
     monkeypatch.setenv("MONITORES_CADA_H", "0")  # la app no sale a Firecrawl a traer los monitores (hif/monitores.py)
+    # El respaldo de la IA (Gemini, hif/zona/llm.py): ninguna prueba lo usa sin pedirlo (sería salir a la red con la
+    # llave del .env), y el aviso «Mistral está caído» de una prueba no pasa a la siguiente.
+    monkeypatch.setenv("GOOGLE_API_KEY", "")
+    from hif.zona import llm
+    monkeypatch.setattr(llm, "_mistral_caido", "")
