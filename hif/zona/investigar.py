@@ -327,6 +327,11 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
                   precarga=precarga["slug"] if precarga else "", precarga_comuna=precarga["comuna"] if precarga else "")
 
     tareas = _tareas(c, ubicado, hoy, uso)
+    # «¿Va a haber sol en mi casa a las 12?»: el cielo y el sol de esa hora (hif/zona/asoleo.py), sin IA
+    from hif.zona import asoleo
+    pedido_sol = asoleo.detectar(c.pregunta)
+    if pedido_sol:
+        tareas.append(("sol", asoleo.NOMBRE, (asoleo.datos, ubicado, pedido_sol)))
     for id_, nombre, _ in tareas:
         yield _evento("fuente", id=id_, nombre=nombre, estado="en_curso")
     datos: list[Dato] = []
@@ -372,7 +377,8 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
 
     yield _evento("etapa", etapa=4, titulo="En simple")
     try:
-        respuesta = explicar(c, ficha, uso)
+        # la pregunta por el sol se responde con el pronóstico y el cálculo, no con el modelo
+        respuesta = (asoleo.respuesta(ficha.datos, pedido_sol) if pedido_sol else None) or explicar(c, ficha, uso)
     except (ServiceError, ValueError, KeyError) as exc:
         log.warning("La explicación no se pudo generar (%s). La ficha sigue válida.", exc)
         respuesta = {"disponible": False, "motivo": SIN_EXPLICACION}
