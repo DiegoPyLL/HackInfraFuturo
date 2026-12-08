@@ -23,7 +23,7 @@ El servidor lleva solo el código (`hif/`, `prompts/`) y los datos que están en
 | Métricas, cómo se calcula el índice y salud de los datos | `/metricas`, `/indice`, `/salud-datos` |
 | Documentación de la API (Swagger) | `/api/docs` |
 | API por comuna y recurso | `/v1/comunas/{comuna}/{recurso}` |
-| Servidor MCP, con 30 herramientas | `/mcp` |
+| Servidor MCP, con 31 herramientas | `/mcp` |
 
 | No funciona en el sitio público | Por qué |
 |---|---|
@@ -92,7 +92,7 @@ Después el sitio completo, en la dirección de Vercel:
 1. Abre el globo, busca «Ñuñoa» y espera a que la ficha llegue hasta el final. Es la consulta más pesada: unos 5 MB de respuesta. En un computador de escritorio tarda cerca de 30 segundos la primera vez; en el servidor puede tardar más.
 2. Abre `/metricas`, `/indice` y `/salud-datos`.
 3. Abre `/api/docs` y ejecuta una ruta de `/v1` con «Try it out».
-4. Conecta el MCP desde un cliente: `claude mcp add --transport http lo-que-viene https://<dominio>/mcp`. Debe listar 30 herramientas.
+4. Conecta el MCP desde un cliente: `claude mcp add --transport http lo-que-viene https://<dominio>/mcp`. Debe listar 31 herramientas.
 
 Los reenvíos de `/v1` y `/mcp` en `vercel.json` son nuevos y todavía no se han probado en Vercel. Si el punto 3 o el 4 falla en la dirección de Vercel pero funciona en la de Render, el problema está en esos reenvíos; mientras tanto, se puede usar la dirección de Render para la API y el MCP.
 
@@ -111,19 +111,19 @@ Una vez conectados, Render y Vercel vuelven a publicar con cada push a `main`. E
 
 Para volver atrás, las dos plataformas guardan las versiones anteriores: en Render, **Deploys ▶ Rollback**; en Vercel, **Deployments ▶ Promote to Production** sobre la versión buena.
 
-## Memoria: cabe en 512 MB, con margen justo
+## Memoria: cabe en 512 MB, con poco margen
 
-Medido el 8 de diciembre de 2026 con lo mismo que lleva la imagen: Python 3.12, solo las dependencias de producción, las 345 comunas, modo público y sin llaves.
+Medido el 8 de diciembre de 2026 con la imagen de Docker, en un contenedor con los límites del plan Starter (512 MB y medio CPU), las 345 comunas, modo público y sin llaves. Las cifras son las de `scripts/probar_imagen.py`, en tres corridas en un equipo con Windows y una en GitHub Actions.
 
 | Momento | Memoria |
 |---|---|
-| Recién partida | 153 MB |
-| Después de 6 preguntas y de recorrer las 345 comunas por `/v1` | 257 MB (máximo 286 MB) |
-| Con 8 preguntas a la vez | 331 MB (máximo 363 MB) |
+| Recién partida | 116 a 121 MB |
+| Después de una pregunta completa | 164 a 182 MB |
+| Con 8 preguntas a la vez | 385 a 482 MB (máximo 492 MB) |
 
-El plan Starter alcanza para un uso tranquilo. Si Render reinicia el servicio por memoria, o si se espera mucha gente a la vez, el plan siguiente es Standard (2 GB, 1 CPU, USD 25 al mes): se cambia `plan: starter` por `plan: standard` en `render.yaml`.
+En ninguna corrida el contenedor se quedó sin memoria, pero con 8 preguntas simultáneas llegó a 20 MB del tope. El plan Starter alcanza para un uso tranquilo: unas pocas personas a la vez. Si se espera más gente, por ejemplo al mostrar el sitio en un evento, o si Render reinicia el servicio por memoria, el plan siguiente es Standard (2 GB, 1 CPU, USD 25 al mes): se cambia `plan: starter` por `plan: standard` en `render.yaml`.
 
-Dos límites de esta medición. Se hizo en Windows y sin Docker, así que en el servidor la cifra puede variar un poco. Y el plan Starter tiene medio CPU: las respuestas van a tardar más que en un computador de escritorio.
+Con medio CPU, las respuestas tardan más que en un computador de escritorio: una pregunta sola tarda de 7 a 9 segundos, y con 8 a la vez cada una tarda hasta 80 segundos.
 
 ## Llaves
 
@@ -137,7 +137,19 @@ En modo público **no hace falta ninguna llave pagada**, y lo recomendable es no
 
 ## Probar en local
 
-Con Docker:
+### La imagen de Docker, como la correría Render
+
+```bash
+python scripts/probar_imagen.py
+```
+
+Construye la imagen y la arranca con 512 MB, medio CPU y `PORT=10000`, como Render. Después revisa que la API responda en modo público, que lo que no corre en el sitio avise en vez de fallar, que una pregunta llegue hasta el final y que ocho preguntas a la vez no dejen el contenedor sin memoria. Al final dice «La imagen funciona» o la lista de fallas. Si el puerto 8765 está ocupado, agrega `--puerto 8799`; para no volver a construir, `--sin-construir`.
+
+GitHub corre la misma prueba (`.github/workflows/imagen.yml`) cada vez que cambian el `Dockerfile`, las dependencias, `hif/` o `prompts/`. Así se sabe antes de publicar si la imagen sigue funcionando.
+
+En Windows, Docker Desktop necesita WSL 2 y la virtualización activa. Para instalar los dos hacen falta permisos de administrador y reiniciar el equipo una vez.
+
+### La imagen a mano
 
 ```bash
 docker build -t lo-que-viene-api .
@@ -145,13 +157,15 @@ docker run -p 8765:8765 lo-que-viene-api
 curl localhost:8765/api/salud
 ```
 
-Sin Docker:
+### Sin Docker
 
 ```bash
 ZONA_PUBLICO=1 python -m hif.zona.api --host 0.0.0.0 --port 8765
 ```
 
-Para revisar el globo como lo construye Vercel, desde `dashboard/`:
+### El globo, como lo construye Vercel
+
+Desde `dashboard/`:
 
 ```bash
 pnpm build

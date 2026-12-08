@@ -1,0 +1,30 @@
+# Construye la imagen de Docker de la API y la prueba con los límites del plan Starter de Render (512 MB, medio CPU).
+# Así se sabe antes de publicar que la imagen arranca y responde. Detalle: scripts/probar_imagen.py y docs/DESPLIEGUE.md.
+name: Imagen de la API
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - pyproject.toml
+      - uv.lock
+      - render.yaml
+      - hif/**
+      - prompts/**
+      - scripts/probar_imagen.py
+      - .github/workflows/imagen.yml
+
+concurrency:
+  group: imagen-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir y probar la imagen
+        run: python3 scripts/probar_imagen.py
