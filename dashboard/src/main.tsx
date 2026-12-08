@@ -13,11 +13,17 @@ const Metricas = lazy(() => import("./metricas/Metricas").then((m) => ({ default
 const Indice = lazy(() => import("./indice/Indice").then((m) => ({ default: m.Indice })));
 // /salud-datos también (src/salud/SaludDatos.tsx): qué sabemos de cada comuna, en un mapa
 const SaludDatos = lazy(() => import("./salud/SaludDatos").then((m) => ({ default: m.SaludDatos })));
+// /consultas: la bitácora de consultas, para el equipo (src/consultas/Consultas.tsx, hif/consultas.py)
+const Consultas = lazy(() => import("./consultas/Consultas").then((m) => ({ default: m.Consultas })));
 const ruta = window.location.pathname.slice(import.meta.env.BASE_URL.length - 1).replace(/\/+$/, "");
 
 createRoot(document.getElementById("raiz")!).render(ruta === "/metricas" || ruta === "/indice" ? (
   <StrictMode>
     <Suspense fallback={null}>{ruta === "/metricas" ? <Metricas /> : <Indice />}</Suspense>
+  </StrictMode>
+) : ruta === "/consultas" ? (
+  <StrictMode>
+    <Suspense fallback={null}><Consultas /></Suspense>
   </StrictMode>
 ) : ruta === "/salud-datos" ? (
   <StrictMode>

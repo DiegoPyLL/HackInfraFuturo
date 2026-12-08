@@ -6,6 +6,20 @@ import type {
 // Prefijo de la API: "/api", que Vite pasa a la API local en Python (hif/zona/api.py).
 const API = `${import.meta.env.BASE_URL}api`;
 
+/** Un id al azar por navegador: agrupa las consultas de una misma persona en la bitácora, sin saber quién es. */
+function sesion(): string {
+  try {
+    let s = localStorage.getItem("lqv:sesion");
+    if (!s) {
+      s = crypto.randomUUID();
+      localStorage.setItem("lqv:sesion", s);
+    }
+    return s;
+  } catch {
+    return "";
+  }
+}
+
 export async function salud(): Promise<Salud> {
   const r = await fetch(`${API}/salud`);
   if (!r.ok) throw new Error(`La API respondió ${r.status}`);
@@ -39,16 +53,20 @@ export async function investigar(
   alEvento: (e: Evento) => void,
   senal?: AbortSignal,
 ): Promise<void> {
+  const { origen, ...cuerpo } = consulta;
   const r = await fetch(`${API}/investigar`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(consulta),
+    headers: { "Content-Type": "application/json", "X-Sesion": sesion(), ...(origen ? { "X-Origen": origen } : {}) },
+    body: JSON.stringify(cuerpo),
     signal: senal,
   });
   if (!r.ok || !r.body) {
     const detalle = await r.json().catch(() => ({}));
     throw new Error(detalle.error ?? `La API respondió ${r.status}`);
   }
+  // el id con que quedó en la bitácora de consultas: lo usa «¿Te sirvió?»
+  const id = r.headers.get("X-Solicitud-Id");
+  if (id) alEvento({ evento: "consulta", id });
   const lector = r.body.pipeThrough(new TextDecoderStream()).getReader();
   let resto = "";
   for (;;) {
@@ -159,4 +177,14 @@ export async function interpretarCuadra(cuerpo: { lat: number; lon: number; radi
   });
   if (!r.ok) throw await error(r);
   return r.json();
+}
+
+/** «¿Te sirvió?»: queda junto a la consulta en la bitácora (hif/consultas.py). */
+export async function valorar(consulta: string, util: boolean, comentario = ""): Promise<void> {
+  const r = await fetch(`${API}/consultas/${encodeURIComponent(consulta)}/valoracion`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Sesion": sesion() },
+    body: JSON.stringify({ util, comentario }),
+  });
+  if (!r.ok) throw new Error(`La API respondió ${r.status}`);
 }

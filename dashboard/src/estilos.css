@@ -1040,3 +1040,17 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
   .en-inicio .guia { left: 8px; right: 8px; bottom: 84px; width: auto; padding: 12px 14px; gap: 8px; }
   .guia ol { font-size: 13px; gap: 4px; }
 }
+
+/* «¿Te sirvió?» al final del reporte (componentes/Valoracion.tsx) */
+.valoracion { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--borde); font-size: 14px; }
+.valoracion > span { font-weight: 600; margin-right: 2px; }
+.valoracion-boton { height: 32px; padding: 0 16px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); color: var(--texto); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition-property: scale, background-color; transition-duration: 150ms; transition-timing-function: ease-out; }
+.valoracion-boton:not(:disabled):active { scale: .96; }
+@media (hover: hover) { .valoracion-boton:hover { background: var(--superficie-2); } }
+@media (prefers-reduced-motion: reduce) { .valoracion-boton:not(:disabled):active { scale: none; } }
+.valoracion-gracias { color: var(--bueno); font-weight: 600; }
+.valoracion-falta { flex-direction: column; align-items: stretch; }
+.valoracion-falta label { font-weight: 600; }
+.valoracion-falta label small { font-weight: 400; color: var(--texto-2); }
+.valoracion-falta textarea { font: inherit; font-size: 14px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-interno); padding: 8px 10px; resize: vertical; }
+.valoracion-botones { display: flex; align-items: center; gap: 12px; }

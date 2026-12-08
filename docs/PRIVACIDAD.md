@@ -10,16 +10,20 @@ Este aviso explica qué datos personales usa la app, para qué, a qué servicios
 
 | Dato | Para qué | ¿Lo guardamos? |
 |---|---|---|
-| **La pregunta del chat** | Responder con fuentes oficiales | No queda en un registro de la app. Sí viaja a un modelo de inteligencia artificial (IA) cuando el chat responde en vivo (ver «A quién se envían los datos») |
-| **Dirección o comuna** que escribes en el buscador o en `/calle` | Ubicar el punto en el mapa | No. Se usa para obtener las coordenadas y se descarta. La caché de búsquedas vive solo en la memoria del servidor |
+| **La pregunta del chat** | Responder con fuentes oficiales, y saber qué pregunta la gente y qué no sabemos responder | **Sí**, en la bitácora de consultas (`hif/consultas.py`, [CONSULTAS.md](CONSULTAS.md)), **sin RUT, correos, teléfonos ni nombres de personas**, junto a lo que respondió la app y las fuentes que usó. También viaja a un modelo de inteligencia artificial (IA) cuando el chat responde en vivo (ver «A quién se envían los datos») |
+| **Dirección o comuna** que escribes en el buscador o en `/calle` | Ubicar el punto en el mapa | Si es parte de una consulta, **sí**: queda en la bitácora como la escribiste (sin RUT, correos ni teléfonos) y las coordenadas, redondeadas a unos 10 m. Lo de `/calle` se usa para obtener las coordenadas y se descarta |
 | **Audio de un reporte de vecino** (`/calle`) | Pasarlo a texto | **No.** La app lo transcribe y lo descarta. El servicio de transcripción lo trata según sus propias reglas (ver la tabla de servicios) |
 | **Texto del reporte** | Mostrar lo que cuentan los vecinos, marcado como **no verificado** | Sí, **sin RUT, correos, teléfonos ni nombres de personas** (`hif/privacidad.py`). Ver «Límites» |
 | **Ubicación del reporte** | Ubicarlo en el mapa | Sí, **aproximada**: unos 100 m en ciudad y unos 500 m en zonas de industria o mar, donde hay menos casas y 100 m puede bastar para identificar una |
+| **Quién consulta** | Saber si dos consultas vienen de la misma persona (para contar personas y no consultas repetidas) | **Un seudónimo, nunca la IP.** La IP se transforma con una clave secreta del servidor (HMAC-SHA256) y se guarda solo el resultado, del que no se puede volver a la IP. También el tipo de navegador («chrome · móvil»), no su identificación completa |
+| **Sesión del navegador** | Agrupar las preguntas de una misma conversación | Un número al azar que crea tu navegador (`localStorage`), sin relación con tu identidad. Se borra al borrar los datos del sitio |
+| **«¿Te sirvió?»** | Mejorar las respuestas | Sí, el sí o el no y, si lo escribes, qué te faltó (sin RUT, correos, teléfonos ni nombres). En el sitio público se guarda solo el sí o el no |
 
 La app no pide nombre, RUT, correo ni teléfono. Un reporte no queda ligado a una cuenta ni a un dispositivo.
 
 ## Por cuánto tiempo
 
+- La bitácora de consultas borra cada consulta a los **365 días** (`CONSULTAS_DIAS`) y el registro de cada request a los **90 días** (`SOLICITUDES_DIAS`). Solo la puede leer el equipo, desde el servidor o con su llave (`CONSULTAS_TOKEN`).
 - La app borra los reportes de vecinos a los **90 días** (`RETENCION_DIAS` en `hif/calle.py`). El borrado ocurre cada vez que alguien guarda o consulta un reporte.
 - Los reportes de demostración del equipo no vencen y van marcados como «de demostración». **Ojo:** con el servidor en modo demostración (`--demo`), todo reporte nuevo queda marcado así y tampoco vence. Se borran con `python scripts/cargar_audios.py --borrar-demo`.
 - Los servicios externos guardan los datos según sus propias reglas (ver la tabla siguiente).

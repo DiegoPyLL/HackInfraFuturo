@@ -5,6 +5,7 @@ import type { Cita, Frase, Hallazgo } from "../tipos";
 import { tocar, useVoces } from "../voces";
 import { Borrador, fechaCorta } from "./comun";
 import { Desplegable } from "./Recorrido";
+import { Valoracion } from "./Valoracion";
 
 /** «▶ Escuchar»: lee en voz alta por el canal único de narración (voces.ts): si sonaba otra cosa, la corta. */
 export function Escuchar({ clave, frases }: { clave: string; frases: Frase[] }) {
@@ -86,6 +87,8 @@ interface Props {
   c: Condensado;
   /** Sin «Lo que puedes hacer» ni el botón del detalle (versión solo respuesta + contraste). */
   soloRespuesta?: boolean;
+  /** Su id en la bitácora de consultas: con él, «¿Te sirvió?». */
+  consulta?: string;
   /** Identifica la narración de este reporte (la investigación): la que suena sola usa la misma. */
   clave: string;
   puedeLeer: boolean;
@@ -95,7 +98,7 @@ interface Props {
 
 /** «Tu reporte»: lo esencial en un minuto. El resto queda tras «Ver todo el detalle». La respuesta final suena sola
  *  desde App (una a la vez, por voces.ts); aquí queda el botón para volver a escucharla. */
-export function Reporte({ c, clave, puedeLeer, detalle, onDetalle, soloRespuesta = false }: Props) {
+export function Reporte({ c, clave, consulta, puedeLeer, detalle, onDetalle, soloRespuesta = false }: Props) {
   const [borrador, setBorrador] = useState(false);
   return (
     <section className="reporte" aria-labelledby="titulo-reporte">
@@ -181,6 +184,8 @@ export function Reporte({ c, clave, puedeLeer, detalle, onDetalle, soloRespuesta
           <strong>No sabemos:</strong> {c.noSabemos[0]}{c.noSabemos.length > 1 ? ` (y ${c.noSabemos.length - 1} más en el detalle)` : ""}
         </p>
       )}
+
+      {consulta && <Valoracion key={consulta} consulta={consulta} />}
 
       {!soloRespuesta && <button type="button" className="boton-detalle" aria-expanded={detalle} onClick={onDetalle}>
         {detalle ? "Ocultar el detalle" : "Ver todo el detalle"}

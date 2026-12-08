@@ -53,6 +53,9 @@ TAGS = [
     {"name": "MCP", "description": "El servidor MCP en la misma app: ley chilena y las herramientas por comuna, para "
                                    "agentes (claude.ai, Claude Code y cualquier cliente MCP)."},
     {"name": "Pantalla", "description": "Rutas que solo usa el globo (configuración, voz, imágenes)."},
+    {"name": "Bitácora", "description": "Cada consulta al sistema queda guardada, indexada y con su traza "
+                                        "(hif/consultas.py, docs/CONSULTAS.md). Leerla pide estar en el servidor o la "
+                                        "llave CONSULTAS_TOKEN; cada respuesta trae su id en X-Solicitud-Id."},
 ]
 
 # ---------- piezas reutilizables ----------
@@ -125,7 +128,9 @@ def _op(tag: str, resumen: str, descripcion: str, respuesta: dict[str, Any], *, 
         op["responses"][str(codigo)] = _json(ERROR, {400: "Entrada inválida", 404: "No existe",
                                                      500: "Falló la investigación",
                                                      502: "El servicio externo falló",
-                                                     503: "Falta la llave del servicio"}[codigo])
+                                                     503: "Falta la llave del servicio",
+                                                     403: "Sin permiso para leer la bitácora",
+                                                     429: "Demasiadas seguidas"}[codigo])
     if parametros:
         op["parameters"] = parametros
     if cuerpo:
@@ -228,6 +233,81 @@ HALLAZGO = _obj({
 ESQUEMAS = {"Fuente": FUENTE, "Proyecto": PROYECTO, "Capa": CAPA, "Error": ERROR}
 
 # ---------- rutas ----------
+
+# ---------- la bitácora de consultas (hif/consultas.py, hif/zona/api_consultas.py) ----------
+_ID_CONSULTA = {"name": "id", "in": "path", "required": True, "schema": _s(), "description": "Id de la consulta: "
+                "el que trajo la respuesta de la investigación en la cabecera X-Solicitud-Id.",
+                "example": "20261208-031522.123-a1b2c3"}
+_FILTROS_CONSULTAS = [
+    _q("q", _s(), "Palabras en la pregunta, el lugar, la comuna, el tipo o la respuesta (sin tildes ni mayúsculas)."),
+    _q("estado", _s(enum=["en_curso", "respondida", "sin_respuesta", "aclaracion", "fuera_de_alcance", "error",
+                          "cortada"]), "Cómo terminó."),
+    _q("canal", _s(enum=["web", "api_v1", "mcp", "codigo"]), "Por dónde entró."),
+    _q("origen", _s(enum=["pantalla", "agente", "enlace", "demo"]), "En la web: escrita en pantalla, pedida a AnIA o "
+       "desde un enlace."),
+    _q("tipo", _s(), "Tipo de consulta (ver /api/salud → tipos)."),
+    _q("comuna", _s(), "Comuna donde quedó ubicado el lugar.", ejemplo="Las Condes"),
+    _q("lente", _s(), "ciudad, industria o mar."),
+    _q("sesion", _s(), "La sesión del navegador (cabecera X-Sesion): las consultas de una misma persona."),
+    _q("visitante", _s(), "El seudónimo de quien preguntó (nunca la IP)."),
+    _q("huella", _s(), "Las consultas con la misma pregunta escrita distinto."),
+    _q("desde", _s(format="date-time"), "Desde esta fecha (ISO, UTC)."),
+    _q("hasta", _s(format="date-time"), "Hasta esta fecha, sin incluirla."),
+    _q("valorada", _s(enum=["util", "no_util"]), "Solo las que alguien marcó como útiles o no."),
+]
+_FILA_CONSULTA = _obj({"id": _s(), "inicio": _s(format="date-time"), "estado": _s(), "canal": _s(), "origen": _s(),
+                       "pregunta": _s(), "lugar_pedido": _s(), "comuna": _s(), "tipo": _s(), "perfil": _s(),
+                       "lente": _s(), "respuesta": _s(), "con_respuesta": _i(), "segundos": _n(), "fuentes_ok": _i(),
+                       "fuentes_error": _i(), "sesion": _s(), "visitante": _s()})
+BITACORA: dict[str, dict[str, Any]] = {
+    "/api/consultas": {"get": _op(
+        "Bitácora", "Buscar consultas",
+        "Las consultas que se le han hecho al sistema, las más nuevas primero, con filtros y búsqueda por palabras. "
+        "Pagina con `antes` = el `siguiente` de la respuesta anterior.",
+        _json(_obj({"consultas": _lista(_FILA_CONSULTA), "siguiente": _s("Id para pedir la página siguiente")})),
+        errores=(403,), parametros=[*_FILTROS_CONSULTAS, _q("limite", _i(), "Hasta 500.", ejemplo=50),
+                                    _q("antes", _s(), "Paginación: las anteriores a este id.")])},
+    "/api/consultas/resumen": {"get": _op(
+        "Bitácora", "Qué pregunta la gente y qué no sabemos responder",
+        "De los últimos `dias` días: totales (consultas, personas, tasa de respuesta, segundos mediana y p90, "
+        "tokens), por día, estado, tipo, canal, origen y comuna; las preguntas frecuentes; las que nunca se "
+        "respondieron (lo que hay que construir); cada fuente con su tasa de error; las valoraciones y la latencia "
+        "de cada ruta.",
+        _json(_obj({"totales": _obj({}), "frecuentes": _lista(_obj({})), "sin_respuesta": _lista(_obj({})),
+                    "fuentes": _lista(_obj({})), "valoraciones": _obj({}), "rutas": _lista(_obj({}))})),
+        errores=(403,), parametros=[_q("dias", _i(), "Ventana en días.", ejemplo=30)])},
+    "/api/consultas/exportar": {"get": _op(
+        "Bitácora", "Exportar consultas (JSON Lines o CSV)",
+        "Todas las que calzan con los filtros, en orden, para una planilla o para evaluar el sistema.",
+        {"description": "Un archivo", "content": {"application/x-ndjson": {"schema": _s()},
+                                                  "text/csv": {"schema": _s()}}},
+        errores=(403,), parametros=[*_FILTROS_CONSULTAS, _q("formato", _s(enum=["jsonl", "csv"]), "Formato.")])},
+    "/api/consultas/{id}": {"get": _op(
+        "Bitácora", "Una consulta, con su trazabilidad",
+        "Lo que se pidió, lo que entendió el motor, lo que respondió, cada fuente con su estado y sus milisegundos, "
+        "las valoraciones, el request que la trajo y cuántas veces se hizo la misma pregunta. Con `traza=1`, cada "
+        "evento que vio la pantalla, en orden.",
+        _json(_obj({"id": _s(), "estado": _s(), "pregunta": _s(), "respuesta": _s(), "fuentes": _lista(_obj({})),
+                    "valoraciones": _lista(_obj({})), "traza": _lista(_obj({}))})),
+        errores=(403, 404), parametros=[_ID_CONSULTA, _q("traza", _s(enum=["1", "0"]), "Incluir la traza.")])},
+    "/api/consultas/{id}/valoracion": {"post": _op(
+        "Bitácora", "¿Te sirvió esta respuesta?",
+        "Quien hizo la consulta dice si le sirvió y, si quiere, qué le faltó. Sin RUT, correos, teléfonos ni nombres "
+        "(se quitan antes de guardar). En el sitio público se guarda solo el sí o el no.",
+        _json(_obj({"ok": {"type": "boolean"}, "comentario_guardado": {"type": "boolean"}})),
+        errores=(400, 404, 429), parametros=[_ID_CONSULTA],
+        cuerpo=_cuerpo(_obj({"util": {"type": "boolean"}, "comentario": _s(maxLength=600)}, ["util"]),
+                       {"util": False, "comentario": "No dijo a qué hora pasa el camión"}))},
+    "/api/solicitudes": {"get": _op(
+        "Bitácora", "Cada request a la API",
+        "Ruta, método, código, milisegundos, bytes, canal, seudónimo de quien llamó y versión del código. Los más "
+        "nuevos primero.",
+        _json(_obj({"solicitudes": _lista(_obj({}))})), errores=(403,),
+        parametros=[_q("ruta", _s(), "Prefijo de la ruta.", ejemplo="/api/investigar"),
+                    _q("estado", _i(), "Código HTTP."), _q("visitante", _s(), "Seudónimo."),
+                    _q("desde", _s(format="date-time"), "Desde (ISO, UTC)."), _q("limite", _i(), "Hasta 1000.")])},
+}
+
 
 PATHS: dict[str, dict[str, Any]] = {
     "/api/preguntar": {"post": _op(
@@ -524,6 +604,7 @@ PATHS: dict[str, dict[str, Any]] = {
         _json(_obj({"id": _s(), "texto": _s(), "verificado": {"type": "boolean", "const": False}})),
         errores=(400, 502),
         cuerpo=_cuerpo(_obj({"texto": _s(), "lat": _n(), "lon": _n(), "lugar": _s(maxLength=200)}, ["texto"])))},
+    **BITACORA,
     "/api/salud": {"get": _op(
         "Pantalla", "Estado y catálogos",
         "Qué servicios hay (IA, Firecrawl, voz, globo), las comunas precargadas, los tipos de consulta, perfiles, "

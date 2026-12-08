@@ -21,6 +21,8 @@ export interface Estado {
   fuera?: string;
   error?: string;
   fin?: { segundos: number; uso: Uso };
+  /** El id de esta consulta en la bitácora (hif/consultas.py). */
+  consulta?: string;
 }
 
 export const INICIAL: Estado = { fase: "inicio", etapa: 0, fuentes: {} };
@@ -83,6 +85,8 @@ export function reducir(s: Estado, a: Accion): Estado {
       return { ...s, fuera: e.mensaje };
     case "error":
       return { ...s, fase: "error", error: e.mensaje };
+    case "consulta":
+      return { ...s, consulta: e.id };
     case "fin":
       return { ...s, fase: s.fase === "error" ? "error" : "listo", etapa: s.fuera || s.aclaracion?.bloquea ? 1 : 5, fin: { segundos: e.segundos, uso: e.uso } };
     default:

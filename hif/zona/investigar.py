@@ -25,7 +25,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from hif import calle
+from hif import calle, consultas
 from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
@@ -283,6 +283,8 @@ def _opciones_lugar() -> list[dict[str, str]]:
             for s, p in lentes.precargas().items() if s in lentes.LENTE_DE_PRECARGA]
 
 
+# cada consulta queda en la bitácora (hif/consultas.py), venga de la web, AnIA, /v1, el MCP o un script
+@consultas.registrada
 def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str = "",
                hoy: date | None = None) -> Iterator[dict[str, Any]]:
     t0, uso, hoy = time.monotonic(), llm.Uso(), hoy or date.today()

@@ -1,0 +1,61 @@
+/* /consultas: la bitácora de consultas. Mismos tokens que estilos.css. */
+.bitacora { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; display: flex; flex-direction: column; gap: 20px; }
+.bitacora h1 { margin: 0; font-size: 28px; letter-spacing: -.02em; }
+.bitacora h2 { margin: 0 0 8px; font-size: 15px; }
+.bitacora h3 { margin: 16px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); }
+.bitacora-cabeza { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bitacora-cabeza .nota { max-width: 680px; margin-top: 6px; }
+.bitacora-dias { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texto-2); }
+.bitacora-dias select, .bitacora-buscar input, .bitacora-llave input { font: inherit; font-size: 14px; color: var(--texto); background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-interno); padding: 8px 12px; }
+.bitacora-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.bitacora-cifra { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--sombra-borde); }
+.bitacora-cifra strong { font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bitacora-cifra span { font-size: 12.5px; color: var(--texto-2); }
+.bitacora-paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; align-items: start; }
+.bitacora-panel { padding: 16px; border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--sombra-borde); min-width: 0; }
+.bitacora-panel > .nota { margin: -4px 0 8px; }
+.bitacora-grupos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.bitacora-grupos li, .bitacora-comentarios li { display: flex; flex-direction: column; gap: 1px; }
+.bitacora-grupos .enlace, .bitacora-comentarios .enlace { padding: 0; text-align: left; font-size: 14px; }
+.bitacora small { color: var(--texto-2); font-size: 12px; }
+.bitacora-comentarios { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.bitacora-barras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.bitacora-barras li { display: grid; grid-template-columns: 130px 1fr 40px; align-items: center; gap: 8px; }
+.bitacora-barras li > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; padding: 0; }
+.bitacora-barra { height: 10px; border-radius: 3px; background: var(--acento); min-width: 2px; }
+.bitacora-barras small { text-align: right; font-variant-numeric: tabular-nums; }
+.bitacora-lista { display: flex; flex-direction: column; gap: 10px; }
+.bitacora-buscar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bitacora-buscar input { flex: 1; min-width: 220px; }
+.bitacora-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.bitacora-filtros .chip { height: 30px; font-size: 13px; }
+.bitacora-tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.bitacora-tabla th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); padding: 6px 8px; border-bottom: 1px solid var(--borde); }
+.bitacora-tabla td { padding: 8px; border-bottom: 1px solid var(--borde); vertical-align: top; font-variant-numeric: tabular-nums; }
+.bitacora-tabla td small { display: block; margin-top: 2px; }
+.bitacora-tabla .malo { color: var(--serio); font-weight: 600; }
+.bitacora-consultas { background: var(--superficie); border-radius: var(--r-tarjeta); box-shadow: var(--sombra-borde); overflow: hidden; }
+.bitacora-consultas tbody tr { cursor: pointer; }
+@media (hover: hover) { .bitacora-consultas tbody tr:hover { background: var(--superficie-2); } }
+.bitacora-consultas td:nth-child(1) { white-space: nowrap; width: 120px; }
+.bitacora-consultas td:nth-child(4), .bitacora-consultas td:nth-child(5) { white-space: nowrap; }
+.bitacora-ficha { position: fixed; z-index: 10; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px 40px; background: var(--superficie); box-shadow: var(--sombra-flotante); animation: entrar-lado 220ms var(--ease-out) both; }
+.bitacora-ficha h2 { font-size: 19px; line-height: 1.3; padding-right: 28px; }
+.bitacora-ficha .globo-cerrar { top: 14px; right: 16px; }
+.bitacora-respuesta { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--acento); background: var(--acento-suave); border-radius: 0 var(--r-interno) var(--r-interno) 0; font-size: 14.5px; }
+.bitacora-campos { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; margin: 0; font-size: 13.5px; }
+.bitacora-campos dt { color: var(--texto-2); }
+.bitacora-campos dd { margin: 0; overflow-wrap: anywhere; }
+.bitacora-traza { max-height: 50vh; overflow: auto; margin: 10px 0 0; padding: 10px; border-radius: var(--r-interno); background: var(--superficie-2); font-size: 11.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bitacora-llave { max-width: 520px; }
+.bitacora-llave form { display: flex; gap: 8px; }
+.bitacora-llave input { flex: 1; }
+@media (max-width: 760px) {
+  .bitacora { padding: 18px 12px 40px; }
+  .bitacora-consultas td:nth-child(3), .bitacora-consultas th:nth-child(3) { display: none; }
+  .bitacora-campos { grid-template-columns: 1fr; }
+  .bitacora-campos dt { margin-top: 6px; }
+}
+.bitacora .sello-bueno { background: var(--bueno-suave); color: var(--bueno); }
+.bitacora .sello-aviso { background: var(--aviso-suave); color: var(--aviso); }
+.bitacora .sello-serio { background: var(--serio-suave); color: var(--serio); }

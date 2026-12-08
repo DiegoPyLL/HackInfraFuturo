@@ -81,8 +81,8 @@ from starlette.responses import FileResponse, Response, StreamingResponse
 from starlette.responses import JSONResponse as _JSONResponse
 from starlette.routing import Route
 
-from hif import config
-from hif.zona import (actuar, afectacion, alturas, api_v1, cerebros, clima, comparar, comunas, contrato, cuadra,
+from hif import config, consultas
+from hif.zona import (actuar, afectacion, alturas, api_consultas, api_v1, cerebros, clima, comparar, comunas, contrato, cuadra,
                       edificios, hallazgos, herramientas, interpretar, investigar, lentes, llm, metodo, metricas, norma,
                       openapi, paginas, plan, publico, salud_datos, simular, voz)
 
@@ -581,8 +581,11 @@ app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url=
     Route("/api/comparar", comparar_ruta, methods=["POST"]),
     Route("/api/actuar", actuar_ruta, methods=["POST"]),
     Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
+    *api_consultas.RUTAS,
 ])
 api_v1.instalar(app)
+# cada request a /api, /v1 y /mcp queda en la bitácora (hif/consultas.py), con su id en la cabecera X-Solicitud-Id
+app.add_middleware(consultas.Bitacora)
 
 
 def _especificacion() -> dict[str, Any]:

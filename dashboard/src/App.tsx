@@ -214,7 +214,7 @@ export function App() {
   const conAgente = !!salud?.voz;
   const agente = useAgente({
     onInvestigar: (c) => {
-      const r = inv.lanzar(c);
+      const r = inv.lanzar({ ...c, origen: "agente" });
       setPanel(true);
       return { ...r, listo: !r.nueva && terminada(r.inv.s) ? digest(r.inv) : undefined };
     },
@@ -294,14 +294,14 @@ export function App() {
   /** Corre una consulta desde la pantalla (portada sin agente, pines, ?lugar=&pregunta=) y la muestra. */
   const buscar = (c: Consulta) => {
     setPanel(true);
-    inv.lanzar(c, { enfocar: true });
+    inv.lanzar({ origen: "pantalla", ...c }, { enfocar: true });
   };
 
   const autoCorrida = useRef(false);
   useEffect(() => {
     if (salud && inicial.lugar && inicial.pregunta && !autoCorrida.current) {
       autoCorrida.current = true;
-      buscar(inicial);
+      buscar({ ...inicial, origen: "enlace" });
     }
   }, [salud]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -333,7 +333,7 @@ export function App() {
   const agregarLugar = (lugar: string) => {
     const base = consulta ?? inv.actual()[inv.actual().length - 1]?.consulta;
     if (!base) return;
-    const r = inv.lanzar({ ...base, lugar, lente: "" }, { enfocar: true });
+    const r = inv.lanzar({ ...base, lugar, lente: "", origen: "pantalla" }, { enfocar: true });
     setPanel(true);
     if (r.nueva) {
       agente.contar(`La persona agregó desde la pantalla otro lugar: ${lugar} (investigación #${r.inv.n}, con la pregunta `
@@ -499,7 +499,7 @@ export function App() {
                   {s.error && <p className="aviso aviso-error">{s.error}</p>}
                   {s.fuera && <section className="tarjeta"><p className="antetitulo">Fuera de alcance</p><p>{s.fuera}</p></section>}
                   {listoReporte && actual && (
-                    <Reporte c={condensado} clave={actual.id} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)}
+                    <Reporte c={condensado} clave={actual.id} consulta={s.consulta} puedeLeer={!!salud?.narrar} detalle={detalle} onDetalle={() => setDetalle(!detalle)}
                              soloRespuesta={SOLO_RESPUESTA} />
                   )}
                   {!s.fuera && corriendo && s.etapa >= 3 && (

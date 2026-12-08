@@ -194,7 +194,9 @@ export type Evento =
   | ({ evento: "aclaracion" } & Aclaracion)
   | { evento: "fuera_de_alcance"; mensaje: string }
   | { evento: "error"; mensaje: string }
-  | { evento: "fin"; segundos: number; uso: Uso };
+  | { evento: "fin"; segundos: number; uso: Uso }
+  /** No viene del motor: es el id de la consulta en la bitácora (cabecera X-Solicitud-Id), para «¿Te sirvió?». */
+  | { evento: "consulta"; id: string };
 
 export interface Salud {
   ok: boolean; ia: boolean; firecrawl: boolean; globo?: MapaConfig["proveedor"]; modelo: string; modelo_rapido: string;
@@ -208,7 +210,11 @@ export interface Salud {
   estados: Record<EstadoProyecto, string>;
 }
 
-export interface Consulta { lugar: string; pregunta: string; perfil: string; lente?: string }
+export interface Consulta {
+  lugar: string; pregunta: string; perfil: string; lente?: string;
+  /** De dónde salió (queda en la bitácora de consultas): escrita en pantalla, pedida a AnIA o desde un enlace. */
+  origen?: "pantalla" | "agente" | "enlace";
+}
 
 // ---------- Agente de ElevenLabs (hif/zona/voz.py) y hallazgos que declara la persona (hif/zona/hallazgos.py) ----------
 
