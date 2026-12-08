@@ -2,6 +2,7 @@ import { ConversationProvider } from "@elevenlabs/react";
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { quitarCarga } from "./carga";
 import "./estilos.css";
 
 // CesiumJS carga sus workers y assets desde aquí (los copia scripts/copiar-cesium.mjs a public/cesium/), bajo la base de Vite.
@@ -16,6 +17,8 @@ const SaludDatos = lazy(() => import("./salud/SaludDatos").then((m) => ({ defaul
 // /consultas: la bitácora de consultas, para el equipo (src/consultas/Consultas.tsx, hif/consultas.py)
 const Consultas = lazy(() => import("./consultas/Consultas").then((m) => ({ default: m.Consultas })));
 const ruta = window.location.pathname.slice(import.meta.env.BASE_URL.length - 1).replace(/\/+$/, "");
+// Las páginas sin globo no tienen nada pesado que esperar: la pantalla de carga se va apenas se dibujan
+if (["/metricas", "/indice", "/consultas", "/salud-datos"].includes(ruta)) requestAnimationFrame(quitarCarga);
 
 createRoot(document.getElementById("raiz")!).render(ruta === "/metricas" || ruta === "/indice" ? (
   <StrictMode>

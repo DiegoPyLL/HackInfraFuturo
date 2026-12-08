@@ -14,6 +14,7 @@ convierte a trazos para que el logo se vea igual en GitHub, donde no está la fu
     docs/marca/simbolo.svg                 solo el rombo
     docs/marca/compartir.png               1280 x 640, la vista previa al compartir el enlace
     dashboard/public/favicon.svg, favicon.ico, apple-touch-icon.png, icono-192.png, icono-512.png, compartir.png
+    dashboard/index.html                   el logo de la pantalla de carga, entre las marcas «carga:logo»
 
 Los PNG se dibujan desde los mismos SVG con Edge (Playwright, channel="msedge"), sin bajar un navegador.
 """
@@ -21,6 +22,7 @@ Los PNG se dibujan desde los mismos SVG con Edge (Playwright, channel="msedge"),
 from __future__ import annotations
 
 import io
+import re
 from functools import cache
 from pathlib import Path
 
@@ -146,6 +148,34 @@ def compartir() -> str:
 """
 
 
+def logo_de_carga() -> str:
+    """El logo de la pantalla de carga (dashboard/index.html): va escrito dentro de la página para que se vea al
+    instante, antes de que lleguen la letra y el código. El nombre es un trazo, con un decimal para que pese poco."""
+    trazo, ancho = texto_a_trazo(NOMBRE, 800, 40, 0, 32, -0.04)
+    trazo = re.sub(r"-?\d+\.\d+", lambda m: f"{float(m.group()):.1f}".rstrip("0").rstrip("."), trazo)
+    return f"""<div class="carga-marca">
+          <svg class="carga-simbolo" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true">
+            <rect x="10.5" y="10.5" width="43" height="43" rx="9" transform="rotate(45 32 32)" fill="{AMARILLO}"/>
+            <circle cx="32" cy="32" r="11.5" fill="none" stroke="{NEGRO}" stroke-width="6"/>
+            <circle class="carga-punto" cx="32" cy="32" r="3.6" fill="{NEGRO}"/>
+          </svg>
+        </div>
+        <svg class="carga-nombre" viewBox="0 0 {ancho:.0f} 42" width="{ancho:.0f}" height="42" role="img" aria-label="{NOMBRE}">
+          <path d="{trazo}" fill="#fff"/>
+        </svg>"""
+
+
+def escribir_carga() -> None:
+    """Pone el logo en dashboard/index.html, entre <!-- carga:logo --> y <!-- /carga:logo -->."""
+    ruta = RAIZ / "dashboard" / "index.html"
+    pagina = ruta.read_text(encoding="utf-8")
+    sangria = "\n        "
+    nueva, cuantas = re.subn(r"(<!-- carga:logo -->).*?(<!-- /carga:logo -->)",
+                             lambda m: m.group(1) + sangria + logo_de_carga() + sangria + m.group(2), pagina, flags=re.S)
+    if cuantas == 1 and nueva != pagina:
+        ruta.write_text(nueva, encoding="utf-8", newline="\n")
+
+
 def png(svg: str, ancho: int, alto: int, fondo: str = "transparent") -> bytes:
     from playwright.sync_api import sync_playwright
 
@@ -176,6 +206,7 @@ def main() -> None:
     (PUBLICO / "icono-512.png").write_bytes(png(app, 512, 512, NEGRO))
     grande = Image.open(io.BytesIO(png(ico, 256, 256)))
     grande.save(PUBLICO / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    escribir_carga()
     print("Marca escrita en docs/marca/ y dashboard/public/")
 
 

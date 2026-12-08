@@ -21,6 +21,7 @@ import type {
 import { ambientar, TERRENO, vestirEdificios } from "./ambiente";
 import { centroVisible, configurarControles, duracion, volarAEsfera } from "./camara";
 import { colorNorma, principal } from "./colores";
+import { quitarCarga } from "../carga";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
 import { Division } from "./Division";
 import { AsaHoja } from "../componentes/AsaHoja";
@@ -82,6 +83,21 @@ interface Props {
   onPanel?: (panel: "cuadra" | "antes" | null) => void;
   /** AnIA pidió revisar una cuadra: «Tu cuadra» se abre en ese punto. `n` cambia en cada pedido. */
   pedidoCuadra?: PedidoCuadra;
+}
+
+/** Quita la pantalla de carga cuando el globo ya trajo las imágenes de su primera vista: la cola de teselas se llenó
+ *  y volvió a cero. En el modo Google 3D no hay globo que avise: se espera un momento fijo. */
+function avisarCuandoCargue(v: Viewer) {
+  const globo = v.scene.globe;
+  if (!globo) { window.setTimeout(quitarCarga, 2500); return; }
+  let pidio = false;
+  const dejar = globo.tileLoadProgressEvent.addEventListener((enCola: number) => {
+    if (enCola > 0) { pidio = true; return; }
+    if (!pidio) return;
+    dejar();
+    // un respiro para que el último cuadro se dibuje antes de mostrarlo
+    window.setTimeout(quitarCarga, 250);
+  });
 }
 
 export interface PinLugar { id: string; nombre: string; lat: number; lon: number; listo: boolean }
@@ -242,6 +258,7 @@ export default function Globo(props: Props) {
       setModo(m);
       onModo(m);
       setViewer(v);
+      avisarCuandoCargue(v);
       if (import.meta.env.DEV) (window as unknown as { __globo: Viewer }).__globo = v; // pruebas de punta a punta
     })();
     return () => {

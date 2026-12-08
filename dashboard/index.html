@@ -16,8 +16,56 @@
     <meta property="og:description" content="¿Qué proyectos vienen cerca de mi casa y cómo cambia mi calidad de vida? 345 comunas de Chile, cada dato con su fuente." />
     <meta property="og:image" content="/compartir.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Pantalla de carga: está escrita aquí, sin depender del código ni de la letra, para que se vea al instante.
+         La quita src/carga.ts cuando el globo ya trajo su primera vista (o, a más tardar, a los 15 s). Si el código
+         no llega a correr, se va sola a los 25 s. -->
+    <style>
+      #carga { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #141414; color: #a9a99f;
+               font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+               transition: opacity .45s ease, visibility 0s linear .45s; animation: carga-sola .5s ease 25s forwards; }
+      #carga.carga-fuera { opacity: 0; visibility: hidden; }
+      .carga-centro { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; translate: 0 -4vh; }
+      .carga-marca { position: relative; width: clamp(84px, 24vw, 112px); aspect-ratio: 1; }
+      /* dos ondas con la forma del rombo, que salen del símbolo como un radar */
+      .carga-marca::before, .carga-marca::after { content: ""; position: absolute; inset: 16.4%; border: 2px solid #ffd60a; border-radius: 21%; rotate: 45deg;
+                                                  opacity: 0; animation: carga-onda 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+      .carga-marca::after { animation-delay: 1.2s; }
+      .carga-simbolo { position: relative; display: block; width: 100%; height: 100%; animation: carga-latido 2.4s ease-in-out infinite; }
+      .carga-punto { animation: carga-mirar 2.4s ease-in-out infinite; }
+      .carga-nombre { display: block; width: clamp(170px, 50vw, 230px); height: auto; margin-top: 2px; }
+      .carga-texto { margin: 0; }
+      .carga-barra { width: 132px; height: 3px; border-radius: 3px; background: #2e2e2b; overflow: hidden; }
+      .carga-barra::before { content: ""; display: block; width: 40%; height: 100%; border-radius: 3px; background: #ffd60a; animation: carga-avance 1.5s ease-in-out infinite; }
+      @keyframes carga-onda { 0% { opacity: .6; scale: 1; } 100% { opacity: 0; scale: 1.8; } }
+      @keyframes carga-latido { 50% { scale: 1.05; } }
+      @keyframes carga-mirar { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(2.2px, -1.6px); } 60% { transform: translate(-2.2px, 1.6px); } }
+      @keyframes carga-avance { 0% { translate: -110% 0; } 100% { translate: 260% 0; } }
+      @keyframes carga-sola { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) {
+        .carga-marca::before, .carga-marca::after, .carga-simbolo, .carga-punto { animation: none; }
+        .carga-barra::before { animation-duration: 3s; }
+      }
+    </style>
   </head>
   <body>
+    <div id="carga" role="status" aria-live="polite">
+      <div class="carga-centro">
+        <!-- carga:logo -->
+        <div class="carga-marca">
+          <svg class="carga-simbolo" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true">
+            <rect x="10.5" y="10.5" width="43" height="43" rx="9" transform="rotate(45 32 32)" fill="#ffd60a"/>
+            <circle cx="32" cy="32" r="11.5" fill="none" stroke="#141414" stroke-width="6"/>
+            <circle class="carga-punto" cx="32" cy="32" r="3.6" fill="#141414"/>
+          </svg>
+        </div>
+        <svg class="carga-nombre" viewBox="0 0 229 42" width="229" height="42" role="img" aria-label="Barrioscopio">
+          <path d="M2.4 32V5.6H13.6Q16 5.6 18 6Q19.9 6.4 21.3 7.3Q22.7 8.2 23.4 9.5Q24.1 10.8 24.1 12.6Q24.1 14.2 23.5 15.4Q22.8 16.6 21.4 17.3Q20 18.1 17.6 18.3V18.9Q21.6 19.1 23.4 20.7Q25.2 22.4 25.2 25.1Q25.2 27.4 24 28.9Q22.8 30.4 20.4 31.2Q18 32 14.6 32ZM8.6 26.8H14.3Q16.6 26.8 17.7 26.1Q18.9 25.4 18.9 24Q18.9 22.3 17.5 21.5Q16.2 20.7 13.4 20.7H8.6ZM8.6 16.6H12.6Q15.3 16.6 16.6 15.9Q17.8 15.1 17.8 13.6Q17.8 12.1 16.7 11.4Q15.5 10.7 13.1 10.7H8.6ZM32.3 32.6Q30.6 32.6 29.2 31.9Q27.8 31.2 27 29.9Q26.2 28.6 26.2 26.6Q26.2 24.8 26.9 23.6Q27.6 22.4 29 21.7Q30.3 21 32 20.5Q33.8 20.1 35.9 19.8Q37.4 19.5 38.2 19.3Q39.1 19.1 39.5 18.7Q39.9 18.4 39.9 17.7Q39.9 16.6 39.1 15.9Q38.4 15.2 36.8 15.2Q35.8 15.2 34.9 15.6Q34 16 33.4 16.8Q32.8 17.6 32.6 18.8L26.8 17.5Q27.2 15.6 28.1 14.2Q29 12.8 30.4 11.9Q31.7 11.1 33.4 10.7Q35.1 10.3 37 10.3Q40.2 10.3 42.2 11.4Q44.2 12.5 45.2 14.6Q46.2 16.8 46.2 20.1V23.5Q46.2 24.9 46.2 26.3Q46.3 27.8 46.4 29.2Q46.4 30.6 46.5 32H40.9Q40.8 30.9 40.7 29.6Q40.6 28.2 40.5 26.8H39.9Q39.5 28.4 38.4 29.7Q37.4 31 35.8 31.8Q34.3 32.6 32.3 32.6ZM35.1 28Q35.8 28 36.6 27.7Q37.4 27.4 38 26.9Q38.7 26.4 39.2 25.6Q39.8 24.8 40 23.8L39.9 21.3L40.8 21.4Q40.2 21.9 39.4 22.2Q38.5 22.5 37.6 22.7Q36.6 22.8 35.7 23Q34.8 23.2 34.1 23.5Q33.4 23.8 32.9 24.2Q32.5 24.7 32.5 25.6Q32.5 26.7 33.2 27.3Q34 28 35.1 28ZM48.7 32V21.7V10.9H54L54.1 18.4H54.8Q55 15.5 55.8 13.7Q56.6 12 57.9 11.2Q59.2 10.4 61.1 10.4Q61.6 10.4 62.1 10.5Q62.6 10.6 63.2 10.8L62.9 17.7Q62.2 17.4 61.4 17.2Q60.7 17 60 17Q58.6 17 57.5 17.7Q56.5 18.3 55.9 19.6Q55.3 20.9 55.2 22.8V32ZM64.3 32V21.7V10.9H69.7L69.8 18.4H70.4Q70.7 15.5 71.4 13.7Q72.2 12 73.5 11.2Q74.8 10.4 76.8 10.4Q77.2 10.4 77.7 10.5Q78.2 10.6 78.8 10.8L78.6 17.7Q77.8 17.4 77.1 17.2Q76.3 17 75.7 17Q74.2 17 73.2 17.7Q72.1 18.3 71.5 19.6Q70.9 20.9 70.8 22.8V32ZM80 32V10.9H86.4V32ZM83.2 8.4Q81.4 8.4 80.4 7.6Q79.4 6.8 79.4 5.4Q79.4 3.8 80.4 3.1Q81.4 2.3 83.2 2.3Q85.1 2.3 86.1 3.1Q87 3.8 87 5.4Q87 6.8 86.1 7.6Q85.1 8.4 83.2 8.4ZM98.9 32.6Q95.7 32.6 93.3 31.3Q90.8 30.1 89.5 27.6Q88.1 25.2 88.1 21.4Q88.1 17.6 89.5 15.2Q90.9 12.7 93.3 11.5Q95.8 10.3 98.9 10.3Q102.1 10.3 104.6 11.6Q107 12.8 108.4 15.3Q109.7 17.7 109.7 21.4Q109.7 25.3 108.3 27.7Q106.9 30.2 104.4 31.4Q102 32.6 98.9 32.6ZM99.1 27.8Q100.4 27.8 101.4 27.2Q102.3 26.5 102.7 25.2Q103.2 23.8 103.2 21.8Q103.2 19.7 102.7 18.3Q102.2 16.8 101.2 16.1Q100.2 15.3 98.8 15.3Q97.4 15.3 96.5 16Q95.6 16.6 95.1 18Q94.6 19.4 94.6 21.4Q94.6 24.6 95.8 26.2Q97 27.8 99.1 27.8ZM120.4 32.6Q118.3 32.6 116.5 32.2Q114.8 31.8 113.5 31Q112.2 30.2 111.4 29Q110.6 27.8 110.4 26.3L115.5 24.7Q115.8 25.6 116.4 26.3Q117 27.1 118.1 27.5Q119.2 27.9 120.8 27.9Q122.3 27.9 123.2 27.5Q124.1 27 124.1 26.1Q124.1 25.5 123.6 25.2Q123.2 24.8 122.2 24.5Q121.3 24.2 119.7 23.9Q118.1 23.5 116.5 23Q114.9 22.6 113.6 21.8Q112.3 21.1 111.6 19.9Q110.8 18.8 110.8 17Q110.8 15 111.9 13.5Q113 12 115 11.2Q117.1 10.3 120 10.3Q122.6 10.3 124.6 11Q126.6 11.7 127.9 13.1Q129.2 14.5 129.5 16.6L124.2 18Q124.1 17.1 123.6 16.4Q123 15.7 122.1 15.3Q121.2 15 119.9 15Q118.4 15 117.6 15.5Q116.8 16 116.8 16.7Q116.8 17.4 117.3 17.8Q117.8 18.2 118.9 18.5Q120 18.8 121.4 19.1Q123 19.4 124.5 19.8Q126 20.3 127.3 21Q128.6 21.7 129.3 22.8Q130.1 24 130.1 25.8Q130.1 27.9 129 29.4Q127.8 30.9 125.7 31.7Q123.5 32.6 120.4 32.6ZM141.7 32.6Q139 32.6 136.9 31.8Q134.8 31 133.5 29.5Q132.1 28.1 131.4 26.1Q130.7 24.1 130.7 21.7Q130.7 19.2 131.4 17.2Q132.1 15.1 133.5 13.6Q134.8 12 136.9 11.2Q138.9 10.3 141.6 10.3Q144.4 10.3 146.4 11.3Q148.4 12.3 149.5 13.9Q150.6 15.6 150.8 17.7L144.9 19.2Q144.9 17.9 144.4 17Q143.9 16.1 143.1 15.7Q142.3 15.3 141.3 15.3Q140.3 15.3 139.6 15.7Q138.8 16.1 138.3 16.9Q137.8 17.6 137.5 18.8Q137.2 19.9 137.2 21.4Q137.2 23.5 137.7 24.9Q138.2 26.4 139.3 27.1Q140.3 27.8 141.8 27.8Q143.4 27.8 144.2 27.1Q145 26.5 145.4 25.5Q145.7 24.5 145.7 23.5L151.4 24.5Q151.4 26 150.8 27.5Q150.3 29 149.1 30.1Q147.9 31.2 146.1 31.9Q144.3 32.6 141.7 32.6ZM162.3 32.6Q159.2 32.6 156.7 31.3Q154.3 30.1 152.9 27.6Q151.6 25.2 151.6 21.4Q151.6 17.6 152.9 15.2Q154.3 12.7 156.8 11.5Q159.2 10.3 162.4 10.3Q165.6 10.3 168 11.6Q170.4 12.8 171.8 15.3Q173.2 17.7 173.2 21.4Q173.2 25.3 171.7 27.7Q170.3 30.2 167.9 31.4Q165.4 32.6 162.3 32.6ZM162.5 27.8Q163.9 27.8 164.8 27.2Q165.7 26.5 166.2 25.2Q166.6 23.8 166.6 21.8Q166.6 19.7 166.1 18.3Q165.6 16.8 164.7 16.1Q163.7 15.3 162.2 15.3Q160.8 15.3 159.9 16Q159 16.6 158.5 18Q158 19.4 158 21.4Q158 24.6 159.2 26.2Q160.4 27.8 162.5 27.8ZM174.9 38.5V20.6V10.9H180.3L180.3 17L180.9 17.1Q181.3 14.8 182.2 13.3Q183.1 11.8 184.6 11.1Q186 10.3 187.9 10.3Q190.6 10.3 192.5 11.6Q194.4 13 195.5 15.5Q196.5 18 196.5 21.5Q196.5 24.9 195.5 27.4Q194.6 29.8 192.7 31.2Q190.8 32.6 188.2 32.6Q186.2 32.6 184.9 31.8Q183.5 31.1 182.6 29.7Q181.6 28.2 181.1 26.1H180.4Q180.7 27.2 180.9 28.4Q181.1 29.5 181.2 30.6Q181.3 31.7 181.3 32.8V38.5ZM185.8 27.4Q187.1 27.4 188 26.7Q188.9 25.9 189.3 24.6Q189.8 23.3 189.8 21.6Q189.8 19.8 189.3 18.5Q188.8 17.2 187.9 16.4Q186.9 15.7 185.6 15.7Q184.6 15.7 183.8 16.2Q183 16.6 182.4 17.4Q181.8 18.2 181.6 19.2Q181.3 20.2 181.3 21.3V22Q181.3 22.9 181.5 23.7Q181.7 24.5 182.1 25.2Q182.5 25.8 183.1 26.3Q183.6 26.8 184.3 27.1Q185 27.4 185.8 27.4ZM198.3 32V10.9H204.8V32ZM201.6 8.4Q199.7 8.4 198.7 7.6Q197.8 6.8 197.8 5.4Q197.8 3.8 198.7 3.1Q199.7 2.3 201.6 2.3Q203.4 2.3 204.4 3.1Q205.4 3.8 205.4 5.4Q205.4 6.8 204.4 7.6Q203.4 8.4 201.6 8.4ZM217.2 32.6Q214.1 32.6 211.6 31.3Q209.2 30.1 207.8 27.6Q206.5 25.2 206.5 21.4Q206.5 17.6 207.9 15.2Q209.2 12.7 211.7 11.5Q214.2 10.3 217.3 10.3Q220.5 10.3 222.9 11.6Q225.4 12.8 226.7 15.3Q228.1 17.7 228.1 21.4Q228.1 25.3 226.7 27.7Q225.2 30.2 222.8 31.4Q220.3 32.6 217.2 32.6ZM217.4 27.8Q218.8 27.8 219.7 27.2Q220.6 26.5 221.1 25.2Q221.6 23.8 221.6 21.8Q221.6 19.7 221.1 18.3Q220.6 16.8 219.6 16.1Q218.6 15.3 217.1 15.3Q215.8 15.3 214.8 16Q213.9 16.6 213.4 18Q213 19.4 213 21.4Q213 24.6 214.1 26.2Q215.3 27.8 217.4 27.8Z" fill="#fff"/>
+        </svg>
+        <!-- /carga:logo -->
+        <p class="carga-texto">Cargando el mapa de Chile…</p>
+        <div class="carga-barra" aria-hidden="true"></div>
+      </div>
+    </div>
     <div id="raiz"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

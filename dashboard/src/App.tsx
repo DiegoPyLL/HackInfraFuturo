@@ -10,6 +10,7 @@ import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas, LeyendaCapas } from "./componentes/ControlCapas";
 import { ControlClima } from "./componentes/ControlClima";
+import { quitarCarga } from "./carga";
 import { ControlComunas, type PedidoComunas } from "./componentes/ControlComunas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
@@ -78,6 +79,8 @@ export function App() {
   const [config, setConfig] = useState<MapaConfig>();
   const [modo, setModo] = useState<MapaConfig["proveedor"]>();
   const [sinGlobo, setSinGlobo] = useState("");
+  // sin globo 3D no hay nada que esperar: la pantalla de carga se va (con globo, la quita él cuando está listo)
+  useEffect(() => { if (sinGlobo) quitarCarga(); }, [sinGlobo]);
   const [panel, setPanel] = useState(true);
   // En el celular el panel es una hoja que sube desde abajo: a media pantalla o completa (cerrada = `panel` en falso).
   const [hoja, setHoja] = useState<"media" | "completa">("media");
