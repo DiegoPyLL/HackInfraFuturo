@@ -18,7 +18,8 @@
 - El navegador nunca ve la llave: pide una URL firmada a `GET /api/voz/sesion` y abre la conversación con ella.
   Por defecto en **solo texto** (`text_only`, que el agente permite sobrescribir); el micrófono es opcional.
 - «▶ Escuchar» lee el reporte corto con `narrar()`: la voz `a7NxsR5B1mpwgpVa10g3` y el modelo `eleven_v4`, con
-  etiquetas de tono ([calm], [serious]…) como en el ejemplo de ElevenLabs.
+  etiquetas de tono ([calm], [serious]…) como en el ejemplo de ElevenLabs. Esa voz es de la biblioteca y pide un plan
+  pagado: en una cuenta gratis, `narrar()` y el agente usan la de `ELEVENLABS_VOICE_ID`.
 - Privacidad: el agente no graba la voz y guarda las conversaciones poco tiempo (ver `PRIVACIDAD`).
 """
 
@@ -248,10 +249,18 @@ def texto_narrado(frases: list[dict[str, Any]]) -> str:
 
 _cache: OrderedDict[str, bytes] = OrderedDict()
 _cache_lock = threading.Lock()
+_voz_narrar = VOZ  # pasa a ELEVENLABS_VOICE_ID si la cuenta no puede usar VOZ (ver `narrar`)
+# Lo que responde ElevenLabs cuando la cuenta no tiene esa voz: no está en la cuenta, o el plan gratis no la permite.
+SIN_ESA_VOZ = ("voice_not_found", "free_users_not_allowed")
 
 
 def narrar(frases: list[dict[str, Any]]) -> bytes:
-    """Audio mp3 del reporte corto. El mismo texto no se paga dos veces (caché en memoria, 32 audios)."""
+    """Audio mp3 del reporte corto. El mismo texto no se paga dos veces (caché en memoria, 32 audios).
+
+    Lee con `VOZ`. Si la cuenta no puede usarla (no la tiene, o es del plan gratis y la voz es de la biblioteca), lee
+    con `ELEVENLABS_VOICE_ID` y lo recuerda, igual que hace el agente (scripts/crear_agente_voz.py)."""
+    global _voz_narrar
+    from hif.http import ServiceError
     from hif.services import elevenlabs
     texto = texto_narrado(frases)
     if not texto:
@@ -261,7 +270,14 @@ def narrar(frases: list[dict[str, Any]]) -> bytes:
         if clave in _cache:
             _cache.move_to_end(clave)
             return _cache[clave]
-    audio = elevenlabs.tts(texto, VOZ, MODELO)
+    try:
+        audio = elevenlabs.tts(texto, _voz_narrar, MODELO)
+    except ServiceError as e:
+        respaldo = config.value("ELEVENLABS_VOICE_ID")
+        if not any(c in str(e) for c in SIN_ESA_VOZ) or not respaldo or respaldo == _voz_narrar:
+            raise
+        audio = elevenlabs.tts(texto, respaldo, MODELO)
+        _voz_narrar = respaldo
     with _cache_lock:
         _cache[clave] = audio
         while len(_cache) > 32:

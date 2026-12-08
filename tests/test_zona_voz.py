@@ -83,6 +83,42 @@ def test_narracion_larga_se_corta_entre_frases():
     assert t.endswith("x") and t.count("[serious]") == 2  # la tercera no cabe y no entra cortada
 
 
+def test_narrar_usa_la_voz_de_la_cuenta_si_la_del_codigo_no_se_puede(monkeypatch):
+    """Cuenta gratis: la voz de la biblioteca responde 400 y se lee con ELEVENLABS_VOICE_ID, sin volver a intentar."""
+    from hif.http import ServiceError
+    from hif.services import elevenlabs
+    usadas: list[str] = []
+
+    def tts(texto, voz_id, modelo):
+        usadas.append(voz_id)
+        if voz_id == voz.VOZ:
+            raise ServiceError("elevenlabs", 'HTTP 400: {"status":"free_users_not_allowed"}', 400)
+        return b"audio"
+
+    monkeypatch.setattr(elevenlabs, "tts", tts)
+    monkeypatch.setattr(voz, "_voz_narrar", voz.VOZ)
+    monkeypatch.setattr(voz, "_cache", type(voz._cache)())
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "voz-de-la-cuenta")
+    assert voz.narrar([{"tono": "calma", "texto": "Uno."}]) == b"audio"
+    assert voz.narrar([{"tono": "calma", "texto": "Dos."}]) == b"audio"
+    assert usadas == [voz.VOZ, "voz-de-la-cuenta", "voz-de-la-cuenta"]
+
+
+def test_narrar_no_tapa_otros_errores(monkeypatch):
+    from hif.http import ServiceError
+    from hif.services import elevenlabs
+
+    def tts(texto, voz_id, modelo):
+        raise ServiceError("elevenlabs", "HTTP 401: invalid_api_key", 401)
+
+    monkeypatch.setattr(elevenlabs, "tts", tts)
+    monkeypatch.setattr(voz, "_voz_narrar", voz.VOZ)
+    monkeypatch.setattr(voz, "_cache", type(voz._cache)())
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "voz-de-la-cuenta")
+    with pytest.raises(ServiceError):
+        voz.narrar([{"tono": "calma", "texto": "Tres."}])
+
+
 def test_rutas_de_voz_sin_llaves(sin_llaves):
     c = TestClient(api.app)
     salud = c.get("/api/salud").json()
