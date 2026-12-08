@@ -188,7 +188,8 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .sugerencias { list-style: none; margin: 6px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 560px) { .sugerencias { grid-template-columns: 1fr; gap: 8px; } }
 .sugerencia { width: 100%; height: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: var(--r-panel); border: 1px solid transparent; background: color-mix(in srgb, var(--superficie) 80%, transparent); box-shadow: var(--sombra-borde); backdrop-filter: blur(8px); cursor: pointer; }
-/* el caso real se distingue de las funciones: fondo de la marca */
+/* el caso real va arriba, a todo el ancho, y se distingue de las funciones: fondo de la marca */
+.sugerencias li:has(.sugerencia-caso) { grid-column: 1 / -1; }
 .sugerencia-caso { background: color-mix(in srgb, var(--acento-suave) 88%, transparent); }
 .sugerencia-icono { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--acento-suave); color: var(--acento); }
 .sugerencia-caso .sugerencia-icono { background: var(--marca); color: var(--sobre-marca); }

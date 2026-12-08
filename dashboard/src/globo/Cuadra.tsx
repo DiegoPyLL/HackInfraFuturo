@@ -33,7 +33,7 @@ const RADIO_EDIFICIOS = 400; // m: más lejos son miles de edificios y el globo 
 /** Cuánto debe pasarse una altura estimada desde satélite para decir «parece superar»: su error típico ronda los 4 m. */
 const MARGEN_ESTIMADA = 6;
 const MARGEN_ANOTADA = 1;
-type Pintar = "pisos" | "desde" | "norma";
+export type Pintar = "pisos" | "desde" | "norma";
 const GRAVEDAD = { alta: "Importante", media: "Conviene mirar", info: "Para saber" } as const;
 const TIPO_PASO: Record<string, string> = {
   denuncia: "Denuncia", reclamo: "Reclamo", solicitud: "Pregunta formal", participacion: "Participa", reunion: "Reunión",
@@ -63,6 +63,8 @@ export interface PedidoCuadra {
   leer?: boolean;
   /** El dato por el que se preguntó (el comienzo de su clave, p. ej. «norma.altura»): va primero y resaltado. */
   primero?: string;
+  /** Cómo pintar los edificios al abrir (por omisión, por pisos). «desde»: por el año en que aparecen. */
+  pintar?: Pintar;
 }
 
 interface Props {
@@ -161,7 +163,8 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
   const [datos, setDatos] = useState<DatosCuadra | null>(null);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
-  const [verEdificios, setVerEdificios] = useState(false);
+  // Los edificios en 3D se ven de entrada: es lo que hace entender la cuadra de un vistazo (se pueden apagar)
+  const [verEdificios, setVerEdificios] = useState(true);
   const [edificios, setEdificios] = useState<EdificiosCuadra | null>(null);
   const [errorEdificios, setErrorEdificios] = useState("");
   // la altura que permite el plan (donde está publicada) y la estimada desde satélite: llegan aparte, sin frenar lo demás
@@ -219,6 +222,8 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
     if (!pedido) return;
     elegir({ lat: pedido.lat, lon: pedido.lon }, "otro");
     setPrimero(pedido.primero ?? "");
+    setVerEdificios(true);
+    setPintar(pedido.pintar ?? "pisos");
     setEligiendo(false);
     onAbrir(true);
     lecturaPendiente.current = !!pedido.leer;
@@ -282,9 +287,20 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
     return () => control.abort();
   }, [punto, radio, intento]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const encuadrar = () => {
+  const encuadrar = async () => {
     if (!punto) return;
-    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(punto.lon, punto.lat), radio), {
+    const p = punto;
+    // Con relieve, el suelo no está a la altura del elipsoide (en Santiago, unos 550 m más arriba; en La Dehesa, 850):
+    // si se apunta a altura 0 la cámara mira un punto bajo tierra y la cuadra queda corrida hacia arriba, casi fuera.
+    let alto = 0;
+    if (modo === "ion") {
+      const carto = Cartographic.fromDegrees(p.lon, p.lat);
+      const espera = new Promise<null>((listo) => setTimeout(() => listo(null), 2500));
+      const muestra = await Promise.race([sampleTerrainMostDetailed(viewer.terrainProvider, [carto]).catch(() => null), espera]);
+      if (viewer.isDestroyed()) return;
+      alto = muestra?.[0]?.height ?? viewer.scene.globe.getHeight(carto) ?? 0;
+    }
+    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(p.lon, p.lat, alto), radio), {
       offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-45), radio * 3.4), duration: duracion(1.4),
     });
   };
@@ -292,7 +308,7 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
     if (!punto) return;
     if (punto === puntoQuieto.current) return;
     const lejos = viewer.camera.positionCartographic.height > radio * 12;
-    if (origen.current !== "clic" || lejos) encuadrar();
+    if (origen.current !== "clic" || lejos) void encuadrar();
   }, [punto]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- el punto, el radio, las manzanas y los servicios más cercanos ----------
@@ -556,7 +572,6 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
     setPunto(null);
     setSim(null);
     setEdificios(null);
-    setVerEdificios(false);
     setEligiendo(true);
   };
 
@@ -836,7 +851,7 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
 
               <div className="cuadra-botones">
                 <button type="button" className="enlace" onClick={() => { setDesde(""); setEligiendo(true); }}>Elegir otro punto</button>
-                <button type="button" className="enlace" onClick={encuadrar}>Encuadrar</button>
+                <button type="button" className="enlace" onClick={() => void encuadrar()}>Encuadrar</button>
                 <button type="button" className="enlace" onClick={quitar}>Quitar</button>
               </div>
               {datos && <small className="dato-advertencia">{datos.aviso}</small>}

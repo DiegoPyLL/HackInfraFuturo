@@ -204,7 +204,7 @@ export function App() {
   const abrirCasoMapa = (c: CasoMapa) => {
     setVerMapa(true);
     setPanelGlobo(c.clase);
-    if (c.clase === "cuadra") setPedidoCuadra({ lat: c.lat, lon: c.lon, nombre: c.nombre, primero: c.primero, n: Date.now() });
+    if (c.clase === "cuadra") setPedidoCuadra({ lat: c.lat, lon: c.lon, nombre: c.nombre, primero: c.primero, pintar: c.pintar, n: Date.now() });
     else setPedidoComunas({ comuna: c.comuna, indicador: c.indicador, n: Date.now() });
   };
 

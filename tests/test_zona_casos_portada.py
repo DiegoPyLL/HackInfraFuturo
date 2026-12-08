@@ -1,6 +1,7 @@
 """Los casos de la portada (dashboard/src/componentes/Inicio.tsx, CASOS): cada tarjeta es un lugar y una pregunta reales
-que el motor responde. Aquí se cuida, sin red, lo que cada una necesita para seguir respondiendo. La de la altura
-(Av. La Dehesa 1201, Lo Barnechea: 14 m) consulta GeoIDE en vivo y se probó a mano el 8-dic-2026."""
+que el motor responde. Aquí se cuida, sin red, lo que cada una necesita para seguir respondiendo. Dos consultan
+servicios en vivo y se probaron a mano el 8-dic-2026: la de la altura (Av. La Dehesa 1201, Lo Barnechea: 14 m, GeoIDE)
+y la del antes y después (Alameda 3500, Estación Central: +119 % de personas desde 2017 y edificios por año)."""
 
 import json
 import re
@@ -17,8 +18,8 @@ def _casos() -> list[dict[str, str]]:
             for lugar, pregunta in re.findall(r'consulta: \{ lugar: "([^"]+)", pregunta: "([^"]+)"', PORTADA)]
 
 
-def test_la_portada_trae_cuatro_casos_y_dos_son_consultas():
-    assert len(re.findall(r"\{ etiqueta: ", PORTADA)) == 4
+def test_la_portada_trae_cinco_casos_y_dos_son_consultas():
+    assert len(re.findall(r"\{ etiqueta: ", PORTADA)) == 5
     assert [c["lugar"] for c in _casos()] == ["Mejillones", "Plaza Ñuñoa, Ñuñoa"]
 
 
@@ -44,3 +45,16 @@ def test_caso_de_comparar_comunas_tiene_seguridad_en_la_region_de_santiago():
     assert mapa["disponible"] and caso.group(2) in {i["id"] for i in mapa["indicadores"]}
     assert len(mapa["geojson"]["features"]) >= 50  # las 52 comunas de la Región Metropolitana
     assert json.dumps(mapa["indicadores"], ensure_ascii=False).count("Seguridad") >= 1
+
+
+def test_casos_de_tu_cuadra_apuntan_a_una_comuna_precargada_y_a_un_dato_que_existe():
+    """«Tu cuadra» se abre en un punto y pone primero un dato: la clave tiene que ser una de las que entrega la API."""
+    from hif.zona import cuadra, norma
+
+    codigo = (config.ROOT / "hif" / "zona" / "cuadra.py").read_text(encoding="utf-8") +              (config.ROOT / "hif" / "zona" / "norma.py").read_text(encoding="utf-8")
+    assert cuadra and norma
+    casos = re.findall(r'clase: "cuadra", lat: (-?[\d.]+), lon: (-?[\d.]+), nombre: "([^"]+)",\s+primero: "([^"]+)"', PORTADA)
+    assert len(casos) == 2
+    for lat, lon, nombre, primero in casos:
+        assert -56 < float(lat) < -17 and -76 < float(lon) < -66, nombre
+        assert f'"clave": "{primero}' in codigo or f"'{primero}" in codigo or f'"{primero}' in codigo, primero
