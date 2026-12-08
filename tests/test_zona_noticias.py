@@ -174,14 +174,16 @@ class _Cliente:
 
 @pytest.fixture
 def llaves(monkeypatch, tmp_path):
-    """Arma las dos llaves: `llaves(archivo, shell)` deja una en el .env del proyecto y la otra exportada."""
+    """Arma las llaves: `llaves(archivo, shell, respaldo=…)` deja una en el .env del proyecto, otra exportada y,
+    si se pide, la de respaldo."""
     registro: list[tuple[str, str]] = []
 
-    def armar(archivo: str, shell: str, cliente=_Cliente):
+    def armar(archivo: str, shell: str, cliente=_Cliente, respaldo: str = ""):
         env = tmp_path / ".env"
         if archivo:
             env.write_text(f"FIRECRAWL_API_KEY='{archivo}'", encoding="utf-8")
         monkeypatch.setenv("FIRECRAWL_API_KEY", shell)
+        monkeypatch.setenv("FIRECRAWL_API_KEY_RESPALDO", respaldo)
         monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
         monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
         monkeypatch.setattr(firecrawl, "_http", lambda llave="": cliente(llave or shell, registro))
@@ -211,6 +213,24 @@ def test_si_la_llave_del_env_no_tiene_creditos_sigue_con_la_otra(llaves):
     # la siguiente llamada ya parte con la que tiene saldo
     firecrawl.search("otra", 5)
     assert [k for k, _ in registro][2:] == ["fc-personal"]
+
+
+def test_la_llave_de_respaldo_va_antes_que_la_de_la_shell_y_se_prueban_todas(llaves):
+    registro = llaves("fc-proyecto-sin-saldo", "fc-personal", respaldo="fc-de-otra-cuenta")
+    assert firecrawl.search("agua", 5)["llave"] == "fc-de-otra-cuenta"
+    assert [k for k, _ in registro] == ["fc-proyecto-sin-saldo", "fc-de-otra-cuenta"]
+    # y si la de respaldo tampoco tiene, sigue hasta la última
+    firecrawl._de_respaldo = ""
+    registro = llaves("fc-proyecto-sin-saldo", "fc-personal", respaldo="fc-otra-sin-saldo")
+    registro.clear()
+    assert firecrawl.search("agua", 5)["llave"] == "fc-personal"
+    assert [k for k, _ in registro] == ["fc-proyecto-sin-saldo", "fc-otra-sin-saldo", "fc-personal"]
+    # con las tres agotadas, el error llega
+    firecrawl._de_respaldo = ""
+    llaves("fc-proyecto-sin-saldo", "fc-shell-sin-saldo", respaldo="fc-otra-sin-saldo")
+    with pytest.raises(ServiceError) as e:
+        firecrawl.search("agua", 5)
+    assert e.value.status == 402
 
 
 def test_sin_otra_llave_el_error_de_creditos_llega_tal_cual(llaves):

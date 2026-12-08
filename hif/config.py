@@ -118,7 +118,9 @@ SPECS: dict[str, ServiceSpec] = {
         label="Firecrawl",
         required=True,
         signup="https://www.firecrawl.dev/app/api-keys",
-        vars=(Var("FIRECRAWL_API_KEY", "Llave fc-…"),),
+        vars=(Var("FIRECRAWL_API_KEY", "Llave fc-…"),
+              Var("FIRECRAWL_API_KEY_RESPALDO", "Otra llave fc-…, para cuando la principal se queda sin créditos",
+                  required=False)),
     ),
     "elevenlabs": ServiceSpec(
         label="ElevenLabs",

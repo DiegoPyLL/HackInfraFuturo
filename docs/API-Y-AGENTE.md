@@ -298,8 +298,10 @@ a veces responde vacío, por lo que una búsqueda sin resultados se repite una v
 **La llave de Firecrawl.** Leer y buscar se hacen con la llave del proyecto, la del `.env` (o `.env.local`), **aunque
 haya otra exportada en la shell**. Es la única llave que no sigue la regla general de «lo exportado gana»: la variable
 personal de quien desarrolla, la que usa su editor, le quitaba el lugar a la del proyecto. Sin llave en el archivo (un
-servidor que solo tiene variables de entorno) se usa la exportada. Si la llave en uso se queda sin créditos (HTTP 402)
-y hay otra distinta, se sigue con la otra en vez de fallar ([hif/services/firecrawl.py](../hif/services/firecrawl.py)).
+servidor que solo tiene variables de entorno) se usa la exportada. Si la llave en uso se queda sin créditos (HTTP 402),
+se sigue con la siguiente en vez de fallar: primero `FIRECRAWL_API_KEY_RESPALDO` (una llave de otra cuenta, opcional) y
+al final la exportada en la shell. El error llega solo si todas están agotadas
+([hif/services/firecrawl.py](../hif/services/firecrawl.py)).
 Los monitores no cambian de llave: viven en una cuenta y solo esa los ve.
 
 ## 6. El almacén: lo que leemos de la web no se pierde

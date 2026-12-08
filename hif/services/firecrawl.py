@@ -28,21 +28,24 @@ def _http(llave: str = "") -> httpx.Client:
 # las llaves manda lo exportado en la shell (hif/config.py); aquí no, porque una FIRECRAWL_API_KEY de la cuenta
 # personal de quien desarrolla (la que usa su editor) le quitaba el lugar a la del proyecto, y esa era la que tenía los
 # créditos. Sin llave en el archivo (un servidor que solo tiene variables de entorno) se usa la exportada.
-# Si la llave en uso responde 402 «sin créditos» y hay otra distinta, se sigue con la otra en vez de fallar.
+# Si la llave en uso responde 402 «sin créditos», se sigue con la siguiente: FIRECRAWL_API_KEY_RESPALDO (otra cuenta,
+# opcional) y, al final, la exportada en la shell. Solo si todas están agotadas llega el error.
 # Los monitores no entran aquí: viven en una cuenta y solo esa los ve, así que siguen con `_http()`.
 _de_respaldo = ""
 
 
 def _llaves() -> list[str]:
-    """Las llaves con que se puede leer y buscar, en orden: la del archivo del proyecto y, detrás, la de la shell."""
+    """Las llaves con que se puede leer y buscar, en el orden en que se prueban: la del archivo del proyecto, la de
+    respaldo y la exportada en la shell."""
     from dotenv import dotenv_values
     del_archivo = [str(dotenv_values(a).get("FIRECRAWL_API_KEY") or "").strip().strip("'\"")
                    for a in (config.ENV_LOCAL, config.ENV_FILE) if a.is_file()]
-    return list(dict.fromkeys(k for k in (*del_archivo, config.value("FIRECRAWL_API_KEY")) if k))
+    todas = (*del_archivo, config.value("FIRECRAWL_API_KEY_RESPALDO"), config.value("FIRECRAWL_API_KEY"))
+    return list(dict.fromkeys(k for k in todas if k))
 
 
 def _llave() -> str:
-    """La llave en uso para leer y buscar: la de respaldo si la primera se quedó sin créditos; si no, la primera."""
+    """La llave en uso para leer y buscar: la que quedó tras un cambio por falta de créditos; si no, la primera."""
     return _de_respaldo or next(iter(_llaves()), "")
 
 
@@ -52,24 +55,28 @@ def _cliente(llave: str) -> httpx.Client:
 
 
 def _pagar(ruta: str, cuerpo: dict[str, Any]) -> Any:
-    """POST que gasta créditos, con el cambio de llave si la que está en uso responde 402 «sin créditos».
+    """POST que gasta créditos. Si la llave en uso responde 402 «sin créditos», sigue con la siguiente hasta que una
+    responda o se acaben.
 
-    Varias lecturas corren a la vez (hif/zona/investigar.py): cada una recuerda con qué llave falló, para que la que
-    llega tarde use la de respaldo que otra ya encontró."""
+    Varias lecturas corren a la vez (hif/zona/investigar.py): cada una lleva la cuenta de las llaves que le fallaron,
+    para que la que llega tarde use la que otra ya encontró."""
     global _de_respaldo
-    usada = _llave()
-    try:
-        with _cliente(usada) as h:
-            return json_or_raise("firecrawl", h.post(ruta, json=cuerpo))
-    except ServiceError as e:
-        otra = next((k for k in ([_de_respaldo] if _de_respaldo else []) + _llaves() if k and k != usada), "")             if e.status == 402 else ""
-        if not otra:
-            raise
-        if _de_respaldo != otra:
-            log.warning("La llave de Firecrawl en uso no tiene créditos: se sigue con la otra llave configurada.")
-            _de_respaldo = otra
-        with _cliente(otra) as h:
-            return json_or_raise("firecrawl", h.post(ruta, json=cuerpo))
+    agotadas: list[str] = []
+    while True:
+        usada = next((k for k in ([_de_respaldo] if _de_respaldo else []) + _llaves() if k not in agotadas), "")
+        try:
+            with _cliente(usada) as h:
+                return json_or_raise("firecrawl", h.post(ruta, json=cuerpo))
+        except ServiceError as e:
+            if e.status != 402:
+                raise
+            agotadas.append(usada)
+            otra = next((k for k in ([_de_respaldo] if _de_respaldo else []) + _llaves() if k not in agotadas), "")
+            if not otra:
+                raise
+            if _de_respaldo != otra:
+                log.warning("La llave de Firecrawl en uso no tiene créditos: se sigue con la siguiente configurada.")
+                _de_respaldo = otra
 
 
 def scrape(url: str, formats: tuple[str, ...] = ("markdown",), **options: Any) -> dict[str, Any]:
