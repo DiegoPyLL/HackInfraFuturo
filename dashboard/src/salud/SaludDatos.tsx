@@ -167,7 +167,7 @@ export function SaludDatos() {
   const [tema, setTema] = useState<Tema>(temaActual());
 
   useEffect(() => {
-    document.title = "Salud de los datos · Lo que viene";
+    document.title = "Salud de los datos · Barrioscopio";
     const leer = (ruta: string) => fetch(`${API}/${ruta}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`La API respondió ${r.status}`))));
     leer("salud-datos").then(setM).catch((e: Error) => setError(e.message));
     leer("salud-datos/limites").then(setLimites).catch((e: Error) => setError(e.message));
@@ -226,7 +226,7 @@ export function SaludDatos() {
       </svg>
 
       <header className="sd-cabeza">
-        <p className="antetitulo">Lo que viene · salud de los datos</p>
+        <p className="antetitulo">Barrioscopio · salud de los datos</p>
         <a className="boton-secundario" href={import.meta.env.BASE_URL}>← Volver al globo</a>
       </header>
 

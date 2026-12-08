@@ -140,7 +140,7 @@ export function Consultas() {
     <main className="bitacora">
       <header className="bitacora-cabeza">
         <div>
-          <p className="antetitulo">Lo que viene · equipo</p>
+          <p className="antetitulo">Barrioscopio · equipo</p>
           <h1>Bitácora de consultas</h1>
           <p className="nota">Cada pregunta queda con lo que entendió el sistema, las fuentes que usó, lo que respondió
             y si le sirvió a quien preguntó. Sin RUT, correos, teléfonos ni nombres; quien pregunta es un seudónimo.</p>

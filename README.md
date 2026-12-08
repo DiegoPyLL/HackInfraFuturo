@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/marca/logo-oscuro.svg">
-    <img src="docs/marca/logo.svg" alt="Lo que viene" width="460">
+    <img src="docs/marca/logo.svg" alt="Barrioscopio" width="460">
   </picture>
 </p>
 
 <h3 align="center">¿Qué proyectos vienen cerca de mi casa y cómo cambia mi calidad de vida?</h3>
 
-<p align="center">Escribe tu comuna o tu dirección. <b>Lo que viene</b> revisa las fuentes oficiales de Chile y te lo explica en simple, con un mapa 3D, la fuente de cada dato y qué puedes hacer a tiempo.</p>
+<p align="center">Escribe tu comuna o tu dirección. <b>Barrioscopio</b> revisa las fuentes oficiales de Chile y te lo explica en simple, con un mapa 3D, la fuente de cada dato y qué puedes hacer a tiempo.</p>
 
 <p align="center"><img src="docs/readme/02-resultado.jpg" alt="Resultado de una consulta en Mejillones: el mapa 3D con los proyectos y la pluma de las chimeneas, y el reporte a la derecha" width="900"></p>
 
@@ -23,7 +23,7 @@ La información existe, pero una persona no la puede leer. Y se entera cuando el
 
 ## Qué hace
 
-**Lo que viene** junta en una sola pantalla lo que hoy está repartido en una docena de sitios del Estado. Funciona en **345 de las 346 comunas de Chile**, las de los 18,5 millones de habitantes del Censo 2024.
+**Barrioscopio** junta en una sola pantalla lo que hoy está repartido en una docena de sitios del Estado. Funciona en **345 de las 346 comunas de Chile**, las de los 18,5 millones de habitantes del Censo 2024.
 
 - 🏗️ **Qué viene:** los proyectos aprobados y en trámite cerca de ti, y en qué estado están.
 - ⚖️ **Si han cumplido:** lo que prometió cada proyecto frente a lo que el Estado le ha fiscalizado y sancionado.
@@ -69,7 +69,7 @@ Si algo te preocupa, la app te dice a qué organismo acudir, por qué canal y en
   </tr>
 </table>
 
-<img src="docs/readme/07-celular.jpg" alt="Lo que viene en el celular: Calbuco" width="230" align="right">
+<img src="docs/readme/07-celular.jpg" alt="Barrioscopio en el celular: Calbuco" width="230" align="right">
 
 **En el celular**, el mapa va arriba y el reporte en una hoja que se arrastra con el dedo.
 

@@ -1,31 +1,36 @@
 /* ¿Qué pasa en tu zona? · una sola pantalla sobre el globo.
-   Marca Volutus: Geist (src/fuentes/, licencia OFL) y acción #116492.
+   Marca Barrioscopio (issue #165): amarillo de señal #FFD60A y negro #141414, letra Bricolage Grotesque
+   (src/fuentes/, licencia OFL). El amarillo no sirve para texto sobre blanco: en claro la acción es negra y el amarillo
+   va en los fondos suaves y en la marca; en oscuro la acción es amarilla. --sobre-acento es el texto sobre un fondo
+   de acento. El «aviso» es naranjo para que no se confunda con el amarillo de la marca.
    Superficies y movimiento según better-ui y animate (.claude/skills/): radios concéntricos, sombras en capas en vez
    de bordes de relieve, curva ease-out fuerte, nada sobre 300 ms salvo el velo del globo, y todo el movimiento
    pasa a un fundido con «reducir movimiento». */
 
-@font-face { font-family: "Geist"; src: url("./fuentes/Geist-Regular.otf") format("opentype"); font-weight: 100 450; font-display: swap; }
-@font-face { font-family: "Geist"; src: url("./fuentes/Geist-Bold.otf") format("opentype"); font-weight: 451 900; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("./fuentes/BricolageGrotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
   color-scheme: light;
-  --fondo: #f6f9fc;
+  --marca: #ffd60a;
+  --sobre-marca: #141414;
+  --fondo: #fafaf7;
   --superficie: #ffffff;
-  --superficie-2: #eef3f8;
-  --borde: #e1e8ef;
-  --texto: #0a1929;
-  --texto-2: #50627a;
-  --acento: #116492;
-  --acento-fuerte: #0b4a6d;
-  --acento-suave: #e8f2f9;
-  --acento-borde: #c8deee;
+  --superficie-2: #f1f1ec;
+  --borde: #e4e4dd;
+  --texto: #141414;
+  --texto-2: #5f5f5a;
+  --acento: #141414;
+  --acento-fuerte: #000000;
+  --sobre-acento: #ffd60a;
+  --acento-suave: #fff1a8;
+  --acento-borde: #f2d34b;
   --bueno: #0a7a2f;
   --bueno-suave: #e6f4ea;
-  --aviso: #8a5a00;
-  --aviso-suave: #fdf3dc;
+  --aviso: #a8480a;
+  --aviso-suave: #ffe9d9;
   --serio: #b3261e;
   --serio-suave: #fce8e6;
-  --neutro-suave: #eceff3;
+  --neutro-suave: #edede8;
 
   /* radios: exterior = interior + relleno */
   --r-caja: 28px;
@@ -44,7 +49,7 @@
   /* el panel de resultados: un tercio de la pantalla, entre 340 y 440 px (en un notebook de 1280, 384) */
   --ancho-panel: clamp(340px, 30vw, 440px);
 
-  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.5;
   color: var(--texto);
@@ -56,23 +61,24 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --fondo: #0d1520;
-    --superficie: #152130;
-    --superficie-2: #1c2a3b;
-    --borde: #263648;
-    --texto: #eef3f8;
-    --texto-2: #9db0c4;
-    --acento: #38a9e8;
-    --acento-fuerte: #6cc0ef;
-    --acento-suave: #12314a;
-    --acento-borde: #1d4a6b;
+    --fondo: #0f0f0e;
+    --superficie: #1a1a18;
+    --superficie-2: #232320;
+    --borde: #34342f;
+    --texto: #f4f4ef;
+    --texto-2: #a9a99f;
+    --acento: #ffd60a;
+    --acento-fuerte: #ffe45c;
+    --sobre-acento: #141414;
+    --acento-suave: #2b2710;
+    --acento-borde: #5e510f;
     --bueno: #4cc46b;
     --bueno-suave: #14281a;
-    --aviso: #e0a93a;
-    --aviso-suave: #2c2412;
+    --aviso: #f0975a;
+    --aviso-suave: #33200f;
     --serio: #f28b82;
     --serio-suave: #331a18;
-    --neutro-suave: #1f2c3b;
+    --neutro-suave: #242421;
     --sombra-borde: 0 0 0 1px oklch(1 0 0 / 0.08);
     --sombra-flotante: 0 0 0 1px oklch(1 0 0 / 0.08), 0 12px 32px -8px oklch(0 0 0 / 0.5);
   }
@@ -156,7 +162,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 @media (prefers-reduced-motion: reduce) { .capa-inicio, .viendo-mapa .capa-inicio { translate: none; } .alternar-mapa-ayuda { animation: none; } }
 .inicio { pointer-events: auto; width: min(720px, 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .inicio-titulo { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
-.marca { margin: 0 0 -6px; display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: var(--texto); }
+.marca { margin: 0 0 -6px; display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 800; letter-spacing: -.04em; color: var(--texto); }
 .marca .simbolo { flex: none; }
 .inicio-bajada { margin: -8px 0 6px; font-size: 16px; color: var(--texto-2); text-wrap: balance; }
 .inicio-aviso { width: 100%; text-align: left; }
@@ -174,7 +180,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .caja-lugar input { border: 0; outline: 0; background: transparent; font-size: 14px; color: var(--texto); min-width: 0; width: 100%; }
 .enviar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--texto); color: var(--superficie); cursor: pointer; }
 .enviar:disabled { background: var(--neutro-suave); color: var(--texto-2); cursor: default; }
-@media (hover: hover) { .enviar:not(:disabled):hover { background: var(--acento); color: #fff; } }
+@media (hover: hover) { .enviar:not(:disabled):hover { background: var(--acento); color: var(--sobre-acento); } }
 
 .perfiles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
 .perfiles-etiqueta { width: 100%; font-size: 13px; color: var(--texto-2); margin-bottom: 2px; }
@@ -219,7 +225,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .pestana-mas { color: var(--acento); }
 .pestana-agregar { padding: 0 4px 0 12px; gap: 6px; cursor: default; }
 .pestana-agregar input { width: 170px; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; outline: none; }
-.pestana-agregar button { height: 24px; padding: 0 10px; border-radius: 999px; border: 0; background: var(--acento); color: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+.pestana-agregar button { height: 24px; padding: 0 10px; border-radius: 999px; border: 0; background: var(--acento); color: var(--sobre-acento); font: inherit; font-size: 12.5px; cursor: pointer; }
 .pestana-agregar button:disabled { opacity: .5; cursor: default; }
 .barra-texto { flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
 .barra-lugar { font-weight: 600; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
@@ -685,7 +691,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .conversacion-compacta .hilo { max-height: 34vh; }
 .burbuja { max-width: 86%; padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; animation: aparecer 220ms var(--ease-out) both; }
 .burbuja-agente { align-self: flex-start; background: var(--superficie); box-shadow: var(--sombra-borde); border-bottom-left-radius: 6px; }
-.burbuja-persona { align-self: flex-end; background: var(--acento); color: #fff; border-bottom-right-radius: 6px; }
+.burbuja-persona { align-self: flex-end; background: var(--acento); color: var(--sobre-acento); border-bottom-right-radius: 6px; }
 .burbuja-pensando { display: inline-flex; gap: 4px; padding: 14px 16px; }
 .burbuja-pensando span { width: 6px; height: 6px; border-radius: 50%; background: var(--texto-2); animation: latido 1.2s ease-in-out infinite; }
 .burbuja-pensando span:nth-child(2) { animation-delay: 150ms; }
@@ -699,7 +705,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .conversacion-compacta .caja { border-radius: var(--r-panel); box-shadow: var(--sombra-borde); }
 .conversacion-compacta .caja-texto { min-height: 2.4em; font-size: 15px; }
 .microfono { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: 999px; border: 0; background: var(--superficie-2); color: var(--texto); font-size: 14px; font-weight: 600; cursor: pointer; transition-property: scale, background-color, color; transition-duration: 150ms; transition-timing-function: ease-out; }
-.microfono.activo { background: var(--acento); color: #fff; }
+.microfono.activo { background: var(--acento); color: var(--sobre-acento); }
 .microfono.activo.en-pausa { background: var(--acento-suave); color: var(--acento); }
 .microfono:not(:disabled):active { scale: .96; }
 @media (hover: hover) { .microfono:not(.activo):hover { background: var(--neutro-suave); } }
@@ -744,7 +750,7 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .reporte-no-sabemos { padding-top: 10px; border-top: 1px solid var(--borde); }
 .reporte-esperando .esqueleto { margin: 4px 0; }
 .boton-escuchar { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px; border: 0; background: var(--acento-suave); color: var(--acento); font-size: 13.5px; font-weight: 600; cursor: pointer; transition-property: scale, background-color; transition-duration: 150ms; transition-timing-function: ease-out; }
-.boton-escuchar[aria-pressed="true"] { background: var(--acento); color: #fff; }
+.boton-escuchar[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); }
 .boton-escuchar:not(:disabled):active { scale: .96; }
 .boton-escuchar:disabled { opacity: .6; cursor: default; }
 .boton-detalle { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: var(--r-interno); border: 0; background: var(--superficie-2); color: var(--texto); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out; }
@@ -818,8 +824,9 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 @media print {
   @page { margin: 14mm; }
   :root {
-    color-scheme: light; --fondo: #fff; --superficie: #fff; --superficie-2: #f1f4f7; --borde: #d9e0e7; --texto: #0a1929;
-    --texto-2: #4a5b70; --acento: #116492; --acento-fuerte: #0b4a6d; --acento-suave: #eef5fa; --bueno: #0a7a2f; --bueno-suave: #e6f4ea;
+    color-scheme: light; --fondo: #fff; --superficie: #fff; --superficie-2: #f3f3ef; --borde: #dcdcd5; --texto: #141414;
+    --texto-2: #55554f; --acento: #141414; --acento-fuerte: #000; --sobre-acento: #ffd60a; --acento-suave: #fff6c7; --acento-borde: #f2d34b;
+    --bueno: #0a7a2f; --bueno-suave: #e6f4ea; --aviso: #a8480a; --aviso-suave: #ffe9d9;
   }
   html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
   .app-globo { position: static !important; overflow: visible !important; }
@@ -940,7 +947,7 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .selector { position: relative; display: block; }
 .campo-comunas .selector select { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; padding: 0 108px 0 14px; border: 1.5px solid var(--acento-borde); border-radius: var(--r-interno); background: var(--acento-suave); color: var(--texto); font-size: 15px; font-weight: 600; text-overflow: ellipsis; cursor: pointer; }
 .campo-comunas .selector select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-.selector-accion { position: absolute; top: 50%; right: 6px; translate: 0 -50%; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 12px; border-radius: 999px; background: var(--acento); color: #fff; font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; pointer-events: none; }
+.selector-accion { position: absolute; top: 50%; right: 6px; translate: 0 -50%; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 12px; border-radius: 999px; background: var(--acento); color: var(--sobre-acento); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; pointer-events: none; }
 .asa-hoja { display: none; } /* la cabecera de las hojas del celular */
 
 /* Celulares y tabletas: sin fondos difuminados sobre el mapa. El desenfoque se recalcula en cada cuadro que el mapa

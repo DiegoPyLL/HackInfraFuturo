@@ -17,7 +17,7 @@ import {
 export function etiqueta(texto: string, lejos = 14000) {
   return {
     // transparente del todo: Cesium no la pinta ni la detecta al tocar (su shader descarta lo que tiene alfa 0)
-    text: texto, font: "600 13px Geist, system-ui, sans-serif", fillColor: Color.TRANSPARENT, style: LabelStyle.FILL,
+    text: texto, font: "600 13px \"Bricolage Grotesque\", system-ui, sans-serif", fillColor: Color.TRANSPARENT, style: LabelStyle.FILL,
     showBackground: false, verticalOrigin: VerticalOrigin.BOTTOM, pixelOffset: new Cartesian2(0, -12),
     distanceDisplayCondition: new DistanceDisplayCondition(0, lejos), disableDepthTestDistance: Number.POSITIVE_INFINITY,
   };

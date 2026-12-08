@@ -376,7 +376,7 @@ export default function Globo(props: Props) {
     for (const x of lugares) {
       ds.entities.add({
         position: Cartesian3.fromDegrees(x.lon, x.lat),
-        point: { pixelSize: 13, color: Color.fromCssColorString(x.listo ? "#116492" : "#8a8f98"), outlineColor: Color.WHITE,
+        point: { pixelSize: 13, color: Color.fromCssColorString(x.listo ? "#ffd60a" : "#8a8f98"), outlineColor: Color.fromCssColorString("#141414"),
                  outlineWidth: 3, heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
                  disableDepthTestDistance: Number.POSITIVE_INFINITY },
         label: { ...etiqueta(`${x.nombre}${x.listo ? " ✓" : " …"} ›`, 9e7), pixelOffset: new Cartesian2(0, -13),

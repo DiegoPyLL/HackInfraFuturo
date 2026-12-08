@@ -90,7 +90,7 @@ export function Indice() {
   const [ambito, setAmbito] = useState<"pais" | "region">("pais");
 
   useEffect(() => {
-    document.title = "¿Cómo se calcula el índice? · Lo que viene";
+    document.title = "¿Cómo se calcula el índice? · Barrioscopio";
     fetch(`${API}/indice/metodo?${new URLSearchParams({ comuna })}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`La API respondió ${r.status}`))))
       .then((m: Metodo) => {
@@ -113,7 +113,7 @@ export function Indice() {
     <div className="met ind">
       <header className="met-cabeza">
         <div>
-          <p className="antetitulo">Lo que viene · índice comparativo de comunas</p>
+          <p className="antetitulo">Barrioscopio · índice comparativo de comunas</p>
           <h1>¿Cómo se calcula el puntaje de cada comuna?</h1>
           <p className="met-nota">
             Un puntaje sin su cálculo no sirve de mucho. Aquí está cada paso con los datos reales de una comuna, qué tan
@@ -455,7 +455,7 @@ function Otros() {
               </tr>
             ))}
             <tr className="ind-nuestro">
-              <td><strong>Lo que viene</strong><br /><small>este índice</small></td>
+              <td><strong>Barrioscopio</strong><br /><small>este índice</small></td>
               <td>346 comunas · 5 dimensiones y 10 indicadores de bases oficiales</td>
               <td>Iguales; tú puedes cambiarlos aquí</td>
               <td>Percentil nacional y promedio</td>

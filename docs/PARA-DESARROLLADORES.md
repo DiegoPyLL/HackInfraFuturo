@@ -1,4 +1,7 @@
-# Lo que viene, por dentro
+# Barrioscopio, por dentro
+
+> El producto se llamó «Lo que viene» hasta el 8-dic-2026. Ese nombre sigue en la API (título de Swagger), en el servidor
+> MCP `lo-que-viene`, en los monitores de Firecrawl y en varios documentos. Cambiarlo ahí queda pendiente.
 
 La parte técnica que antes estaba en el README: qué hace cada pieza, las llaves, la API, el MCP, el agente investigador
 y la bitácora. El README quedó para cualquier persona (issue #165).
@@ -90,8 +93,11 @@ los límites de Render (512 MB, medio CPU).
 ## La marca
 
 El logo, el favicon y la imagen para compartir salen de [scripts/marca.py](../scripts/marca.py) (`uv run scripts/marca.py`).
-Los archivos quedan en [docs/marca/](marca/) y `dashboard/public/`. El pin es azul `#116492` (el acento de la app), el
-sol `#f2a93b` y la letra Geist Bold. En la app, el logo está en [Marca.tsx](../dashboard/src/componentes/Marca.tsx).
+Los archivos quedan en [docs/marca/](marca/) y `dashboard/public/`. El símbolo es el rombo amarillo de las
+señales de la calle con un lente adentro: amarillo `#FFD60A`, negro `#141414` y letra Bricolage Grotesque (OFL, en
+`dashboard/src/fuentes/`). Los mismos colores son los tokens de [estilos.css](../dashboard/src/estilos.css): en claro la
+acción es negra y el amarillo va en fondos suaves; en oscuro la acción es amarilla. El «aviso» pasó a naranjo para no
+confundirse con la marca. En la app, el logo está en [Marca.tsx](../dashboard/src/componentes/Marca.tsx).
 
 ## Estructura
 

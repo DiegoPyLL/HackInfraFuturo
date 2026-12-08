@@ -1,4 +1,4 @@
-// /metricas: métricas de todo lo que «Lo que viene» tiene listo (hif/zona/metricas.py), más los trámites de esta
+// /metricas: métricas de todo lo que Barrioscopio tiene listo (hif/zona/metricas.py), más los trámites de esta
 // persona, que se cuentan aquí mismo con lo guardado en el navegador (nunca van al servidor).
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -103,7 +103,7 @@ export function Metricas() {
   const [region, setRegion] = useState("");
 
   useEffect(() => {
-    document.title = "Métricas · Lo que viene";
+    document.title = "Métricas · Barrioscopio";
     fetch(`${API}/metricas`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`La API respondió ${r.status}`))))
       .then(setDatos)
@@ -122,7 +122,7 @@ export function Metricas() {
     <div className="met">
       <header className="met-cabeza">
         <div>
-          <p className="antetitulo">Lo que viene · métricas</p>
+          <p className="antetitulo">Barrioscopio · métricas</p>
           <h1>Lo que está listo para consultar y actuar</h1>
           <p className="met-nota">
             Calculado con los datos oficiales precargados, sin red.
@@ -790,7 +790,7 @@ function laminas(datos: Datos): Lamina[] {
   const todas = datos.lentes;
   const total = (k: keyof Lente) => todas.reduce((s, l) => s + (l[k] as number), 0);
   const salida: Lamina[] = [{
-    antetitulo: "Lo que viene · 4 casos, 52 comunas", cifra: n(total("acciones_abiertas")),
+    antetitulo: "Barrioscopio · 4 casos, 52 comunas", cifra: n(total("acciones_abiertas")),
     texto: "acciones abiertas hoy en las comunas precargadas: proyectos donde todavía se puede opinar y sancionatorios en curso",
     contexto: `${n(total("en_calificacion"))} proyectos en calificación · ${n(total("sancionatorios_en_curso"))} sancionatorios en curso${EN_CARGA ? `. ${EN_CARGA}` : ""}`,
     fuente: "SEIA y SMA",
@@ -813,7 +813,7 @@ function laminas(datos: Datos): Lamina[] {
     }
   }
   salida.push({
-    antetitulo: "Lo que viene", cifra: "A tiempo",
+    antetitulo: "Barrioscopio", cifra: "A tiempo",
     texto: "El problema no es que la información no exista. Es que llega después del plazo.",
     contexto: "Una pregunta y, en minutos, qué viene, cómo se portó esa empresa, qué plazo corre y un borrador listo para enviar.",
     href: import.meta.env.BASE_URL, cta: "Probar en el globo →",
