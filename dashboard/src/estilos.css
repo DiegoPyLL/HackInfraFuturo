@@ -894,6 +894,21 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .app-globo:has(.pestanas) .globo-ficha { top: 152px; }
 .hoja-ampliar { display: none; }
 
+/* leyenda chica de las comunas pintadas: abajo a la derecha del mapa (a la izquierda del panel de resultados) */
+.leyenda-mapa { position: absolute; z-index: 2; right: calc(min(var(--ancho-panel), 100vw - 68px) + 68px); bottom: 28px; width: 190px; display: flex; flex-direction: column; gap: 3px; padding: 8px 10px 7px; border: 0; border-radius: var(--r-interno); background: var(--vidrio); backdrop-filter: blur(12px); box-shadow: var(--sombra-flotante); color: var(--texto); font: inherit; text-align: left; cursor: pointer; animation: aparecer 220ms var(--ease-out) both; transition: scale 150ms ease-out; }
+.leyenda-mapa:active { scale: .97; }
+.app-globo:has(.panel:not(.abierto)) .leyenda-mapa { right: 12px; }
+.app-globo:has(.control-aire) .leyenda-mapa { bottom: 100px; } /* sobre el control del viento */
+.leyenda-mapa strong { font-size: 12.5px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leyenda-mapa-bajada { font-size: 11.5px; color: var(--texto-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leyenda-mapa-colores { display: grid; grid-template-columns: repeat(5, 1fr) 0.9fr; gap: 2px; margin-top: 3px; }
+.leyenda-mapa-colores span { height: 8px; border-radius: 2px; }
+.leyenda-mapa-sin-dato { border: 1px dashed var(--texto-2); box-sizing: border-box; margin-left: 4px; }
+.leyenda-mapa-extremos { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; font-size: 10.5px; color: var(--texto-2); line-height: 1.2; }
+.leyenda-mapa-extremos small { font-size: inherit; }
+.leyenda-mapa-extremos small:nth-child(2) { text-align: right; }
+@media (prefers-reduced-motion: reduce) { .leyenda-mapa:active { scale: none; } }
+
 /* un selector que se ve como lo que es: se toca y cambia (el de «Comunas» y el de «Clima») */
 .selector { position: relative; display: block; }
 .campo-comunas .selector select { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; padding: 0 108px 0 14px; border: 1.5px solid var(--acento-borde); border-radius: var(--r-interno); background: var(--acento-suave); color: var(--texto); font-size: 15px; font-weight: 600; text-overflow: ellipsis; cursor: pointer; }
@@ -1000,6 +1015,12 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
   .control-aire .control-nota { display: block; }
   .hoja-completa .control-aire, .hoja-completa .control-aire-pildora, .hoja-completa .cesium-viewer-bottom { display: none; }
   .app-globo:has(.control-capas-lista) .control-aire-pildora { visibility: hidden; }
+
+  /* la leyenda de las comunas: sobre el borde de la hoja, a la derecha (y sobre la píldora del viento, si está) */
+  .leyenda-mapa, .app-globo:has(.panel:not(.abierto)) .leyenda-mapa { right: 8px; bottom: calc(var(--alto-hoja) + 34px); width: 168px; transition: bottom 260ms var(--ease-out); }
+  .app-globo:has(.control-aire-pildora) .leyenda-mapa, .app-globo:has(.control-aire) .leyenda-mapa { bottom: calc(var(--alto-hoja) + 78px); }
+  .hoja-completa .leyenda-mapa, .app-globo:has(.control-capas-lista) .leyenda-mapa, .app-globo:has(.control-aire) .leyenda-mapa { display: none; }
+  .arrastrando .leyenda-mapa { transition: none; }
 
   /* la guía de primera vez, a lo ancho y más corta */
   .en-inicio .guia { left: 8px; right: 8px; bottom: 84px; width: auto; padding: 12px 14px; gap: 8px; }

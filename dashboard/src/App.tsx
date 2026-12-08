@@ -15,6 +15,7 @@ import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
 import { Guia } from "./componentes/Guia";
 import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
+import { LeyendaMapa } from "./componentes/LeyendaMapa";
 import { Mapa } from "./componentes/Mapa";
 import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
 import { Desplegable, Recorrido } from "./componentes/Recorrido";
@@ -571,6 +572,10 @@ export function App() {
           <div className="ranura-herramientas" ref={setRanura} />
           {!enInicio && <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />}
         </div>
+      )}
+      {/* con las comunas pintadas y su panel cerrado: qué se está viendo y qué significa cada color */}
+      {!enInicio && !enConjunto && capaPintada && panelGlobo !== "comunas" && panelGlobo !== "clima" && config && !sinGlobo && (
+        <LeyendaMapa capa={capaPintada} oscuro={modo !== "osm"} onAbrir={() => setPanelGlobo(capaPintada.clima ? "clima" : "comunas")} />
       )}
       {/* la guía de primera vez sale al explorar el mapa desde la portada; con un reporte abierto ya hay bastante en pantalla */}
       {enInicio && verMapa && config && !sinGlobo && <Guia />}
