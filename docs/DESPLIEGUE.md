@@ -1,5 +1,7 @@
 # Desplegar «Lo que viene» en internet
 
+**Estado al 8 de diciembre de 2026:** todavía no está publicado. La dirección que usa este plan, `https://lo-que-viene-api.onrender.com`, aún no tiene un servicio detrás. Todo lo necesario para publicar ya está en `main`.
+
 Hay dos piezas:
 
 | Pieza | Dónde | Archivo |
@@ -7,57 +9,135 @@ Hay dos piezas:
 | El globo (`dashboard/`, React + Vite) | **Vercel** | `dashboard/vercel.json` |
 | La API (`hif/zona/api.py`, Python) | **Render** (u otro servicio con Docker) | `Dockerfile`, `render.yaml` |
 
-Vercel sirve el globo y reenvía `/api/*` a la API en Render. El frontend no cambia: sigue llamando a `/api`.
+Vercel sirve el globo y reenvía `/api/*`, `/v1/*` y `/mcp` a la API en Render. El frontend no cambia: sigue llamando a `/api`.
 
-La API no va en Vercel por tres razones. Sus funciones tienen un tope de unos 250 MB y solo `data/lentes` pesa 179 MB. Además cortan las consultas largas. Y no mantienen la memoria entre llamadas, que la API usa como caché.
+La API no va en Vercel por tres razones. Sus funciones tienen un tope de unos 250 MB y solo `data/lentes` pesa 485 MB. Además cortan las consultas largas. Y no mantienen la memoria entre llamadas, que la API usa como caché.
+
+## Qué queda publicado y qué no
+
+El servidor lleva solo el código (`hif/`, `prompts/`) y los datos que están en el repo (`data/lentes`, `data/comunas`, `data/grupos`, `data/salud`). No lleva llaves, ni el almacén de páginas, ni `data/cache`.
+
+| Queda publicado | Dirección |
+|---|---|
+| El globo y la búsqueda, sobre las 345 comunas precargadas | `/` |
+| Métricas, cómo se calcula el índice y salud de los datos | `/metricas`, `/indice`, `/salud-datos` |
+| Documentación de la API (Swagger) | `/api/docs` |
+| API por comuna y recurso | `/v1/comunas/{comuna}/{recurso}` |
+| Servidor MCP, con 30 herramientas | `/mcp` |
+
+| No funciona en el sitio público | Por qué |
+|---|---|
+| La explicación «En simple» y las respuestas con IA | Usa Mistral, que es pagado |
+| La voz: AnIA hablada y el botón «Escuchar» | Usa ElevenLabs, que es pagado |
+| Las noticias de los diarios | Se leen con Firecrawl, que es pagado |
+| Mensajes y reportes de vecinos | Sería escritura anónima sin moderación |
+| El almacén: `/v1/almacen/*`, el expediente del SEIA en la ficha del mapa y los monitores | El texto guardado puede nombrar personas |
+| El agente investigador (`encargo`) | Gasta en un modelo en cada corrida |
+
+Cada una de estas funciones responde con un aviso claro en vez de fallar. Por ejemplo, la ficha del mapa dice «El detalle de los expedientes no se consulta en el sitio público».
 
 ## Modo público: sin gasto
 
 La imagen de Docker trae `ZONA_PUBLICO=1` (`hif/zona/publico.py`). Con el modo encendido:
 
-- **Solo las 52 comunas precargadas.** Se responde sobre las 16 capitales regionales, el Gran Santiago, Mejillones, Calbuco y Colina, o sobre un punto a menos de 25 km de una de ellas. Si se pide otro lugar, la app ofrece elegir una comuna precargada.
-- **Cero gasto en servicios pagados**, aunque las llaves estén en el entorno: no se usa Mistral, Firecrawl ni ElevenLabs. La ficha sale completa, con fuentes, pero sin la explicación «En simple» y sin voz.
-- **No se guardan mensajes ni reportes de vecinos**, para evitar escritura anónima sin moderación en un sitio abierto.
-- **Los titulares que son personas naturales salen como «titular persona natural».** Solo en Calbuco hay más de 200. Se usa el mismo criterio que SNIFA (`hif.lentes.snifa.titular`).
-- **Tope de 20 consultas por IP cada 10 minutos** (`ZONA_TOPE_IP`). Así no se sobrecargan los servicios públicos que se consultan en vivo, como OpenStreetMap, GeoIDE o INE.
+- **Solo las comunas precargadas.** Son 345: todas las del país menos Antártica. Se responde sobre una de ellas o sobre un punto a menos de 25 km. Si se pide otro lugar, la app ofrece elegir una comuna precargada.
+- **Cero gasto en servicios pagados**, aunque las llaves estén en el entorno: no se usa Mistral, Firecrawl, ElevenLabs ni el modelo del agente. La ficha sale completa, con fuentes, pero sin la explicación «En simple» y sin voz.
+- **No se guardan mensajes ni reportes de vecinos.**
+- **Los titulares que son personas naturales salen como «titular persona natural»**, también en `/v1` y en `/mcp`. Solo en Calbuco hay más de 200. Se usa el mismo criterio que SNIFA (`hif.lentes.snifa.titular`).
+- **Tope de 20 consultas por IP cada 10 minutos** (`ZONA_TOPE_IP`). Así no se sobrecargan los servicios públicos que se consultan en vivo, como OpenStreetMap, GeoIDE o INE. Las consultas de «Tu cuadra» van en una cuenta aparte, con un tope cuatro veces mayor. El MCP tiene el suyo: 300 peticiones por IP cada hora (`MCP_TOPE_IP_HORA`).
 
 Sin `ZONA_PUBLICO`, la app funciona igual que en la demo local.
 
 ## Paso a paso
 
+### 0. Quién conecta el repo
+
+El repo es de la cuenta personal de DiegoPyLL. Render y Vercel se conectan a GitHub con una aplicación que solo puede instalar el dueño de la cuenta: con permiso de escritura no basta. Hay dos caminos:
+
+- **Diego crea los dos servicios** (pasos 1 y 2) con su cuenta de GitHub. Es lo más simple.
+- **Otra persona despliega desde un fork** del repo en su propia cuenta. En ese caso, el fork hay que mantenerlo al día con `main`.
+
 ### 1. API en Render
 
 1. Crea una cuenta en [render.com](https://render.com) y conecta GitHub.
-2. Elige **New ▶ Blueprint** y selecciona este repo. Render lee `render.yaml` y crea el servicio `lo-que-viene-api`, con plan Starter (512 MB, unos USD 7 al mes).
+2. Elige **New ▶ Blueprint** y selecciona este repo. Render lee `render.yaml` y crea el servicio `lo-que-viene-api`, con plan Starter (512 MB, medio CPU, USD 7 al mes).
 3. Opcional: en **Environment**, agrega `CESIUM_ION_TOKEN` para el globo 3D. Sin ese token, el globo usa OpenStreetMap.
-4. Espera a que termine el build. Para probar, abre `https://lo-que-viene-api.onrender.com/api/salud`: debe responder `"publico": true` y `"ia": false`.
+4. Espera a que termine el build. No es inmediato, porque copia los 485 MB de `data/lentes`.
 
-Si Render le asigna otra URL al servicio, porque el nombre ya estaba ocupado, cópiala en `dashboard/vercel.json`.
+Si Render le asigna otra URL al servicio, porque el nombre ya estaba ocupado, cópiala en las tres reglas de `dashboard/vercel.json`.
+
+Para una prueba sin pagar, cambia `plan: starter` por `plan: free` en `render.yaml`. El plan gratis también tiene 512 MB, pero se duerme cuando pasa un rato sin visitas y la primera consulta después de eso tarda en responder.
 
 ### 2. Globo en Vercel
 
 1. Crea una cuenta en [vercel.com](https://vercel.com) y elige **Add New ▶ Project** con este repo.
-2. En **Root Directory**, elige `dashboard`. Vercel lee `dashboard/vercel.json`, que define el build con pnpm, la salida en `dist` y el reenvío de `/api`.
-3. Haz clic en **Deploy**. El sitio queda en `https://<proyecto>.vercel.app`, y la página de métricas en `/metricas`.
+2. En **Root Directory**, elige `dashboard`. Vercel lee `dashboard/vercel.json`, que define el build con pnpm, la salida en `dist` y los reenvíos a la API.
+3. Haz clic en **Deploy**. El sitio queda en `https://<proyecto>.vercel.app`.
 
 El plan Hobby de Vercel es gratis, pero solo para uso no comercial. Si el sitio se usa con fines comerciales, corresponde el plan Pro.
 
-### 3. Dominio
+### 3. Comprobar que quedó bien
+
+Primero la API sola, en la dirección de Render:
+
+| Abre | Debe responder |
+|---|---|
+| `/api/salud` | `"publico": true`, `"ia": false`, `"firecrawl": false` y 345 comunas en `precargas` |
+| `/api/docs` | La página de Swagger |
+| `/v1/comunas/calbuco/proyectos` | La lista de proyectos de Calbuco |
+| `/v1/almacen/buscar?q=agua` | Error 403: «El almacén de páginas no se consulta en el sitio público» |
+
+Después el sitio completo, en la dirección de Vercel:
+
+1. Abre el globo, busca «Ñuñoa» y espera a que la ficha llegue hasta el final. Es la consulta más pesada: unos 5 MB de respuesta. En un computador de escritorio tarda cerca de 30 segundos la primera vez; en el servidor puede tardar más.
+2. Abre `/metricas`, `/indice` y `/salud-datos`.
+3. Abre `/api/docs` y ejecuta una ruta de `/v1` con «Try it out».
+4. Conecta el MCP desde un cliente: `claude mcp add --transport http lo-que-viene https://<dominio>/mcp`. Debe listar 30 herramientas.
+
+Los reenvíos de `/v1` y `/mcp` en `vercel.json` son nuevos y todavía no se han probado en Vercel. Si el punto 3 o el 4 falla en la dirección de Vercel pero funciona en la de Render, el problema está en esos reenvíos; mientras tanto, se puede usar la dirección de Render para la API y el MCP.
+
+### 4. Dominio
 
 1. Compra el dominio. Un `.cl` se compra en [NIC Chile](https://www.nic.cl); otros dominios, en Vercel o en cualquier registrador.
 2. En Vercel, entra a **Project ▶ Settings ▶ Domains**, agrega el dominio y sigue las instrucciones de DNS. En NIC Chile, apunta los registros que indique Vercel. HTTPS queda activo solo.
 3. Si usas `CESIUM_ION_TOKEN` o una llave de Google Maps para el navegador, restringe el token o la llave a tu dominio en la consola del servicio.
 
+## Cada cambio en `main` se publica solo
+
+Una vez conectados, Render y Vercel vuelven a publicar con cada push a `main`. El equipo sube directo a `main` varias veces al día, así que conviene decidir esto antes de abrir el sitio:
+
+- Dejarlo así: lo que entra a `main` queda en internet en pocos minutos, pase o no las pruebas.
+- En Render, **Settings ▶ Auto-Deploy** permite esperar a que pase el CI o apagarlo y publicar a mano con **Manual Deploy**. En Vercel, el «Ignored Build Step» de **Settings ▶ Git** sirve para lo mismo.
+
+Para volver atrás, las dos plataformas guardan las versiones anteriores: en Render, **Deploys ▶ Rollback**; en Vercel, **Deployments ▶ Promote to Production** sobre la versión buena.
+
+## Memoria: cabe en 512 MB, con margen justo
+
+Medido el 8 de diciembre de 2026 con lo mismo que lleva la imagen: Python 3.12, solo las dependencias de producción, las 345 comunas, modo público y sin llaves.
+
+| Momento | Memoria |
+|---|---|
+| Recién partida | 153 MB |
+| Después de 6 preguntas y de recorrer las 345 comunas por `/v1` | 257 MB (máximo 286 MB) |
+| Con 8 preguntas a la vez | 331 MB (máximo 363 MB) |
+
+El plan Starter alcanza para un uso tranquilo. Si Render reinicia el servicio por memoria, o si se espera mucha gente a la vez, el plan siguiente es Standard (2 GB, 1 CPU, USD 25 al mes): se cambia `plan: starter` por `plan: standard` en `render.yaml`.
+
+Dos límites de esta medición. Se hizo en Windows y sin Docker, así que en el servidor la cifra puede variar un poco. Y el plan Starter tiene medio CPU: las respuestas van a tardar más que en un computador de escritorio.
+
 ## Llaves
 
-En modo público **no hace falta ninguna llave pagada**. La única útil es `CESIUM_ION_TOKEN`, que es opcional. Las llaves se cargan en el panel de Render; no van en el repo ni en el chat.
+En modo público **no hace falta ninguna llave pagada**, y lo recomendable es no cargar ninguna en Render: sin llaves, el gasto es cero aunque algo falle en el modo público. La única útil es `CESIUM_ION_TOKEN`, que es opcional. Las llaves se cargan en el panel de Render; no van en el repo ni en el chat.
 
 ## Antes de abrir el sitio a personas reales
 
-- **`data/nacional` no está en el repo.** Sin esa carpeta, las celdas nacionales (escuelas, emisiones RETC) salen como «sin dato». Para incluirlas, genera la carpeta con `scripts/precargar_nacional.py` y súbela al servidor: en Render, con un disco persistente, o versionándola si no trae datos personales.
+- **`data/nacional` no está en el repo.** Sin esa carpeta, las celdas nacionales (colegios, salud, Carabineros, emisiones RETC) salen como «sin dato». Para incluirlas, genera la carpeta con `scripts/precargar_nacional.py` y súbela al servidor: en Render, con un disco persistente (USD 0,25 por GB al mes), o versionándola si no trae datos personales.
 - **Privacidad:** `docs/PRIVACIDAD.md` pide una revisión legal antes de usar la app con personas reales. El modo público reduce las transferencias de datos, porque no envía nada a Mistral, ElevenLabs ni Firecrawl. Las direcciones que se buscan siguen yendo a OpenStreetMap.
+- **El almacén se queda en el equipo local** (`data/almacen.sqlite`). Pasarlo a una base de datos en la nube es un trabajo aparte y no es parte de este despliegue.
 
-## Probar la imagen en local
+## Probar en local
+
+Con Docker:
 
 ```bash
 docker build -t lo-que-viene-api .
@@ -69,4 +149,11 @@ Sin Docker:
 
 ```bash
 ZONA_PUBLICO=1 python -m hif.zona.api --host 0.0.0.0 --port 8765
+```
+
+Para revisar el globo como lo construye Vercel, desde `dashboard/`:
+
+```bash
+pnpm build
+pnpm exec vite preview
 ```

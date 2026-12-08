@@ -5,7 +5,7 @@ services:
     name: lo-que-viene-api
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter  # 512 MB: la API usa ~200 MB con las 52 comunas
+    plan: starter  # 512 MB: con las 345 comunas la API parte en ~150 MB y llegó a ~360 MB con 8 preguntas a la vez
     region: virginia  # la más cercana a Chile que ofrece Render
     branch: main
     healthCheckPath: /api/salud
