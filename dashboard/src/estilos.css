@@ -185,12 +185,17 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .perfiles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
 .perfiles-etiqueta { width: 100%; font-size: 13px; color: var(--texto-2); margin-bottom: 2px; }
 
-.sugerencias { list-style: none; margin: 6px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-.sugerencia { width: 100%; height: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 14px; border-radius: var(--r-panel); border: 1px solid transparent; background: color-mix(in srgb, var(--superficie) 80%, transparent); box-shadow: var(--sombra-borde); backdrop-filter: blur(8px); cursor: pointer; }
-.sugerencia-icono { font-size: 18px; line-height: 1.3; }
-.sugerencia-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sugerencia-texto strong { font-size: 14px; font-weight: 600; }
-.sugerencia-texto span { font-size: 13px; color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sugerencias { list-style: none; margin: 6px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .sugerencias { grid-template-columns: 1fr; gap: 8px; } }
+.sugerencia { width: 100%; height: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: var(--r-panel); border: 1px solid transparent; background: color-mix(in srgb, var(--superficie) 80%, transparent); box-shadow: var(--sombra-borde); backdrop-filter: blur(8px); cursor: pointer; }
+/* el caso real se distingue de las funciones: fondo de la marca */
+.sugerencia-caso { background: color-mix(in srgb, var(--acento-suave) 88%, transparent); }
+.sugerencia-icono { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--acento-suave); color: var(--acento); }
+.sugerencia-caso .sugerencia-icono { background: var(--marca); color: var(--sobre-marca); }
+.sugerencia-texto { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sugerencia-texto small { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--texto-2); }
+.sugerencia-texto strong { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.sugerencia-texto span { font-size: 13px; line-height: 1.4; color: var(--texto-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (hover: hover) { .sugerencia:hover { background: var(--superficie); box-shadow: var(--sombra-flotante); } }
 
 /* ---------- B · la consulta en curso, arriba ---------- */
@@ -539,6 +544,9 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .cuadra-datos.cargando { opacity: .5; }
 .cuadra-datos li { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; border-top: 1px solid var(--borde); }
 .cuadra-datos li:first-child { border-top: 0; padding-top: 0; }
+/* el dato por el que se preguntó desde un caso de la portada: primero y sobre el fondo de la marca */
+.cuadra-datos li.cuadra-primero { margin-bottom: 8px; padding: 10px 12px; border-top: 0; border-radius: var(--r-interno); background: var(--acento-suave); }
+.cuadra-datos li.cuadra-primero + li { border-top: 0; }
 .cuadra-etiqueta { font-size: 12.5px; color: var(--texto-2); }
 .cuadra-valor { font-size: 17px; line-height: 1.3; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .cuadra-valor.sin-dato { font-size: 15px; font-weight: 500; }

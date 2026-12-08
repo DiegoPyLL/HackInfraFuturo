@@ -15,7 +15,8 @@ import type {
 } from "../tipos";
 import { duracion } from "./camara";
 import { STATUS } from "./colores";
-import { escribirEnlace, type PuntoEnlace } from "./enlace";
+import { escribirEnlace, type PuntoEnlace } from "./enlace";
+
 import { etiqueta } from "./etiquetas";
 
 import { AsaHoja } from "../componentes/AsaHoja";
@@ -60,6 +61,8 @@ export interface PedidoCuadra {
   lat: number; lon: number; n: number; pisos?: number; viviendas?: number; nombre?: string;
   /** Además, abre «¿Qué significa y qué puedo hacer?» apenas estén los datos (lo pide AnIA). */
   leer?: boolean;
+  /** El dato por el que se preguntó (el comienzo de su clave, p. ej. «norma.altura»): va primero y resaltado. */
+  primero?: string;
 }
 
 interface Props {
@@ -163,6 +166,8 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
   const [errorEdificios, setErrorEdificios] = useState("");
   // la altura que permite el plan (donde está publicada) y la estimada desde satélite: llegan aparte, sin frenar lo demás
   const [norma, setNorma] = useState<NormaCuadra | null>(null);
+  // el dato que respondería la pregunta de un caso de la portada: se muestra primero (PedidoCuadra.primero)
+  const [primero, setPrimero] = useState("");
   const [normaEstado, setNormaEstado] = useState<"" | "cargando" | "error">("");
   const [alturas, setAlturas] = useState<AlturasCuadra | null>(null);
   const [alturasEstado, setAlturasEstado] = useState<"" | "cargando" | "error">("");
@@ -193,6 +198,7 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
 
   const elegir = (p: Punto, de: "clic" | "otro") => {
     origen.current = de;
+    setPrimero(""); // otro punto ya no responde la pregunta del caso
     setPunto(p);
     setSim(null);
     setErrorSim("");
@@ -212,6 +218,7 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
   useEffect(() => {
     if (!pedido) return;
     elegir({ lat: pedido.lat, lon: pedido.lon }, "otro");
+    setPrimero(pedido.primero ?? "");
     setEligiendo(false);
     onAbrir(true);
     lecturaPendiente.current = !!pedido.leer;
@@ -606,8 +613,15 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
               {cargando && !datos && <><p className="esqueleto" /><p className="esqueleto corto" /></>}
               {datos && (
                 <ul className={cargando ? "cuadra-datos cargando" : "cuadra-datos"}>
-                  {[...datos.datos, ...(norma?.datos ?? [])].map((d) => (
-                    <li key={d.clave}>
+                  {/* la norma del plan tarda más que el resto: mientras llega, se avisa arriba que viene */}
+                  {primero.startsWith("norma") && !norma && normaEstado === "cargando" && (
+                    <li className="cuadra-primero"><span className="cuadra-etiqueta">Consultando el plan regulador…</span><p className="esqueleto corto" /></li>
+                  )}
+                  {[...datos.datos, ...(norma?.datos ?? [])]
+                    .map((d, i) => ({ d, i, va: primero && d.clave.startsWith(primero) ? 0 : 1 }))
+                    .sort((a, b) => a.va - b.va || a.i - b.i)
+                    .map(({ d, va }) => (
+                    <li key={d.clave} className={va === 0 ? "cuadra-primero" : undefined}>
                       <span className="cuadra-etiqueta">{d.etiqueta}</span>
                       <strong className={d.certeza === "sin_dato" ? "cuadra-valor sin-dato" : d.valor.length > 28 ? "cuadra-valor largo" : "cuadra-valor"}>{d.valor}</strong>
                       {d.detalle && <small>{d.detalle}</small>}

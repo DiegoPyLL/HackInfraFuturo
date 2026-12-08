@@ -10,11 +10,11 @@ import { BarraConsulta } from "./componentes/BarraConsulta";
 import { ControlAfectacion } from "./componentes/ControlAfectacion";
 import { ControlCapas, LeyendaCapas } from "./componentes/ControlCapas";
 import { ControlClima } from "./componentes/ControlClima";
-import { ControlComunas } from "./componentes/ControlComunas";
+import { ControlComunas, type PedidoComunas } from "./componentes/ControlComunas";
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
 import { Guia } from "./componentes/Guia";
-import { Inicio, Perfiles, Sugerencias } from "./componentes/Inicio";
+import { Inicio, Perfiles, Sugerencias, type CasoMapa } from "./componentes/Inicio";
 import { LeyendaMapa } from "./componentes/LeyendaMapa";
 import { Mapa } from "./componentes/Mapa";
 import { PromesaVista, ProyectosVista } from "./componentes/Proyectos";
@@ -98,6 +98,8 @@ export function App() {
   const [ranura, setRanura] = useState<HTMLElement | null>(null);
   // AnIA pidió revisar una cuadra: el globo abre «Tu cuadra» en ese punto (y simula el edificio, si lo pidió).
   const [pedidoCuadra, setPedidoCuadra] = useState<PedidoCuadra>();
+  // Un caso de la portada pidió comparar las comunas de una región con un indicador (componentes/Inicio.tsx)
+  const [pedidoComunas, setPedidoComunas] = useState<PedidoComunas>();
   const [capaComunas, setCapaComunas] = useState<CapaComunas | null>(null);
   // «Clima» pinta las mismas comunas: si las dos están activas, se ve la que se tocó al último.
   const [capaClima, setCapaClima] = useState<CapaComunas | null>(null);
@@ -198,6 +200,14 @@ export function App() {
   };
 
   /** Abre el reporte conjunto (todos los lugares listos, o los nombrados) y pide su resumen si hace falta. */
+  /** Una tarjeta de la portada que se abre en el mapa: «Tu cuadra» en un punto concreto, o las comunas pintadas. */
+  const abrirCasoMapa = (c: CasoMapa) => {
+    setVerMapa(true);
+    setPanelGlobo(c.clase);
+    if (c.clase === "cuadra") setPedidoCuadra({ lat: c.lat, lon: c.lon, nombre: c.nombre, primero: c.primero, n: Date.now() });
+    else setPedidoComunas({ comuna: c.comuna, indicador: c.indicador, n: Date.now() });
+  };
+
   const abrirConjunto = (nombres: string[] = []): FilaConjunto[] => {
     const lista = inv.actual();
     const listos = lista.filter((x) => conReporte(x.s));
@@ -445,12 +455,13 @@ export function App() {
               {!agente.items.length && (
                 <>
                   <Perfiles salud={salud} perfil={perfil} onPerfil={setPerfil} />
-                  <Sugerencias salud={salud} onElegir={(x) => agente.enviar(`Estoy en ${x.lugar}. ${x.pregunta}`)} />
+                  <Sugerencias salud={salud} onConsulta={(x) => agente.enviar(`Estoy en ${x.lugar}. ${x.pregunta}`)}
+                               onMapa={abrirCasoMapa} />
                 </>
               )}
             </section>
           ) : (
-            <Inicio salud={salud} sinApi={sinApi} inicial={semilla} onBuscar={buscar} />
+            <Inicio salud={salud} sinApi={sinApi} inicial={semilla} onBuscar={buscar} onMapa={abrirCasoMapa} />
           )}
         </main>
       ) : (
@@ -561,15 +572,15 @@ export function App() {
       {(enInicio ? verMapa : !enConjunto) && config && !sinGlobo && (
         <div className={enInicio ? "controles-globo controles-portada" : "controles-globo"}>
           {!enInicio && (
-            <>
-              <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa}
-                            abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
-              <ControlComunas comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
-                              onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={alCapaComunas} onIr={marcar} />
-              <ControlClima comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "clima"}
-                            onAbrir={(a) => setPanelGlobo(a ? "clima" : null)} onCapa={alCapaClima} onIr={marcar} />
-            </>
+            <ControlCapas capas={s.proyectos?.capas ?? []} afectacion={s.afectacion} apagadas={apagadas} onCambiar={cambiarCapa}
+                          abierto={panelGlobo === "capas"} onAbrir={(a) => setPanelGlobo(a ? "capas" : null)} />
           )}
+          {/* comparar comunas y ver el clima no necesitan una consulta: también se abren desde la portada */}
+          <ControlComunas comuna={enInicio ? pedidoComunas?.comuna : s.lugar?.comuna} pedido={pedidoComunas}
+                          oscuro={modo !== "osm"} abierto={panelGlobo === "comunas"}
+                          onAbrir={(a) => setPanelGlobo(a ? "comunas" : null)} onCapa={alCapaComunas} onIr={marcar} />
+          <ControlClima comuna={s.lugar?.comuna} oscuro={modo !== "osm"} abierto={panelGlobo === "clima"}
+                        onAbrir={(a) => setPanelGlobo(a ? "clima" : null)} onCapa={alCapaClima} onIr={marcar} />
           {/* «Tu cuadra» y «Antes y después» los dibuja el globo aquí: necesitan su cámara y sus capas */}
           <div className="ranura-herramientas" ref={setRanura} />
           {!enInicio && <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />}
@@ -580,7 +591,8 @@ export function App() {
         <LeyendaMapa capa={capaPintada} oscuro={modo !== "osm"} onAbrir={() => setPanelGlobo(capaPintada.clima ? "clima" : "comunas")} />
       )}
       {/* la guía de primera vez sale al explorar el mapa desde la portada; con un reporte abierto ya hay bastante en pantalla */}
-      {enInicio && verMapa && config && !sinGlobo && <Guia />}
+      {/* la guía de primera vez no tapa una herramienta que ya se abrió (un caso de la portada) */}
+      {enInicio && verMapa && !panelGlobo && config && !sinGlobo && <Guia />}
 
       {!enInicio && !enConjunto && hayPluma && s.afectacion && (
         <ControlAfectacion a={s.afectacion} escenario={escenario} onEscenario={setEscenario} hora={hora} onHora={setHora}

@@ -2,12 +2,18 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { comunas as pedirComunas } from "../api";
 import { centro, cuantas, type Delimitar, enlaceIndice, escalaDe, estilos, lectura, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
 import type { CapaComunas, ComunasMapa, FeatureComuna, IndicadorComunas, Marca, PropsComuna } from "../tipos";
-import { fechaCorta, miles } from "./comun";
+import { fechaCorta, miles } from "./comun";
+
 import { AsaHoja } from "./AsaHoja";
 
 type Ambito = "region" | "todas";
 
+/** Abrir la comparación ya armada: las comunas de la región de `comuna`, pintadas según `indicador`. `n` cambia en cada pedido. */
+export interface PedidoComunas { comuna: string; indicador: string; n: number }
+
 interface Props {
+  /** Un caso de la portada pide una comparación concreta (componentes/Inicio.tsx). */
+  pedido?: PedidoComunas;
   /** Comuna consultada: define la región por omisión y se marca con borde grueso. */
   comuna?: string;
   oscuro: boolean;
@@ -21,7 +27,7 @@ interface Props {
  * Comparar comunas (#128): pinta las comunas en el globo según un indicador del índice comparativo (percentil
  * nacional) y deja delimitar cuáles se ven: todas, las 5 mejores, las 5 peores o un rango de percentil.
  */
-export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr }: Props) {
+export function ControlComunas({ comuna, pedido, oscuro, abierto, onAbrir, onCapa, onIr }: Props) {
   const [activa, setActiva] = useState(false);
   const [ambito, setAmbito] = useState<Ambito>("region");
   const [indicadorId, setIndicadorId] = useState("dim:seguridad");
@@ -37,6 +43,15 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
     if (comunaAnterior.current && comuna !== comunaAnterior.current) setActiva(false);
     comunaAnterior.current = comuna;
   }, [comuna]);
+
+  // Un pedido deja la comparación lista: la región de esa comuna, pintada con ese indicador y sin recortes
+  useEffect(() => {
+    if (!pedido) return;
+    setAmbito("region");
+    setIndicadorId(pedido.indicador);
+    setDelimitar("todas");
+    setActiva(true);
+  }, [pedido?.n]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const clave = ambito === "todas" ? "todas" : `comuna:${comuna ?? ""}`;
   const mapa = datos[clave];
