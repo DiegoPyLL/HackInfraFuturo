@@ -156,6 +156,8 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 @media (prefers-reduced-motion: reduce) { .capa-inicio, .viendo-mapa .capa-inicio { translate: none; } .alternar-mapa-ayuda { animation: none; } }
 .inicio { pointer-events: auto; width: min(720px, 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .inicio-titulo { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+.marca { margin: 0 0 -6px; display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: var(--texto); }
+.marca .simbolo { flex: none; }
 .inicio-bajada { margin: -8px 0 6px; font-size: 16px; color: var(--texto-2); text-wrap: balance; }
 .inicio-aviso { width: 100%; text-align: left; }
 

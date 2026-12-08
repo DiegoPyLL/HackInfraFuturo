@@ -22,6 +22,7 @@ import { Desplegable, Recorrido } from "./componentes/Recorrido";
 import { Reporte } from "./componentes/Reporte";
 import { ReporteConjunto, type ResumenConjunto } from "./componentes/ReporteConjunto";
 import { Simple } from "./componentes/Simple";
+import { Marca as Logo } from "./componentes/Marca";
 import { TableroVista } from "./componentes/Tablero";
 import {
   armarConjunto, claveConjunto, cuerpoComparar, frasesConjunto, textoAgenteConjunto, unir, type FilaConjunto,
@@ -433,6 +434,7 @@ export function App() {
             <section className={agente.items.length ? "inicio inicio-conversando" : "inicio"} aria-labelledby="titulo-inicio">
               {!agente.items.length && (
                 <>
+                  <Logo />
                   {/* AnIA abre la conversación con su pregunta; al escribir, queda como su primer mensaje del hilo */}
                   <h1 id="titulo-inicio" className="inicio-titulo">{agente.saludo}</h1>
                   <p className="inicio-bajada">Te ayudo a entender qué pasa en tu casa o tu barrio con datos oficiales. Escríbeme o toca «Hablar».</p>

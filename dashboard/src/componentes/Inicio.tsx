@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Consulta, Salud } from "../tipos";
+import { Marca } from "./Marca";
 
 const PERFIL_INICIAL = "vivo_aqui";
 
@@ -77,6 +78,7 @@ export function Inicio({ salud, sinApi, inicial, onBuscar }: Props) {
 
   return (
     <section className="inicio" aria-labelledby="titulo-inicio">
+      <Marca />
       <h1 id="titulo-inicio" className="inicio-titulo">¿Qué pasa en tu zona?</h1>
       <p className="inicio-bajada">Cuéntanos qué te preocupa. Revisamos las fuentes oficiales y te lo explicamos en simple.</p>
 
