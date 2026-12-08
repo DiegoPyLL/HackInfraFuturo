@@ -145,3 +145,13 @@ def test_guardar_un_reporte_purga_los_vencidos(datos_temporales):
                                    lente="ciudad", cercanos=lambda *a: [])
     ids = [json.loads(linea)["id"] for linea in calle.REPORTES.read_text(encoding="utf-8").splitlines()]
     assert ids == [nuevo["id"]]
+
+
+def test_un_folio_una_fecha_o_un_numero_de_un_enlace_no_son_telefonos():
+    from hif.privacidad import ocultar_datos
+    for texto in ("| 4 | 20260100130 | 2026-01-35-4 | Resolución |", "Leído el 2026-12-07 9:30",
+                  "https://seia.sea.gob.cl/documentos/documento.php?idDocumento=216900087",
+                  "https://snifa.sma.gob.cl/Sancionatorio/Ficha/912345678"):
+        assert ocultar_datos(texto) == texto, texto
+    for texto in ("llamar al 912345678", "fono 2 2345 6789", "+56 9 1234 5678", "cel: 9-1234-5678"):
+        assert "[TELÉFONO]" in ocultar_datos(texto), texto

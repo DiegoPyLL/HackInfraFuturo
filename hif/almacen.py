@@ -614,6 +614,32 @@ def diferencia(url: str, de: str = "", a: str = "") -> dict[str, Any] | None:
             "cambios": lineas[:MAX_DIFERENCIA], "cortado": len(lineas) > MAX_DIFERENCIA}
 
 
+def respaldar(carpeta: Path | None = None, conservar: int = 3) -> Path | None:
+    """Copia el almacén a `<carpeta>/almacen-AAAAMMDD.sqlite` (por defecto `data/respaldos/`, fuera de git). Una copia
+    por día: si la de hoy ya existe, no hace nada. Se quedan las `conservar` más nuevas; las anteriores se borran.
+
+    Es una copia en el mismo disco: protege de un archivo dañado o borrado por error, no de perder el computador.
+    Devuelve la ruta de la copia de hoy (None si todavía no hay almacén)."""
+    origen = ruta()
+    if not origen.is_file():
+        return None
+    carpeta = carpeta or origen.parent / "respaldos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    destino = carpeta / f"{origen.stem}-{datetime.now().strftime('%Y%m%d')}.sqlite"
+    if not destino.exists():
+        parcial = destino.with_suffix(".parcial")
+        desde, hacia = sqlite3.connect(origen), sqlite3.connect(parcial)
+        try:
+            desde.backup(hacia)  # copia consistente aunque otro proceso esté escribiendo
+        finally:
+            hacia.close()
+            desde.close()
+        parcial.replace(destino)
+        for vieja in sorted(carpeta.glob(f"{origen.stem}-????????.sqlite"))[:-max(1, conservar)]:
+            vieja.unlink()
+    return destino
+
+
 def estado() -> dict[str, Any]:
     """Cuánto hay guardado: páginas, versiones y lecturas por fuente."""
     r = ruta()

@@ -41,7 +41,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | `data/salud/` | Salud de los datos: estado de cada dato en cada comuna (`estado.json`) y una línea por medición (`historial.jsonl`) | `scripts/medir_salud_datos.py` (sin red; correrlo después de cada precarga) |
 | `data/grupos/` | Polígonos unidos del Gran Santiago | `scripts/precargar_grupos.py` |
 | `data/nacional/` | Colegios, salud, Carabineros, etc. (no se versiona) | `scripts/precargar_nacional.py` |
-| `data/almacen.sqlite` | Las páginas leídas de la web, con versiones y búsqueda (no se versiona) | Se llena solo al leer con Firecrawl; `scripts/importar_almacen.py` carga las fichas del SNIFA ya bajadas y `scripts/traer_monitores.py` lo que detectaron los monitores |
+| `data/almacen.sqlite` | Las páginas leídas de la web, con versiones y búsqueda (no se versiona) | Se llena solo al leer con Firecrawl; `scripts/importar_almacen.py` carga las fichas del SNIFA ya bajadas `scripts/traer_monitores.py` lo que detectaron los monitores y `scripts/leer_seia.py` los expedientes del SEIA. Respaldo diario en `data/respaldos/` |
 | `prompts/` | Instrucciones del modelo, en Markdown | Se editan a mano: cambiar el comportamiento es editar texto, no código |
 
 ## Cómo agregar algo
@@ -134,6 +134,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [sinca.py](../hif/lentes/sinca.py) | SINCA (Ministerio del Medio Ambiente): estaciones de calidad del aire de una comuna y sus series diarias. |
 | [sma.py](../hif/lentes/sma.py) | SMA · SNIFA datos abiertos: unidades fiscalizables, sancionatorios y fiscalizaciones de una comuna. |
 | [snifa.py](../hif/lentes/snifa.py) | SMA · SNIFA, fichas de procedimientos sancionatorios: qué hechos consideró la SMA en cada procedimiento. |
+| [seia_expediente.py](../hif/lentes/seia_expediente.py) | SEIA: la ficha y el expediente (lista de documentos) de cada proyecto, leídos con Firecrawl y guardados en el almacén, sin datos de contacto ni nombres de personas. |
 
 ### `hif/normativa/`: Normativa chilena: leyes por artículo y verificación de citas
 
@@ -265,6 +266,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [precargar_salud.py](../scripts/precargar_salud.py) | Hospitales, CESFAM, urgencias y clínicas de cada lente, para la capa «salud» del globo (#110). |
 | [precargar_seguridad.py](../scripts/precargar_seguridad.py) | Casos policiales del CEAD y límite comunal de cada lente, para la capa «seguridad» del globo (#108). |
 | [precargar_snifa.py](../scripts/precargar_snifa.py) | Precarga el detalle de los procedimientos sancionatorios de la SMA (fichas SNIFA) en una o más lentes. |
+| [leer_seia.py](../scripts/leer_seia.py) | Lee con Firecrawl la ficha y el expediente de los proyectos del SEIA (en trámite primero) y los guarda en el almacén, con un tope de créditos. |
 | [precargar_territorio_sanitario.py](../scripts/precargar_territorio_sanitario.py) | Precarga el territorio operacional de las sanitarias (SISS) alrededor de una o más lentes (#107). |
 | [precargar_transitorios.py](../scripts/precargar_transitorios.py) | Precalcula, para cada artículo de una norma precargada, los artículos transitorios de las leyes que lo modificaron y que lo mencionan (hif.normativa.fuentes.transitorios_relacionados), y los guarda en su JSON de hif/norm… |
 | [preparar_cielo.py](../scripts/preparar_cielo.py) | Prepara la caché de la capa Cielo (#39): data/lentes/<lugar>/cielo/{antes,despues}.png y resultado.json. |

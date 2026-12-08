@@ -308,6 +308,36 @@ uv run python scripts/importar_almacen.py            # data/cache/snifa ▸ data
 uv run python scripts/importar_almacen.py --estado   # qué hay guardado
 ```
 
+**Leer los expedientes del SEIA** (1 crédito de Firecrawl por página, dos por proyecto):
+
+```bash
+uv run python scripts/leer_seia.py --ver          # qué leería y cuántos créditos, sin gastar nada
+uv run python scripts/leer_seia.py --tope 100     # los proyectos en trámite de todo el país, hasta 100 créditos
+uv run python scripts/leer_seia.py --comuna estacion-central --desde 2024 --tope 60
+uv run python scripts/leer_seia.py --solo expediente --dias 1 --tope 400   # releer las listas de documentos
+```
+
+La precarga trae una fila por proyecto. [hif/lentes/seia_expediente.py](../hif/lentes/seia_expediente.py) guarda lo
+que esa fila no trae: **la ficha** (descripción, inversión, estado y cuándo cambió) y **el expediente** (la lista de
+documentos: quién presentó qué y cuándo). Es lo que cambia mientras un proyecto se evalúa, así que al releer, el
+almacén dice qué documento entró (`/v1/almacen/diferencia`, `/v1/almacen/cambios?entidad=seia:<id>`).
+
+- **Orden.** Primero los proyectos en trámite, que es donde todavía se puede opinar; después los estudios (EIA) antes
+  que las declaraciones (DIA), y lo más nuevo primero. `--tope` es obligatorio y la corrida se puede cortar y retomar.
+- **Las páginas se llenan solas después de abrirse** (la lista de documentos siempre; la ficha, a veces). Se leen
+  esperándolas. Si una llega a medias, se reintenta una vez y, si sigue así, no se guarda: quedaría como una versión y
+  la lectura siguiente parecería un cambio.
+- **Lo que no se guarda.** Los menús, la firma electrónica de la página (cambia sin que cambie el expediente), los
+  datos de contacto del titular, su representante y su consultor, y el nombre de la persona encargada en el SEA. En la
+  lista de documentos, quien remite o recibe queda con su nombre solo si es un organismo o una empresa; si no, como
+  «persona natural».
+- **Límite.** Un proyecto que cruza varias comunas queda anotado en una sola (la primera por orden alfabético): se
+  encuentra por `entidad=seia:<id>` o por palabras, no siempre por comuna.
+
+**Respaldo.** `almacen.respaldar()` deja una copia en `data/respaldos/almacen-AAAAMMDD.sqlite`, una por día, y conserva
+las tres últimas. `leer_seia.py` la hace antes de escribir. Es una copia en el mismo disco: protege de un archivo dañado
+o borrado por error, no de perder el computador.
+
 **Datos personales.** Al guardar se quitan RUT, correos y teléfonos. Los nombres no se pueden quitar de forma
 confiable, así que el almacén **no se consulta en el sitio público** (`ZONA_PUBLICO=1` responde 403) y la búsqueda es
 por tema, lugar o proyecto, nunca para ubicar a una persona. El archivo no va al repo ni a la imagen de Docker.

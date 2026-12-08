@@ -11,7 +11,9 @@ from typing import Any
 _DATOS_PERSONALES = [
     (re.compile(r"(?<!\d)\d{1,2}\.?\d{3}\.?\d{3}-[\dkK](?![\w])"), "[RUT]"),
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "[CORREO]"),
-    (re.compile(r"(?:\+?56[\s.-]?)?(?<!\d)[29](?:[\s.-]?\d){8}(?!\d)"), "[TELÉFONO]"),  # celulares y fijos
+    # Celulares y fijos. No lo son un número dentro de un enlace (`?id=212345678`) ni lo que empieza como una fecha o
+    # un folio (`2026-12-07 9:30`, `2026-01-35-4` en un expediente del SEIA).
+    (re.compile(r"(?:\+?56[\s.-]?)?(?<![\d=/])(?!\d{4}-\d{2}-\d{2})[29](?:[\s.-]?\d){8}(?!\d)"), "[TELÉFONO]"),
 ]
 
 
