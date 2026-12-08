@@ -6,6 +6,8 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://lo-que-viene-api.onrender.com/api/:path*" },
+    { "source": "/v1/:path*", "destination": "https://lo-que-viene-api.onrender.com/v1/:path*" },
+    { "source": "/mcp", "destination": "https://lo-que-viene-api.onrender.com/mcp" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
