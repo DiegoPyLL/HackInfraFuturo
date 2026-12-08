@@ -23,6 +23,7 @@ import { centroVisible, configurarControles, duracion, volarAEsfera } from "./ca
 import { colorNorma, principal } from "./colores";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
 import { Division } from "./Division";
+import { AsaHoja } from "../componentes/AsaHoja";
 import { LIVIANO } from "../hoja";
 import { escribirEnlace, leerEnlace } from "./enlace";
 import { Expediente } from "./Expediente";
@@ -875,6 +876,8 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar, onCuadra }: {
   if (s.tipo === "comuna" && (!comuna || !comunas)) return null;
   return (
     <aside className="globo-ficha tarjeta" aria-live="polite">
+      {/* en el celular la ficha es una hoja: se baja con el dedo o se cierra con su × (la de escritorio se esconde) */}
+      <AsaHoja onCerrar={onCerrar} />
       <button type="button" className="globo-cerrar" onClick={onCerrar} aria-label="Cerrar">×</button>
       {s.tipo === "fuente" && (
         <>
@@ -952,9 +955,13 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar, onCuadra }: {
       })()}
       {s.tipo === "proyecto" && (
         <>
-          <p className="antetitulo">{s.p.estado ? ESTADO[s.p.estado].texto : s.p.detalle || s.p.tipo}</p>
+          {/* un detalle largo (p. ej. la explicación de una tasa) va como texto, no como rótulo en mayúsculas */}
+          {(s.p.estado || (s.p.detalle ?? "").length <= 60) && (
+            <p className="antetitulo">{s.p.estado ? ESTADO[s.p.estado].texto : s.p.detalle || s.p.tipo}</p>
+          )}
           <h3>{s.p.url ? <a href={s.p.url} target="_blank" rel="noreferrer">{s.p.nombre}</a> : s.p.nombre}</h3>
           {s.p.titular && <p className="nota">{s.p.titular}</p>}
+          {!s.p.estado && (s.p.detalle ?? "").length > 60 && <p className="nota">{s.p.detalle}</p>}
           <small className="dato-fuente">{s.p.fuente}{s.p.fecha ? ` · ${s.p.fecha}` : ""}</small>
           {s.p.id?.startsWith("seia:") && <Expediente id={s.p.id} />}
           {onCuadra && typeof s.p.lat === "number" && typeof s.p.lon === "number" && (() => {

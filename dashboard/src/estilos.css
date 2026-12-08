@@ -951,7 +951,8 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
   .asa-hoja { position: sticky; top: -16px; z-index: 1; flex: none; display: flex; align-items: center; justify-content: center; height: 40px; margin: -16px -14px -6px; border-radius: 20px 20px 0 0; background: var(--superficie); touch-action: none; cursor: grab; }
   .asa-hoja-barra { width: 40px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--texto-2) 45%, transparent); }
   .asa-hoja-cerrar { position: absolute; top: 0; right: 4px; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: var(--texto-2); font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
-  .control-capas-lista { transition: translate 200ms var(--ease-out); }
+  .control-capas-lista, .globo-ficha { transition: translate 200ms var(--ease-out); }
+  .globo-ficha .globo-cerrar { display: none; } /* la × va en la cabecera de la hoja */
 
   /* navegar: en el celular se acerca con dos dedos, así que los botones de zoom sobran */
   .navegacion-globo, .app-globo:has(.panel.abierto) .navegacion-globo { right: 8px; top: 112px; transform: none; }
