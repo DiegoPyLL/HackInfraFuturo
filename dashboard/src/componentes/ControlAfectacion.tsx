@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MOVIL } from "../hoja";
 import type { Afectacion, EscenarioId } from "../tipos";
 import { RAMPA_CLARA, RAMPA_OSCURA } from "../globo/pluma";
 import { colorNorma } from "../globo/colores";
@@ -33,6 +34,15 @@ export function ControlAfectacion({ a, escenario, onEscenario, hora, onHora, fon
   const [andando, setAndando] = useState(false);
   // la leyenda y las fuentes parten cerradas: abiertas ocupaban un cuarto de la pantalla de un notebook
   const [leyenda, setLeyenda] = useState(false);
+  // En el celular parte como una píldora (la hora y el viento); al tocarla se abre el control entero.
+  const [movil, setMovil] = useState(() => window.matchMedia(MOVIL).matches);
+  const [abierto, setAbierto] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia(MOVIL);
+    const cambio = () => setMovil(m.matches);
+    m.addEventListener("change", cambio);
+    return () => m.removeEventListener("change", cambio);
+  }, []);
   useEffect(() => {
     if (!andando || horas.length < 2) return;
     const t = setInterval(() => onHora((hora + 1) % horas.length), 1400);
@@ -44,8 +54,26 @@ export function ControlAfectacion({ a, escenario, onEscenario, hora, onHora, fon
   const rampa = fondoOscuro ? RAMPA_OSCURA : RAMPA_CLARA;
   const vigentes = (a.aire?.estaciones ?? []).filter((e) => e.activa).length;
 
+  if (movil && !abierto) {
+    return (
+      <button type="button" className="control-aire-pildora" onClick={() => setAbierto(true)}
+              aria-label="Abrir la simulación del viento">
+        {h ? (
+          <>
+            <span className="flecha-viento" style={{ transform: `rotate(${h.dir_grados + 180}deg)` }} aria-hidden>↑</span>
+            {miles(h.vel_ms, 1)} m/s del {rumbo(h.dir_grados)}
+          </>
+        ) : "≈ Pluma"}
+        <small>{ESCENARIOS.find((e) => e.id === escenario)?.texto}</small>
+      </button>
+    );
+  }
+
   return (
     <section className="control-aire tarjeta" aria-label="Simulación de la afectación del aire">
+      {movil && (
+        <button type="button" className="control-cerrar" onClick={() => setAbierto(false)} aria-label="Cerrar la simulación del viento">×</button>
+      )}
       <div className="control-fila">
         <div className="segmentos" role="radiogroup" aria-label="Escenario">
           {ESCENARIOS.map((e) => (

@@ -27,6 +27,7 @@ import {
 } from "./conjunto";
 import { textoCuadraAgente } from "./cuadra";
 import { INICIAL, type Estado } from "./estado";
+import { useArrastreHoja, type AltoHoja } from "./hoja";
 import {
   CONJUNTO, conReporte, etiquetaLugar, hallazgosDe, MAX_EN_CURSO, mismoLugar, terminada, useInvestigaciones,
   type Investigacion, type Investigaciones,
@@ -76,6 +77,14 @@ export function App() {
   const [modo, setModo] = useState<MapaConfig["proveedor"]>();
   const [sinGlobo, setSinGlobo] = useState("");
   const [panel, setPanel] = useState(true);
+  // En el celular el panel es una hoja que sube desde abajo: a media pantalla o completa (cerrada = `panel` en falso).
+  const [hoja, setHoja] = useState<"media" | "completa">("media");
+  const altoHoja: AltoHoja = panel ? hoja : "cerrada";
+  const raiz = useRef<HTMLDivElement>(null);
+  const arrastre = useArrastreHoja(raiz, (a) => {
+    if (a === "cerrada") setPanel(false);
+    else { setPanel(true); setHoja(a); }
+  });
   const [marca, setMarca] = useState<Marca>();
   const [escenario, setEscenario] = useState<EscenarioId>("hoy");
   const [hora, setHora] = useState(0);
@@ -373,7 +382,7 @@ export function App() {
   const fuentesListas = Object.values(s.fuentes).length;
 
   return (
-    <div className={enInicio ? (verMapa ? "app-globo en-inicio viendo-mapa" : "app-globo en-inicio") : "app-globo"}>
+    <div ref={raiz} className={`${enInicio ? (verMapa ? "app-globo en-inicio viendo-mapa" : "app-globo en-inicio") : "app-globo"} hoja-${altoHoja}`}>
       <div className="globo">
         {config && !sinGlobo && (
           <Suspense fallback={<div className="globo-cargando">Cargando el globo…</div>}>
@@ -450,13 +459,24 @@ export function App() {
                          onQuitar={inv.quitar} onAgregar={agregarLugar} onNueva={nuevaConsulta} />
 
           <aside className={panel ? "panel abierto" : "panel"} aria-label="Lo que encontramos">
-            <button type="button" className="panel-asa" onClick={() => setPanel(!panel)} aria-expanded={panel}
+            <button type="button" className="panel-asa" aria-expanded={panel} {...arrastre.asa}
+                    onClick={() => { if (!arrastre.fueArrastre()) setPanel(!panel); }}
                     aria-label={panel ? "Ocultar el panel" : "Mostrar el panel"}>
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                 <path d={panel ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               {!panel && <span>Resultados</span>}
             </button>
+            {/* solo en el celular: la hoja a pantalla completa, para leer, y de vuelta */}
+            {panel && (
+              <button type="button" className="hoja-ampliar" aria-pressed={hoja === "completa"}
+                      aria-label={hoja === "completa" ? "Achicar el panel" : "Agrandar el panel"}
+                      onClick={() => setHoja(hoja === "completa" ? "media" : "completa")}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d={hoja === "completa" ? "M6 9l6 6 6-6" : "M6 15l6-6 6 6"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            )}
             <div className="panel-contenido" hidden={!panel}>
               {sinApi && <p className="aviso">No hay conexión con la API. Corre <code>pnpm dev</code> en <code>dashboard/</code>.</p>}
               {conAgente && <Conversacion agente={agente} compacta onLugar={enfocarLugar} />}

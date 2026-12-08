@@ -157,7 +157,7 @@ export function Conversacion({ agente, compacta, onDirecto, onLugar }: Props) {
         <label className="sr" htmlFor={compacta ? "mensaje-panel" : "mensaje"}>Tu mensaje</label>
         <textarea id={compacta ? "mensaje-panel" : "mensaje"} className="caja-texto" rows={compacta ? 1 : 2} maxLength={1000}
                   value={texto} autoFocus={!compacta}
-                  placeholder={items.length ? "Escribe tu respuesta…" : "Cuéntale a AnIA qué está pasando con tu casa o tu barrio…"}
+                  placeholder={items.length ? "Escribe tu respuesta…" : compacta ? "Escríbele a AnIA…" : "Cuéntale a AnIA qué está pasando con tu casa o tu barrio…"}
                   onChange={(e) => { setTexto(e.target.value); agente.escribiendo(); }}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) enviar(e); }} />
         <div className="caja-pie">

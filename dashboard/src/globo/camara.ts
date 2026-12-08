@@ -2,6 +2,7 @@ import {
   BoundingSphere, CameraEventType, Cartesian2, Cartesian3, HeadingPitchRange, KeyboardEventModifier, Math as CMath,
   Matrix4, PerspectiveFrustum, Transforms, type Viewer,
 } from "cesium";
+import { MOVIL } from "../hoja";
 
 /** Más cerca de esto la cámara se mete en el suelo; más lejos, Chile ya cabe entero (#132). */
 export const ZOOM_MINIMO = 120; // m
@@ -86,6 +87,39 @@ function anchoTapado(v: Viewer): number {
   return Math.max(0, lienzo.right - panel.left);
 }
 
+/** Lo que ocupan arriba, en el celular, la barra de la consulta y la fila de botones (px). */
+const ARRIBA_MOVIL = 110;
+
+/**
+ * Alto en píxeles que la hoja de resultados le quita al mapa en el celular, descontado lo que ya ocupan arriba la barra
+ * y los botones; 0 en escritorio, con la hoja cerrada o a pantalla completa (ahí no queda mapa que encuadrar).
+ */
+function altoTapado(v: Viewer): number {
+  if (!window.matchMedia(MOVIL).matches) return 0;
+  const lienzo = v.scene.canvas.getBoundingClientRect();
+  const hoja = document.querySelector(".panel")?.getBoundingClientRect();
+  if (!hoja) return 0;
+  const abajo = Math.max(0, lienzo.bottom - hoja.top);
+  return abajo > lienzo.height * 0.7 ? 0 : Math.max(0, abajo - ARRIBA_MOVIL);
+}
+
+/**
+ * Hacia dónde tiene que mirar la cámara para que `centro` quede al medio del mapa que se ve. En el celular la hoja de
+ * resultados tapa la mitad de abajo: mirando justo al lugar, quedaba en el borde de la hoja. El punto de mira se corre
+ * hacia quien mira (sobre el suelo) y el lugar sube en la pantalla. En escritorio devuelve el mismo centro.
+ */
+export function centroVisible(v: Viewer, centro: Cartesian3, heading: number, pitch: number, rango: number): Cartesian3 {
+  const alto = v.scene.canvas.clientHeight, tapado = altoTapado(v);
+  const f = v.camera.frustum;
+  if (!tapado || !alto || !(f instanceof PerspectiveFrustum) || !f.fovy) return centro;
+  const altoMundo = 2 * rango * Math.tan(f.fovy / 2);
+  // con la cámara muy tendida el corrimiento se dispararía: se calcula como si mirara al menos 20° hacia abajo
+  const corrimiento = ((tapado / 2 / alto) * altoMundo) / Math.max(Math.sin(Math.abs(pitch)), 0.34);
+  const haciaAtras = new Cartesian3(-Math.sin(heading) * corrimiento, -Math.cos(heading) * corrimiento, 0);
+  const enu = Transforms.eastNorthUpToFixedFrame(centro);
+  return Cartesian3.add(centro, Matrix4.multiplyByPointAsVector(enu, haciaAtras, new Cartesian3()), new Cartesian3());
+}
+
 /**
  * Vuela para que la esfera quepa en la parte del globo que se ve, a la izquierda del panel del reporte. Sin esto,
  * la esfera se centra en todo el ancho y lo que queda a la derecha cae bajo el panel (el lugar de Colina, #146).
@@ -109,7 +143,7 @@ export function volarAEsfera(v: Viewer, esfera: BoundingSphere, heading: number,
     const enu = Transforms.eastNorthUpToFixedFrame(esfera.center);
     centroVista = Cartesian3.add(esfera.center, Matrix4.multiplyByPointAsVector(enu, derecha, new Cartesian3()), new Cartesian3());
   }
-  v.camera.flyToBoundingSphere(new BoundingSphere(centroVista, esfera.radius), {
+  v.camera.flyToBoundingSphere(new BoundingSphere(centroVisible(v, centroVista, heading, pitch, distancia), esfera.radius), {
     offset: new HeadingPitchRange(heading, pitch, distancia), duration: duracion(segundos),
   });
 }

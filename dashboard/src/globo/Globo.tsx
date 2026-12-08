@@ -19,7 +19,7 @@ import type {
   Proyectos,
 } from "../tipos";
 import { ambientar, TERRENO, vestirEdificios } from "./ambiente";
-import { configurarControles, duracion, volarAEsfera } from "./camara";
+import { centroVisible, configurarControles, duracion, volarAEsfera } from "./camara";
 import { colorNorma, principal } from "./colores";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
 import { Division } from "./Division";
@@ -373,8 +373,12 @@ export default function Globo(props: Props) {
   // ---------- el lugar y los proyectos ----------
   const lugarVolado = useRef<{ clave: string; radio: number } | null>(null);
   const volarAlLugar = (l: Lugar, radio: number) => {
-    viewer?.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(l.lon, l.lat), radio), {
-      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-40), radio * 3.2), duration: duracion(2),
+    if (!viewer) return;
+    // en el celular el lugar queda al medio del mapa visible, no detrás de la hoja de resultados
+    const rumbo = viewer.camera.heading, inclinacion = CMath.toRadians(-40), rango = radio * 3.2;
+    const centro = centroVisible(viewer, Cartesian3.fromDegrees(l.lon, l.lat), rumbo, inclinacion, rango);
+    viewer.camera.flyToBoundingSphere(new BoundingSphere(centro, radio), {
+      offset: new HeadingPitchRange(rumbo, inclinacion, rango), duration: duracion(2),
     });
   };
   useEffect(() => {
@@ -787,9 +791,10 @@ export default function Globo(props: Props) {
   // ---------- marcar desde el panel ----------
   useEffect(() => {
     if (!viewer || !marca) return;
-    viewer.camera.flyToBoundingSphere(new BoundingSphere(Cartesian3.fromDegrees(marca.lon, marca.lat), 200), {
-      offset: new HeadingPitchRange(viewer.camera.heading, CMath.toRadians(-35), marca.distancia ?? 3500),
-      duration: 1.6,
+    const rumbo = viewer.camera.heading, inclinacion = CMath.toRadians(-35), rango = marca.distancia ?? 3500;
+    const centro = centroVisible(viewer, Cartesian3.fromDegrees(marca.lon, marca.lat), rumbo, inclinacion, rango);
+    viewer.camera.flyToBoundingSphere(new BoundingSphere(centro, 200), {
+      offset: new HeadingPitchRange(rumbo, inclinacion, rango), duration: 1.6,
     });
   }, [viewer, marca]);
 

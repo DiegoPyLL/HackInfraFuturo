@@ -34,6 +34,9 @@ export function BarraConsulta({ consulta, lugar, perfil, investigaciones, foco, 
   const [otro, setOtro] = useState("");
   const donde = lugar || consulta?.lugar;
   const listos = investigaciones.filter((x) => conReporte(x.s)).length;
+  // Con un solo lugar no hay fila de pestañas: «Otro lugar» va en la barra. (Antes la fila salía siempre y, con un
+  // solo lugar, su único botón quedaba tapado por «Capas».) La fila aparece con dos lugares o al agregar uno.
+  const conPestanas = investigaciones.length > 1 || listos >= 2 || agregando;
   const agregar = (e: React.FormEvent) => {
     e.preventDefault();
     if (!otro.trim()) return;
@@ -56,15 +59,24 @@ export function BarraConsulta({ consulta, lugar, perfil, investigaciones, foco, 
             </>
           )}
         </p>
-        <button type="button" className="boton-nueva" onClick={onNueva}>
+        {!conPestanas && foco !== CONJUNTO && (
+          <button type="button" className="boton-otro" onClick={() => setAgregando(true)} aria-label="Agregar otro lugar"
+                  title={consulta?.pregunta ? `La misma pregunta en otro lugar: «${consulta.pregunta}»` : "Otro lugar"}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Zm0-13v5m-2.5-2.5h5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Otro lugar</span>
+          </button>
+        )}
+        <button type="button" className="boton-nueva" onClick={onNueva} aria-label="Nueva consulta">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
             <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
-          Nueva consulta
+          <span>Nueva consulta</span>
         </button>
       </header>
 
-      <nav className="pestanas" aria-label="Lugares que se están investigando">
+      {conPestanas && <nav className="pestanas" aria-label="Lugares que se están investigando">
         {investigaciones.length > 1 && investigaciones.map((x) => {
           const e = estadoCorto(x);
           const activa = foco === x.id;
@@ -99,7 +111,7 @@ export function BarraConsulta({ consulta, lugar, perfil, investigaciones, foco, 
             + Otro lugar
           </button>
         )}
-      </nav>
+      </nav>}
     </div>
   );
 }
