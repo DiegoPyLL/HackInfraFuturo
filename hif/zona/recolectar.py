@@ -9,6 +9,7 @@ orquestador (`hif.zona.investigar`) la registra como error y sigue.
 
 from __future__ import annotations
 
+import json
 import math
 import re
 import threading
@@ -16,6 +17,7 @@ import time
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
 import httpx
@@ -185,6 +187,86 @@ def _referencia_cerca(referencia: str, base: dict[str, Any], nombre_base: str) -
     return ref.elegir(amplia or [], referencia, base)
 
 
+# En luz.png (hif/lentes/luz.py) la transparencia crece con el brillo: menos de esto es menos de ~1 nW/cm²/sr, un
+# lugar donde casi no vive nadie.
+OSCURO_ALFA = 115
+CANDIDATOS_LUZ = 300  # los píxeles más brillantes que se revisan buscando uno que caiga dentro de la comuna
+
+
+@lru_cache(maxsize=64)
+def _luz(slug: str) -> tuple[float, float, float, list[list[tuple[int, int, int, int]]]] | None:
+    """(oeste, norte, paso en grados, filas RGBA) de la luz nocturna precargada de la comuna, o None."""
+    from hif.lentes import luz
+    from hif.zona import lentes
+    try:
+        meta = json.loads((lentes.DATOS / slug / "luz.json").read_text(encoding="utf-8"))
+        _, _, filas = luz.leer_png((lentes.DATOS / slug / meta.get("imagen", "luz.png")).read_bytes())
+        r = meta["rectangulo"]
+        return float(r["oeste"]), float(r["norte"]), float(meta["paso_grados"]), filas
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _clave_comuna(nombre: str) -> str:
+    return territorio.clave(nombre.replace("’", "'"))  # «O’Higgins» y «O'Higgins» son la misma comuna
+
+
+@lru_cache(maxsize=1)
+def _cabeceras() -> dict[str, dict[str, Any]]:
+    """Comuna ▶ su ciudad cabecera (data/comunas/cabeceras.json, de scripts/precargar_cabeceras.py)."""
+    from hif import config
+    try:
+        datos = json.loads((config.ROOT / "data" / "comunas" / "cabeceras.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {_clave_comuna(c["comuna"]): c for c in (datos.get("comunas") or {}).values()}
+
+
+def _al_centro_poblado(lugar: Lugar) -> None:
+    """Quien busca una comuna busca su ciudad. Nominatim da el centro del polígono, que puede quedar lejos de donde
+    vive la gente: en Isla de Pascua, el medio de la isla, a 7 km de Hanga Roa («Tu cuadra» partía donde no vive nadie
+    y el consultorio «más cercano» salía en Juan Fernández); en Aysén, los fiordos, a 140 km de Puerto Aysén.
+
+    1. La cabecera de la comuna que marca OpenStreetMap (data/comunas/cabeceras.json): Hanga Roa, Puerto Aysén,
+       Puerto Williams, Villa O'Higgins…
+    2. Si no está, y el punto de Nominatim está a oscuras en la luz nocturna precargada (VIIRS), el píxel más brillante
+       que cae dentro de la misma comuna. Si tiene luz no se toca.
+
+    Vale para lo que Nominatim da como comuna y para lo que se llama igual que su comuna: «Isla de Pascua» le llega
+    como isla (un sector), no como comuna. Una dirección o un sector con otro nombre no se mueven."""
+    from hif.zona import lentes
+    from hif.zona import lugar as limites  # aquí y no arriba: ese módulo importa este
+    if lugar.alcance == "punto" or not lugar.comuna:
+        return
+    if lugar.alcance != "comuna" and _clave_comuna(lugar.nombre) != _clave_comuna(lugar.comuna):
+        return
+    if cabecera := _cabeceras().get(_clave_comuna(lugar.comuna)):
+        lugar.lat, lugar.lon = float(cabecera["lat"]), float(cabecera["lon"])
+        return
+    slug = lentes.slug(lugar.comuna)
+    mapa = _luz(slug)
+    if not mapa:
+        return
+    oeste, norte, paso, filas = mapa
+    x, y = int((lugar.lon - oeste) / paso), int((norte - lugar.lat) / paso)
+    if 0 <= y < len(filas) and 0 <= x < len(filas[y]) and filas[y][x][3] >= OSCURO_ALFA:
+        return  # tiene luz: ahí vive gente
+
+    def centro(px: int, py: int) -> tuple[float, float]:
+        return norte - (py + 0.5) * paso, oeste + (px + 0.5) * paso
+
+    # del más brillante al menos; a igual brillo, el más cercano al punto de Nominatim
+    luces = sorted(((fila[px][3], -distancia_m(lugar.lat, lugar.lon, *centro(px, py)), px, py)
+                    for py, fila in enumerate(filas) for px in range(len(fila)) if fila[px][3] >= OSCURO_ALFA),
+                   reverse=True)
+    for _, _, px, py in luces[:CANDIDATOS_LUZ]:
+        la, lo = centro(px, py)
+        c = limites.comuna_en(la, lo)
+        if c and (c.get("slug") == slug or lentes.slug(c.get("nombre") or "") == slug):
+            lugar.lat, lugar.lon = round(la, 6), round(lo, 6)
+            return
+
+
 def geocodificar(texto: str) -> Lugar:
     """Texto libre (dirección, sector o comuna) ▶ `Lugar` con comuna y región.
 
@@ -195,6 +277,7 @@ def geocodificar(texto: str) -> Lugar:
     if not referencia:
         lugar = _buscar(base_txt)[0]
         lugar.texto = texto
+        _al_centro_poblado(lugar)
         return lugar
     if not base_txt:
         if not ref.es_nombre_propio(referencia):

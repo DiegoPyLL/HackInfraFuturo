@@ -403,6 +403,23 @@ def test_la_precarga_de_colegios_esta_versionada():
     assert len(filas) > 5000 and meta["admision"] and all(f["vacantes"] <= f["cupos"] for f in filas[:200])
 
 
+def test_lo_mas_cercano_no_cruza_el_mar(monkeypatch):
+    """En Isla de Pascua no hay consultorio en el registro: no se ofrece el de Juan Fernández, a 3.000 km."""
+    from hif.zona import herramientas
+    salud = {"features": [
+        {"geometry": {"type": "Point", "coordinates": [-109.421036, -27.150381]},
+         "properties": {"nombre": "Hospital Hanga Roa", "tipo": "Hospital", "categoria": "hospital", "urgencia": True}},
+        {"geometry": {"type": "Point", "coordinates": [-78.831448, -33.640915]},
+         "properties": {"nombre": "Centro de Salud Familiar Juan Fernández", "tipo": "CESFAM", "categoria": "aps"}}]}
+    monkeypatch.setattr(herramientas, "_leer", lambda slug, nombre: salud if nombre == "salud.geojson" else None)
+    r = cuadra.servicios(-27.12, -109.36, 500, ["isla-de-pascua"], 0)
+    por = {d["clave"]: d for d in r["datos"]}
+    assert por["salud.aps"]["valor"] == "Ninguno cerca" and por["salud.aps"]["certeza"] == "sin_dato"
+    assert "Juan Fernández" not in por["salud.aps"]["detalle"] and "Hospital Hanga Roa" in por["salud.aps"]["detalle"]
+    assert por["salud.hospital"]["detalle"].startswith("Hospital Hanga Roa")
+    assert all("Juan Fernández" not in p["nombre"] for p in r["puntos"])
+
+
 def test_consultorio_del_territorio(ine):
     ine["territorio"] = {"features": [{"attributes": {"Código_Vi": 111301, "Nombre_Ofi": "Centro de Salud Familiar Nº 5",
                                                        "Tipo_Estab": "CESFAM", "Nombre_Com": "Santiago", "Inscritos": 27741}}]}

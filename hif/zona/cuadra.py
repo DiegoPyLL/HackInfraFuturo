@@ -264,7 +264,14 @@ def proyectos(lat: float, lon: float, radio_m: int, slugs: list[str]) -> dict[st
     return {"total": len(lista), "por_estado": por_estado, "lista": lista[:12], "fecha": fecha}
 
 
-def _cercano(features: list[dict[str, Any]], lat: float, lon: float, filtro=None) -> tuple[float, dict[str, Any]] | None:
+# Lo «más cercano» se busca hasta aquí. La precarga de una comuna trae también lo de sus vecinas, y en una isla la
+# vecina puede estar al otro lado del mar: en Isla de Pascua, que no tiene consultorio en el registro del MINSAL,
+# salía el CESFAM de Juan Fernández «a 3.003,8 km».
+CERCANO_MAX_M = 100_000
+
+
+def _cercano(features: list[dict[str, Any]], lat: float, lon: float, filtro=None,
+             maximo: float = CERCANO_MAX_M) -> tuple[float, dict[str, Any]] | None:
     mejor: tuple[float, dict[str, Any]] | None = None
     for f in features:
         g = f.get("geometry") or {}
@@ -273,7 +280,7 @@ def _cercano(features: list[dict[str, Any]], lat: float, lon: float, filtro=None
             continue
         x, y = g["coordinates"][:2]
         d = distancia_m(lat, lon, y, x)
-        if mejor is None or d < mejor[0]:
+        if d <= maximo and (mejor is None or d < mejor[0]):
             mejor = (d, {**p, "lat": y, "lon": x})
     return mejor
 
@@ -311,6 +318,13 @@ def servicios(lat: float, lon: float, radio_m: int, slugs: list[str], personas: 
                                detalle=f"{p.get('nombre')} · {p.get('prestador') or p.get('tipo') or ''}".strip(" ·"),
                                nota="Distancia en línea recta, no por calle."))
             puntos.append({"lat": p["lat"], "lon": p["lon"], "tipo": "salud", "nombre": p.get("nombre") or etiqueta})
+        elif salud:
+            otro = _cercano(salud, lat, lon)
+            datos.append(_dato(f"salud.{clave}", etiqueta, "Ninguno cerca", certeza="sin_dato", fuente=base_salud,
+                               detalle=f"El registro del MINSAL no tiene uno a menos de {_distancia(CERCANO_MAX_M)}."
+                                       + (f" El establecimiento de salud más cercano es {otro[1].get('nombre')}, "
+                                          f"a {_distancia(otro[0])}."
+                                          if otro else "")))
     c = _cercano(comisarias, lat, lon, lambda p: p.get("institucion", "").startswith("Carabineros"))
     if c:
         d, p = c

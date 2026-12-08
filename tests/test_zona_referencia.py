@@ -145,3 +145,75 @@ def test_sin_comuna_una_referencia_comun_no_se_adivina(monkeypatch):
     monkeypatch.setattr(recolectar, "_osm", lambda *_: pytest.fail("no debía buscar"))
     with pytest.raises(recolectar.SinLugar, match="Dinos la comuna"):
         recolectar.geocodificar("cerca del aeropuerto")
+
+
+@pytest.fixture
+def isla(monkeypatch, tmp_path):
+    """Una luz nocturna de 4 × 3 píxeles de 0,01°: oscura salvo dos píxeles; el más brillante cae en otra comuna."""
+    from hif.lentes import luz
+    from hif.zona import lentes
+    from hif.zona import lugar as limites
+    o, n, paso = -109.45, -27.10, 0.01
+    filas = [[(0, 0, 0, 0)] * 4 for _ in range(3)]
+    filas[2][1] = (200, 60, 110, 180)  # Hanga Roa: (-27.125, -109.435)
+    filas[0][3] = (250, 250, 190, 240)  # más brillante, pero de otra comuna
+    (tmp_path / "isla-de-pascua").mkdir()
+    (tmp_path / "isla-de-pascua" / "luz.png").write_bytes(luz.escribir_png(filas))
+    (tmp_path / "isla-de-pascua" / "luz.json").write_text(json.dumps(
+        {"imagen": "luz.png", "paso_grados": paso, "rectangulo": {"oeste": o, "sur": n - 3 * paso, "este": o + 4 * paso,
+                                                                  "norte": n}}), encoding="utf-8")
+    monkeypatch.setattr(lentes, "DATOS", tmp_path)
+    monkeypatch.setattr(recolectar, "_cabeceras", lambda: {})  # sin cabecera: se prueba la luz
+    recolectar._luz.cache_clear()
+    monkeypatch.setattr(limites, "comuna_en", lambda lat, lon: {"slug": "isla-de-pascua" if lon < -109.42 else "otra"})
+    yield
+    recolectar._luz.cache_clear()
+
+
+def _osm_isla(lat="-27.105", lon="-109.445", tipo="island", categoria="place"):
+    def osm(ruta, params):
+        if ruta == "/reverse":
+            return {"name": "Isla de Pascua"}
+        return [{"lat": lat, "lon": lon, "name": params["q"], "category": categoria, "addresstype": tipo, "address": {}}]
+    return osm
+
+
+def test_una_comuna_a_oscuras_se_ubica_donde_hay_luz(isla, monkeypatch):
+    """Nominatim da el medio de Isla de Pascua (como isla, no como comuna), a oscuras: se va al píxel con luz de la
+    comuna, aunque haya uno más brillante en otra."""
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla())
+    lugar = recolectar.geocodificar("Isla de Pascua")
+    assert lugar.alcance == "sector" and (lugar.lat, lugar.lon) == (-27.125, -109.435)
+
+
+def test_con_luz_o_con_otro_nombre_no_se_mueve(isla, monkeypatch):
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla(lat="-27.125", lon="-109.435"))  # ya cae en la luz
+    iluminado = recolectar.geocodificar("Isla de Pascua")
+    assert (iluminado.lat, iluminado.lon) == (-27.125, -109.435)
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla())
+    volcan = recolectar.geocodificar("Rano Kau")  # un sector con otro nombre: es ese lugar, no la comuna
+    assert (volcan.lat, volcan.lon) == (-27.105, -109.445)
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla(tipo="municipality", categoria="boundary"))
+    assert recolectar.geocodificar("Ollagüe").lat == -27.105  # sin luz precargada
+
+
+def test_una_comuna_abre_en_su_cabecera(monkeypatch):
+    """Lo primero es la cabecera que marca OpenStreetMap, también si el nombre viene con otro apóstrofo."""
+    monkeypatch.setattr(recolectar, "_cabeceras", lambda: {
+        "isla-de-pascua": {"comuna": "Isla de Pascua", "cabecera": "Hanga Roa", "lat": -27.148117, "lon": -109.427344},
+        "ohiggins": {"comuna": "O’Higgins", "cabecera": "Villa O'Higgins", "lat": -48.46848, "lon": -72.559249}})
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla())
+    isla = recolectar.geocodificar("Isla de Pascua")
+    assert (isla.lat, isla.lon) == (-27.148117, -109.427344)
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla(lat="-48.472", lon="-72.824", tipo="city", categoria="boundary"))
+    villa = recolectar.geocodificar("O'Higgins")
+    assert (villa.lat, villa.lon) == (-48.46848, -72.559249)
+    monkeypatch.setattr(recolectar, "_osm", _osm_isla())
+    assert recolectar.geocodificar("Rano Kau").lat == -27.105  # un sector con otro nombre no se mueve
+
+
+def test_las_cabeceras_versionadas():
+    cabeceras = recolectar._cabeceras()
+    assert len(cabeceras) > 340
+    assert cabeceras["isla-de-pascua"]["cabecera"] == "Hanga Roa"
+    assert cabeceras["aysen"]["cabecera"] == "Puerto Aysén" and cabeceras["ohiggins"]["cabecera"] == "Villa O'Higgins"

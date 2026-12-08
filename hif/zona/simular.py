@@ -237,7 +237,7 @@ def simular(cuerpo: Any, *, anio: int | None = None) -> dict[str, Any]:
 
     # --- consultorio: cuánta gente tiene inscrita el que atiende este punto ---
     _, territorio_salud = capacidad.dato_consultorio(lat, lon)
-    aps = next((d for d in entorno["datos"] if d["clave"] == "salud.aps"), None)
+    aps = next((d for d in entorno["datos"] if d["clave"] == "salud.aps" and d["certeza"] != "sin_dato"), None)
     if territorio_salud and nuevas:
         frases.append(_frase(
             "salud", f"Este punto es territorio del {territorio_salud['nombre']}, que tiene "
