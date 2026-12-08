@@ -77,6 +77,8 @@ def permitir(clave: str, ahora: float | None = None, veces: int = 1) -> bool:
 def limitado(request: Request, grupo: str = "", veces: int = 1) -> bool:
     """True si hay que rechazar la consulta (solo en modo público). Con `grupo`, la cuenta va aparte de la de las
     preguntas: explorar «Tu cuadra» (datos abiertos, sin gasto) no le quita a nadie su cupo de preguntas."""
+    if request.scope.get("hif.llave"):  # quien trae llave de la API tiene su propio tope diario (hif/llaves.py)
+        return False
     return activo() and not permitir(f"{grupo}:{ip(request)}" if grupo else ip(request), veces=veces)
 
 

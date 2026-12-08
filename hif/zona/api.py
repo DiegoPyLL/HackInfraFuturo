@@ -58,7 +58,9 @@ La API por comuna y recurso, para personas y agentes (hif/zona/api_v1.py):
 
 El servidor MCP (hif/servidor_mcp.py: ley chilena y las herramientas por comuna) en la misma app, por HTTP:
 
-    POST /mcp                              (streamable HTTP, sin sesiones, con tope por IP)
+    POST /mcp                              (streamable HTTP, sin sesiones, con tope por IP): todo
+    POST /mcp/ley                          solo la ley chilena (8 herramientas)
+    POST /mcp/lugares                      solo lugares de Chile (19 herramientas, sin las antiguas por lente)
 
 Por defecto escucha solo en 127.0.0.1 (uso local). En un servidor: `--host 0.0.0.0`, el puerto sale de `--port` o de
 `PORT`, y `ZONA_PUBLICO=1` deja el sitio sin gasto: solo lo precargado, sin servicios pagados y con tope por IP
@@ -81,7 +83,7 @@ from starlette.responses import FileResponse, Response, StreamingResponse
 from starlette.responses import JSONResponse as _JSONResponse
 from starlette.routing import Route
 
-from hif import config, consultas
+from hif import config, consultas, llaves
 from hif.zona import (actuar, afectacion, alturas, api_consultas, api_v1, cerebros, clima, comparar, comunas, contrato, cuadra,
                       edificios, hallazgos, herramientas, interpretar, investigar, lentes, llm, metodo, metricas, norma,
                       openapi, paginas, plan, publico, salud_datos, simular, voz)
@@ -566,15 +568,16 @@ async def _ciclo(_app):
                 await vigia
 
 
-def _ruta_mcp():
+def _rutas_mcp():
+    """/mcp (todo), /mcp/ley (solo ley chilena) y /mcp/lugares (solo lugares): hif/servidor_mcp.py."""
     from hif import servidor_mcp
-    return servidor_mcp.ruta_http("/mcp")
+    return servidor_mcp.rutas_http()
 
 
 app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url="/api/openapi.json",
               docs_url="/api/docs", redoc_url="/api/redoc", swagger_ui_oauth2_redirect_url=None, lifespan=_ciclo,
               routes=[
-    _ruta_mcp(),
+    *_rutas_mcp(),
     Route("/api/salud", salud),
     Route("/api/investigar", investigar_ruta, methods=["POST"]),
     Route("/api/preguntar", preguntar_ruta, methods=["POST"]),
@@ -611,6 +614,9 @@ app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url=
 ])
 api_v1.instalar(app)
 # cada request a /api, /v1 y /mcp queda en la bitácora (hif/consultas.py), con su id en la cabecera X-Solicitud-Id
+# la llave de quien llama a /v1 y /mcp (hif/llaves.py): opcional, o exigida con API_LLAVES=exigir. Va por dentro
+# de la bitácora, para que un 401 o un 429 por tope también queden anotados
+app.add_middleware(llaves.Llaves)
 app.add_middleware(consultas.Bitacora)
 
 

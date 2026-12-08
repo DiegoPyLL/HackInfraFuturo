@@ -24,6 +24,10 @@ def almacen_de_prueba(tmp_path, monkeypatch):
     # …y su propia bitácora de consultas (hif/consultas.py), nunca data/consultas.sqlite
     monkeypatch.setenv("CONSULTAS_DB", str(tmp_path / "consultas.sqlite"))
     monkeypatch.setenv("CONSULTAS_SAL", "sal-de-prueba")
+    # …y sus propias llaves de la API (hif/llaves.py), nunca data/llaves.sqlite ni las del entorno
+    monkeypatch.setenv("LLAVES_DB", str(tmp_path / "llaves.sqlite"))
+    monkeypatch.setenv("API_LLAVES", "")
+    monkeypatch.setenv("API_LLAVES_FIJAS", "")
     monkeypatch.setenv("MONITORES_CADA_H", "0")  # la app no sale a Firecrawl a traer los monitores (hif/monitores.py)
     # El respaldo de la IA (Gemini, hif/zona/llm.py): ninguna prueba lo usa sin pedirlo (sería salir a la red con la
     # llave del .env), y el aviso «Mistral está caído» de una prueba no pasa a la siguiente.

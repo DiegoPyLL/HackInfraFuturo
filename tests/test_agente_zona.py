@@ -329,11 +329,11 @@ def test_que_modelo_mueve_el_agente(monkeypatch, tmp_path):
     monkeypatch.setenv("AGENTE_COMPATIBLE_MODELO", "qwen-local")
     assert cerebros.disponible() == "compatible" and cerebros.elegir().modelo == "qwen-local"
     monkeypatch.setenv("MISTRAL_API_KEY", "llave")
-    assert cerebros.disponible() == "mistral" and isinstance(cerebros.elegir(), cerebros.Mistral)
+    assert cerebros.disponible() == "mistral" and cerebros.elegir().proveedor == "mistral"
     monkeypatch.setenv("CEREBRAS_API_KEY", "llave")
     assert cerebros.disponible() == "cerebras" and cerebros.elegir().modelo == "gpt-oss-120b"
     monkeypatch.setenv("ANTHROPIC_API_KEY", "llave")
-    assert cerebros.disponible() == "claude" and isinstance(cerebros.elegir(), cerebros.Claude)
+    assert cerebros.disponible() == "claude" and cerebros.elegir().proveedor == "claude"
     monkeypatch.setenv("AGENTE_MODELO", "mistral")
     assert cerebros.disponible() == "mistral"
     monkeypatch.setenv("AGENTE_MODELO", "claude")
@@ -345,6 +345,63 @@ def test_que_modelo_mueve_el_agente(monkeypatch, tmp_path):
     assert cerebros.disponible() == "claude"  # un perfil de `ant auth login`
     monkeypatch.setenv("ZONA_PUBLICO", "1")
     assert cerebros.disponible() == ""  # en el sitio público no se llama a ningún modelo
+
+
+def test_si_la_cuenta_falla_el_agente_sigue_con_el_siguiente(monkeypatch, tmp_path):
+    """Mistral sin saldo (402) en el primer turno: el mismo encargo empieza de nuevo con Gemini."""
+    for nombre in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ZONA_PUBLICO", "AGENTE_MODELO",
+                   "AGENTE_COMPATIBLE_URL", "AGENTE_COMPATIBLE_MODELO"):
+        monkeypatch.delenv(nombre, raising=False)
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path / "no-existe"))
+    monkeypatch.setenv("CEREBRAS_API_KEY", "")
+    monkeypatch.setenv("MISTRAL_API_KEY", "llave")
+    monkeypatch.setenv("GOOGLE_API_KEY", "g-llave")
+    from hif.http import ServiceError
+
+    def sin_saldo(self, mensajes, **cuerpo):
+        raise ServiceError("mistral", "sin saldo", status=402)
+
+    pedidos = []
+
+    def gemini(self, mensajes, **cuerpo):
+        pedidos.append({"messages": list(mensajes), **cuerpo})
+        return {"choices": [{"message": {"content": "listo"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 2}}
+
+    monkeypatch.setattr(cerebros.Mistral, "_enviar", sin_saldo)
+    monkeypatch.setattr(cerebros.Gemini, "_enviar", gemini)
+    c = cerebros.elegir()
+    assert c.proveedor == "mistral"
+    c.empezar("instrucciones", [], "el encargo")
+    t = c.turno()
+    assert t.texto == "listo" and c.proveedor == "gemini" and c.modelo == "gemini-2.5-flash"
+    assert pedidos[0]["messages"][1]["content"] == "el encargo" and "parallel_tool_calls" not in pedidos[0]
+    assert c.cambios and "saldo" in c.cambios[0]
+
+
+def test_pasado_el_primer_turno_no_cambia_de_modelo(monkeypatch, tmp_path):
+    for nombre in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ZONA_PUBLICO", "AGENTE_MODELO"):
+        monkeypatch.delenv(nombre, raising=False)
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path / "no-existe"))
+    monkeypatch.setenv("CEREBRAS_API_KEY", "")
+    monkeypatch.setenv("MISTRAL_API_KEY", "llave")
+    monkeypatch.setenv("GOOGLE_API_KEY", "g-llave")
+    from hif.http import ServiceError
+    respuestas = iter([{"choices": [{"message": {"content": "uno"}, "finish_reason": "stop"}], "usage": {}}])
+
+    def mistral(self, mensajes, **cuerpo):
+        try:
+            return next(respuestas)
+        except StopIteration:
+            raise ServiceError("mistral", "sin saldo", status=402) from None
+
+    monkeypatch.setattr(cerebros.Mistral, "_enviar", mistral)
+    c = cerebros.elegir()
+    c.empezar("i", [], "e")
+    c.turno()
+    with pytest.raises(cerebros.ModeloNoResponde):
+        c.turno()
+    assert c.proveedor == "mistral"
 
 
 # ---------- las herramientas de verdad y el presupuesto ----------

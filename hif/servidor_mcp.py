@@ -43,22 +43,43 @@ from hif import agente, mcp
 from hif.http import ServiceError
 from hif.normativa import contexto, fuentes, historial, indice, presupuesto, verificacion
 
-INSTRUCCIONES = """\
+INSTRUCCIONES_LEY = """\
 Chilean law, agent-ready. Official texts from Ley Chile (Biblioteca del Congreso Nacional) via Croma, plus preloaded
 codes (e.g. Código del Trabajo). Workflow: chile_law_search → chile_law_read (read `warnings` and
 `related_transitory_provisions`: a later law may phase in or postpone what an article says) → verify_citation before
-quoting any text to the user. Never present a quote that verify_citation did not accept.
+quoting any text to the user. Never present a quote that verify_citation did not accept. chile_law_history,
+chile_law_current_version and chile_law_in_practice (rulings and opinions) add context. ask_chile_law answers a whole
+question with our own model: it costs, so prefer doing the steps yourself.
 
 Ley chilena lista para agentes. Flujo: chile_law_search → chile_law_read (lee `warnings` y
-`related_transitory_provisions`: una ley posterior puede graduar o postergar lo que dice un artículo) → verify_citation
-antes de citar. Nunca muestres una cita que verify_citation no haya aceptado. Las respuestas van en español.
+`related_transitory_provisions`) → verify_citation antes de citar. Nunca muestres una cita que verify_citation no
+haya aceptado. Las respuestas van en español."""
 
-Places in Chile (Lo que viene): comuna → consultar(comuna, recurso) for any topic (hospitales, proyectos, sanciones,
-derechos-agua, comisarias, delitos, aire, internet, censo, indice…), proyecto(id) → fiscalizacion(id). Every answer
-carries sources, dates and certainty (oficial · aproximado · sin_confirmar) and `avisos`: show them with the data.
-Lugares de Chile: inventario → comuna → consultar(comuna, recurso); proyecto(id) → fiscalizacion(id);
-plan_de_accion para pasar de lo encontrado a qué hacer; buscar_paginas y cambios_paginas para lo recolectado de
-la web. Muestra fuentes, certeza y avisos junto con los datos."""
+INSTRUCCIONES_LUGARES = """\
+Places in Chile («Lo que viene»): official data for the 346 communes, with sources, dates and certainty. Start from
+what you have:
+- A point (lat, lon): cerca(lat, lon) says which commune it falls in; cerca(lat, lon, recurso) lists one resource
+  around it, across commune borders; tu_cuadra(lat, lon) summarizes everything around it in one call;
+  interpretar_cuadra adds what it means and where to complain.
+- A commune name: comuna(comuna) first (what resources it has), then consultar(comuna, recurso) per topic.
+- A project id ("seia:308", "sma:17971"): proyecto(id) → fiscalizacion(id) (promise vs. record) → imagen_satelital.
+- What to do about it: plan_de_accion (steps, channel, legal deadline) or reclamar (agency and a draft; sends nothing).
+- More: comparar_con (communes side by side), afectacion (air), simular_edificio (a new building at a point),
+  reportes_vecinos (NOT verified), inventario (what data exists), buscar_paginas → leer_pagina and cambios_paginas
+  (web pages we collected and what changed in them).
+Cost and speed are in each tool's annotations and description. Everything reads preloaded data and answers in about
+a second, except: tu_cuadra, interpretar_cuadra, simular_edificio, afectacion and imagen_satelital query live public
+services (seconds); encargo and investigar_zona use our model (tokens, 30 s to 2 min). Do the research yourself with
+the free tools; use encargo only when you want our report with every finding checked by code.
+Every answer carries `fuentes`, dates, `certeza` (oficial · aproximado · sin_confirmar) and `avisos`: show them with
+the data. Preloaded data is a snapshot: `comuna.datos_al` and `antiguedad_dias` say how old it is; say so
+when it matters (a project's status may have changed since). A titular that is not a company or public body comes as «titular persona natural»: never try to identify
+them, and never search for a person.
+
+Lugares de Chile: un punto → cerca / tu_cuadra; una comuna → comuna → consultar; un proyecto → proyecto →
+fiscalizacion; qué hacer → plan_de_accion o reclamar. Muestra fuentes, certeza y avisos junto con los datos."""
+
+INSTRUCCIONES = INSTRUCCIONES_LEY + "\n\n" + INSTRUCCIONES_LUGARES
 
 servidor = FastMCP("lo-que-viene", instructions=INSTRUCCIONES)  # ley chilena (chile_law_*) y lugares
 MAX_ARTICULOS_LECTURA = 25
@@ -836,58 +857,162 @@ def recurso_de_comuna(comuna: str, recurso: str) -> str:
                       default=str)
 
 
+# ---------- qué gasta cada herramienta, y los tres servidores (/mcp, /mcp/ley, /mcp/lugares) ----------
+
+# costo: "gratis" (lo precargado, ~1 s) · "en_vivo" (consulta servicios públicos en el momento, segundos) ·
+# "creditos" (Croma, con tope diario) · "ia" (nuestro modelo: tokens y hasta 2 min). Va en las anotaciones estándar
+# del MCP (readOnlyHint, openWorldHint…), en `_meta` y al final de la descripción, para que un cliente sepa cuáles
+# llamar sin pedir permiso y cuáles con cuidado.
+COSTOS: dict[str, tuple[str, str]] = {
+    "chile_law_search": ("creditos", "Search laws"),
+    "chile_law_read": ("creditos", "Read a law"),
+    "chile_law_search_articles": ("creditos", "Search articles"),
+    "verify_citation": ("creditos", "Verify a quote"),
+    "chile_law_history": ("creditos", "Amendment history"),
+    "chile_law_current_version": ("creditos", "Current version"),
+    "chile_law_in_practice": ("creditos", "Rulings and opinions"),
+    "ask_chile_law": ("ia", "Ask about Chilean law (AI)"),
+    "buscar_proyectos": ("gratis", "Projects near a point (by lens)"),
+    "indicadores": ("gratis", "Quality-of-life dashboard (by lens)"),
+    "comparar_comunas": ("gratis", "Compare communes (by lens)"),
+    "fiscalizacion": ("gratis", "Promise vs. record of a project"),
+    "reportes_vecinos": ("gratis", "Neighbor reports (not verified)"),
+    "imagen_satelital": ("en_vivo", "Satellite before/after"),
+    "investigar_zona": ("ia", "Investigate a zone (AI)"),
+    "comuna": ("gratis", "Commune card"),
+    "consultar": ("gratis", "One topic of a commune"),
+    "cerca": ("gratis", "Around a point or in a rectangle"),
+    "proyecto": ("gratis", "A project"),
+    "comparar_con": ("gratis", "Commune vs. others"),
+    "reclamar": ("gratis", "Where to complain (draft)"),
+    "plan_de_accion": ("gratis", "Action plan"),
+    "afectacion": ("en_vivo", "Air: sources, wind and stations"),
+    "inventario": ("gratis", "What data exists"),
+    "tu_cuadra": ("en_vivo", "Everything around a point"),
+    "simular_edificio": ("en_vivo", "Simulate a building"),
+    "interpretar_cuadra": ("en_vivo", "What a point means and where to complain"),
+    "buscar_paginas": ("gratis", "Search collected pages"),
+    "cambios_paginas": ("gratis", "What changed in collected pages"),
+    "leer_pagina": ("gratis", "Read a collected page"),
+    "encargo": ("ia", "Research task for our agent (AI)"),
+}
+NOTAS_COSTO = {
+    "gratis": "Cost: free, preloaded data, about 1 s. / Gratis: datos precargados, ~1 s.",
+    "en_vivo": "Cost: free, but queries live public services: a few seconds. / Gratis, consulta servicios públicos en "
+               "vivo: unos segundos.",
+    "creditos": "Cost: Croma credits from a daily cap shared by everyone; usually under 3 s. / Gasta créditos de "
+                "Croma (tope diario).",
+    "ia": "Cost: runs our AI model (tokens) and takes 30 s to 2 min; capped per key and per day. / Usa nuestro modelo: "
+          "gasta y tarda.",
+}
+# solo ley; y las que en /mcp/lugares sobran porque otra hace lo mismo mejor (siguen en /mcp para no romper a nadie)
+LEY = {n for n in COSTOS if n.startswith("chile_law_")} | {"verify_citation", "ask_chile_law"}
+LUGARES_ANTIGUAS = {"buscar_proyectos": "cerca(lat, lon, recurso='proyectos')", "indicadores": "consultar(comuna, "
+                    "'indicadores')", "comparar_comunas": "comparar_con", "investigar_zona": "encargo"}
+
+
+def _anotar() -> None:
+    from mcp.types import ToolAnnotations
+    for nombre, herramienta in servidor._tool_manager._tools.items():
+        costo, titulo = COSTOS.get(nombre, ("gratis", nombre))
+        herramienta.title = titulo
+        herramienta.annotations = ToolAnnotations(
+            title=titulo, readOnlyHint=True, destructiveHint=False, idempotentHint=costo != "ia",
+            openWorldHint=costo != "gratis")
+        herramienta.meta = {**(herramienta.meta or {}), "costo": costo}
+        nota = NOTAS_COSTO[costo]
+        if nota not in (herramienta.description or ""):
+            herramienta.description = f"{(herramienta.description or '').rstrip()}\n\n{nota}"
+
+
+_anotar()
+
+
+def _subservidor(nombre: str, instrucciones: str, incluir) -> FastMCP:
+    """Otro servidor con un subconjunto de las mismas herramientas (los mismos objetos: anotaciones incluidas)."""
+    otro = FastMCP(nombre, instructions=instrucciones)
+    for n, herramienta in servidor._tool_manager._tools.items():
+        if incluir(n):
+            otro._tool_manager._tools[n] = herramienta
+    return otro
+
+
+servidor_ley = _subservidor("chile-law", INSTRUCCIONES_LEY, lambda n: n in LEY)
+servidor_lugares = _subservidor("lugares-de-chile", INSTRUCCIONES_LUGARES,
+                                lambda n: n not in LEY and n not in LUGARES_ANTIGUAS)
+servidor_lugares.resource("comuna://{comuna}/{recurso}", mime_type="application/json",
+                          description="Un recurso de una comuna (lo mismo que GET /v1/comunas/{comuna}/{recurso}).")(
+    recurso_de_comuna)
+SERVIDORES = {"/mcp": servidor, "/mcp/ley": servidor_ley, "/mcp/lugares": servidor_lugares}
+
+
 # ---------- arranque ----------
 
-def _configurar_http() -> None:
+def _configurar_http(srv: FastMCP | None = None) -> None:
     """Sin sesiones (cada petición es independiente) y sin protección de DNS rebinding: el host es público."""
     from mcp.server.transport_security import TransportSecuritySettings
-    servidor.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
-    servidor.settings.stateless_http = True
+    for x in ([srv] if srv else SERVIDORES.values()):
+        x.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+        x.settings.stateless_http = True
 
 
-def app_http():
+def app_http(srv: FastMCP | None = None):
     """La app ASGI del modo HTTP solo (`--http`), con el tope por IP."""
-    _configurar_http()
-    return presupuesto.TopePorIP(servidor.streamable_http_app())
+    srv = srv or servidor
+    _configurar_http(srv)
+    return presupuesto.TopePorIP(srv.streamable_http_app())
 
 
-# ---------- montado en la API (/mcp en hif/zona/api.py) ----------
+# ---------- montado en la API (/mcp, /mcp/ley y /mcp/lugares en hif/zona/api.py) ----------
 
 class _ManejadorMcp:
     """ASGI: pasa cada petición al session manager vigente (se crea uno nuevo en cada arranque de la API)."""
 
+    def __init__(self, srv: FastMCP | None = None):
+        self.srv = srv or servidor
+
     async def __call__(self, scope, receive, send) -> None:
-        await servidor.session_manager.handle_request(scope, receive, send)
+        await self.srv.session_manager.handle_request(scope, receive, send)
 
 
 @contextlib.asynccontextmanager
 async def ciclo_http(_app=None):
-    """El ciclo de vida que necesita /mcp dentro de otra app. `run()` vale una vez por session manager, así que cada
-    arranque (uvicorn --reload, cada TestClient) crea uno nuevo."""
+    """El ciclo de vida que necesitan los tres servidores dentro de otra app. `run()` vale una vez por session manager,
+    así que cada arranque (uvicorn --reload, cada TestClient) crea uno nuevo."""
     _configurar_http()
-    servidor._session_manager = None
-    servidor.streamable_http_app()
-    async with servidor.session_manager.run():
+    async with contextlib.AsyncExitStack() as pila:
+        for srv in SERVIDORES.values():
+            srv._session_manager = None
+            srv.streamable_http_app()
+            await pila.enter_async_context(srv.session_manager.run())
         yield
 
 
 def ruta_http(ruta: str = "/mcp"):
-    """La ruta /mcp para montar en otra app Starlette o FastAPI, con el mismo tope por IP que el modo --http."""
+    """Una ruta MCP para montar en otra app Starlette o FastAPI, con el mismo tope por IP que el modo --http."""
     from starlette.routing import Route
-    return Route(ruta, endpoint=presupuesto.TopePorIP(_ManejadorMcp()), methods=["GET", "POST", "DELETE"])
+    return Route(ruta, endpoint=presupuesto.TopePorIP(_ManejadorMcp(SERVIDORES.get(ruta, servidor))),
+                 methods=["GET", "POST", "DELETE"])
+
+
+def rutas_http() -> list:
+    """/mcp (todo), /mcp/ley (solo ley chilena) y /mcp/lugares (solo lugares)."""
+    return [ruta_http(r) for r in SERVIDORES]
 
 def main() -> None:
     p = argparse.ArgumentParser(description="chile-law: servidor MCP de normativa chilena")
     p.add_argument("--http", action="store_true", help="streamable HTTP en /mcp (por defecto, stdio)")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--solo", choices=["ley", "lugares"], help="solo la ley chilena o solo lugares (por defecto, todo)")
     args = p.parse_args()
+    srv = {"ley": servidor_ley, "lugares": servidor_lugares}.get(args.solo or "", servidor)
     if not args.http:
-        servidor.run()
+        srv.run()
         return
     import uvicorn
     print(f"chile-law en http://{args.host}:{args.port}/mcp  (publicar: ngrok http --url=https://<dominio> {args.port}, ver docs/PUBLICAR_MCP.md)")
-    uvicorn.run(app_http(), host=args.host, port=args.port, log_level="info")
+    uvicorn.run(app_http(srv), host=args.host, port=args.port, log_level="info")
 
 
 if __name__ == "__main__":

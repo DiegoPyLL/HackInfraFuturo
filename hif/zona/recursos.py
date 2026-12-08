@@ -484,9 +484,20 @@ ACCIONES = {
 }
 
 
+def _antiguedad(fecha: Any) -> int | None:
+    """Días desde que se cargaron los datos de la comuna: lo precargado es una foto, y quien la usa (una persona o
+    un agente) tiene que saber de cuándo es."""
+    from datetime import date
+    try:
+        return max(0, (date.today() - date.fromisoformat(str(fecha)[:10])).days)
+    except ValueError:
+        return None
+
+
 def _comuna_publica(c: dict[str, Any]) -> dict[str, Any]:
     return {"slug": c["slug"], "nombre": c["nombre"], "cut": c.get("cut"), "region": c.get("region"),
-            "centroide": c.get("centroide"), "datos_al": c.get("generado")}
+            "centroide": c.get("centroide"), "datos_al": c.get("generado"),
+            "antiguedad_dias": _antiguedad(c.get("generado"))}
 
 
 def _falta_precarga(c: dict[str, Any]) -> dict[str, str]:

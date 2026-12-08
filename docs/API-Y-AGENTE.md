@@ -562,13 +562,96 @@ certeza, su cita y las lecturas en que se apoya), `descartados`, `no_sabemos`, `
 leyó, en orden), `verificacion` (cuántos hallazgos y cifras se revisaron) y `costo_usd`. En el MCP es la herramienta
 `encargo`. No corre en el sitio público.
 
-**Estado al 7 de diciembre de 2026: no se ha probado con un modelo real.** Las 48 pruebas usan un modelo de guion (sin
-red), con las herramientas de verdad. La corrida real quedó pendiente porque la cuenta de Mistral del proyecto no
-tiene saldo (responde 402 en todos los modelos; eso también deja sin explicación a `preguntar`) y en el equipo donde
-se construyó no había credenciales de Claude ni de Cerebras. Hasta hacer esa corrida no sabemos cómo se comporta el modelo con estas
-herramientas: cuántos pasos usa, cuánto cuesta un encargo típico y cuántos hallazgos le devuelve el verificador. Los
-adaptadores de Mistral, Cerebras y los servicios compatibles, en particular, no han recibido ninguna respuesta real.
+**Estado al 8 de diciembre de 2026: probado con un modelo real.** Encargo: «¿Qué proyectos están en calificación
+ambiental y qué historial de fiscalización tienen sus titulares?», en Mejillones, con tope de 6 pasos y US$ 0,25.
+
+- La cuenta de Mistral del proyecto sigue sin saldo (402). El agente lo notó en el primer turno y empezó de nuevo con
+  Gemini (`gemini-2.5-flash`, la misma llave `GOOGLE_API_KEY` del respaldo de redacción): `cerebros.ConRespaldo`.
+- Usó 8 turnos: `comuna`, cinco `consultar` (proyectos, unidades fiscalizables, sanciones) y la respuesta. Leyó 6 fuentes.
+- Costó US$ 0,05 (142 mil tokens de entrada, 65 mil de ellos de la caché).
+- El verificador hizo su trabajo: de 2 hallazgos dejó 1 y eliminó el otro porque su cita literal era demasiado corta
+  para comprobarla; corrigió una cifra. La respuesta salió como `parcial`, con el aviso.
+
+Lo que la corrida enseña: con Gemini Flash el camino funciona, pero el modelo cita mal y pierde hallazgos buenos en el
+verificador. Con un modelo mejor (Claude, o Mistral Large con saldo) deberían pasar más. Los adaptadores de Mistral y
+Cerebras siguen sin recibir una respuesta real.
 
 **Lo que no hace todavía:** no tiene pantalla (se usa por la API, el MCP o el script); no decide solo entre el camino
 rápido y el encargo (lo elige quien llama); no recuerda encargos anteriores ni hace seguimiento, que es la fase 4.
 
+## 8. Conectar un agente de otro: llaves, qué gasta cada herramienta y tres servidores
+
+Para que un agente nuestro consulte la API bastaba con lo anterior. Para abrirla a agentes de otras personas faltaban
+tres cosas, hechas el 8 de diciembre de 2026.
+
+### Llaves por usuario, con tope diario (`hif/llaves.py`)
+
+```bash
+python scripts/llaves.py crear --nombre "Agente de Diego"              # 5.000 peticiones y 20 con IA al día
+python scripts/llaves.py crear --nombre "Prueba" --tope-dia 200 --tope-ia 0
+python scripts/llaves.py listar                                        # las llaves y su uso de hoy
+python scripts/llaves.py revocar ab12cd34
+```
+
+La llave (`lqv_<id>_<secreto>`) se muestra una sola vez: en `data/llaves.sqlite` queda solo su huella. Se manda de
+cualquiera de estas formas, a `/v1` y a `/mcp*`:
+
+| Cómo | Para quién |
+|---|---|
+| `Authorization: Bearer lqv_…` | un agente o un script |
+| `X-API-Key: lqv_…` | lo mismo, donde `Authorization` ya está ocupada |
+| `https://<host>/mcp/lugares?llave=lqv_…` | clientes MCP que solo dejan pegar una dirección (claude.ai) |
+
+- **`API_LLAVES=opcional`** (por defecto): sin llave se entra igual, con los topes por IP de siempre. Una credencial que
+  se manda tiene que ser válida: si no, 401.
+- **`API_LLAVES=exigir`**: `/v1` y `/mcp*` responden 401 sin llave. Es lo que va en un sitio abierto a agentes de otros.
+  La pantalla (`/api/*`) no usa llave.
+- **Topes por llave y por día** (hora de Chile): `tope_dia` peticiones en total y `tope_ia` llamadas que gastan nuestro
+  modelo (`preguntar` y `encargo` en `/v1`; `ask_chile_law`, `investigar_zona` y `encargo` en el MCP). Pasado un tope,
+  429 con `Retry-After` hasta la medianoche; lo que no gasta sigue disponible si el tope pasado es el de IA. Cada
+  respuesta dice cuánto queda: `X-Cupo-Restante` y `X-Cupo-IA-Restante`.
+- Quien trae llave no pasa por los topes por IP (un agente en la nube cambia de IP o comparte una).
+- En la bitácora queda como `llave:<id>`; la llave misma nunca se guarda, ni la de la URL.
+- En un servidor sin disco que dure (Render gratis), las llaves van en `API_LLAVES_FIJAS` (`scripts/llaves.py fijas`
+  imprime el JSON, que solo trae huellas) y el uso del día se cuenta en memoria.
+
+Lo que las llaves **no** cambian: en el sitio público (`ZONA_PUBLICO=1`) no se llama a ningún modelo ni se consulta
+el almacén, con llave o sin ella. Abrir la IA o el almacén a quien tenga llave es una decisión aparte.
+
+### Cada herramienta dice si solo lee y qué gasta
+
+Todas las herramientas del MCP llevan las anotaciones estándar (`readOnlyHint`, `destructiveHint`, `idempotentHint`,
+`openWorldHint`), un título, `_meta.costo` y una línea al final de su descripción. Con eso, un cliente como Claude o
+ChatGPT sabe cuáles puede llamar sin preguntar y cuáles con cuidado.
+
+| `costo` | Qué significa | Herramientas |
+|---|---|---|
+| `gratis` | datos precargados, ~1 s | `comuna`, `consultar`, `cerca`, `proyecto`, `fiscalizacion`, `comparar_con`, `reclamar`, `plan_de_accion`, `inventario`, `reportes_vecinos`, `buscar_paginas`, `cambios_paginas`, `leer_pagina` (y las antiguas por lente) |
+| `en_vivo` | gratis, pero consulta servicios públicos en el momento: segundos | `tu_cuadra`, `interpretar_cuadra`, `simular_edificio`, `afectacion`, `imagen_satelital` |
+| `creditos` | créditos de Croma, con tope diario compartido | `chile_law_*`, `verify_citation` |
+| `ia` | nuestro modelo: tokens y de 30 s a 2 min; con tope por llave | `ask_chile_law`, `investigar_zona`, `encargo` |
+
+Una herramienta nueva tiene que declarar su costo en `COSTOS` (`hif/servidor_mcp.py`): una prueba falla si no.
+
+### Tres servidores: todo, solo ley, solo lugares
+
+| Dirección | Qué trae | Para qué |
+|---|---|---|
+| `/mcp` | las 31 herramientas | compatibilidad: lo que ya estaba conectado sigue igual |
+| `/mcp/ley` | las 8 de ley chilena | un agente legal |
+| `/mcp/lugares` | 19 de lugares | un agente de territorio |
+
+`/mcp/lugares` deja fuera las cuatro herramientas antiguas por lente, porque otra hace lo mismo mejor:
+`buscar_proyectos` ▸ `cerca(lat, lon, recurso="proyectos")`; `indicadores` ▸ `consultar(comuna, "indicadores")`;
+`comparar_comunas` ▸ `comparar_con`; `investigar_zona` ▸ `encargo`. Cada servidor tiene sus propias instrucciones de
+entrada; las de lugares dicen por dónde empezar según lo que se tenga (un punto, una comuna, un proyecto), qué
+herramientas gastan y que nunca se busca a una persona. Por stdio: `python -m hif.servidor_mcp --solo ley|lugares`.
+
+### Los datos son una foto, y ahora lo dicen
+
+Cada respuesta por comuna trae `comuna.datos_al` y `comuna.antiguedad_dias`. Las instrucciones del MCP le piden al
+agente decirlo cuando importa (el estado de un proyecto puede haber cambiado).
+
+**Pendiente, sin decidir:** actualizar lo precargado solo (hoy se corre a mano con los `scripts/precargar_*.py`), y
+abrir el almacén en el sitio público, que depende de pasarlo a una base de datos en la nube y de qué hacer con los
+nombres de personas que guarda.

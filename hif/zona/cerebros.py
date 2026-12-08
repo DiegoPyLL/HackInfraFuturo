@@ -14,10 +14,13 @@ cada uno y cuánto cuesta. Un cerebro lleva la conversación en su propio format
 | `claude` | `claude-opus-5-5` (SDK de Anthropic: razonamiento adaptativo, caché de prompts, respaldo si rechaza) | `ANTHROPIC_API_KEY` o `ant auth login` |
 | `cerebras` | `gpt-oss-120b` (formato de OpenAI; US$ 5 de crédito de prueba) | `CEREBRAS_API_KEY` |
 | `mistral` | `mistral-large-latest` (*function calling* de `/chat/completions`) | `MISTRAL_API_KEY` |
+| `gemini` | `gemini-2.5-flash` (su endpoint con el formato de OpenAI) | `GOOGLE_API_KEY` |
 | `compatible` | el de `AGENTE_COMPATIBLE_MODELO`, en cualquier servicio con el formato de OpenAI (OpenRouter, Groq, GitHub Models, Ollama en el equipo…) | `AGENTE_COMPATIBLE_URL` y, si hace falta, `AGENTE_COMPATIBLE_LLAVE` |
 
-Con `auto` (por defecto) se usa el primero de esa lista que tenga credenciales. `AGENTE_MODELO_CLAUDE`,
-`AGENTE_MODELO_MISTRAL` y `CEREBRAS_MODEL` cambian el modelo de cada uno.
+Con `auto` (por defecto) se usa el primero de esa lista que tenga credenciales y, si su cuenta falla en el primer
+turno (llave inválida, sin saldo o sin acceso: 401, 402, 403), el siguiente que tenga credenciales: así una cuenta de
+Mistral sin saldo no deja al agente sin modelo si hay llave de Gemini. `AGENTE_MODELO_CLAUDE`,
+`AGENTE_MODELO_MISTRAL`, `AGENTE_MODELO_GEMINI` y `CEREBRAS_MODEL` cambian el modelo de cada uno.
 """
 
 from __future__ import annotations
@@ -44,6 +47,7 @@ MAX_TOKENS = 16000
 PRECIOS_CLAUDE = {"claude-opus-5-5": (4.00, 20.00, 5.00, 0.20), "claude-sonnet-5-5": (2.00, 10.00, 2.50, 0.10),
                   "claude-haiku-5-5": (0.10, 0.50, 0.125, 0.01)}
 PRECIOS_MISTRAL = {"mistral-large": (0.70, 2.10), "mistral-medium": (0.40, 2.00), "mistral-small": (0.15, 0.60)}
+PRECIOS_GEMINI = {"gemini-2.5-flash": (0.30, 2.50), "gemini-2.5-pro": (1.25, 10.00)}
 PRECIOS_CEREBRAS = {"gpt-oss-120b": (0.35, 0.75), "qwen-3.8-27b": (0.99, 1.49)}
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 ESPERAS_429 = 4            # veces que se espera cuando el servicio limita las consultas por minuto
@@ -56,6 +60,10 @@ class SinModelo(RuntimeError):
 
 class ModeloNoResponde(RuntimeError):
     """El modelo rechazó el encargo, cortó la respuesta o su servicio falló: no hay turno que seguir."""
+
+    def __init__(self, mensaje: str, de_cuenta: bool = False):
+        super().__init__(mensaje)
+        self.de_cuenta = de_cuenta  # la cuenta no sirve (401, 402, 403): otro proveedor sí podría
 
 
 @dataclass
@@ -194,6 +202,7 @@ class _Chat:
     nombre = ""                 # como se le dice a la persona
     contexto = 0
     estricto = False            # si el servicio acepta `strict` en la definición de una herramienta
+    paralelo = True             # si acepta `parallel_tool_calls`
     precios: dict[str, tuple[float, float]] = {}
     descuento_cache = 1.0       # fracción del precio de entrada que se paga por los tokens leídos de la caché
 
@@ -246,9 +255,10 @@ class _Chat:
     def turno(self) -> Turno:
         try:
             datos = self._llamar(messages=self._mensajes, model=self.modelo, tools=self._herramientas,
-                                 tool_choice="auto", parallel_tool_calls=True, **self._opciones())
+                                 tool_choice="auto", **({"parallel_tool_calls": True} if self.paralelo else {}),
+                                 **self._opciones())
         except ServiceError as exc:
-            raise ModeloNoResponde(self._motivo(exc)) from None
+            raise ModeloNoResponde(self._motivo(exc), de_cuenta=exc.status in (401, 402, 403)) from None
         eleccion = (datos.get("choices") or [{}])[0]
         if eleccion.get("finish_reason") == "length":
             raise ModeloNoResponde("La respuesta superó el máximo de tokens.")
@@ -300,6 +310,26 @@ class Mistral(_Chat):
     def _enviar(self, mensajes: list[dict[str, Any]], **cuerpo: Any) -> dict[str, Any]:
         from hif.services import mistral
         return mistral.chat(mensajes, **cuerpo)
+
+
+class Gemini(_Chat):
+    """Gemini por su endpoint con el formato de OpenAI, con la misma llave que el respaldo de redacción
+    (hif/zona/llm.py)."""
+    proveedor, nombre = "gemini", "Gemini"
+    precios, paralelo = PRECIOS_GEMINI, False  # su endpoint compatible no acepta `parallel_tool_calls`
+
+    def _modelo_por_defecto(self) -> str:
+        return os.environ.get("AGENTE_MODELO_GEMINI") or "gemini-2.5-flash"
+
+    def _opciones(self) -> dict[str, Any]:
+        return {"max_tokens": MAX_TOKENS}
+
+    def _enviar(self, mensajes: list[dict[str, Any]], **cuerpo: Any) -> dict[str, Any]:
+        from hif.http import client, json_or_raise
+        from hif.zona.llm import GEMINI
+        with client(GEMINI, {"Authorization": f"Bearer {config.value('GOOGLE_API_KEY')}"}) as h:
+            h.timeout = 180.0
+            return json_or_raise("gemini", h.post("/chat/completions", json={"messages": mensajes, **cuerpo}))
 
 
 class Cerebras(_Chat):
@@ -362,6 +392,7 @@ PROVEEDORES: dict[str, tuple[Any, Any]] = {
     "claude": (Claude, _hay_claude),
     "cerebras": (Cerebras, lambda: not config.missing("cerebras")),
     "mistral": (Mistral, lambda: not config.missing("mistral")),
+    "gemini": (Gemini, lambda: bool(config.value("GOOGLE_API_KEY"))),
     "compatible": (Compatible, _hay_compatible),
 }
 
@@ -378,10 +409,60 @@ def disponible() -> str:
     return next((nombre for nombre, (_clase, hay) in PROVEEDORES.items() if hay()), "")
 
 
+def _con_credenciales() -> list[str]:
+    """Los proveedores que se pueden usar, en orden: el pedido en AGENTE_MODELO solo, o todos los que tengan
+    credenciales si es `auto`."""
+    primero = disponible()
+    if not primero:
+        return []
+    if os.environ.get("AGENTE_MODELO", "auto").strip().lower() in PROVEEDORES:
+        return [primero]
+    return [nombre for nombre, (_clase, hay) in PROVEEDORES.items() if hay()]
+
+
+class ConRespaldo:
+    """Un cerebro que, si la cuenta del primero falla en el primer turno (401, 402, 403), empieza de nuevo con el
+    siguiente proveedor que tenga credenciales. Pasado el primer turno ya no cambia: la conversación es de ese modelo."""
+
+    def __init__(self, nombres: list[str]):
+        self._nombres = list(nombres)
+        self._actual: Any = PROVEEDORES[self._nombres.pop(0)][0]()
+        self._inicio: tuple[str, list[dict[str, Any]], str] | None = None
+        self._turnos = 0
+        self.cambios: list[str] = []  # «Mistral: la cuenta no tiene saldo» por cada proveedor descartado
+
+    def __getattr__(self, nombre: str) -> Any:  # proveedor, modelo, contexto, nombre…
+        return getattr(self._actual, nombre)
+
+    def empezar(self, instrucciones: str, herramientas: list[dict[str, Any]], encargo: str) -> None:
+        self._inicio = (instrucciones, herramientas, encargo)
+        self._actual.empezar(instrucciones, herramientas, encargo)
+
+    def turno(self) -> Turno:
+        while True:
+            try:
+                t = self._actual.turno()
+                self._turnos += 1
+                return t
+            except ModeloNoResponde as exc:
+                if self._turnos or not exc.de_cuenta or not self._nombres or self._inicio is None:
+                    raise
+                log.warning("%s no sirve (%s): el agente sigue con %s", self._actual.proveedor, exc, self._nombres[0])
+                self.cambios.append(f"{getattr(self._actual, 'nombre', self._actual.proveedor)}: {exc}")
+                self._actual = PROVEEDORES[self._nombres.pop(0)][0]()
+                self._actual.empezar(*self._inicio)
+
+    def resultados(self, resultados: list[tuple[str, str, bool]], aviso: str = "") -> None:
+        self._actual.resultados(resultados, aviso)
+
+    def decir(self, texto: str) -> None:
+        self._actual.decir(texto)
+
+
 def elegir() -> Cerebro:
-    proveedor = disponible()
-    if not proveedor:
+    nombres = _con_credenciales()
+    if not nombres:
         raise SinModelo("No hay un modelo para el agente: falta la credencial de Claude (ANTHROPIC_API_KEY o `ant auth "
-                        "login`), de Cerebras (CEREBRAS_API_KEY) o de Mistral (MISTRAL_API_KEY), o este es el sitio "
-                        "público.")
-    return PROVEEDORES[proveedor][0]()
+                        "login`), de Cerebras (CEREBRAS_API_KEY), de Mistral (MISTRAL_API_KEY) o de Gemini "
+                        "(GOOGLE_API_KEY), o este es el sitio público.")
+    return ConRespaldo(nombres) if len(nombres) > 1 else PROVEEDORES[nombres[0]][0]()

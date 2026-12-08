@@ -34,7 +34,8 @@ import logging
 import re
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Body, FastAPI, Path, Query, Request
+from fastapi import APIRouter, Body, FastAPI, Path, Query, Request, Security
+from fastapi.security import APIKeyHeader, APIKeyQuery, HTTPBearer
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
@@ -171,6 +172,7 @@ class ComunaRef(BaseModel):
     region: str | None = None
     centroide: list[float] | None = None
     datos_al: str | None = None
+    antiguedad_dias: int | None = Field(None, description="Días desde `datos_al`: lo precargado es una foto de ese día.")
 
 
 class NoSabemos(BaseModel):
@@ -451,7 +453,18 @@ ERRORES = {400: {"model": ErrorV1, "description": "El cuerpo no es JSON válido"
            404: {"model": ErrorV1, "description": "No existe (con sugerencias)"},
            422: {"model": ErrorValidacion, "description": "Parámetros inválidos"}}
 
-router = APIRouter(prefix="/v1", responses=ERRORES)
+# La llave de la API (hif/llaves.py). La valida y la cuenta el middleware `llaves.Llaves`; aquí solo se declara, para
+# que la especificación la muestre y Swagger ofrezca «Authorize». Es opcional salvo con API_LLAVES=exigir.
+_LLAVE = "Llave de la API (`lqv_…`): la crea el equipo con `scripts/llaves.py`. Opcional, salvo que el servidor la exija."
+LLAVE = [Security(HTTPBearer(auto_error=False, scheme_name="LlaveBearer", description=_LLAVE)),
+         Security(APIKeyHeader(name="X-API-Key", auto_error=False, scheme_name="LlaveCabecera",
+                               description=_LLAVE)),
+         Security(APIKeyQuery(name="llave", auto_error=False, scheme_name="LlaveUrl", description=_LLAVE))]
+ERRORES_LLAVE = {401: {"model": ErrorV1, "description": "Falta la llave o no es válida (hif/llaves.py)"},
+                 429: {"model": ErrorV1, "description": "La llave pasó su tope de hoy, o demasiadas consultas desde "
+                                                        "esta IP en el sitio público"}}
+
+router = APIRouter(prefix="/v1", responses={**ERRORES, **ERRORES_LLAVE}, dependencies=LLAVE)
 TAG_COMUNA, TAG_PROYECTO = "Por comuna (v1)", "Proyectos (v1)"
 
 

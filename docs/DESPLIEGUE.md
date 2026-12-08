@@ -46,6 +46,8 @@ La imagen de Docker trae `ZONA_PUBLICO=1` (`hif/zona/publico.py`). Con el modo e
 - **Los titulares que son personas naturales salen como «titular persona natural»**, también en `/v1` y en `/mcp`. Solo en Calbuco hay más de 200. Se usa el mismo criterio que SNIFA (`hif.lentes.snifa.titular`).
 - **Tope de 20 consultas por IP cada 10 minutos** (`ZONA_TOPE_IP`). Así no se sobrecargan los servicios públicos que se consultan en vivo, como OpenStreetMap, GeoIDE o INE. Las consultas de «Tu cuadra» van en una cuenta aparte, con un tope cuatro veces mayor. El MCP tiene el suyo: 300 peticiones por IP cada hora (`MCP_TOPE_IP_HORA`).
 
+- **Llaves para agentes** (`hif/llaves.py`, opcional). Con `API_LLAVES=exigir`, `/v1` y `/mcp` piden una llave y cada llave tiene su tope diario; quien trae llave no pasa por los topes por IP. En Render gratis el disco no dura: las llaves van en la variable `API_LLAVES_FIJAS` (`python scripts/llaves.py fijas`). Ver `docs/API-Y-AGENTE.md`, sección 8.
+
 Sin `ZONA_PUBLICO`, la app funciona igual que en la demo local.
 
 ## Paso a paso

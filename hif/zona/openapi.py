@@ -663,16 +663,18 @@ PATHS: dict[str, dict[str, Any]] = {
         "Comunas y métricas", "Historial de la salud de los datos",
         "Una línea por medición (data/salud/historial.jsonl): cómo avanza lo que sabemos. Sin red.",
         _json(_obj({"mediciones": _lista({"type": "object"})})), errores=())},
-    "/mcp": {
+    **{ruta: {
         "post": _op(
-            "MCP", "Servidor MCP (streamable HTTP)",
-            "JSON-RPC 2.0 del protocolo MCP, sin sesiones: `initialize`, `tools/list`, `tools/call`, "
+            "MCP", titulo,
+            que + "\n\nJSON-RPC 2.0 del protocolo MCP, sin sesiones: `initialize`, `tools/list`, `tools/call`, "
             "`resources/templates/list`, `resources/read`… Herramientas: `comuna`, `consultar`, `proyecto`, "
             "`comparar_con`, `reclamar`, `plan_de_accion`, `inventario`, las de zona y las de ley chilena (`chile_law_*`). Plantilla de recursos: "
             "`comuna://{comuna}/{recurso}`.\n\nNo se usa desde Swagger: se conecta un cliente MCP. En claude.ai: "
             "Settings → Connectors → Add custom connector → `https://<host>/mcp`. En Claude Code: `claude mcp add "
             "--transport http lo-que-viene https://<host>/mcp`. Tope de peticiones por IP por hora "
-            "(`MCP_TOPE_IP_HORA`, 300 por defecto).",
+            "(`MCP_TOPE_IP_HORA`, 300 por defecto), o el de la llave si se manda una (`Authorization: Bearer`, "
+            "`X-API-Key` o `?llave=` en la URL, para los clientes que solo aceptan una dirección). Cada herramienta "
+            "declara si solo lee y qué gasta (`annotations`, `_meta.costo`).",
             {"description": "Respuesta JSON-RPC (como evento SSE o JSON, según `Accept`).",
              "content": {"text/event-stream": {"schema": _s()}, "application/json": {"schema": {"type": "object"}}}},
             gasto="mistral, firecrawl, croma, claude", errores=(400,),
@@ -683,7 +685,15 @@ PATHS: dict[str, dict[str, Any]] = {
                    {"description": "No se usa."}, errores=()),
         "delete": _op("MCP", "No aplica (sin sesiones)", "Sin sesiones no hay nada que cerrar: responde 405.",
                       {"description": "No se usa."}, errores=()),
-    },
+    } for ruta, titulo, que in (
+        ("/mcp", "Servidor MCP (streamable HTTP): todo",
+         "Las 31 herramientas: ley chilena y lugares. Para un agente que quiere una sola cosa, mejor `/mcp/ley` o "
+         "`/mcp/lugares`: menos herramientas, mejor elegidas."),
+        ("/mcp/ley", "Servidor MCP: solo ley chilena",
+         "Las 8 herramientas de ley chilena (`chile_law_*`, `verify_citation`, `ask_chile_law`)."),
+        ("/mcp/lugares", "Servidor MCP: solo lugares de Chile",
+         "Las 19 herramientas de lugares (`comuna`, `consultar`, `cerca`, `tu_cuadra`, `proyecto`, `fiscalizacion`, "
+         "`plan_de_accion`, `encargo`…), sin las cuatro antiguas por lente, que otra hace mejor."))},
     "/api/cielo/{lugar}/{archivo}": {"get": _op(
         "Pantalla", "Miniatura satelital",
         "Las imágenes guardadas de la capa Cielo (antes y después).",
@@ -719,4 +729,13 @@ def combinar(app: Any) -> dict[str, Any]:
     choque = set(comunes) & set(ESQUEMAS)
     assert not choque, f"Esquemas con el mismo nombre en Pydantic y en openapi.py: {choque}"
     base["components"] = {"schemas": {**ESQUEMAS, **comunes}}
+    seguridad = generada.get("components", {}).get("securitySchemes")
+    if seguridad:  # la llave de la API (hif/llaves.py), declarada en las rutas /v1
+        base["components"]["securitySchemes"] = seguridad
+        from hif import llaves
+        if llaves.modo() == "opcional":  # sin llave también se entra: el requisito vacío lo dice en la especificación
+            for operaciones in base["paths"].values():
+                for operacion in operaciones.values():
+                    if isinstance(operacion, dict) and operacion.get("security"):
+                        operacion["security"] = [*operacion["security"], {}]
     return base

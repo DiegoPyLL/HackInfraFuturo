@@ -120,7 +120,7 @@ class TopePorIP:
         return reenviada.split(",")[0].strip() or (scope.get("client") or ("?", 0))[0]
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http":
+        if scope["type"] != "http" or scope.get("hif.llave"):  # quien trae llave tiene su propio tope (hif/llaves.py)
             return await self.app(scope, receive, send)
         ip, ahora = self._ip(scope), time.time()
         cola = self.vistas[ip]
