@@ -8,7 +8,10 @@ Se calculan con lo versionado, sin red ni Firecrawl:
   (se puede denunciar si siguen incumpliendo), los mismos que alimentan «Toma acción»;
 - **fuentes**: cada fuente oficial, en cuántas lentes está, cuántos registros se leyeron y cuándo;
 - **Toma acción**: el catálogo de canales (`actuar.CANALES`) con su plazo legal y a quién reclamar si no responden;
-- **vecinos**: cuántos reportes anónimos hay en el mapa, por lente y tipo (sin su texto ni su ubicación).
+- **vecinos**: cuántos reportes anónimos hay en el mapa, por lente y tipo (sin su texto ni su ubicación);
+- **región y ciudad**: cada comuna lleva su región y su ciudad (el Gran Santiago cuenta como una ciudad), para sumar;
+- **verificación**: cuántos datos precargados son ✔ (de la fuente), ≈ (aproximados) o ? (sin confirmar), y cuántas
+  pruebas automáticas cuidan el código (si la carpeta tests/ está, como en el repo; en el servidor puede no estar).
 
 Los trámites de cada persona viven solo en su navegador: esta ruta no los conoce (la página los suma ahí mismo).
 """
@@ -16,8 +19,11 @@ Los trámites de cada persona viven solo en su navegador: esta ruta no los conoc
 from __future__ import annotations
 
 import json
+import re
 import time
+import unicodedata
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -27,9 +33,26 @@ from hif.zona import actuar
 
 LENTES_DIR = config.ROOT / "data" / "lentes"
 INDICE_COMUNAS = config.ROOT / "data" / "comunas" / "indice.json"
+TESTS_DIR = config.ROOT / "tests"
+# Las comunas de la demo que no son capitales ni del Gran Santiago (hif/lentes/capitales.py trae la región de esas)
+REGION_DEMO = {"calbuco": "Los Lagos", "mejillones": "Antofagasta", "colina": "Metropolitana",
+               "estacion-central": "Metropolitana"}
+# El índice de comunas trae el nombre oficial y largo de cuatro regiones; aquí se usa el corto, el de la tabla de capitales
+REGION_CORTA = {"Aysén del General Carlos Ibáñez del Campo": "Aysén", "Libertador General Bernardo O'Higgins": "O'Higgins",
+                "Magallanes y de la Antártica Chilena": "Magallanes", "Metropolitana de Santiago": "Metropolitana"}
+CERTEZAS = {"✔": "verificado", "≈": "aproximado", "?": "sin_confirmar"}
+# Cómo empieza cada certeza en los JSON y GeoJSON de data/lentes, con o sin espacio después de los dos puntos. Sin la
+# comilla de cierre: algunas traen texto después del símbolo («✔ oficial»)
+_MARCAS = {nombre: tuple(f'"certeza":{espacio}"{simbolo}'.encode() for espacio in (" ", ""))
+           for simbolo, nombre in CERTEZAS.items()}
+# Áreas de las pruebas, por el nombre del archivo (tests/test_<area>_*.py)
+AREAS_TESTS = (("test_zona_", "Agente y API del globo"), ("test_tema_", "Capas del globo"),
+               ("test_precargar_", "Precargas de datos"), ("test_verify", "Verificación de citas"),
+               ("test_evaluar_citas", "Verificación de citas"), ("test_privacidad", "Privacidad"),
+               ("test_calle", "Reportes de vecinos"), ("test_reportes", "Reportes de vecinos"))
 VIGENCIA_S = 60  # se recalcula como mucho una vez por minuto
 
-GRUPOS = ("Gran Santiago", "Capitales regionales", "Casos de la demo")
+GRUPOS = ("Gran Santiago", "Capitales regionales", "Casos de la demo", "Resto del país")
 
 _cache: dict[str, Any] = {"en": 0.0, "datos": None}
 
@@ -46,7 +69,77 @@ def _grupo(slug: str) -> str:
         return "Gran Santiago"
     if slug in CAPITALES:
         return "Capitales regionales"
-    return "Casos de la demo"
+    return "Casos de la demo" if slug in REGION_DEMO else "Resto del país"
+
+
+def _sin_tildes(nombre: str) -> str:
+    plano = unicodedata.normalize("NFD", nombre.lower())
+    return "".join(c for c in plano if c.isalnum())
+
+
+@lru_cache(maxsize=1)
+def _regiones_del_indice() -> dict[str, str]:
+    """Región de cada comuna según el índice comparativo (las 346), por el nombre de la comuna sin tildes."""
+    indice = _leer(INDICE_COMUNAS, {})
+    comunas = indice.get("comunas") if isinstance(indice, dict) else None
+    filas = comunas.values() if isinstance(comunas, dict) else comunas or []
+    return {_sin_tildes(str(f.get("comuna") or "")): REGION_CORTA.get(f.get("region"), f.get("region"))
+            for f in filas if isinstance(f, dict) and f.get("region")}
+
+
+def _region(slug: str, comuna: str = "") -> str:
+    """La región de una comuna: la de la tabla de capitales y, para el resto del país, la del índice de comunas."""
+    c = CAPITALES.get(slug) or GRAN_SANTIAGO.get(slug)
+    conocida = (c or {}).get("region") or REGION_DEMO.get(slug)
+    return conocida or _regiones_del_indice().get(_sin_tildes(comuna or slug), "Sin región")
+
+
+def _ciudad(slug: str, comuna: str) -> str:
+    return "Gran Santiago" if slug in GRAN_SANTIAGO or slug in ("santiago", "estacion-central") else comuna
+
+
+def _certezas(carpeta: Path) -> dict[str, int]:
+    """Cuántos datos de la lente traen certeza ✔, ≈ o ? (en todos sus JSON y GeoJSON). Cuenta sobre los bytes, sin
+    decodificar ni interpretar el JSON: las 345 lentes pesan cerca de 500 MB y así se recorren en un par de segundos."""
+    cuenta = dict.fromkeys(CERTEZAS.values(), 0)
+    for ruta in carpeta.rglob("*.*json"):
+        try:
+            datos = ruta.read_bytes()
+        except OSError:
+            continue
+        for nombre, marcas in _MARCAS.items():
+            cuenta[nombre] += sum(datos.count(m) for m in marcas)
+    return cuenta
+
+
+_certezas_cache: dict[str, tuple[float, dict[str, int]]] = {}
+
+
+def _certezas_al_dia(carpeta: Path) -> dict[str, int]:
+    """Leer 180 MB cada minuto es caro: se recuenta solo si cambió algún archivo de la lente."""
+    marca = max((r.stat().st_mtime for r in carpeta.rglob("*.*json")), default=0.0)
+    previo = _certezas_cache.get(carpeta.name)
+    if previo and previo[0] == marca:
+        return previo[1]
+    cuenta = _certezas(carpeta)
+    _certezas_cache[carpeta.name] = (marca, cuenta)
+    return cuenta
+
+
+def _pruebas() -> dict[str, Any] | None:
+    """Pruebas automáticas (pytest) por área, contadas en el código de tests/. None si la carpeta no está."""
+    if not TESTS_DIR.is_dir():
+        return None
+    por_area: Counter[str] = Counter()
+    archivos = sorted(TESTS_DIR.glob("test_*.py"))
+    for ruta in archivos:
+        try:
+            cuantas = len(re.findall(r"^\s*(?:async\s+)?def test_", ruta.read_text(encoding="utf-8"), re.M))
+        except OSError:
+            continue
+        area = next((a for prefijo, a in AREAS_TESTS if ruta.name.startswith(prefijo)), "Fuentes y lentes")
+        por_area[area] += cuantas
+    return {"total": sum(por_area.values()), "archivos": len(archivos), "por_area": dict(por_area.most_common())}
 
 
 def _registros(valor: Any) -> int:
@@ -77,6 +170,8 @@ def _lente(carpeta: Path) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
     en_curso = _en_curso(r.get("promesa_vs_historial") or [])
     fila = {
         "slug": carpeta.name, "comuna": r.get("comuna") or carpeta.name, "grupo": _grupo(carpeta.name),
+        "region": _region(carpeta.name, r.get("comuna") or ""), "ciudad": _ciudad(carpeta.name, r.get("comuna") or carpeta.name),
+        "certeza": _certezas_al_dia(carpeta),
         "generado": r.get("generado", ""), "poblacion": int(censo.get("poblacion") or 0),
         "seia_proyectos": int(seia.get("proyectos") or 0), "seia_aprobados": int(estados.get("Aprobado") or 0),
         "seia_por_estado": {k: int(v) for k, v in estados.items()},
@@ -142,6 +237,7 @@ def calcular() -> dict[str, Any]:
         "vecinos": _vecinos(),
         "comunas_con_indice": len(comunas) if isinstance(comunas, (list, dict)) else 0,
         "indice_fuentes": len(indice.get("fuentes") or {}) if isinstance(indice, dict) else 0,
+        "pruebas": _pruebas(),
     }
 
 

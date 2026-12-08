@@ -64,7 +64,8 @@ function agrupar(filas: Lente[], clave: "region" | "ciudad"): Grupo[] {
 }
 
 /** Aviso de la precarga en curso (6-dic-2026, 12:48: unas 4 horas más). Cuando termine, dejarlo en "". */
-const EN_CARGA = "El resto de las ciudades se termina de precargar hoy, cerca de las 17:00.";
+// Aviso mientras una precarga está corriendo. Vacío: no hay ninguna (las 345 comunas quedaron el 6-dic-2026).
+const EN_CARGA: string = "";
 
 // ---------- los casos de la demo y el link al globo ----------
 
@@ -785,12 +786,12 @@ const COMPARA: Record<string, (l: Lente) => number> = { desocupadas: (l) => tasa
 
 interface Lamina { antetitulo: string; cifra: string; texto: string; contexto?: string; fuente?: string; href?: string; cta?: string }
 
-/** Por caso, las dos medidas donde la comuna queda más arriba entre las 52: lo que más la distingue. */
+/** Por caso, las dos medidas donde la comuna queda más arriba entre todas las precargadas: lo que más la distingue. */
 function laminas(datos: Datos): Lamina[] {
   const todas = datos.lentes;
   const total = (k: keyof Lente) => todas.reduce((s, l) => s + (l[k] as number), 0);
   const salida: Lamina[] = [{
-    antetitulo: "Barrioscopio · 4 casos, 52 comunas", cifra: n(total("acciones_abiertas")),
+    antetitulo: `Barrioscopio · ${n(todas.length)} comunas`, cifra: n(total("acciones_abiertas")),
     texto: "acciones abiertas hoy en las comunas precargadas: proyectos donde todavía se puede opinar y sancionatorios en curso",
     contexto: `${n(total("en_calificacion"))} proyectos en calificación · ${n(total("sancionatorios_en_curso"))} sancionatorios en curso${EN_CARGA ? `. ${EN_CARGA}` : ""}`,
     fuente: "SEIA y SMA",
