@@ -1,6 +1,7 @@
 import { Math as CMath, type Viewer } from "cesium";
 import { useEffect, useState } from "react";
 import { acercar, orientar } from "./camara";
+import { VISTAS, type Vista } from "./vistas";
 
 const ARRIBA = CMath.toRadians(-89.5);
 const INCLINADA = CMath.toRadians(-45);
@@ -15,10 +16,14 @@ interface Props {
   volver?: Accion;
   /** Un encuadre automático que no se hizo porque la persona ya había movido el mapa (#132). */
   pendiente?: Accion | null;
+  /** La vista del mapa (satélite, calles, simple) y cómo cambiarla; sin esto no sale el botón. */
+  vista?: Vista;
+  onVista?: (v: Vista) => void;
 }
 
 /** Botones de navegación del globo (#132): acercar, alejar, brújula, vista, volver al lugar y ayuda con los gestos. */
-export function Navegacion({ viewer, onMover, volver, pendiente }: Props) {
+export function Navegacion({ viewer, onMover, volver, pendiente, vista, onVista }: Props) {
+  const [vistas, setVistas] = useState(false);
   const [rumbo, setRumbo] = useState(0);
   const [desdeArriba, setDesdeArriba] = useState(false);
   const [ayuda, setAyuda] = useState(false);
@@ -92,9 +97,29 @@ export function Navegacion({ viewer, onMover, volver, pendiente }: Props) {
             </svg>
           </button>
         )}
+        {vista && onVista && (
+          <button type="button" aria-label="Cambiar la vista del mapa" title="Vista del mapa" aria-expanded={vistas}
+                  aria-controls="vistas-mapa" onClick={() => { setVistas(!vistas); setAyuda(false); }}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        )}
         <button type="button" className="nav-texto" aria-label="Cómo moverse por el globo" title="Cómo moverse por el globo"
-                aria-expanded={ayuda} aria-controls="ayuda-globo" onClick={() => setAyuda(!ayuda)}>?</button>
+                aria-expanded={ayuda} aria-controls="ayuda-globo" onClick={() => { setAyuda(!ayuda); setVistas(false); }}>?</button>
       </div>
+      {vistas && vista && onVista && (
+        <div id="vistas-mapa" className="nav-vistas tarjeta" role="radiogroup" aria-label="Vista del mapa">
+          {VISTAS.map((v) => (
+            <button key={v.id} type="button" role="radio" aria-checked={vista === v.id}
+                    className={vista === v.id ? "nav-vista activa" : "nav-vista"}
+                    onClick={() => { onVista(v.id); setVistas(false); }}>
+              <span className={`nav-vista-muestra nav-vista-${v.id}`} aria-hidden />
+              <span><strong>{v.nombre}</strong><small>{v.detalle}</small></span>
+            </button>
+          ))}
+        </div>
+      )}
       {ayuda && (
         <div id="ayuda-globo" className="nav-ayuda tarjeta" role="dialog" aria-label="Cómo moverse por el globo">
           <button type="button" className="globo-cerrar" onClick={() => setAyuda(false)} aria-label="Cerrar">×</button>

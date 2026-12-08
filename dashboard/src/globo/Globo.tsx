@@ -24,6 +24,7 @@ import { colorNorma, principal } from "./colores";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
 import { Division } from "./Division";
 import { AsaHoja } from "../componentes/AsaHoja";
+import { capaVista, guardarVista, leerVista, type Vista } from "./vistas";
 import { LIVIANO } from "../hoja";
 import { escribirEnlace, leerEnlace } from "./enlace";
 import { Expediente } from "./Expediente";
@@ -253,6 +254,29 @@ export default function Globo(props: Props) {
       if (v && !v.isDestroyed()) v.destroy();
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ---------- la vista del mapa: la foto aérea, la foto con nombres o las calles (globo/vistas.ts) ----------
+  const [vista, setVista] = useState<Vista>(leerVista);
+  useEffect(() => {
+    if (!viewer || modo !== "ion" || vista === "satelite") return;
+    const foto = viewer.imageryLayers.get(0);
+    // el mapa va justo encima de la foto y debajo de lo demás (luz nocturna, «Antes y después»)
+    const capa = capaVista(vista);
+    viewer.imageryLayers.add(capa, 1);
+    // si la cuenta de Cesium no tiene esa imagen, se vuelve a la foto en vez de dejar el mapa en blanco
+    const quitarError = capa.errorEvent.addEventListener(() => setVista("satelite"));
+    foto.show = false;
+    viewer.scene.globe.showWaterEffect = vista !== "calles"; // el mapa de calles ya trae su mar
+    viewer.scene.requestRender();
+    return () => {
+      quitarError();
+      if (viewer.isDestroyed()) return;
+      viewer.imageryLayers.remove(capa, true);
+      foto.show = true;
+      viewer.scene.globe.showWaterEffect = true;
+      viewer.scene.requestRender();
+    };
+  }, [viewer, vista, modo]);
 
   // ---------- quién manda la cámara (#132) ----------
   // Si la persona ya movió el mapa, los encuadres automáticos (la pluma, las comunas) no vuelan: quedan como un botón
@@ -822,6 +846,7 @@ export default function Globo(props: Props) {
       <div ref={div} className="globo-lienzo" />
       {viewer && (!inactivo || explorando) && (
         <Navegacion viewer={viewer} onMover={() => { movio.current = true; }} pendiente={pendiente}
+                    vista={modo === "ion" ? vista : undefined} onVista={(v) => { setVista(v); guardarVista(v); }}
                     volver={lugar ? { texto: `Volver a ${lugar.nombre}`,
                                       ir: () => { movio.current = false; setPendiente(null);
                                                   volarAlLugar(lugar, lugarVolado.current?.radio ?? Math.max(lugar.radio_m, 3000)); } }

@@ -24,8 +24,9 @@ import { LIVIANO } from "../hoja";
  *   poco menos y muros en sombra un tono más abajo, nunca oscuros.
  * - **Nitidez.** Se dibuja a la resolución real de la pantalla (hasta 1,5×); sin eso, en un notebook con la pantalla
  *   al 125–150 % los bordes y las etiquetas se veían borrosos. En una pantalla normal (100 %), antialiasing.
- * - **En el celular, más barato.** Sin sombras proyectadas, a 1,25× de resolución en vez de 1,5× y con el relieve y los
- *   edificios un poco menos finos: ahí importa más que el mapa se mueva fluido que el detalle.
+ * - **En el celular, más barato.** Sin sombras proyectadas, a 1,25× de resolución en vez de 1,5× y con los edificios
+ *   un poco menos finos: ahí importa más que el mapa se mueva fluido. El relieve y la foto no se achican (de cerca
+ *   se notaba borroso) y los bordes se suavizan con FXAA.
  * - **Mar.** Con la máscara de agua del relieve, el mar deja de ser una foto oscura y quieta: tiene color y oleaje.
  */
 
@@ -83,7 +84,8 @@ export function ambientar(v: Viewer): void {
   sombras.darkness = SOMBRA.claridad;
   sombras.maximumDistance = SOMBRA.alcance;
   globe.shadows = liviano ? ShadowMode.DISABLED : ShadowMode.RECEIVE_ONLY;
-  if (liviano) globe.maximumScreenSpaceError = 3; // el relieve un poco menos fino (2 por defecto): menos teselas
+  // sin MSAA (cuesta la mitad de los cuadros a esta resolución), los bordes de los edificios se suavizan con FXAA
+  if (liviano) scene.postProcessStages.fxaa.enabled = true;
 
   // ...y el piso de claridad sigue a la altura del sol sobre el lugar que mira la cámara
   const sol = new Cartesian3(), arriba = new Cartesian3(), giro = new Matrix3();

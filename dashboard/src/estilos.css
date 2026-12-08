@@ -894,6 +894,20 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .app-globo:has(.pestanas) .globo-ficha { top: 152px; }
 .hoja-ampliar { display: none; }
 
+/* el selector de vistas del mapa: cuelga a la izquierda de los botones de navegación */
+.nav-vistas { position: absolute; right: calc(100% + 8px); bottom: 0; width: 252px; display: flex; flex-direction: column; gap: 2px; padding: 6px; box-shadow: var(--sombra-flotante); animation: entrar-lado 200ms var(--ease-out) both; }
+.nav-vista { display: flex; align-items: center; gap: 10px; padding: 6px; border: 0; border-radius: 10px; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.nav-vista.activa { background: var(--acento-suave); }
+@media (hover: hover) { .nav-vista:not(.activa):hover { background: var(--superficie-2); } }
+.nav-vista > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.nav-vista strong { font-size: 14px; }
+.nav-vista small { font-size: 12px; color: var(--texto-2); }
+.nav-vista-muestra { flex: none; width: 44px; height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px oklch(0 0 0 / .12); }
+.nav-vista.activa .nav-vista-muestra { box-shadow: 0 0 0 2px var(--acento); }
+.nav-vista-satelite { background: linear-gradient(135deg, #4a5a3a 0 35%, #6d6a55 35% 55%, #2f4a5c 55% 100%); }
+.nav-vista-calles { background: linear-gradient(90deg, transparent 46%, #fff 46% 54%, transparent 54%), linear-gradient(0deg, transparent 40%, #fbd88b 40% 50%, transparent 50%), #e9eef0; }
+.nav-vista-hibrido { background: linear-gradient(90deg, transparent 46%, #fff 46% 54%, transparent 54%), linear-gradient(0deg, transparent 40%, #ffe9a8 40% 50%, transparent 50%), linear-gradient(135deg, #4a5a3a 0 35%, #6d6a55 35% 55%, #2f4a5c 55% 100%); }
+
 /* leyenda chica de las comunas pintadas: abajo a la derecha del mapa (a la izquierda del panel de resultados) */
 .leyenda-mapa { position: absolute; z-index: 2; right: calc(min(var(--ancho-panel), 100vw - 68px) + 68px); bottom: 28px; width: 190px; display: flex; flex-direction: column; gap: 3px; padding: 8px 10px 7px; border: 0; border-radius: var(--r-interno); background: var(--vidrio); backdrop-filter: blur(12px); box-shadow: var(--sombra-flotante); color: var(--texto); font: inherit; text-align: left; cursor: pointer; animation: aparecer 220ms var(--ease-out) both; transition: scale 150ms ease-out; }
 .leyenda-mapa:active { scale: .97; }
