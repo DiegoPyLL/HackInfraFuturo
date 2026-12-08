@@ -112,7 +112,7 @@ def test_firecrawl_guarda_lo_que_lee(monkeypatch):
                 return Respuesta({"markdown": TEXTO, "metadata": {"sourceURL": json["url"], "title": "Ficha"}})
             return Respuesta({"web": [{"url": "https://ejemplo.cl/n", "markdown": "Noticia del plan regulador"}]})
 
-    monkeypatch.setattr(firecrawl, "_http", lambda: Cliente())
+    monkeypatch.setattr(firecrawl, "_http", lambda *_: Cliente())
     monkeypatch.setattr(firecrawl, "json_or_raise", lambda _servicio, r: r.json())
     firecrawl.scrape(FICHA)
     firecrawl.search("plan regulador")

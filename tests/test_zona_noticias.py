@@ -145,7 +145,7 @@ def test_la_investigacion_busca_noticias_con_firecrawl_aunque_no_haya_ia(monkeyp
     assert "noticias" not in tareas and tareas["radar"][2][0] is investigar._web
 
 
-# ---------- Firecrawl: la llave sin créditos ----------
+# ---------- Firecrawl: con qué llave se lee y se busca ----------
 
 class _Respuesta:
     def __init__(self, codigo, cuerpo):
@@ -167,52 +167,79 @@ class _Cliente:
 
     def post(self, ruta, json):
         self.registro.append((self.llave, ruta))
-        if self.llave == "fc-sin-saldo":
+        if self.llave.endswith("sin-saldo"):
             return _Respuesta(402, {"success": False, "code": "insufficient_credits"})
         return _Respuesta(200, {"data": {"news": [], "llave": self.llave}})
 
 
-def test_si_la_llave_en_uso_no_tiene_creditos_sigue_con_la_del_archivo(monkeypatch, tmp_path):
+@pytest.fixture
+def llaves(monkeypatch, tmp_path):
+    """Arma las dos llaves: `llaves(archivo, shell)` deja una en el .env del proyecto y la otra exportada."""
     registro: list[tuple[str, str]] = []
-    env = tmp_path / ".env"
-    env.write_text("FIRECRAWL_API_KEY=fc-con-saldo\n", encoding="utf-8")
-    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-sin-saldo")
-    monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
-    monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
-    monkeypatch.setattr(firecrawl, "_http", lambda llave="": _Cliente(llave or "fc-sin-saldo", registro))
-    assert firecrawl.search("agua vitacura", 5)["llave"] == "fc-con-saldo"
-    assert [k for k, _ in registro] == ["fc-sin-saldo", "fc-con-saldo"]
+
+    def armar(archivo: str, shell: str, cliente=_Cliente):
+        env = tmp_path / ".env"
+        if archivo:
+            env.write_text(f"FIRECRAWL_API_KEY='{archivo}'", encoding="utf-8")
+        monkeypatch.setenv("FIRECRAWL_API_KEY", shell)
+        monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
+        monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
+        monkeypatch.setattr(firecrawl, "_http", lambda llave="": cliente(llave or shell, registro))
+        return registro
+
+    return armar
+
+
+def test_se_lee_y_se_busca_con_la_llave_del_env_aunque_haya_otra_en_la_shell(llaves):
+    registro = llaves("fc-del-proyecto", "fc-personal")
+    assert firecrawl.search("agua vitacura", 5)["llave"] == "fc-del-proyecto"
+    assert firecrawl.scrape("https://seia.sea.gob.cl/x")["llave"] == "fc-del-proyecto"
+    assert [k for k, _ in registro] == ["fc-del-proyecto", "fc-del-proyecto"]
+    assert firecrawl._llave() == "fc-del-proyecto" and firecrawl._de_respaldo == ""
+
+
+def test_sin_llave_en_el_archivo_se_usa_la_de_la_shell(llaves):
+    registro = llaves("", "fc-del-servidor")
+    assert firecrawl.search("agua", 5)["llave"] == "fc-del-servidor"
+    assert [k for k, _ in registro] == ["fc-del-servidor"]
+
+
+def test_si_la_llave_del_env_no_tiene_creditos_sigue_con_la_otra(llaves):
+    registro = llaves("fc-proyecto-sin-saldo", "fc-personal")
+    assert firecrawl.search("agua vitacura", 5)["llave"] == "fc-personal"
+    assert [k for k, _ in registro] == ["fc-proyecto-sin-saldo", "fc-personal"]
     # la siguiente llamada ya parte con la que tiene saldo
     firecrawl.search("otra", 5)
-    assert [k for k, _ in registro][2:] == ["fc-con-saldo"]
+    assert [k for k, _ in registro][2:] == ["fc-personal"]
 
 
-def test_sin_otra_llave_el_error_de_creditos_llega_tal_cual(monkeypatch, tmp_path):
-    env = tmp_path / ".env"
-    env.write_text("FIRECRAWL_API_KEY=fc-sin-saldo\n", encoding="utf-8")
-    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-sin-saldo")
-    monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
-    monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
-    monkeypatch.setattr(firecrawl, "_http", lambda llave="": _Cliente(llave or "fc-sin-saldo", []))
+def test_sin_otra_llave_el_error_de_creditos_llega_tal_cual(llaves):
+    llaves("fc-sin-saldo", "fc-sin-saldo")
     with pytest.raises(ServiceError) as e:
         firecrawl.search("agua", 5)
     assert e.value.status == 402 and firecrawl._de_respaldo == ""
 
 
-def test_dos_lecturas_a_la_vez_con_la_llave_sin_creditos_terminan_las_dos_con_la_de_respaldo(monkeypatch, tmp_path):
+def test_dos_lecturas_a_la_vez_con_la_llave_sin_creditos_terminan_las_dos_con_la_de_respaldo(llaves):
     """La segunda falla cuando la primera ya dejó la llave de respaldo: tiene que usarla, no rendirse."""
-    registro: list[tuple[str, str]] = []
-    env = tmp_path / ".env"
-    env.write_text("FIRECRAWL_API_KEY=fc-con-saldo\n", encoding="utf-8")
-    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-sin-saldo")
-    monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
-    monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
-
     class Tarde(_Cliente):
         def post(self, ruta, json):
-            if self.llave == "fc-sin-saldo":
-                firecrawl._de_respaldo = "fc-con-saldo"  # otra lectura ya cambió de llave mientras esta esperaba
+            if self.llave.endswith("sin-saldo"):
+                firecrawl._de_respaldo = "fc-personal"  # otra lectura ya cambió de llave mientras esta esperaba
             return super().post(ruta, json)
 
-    monkeypatch.setattr(firecrawl, "_http", lambda llave="": Tarde(llave or "fc-sin-saldo", registro))
-    assert firecrawl.search("agua", 5)["llave"] == "fc-con-saldo"
+    llaves("fc-proyecto-sin-saldo", "fc-personal", Tarde)
+    assert firecrawl.search("agua", 5)["llave"] == "fc-personal"
+
+
+def test_los_monitores_siguen_con_la_llave_de_config(llaves):
+    """Los monitores viven en una cuenta: no pasan por el cambio de llave."""
+    usadas: list[str] = []
+
+    class Monitores(_Cliente):
+        def get(self, ruta, params=None):
+            usadas.append(self.llave)
+            return _Respuesta(200, {"data": []})
+
+    llaves("fc-del-proyecto", "fc-personal", Monitores)
+    assert firecrawl.monitores() == [] and usadas == ["fc-personal"]

@@ -14,7 +14,8 @@ primero, estudios (EIA) antes que declaraciones (DIA) y lo más nuevo primero.
 Antes de escribir deja un respaldo del almacén en `data/respaldos/` (uno por día, los tres últimos). Qué se guarda y
 qué se quita de cada página: hif/lentes/seia_expediente.py.
 
-Ojo con la llave: una FIRECRAWL_API_KEY exportada en la shell gana sobre la de `.env` (hif/config.py).
+La llave: se usa la FIRECRAWL_API_KEY del `.env` del proyecto, aunque haya otra exportada en la shell
+(hif/services/firecrawl.py).
 """
 from __future__ import annotations
 
@@ -67,8 +68,8 @@ def main() -> int:
     saldo = firecrawl.credit_usage().get("remainingCredits")
     print(f"Saldo de Firecrawl: {saldo} créditos · tope de esta corrida: {a.tope}")
     if isinstance(saldo, (int, float)) and saldo < min(a.tope, len(cola)):
-        print("El saldo no alcanza para ese tope. Baja --tope, o revisa qué llave está en uso (la de la shell gana "
-              "sobre la de .env).", file=sys.stderr)
+        print("El saldo no alcanza para ese tope. Baja --tope, o revisa la llave del .env (es la que se usa, aunque "
+              "haya otra exportada en la shell).", file=sys.stderr)
         return 1
     if respaldo := almacen.respaldar():
         print(f"Respaldo del almacén: {respaldo}")

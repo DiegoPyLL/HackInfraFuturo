@@ -295,10 +295,12 @@ Dos cosas que conviene saber del buscador (probadas el 7-dic-2026): con `OR` o p
 Google en vez del enlace del diario, y muchos no se pueden resolver, así que las búsquedas van con palabras sueltas; y
 a veces responde vacío, por lo que una búsqueda sin resultados se repite una vez y no se guarda en la caché.
 
-**La llave de Firecrawl.** Una llave exportada en la shell gana sobre la del `.env`. Si esa llave se queda sin créditos
-(HTTP 402) y la del archivo es otra, leer y buscar siguen con la del archivo en vez de fallar
-([hif/services/firecrawl.py](../hif/services/firecrawl.py)). Los monitores no cambian de llave: viven en una cuenta
-y solo esa los ve.
+**La llave de Firecrawl.** Leer y buscar se hacen con la llave del proyecto, la del `.env` (o `.env.local`), **aunque
+haya otra exportada en la shell**. Es la única llave que no sigue la regla general de «lo exportado gana»: la variable
+personal de quien desarrolla, la que usa su editor, le quitaba el lugar a la del proyecto. Sin llave en el archivo (un
+servidor que solo tiene variables de entorno) se usa la exportada. Si la llave en uso se queda sin créditos (HTTP 402)
+y hay otra distinta, se sigue con la otra en vez de fallar ([hif/services/firecrawl.py](../hif/services/firecrawl.py)).
+Los monitores no cambian de llave: viven en una cuenta y solo esa los ve.
 
 ## 6. El almacén: lo que leemos de la web no se pierde
 
@@ -428,8 +430,8 @@ avanzó el contador de días de dos proyectos. Queda anotado con `importa: false
 3. El juicio de «importa» lo hace el modelo de Firecrawl contra el objetivo escrito, y su razón viene en inglés. Es
    una ayuda para ordenar, no una verdad: lo descartado se guarda igual y se puede revisar.
 4. Los monitores viven en la cuenta de Firecrawl que los creó. Con la llave de otra cuenta en `FIRECRAWL_API_KEY`
-   no aparece ninguno y no llega nada (el script y el registro de la app lo dicen). Una llave exportada en la shell
-   le gana a la del `.env`.
+   no aparece ninguno y no llega nada (el script y el registro de la app lo dicen). Para los monitores, una llave
+   exportada en la shell le gana a la del `.env`; para leer y buscar es al revés (sección 5 bis).
 
 Un monitor y la app pueden leer la misma página con opciones distintas, y entonces el texto sale con otro formato.
 Eso no cuenta como cambio: cada versión guarda qué lector la produjo, y un cambio se mide contra lo que vio ese mismo

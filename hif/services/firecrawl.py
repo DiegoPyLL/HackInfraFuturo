@@ -24,23 +24,31 @@ def _http(llave: str = "") -> httpx.Client:
     return client(BASE_URL, {"Authorization": f"Bearer {llave or config.get('firecrawl')['FIRECRAWL_API_KEY']}"})
 
 
-# Leer y buscar gastan créditos. Una llave exportada en la shell gana sobre la de `.env` (hif/config.py); si esa llave
-# se quedó sin créditos y la del archivo es otra, se sigue con la del archivo en vez de fallar. Los monitores no
-# cambian de llave: viven en una cuenta y solo esa los ve.
+# Leer y buscar gastan créditos, y se hacen con **la llave del proyecto**: la de `.env.local` o `.env`. Para el resto de
+# las llaves manda lo exportado en la shell (hif/config.py); aquí no, porque una FIRECRAWL_API_KEY de la cuenta
+# personal de quien desarrolla (la que usa su editor) le quitaba el lugar a la del proyecto, y esa era la que tenía los
+# créditos. Sin llave en el archivo (un servidor que solo tiene variables de entorno) se usa la exportada.
+# Si la llave en uso responde 402 «sin créditos» y hay otra distinta, se sigue con la otra en vez de fallar.
+# Los monitores no entran aquí: viven en una cuenta y solo esa los ve, así que siguen con `_http()`.
 _de_respaldo = ""
 
 
-def _otra_llave(usada: str) -> str:
-    """Otra llave que probar cuando `usada` no tiene créditos: la que ya quedó de respaldo, o la de `.env.local` o
-    `.env` ('' si no hay ninguna distinta)."""
+def _llaves() -> list[str]:
+    """Las llaves con que se puede leer y buscar, en orden: la del archivo del proyecto y, detrás, la de la shell."""
     from dotenv import dotenv_values
-    if _de_respaldo and _de_respaldo != usada:
-        return _de_respaldo
-    for archivo in (config.ENV_LOCAL, config.ENV_FILE):
-        llave = str(dotenv_values(archivo).get("FIRECRAWL_API_KEY") or "").strip() if archivo.is_file() else ""
-        if llave and llave != usada:
-            return llave
-    return ""
+    del_archivo = [str(dotenv_values(a).get("FIRECRAWL_API_KEY") or "").strip().strip("'\"")
+                   for a in (config.ENV_LOCAL, config.ENV_FILE) if a.is_file()]
+    return list(dict.fromkeys(k for k in (*del_archivo, config.value("FIRECRAWL_API_KEY")) if k))
+
+
+def _llave() -> str:
+    """La llave en uso para leer y buscar: la de respaldo si la primera se quedó sin créditos; si no, la primera."""
+    return _de_respaldo or next(iter(_llaves()), "")
+
+
+def _cliente(llave: str) -> httpx.Client:
+    # con la llave que da `config` no se pasa argumento: es el camino de siempre (y el que cambian las pruebas)
+    return _http(llave) if llave and llave != config.value("FIRECRAWL_API_KEY") else _http()
 
 
 def _pagar(ruta: str, cuerpo: dict[str, Any]) -> Any:
@@ -49,18 +57,18 @@ def _pagar(ruta: str, cuerpo: dict[str, Any]) -> Any:
     Varias lecturas corren a la vez (hif/zona/investigar.py): cada una recuerda con qué llave falló, para que la que
     llega tarde use la de respaldo que otra ya encontró."""
     global _de_respaldo
-    usada = _de_respaldo
+    usada = _llave()
     try:
-        with (_http(usada) if usada else _http()) as h:
+        with _cliente(usada) as h:
             return json_or_raise("firecrawl", h.post(ruta, json=cuerpo))
     except ServiceError as e:
-        otra = _otra_llave(usada or config.value("FIRECRAWL_API_KEY")) if e.status == 402 else ""
+        otra = next((k for k in ([_de_respaldo] if _de_respaldo else []) + _llaves() if k and k != usada), "")             if e.status == 402 else ""
         if not otra:
             raise
         if _de_respaldo != otra:
-            log.warning("La llave de Firecrawl en uso no tiene créditos: se sigue con la del archivo .env.")
+            log.warning("La llave de Firecrawl en uso no tiene créditos: se sigue con la otra llave configurada.")
             _de_respaldo = otra
-        with _http(otra) as h:
+        with _cliente(otra) as h:
             return json_or_raise("firecrawl", h.post(ruta, json=cuerpo))
 
 
@@ -126,7 +134,7 @@ def lectura(scrape_id: str) -> dict[str, Any] | None:
 
 def credit_usage() -> dict[str, Any]:
     """El saldo de la llave con la que se está leyendo y buscando."""
-    with (_http(_de_respaldo) if _de_respaldo else _http()) as h:
+    with _cliente(_llave()) as h:
         return json_or_raise("firecrawl", h.get("/team/credit-usage"))["data"]
 
 
