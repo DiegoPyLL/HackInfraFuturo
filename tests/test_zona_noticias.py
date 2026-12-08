@@ -1,0 +1,218 @@
+"""Noticias con Firecrawl (hif/zona/noticias.py) y el cambio de llave cuando una no tiene créditos. Sin red."""
+
+from datetime import date
+
+import pytest
+
+from hif.http import ServiceError
+from hif.services import firecrawl
+from hif.zona import investigar, llm, noticias, paginas
+from hif.zona.tipos import Clasificacion, Lugar
+
+HOY = date(2026, 12, 7)
+FILAS = [
+    {"title": "Vitacura cierra los accesos al río Mapocho por \"alteración de sus aguas\" - BioBioChile",
+     "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/07/vitacura-cierra.shtml",
+     "date": "10 hours ago"},
+    {"title": "Aguas Andinas paraliza plantas por anomalías en Mapocho vinculadas a Los Bronces",
+     "url": "https://www.df.cl/empresas/aguas-andinas-paraliza-plantas", "date": "5 days ago",
+     "snippet": "La sanitaria detuvo seis plantas de agua potable. Los alcaldes pidieron certezas sobre los plazos y…"},
+    {"title": "Vitacura descarta cortes de agua, pero mantiene alerta", "url": "https://portalmetropolitano.cl/vitacura-agua/",
+     "date": "hace 3 días", "snippet": "Aguas Andinas informó que el suministro de agua potable está asegurado."},
+    {"title": "Bus del transporte público se incendia en la Costanera Norte en Vitacura",
+     "url": "https://www.24horas.cl/bus-vitacura", "date": "1 month ago"},
+    {"title": "Evacúan sede de la Cruz Roja por incendio en Las Condes", "url": "https://www.emol.com/2026/11/30/x.html",
+     "date": "1 week ago"},
+    {"title": "Vitacura cierra los accesos al río Mapocho por \"alteración de sus aguas\"",
+     "url": "https://otro.cl/copia", "date": "9 hours ago"},  # el mismo titular en otro medio
+    {"title": "corto", "url": "https://x.cl/1"}, {"title": "Sin enlace del medio que se pueda citar aquí", "url": ""},
+    {"title": "Vitacura: vecinos graban el río Mapocho con el agua turbia", "url": "https://www.instagram.com/reel/abc/"},
+]
+
+
+@pytest.fixture(autouse=True)
+def sin_cache():
+    noticias._cache.clear()
+    firecrawl._de_respaldo = ""
+    yield
+    noticias._cache.clear()
+    firecrawl._de_respaldo = ""
+
+
+@pytest.mark.parametrize(("cuando", "url", "fecha"), [
+    ("3 days ago", "", "2026-12-04"), ("hace 2 semanas", "", "2026-11-23"), ("a day ago", "", "2026-12-06"),
+    ("10 hours ago", "", "2026-12-07"), ("ayer", "", "2026-12-06"), ("1 dic 2026", "", "2026-12-01"),
+    ("Dec 1, 2026", "", "2026-12-01"), ("3 months ago", "", "2026-09-08"), ("", "", ""), ("pronto", "", ""),
+    # la fecha del enlace es exacta y gana sobre «hace un mes»
+    ("1 month ago", "https://radio.uchile.cl/2026/10/08/alerta-roja/", "2026-10-08"),
+])
+def test_la_fecha_de_una_noticia(cuando, url, fecha):
+    assert noticias.fecha_de(cuando, url, HOY) == fecha
+
+
+def test_los_hechos_son_el_titular_del_medio_con_su_enlace():
+    hs = noticias.hechos(FILAS, "pista", HOY, comuna="Vitacura")
+    primero = hs[0]
+    assert primero.texto == 'Vitacura cierra los accesos al río Mapocho por "alteración de sus aguas".'  # sin «- BioBioChile»
+    assert (primero.fecha, primero.tema, primero.busqueda) == ("2026-12-07", "agua", "pista")
+    assert (primero.referencias[0].medio, primero.referencias[0].url) == ("biobiochile.cl", FILAS[0]["url"])
+    # las que nombran la comuna van primero y por fecha; el titular repetido y los resultados sin título o enlace, no
+    assert [h.referencias[0].medio for h in hs] == ["biobiochile.cl", "portalmetropolitano.cl", "24horas.cl", "df.cl", "emol.com"]
+    # la bajada entra solo con sus frases completas, y una planta de agua potable es un tema de agua
+    df = next(h for h in hs if h.referencias[0].medio == "df.cl")
+    assert df.texto.endswith("vinculadas a Los Bronces. La sanitaria detuvo seis plantas de agua potable.") and df.tema == "agua"
+
+
+def test_a_la_pregunta_solo_entra_de_otra_comuna_lo_que_es_del_mismo_tema():
+    filas = FILAS + [{"title": "Cortes de luz en Osorno: serán el 21, 22 y 23 de noviembre", "url": "https://elvacanudo.cl/luz"}]
+    hs = noticias.hechos(filas, "pista", HOY, comuna="Vitacura", tema_pregunta="agua")
+    medios = [h.referencias[0].medio for h in hs]
+    assert "df.cl" in medios  # Aguas Andinas y el Mapocho: no nombra a Vitacura, pero es del agua
+    assert "elvacanudo.cl" not in medios and "emol.com" not in medios  # la luz de Osorno y el incendio de Las Condes, no
+    # una pregunta sin tema de riesgo («¿qué se construye?») se queda solo con lo que nombra la comuna
+    hs = noticias.hechos(filas, "pista", HOY, comuna="Vitacura", tema_pregunta="")
+    assert all("vitacura" in h.texto.lower() for h in hs) and len(hs) == 3
+
+
+def test_una_busqueda_vacia_se_repite_una_vez_y_no_se_guarda(monkeypatch):
+    respuestas = [{"news": []}, {"news": FILAS[:2]}, {"news": []}, {"news": []}]
+    llamadas = []
+
+    def search(consulta, limite, **opciones):
+        llamadas.append(consulta)
+        return respuestas[len(llamadas) - 1]
+
+    monkeypatch.setattr(firecrawl, "search", search)
+    assert len(noticias.buscar("agua Vitacura")) == 2 and len(llamadas) == 2
+    assert noticias.buscar("otra cosa") == [] and len(llamadas) == 4
+    monkeypatch.setattr(firecrawl, "search", lambda *a, **k: {"news": FILAS[:1]})
+    assert len(noticias.buscar("otra cosa")) == 1  # lo vacío no quedó en la caché
+
+
+def test_el_radar_solo_cuenta_la_comuna_y_los_temas_de_riesgo():
+    hs = noticias.hechos(FILAS, "radar", HOY, comuna="Vitacura", solo_comuna=True, con_tema=True)
+    # fuera: el incendio de Las Condes (otra comuna), el bus (no es un incendio forestal) y lo de Aguas Andinas sin «Vitacura»
+    assert [h.referencias[0].medio for h in hs] == ["biobiochile.cl", "portalmetropolitano.cl"]
+    assert all(h.tema == "agua" and h.busqueda == "radar" for h in hs)
+
+
+def test_buscar_pide_noticias_de_chile_y_no_paga_dos_veces(monkeypatch):
+    llamadas = []
+
+    def search(consulta, limite, **opciones):
+        llamadas.append((consulta, limite, opciones))
+        return {"news": FILAS[:3]}
+
+    monkeypatch.setattr(firecrawl, "search", search)
+    hs = noticias.pista("¿Qué pasó con el agua?", "Vitacura", HOY)
+    assert len(hs) == 3 and llamadas[0][0] == "Qué pasó con el agua Vitacura"
+    assert llamadas[0][2]["sources"] == ["news"] and llamadas[0][2]["country"] == "CL" and llamadas[0][2]["tbs"] == "qdr:m"
+    noticias.pista("¿Qué pasó con el agua?", "Vitacura", HOY)
+    assert len(llamadas) == 1  # la segunda sale de la caché
+    # el radar: lo último de la comuna (un mes) y sus emergencias (un año), con palabras sueltas y sin «OR»
+    noticias.del_radar("Vitacura", HOY)
+    assert sorted((c, o["tbs"]) for c, _, o in llamadas[1:]) == [("Vitacura", "qdr:m"), ("Vitacura emergencia", "qdr:y")]
+    # si la pregunta ya nombra la comuna, no se repite
+    noticias.pista("agua en vitacura", "Vitacura", HOY)
+    assert llamadas[3][0] == "agua en vitacura"
+
+
+def test_un_enlace_de_paso_de_google_se_cambia_por_el_del_diario(monkeypatch):
+    de_paso = "https://www.google.com/url?opi=1&q=CAES"
+    monkeypatch.setattr(noticias, "_destino", lambda u: "https://puranoticia.pnt.cl/vitacura-agua" if u == de_paso else "")
+    filas = noticias._con_enlace_propio([
+        {"title": "Vitacura descarta cortes de agua pese a paralización de plantas", "url": de_paso},
+        {"title": "Otra noticia que Google no deja resolver hasta su medio", "url": de_paso + "2"},
+        FILAS[0]])
+    assert [f["url"] for f in filas] == ["https://puranoticia.pnt.cl/vitacura-agua", FILAS[0]["url"]]
+
+
+def test_la_investigacion_busca_noticias_con_firecrawl_aunque_no_haya_ia(monkeypatch):
+    c = Clasificacion("¿Qué pasó con el agua en Vitacura?", "general", lugar="Vitacura")
+    lugar = Lugar("Vitacura", -33.39, -70.57, "Vitacura", "13", "Metropolitana de Santiago", "Vitacura", alcance="comuna")
+    monkeypatch.setattr(paginas, "disponible", lambda: True)
+    monkeypatch.setattr(llm, "disponible", lambda: False)
+    tareas = {t[0]: t for t in investigar._tareas(c, lugar, HOY, llm.Uso())}
+    assert tareas["noticias"][2] == (noticias.pista, c.pregunta, "Vitacura", HOY)
+    assert tareas["radar"][2] == (noticias.del_radar, "Vitacura", HOY) and "pista" not in tareas
+    # con IA y con Firecrawl: las noticias siguen siendo de Firecrawl; la IA solo suma su búsqueda de contexto
+    monkeypatch.setattr(llm, "disponible", lambda: True)
+    tareas = {t[0]: t for t in investigar._tareas(c, lugar, HOY, llm.Uso())}
+    assert tareas["radar"][2][0] is noticias.del_radar and tareas["pista"][2][0] is investigar._web
+    # sin Firecrawl, el radar vuelve a la búsqueda web de la IA
+    monkeypatch.setattr(paginas, "disponible", lambda: False)
+    tareas = {t[0]: t for t in investigar._tareas(c, lugar, HOY, llm.Uso())}
+    assert "noticias" not in tareas and tareas["radar"][2][0] is investigar._web
+
+
+# ---------- Firecrawl: la llave sin créditos ----------
+
+class _Respuesta:
+    def __init__(self, codigo, cuerpo):
+        self.status_code, self._cuerpo, self.is_error, self.text = codigo, cuerpo, codigo >= 400, str(cuerpo)
+
+    def json(self):
+        return self._cuerpo
+
+
+class _Cliente:
+    def __init__(self, llave, registro):
+        self.llave, self.registro = llave, registro
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def post(self, ruta, json):
+        self.registro.append((self.llave, ruta))
+        if self.llave == "fc-sin-saldo":
+            return _Respuesta(402, {"success": False, "code": "insufficient_credits"})
+        return _Respuesta(200, {"data": {"news": [], "llave": self.llave}})
+
+
+def test_si_la_llave_en_uso_no_tiene_creditos_sigue_con_la_del_archivo(monkeypatch, tmp_path):
+    registro: list[tuple[str, str]] = []
+    env = tmp_path / ".env"
+    env.write_text("FIRECRAWL_API_KEY=fc-con-saldo\n", encoding="utf-8")
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-sin-saldo")
+    monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
+    monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
+    monkeypatch.setattr(firecrawl, "_http", lambda llave="": _Cliente(llave or "fc-sin-saldo", registro))
+    assert firecrawl.search("agua vitacura", 5)["llave"] == "fc-con-saldo"
+    assert [k for k, _ in registro] == ["fc-sin-saldo", "fc-con-saldo"]
+    # la siguiente llamada ya parte con la que tiene saldo
+    firecrawl.search("otra", 5)
+    assert [k for k, _ in registro][2:] == ["fc-con-saldo"]
+
+
+def test_sin_otra_llave_el_error_de_creditos_llega_tal_cual(monkeypatch, tmp_path):
+    env = tmp_path / ".env"
+    env.write_text("FIRECRAWL_API_KEY=fc-sin-saldo\n", encoding="utf-8")
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-sin-saldo")
+    monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
+    monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
+    monkeypatch.setattr(firecrawl, "_http", lambda llave="": _Cliente(llave or "fc-sin-saldo", []))
+    with pytest.raises(ServiceError) as e:
+        firecrawl.search("agua", 5)
+    assert e.value.status == 402 and firecrawl._de_respaldo == ""
+
+
+def test_dos_lecturas_a_la_vez_con_la_llave_sin_creditos_terminan_las_dos_con_la_de_respaldo(monkeypatch, tmp_path):
+    """La segunda falla cuando la primera ya dejó la llave de respaldo: tiene que usarla, no rendirse."""
+    registro: list[tuple[str, str]] = []
+    env = tmp_path / ".env"
+    env.write_text("FIRECRAWL_API_KEY=fc-con-saldo\n", encoding="utf-8")
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-sin-saldo")
+    monkeypatch.setattr(firecrawl.config, "ENV_FILE", env)
+    monkeypatch.setattr(firecrawl.config, "ENV_LOCAL", tmp_path / ".env.local")
+
+    class Tarde(_Cliente):
+        def post(self, ruta, json):
+            if self.llave == "fc-sin-saldo":
+                firecrawl._de_respaldo = "fc-con-saldo"  # otra lectura ya cambió de llave mientras esta esperaba
+            return super().post(ruta, json)
+
+    monkeypatch.setattr(firecrawl, "_http", lambda llave="": Tarde(llave or "fc-sin-saldo", registro))
+    assert firecrawl.search("agua", 5)["llave"] == "fc-con-saldo"

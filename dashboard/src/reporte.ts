@@ -28,10 +28,13 @@ export interface Condensado {
   tableroSinDato: string[];
   /** El checklist de documentos del predio, si la persona compra o construye. */
   documentos: string[];
+  /** Lo más reciente de la prensa sobre la pregunta y sobre la comuna: el titular del medio, literal. No es dato oficial. */
+  noticias: { texto: string; fecha: string; medio: string; url: string }[];
   oficial: boolean; // ¿hay explicación con citas verificadas? (sin IA quedan solo los datos)
 }
 
 const MAX_CIFRAS = 3;
+const MAX_NOTICIAS = 4;
 const MAX_TABLERO = 8;
 const MAX_FILA = 240;
 // Qué le importa más a quien pregunta por un lugar: primero los riesgos y el agua, después servicios y seguridad.
@@ -103,6 +106,14 @@ function acotar(t: string): string {
   return fin > 0 ? corte.slice(0, fin + 1) : limpio;
 }
 
+/** Las noticias de la ficha: primero las que responden la pregunta (`pista`), después las del radar de la comuna. */
+function noticias(s: Estado): Condensado["noticias"] {
+  const hechos = (s.ficha?.hechos ?? []).filter((h) => h.referencias[0]?.url);
+  return [...hechos.filter((h) => h.busqueda === "pista"), ...hechos.filter((h) => h.busqueda !== "pista")]
+    .slice(0, MAX_NOTICIAS)
+    .map((h) => ({ texto: h.texto, fecha: h.fecha, medio: h.referencias[0].medio || h.referencias[0].titulo, url: h.referencias[0].url }));
+}
+
 export function condensar(s: Estado, hallazgos: Hallazgo[] = [], pregunta = ""): Condensado {
   const r = s.respuesta;
   const oficial = !!r?.disponible;
@@ -121,7 +132,7 @@ export function condensar(s: Estado, hallazgos: Hallazgo[] = [], pregunta = ""):
   const { tablero, sinDato } = resumenTablero(s);
   const documentos = (s.acciones ?? []).flatMap((a) => a.documentos ?? []).map((d) => `${d.nombre} (${d.donde})`);
   return {
-    tablero, tableroSinDato: sinDato, documentos,
+    tablero, tableroSinDato: sinDato, documentos, noticias: noticias(s),
     lugar: s.lugar?.nombre ?? s.clasificacion?.lugar ?? "",
     pregunta: (pregunta || s.clasificacion?.pregunta || "").trim(),
     respuesta, respuestaCitas: igual?.citas ?? [], cifras: lista, fuenteCifras: lista.length ? fuenteCifras(s) : "",
@@ -145,6 +156,11 @@ export function textoAgente(c: Condensado, s: Estado): string {
       + "Si un número de la respuesta no coincide con estas cifras, es porque viene de otra fuente: dilo así, sin elegir uno.");
   }
   c.puntos.forEach((p, i) => lineas.push(`Resultado ${i + 1} (${p.citas.length ? "con cita verificada" : "sin cita"}): ${p.texto}`));
+  if (c.noticias.length) {
+    lineas.push("Noticias recientes (prensa: NO es dato oficial; son titulares literales, di siempre el medio y la fecha, "
+      + `y no agregues nada que no esté aquí): ${c.noticias.map((x, i) =>
+        `${i + 1}) ${x.fecha ? `${fechaCorta(x.fecha)}, ` : ""}${x.medio}: «${x.texto}»`).join(" ")}`);
+  }
   if (c.hallazgos.length) {
     lineas.push(`Lo que declaró la persona (no verificado): ${c.hallazgos.map((h) => `${h.etiqueta}: ${h.descripcion}`).join("; ")}.`);
   }
@@ -167,6 +183,7 @@ export function frasesNarracion(c: Condensado): Frase[] {
   if (c.respuesta) f.push({ tono: "calma", texto: c.lugar ? `La respuesta, en ${c.lugar}: ${c.respuesta}` : `La respuesta: ${c.respuesta}` });
   if (c.cifras.length) f.push({ tono: "enfasis", texto: `Lo que encontramos: ${c.cifras.map((x) => `${x.valor} ${x.etiqueta}`).join(", ")}.` });
   c.puntos.forEach((p) => f.push({ tono: "serio", texto: p.texto }));
+  if (c.noticias[0]) f.push({ tono: "serio", texto: `En la prensa, según ${c.noticias[0].medio}: ${c.noticias[0].texto}` });
   c.hallazgos.forEach((h) => f.push({ tono: "cercano", texto: `Tú nos contaste: ${h.descripcion}. Para eso se acude a ${h.accion.destinatario}.` }));
   if (c.accion) f.push({ tono: "cercano", texto: `Lo que puedes hacer: ${c.accion.titulo}, ante ${c.accion.destinatario}.` });
   return f;

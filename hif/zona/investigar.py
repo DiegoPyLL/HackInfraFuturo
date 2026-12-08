@@ -30,7 +30,7 @@ from hif.fuentes import Registro
 from hif.http import ServiceError
 from hif.verify import verificar
 from hif.zona import clasificar as clasificador
-from hif.zona import afectacion, herramientas, lentes, llm, paginas, plan, publico, radar, recolectar
+from hif.zona import afectacion, herramientas, lentes, llm, noticias, paginas, plan, publico, radar, recolectar
 from hif.zona.tipos import Clasificacion, Dato, Ficha, Hecho, Lugar
 
 log = logging.getLogger(__name__)
@@ -83,11 +83,17 @@ def _tareas(c: Clasificacion, lugar: Lugar, hoy: date, uso: llm.Uso) -> list[tup
             else "SEIA y SMA"
         tareas.append(("precarga", f"{organismos} · datos precargados de {p['comuna']} ({p['generado']})",
                        (herramientas.datos_precarga, lugar)))
+    if noticias.disponible():  # Firecrawl: los titulares de los diarios, literales (hif/zona/noticias.py)
+        tareas.append(("noticias", "Noticias sobre tu pregunta (diarios, con Firecrawl)",
+                       (noticias.pista, c.pregunta, lugar.comuna, hoy)))
+        tareas.append(("radar", "Noticias recientes de la comuna (diarios, con Firecrawl)",
+                       (noticias.del_radar, lugar.comuna, hoy)))
     if not llm.disponible():
         return tareas
     lugar_txt = lugar.nombre if lugar.alcance != "comuna" else f"la comuna de {lugar.comuna}"
-    tareas.append(("radar", "Radar de problemas recientes (búsqueda web)",
-                   (_web, "radar", radar.consulta(lugar_txt, lugar.comuna, lugar.region_nombre, hoy), uso)))
+    if not noticias.disponible():  # sin Firecrawl, el radar lo hace la búsqueda web de Mistral
+        tareas.append(("radar", "Radar de problemas recientes (búsqueda web)",
+                       (_web, "radar", radar.consulta(lugar_txt, lugar.comuna, lugar.region_nombre, hoy), uso)))
     if pista := plan.pista(c.tipo, lugar=lugar_txt, comuna=lugar.comuna, region=lugar.region_nombre,
                            ano=str(hoy.year), ano_anterior=str(hoy.year - 1)):
         tareas.append(("pista", f"{plan.NOMBRES.get(c.tipo, 'Búsqueda')} (búsqueda web)", (_web, "pista", pista, uso)))
@@ -108,7 +114,9 @@ def _agrupar(hechos: list[Hecho], max_refs: int = 4) -> list[Hecho]:
     """Varios medios cuentan lo mismo el mismo día: una noticia del mismo tema y fecha, con todas sus fuentes."""
     salida: list[Hecho] = []
     por_clave: dict[tuple[str, str], Hecho] = {}
-    for h in sorted(hechos, key=lambda h: h.fecha or "", reverse=True):
+    # lo más nuevo primero y, en un mismo día, primero la noticia que responde la pregunta (`pista`): es su titular
+    # el que queda, con los enlaces de las demás
+    for h in sorted(hechos, key=lambda h: (h.fecha or "", h.busqueda == "pista"), reverse=True):
         h.texto = h.texto[:1].upper() + h.texto[1:]
         clave = (h.fecha, h.tema)
         previo = por_clave.get(clave) if h.fecha and h.tema else None

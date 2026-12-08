@@ -268,6 +268,38 @@ Por ahora, lo que se puede abrir sin llave es todo lo marcado `x-gasto: ninguno`
 Mistral, Firecrawl o Claude va con tope diario (hoy [presupuesto.py](../hif/normativa/presupuesto.py) cubre Croma y
 Claude; falta sumar Mistral y Firecrawl) y, en público, con llave por cliente.
 
+## 5 bis. Las noticias: lo que está pasando ahora
+
+Los datos oficiales llegan con meses de desfase: si alguien pregunta por un corte de agua de esta semana, la respuesta
+está en los diarios. [hif/zona/noticias.py](../hif/zona/noticias.py) los busca con Firecrawl en cada investigación
+(`POST /api/investigar`, y por ahí también AnIA):
+
+| Búsqueda | Qué trae | Ventana |
+|---|---|---|
+| La pregunta de la persona + su comuna | Las noticias que la responden | Un mes |
+| La comuna | Lo último que se publicó de ella | Un mes |
+| La comuna + «emergencia» | Incendios, aluviones, cortes y alertas | Doce meses |
+
+Son 2 créditos de Firecrawl por búsqueda, 6 por investigación; la misma búsqueda no se paga dos veces en una hora.
+
+- **No redacta ninguna IA.** Lo que se muestra es el titular tal como lo escribió el medio, con su bajada si viene, su
+  fecha y su enlace. Va marcado «Prensa · no oficial» y nunca se mezcla con los datos oficiales.
+- **Qué entra.** A la pregunta: lo que nombra la comuna y, de otras comunas, solo lo del mismo tema (a una pregunta
+  por el agua en Vitacura entra «Aguas Andinas detuvo seis plantas», no «Cortes de luz en Osorno»). Al radar de la
+  comuna: solo lo que la nombra y toca uno de sus temas. Las redes sociales no cuentan como medio.
+- **Dónde se ve.** En «Tu reporte» («En la prensa · no es dato oficial», hasta cuatro), en el detalle de la ficha y en
+  el aviso que recibe AnIA, que las cuenta nombrando el medio y la fecha.
+- **Sin Firecrawl**, el radar vuelve a la búsqueda web de Mistral (`llm.buscar_web`), como antes.
+
+Dos cosas que conviene saber del buscador (probadas el 7-dic-2026): con `OR` o paréntesis devuelve enlaces de paso de
+Google en vez del enlace del diario, y muchos no se pueden resolver, así que las búsquedas van con palabras sueltas; y
+a veces responde vacío, por lo que una búsqueda sin resultados se repite una vez y no se guarda en la caché.
+
+**La llave de Firecrawl.** Una llave exportada en la shell gana sobre la del `.env`. Si esa llave se queda sin créditos
+(HTTP 402) y la del archivo es otra, leer y buscar siguen con la del archivo en vez de fallar
+([hif/services/firecrawl.py](../hif/services/firecrawl.py)). Los monitores no cambian de llave: viven en una cuenta
+y solo esa los ve.
+
 ## 6. El almacén: lo que leemos de la web no se pierde
 
 Antes, lo que traía Firecrawl en una investigación se usaba y se perdía, y las fichas del SNIFA quedaban como archivos

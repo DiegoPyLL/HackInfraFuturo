@@ -3,7 +3,7 @@ import { anotarHallazgo } from "../api";
 import { frasesNarracion, type Condensado } from "../reporte";
 import type { Cita, Frase, Hallazgo } from "../tipos";
 import { tocar, useVoces } from "../voces";
-import { Borrador } from "./comun";
+import { Borrador, fechaCorta } from "./comun";
 import { Desplegable } from "./Recorrido";
 
 /** «▶ Escuchar»: lee en voz alta por el canal único de narración (voces.ts): si sonaba otra cosa, la corta. */
@@ -111,8 +111,24 @@ export function Reporte({ c, clave, puedeLeer, detalle, onDetalle, soloRespuesta
         <p className="sr">Respuesta</p>
         {c.respuesta
           ? <p className="reporte-frase">{c.respuesta}{c.respuestaCitas[0] && <> <Fuente cita={c.respuestaCitas[0]} /></>}</p>
-          : <p className="nota">No tenemos una respuesta redactada para esta pregunta. Estos son los resultados de las fuentes oficiales.</p>}
+          : <p className="nota">No tenemos una respuesta redactada para esta pregunta. {c.noticias.length > 0
+              ? "Esto es lo que dice la prensa y, más abajo, los resultados de las fuentes oficiales."
+              : "Estos son los resultados de las fuentes oficiales."}</p>}
       </div>
+
+      {c.noticias.length > 0 && (
+        <div className="reporte-noticias">
+          <p className="antetitulo">En la prensa · no es dato oficial</p>
+          <ul>
+            {c.noticias.map((x) => (
+              <li key={x.url}>
+                {x.texto}{" "}
+                <small><a href={x.url} target="_blank" rel="noreferrer">{x.medio}</a>{x.fecha ? ` · ${fechaCorta(x.fecha)}` : ""}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {(c.cifras.length > 0 || c.puntos.length > 0) && <p className="antetitulo reporte-resultados">Lo que encontramos</p>}
 

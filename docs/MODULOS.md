@@ -84,6 +84,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [paginas.py](../hif/zona/paginas.py) | Firecrawl en la recolección de datos: leer las páginas que no tienen API. |
 | [peritaje.py](../hif/zona/peritaje.py) | Peritaje ciudadano: lo que revisa un perito, además de la norma y los proyectos, con fuentes oficiales. |
 | [plan.py](../hif/zona/plan.py) | Qué hace el agente según el tipo de consulta: qué buscar en la web además del radar y qué mostrar primero. |
+| [noticias.py](../hif/zona/noticias.py) | Noticias recientes de un lugar, buscadas con Firecrawl en los diarios: las que responden la pregunta de la persona y las de la comuna que tocan un tema del radar. El texto es el titular del medio, literal. |
 | [radar.py](../hif/zona/radar.py) | Radar de problemas recientes del territorio: inundaciones, aluviones, tsunami, volcanes, incendios, relaves, vertederos y quemas, agua. |
 | [recolectar.py](../hif/zona/recolectar.py) | Etapa 2a: recolección automática, sin IA. Cada recolector consulta un servicio público en vivo y devuelve `Dato`s. |
 | [referencia.py](../hif/zona/referencia.py) | Lugares relativos: «Quilicura cerca del aeropuerto», «frente a la plaza de Buin». |
