@@ -11,8 +11,9 @@ const TIPO: Record<string, string> = {
 
 const metros = (m: number) => (m < 1000 ? `${m} m` : `${(m / 1000).toLocaleString("es-CL")} km`);
 
-/** El resultado de «Tu cuadra» como se lo cuenta la pantalla a AnIA. `origen`: de dónde salió el punto («del punto…»). */
-export function textoCuadraAgente(r: InterpretacionCuadra, origen: string, simulado: boolean): string {
+/** El resultado de «Tu cuadra» como se lo cuenta la pantalla a AnIA. `origen`: de dónde salió el punto («del punto…»).
+ *  `enChat`: la persona está en el chat de la portada, con el mapa tapado: AnIA le dice cómo llegar al panel. */
+export function textoCuadraAgente(r: InterpretacionCuadra, origen: string, simulado: boolean, enChat = false): string {
   const senales = r.senales.slice(0, 5).map((s, i) =>
     `${i + 1}. [${GRAVEDAD[s.gravedad]} · ${CERTEZA[s.certeza]}] ${s.titulo}: ${s.texto}`);
   // los pasos que salen de una señal; si no hay, los dos generales (reunión con el alcalde y reclamo en la OIRS)
@@ -27,7 +28,10 @@ export function textoCuadraAgente(r: InterpretacionCuadra, origen: string, simul
     r.con_accion ? `Pasos que puede dar:\n${pasos.join("\n")}`
       : `No hay un motivo claro para una denuncia con estos datos. Caminos generales:\n${pasos.join("\n")}`,
     "Cómo contarlo: tres o cuatro frases; lo más importante primero, después el primer paso con ante quién y el plazo. "
-      + "Usa solo estas cifras. No digas que algo es ilegal. El panel «Tu cuadra» ya quedó abierto con el borrador de cada "
-      + "paso: la persona lo completa y lo envía ella.",
+      + "Usa solo estas cifras. No digas que algo es ilegal. "
+      + (enChat
+        ? "El panel «Tu cuadra» quedó abierto en el mapa, pero la persona está en el chat y no lo ve: dile que toque "
+          + "«Ver el mapa» para ver el borrador de cada paso, que ella completa y envía."
+        : "El panel «Tu cuadra» ya quedó abierto con el borrador de cada paso: la persona lo completa y lo envía ella."),
   ].join("\n");
 }
