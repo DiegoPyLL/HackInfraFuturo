@@ -80,6 +80,8 @@ Y además:
 - **Antes y después:** el mapa partido en dos años de imágenes de satélite, para ver cómo cambió tu barrio.
 - **Reportes de vecinos:** anónimos, y siempre marcados como no verificados.
 
+La lista completa está en [Todas las funciones](#todas-las-funciones).
+
 <br clear="right">
 
 ## Por qué puedes confiar en lo que dice
@@ -135,7 +137,196 @@ cd dashboard && npx pnpm install && npx pnpm dev
 
 Corre `python scripts/set_keys.py`: te pide cada llave sin mostrarla en pantalla y la guarda.
 
+**Con Docker,** la API sola, como en el servidor: `python scripts/probar_imagen.py` la construye y la prueba. Ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+
 Un enlace puede abrir la app con la pregunta ya hecha, útil para un código QR: `http://localhost:5173/?lugar=Calbuco&pregunta=¿Qué le hacen las salmoneras al mar?`
+
+## Todas las funciones
+
+Lo que marca 🔑 necesita una llave (ver [Cómo configurarla](#cómo-configurarla)). Salvo Cesium ion, que es gratis, son servicios pagados que no se usan en el sitio público. Lo demás funciona sin llaves.
+
+**Preguntar**
+- **Buscar y preguntar:** una comuna, una dirección o «X, Santiago», con una pregunta en palabras simples. Si falta el lugar o el tema, la app lo pregunta.
+- **Tocar el globo:** cualquier punto del mapa sirve como lugar.
+- **AnIA por texto o voz** 🔑: conversa contigo y abre el mapa cuando hace falta.
+- **Explicación «En simple»** 🔑: un resumen escrito, con cada cifra y cita revisada por código antes de mostrarla.
+- **Escuchar** 🔑: lee el reporte en voz alta.
+- **Enlace con la pregunta hecha:** `?lugar=Calbuco&pregunta=…`, útil para un código QR.
+
+**El reporte**
+- **Proyectos cerca:** los del SEIA y las unidades de la SMA, con su estado, y la ficha de cada uno.
+- **Promesa vs. historial:** lo que aprobó la RCA frente a las fiscalizaciones y sanciones de la SMA.
+- **Expediente del SEIA** en la ficha del proyecto, con sus últimos documentos (solo en el computador del equipo, no en el sitio público).
+- **Tablero de calidad de vida:** población, servicios, agua, aire, seguridad y conectividad, con la certeza de cada dato.
+- **Aire:** de dónde vienen las emisiones, hacia dónde las lleva el viento (pluma simulada) y qué miden las estaciones.
+- **Noticias de la comuna** 🔑: titulares literales de los diarios, con medio y fecha, marcados «no es dato oficial».
+- **Lo que no sabemos:** cada dato faltante se dice, y se ofrece pedirlo por Transparencia.
+- **Reporte conjunto:** de 2 a 6 lugares a la vez, en un solo reporte que se descarga en PDF.
+
+**El mapa**
+- **El globo 3D:** con Cesium ion 🔑 (gratis), tres vistas (satélite, satélite con nombres y calles), relieve y edificios 3D. Sin él, usa OpenStreetMap.
+- **Capas:** proyectos, fiscalizaciones, aire, agua (DGA, SISS, aguas servidas), salud, comisarías y delitos, plazas, luz nocturna, cobertura móvil, internet, aeródromos y zonas sin drones, minería y relaves.
+- **Comparar comunas:** pinta el mapa por seguridad, servicios, medio ambiente, salud y educación, conectividad o precio de la vivienda, en cualquier región. Tú decides cuánto pesa cada tema.
+- **Clima:** lluvia, temperatura, viento e índice UV de todas las comunas, hasta 7 días.
+- **Sol en un punto:** «¿va a haber sol en mi casa a las 12?», con la sombra de los edificios y los cerros.
+- **Antes y después:** dos años de imágenes de satélite, con el mapa partido en dos.
+
+**Tu cuadra**
+- **Un punto exacto:** personas a 300 m, 500 m y 1 km, cambio desde el Censo 2017, proyectos por año, consultorio, colegios, comisaría y plazas.
+- **Edificios 3D** con su altura estimada y el año en que aparecen, y la **altura que permite el plan regulador**.
+- **Simular un edificio:** la sombra en invierno, cuánta gente llegaría y cómo cambian los traslados y las plazas.
+- **De los datos a la denuncia:** qué significa lo encontrado y dónde reclamar.
+
+**Tomar acción**
+- **Toma acción:** 12 organismos con su canal, su plazo legal y el fundamento.
+- **La carta:** lista para completar, copiar o descargar en PDF. Tus datos de firma no salen del navegador. **Nunca envía nada por ti.**
+- **Recordatorios:** «¿Lo enviaste?» al volver.
+
+**Vecinos y equipo**
+- **Reportes de vecinos:** anónimos y siempre marcados como no verificados (no se guardan en el sitio público).
+- **¿Te sirvió?:** cada respuesta se puede valorar.
+- **Sugerencias:** un mensaje que empieza con `/mejoras` le llega al equipo.
+
+**Páginas aparte**
+- `/metricas`: lo precargado, por región y ciudad, con el juego «¿Cuál tiene más?».
+- `/indice`: cómo se calcula el índice comparativo, paso a paso.
+- `/salud-datos`: qué sabemos de cada comuna y qué no está en línea.
+- `/consultas`: la bitácora de preguntas, solo para el equipo.
+
+**En el celular**, el mapa va arriba y el reporte en una hoja que se arrastra con el dedo.
+
+## Endpoints, MCP y agente
+
+La API corre en `http://localhost:8765` (o detrás del globo, en `http://localhost:5173/api`). La documentación interactiva está en **`/api/docs`** (Swagger), `/api/redoc` y `/api/openapi.json`. El detalle de cada campo está en [docs/API-Y-AGENTE.md](docs/API-Y-AGENTE.md).
+
+Lo que marca 🔑 usa un servicio pagado. En el sitio público (`ZONA_PUBLICO=1`) responde con un aviso en vez de gastar.
+
+### `/v1`: por comuna, por lugar y por proyecto
+
+`{comuna}` acepta el nombre con o sin tildes (`ñuñoa`, `nunoa`). Las listas salen en JSON, o en GeoJSON o CSV con `?formato=geojson` o `?formato=csv`.
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| GET | `/v1/comunas` | Las 346 comunas, con cuáles tienen datos precargados |
+| GET | `/v1/recursos` | El catálogo de recursos y acciones |
+| GET | `/v1/comunas/{comuna}` | La ficha de una comuna: población, índice y recursos disponibles |
+| GET | `/v1/comunas/{comuna}/{recurso}` | Un recurso de la comuna (ver la tabla siguiente) |
+| POST | `/v1/comunas/{comuna}/preguntar` | La investigación completa de una pregunta 🔑 para la explicación |
+| POST | `/v1/comunas/{comuna}/encargo` | El agente investigador 🔑 |
+| POST | `/v1/comunas/{comuna}/reclamar` | Un problema ▶ organismo, canal, plazo y borrador |
+| POST | `/v1/comunas/{comuna}/plan-de-accion` | Qué hacer con lo encontrado |
+| POST | `/v1/comunas/{comuna}/comparar` | La comuna frente a otras en el índice |
+| GET | `/v1/lugar?lat=…&lon=…` | En qué comuna cae un punto |
+| GET | `/v1/lugar/{recurso}` | Un recurso con puntos alrededor de un punto o en un rectángulo, aunque cruce comunas |
+| GET | `/v1/proyectos/{id}` | Un proyecto del SEIA (`seia:308`) o una unidad de la SMA (`sma:17971`) |
+| GET | `/v1/proyectos/{id}/fiscalizacion` | Promesa vs. historial |
+| GET | `/v1/proyectos/{id}/satelite` | Imagen satelital antes y después |
+| GET | `/v1/almacen` | Qué páginas hay guardadas * |
+| GET | `/v1/almacen/buscar?q=…` | Buscar en lo guardado * |
+| GET | `/v1/almacen/cambios` | Qué cambió, lo más reciente primero * |
+| GET | `/v1/almacen/pagina` | Una página guardada, con sus versiones * |
+| GET | `/v1/almacen/diferencia` | Qué líneas cambiaron en una página * |
+
+\* El almacén no se consulta en el sitio público, porque el texto guardado puede nombrar personas.
+
+**Los 24 recursos** de `/v1/comunas/{comuna}/{recurso}`. Los que son de toda la comuna (`censo`, `indicadores`, `indice`, `vivienda` y los totales) no se piden por lugar: `/v1/lugar/{recurso}` acepta solo los que tienen puntos en el mapa, y si no, dice cuáles sirven.
+
+| Tema | Recursos |
+|---|---|
+| Salud | `salud`, `hospitales`, `cesfam`, `urgencias`, `clinicas` |
+| Seguridad | `comisarias`, `delitos` |
+| Proyectos | `proyectos` (SEIA), `unidades-fiscalizables` y `sanciones` (SMA) |
+| Agua | `derechos-agua`, `calidad-agua` (DGA), `sanitario` (SISS) |
+| Entorno | `aire` (SINCA), `areas-verdes`, `relaves`, `luz` |
+| Conectividad | `internet`, `cobertura-movil` |
+| Población | `censo`, `indicadores`, `indice`, `vivienda` |
+| Vecinos | `reportes` |
+
+### `/api`: lo que usa la app
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| POST | `/api/investigar` | Investiga un lugar y manda cada paso en vivo (NDJSON): lo que usa la pantalla |
+| POST | `/api/preguntar` | Lo mismo, en una sola respuesta |
+| GET | `/api/herramientas/proyectos` | Proyectos cerca de un punto |
+| GET | `/api/herramientas/indicadores` | Tablero de calidad de vida y escenarios |
+| GET | `/api/herramientas/fiscalizacion` | Promesa vs. historial de un proyecto |
+| GET | `/api/herramientas/afectacion` | Qué se respira y hacia dónde lo lleva el viento |
+| GET | `/api/herramientas/imagen_satelital` | Imagen satelital antes y después |
+| GET | `/api/herramientas/reportes` | Reportes de vecinos, no verificados |
+| GET | `/api/proyecto/expediente` | El expediente de un proyecto del SEIA, de lo ya guardado * |
+| GET | `/api/cuadra` | Tu cuadra: lo que hay alrededor de un punto |
+| GET | `/api/cuadra/edificios` | Edificios alrededor de un punto |
+| GET | `/api/cuadra/alturas` | Altura estimada y año de cada edificio |
+| GET | `/api/cuadra/norma` | Altura que permite el plan regulador |
+| POST | `/api/cuadra/simular` | Simular un edificio |
+| POST | `/api/cuadra/interpretar` | Qué significa lo encontrado y dónde reclamar |
+| POST | `/api/actuar` | El plan de «Toma acción» del reporte |
+| POST | `/api/hallazgo` | Registrar un hallazgo y saber a quién acudir |
+| POST | `/api/comparar` | Reporte conjunto de 2 a 6 lugares |
+| POST | `/api/mensaje` | Mensaje anónimo a los vecinos (no en el sitio público) |
+| GET | `/api/comunas` | Las comunas comparadas, con su índice |
+| GET | `/api/clima` | Pronóstico de 7 días por comuna |
+| GET | `/api/metricas` | Inventario de lo precargado |
+| GET | `/api/indice/metodo` | Cómo se calcula el índice |
+| GET | `/api/salud-datos` | Salud de los datos de cada comuna |
+| GET | `/api/salud-datos/limites` | Polígonos de las comunas |
+| GET | `/api/salud-datos/historial` | Historial de la salud de los datos |
+| GET | `/api/salud` | Estado de la API: qué está activo y los catálogos |
+| GET | `/api/mapa/config` | Qué proveedor usa el globo |
+| GET | `/api/cielo/{lugar}/{archivo}` | Miniaturas satelitales |
+| GET | `/api/voz/sesion` | Abre la conversación por voz con AnIA 🔑 |
+| POST | `/api/voz/leer` | Lee el reporte en voz alta 🔑 |
+| POST | `/api/mejoras` | Sugerir una mejora al equipo (GET las lista, solo para el equipo **) |
+| GET | `/api/consultas` | Buscar en la bitácora de consultas ** |
+| GET | `/api/consultas/resumen` | Qué pregunta la gente y qué no sabemos responder ** |
+| GET | `/api/consultas/exportar` | Exportar la bitácora (JSON Lines o CSV) ** |
+| GET | `/api/consultas/{id}` | Una consulta, con su traza completa ** |
+| POST | `/api/consultas/{id}/valoracion` | «¿Te sirvió esta respuesta?» |
+| GET | `/api/solicitudes` | Cada request a la API ** |
+
+\** Solo desde el servidor o con la llave del equipo. Ver [docs/CONSULTAS.md](docs/CONSULTAS.md).
+
+### Servidor MCP `lo-que-viene`
+
+Para conectar la app a Claude u otro agente de IA. Va montado en la misma API, en tres direcciones:
+
+| Ruta | Herramientas |
+|---|---|
+| `/mcp` | Todas: 31 |
+| `/mcp/ley` | Solo la ley chilena: 8 |
+| `/mcp/lugares` | Solo los lugares de Chile: 19 |
+
+```bash
+claude mcp add --transport http lo-que-viene http://localhost:8765/mcp
+```
+
+| Grupo | Herramientas |
+|---|---|
+| Ley chilena, con citas verificadas sin IA | `chile_law_search`, `chile_law_read`, `chile_law_search_articles`, `verify_citation`, `chile_law_history`, `chile_law_current_version`, `chile_law_in_practice`, `ask_chile_law` |
+| Una comuna | `comuna` (empezar aquí), `consultar`, `indicadores`, `comparar_comunas`, `comparar_con`, `inventario` |
+| Un lugar o un punto | `cerca`, `buscar_proyectos`, `tu_cuadra`, `simular_edificio`, `interpretar_cuadra`, `afectacion`, `reportes_vecinos` |
+| Un proyecto | `proyecto`, `fiscalizacion`, `imagen_satelital` |
+| Actuar | `reclamar`, `plan_de_accion` |
+| Lo guardado de la web | `buscar_paginas`, `cambios_paginas`, `leer_pagina` |
+| Investigación completa | `investigar_zona`, `encargo` (el agente investigador 🔑) |
+
+También ofrece el recurso `comuna://{comuna}/{recurso}`. Para usarlo por separado: `python -m hif.servidor_mcp` (local) o `python -m hif.servidor_mcp --http --port 8000`. Publicarlo: [docs/PUBLICAR_MCP.md](docs/PUBLICAR_MCP.md).
+
+### Agente investigador
+
+`encargo` (en `/v1` y en el MCP) le pasa una tarea a un modelo de IA: elige las herramientas, sigue pistas y responde **solo lo que el código verificó** contra lo que leyó. Lo que no calza se elimina y se dice. Usa Claude, Cerebras, Mistral o cualquier servicio con el formato de OpenAI, con tope de pasos y de gasto. **Todavía no se ha probado con un modelo real.**
+
+### Para equipos técnicos
+
+- [docs/PARA-DESARROLLADORES.md](docs/PARA-DESARROLLADORES.md): llaves, almacén, bitácora, marca y estructura del código
+- [docs/MODULOS.md](docs/MODULOS.md): requisitos, la lógica de punta a punta y qué hace cada módulo
+- [docs/FLUJOS.md](docs/FLUJOS.md): la investigación por etapas, AnIA, «Toma acción» y el globo
+- [docs/CUADRA.md](docs/CUADRA.md): «Tu cuadra», cómo se calcula cada cosa y qué tan confiable es
+- [docs/INDICE.md](docs/INDICE.md): el índice comparativo de comunas
+- [docs/API-Y-AGENTE.md](docs/API-Y-AGENTE.md): la API `/v1`, el MCP, el almacén, las noticias y el agente investigador
+- [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md): publicarla en internet sin gasto, y la imagen de Docker
+- [docs/marca/](docs/marca/): logo, símbolo e imagen para compartir
 
 ## Privacidad
 
@@ -155,15 +346,3 @@ Un enlace puede abrir la app con la pregunta ya hecha, útil para un código QR:
 Hecho en [Hack Infra Futuro 2026](https://hackinfrafuturo.cl), track **Sociedad, Ciudades y Territorio**: *«La información con que se planifican las ciudades está dispersa y es ilegible. Construye software que la ordene y la haga entendible.»*
 
 [Marbeck-one](https://github.com/Marbeck-one) (Rodrigo) · [DiegoPyLL](https://github.com/DiegoPyLL) (Diego) · [JorgeSaurio](https://github.com/JorgeSaurio) (Jorge) · [Vafcen](https://github.com/Vafcen) (Vincent)
-
-## Para equipos técnicos
-
-Para desarrolladores y otros agentes de IA: la API por comuna, un servidor MCP con 31 herramientas, un agente investigador y la bitácora de consultas. Todo eso está en **[docs/PARA-DESARROLLADORES.md](docs/PARA-DESARROLLADORES.md)**.
-
-- [docs/MODULOS.md](docs/MODULOS.md): requisitos, la lógica de punta a punta y qué hace cada módulo
-- [docs/FLUJOS.md](docs/FLUJOS.md): la investigación por etapas, AnIA, «Toma acción» y el globo
-- [docs/CUADRA.md](docs/CUADRA.md): «Tu cuadra», cómo se calcula cada cosa y qué tan confiable es
-- [docs/INDICE.md](docs/INDICE.md): el índice comparativo de comunas
-- [docs/API-Y-AGENTE.md](docs/API-Y-AGENTE.md): la API `/v1`, el MCP, el almacén, las noticias y el agente investigador
-- [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md): publicarla en internet sin gasto
-- [docs/marca/](docs/marca/): logo, símbolo e imagen para compartir
