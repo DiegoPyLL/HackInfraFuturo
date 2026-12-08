@@ -515,6 +515,40 @@ def consultar(comuna: str, recurso: str, filtros: dict[str, str] | None = None, 
 
 
 @servidor.tool()
+def cerca(lat: float, lon: float, recurso: str = "", radio: float = 1000, bbox: list[float] | None = None,
+          filtros: dict[str, str] | None = None, q: str = "", limite: int = 50, desde: int = 0) -> dict[str, Any]:
+    """What is around a point or inside a map rectangle, across commune borders. / Lo que hay en un lugar.
+
+    Without `recurso`: which commune the point falls in (official boundaries) and what can be asked there. With
+    `recurso` (a point resource: salud, hospitales, cesfam, urgencias, clinicas, comisarias, proyectos,
+    unidades-fiscalizables, derechos-agua, calidad-agua, aire, areas-verdes, relaves, reportes): the rows within
+    `radio` meters (max 20000), or inside `bbox` = [west, south, east, north], nearest first, each with its commune
+    and distance. Titulares that are not a company or public body come as «titular persona natural».
+    """
+    from hif.zona import lugar, recursos
+    if not recurso:
+        try:
+            return lugar.donde(lat, lon)
+        except lugar.FueraDeChile:
+            return {"error": {"code": "outside_chile", "message": f"{lat}, {lon} is not inside any commune.",
+                              "mensaje": f"El punto {lat}, {lon} no cae en ninguna comuna."}}
+    caja = tuple(float(x) for x in bbox) if bbox else None
+    if caja is not None and len(caja) != 4:
+        return {"error": {"code": "bad_bbox", "message": "bbox is [west, south, east, north].",
+                          "mensaje": "bbox va como [oeste, sur, este, norte]."}}
+    try:
+        r = _recursos_o_error(lugar.consultar, recurso, lat=lat, lon=lon, radio_m=radio, bbox=caja,
+                              filtros=filtros or {}, q=q, limite=min(max(limite, 1), 200), desde=desde)
+    except lugar.RecursoNoPuntual:
+        return {"error": {"code": "not_a_point_resource", "message": f"«{recurso}» is per commune: use `consultar`.",
+                          "mensaje": f"«{recurso}» es de toda la comuna: usa `consultar`.",
+                          "recursos": list(recursos.PUNTUALES)}}
+    except lugar.ZonaMuyGrande as exc:
+        return {"error": {"code": "bad_zone", "message": str(exc), "mensaje": str(exc)}}
+    return r
+
+
+@servidor.tool()
 def proyecto(id: str) -> dict[str, Any]:
     """A SEIA project ("seia:308") or SMA unit ("sma:17971"): status, titular, investment, commune. / Un proyecto.
 

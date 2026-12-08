@@ -435,6 +435,12 @@ CATALOGO: dict[str, Recurso] = {r.id: r for r in [
 ]}
 
 
+# Los que son puntos en el mapa (cada fila trae lat/lon): se pueden pedir por lugar (hif/zona/lugar.py, /v1/lugar).
+# El resto es de toda la comuna (censo, índice, delitos…) y se pide por comuna.
+PUNTUALES = ("salud", "hospitales", "cesfam", "urgencias", "clinicas", "comisarias", "proyectos",
+             "unidades-fiscalizables", "derechos-agua", "calidad-agua", "aire", "areas-verdes", "relaves", "reportes")
+
+
 def _sugerir(nombre: str) -> list[str]:
     return difflib.get_close_matches(nombre, list(CATALOGO), n=3, cutoff=0.5)
 

@@ -84,6 +84,7 @@ GET  /v1/comunas                          las 346, con su cobertura
 GET  /v1/recursos                         el catálogo: recursos, filtros, acciones y qué significa cada certeza
 GET  /v1/comunas/ñuñoa                    ficha: población, índice, recursos y acciones (un agente parte aquí)
 GET  /v1/comunas/ñuñoa/hospitales         un recurso
+GET  /v1/lugar/hospitales?lat&lon&radio   el mismo recurso alrededor de un punto, aunque cruce comunas
 POST /v1/comunas/ñuñoa/preguntar          una acción
 GET  /v1/proyectos/seia:308               un proyecto, y /fiscalizacion o /satelite
 ```
@@ -122,6 +123,27 @@ Cualquier sitio web puede leer `/v1` con GET (CORS abierto); las acciones POST y
   "certeza": "oficial", "no_sabemos": [], "avisos": [], "filtros_posibles": ["prestador"], "siguiente": null
 }
 ```
+
+### Por lugar: un punto o un rectángulo, sin saber la comuna
+
+Lo que otro proyecto tiene casi siempre es una coordenada o lo que se ve en su mapa, no el nombre de una comuna:
+
+```
+GET /v1/lugar?lat=-33.4569&lon=-70.5979                        en qué comuna cae el punto y qué se puede pedir ahí
+GET /v1/lugar/hospitales?lat=-33.4569&lon=-70.5979&radio=3000  los hospitales a 3 km, crucen o no el límite comunal
+GET /v1/lugar/proyectos?bbox=-70.65,-33.47,-70.58,-33.42       lo que cae en el rectángulo (oeste,sur,este,norte)
+```
+
+La comuna sale de los límites oficiales precargados (`data/comunas/limites/`, sin red). La consulta junta lo de todas
+las comunas que toca la zona, quita lo repetido (las precargas traen también lo de las vecinas) y ordena por distancia
+al centro. Cada fila dice en qué `comuna` cae y su `distancia_m`, y `resumen.por_comuna` cuenta cuántas hay en cada
+una. Misma envoltura, filtros, paginación (`siguiente`) y formatos (`json`, `geojson`, `csv`) que por comuna.
+
+Solo sirve para los recursos que son puntos en el mapa (`recursos.PUNTUALES`: salud, comisarías, proyectos, unidades
+de la SMA, agua, aire, plazas, relaves y reportes). Los que son de toda la comuna (censo, índice, delitos…) responden
+400 y dicen dónde pedirlos. La zona tiene tope (radio de 20 km, rectángulo de 30 km de media diagonal, 40 comunas)
+para que una consulta no lea medio país: lo más pesado, 20 km en el centro de Santiago, tarda 1 a 2 segundos y ocupa
+unos 36 MB. En el MCP es la herramienta `cerca(lat, lon, recurso, radio | bbox)`; sin `recurso`, dice la comuna.
 
 Un nombre mal escrito devuelve 404 con sugerencias («ñuñuoa» ▸ «Ñuñoa», «hospital» ▸ «hospitales»). Para sumar un
 recurso basta una entrada en `CATALOGO` de [hif/zona/recursos.py](../hif/zona/recursos.py): aparece solo en la API, en

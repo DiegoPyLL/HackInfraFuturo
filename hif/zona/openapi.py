@@ -33,6 +33,10 @@ TAGS = [
     {"name": "Por comuna (v1)", "description": "La forma recomendada: `/v1/comunas/{comuna}/{recurso}` para leer y "
                                                "`POST /v1/comunas/{comuna}/{accion}` para actuar. Misma envoltura en "
                                                "cada respuesta: datos, fuentes, certeza, cobertura y lo que no sabemos."},
+    {"name": "Por lugar (v1)", "description": "Para mapas y otros proyectos: un punto o un rectángulo en vez de una "
+                                              "comuna. `/v1/lugar?lat&lon` dice en qué comuna cae el punto; "
+                                              "`/v1/lugar/{recurso}` junta lo de todas las comunas que toca la zona, "
+                                              "en JSON, GeoJSON o CSV."},
     {"name": "Proyectos (v1)", "description": "Un proyecto del SEIA o una unidad de la SMA, su fiscalización y su "
                                               "imagen satelital."},
     {"name": "Almacén (v1)", "description": "Las páginas que leímos de la web, guardadas con sus versiones: buscar "

@@ -45,7 +45,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from hif.privacidad import ocultar_datos
-from hif.zona import hallazgos, publico, recursos
+from hif.zona import hallazgos, lugar, publico, recursos
 
 log = logging.getLogger("hif.zona.api_v1")
 
@@ -254,6 +254,56 @@ class Catalogo(BaseModel):
     recursos: list[RecursoCatalogo]
     acciones: list[AccionRef]
     certezas: dict[str, str]
+
+
+class PuntoRef(BaseModel):
+    lat: float
+    lon: float
+
+
+class RecursoCerca(BaseModel):
+    id: str
+    titulo: str
+    url: str
+    disponible: bool
+
+
+class Donde(BaseModel):
+    punto: PuntoRef
+    comuna: ComunaRef
+    cobertura: Literal["completa", "parcial"]
+    ficha: str | None = Field(None, description="La ficha de la comuna en `/v1/comunas`.")
+    cerca: list[RecursoCerca] = Field(description="Lo que se puede pedir alrededor del punto, a 1 km.")
+    fuentes: list[FuenteDato]
+    avisos: list[str]
+
+
+class ComunaTocada(BaseModel):
+    slug: str
+    nombre: str
+    cut: str | None = None
+    precargada: bool
+
+
+class RespuestaLugar(BaseModel):
+    zona: dict[str, Any] = Field(description="`circulo` (centro y radio_m) o `rectangulo` (bbox).")
+    recurso: str
+    titulo: str
+    descripcion: str
+    comunas: list[ComunaTocada] = Field(description="Las comunas que toca la zona y que se leyeron.")
+    total: int
+    desde: int
+    mostrados: int
+    datos: list[dict[str, Any]] = Field(description="Más cerca primero. Cada fila trae `comuna`, `distancia_m` (al "
+                                                    "centro) y su `certeza`.")
+    resumen: dict[str, Any]
+    fuentes: list[FuenteDato]
+    certeza: str | None = None
+    consultado: str | None = None
+    no_sabemos: list[NoSabemos]
+    avisos: list[str]
+    filtros_posibles: list[str] = []
+    siguiente: str | None = Field(None, description="URL de la próxima página.")
 
 
 class ProyectoOut(BaseModel):
@@ -585,6 +635,92 @@ async def recurso(comuna: ComunaPath, recurso: RecursoPath,
         nombre = f"{r['comuna']['slug']}-{r['recurso']}.csv"
         return Response(_csv(r), media_type="text/csv; charset=utf-8",
                         headers={"Content-Disposition": f'attachment; filename="{nombre}"'})
+    return r
+
+
+# ---------- por lugar ----------
+
+TAG_LUGAR = "Por lugar (v1)"
+LatChile = Annotated[float, Query(ge=-56, le=-17, description="Latitud (Chile continental e insular).",
+                                  examples=[-33.4569])]
+LonChile = Annotated[float, Query(ge=-110, le=-66, description="Longitud.", examples=[-70.5979])]
+PuntualPath = Annotated[str, Path(min_length=1, max_length=40, pattern=r"^[a-z-]+$",
+                                  description="Un recurso que son puntos en el mapa: " +
+                                              ", ".join(f"`{r}`" for r in recursos.PUNTUALES),
+                                  json_schema_extra={"enum": list(recursos.PUNTUALES)}, examples=["hospitales"])]
+ZONA_INVALIDA = {400: {"model": ErrorV1, "description": "Falta la zona, es muy grande o el recurso no es de puntos"}}
+
+
+class _ConsultaLugarBase(Entrada):
+    lat: float | None = Field(None, ge=-56, le=-17, description="Centro del círculo (con `lon` y `radio`).")
+    lon: float | None = Field(None, ge=-110, le=-66)
+    radio: float = Field(1000, ge=1, le=lugar.RADIO_MAXIMO_M, description="Metros alrededor del centro.")
+    bbox: str | None = Field(None, max_length=120, pattern=r"^\s*-?\d+(\.\d+)?(\s*,\s*-?\d+(\.\d+)?){3}\s*$",
+                             description="En vez del círculo: `oeste,sur,este,norte` en grados (lo que se ve en un "
+                                         "mapa). Media diagonal de hasta 30 km.",
+                             examples=["-70.65,-33.47,-70.58,-33.42"])
+    q: TextoLibre | None = Field(None, max_length=100, description="Texto a buscar en nombre, tipo, unidad, titular o "
+                                                                   "dirección.")
+    limite: int = Field(recursos.LIMITE_DEFECTO, ge=1, le=recursos.LIMITE_MAXIMO, description="Filas por página.")
+    desde: int = Field(0, ge=0, le=1_000_000, description="Desde qué fila (ver `siguiente`).")
+    formato: Literal["json", "geojson", "csv"] = Field("json", description="`geojson`: FeatureCollection de puntos; "
+                                                                           "`csv`: planilla con las filas de la página.")
+
+
+FILTROS_PUNTUALES = sorted({f for r in recursos.PUNTUALES for f in recursos.CATALOGO[r].filtros})
+ConsultaLugar = create_model(
+    "ConsultaLugar", __base__=_ConsultaLugarBase,
+    **{f: (str | None, Field(None, min_length=1, max_length=80, pattern=PATRON_FILTRO,
+                             description="Filtro exacto. Solo en los recursos que lo listan en `filtros_posibles`."))
+       for f in FILTROS_PUNTUALES})
+
+
+@router.get("/lugar", tags=[TAG_LUGAR], response_model=Donde, summary="En qué comuna cae un punto",
+            openapi_extra=_extra(mcp="cerca"))
+async def donde(lat: LatChile, lon: LonChile) -> dict[str, Any]:
+    """La comuna que contiene el punto, según los límites oficiales precargados (sin red), y lo que se puede pedir
+    alrededor. Para pasar de una coordenada de tu mapa al resto de la API."""
+    try:
+        return await run_in_threadpool(lugar.donde, lat, lon)
+    except lugar.FueraDeChile:
+        raise NoEncontrado(f"El punto {lat}, {lon} no cae en ninguna comuna (¿está en el mar o al revés lat y lon?).")\
+            from None
+
+
+@router.get("/lugar/{recurso}", tags=[TAG_LUGAR], response_model=RespuestaLugar,
+            summary="Un recurso alrededor de un punto o dentro de un rectángulo", openapi_extra=_extra(mcp="cerca"),
+            responses={**ZONA_INVALIDA,
+                       200: {"content": {"application/geo+json": {"schema": {"type": "object"}},
+                                         "text/csv": {"schema": {"type": "string"}}}}})
+async def recurso_en_lugar(request: Request, recurso: PuntualPath,
+                           consulta: Annotated[ConsultaLugar, Query()]) -> Any:  # type: ignore[valid-type]
+    """Lo precargado sobre un tema en un círculo (`lat`, `lon`, `radio`) o un rectángulo (`bbox`), aunque cruce
+    varias comunas: junta todas las que toca, quita lo repetido y ordena por distancia al centro. Cada fila dice en
+    qué comuna cae. Misma envoltura que `/v1/comunas/{comuna}/{recurso}`."""
+    rec = recursos.CATALOGO.get(recurso)
+    filtros = {f: getattr(consulta, f, None) for f in (rec.filtros if rec else ()) if getattr(consulta, f, None)}
+    bbox = tuple(float(x) for x in consulta.bbox.split(",")) if consulta.bbox else None
+    if bbox is None and (consulta.lat is None or consulta.lon is None):
+        raise NoEncontrado("Falta la zona: lat y lon (con radio), o bbox=oeste,sur,este,norte.", status=400)
+    try:
+        r = await run_in_threadpool(lambda: lugar.consultar(
+            recurso, lat=consulta.lat, lon=consulta.lon, radio_m=consulta.radio, bbox=bbox, filtros=filtros,
+            q=consulta.q or "", limite=consulta.limite, desde=consulta.desde))
+    except recursos.RecursoDesconocido as exc:
+        raise _no_encontrado(exc, "el recurso") from None
+    except lugar.RecursoNoPuntual:
+        raise NoEncontrado(f"«{recurso}» es de toda la comuna, no son puntos: pídelo en /v1/comunas/{{comuna}}/"
+                           f"{recurso}. Por lugar: {', '.join(recursos.PUNTUALES)}.", status=400) from None
+    except lugar.ZonaMuyGrande as exc:
+        raise NoEncontrado(str(exc), status=400) from None
+    hay_mas = r.pop("hay_mas")
+    r["siguiente"] = (f"{request.url.path}?{request.url.include_query_params(desde=r['desde'] + r['mostrados']).query}"
+                      if hay_mas else None)
+    if consulta.formato == "geojson":
+        return JSONResponse(recursos.geojson(r), media_type="application/geo+json")
+    if consulta.formato == "csv":
+        return Response(_csv(r), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="lugar-{r["recurso"]}.csv"'})
     return r
 
 

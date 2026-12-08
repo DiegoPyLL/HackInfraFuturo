@@ -77,6 +77,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [interpretar.py](../hif/zona/interpretar.py) | De los datos de «Tu cuadra» a la acción: señales (reglas), pasos con canal, plazo y borrador, y una explicación en simple (IA con cifras verificadas, o plantilla). |
 | [investigar.py](../hif/zona/investigar.py) | El agente investigador de zonas, en cuatro etapas que se emiten como eventos (para mostrarlas en vivo): |
 | [lentes.py](../hif/zona/lentes.py) | Las tres lentes de «Lo que viene» (#33): ciudad, industria y minería, mar y acuicultura. |
+| [lugar.py](../hif/zona/lugar.py) | Consultas por lugar (`/v1/lugar`): en qué comuna cae un punto (límites oficiales, sin red) y un recurso en un círculo o rectángulo aunque cruce comunas. |
 | [llm.py](../hif/zona/llm.py) | Las dos llamadas a Mistral del agente de zonas: JSON (clasificar, explicar) y búsqueda web (Conversations API). |
 | [metricas.py](../hif/zona/metricas.py) | Métricas de todo lo que «Lo que viene» tiene listo (ruta `/api/metricas`, página `/metricas`). |
 | [mineria.py](../hif/zona/mineria.py) | Minería cerca de un lugar, de Sernageomin: instalaciones mineras, pasivos ambientales mineros y proyectos de exploración (SIGEX). |
