@@ -2,11 +2,11 @@ import "cesium/Build/Cesium/Widgets/widgets.css";
 import {
   BlendOption, BoundingSphere, Cartesian2, Cartesian3, Cartographic, Cesium3DTileset, Color, ColorMaterialProperty,
   ConstantProperty,
-  createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined, DistanceDisplayCondition,
-  Ellipsoid, EllipsoidalOccluder, Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate, LabelStyle,
+  createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined,
+  Ellipsoid, EllipsoidalOccluder, Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate,
   Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection, PolygonHierarchy,
   PolylineDashMaterialProperty, Rectangle, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType,
-  SingleTileImageryProvider, Terrain, Transforms, VerticalOrigin, Viewer,
+  SingleTileImageryProvider, Terrain, Transforms, Viewer,
 } from "cesium";
 import type { DataSource } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -28,7 +28,7 @@ import { capaVista, guardarVista, leerVista, type Vista } from "./vistas";
 import { LIVIANO } from "../hoja";
 import { escribirEnlace, leerEnlace } from "./enlace";
 import { Expediente } from "./Expediente";
-import { ordenarEtiquetas } from "./etiquetas";
+import { CapaEtiquetas, etiqueta } from "./etiquetas";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
 
@@ -107,15 +107,6 @@ async function alturas(viewer: Viewer, modo: Modo, puntos: { lat: number; lon: n
   return puntos.map((_, i) => (r?.[i]?.height ?? 0));
 }
 
-function etiqueta(texto: string, lejos = 14000) {
-  return {
-    text: texto, font: "600 13px Inter, system-ui, sans-serif", fillColor: Color.WHITE, outlineColor: Color.BLACK,
-    outlineWidth: 3, style: LabelStyle.FILL_AND_OUTLINE, verticalOrigin: VerticalOrigin.BOTTOM,
-    pixelOffset: new Cartesian2(0, -12), showBackground: true, backgroundColor: new Color(0.08, 0.09, 0.1, 0.72),
-    distanceDisplayCondition: new DistanceDisplayCondition(0, lejos), disableDepthTestDistance: Number.POSITIVE_INFINITY,
-  };
-}
-
 /** Color de un feature: el suyo propio, el de su estado, el de la capa o gris. */
 function colorDe(p: FeatureMapa["properties"], capa?: string): string {
   if (p.color) return p.color;
@@ -145,6 +136,8 @@ export default function Globo(props: Props) {
   const { config, lugar, proyectos, afectacion, escenario, hora, marca, precargas, onPrecarga, onModo, onFallo, inactivo,
           explorando, lugares, onLugar, encuadre, apagadas = NINGUNA, comunas, ranura, panel, onPanel } = props;
   const div = useRef<HTMLDivElement>(null);
+  const capaEtiquetas = useRef<HTMLDivElement>(null);
+  const etiquetas = useRef<CapaEtiquetas | null>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [modo, setModo] = useState<Modo>(config.proveedor);
   const [seleccion, setSeleccion] = useState<Seleccion | null>(null);
@@ -238,7 +231,9 @@ export default function Globo(props: Props) {
       const clic = new ScreenSpaceEventHandler(v.scene.canvas);
       clic.setInputAction((e: ScreenSpaceEventHandler.PositionedEvent) => {
         if (capturando.current) return; // «Tu cuadra» está eligiendo un punto
-        const p = v!.scene.pick(e.position);
+        // un nombre escrito encima del mapa cuenta como tocar su punto
+        const encima = etiquetas.current?.entidadEn(e.position.x, e.position.y);
+        const p = encima ? { id: encima } : v!.scene.pick(e.position);
         const info = defined(p) && p.id instanceof Entity ? p.id.properties?.getValue(JulianDate.now())?.info : null;
         if (info?.tipo === "precarga") alElegir.current(info.slug);
         else if (info?.tipo === "investigacion") alLugar.current?.(info.id);
@@ -349,7 +344,9 @@ export default function Globo(props: Props) {
         point: { pixelSize: 14, color: Color.fromCssColorString("#f47230"), outlineColor: Color.WHITE, outlineWidth: 3,
                  heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
                  disableDepthTestDistance: Number.POSITIVE_INFINITY },
-        label: { ...etiqueta(`${p.comuna} ›`, 9e7), pixelOffset: new Cartesian2(0, -16) },
+        // el nombre va pegado al suelo, como su punto: a nivel del mar quedaba más abajo y tapaba el punto
+        label: { ...etiqueta(`${p.comuna} ›`, 9e7), pixelOffset: new Cartesian2(0, -13),
+                 heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND },
         properties: { info: { tipo: "precarga", slug: p.slug } },
       }) });
     }
@@ -382,7 +379,8 @@ export default function Globo(props: Props) {
         point: { pixelSize: 13, color: Color.fromCssColorString(x.listo ? "#116492" : "#8a8f98"), outlineColor: Color.WHITE,
                  outlineWidth: 3, heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
                  disableDepthTestDistance: Number.POSITIVE_INFINITY },
-        label: { ...etiqueta(`${x.nombre}${x.listo ? " ✓" : " …"} ›`, 9e7), pixelOffset: new Cartesian2(0, -16) },
+        label: { ...etiqueta(`${x.nombre}${x.listo ? " ✓" : " …"} ›`, 9e7), pixelOffset: new Cartesian2(0, -13),
+                 heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND },
         properties: { info: { tipo: "investigacion", id: x.id } },
       });
     }
@@ -420,7 +418,7 @@ export default function Globo(props: Props) {
       position: Cartesian3.fromDegrees(lugar.lon, lugar.lat),
       point: { pixelSize: 12, color: Color.WHITE, outlineColor: Color.BLACK, outlineWidth: 3, heightReference: suelo,
                disableDepthTestDistance: Number.POSITIVE_INFINITY },
-      label: { ...etiqueta(lugar.nombre, 9e6), pixelOffset: new Cartesian2(0, -14) },
+      label: { ...etiqueta(lugar.nombre, 9e6), pixelOffset: new Cartesian2(0, -14), heightReference: suelo },
     });
     viewer.dataSources.add(ds);
     const propias: DataSource[] = [];
@@ -815,20 +813,14 @@ export default function Globo(props: Props) {
   const comunaPorCut = useMemo(() => new Map((featuresComunas ?? []).map((f) => [f.properties.cut, f.properties])),
                                [featuresComunas]);
 
-  // ---------- etiquetas que no se pisan: si dos chocan en pantalla, se ve la de más prioridad ----------
+  // ---------- las etiquetas: Cesium dice dónde va cada una y la página escribe el texto (globo/etiquetas.ts) ----------
   useEffect(() => {
-    if (!viewer) return;
-    let antes = 0;
-    let pendiente = 0;
-    const ordenar = () => { if (!viewer.isDestroyed() && ordenarEtiquetas(viewer)) viewer.scene.requestRender(); };
-    if (import.meta.env.DEV) (window as unknown as { __ordenarEtiquetas: () => boolean }).__ordenarEtiquetas = () => ordenarEtiquetas(viewer);
-    const quitar = viewer.scene.postRender.addEventListener(() => {
-      const ahora = performance.now();
-      if (ahora - antes >= 150) { antes = ahora; ordenar(); return; }
-      // la cámara se detuvo dentro de la ventana: un último ajuste para que no queden pisadas al final
-      if (!pendiente) pendiente = window.setTimeout(() => { pendiente = 0; antes = performance.now(); ordenar(); }, 160);
-    });
-    return () => { quitar(); window.clearTimeout(pendiente); };
+    if (!viewer || !capaEtiquetas.current) return;
+    const capa = new CapaEtiquetas(viewer, capaEtiquetas.current);
+    etiquetas.current = capa;
+    const quitar = viewer.scene.postRender.addEventListener(() => capa.pintar());
+    viewer.scene.requestRender();
+    return () => { quitar(); capa.destruir(); etiquetas.current = null; };
   }, [viewer]);
 
   // ---------- marcar desde el panel ----------
@@ -844,6 +836,7 @@ export default function Globo(props: Props) {
   return (
     <>
       <div ref={div} className="globo-lienzo" />
+      <div ref={capaEtiquetas} className="globo-etiquetas" aria-hidden />
       {viewer && (!inactivo || explorando) && (
         <Navegacion viewer={viewer} onMover={() => { movio.current = true; }} pendiente={pendiente}
                     vista={modo === "ion" ? vista : undefined} onVista={(v) => { setVista(v); guardarVista(v); }}

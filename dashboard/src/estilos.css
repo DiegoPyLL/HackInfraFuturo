@@ -119,6 +119,15 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .globo { position: absolute; inset: 0; background: #0b0d12; }
 .globo-lienzo { position: absolute; inset: 0; }
 .globo-lienzo .cesium-viewer-bottom { left: 12px; bottom: 6px; }
+/* Los nombres sobre el mapa (globo/etiquetas.ts): texto de la página, nítido en cualquier pantalla. No reciben el
+   puntero, para que arrastrar o hacer zoom encima de uno mueva el globo; el clic lo resuelve el globo. */
+.globo-etiquetas { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.globo-etiqueta {
+  position: absolute; left: 0; top: 0; padding: 2px 7px 3px; border-radius: 5px; white-space: pre;
+  background: rgba(16, 18, 22, 0.8); color: #fff; font-size: 13px; font-weight: 600; line-height: 16px;
+  letter-spacing: 0.01em; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); will-change: transform;
+}
+.globo-etiqueta[hidden] { display: none; }
 .globo-cargando { position: absolute; inset: 0; display: grid; place-items: center; color: #a0a4ab; }
 .globo-respaldo { position: absolute; inset: 0; padding: 72px 24px 24px; overflow: auto; background: var(--fondo); }
 .globo-respaldo .mapa-lienzo { height: 70vh; }

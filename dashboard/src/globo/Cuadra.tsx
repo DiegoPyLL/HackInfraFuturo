@@ -1,6 +1,6 @@
 import {
-  BoundingSphere, Cartesian2, Cartesian3, Cartographic, Color, CustomDataSource, DistanceDisplayCondition, HeadingPitchRange,
-  HeightReference, LabelStyle, Math as CMath, PolygonHierarchy, PolylineDashMaterialProperty, sampleTerrainMostDetailed,
+  BoundingSphere, Cartesian2, Cartesian3, Cartographic, Color, CustomDataSource, HeadingPitchRange,
+  HeightReference, Math as CMath, PolygonHierarchy, PolylineDashMaterialProperty, sampleTerrainMostDetailed,
   ScreenSpaceEventHandler, ScreenSpaceEventType, VerticalOrigin, type Viewer,
 } from "cesium";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -16,6 +16,8 @@ import type {
 import { duracion } from "./camara";
 import { STATUS } from "./colores";
 import { escribirEnlace, type PuntoEnlace } from "./enlace";
+import { etiqueta } from "./etiquetas";
+
 import { AsaHoja } from "../componentes/AsaHoja";
 
 type Modo = MapaConfig["proveedor"];
@@ -78,15 +80,6 @@ interface Props {
   sinVuelo?: boolean;
   /** «Ver su cuadra» desde la ficha de un proyecto: `n` cambia en cada pedido. */
   pedido?: PedidoCuadra;
-}
-
-function etiqueta(texto: string, lejos = 12000) {
-  return {
-    text: texto, font: "600 13px Inter, system-ui, sans-serif", fillColor: Color.WHITE, outlineColor: Color.BLACK,
-    outlineWidth: 3, style: LabelStyle.FILL_AND_OUTLINE, verticalOrigin: VerticalOrigin.BOTTOM,
-    pixelOffset: new Cartesian2(0, -12), showBackground: true, backgroundColor: new Color(0.08, 0.09, 0.1, 0.72),
-    distanceDisplayCondition: new DistanceDisplayCondition(0, lejos), disableDepthTestDistance: Number.POSITIVE_INFINITY,
-  };
 }
 
 /** El punto del suelo bajo el cursor (terreno, edificios 3D o el elipsoide). */
