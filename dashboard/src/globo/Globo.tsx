@@ -3,7 +3,7 @@ import {
   BlendOption, BoundingSphere, Cartesian2, Cartesian3, Cartographic, Cesium3DTileset, Color, ColorMaterialProperty,
   ConstantProperty,
   createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined, DistanceDisplayCondition,
-  Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate, LabelStyle,
+  Ellipsoid, EllipsoidalOccluder, Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate, LabelStyle,
   Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection, PolygonHierarchy,
   PolylineDashMaterialProperty, Rectangle, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType,
   SingleTileImageryProvider, Terrain, Transforms, VerticalOrigin, Viewer,
@@ -18,6 +18,7 @@ import type {
   Afectacion, CapaComunas, EscenarioId, EstacionAire, FeatureMapa, FuenteAire, Lugar, MapaConfig, Marca, PropsComuna,
   Proyectos,
 } from "../tipos";
+import { ambientar, TERRENO, vestirEdificios } from "./ambiente";
 import { configurarControles, duracion, volarAEsfera } from "./camara";
 import { colorNorma, principal } from "./colores";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
@@ -196,7 +197,7 @@ export default function Globo(props: Props) {
           globe: m === "google3d" ? false : undefined,
           baseLayer: m === "google3d" ? false : m === "ion" ? ImageryLayer.fromWorldImagery({})
             : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 })),
-          terrain: m === "ion" ? Terrain.fromWorldTerrain() : undefined,
+          terrain: m === "ion" ? Terrain.fromWorldTerrain(TERRENO) : undefined,
         });
       } catch (err) {
         onFallo((err as Error).message || "WebGL no disponible");
@@ -205,8 +206,10 @@ export default function Globo(props: Props) {
       if (google) v.scene.primitives.add(google);
       if (m === "ion") {
         v.scene.globe.depthTestAgainstTerrain = true;
+        ambientar(v);
         createOsmBuildingsAsync().then((t) => {
           if (v!.isDestroyed()) return;
+          vestirEdificios(t);
           edificiosCesium.current = v!.scene.primitives.add(t);
         }).catch(() => {});
       }
@@ -307,19 +310,35 @@ export default function Globo(props: Props) {
   useEffect(() => {
     if (!viewer || !inactivo) return;
     const ds = new CustomDataSource("inicio");
+    const pines: { ent: Entity; pos: Cartesian3 }[] = [];
     for (const p of precargas) {
       if (!p.centroide) continue;
-      ds.entities.add({
-        position: Cartesian3.fromDegrees(p.centroide[1], p.centroide[0]),
+      const pos = Cartesian3.fromDegrees(p.centroide[1], p.centroide[0]);
+      pines.push({ pos, ent: ds.entities.add({
+        position: pos,
         point: { pixelSize: 14, color: Color.fromCssColorString("#f47230"), outlineColor: Color.WHITE, outlineWidth: 3,
                  heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND,
                  disableDepthTestDistance: Number.POSITIVE_INFINITY },
         label: { ...etiqueta(`${p.comuna} ›`, 9e7), pixelOffset: new Cartesian2(0, -16) },
         properties: { info: { tipo: "precarga", slug: p.slug } },
-      });
+      }) });
     }
     viewer.dataSources.add(ds);
-    return () => { if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true); };
+    // Los pines se dibujan por encima de todo, para que un cerro no los tape. Pero así también se veían los del otro
+    // lado del horizonte: mirando Viña del Mar hacia el sur aparecían «Cabo de Hornos» y «Torres del Paine» flotando
+    // sobre los cerros. Los que quedan detrás de la curva de la Tierra se esconden.
+    const horizonte = new EllipsoidalOccluder(Ellipsoid.WGS84, viewer.camera.positionWC);
+    const quitar = viewer.scene.preRender.addEventListener(() => {
+      horizonte.cameraPosition = viewer.camera.positionWC;
+      for (const { ent, pos } of pines) {
+        const ver = horizonte.isPointVisible(pos);
+        if (ent.show !== ver) ent.show = ver;
+      }
+    });
+    return () => {
+      quitar();
+      if (!viewer.isDestroyed()) viewer.dataSources.remove(ds, true);
+    };
   }, [viewer, inactivo, precargas, modo]);
 
   // ---------- los otros lugares que se investigan a la vez: un pin cada uno ----------
