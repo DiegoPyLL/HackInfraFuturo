@@ -394,7 +394,7 @@ PATHS: dict[str, dict[str, Any]] = {
         "Comunas y métricas", "Comunas comparadas",
         "El índice comparativo de las 346 comunas (Censo 2024, CEAD, RETC, SINIM, MINSAL, MINEDUC), validado contra "
         "el ICVU 2025, sobre los límites oficiales: puntaje 0–100, ranking y percentil por dimensión. Devuelve "
-        "GeoJSON para pintar el mapa.",
+        "GeoJSON para pintar el mapa y `contornos`, el borde exterior de la región (vacío en todo Chile).",
         _json(_obj({"disponible": {"type": "boolean"}, "region": _s(), "region_nombre": _s(),
                     "regiones": _lista(_obj({"cut_reg": _s(), "region": _s()})),
                     "indicadores": _lista(_obj({"id": _s(), "tipo": _s(), "nombre": _s(), "unidad": _s(),

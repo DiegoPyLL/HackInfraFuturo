@@ -253,6 +253,8 @@ export interface ComunasMapa {
   disponible: boolean; motivo?: string; region: string; region_nombre: string;
   regiones: { cut_reg: string; region: string }[]; indicadores: IndicadorComunas[]; generado: string; nota: string;
   limites: { fuente?: string; url?: string }; geojson: { type: "FeatureCollection"; features: FeatureComuna[] };
+  /** El borde exterior de la región, como anillos [[lon, lat], …] (data/comunas/contornos.json). Vacío en todo Chile. */
+  contornos?: number[][][];
 }
 
 /** Cómo pintar una comuna: color de su clase (null = sin dato), si queda dentro del filtro y su lugar en el ámbito. */
@@ -265,6 +267,8 @@ export interface EstiloComuna {
 export interface CapaComunas {
   features: FeatureComuna[]; estilo: Record<string, EstiloComuna>; indicador: IndicadorComunas; propia: string;
   ambito: string; palabras: { mejor: string; peor: string }; dimensiones: { clave: string; nombre: string }[];
+  /** La línea gruesa que encierra la región que se compara. */
+  contornos?: number[][][];
   /** Si viene, la capa es el clima (botón «Clima»): la ficha muestra el pronóstico de la comuna y no percentiles. */
   clima?: { mapa: ClimaMapa; dia: number; variable: VariableClima };
 }

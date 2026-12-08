@@ -79,3 +79,20 @@ def test_una_base_que_falta_es_sin_dato_y_no_cero(monkeypatch):
         assert all(x["colegios"] is None for x in v.values())
     finally:
         indice.valores.cache_clear()
+
+
+def test_contorno_de_la_region_solo_cuando_se_compara_una():
+    """El globo dibuja una línea gruesa alrededor de la región que se compara (data/comunas/contornos.json). En todo
+    Chile no va: son dieciséis contornos y cientos de islas."""
+    una = comunas.mapa(region="13")
+    assert una["disponible"] and len(una["contornos"]) >= 1
+    for anillo in una["contornos"]:
+        assert len(anillo) >= 4 and anillo[0] == anillo[-1], "cada anillo cierra donde empezó"
+        assert all(-76 < lon < -66 and -56 < lat < -17 for lon, lat in anillo)
+    # la región de una comuna es la misma que pedirla por código
+    assert comunas.mapa(comuna="Santiago")["contornos"] == una["contornos"]
+    assert comunas.mapa(region="todas")["contornos"] == []
+
+
+def test_hay_contorno_para_las_16_regiones():
+    assert {r["cut_reg"] for r in comunas.regiones()} == set(comunas._contornos())

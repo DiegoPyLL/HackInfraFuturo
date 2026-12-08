@@ -84,7 +84,7 @@ export function ControlComunas({ comuna, pedido, oscuro, abierto, onAbrir, onCap
   const capa = useMemo<CapaComunas | null>(() => (
     activa && mapa?.disponible && indicador && resultado
       ? { features: mapa.geojson.features, estilo: resultado.estilo, indicador, propia,
-          ambito: mapa.region_nombre, palabras: palabras(indicador),
+          ambito: mapa.region_nombre, palabras: palabras(indicador), contornos: mapa.contornos,
           dimensiones: mapa.indicadores.filter((i) => i.tipo === "dimension").map((i) => ({ clave: i.id.slice(4), nombre: i.nombre })) }
       : null), [activa, mapa, indicador, resultado, propia]);
   useEffect(() => { onCapa(capa); }, [capa, onCapa]);

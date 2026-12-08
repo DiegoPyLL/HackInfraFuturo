@@ -45,6 +45,13 @@ def _limites(cut_reg: str) -> tuple[dict[str, Any], ...]:
 
 
 @lru_cache(maxsize=1)
+def _contornos() -> dict[str, list[list[list[float]]]]:
+    """El contorno exterior de cada región: {cut_reg: [anillo, …]} (scripts/precargar_contornos.py). Vacío si falta."""
+    ruta = CARPETA / "contornos.json"
+    return json.loads(ruta.read_text(encoding="utf-8")).get("regiones", {}) if ruta.is_file() else {}
+
+
+@lru_cache(maxsize=1)
 def _rangos() -> dict[str, dict[str, float]]:
     """Percentil nacional (0 a 100, más es mejor) del puntaje total y de cada dimensión. El puntaje es un promedio de
     percentiles y se amontona cerca de 50: para pintarlo se usa su posición entre las 346 comunas."""
@@ -108,7 +115,8 @@ def indicadores() -> list[dict[str, Any]]:
 
 def mapa(region: str = "", comuna: str = "") -> dict[str, Any]:
     """FeatureCollection de las comunas de una región (`region`="02"), de la región de `comuna`, o de todo Chile
-    (`region`="todas"). Cada feature trae valores, percentiles, dimensiones, puntaje y lugar en el país."""
+    (`region`="todas"). Cada feature trae valores, percentiles, dimensiones, puntaje y lugar en el país. `contornos`
+    trae el borde exterior de la región, como anillos [[lon, lat], …]; vacío cuando es todo Chile."""
     if not disponible():
         return {"disponible": False, "motivo": "Falta data/comunas/ (scripts/precargar_comunas.py).",
                 "geojson": {"type": "FeatureCollection", "features": []}}
@@ -140,4 +148,7 @@ def mapa(region: str = "", comuna: str = "") -> dict[str, Any]:
             "region_nombre": nombre, "regiones": regiones(), "indicadores": indicadores(),
             "generado": _indice().get("generado", ""), "nota": _indice().get("nota", ""),
             "limites": _indice().get("limites", {}),
+            # la línea de afuera de la región que se está viendo, para que el globo marque dónde termina. En todo Chile
+            # no va: dieciséis contornos gruesos, con los cientos de islas del sur, tapan el mapa en vez de ordenarlo
+            "contornos": _contornos().get(elegidas[0], []) if len(elegidas) == 1 else [],
             "geojson": {"type": "FeatureCollection", "features": features}}

@@ -5,7 +5,7 @@ import {
   createGooglePhotorealistic3DTileset, createOsmBuildingsAsync, CustomDataSource, defined,
   Ellipsoid, EllipsoidalOccluder, Entity, GeoJsonDataSource, HeadingPitchRange, HeightReference, ImageryLayer, Ion, JulianDate,
   Math as CMath, Matrix4, OpenStreetMapImageryProvider, PointPrimitive, PointPrimitiveCollection, PolygonHierarchy,
-  PolylineDashMaterialProperty, Rectangle, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType,
+  PolylineDashMaterialProperty, PolylineOutlineMaterialProperty, Rectangle, sampleTerrainMostDetailed, ScreenSpaceEventHandler, ScreenSpaceEventType,
   SingleTileImageryProvider, Terrain, Transforms, Viewer,
 } from "cesium";
 import type { DataSource } from "cesium";
@@ -784,6 +784,15 @@ export default function Globo(props: Props) {
                  heightReference: modo === "osm" ? HeightReference.NONE : HeightReference.CLAMP_TO_GROUND },
         properties: info,
       }));
+    }
+    // El borde de afuera de la región que se compara: una línea gruesa con los colores de la marca,
+    // encima de los bordes finos de las comunas, para que se vea dónde termina lo que se está comparando.
+    for (const anillo of comunasRef.current?.contornos ?? []) {
+      ds.entities.add({
+        polyline: { positions: Cartesian3.fromDegreesArray(anillo.flatMap(([x, y]) => [x, y])), width: 5, clampToGround: true, zIndex: 2,
+                    material: new PolylineOutlineMaterialProperty({ color: Color.fromCssColorString("#ffd60a"),
+                                                                    outlineColor: Color.fromCssColorString("#141414"), outlineWidth: 2 }) },
+      });
     }
     viewer.dataSources.add(ds);
     comunasGeo.current = geo;
