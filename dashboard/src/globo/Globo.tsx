@@ -23,13 +23,17 @@ import { centroVisible, configurarControles, duracion, volarAEsfera } from "./ca
 import { colorNorma, principal } from "./colores";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
 import { Division } from "./Division";
+import { LIVIANO } from "../hoja";
 import { escribirEnlace, leerEnlace } from "./enlace";
 import { Expediente } from "./Expediente";
 import { ordenarEtiquetas } from "./etiquetas";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
 
-const PARTICULAS = 24000;
+// La pluma se mueve partícula por partícula en cada cuadro: con 24.000, era lo que más tiempo se llevaba al mover el
+// mapa (un tercio de cada cuadro en un notebook). En un celular van 6.000.
+const EQUIPO_LIVIANO = typeof window !== "undefined" && window.matchMedia(LIVIANO).matches;
+const PARTICULAS = EQUIPO_LIVIANO ? 6000 : 24000;
 const ACELERACION = 30; // 1 s en pantalla = 30 s de viento
 const ALTO_NORMA = 500; // m: la columna de la norma en cada estación
 const RADIO_AREA: Record<string, number> = { mineria: 250, puerto: 150, sanitaria: 120 };
@@ -540,11 +544,21 @@ export default function Globo(props: Props) {
     pluma.current = { sim: new Pluma(PARTICULAS), puntos, marcos, fuentes, coleccion };
     const local = new Cartesian3(), mundo = new Cartesian3();
     let antes = performance.now();
+    // En el celular, mientras un dedo mueve el mapa la pluma se queda quieta: ese tiempo es para que el mapa siga al dedo.
+    let dedos = 0;
+    const baja = () => { dedos++; };
+    const sube = () => { dedos = Math.max(0, dedos - 1); };
+    const lienzo = viewer.scene.canvas;
+    if (EQUIPO_LIVIANO) {
+      lienzo.addEventListener("pointerdown", baja);
+      window.addEventListener("pointerup", sube);
+      window.addEventListener("pointercancel", sube);
+    }
     const quitar = viewer.scene.preRender.addEventListener(() => {
       const pl = pluma.current;
       if (!pl) return;
       const ahora = performance.now();
-      if (!pl.coleccion.show) { antes = ahora; return; } // apagada: la simulación queda en pausa
+      if (!pl.coleccion.show || dedos > 0) { antes = ahora; return; } // apagada o moviendo el mapa: la simulación queda en pausa
       const dt = Math.min(0.1, (ahora - antes) / 1000);
       antes = ahora;
       pl.sim.paso(dt * ACELERACION, viento.current);
@@ -564,6 +578,9 @@ export default function Globo(props: Props) {
     viewer.scene.requestRenderMode = false;
     return () => {
       quitar();
+      lienzo.removeEventListener("pointerdown", baja);
+      window.removeEventListener("pointerup", sube);
+      window.removeEventListener("pointercancel", sube);
       pluma.current = null;
       if (!viewer.isDestroyed()) {
         viewer.scene.primitives.remove(coleccion);

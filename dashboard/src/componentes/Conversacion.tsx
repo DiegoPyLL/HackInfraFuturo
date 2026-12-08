@@ -153,6 +153,8 @@ export function Conversacion({ agente, compacta, onDirecto, onLugar }: Props) {
         </button>
       )}
 
+      {agente.sinMicrofono && <p className="aviso aviso-microfono" role="alert">{agente.sinMicrofono}</p>}
+
       <form className="caja" onSubmit={enviar}>
         <label className="sr" htmlFor={compacta ? "mensaje-panel" : "mensaje"}>Tu mensaje</label>
         <textarea id={compacta ? "mensaje-panel" : "mensaje"} className="caja-texto" rows={compacta ? 1 : 2} maxLength={1000}

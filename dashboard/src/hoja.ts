@@ -2,6 +2,8 @@ import { useMemo, useRef, type PointerEvent, type RefObject } from "react";
 
 /** La pantalla es de celular (el mismo corte que usa estilos.css). */
 export const MOVIL = "(max-width: 760px)";
+/** Equipo liviano: un celular o una tableta (pantalla chica o que se usa con el dedo). Ahí el mapa se dibuja más barato. */
+export const LIVIANO = "(max-width: 760px), (pointer: coarse)";
 
 /**
  * En el celular, los resultados van en una hoja que sube desde abajo, con tres altos: cerrada (solo el asa), media

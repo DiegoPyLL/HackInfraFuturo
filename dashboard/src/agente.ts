@@ -71,6 +71,34 @@ interface Opciones {
   saludo?: string;
 }
 
+/**
+ * Pide el micrófono al navegador en el mismo toque del botón. Devuelve "" si lo dio o, si no, qué pasó y qué hacer,
+ * en simple. Antes el permiso se pedía recién al abrir la sesión: si el teléfono lo negaba, la pantalla decía
+ * «Permission denied» (o solo «AnIA no respondió») y el botón quedaba pintado como si estuviera escuchando.
+ */
+async function pedirMicrofono(): Promise<string> {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    return "Este navegador no deja usar el micrófono en esta dirección (hace falta https). Puedes escribirle a AnIA.";
+  }
+  try {
+    const flujo = await navigator.mediaDevices.getUserMedia({ audio: true });
+    flujo.getTracks().forEach((t) => t.stop()); // solo era para el permiso: la sesión abre el suyo
+    return "";
+  } catch (e) {
+    const nombre = (e as DOMException).name;
+    if (nombre === "NotAllowedError" || nombre === "SecurityError") {
+      return "El navegador no tiene permiso para usar el micrófono. Toca el ícono que está a la izquierda de la dirección, "
+        + "entra a Permisos, deja Micrófono en «Permitir» y vuelve a tocar el micrófono. Si no aparece, revisa en los "
+        + "ajustes del teléfono que el navegador tenga permiso de micrófono. Mientras tanto puedes escribirle a AnIA.";
+    }
+    if (nombre === "NotFoundError" || nombre === "OverconstrainedError") return "No encontramos un micrófono en este equipo. Puedes escribirle a AnIA.";
+    if (nombre === "NotReadableError" || nombre === "AbortError") {
+      return "Otra aplicación está usando el micrófono (¿una llamada o una grabación?). Ciérrala y vuelve a tocar el micrófono.";
+    }
+    return `No se pudo abrir el micrófono (${nombre || (e as Error).message}). Puedes escribirle a AnIA.`;
+  }
+}
+
 export function useAgente(opciones: Opciones) {
   const { saludo = SALUDO_POR_DEFECTO } = opciones;
   const [items, setItems] = useState<Item[]>([]);
@@ -82,6 +110,8 @@ export function useAgente(opciones: Opciones) {
   const [callada, setCallada] = useState(false); // la persona tocó «Callar»: el resto de esa respuesta no suena
   const [hayAvisos, setHayAvisos] = useState(0);
   const [error, setError] = useState("");
+  // por qué no se pudo abrir el micrófono, en simple ("" si no hay problema): la conversación sigue por escrito
+  const [sinMicrofono, setSinMicrofono] = useState("");
   const { sonando, cargando } = useVoces();
 
   const ref = useRef({ ...opciones, saludo, hallazgos, items, voz, estado });
@@ -396,13 +426,18 @@ export function useAgente(opciones: Opciones) {
       setMicrofono((m) => !m);
       return;
     }
-    setVoz(true);
-    ref.current.voz = true;
-    setMicrofono(true);
-    detenerNarracion(); // desde ahora las respuestas las dice AnIA
-    saludoEnHilo(); // si empieza hablando, AnIA saluda en voz y el saludo queda escrito en el hilo
-    if (status === "connected") conversacionRef.current.endSession(); // de la sesión de texto a una de voz
-    void abrir(true);
+    setSinMicrofono("");
+    // primero el permiso, en el mismo toque: sin él no se abre la voz y el botón no queda prendido
+    void pedirMicrofono().then((motivo) => {
+      if (motivo) { setSinMicrofono(motivo); return; }
+      setVoz(true);
+      ref.current.voz = true;
+      setMicrofono(true);
+      detenerNarracion(); // desde ahora las respuestas las dice AnIA
+      saludoEnHilo(); // si empieza hablando, AnIA saluda en voz y el saludo queda escrito en el hilo
+      if (conversacionRef.current.status === "connected") conversacionRef.current.endSession(); // de la sesión de texto a una de voz
+      void abrir(true);
+    });
   }, [abrir, saludoEnHilo]);
 
   /** «Terminar»: se corta la conversación (y el micrófono). El hilo queda; si vuelve a escribir, sigue sin saludo. */
@@ -441,7 +476,7 @@ export function useAgente(opciones: Opciones) {
   useEffect(() => () => { if (conversacionRef.current.status === "connected") conversacionRef.current.endSession(); }, []);
 
   return {
-    saludo, items, hallazgos, estado, voz, microfono, silenciado, narrando, error, pensando, hablando, callada,
+    saludo, items, hallazgos, estado, voz, microfono, silenciado, narrando, error, sinMicrofono, pensando, hablando, callada,
     /** ¿Ya hay conversación? (sin ella, lo que termina no se le avisa a AnIA) */
     conversando: items.length > 0,
     /** ¿AnIA dice las respuestas con su voz? (si no, suena la narración del reporte) */

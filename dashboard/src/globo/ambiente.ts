@@ -2,6 +2,7 @@ import {
   Cartesian3, type Cesium3DTileset, Color, CustomShader, JulianDate, LightingModel, Math as CMath, Matrix3,
   ShadowMode, Simon1994PlanetaryPositions, Transforms, UniformType, type Viewer,
 } from "cesium";
+import { LIVIANO } from "../hoja";
 
 /**
  * El aspecto del globo cuando el mapa es de Cesium (modo `ion`: relieve mundial, foto aérea y edificios de
@@ -23,6 +24,8 @@ import {
  *   poco menos y muros en sombra un tono más abajo, nunca oscuros.
  * - **Nitidez.** Se dibuja a la resolución real de la pantalla (hasta 1,5×); sin eso, en un notebook con la pantalla
  *   al 125–150 % los bordes y las etiquetas se veían borrosos. En una pantalla normal (100 %), antialiasing.
+ * - **En el celular, más barato.** Sin sombras proyectadas, a 1,25× de resolución en vez de 1,5× y con el relieve y los
+ *   edificios un poco menos finos: ahí importa más que el mapa se mueva fluido que el detalle.
  * - **Mar.** Con la máscara de agua del relieve, el mar deja de ser una foto oscura y quieta: tiene color y oleaje.
  */
 
@@ -54,10 +57,13 @@ const SOMBRA = { claridad: 0.38, alcance: 3000, alturaMaxima: 12_000 };
 
 /** Más píxeles que esto por punto de pantalla no se notan y a una tarjeta gráfica integrada le cuestan caro. */
 const ESCALA_MAXIMA = 1.5;
+/** En un celular o una tableta, menos todavía. */
+const ESCALA_LIVIANA = 1.25;
 
 export function ambientar(v: Viewer): void {
   const { scene } = v;
   const { globe } = scene;
+  const liviano = window.matchMedia(LIVIANO).matches;
 
   // el sol de verdad: el reloj del globo parte en la hora del computador y se pone al día cada minuto
   const reloj = window.setInterval(() => {
@@ -76,7 +82,8 @@ export function ambientar(v: Viewer): void {
   sombras.softShadows = true;
   sombras.darkness = SOMBRA.claridad;
   sombras.maximumDistance = SOMBRA.alcance;
-  globe.shadows = ShadowMode.RECEIVE_ONLY;
+  globe.shadows = liviano ? ShadowMode.DISABLED : ShadowMode.RECEIVE_ONLY;
+  if (liviano) globe.maximumScreenSpaceError = 3; // el relieve un poco menos fino (2 por defecto): menos teselas
 
   // ...y el piso de claridad sigue a la altura del sol sobre el lugar que mira la cámara
   const sol = new Cartesian3(), arriba = new Cartesian3(), giro = new Matrix3();
@@ -92,7 +99,7 @@ export function ambientar(v: Viewer): void {
     Cartesian3.normalize(v.camera.positionWC, arriba);
     const piso = pisoDeLuz(Math.asin(CMath.clamp(Cartesian3.dot(sol, arriba), -1, 1)));
     if (Math.abs(piso - globe.vertexShadowDarkness) > 0.004) globe.vertexShadowDarkness = piso;
-    const cerca = v.camera.positionCartographic.height < SOMBRA.alturaMaxima;
+    const cerca = !liviano && v.camera.positionCartographic.height < SOMBRA.alturaMaxima;
     if (sombras.enabled !== cerca) sombras.enabled = cerca;
   });
 
@@ -110,7 +117,7 @@ export function ambientar(v: Viewer): void {
   // nitidez: más píxeles si la pantalla los tiene; si no, antialiasing. Las dos cosas a la vez dejan una tarjeta
   // integrada en la mitad de los cuadros por segundo (Intel UHD, 2160 × 1350: 27 con las dos, 62 solo con los píxeles).
   const dpr = window.devicePixelRatio || 1;
-  const escala = Math.min(dpr, ESCALA_MAXIMA);
+  const escala = Math.min(dpr, liviano ? ESCALA_LIVIANA : ESCALA_MAXIMA);
   v.useBrowserRecommendedResolution = false;
   v.resolutionScale = escala / dpr;
   scene.msaaSamples = escala >= 1.25 ? 1 : 4;
@@ -152,4 +159,5 @@ export function vestirEdificios(t: Cesium3DTileset): void {
     fragmentShaderText: SOMBREADO,
   });
   t.outlineColor = TONO_BORDE;
+  if (window.matchMedia(LIVIANO).matches) t.maximumScreenSpaceError = 24; // 16 por defecto: menos geometría en el celular
 }
