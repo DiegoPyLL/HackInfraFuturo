@@ -70,6 +70,8 @@ SPECS: dict[str, ServiceSpec] = {
         signup="https://console.mistral.ai/api-keys",
         vars=(
             Var("MISTRAL_API_KEY", "Llave de la API de Mistral (Authorization: Bearer)"),
+            Var("GOOGLE_API_KEY", "Llave de Gemini (Google AI Studio): redacta si Mistral no responde (opcional)",
+                required=False),
             Var(
                 "MISTRAL_MODEL",
                 "Modelo por defecto (mistral-small-latest, mistral-medium-latest, mistral-large-latest…)",

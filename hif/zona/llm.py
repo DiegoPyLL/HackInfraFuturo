@@ -1,8 +1,14 @@
-"""Las dos llamadas a Mistral del agente de zonas: JSON (clasificar, explicar) y búsqueda web (Conversations API).
+"""Las dos llamadas a la IA del agente de zonas: JSON (clasificar, explicar) y búsqueda web (Conversations API).
 
 Modelos por defecto (se cambian con ZONA_MODELO y ZONA_MODELO_RAPIDO en el entorno):
 - rápido, para clasificar la consulta: `mistral-small-latest`;
 - principal, para buscar en la web y explicar en simple: `mistral-medium-latest`.
+
+**Respaldo para redactar: Gemini.** Si Mistral no responde a `json_chat` (sin llave, sin plan, llave vencida o sin
+cupo), se redacta con Gemini (`GOOGLE_API_KEY`, modelo `ZONA_MODELO_RESPALDO`, por defecto `gemini-2.5-flash`), por
+su endpoint con el formato de OpenAI. Las reglas no cambian: el prompt es el mismo y el código revisa igual cada cifra
+y cada cita. Si el problema de Mistral es de la cuenta (401, 402, 403), las llamadas siguientes van directo a Gemini.
+La búsqueda web sigue siendo solo de Mistral.
 """
 
 from __future__ import annotations
@@ -16,6 +22,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any, TypeVar
 
+import logging
+
 from hif import config
 from hif.http import ServiceError, json_or_raise
 from hif.services import mistral
@@ -23,11 +31,16 @@ from hif.zona import publico
 
 MODELO = os.environ.get("ZONA_MODELO", "mistral-medium-latest")
 MODELO_RAPIDO = os.environ.get("ZONA_MODELO_RAPIDO", "mistral-small-latest")
+MODELO_RESPALDO = os.environ.get("ZONA_MODELO_RESPALDO", "gemini-2.5-flash")
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
+# Mistral respondió con un error de la cuenta (sin plan, llave vencida): no se le vuelve a preguntar hasta reiniciar.
+_mistral_caido = ""
 # Con varias investigaciones a la vez se comparte el cupo de Mistral (por organización y por modelo). Ante un 429
 # (límite de velocidad) o un 5xx pasajero se reintenta con espera exponencial, como recomienda la documentación
 # (docs/mistral/como-funciona.md). Si la cuenta está en modo gratis (límite 0), reintentar no sirve y se ve el error.
 REINTENTOS = 2
 T = TypeVar("T")
+log = logging.getLogger("hif.zona.llm")
 
 
 def _esperar(segundos: float) -> None:
@@ -46,8 +59,22 @@ def _con_reintentos(llamada: Callable[[], T]) -> T:
     raise AssertionError("inalcanzable")
 
 
+def con_mistral() -> bool:
+    return not config.missing("mistral") and not _mistral_caido
+
+
+def con_respaldo() -> bool:
+    return bool(config.value("GOOGLE_API_KEY"))
+
+
 def disponible() -> bool:
-    """En el sitio público (hif/zona/publico.py) no se llama a Mistral, aunque esté la llave."""
+    """Hay con qué redactar: Mistral o Gemini. En el sitio público (hif/zona/publico.py) no se llama a ninguna IA,
+    aunque estén las llaves."""
+    return (not config.missing("mistral") or con_respaldo()) and not publico.activo()
+
+
+def busqueda_web_disponible() -> bool:
+    """La búsqueda web es solo de Mistral."""
     return not config.missing("mistral") and not publico.activo()
 
 
@@ -77,16 +104,41 @@ def _json(texto: str) -> dict[str, Any]:
         return json.loads(m.group(0))
 
 
+def _gemini(mensajes: list[dict[str, str]], max_tokens: int) -> dict[str, Any]:
+    """Una respuesta JSON de Gemini, por su endpoint con el formato de OpenAI."""
+    from hif.http import client
+
+    with client(GEMINI, {"Authorization": f"Bearer {config.value('GOOGLE_API_KEY')}"}) as h:
+        h.timeout = 120.0
+        return json_or_raise("gemini", h.post("/chat/completions", json={
+            "model": MODELO_RESPALDO, "messages": mensajes, "response_format": {"type": "json_object"},
+            "max_tokens": max_tokens, "temperature": 0.1, "reasoning_effort": "none"}))
+
+
 def json_chat(system: str, user: str, *, modelo: str = MODELO, max_tokens: int = 3000,
               uso: Uso | None = None, nombre: str = "json") -> dict[str, Any]:
-    datos = _con_reintentos(lambda: mistral.chat(
-        [{"role": "system", "content": system}, {"role": "user", "content": user}], model=modelo,
-        response_format={"type": "json_object"}, max_tokens=max_tokens, temperature=0.1))
+    """JSON de la IA: Mistral y, si no responde, Gemini (ver el encabezado)."""
+    global _mistral_caido
+    mensajes = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    servicio = "mistral"
+    try:
+        if not con_mistral():
+            raise ServiceError("mistral", _mistral_caido or "sin llave")
+        datos = _con_reintentos(lambda: mistral.chat(mensajes, model=modelo, response_format={"type": "json_object"},
+                                                     max_tokens=max_tokens, temperature=0.1))
+    except ServiceError as exc:
+        if not con_respaldo():
+            raise
+        if exc.status in (401, 402, 403) and not _mistral_caido:
+            log.warning("Mistral no responde por la cuenta (%s): se redacta con Gemini.", exc)
+            _mistral_caido = str(exc)[:200]
+        servicio = "gemini"
+        datos = _con_reintentos(lambda: _gemini(mensajes, max_tokens))
     if uso is not None:
-        uso.sumar(datos.get("usage"), nombre)
+        uso.sumar(datos.get("usage"), nombre if servicio == "mistral" else f"{nombre} (gemini)")
     eleccion = datos["choices"][0]
     if eleccion.get("finish_reason") == "length":
-        raise ServiceError("mistral", "la respuesta se cortó por largo")
+        raise ServiceError(servicio, "la respuesta se cortó por largo")
     return _json(mistral.text_of(eleccion["message"].get("content")))
 
 

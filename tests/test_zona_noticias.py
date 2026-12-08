@@ -131,12 +131,12 @@ def test_la_investigacion_busca_noticias_con_firecrawl_aunque_no_haya_ia(monkeyp
     c = Clasificacion("¿Qué pasó con el agua en Vitacura?", "general", lugar="Vitacura")
     lugar = Lugar("Vitacura", -33.39, -70.57, "Vitacura", "13", "Metropolitana de Santiago", "Vitacura", alcance="comuna")
     monkeypatch.setattr(paginas, "disponible", lambda: True)
-    monkeypatch.setattr(llm, "disponible", lambda: False)
+    monkeypatch.setattr(llm, "busqueda_web_disponible", lambda: False)
     tareas = {t[0]: t for t in investigar._tareas(c, lugar, HOY, llm.Uso())}
     assert tareas["noticias"][2] == (noticias.pista, c.pregunta, "Vitacura", HOY)
     assert tareas["radar"][2] == (noticias.del_radar, "Vitacura", HOY) and "pista" not in tareas
     # con IA y con Firecrawl: las noticias siguen siendo de Firecrawl; la IA solo suma su búsqueda de contexto
-    monkeypatch.setattr(llm, "disponible", lambda: True)
+    monkeypatch.setattr(llm, "busqueda_web_disponible", lambda: True)
     tareas = {t[0]: t for t in investigar._tareas(c, lugar, HOY, llm.Uso())}
     assert tareas["radar"][2][0] is noticias.del_radar and tareas["pista"][2][0] is investigar._web
     # sin Firecrawl, el radar vuelve a la búsqueda web de la IA

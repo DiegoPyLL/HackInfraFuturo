@@ -88,7 +88,7 @@ def _tareas(c: Clasificacion, lugar: Lugar, hoy: date, uso: llm.Uso) -> list[tup
                        (noticias.pista, c.pregunta, lugar.comuna, hoy)))
         tareas.append(("radar", "Noticias recientes de la comuna (diarios, con Firecrawl)",
                        (noticias.del_radar, lugar.comuna, hoy)))
-    if not llm.disponible():
+    if not llm.busqueda_web_disponible():
         return tareas
     lugar_txt = lugar.nombre if lugar.alcance != "comuna" else f"la comuna de {lugar.comuna}"
     if not noticias.disponible():  # sin Firecrawl, el radar lo hace la búsqueda web de Mistral
