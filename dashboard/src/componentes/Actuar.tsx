@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   carta, cuerpoPlan, dejarMensaje, descargar, enlaceReporte, faltanPersonales, fechaLarga, guardarDatos, guardarTramites,
   habilesHasta, hoyIso, ics, imprimirCarta, leerDatos, leerTramites, mailto, nuevoTramite, pedirPermisoAviso, pedirPlan,
@@ -88,7 +88,7 @@ export function Actuar({ s, hallazgos, pregunta, pedido }: Props) {
           <ol className="pasos-accion">
             {visibles.map((p, i) => (
               <PasoVista key={p.id} p={p} n={i + 1} datos={datos} onDatos={cambiarDatos} comuna={comuna} sector={sector}
-                         lugar={lugar} pregunta={pregunta} abiertoInicial={i === 0}
+                         lugar={lugar} pregunta={pregunta} abiertoInicial={false}
                          pedido={pedido?.paso === p.id ? pedido : undefined} />
             ))}
           </ol>
@@ -97,17 +97,35 @@ export function Actuar({ s, hallazgos, pregunta, pedido }: Props) {
               {todos ? "Ver menos pasos" : `Ver los ${pasos.length} pasos`}
             </button>
           )}
-          <Compartir lugar={lugar} pregunta={pregunta} />
-          <MensajeVecinos s={s} />
-          <p className="actuar-emergencias">
-            <strong>¿Es una emergencia?</strong>{" "}
-            {plan.emergencias.map((e) => (
-              <a key={e.numero} href={`tel:${e.numero}`} className="chip chip-tel">{e.numero} · {e.nombre}</a>
-            ))}
-          </p>
+          {/* lo que no es el paso a paso va plegado: abierto, duplicaba el alto de la sección */}
+          <Plegable titulo="Suma a tus vecinos"><Compartir lugar={lugar} pregunta={pregunta} /></Plegable>
+          <Plegable titulo="Deja un mensaje a los vecinos"><MensajeVecinos s={s} /></Plegable>
+          <Plegable titulo="¿Es una emergencia?">
+            <p className="actuar-emergencias">
+              {plan.emergencias.map((e) => (
+                <a key={e.numero} href={`tel:${e.numero}`} className="chip chip-tel">{e.numero} · {e.nombre}</a>
+              ))}
+            </p>
+          </Plegable>
         </>
       )}
     </section>
+  );
+}
+
+/** Un bloque secundario de «Toma acción», cerrado hasta que la persona lo abre. */
+function Plegable({ titulo, children }: { titulo: string; children: ReactNode }) {
+  const [abierto, setAbierto] = useState(false);
+  return (
+    <div className="actuar-plegable">
+      <button type="button" className="actuar-plegable-cabeza" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
+        {titulo}
+        <svg className="pliegue-flecha" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <Desplegable abierto={abierto}><div className="actuar-plegable-cuerpo">{children}</div></Desplegable>
+    </div>
   );
 }
 
@@ -495,7 +513,6 @@ function Compartir({ lugar, pregunta }: { lugar: string; pregunta: string }) {
     ? () => navigator.share({ title: `Qué pasa en ${lugar}`, text: texto, url: enlace }).catch(() => undefined) : undefined;
   return (
     <div className="actuar-bloque">
-      <p className="antetitulo">Suma a tus vecinos</p>
       <p className="nota">Un reclamo de muchos pesa más: algunos trámites, como pedir participación ciudadana en el SEIA, necesitan 10 personas o 2 organizaciones.</p>
       <div className="paso-botones">
         <a className="boton-secundario" href={whatsapp(texto)} target="_blank" rel="noreferrer">Enviar por WhatsApp</a>
@@ -522,7 +539,6 @@ function MensajeVecinos({ s }: { s: Estado }) {
   };
   return (
     <div className="actuar-bloque">
-      <p className="antetitulo">Deja un mensaje a los vecinos</p>
       <p className="nota">Queda en el mapa de esta zona, sin tu nombre y marcado como no verificado. No escribas datos personales: igual borramos RUT, correos y teléfonos.</p>
       <textarea className="paso-carta" rows={3} maxLength={600} value={texto} aria-label="Mensaje a los vecinos"
                 placeholder="Por ejemplo: el camión de la planta pasa de noche por la calle Los Aromos. ¿A alguien más le pasa?"

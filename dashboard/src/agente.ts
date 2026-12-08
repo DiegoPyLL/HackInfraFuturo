@@ -289,6 +289,8 @@ export function useAgente(opciones: Opciones) {
     },
   });
   if (import.meta.env.DEV) (window as unknown as { __anIA: unknown }).__anIA = herramientas.current; // pruebas de punta a punta
+  // ...y para ver el hilo con mensajes sin abrir una conversación de verdad (que gasta): __anIAHilo({ id, tipo, texto })
+  if (import.meta.env.DEV) (window as unknown as { __anIAHilo: unknown }).__anIAHilo = agregar;
 
   const abrir = useCallback(async (conVoz: boolean) => {
     setEstado("conectando");

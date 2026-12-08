@@ -41,6 +41,9 @@
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
+  /* el panel de resultados: un tercio de la pantalla, entre 340 y 440 px (en un notebook de 1280, 384) */
+  --ancho-panel: clamp(340px, 30vw, 440px);
+
   font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 15px;
   line-height: 1.5;
@@ -173,7 +176,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 
 /* ---------- B · la consulta en curso, arriba ---------- */
 .barra-arriba {
-  position: absolute; top: 12px; left: 12px; right: calc(min(440px, 100vw - 24px) + 64px); max-width: 760px;
+  position: absolute; top: 12px; left: 12px; right: calc(min(var(--ancho-panel), 100vw - 24px) + 64px); max-width: 760px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none;
 }
 .barra-arriba > * { pointer-events: auto; }
@@ -217,7 +220,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .panel > * { pointer-events: auto; }
 .panel-asa { display: inline-flex; align-items: center; gap: 6px; height: 36px; min-width: 36px; justify-content: center; padding: 0 10px; border-radius: 999px; border: 0; background: var(--vidrio); backdrop-filter: blur(12px); color: var(--texto); font-size: 13.5px; font-weight: 600; box-shadow: var(--sombra-flotante); cursor: pointer; }
 .panel-contenido {
-  width: min(440px, calc(100vw - 68px)); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  width: min(var(--ancho-panel), calc(100vw - 68px)); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
   display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: var(--r-panel);
   background: var(--vidrio); backdrop-filter: blur(14px); box-shadow: var(--sombra-flotante);
 }
@@ -521,7 +524,6 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .cuadra-valor { font-size: 17px; line-height: 1.3; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .cuadra-valor.sin-dato { font-size: 15px; font-weight: 500; }
 .cuadra-valor.largo { font-size: 14.5px; line-height: 1.4; letter-spacing: 0; }
-.app-globo:has(.control-aire) .guia { bottom: 210px; }
 .cuadra-datos small, .cuadra-frases small { font-size: 12.5px; color: var(--texto-2); }
 .cuadra-certeza { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; font-size: 10.5px; font-weight: 700; vertical-align: 1px; }
 .cuadra-leyenda { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
@@ -577,7 +579,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 
 /* navegación del globo (#132): a la derecha, al medio; con el panel abierto, a su izquierda */
 .navegacion-globo { position: absolute; z-index: 2; right: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; transition: right 200ms var(--ease-out); }
-.app-globo:has(.panel.abierto) .navegacion-globo { right: calc(min(440px, 100vw - 68px) + 64px); }
+.app-globo:has(.panel.abierto) .navegacion-globo { right: calc(min(var(--ancho-panel), 100vw - 68px) + 64px); }
 .nav-grupo { display: flex; flex-direction: column; border-radius: var(--r-interno); background: var(--vidrio); backdrop-filter: blur(12px); box-shadow: var(--sombra-flotante); overflow: hidden; }
 .nav-grupo button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; color: var(--texto); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .nav-grupo button + button { border-top: 1px solid var(--borde); }
@@ -626,7 +628,7 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .globo-tooltip small { color: var(--texto-2); font-size: 12px; font-variant-numeric: tabular-nums; }
 
 /* control de la afectación: escenario, viento y leyenda */
-.control-aire { position: absolute; left: 12px; bottom: 28px; max-width: min(900px, calc(100vw - 520px)); border-radius: var(--r-tarjeta); box-shadow: var(--sombra-flotante); border-color: transparent; animation: entrar 300ms var(--ease-out) both; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: color-mix(in srgb, var(--superficie) 92%, transparent); backdrop-filter: blur(8px); }
+.control-aire { position: absolute; left: 12px; bottom: 28px; max-width: min(820px, calc(100vw - var(--ancho-panel) - 80px)); border-radius: var(--r-tarjeta); box-shadow: var(--sombra-flotante); border-color: transparent; animation: entrar 300ms var(--ease-out) both; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: color-mix(in srgb, var(--superficie) 92%, transparent); backdrop-filter: blur(8px); }
 .control-fila { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .control-aire .segmento small { color: var(--texto-2); font-variant-numeric: tabular-nums; margin-left: 2px; }
 .control-viento { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 280px; }
@@ -807,4 +809,64 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
   .reporte-conjunto * { animation: none !important; }
   .no-imprimir { display: none !important; }
   .conjunto-tabla-marco { overflow: visible; }
+}
+
+/* ---------- menos en pantalla (dic 2026): lo secundario parte plegado ----------
+   En un notebook (1280 × 720) la guía, la leyenda del viento, el panel y la conversación completa dejaban el mapa en
+   una franja. Aquí: el panel es más angosto y más apretado, los mensajes largos de AnIA se recortan con «Ver todo»,
+   en el panel se ve solo lo último de la conversación y la caja de texto ocupa una fila. */
+.panel-contenido { gap: 8px; padding: 8px; } /* 24 de radio = 16 de la tarjeta + 8 de relleno */
+.recorrido-listo { padding: 2px; }
+.recorrido-resumen { padding: 6px 10px; font-size: 13.5px; }
+
+/* mensajes de AnIA: las primeras líneas y «Ver todo» */
+.burbuja { font-size: 14.5px; }
+.burbuja-texto { margin: 0; }
+.burbuja-texto.recortada { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lineas, 4); line-clamp: var(--lineas, 4); overflow: hidden; }
+.burbuja-mas { display: block; margin-top: 4px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--acento); cursor: pointer; }
+.inicio .hilo { max-height: 52vh; }
+
+/* la conversación dentro del panel: plegada, y la caja en una fila (micrófono · texto · enviar) */
+.conversacion-compacta { gap: 6px; }
+.conversacion-compacta .hilo { max-height: 38vh; padding: 2px; gap: 6px; }
+.conversacion-compacta .hilo-plegado { max-height: none; overflow: visible; }
+.conversacion-compacta .burbuja { max-width: 100%; padding: 8px 12px; border-radius: 16px; font-size: 14px; }
+.conversacion-compacta .burbuja-agente { border-bottom-left-radius: 6px; }
+.conversacion-compacta .burbuja-persona { border-bottom-right-radius: 6px; max-width: 86%; }
+.hilo-plegar { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--superficie) 70%, transparent); color: var(--texto-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+@media (hover: hover) { .hilo-plegar:hover, .control-mas:hover { background: var(--superficie); } }
+.conversacion-compacta .caja { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px; border-radius: 24px; } /* 18 del botón + 6 */
+.conversacion-compacta .caja-pie { display: contents; }
+.conversacion-compacta .microfono { order: 1; flex: none; width: 36px; padding: 0; justify-content: center; }
+.conversacion-compacta .microfono span { display: none; }
+.conversacion-compacta .caja-texto { order: 2; flex: 1 1 0; width: auto; min-width: 0; min-height: 0; max-height: 120px; padding: 7px 4px; font-size: 14.5px; }
+.conversacion-compacta .enviar { order: 3; margin-left: 0; }
+.conversacion-compacta .callar { order: 4; height: 30px; padding: 0 12px 0 8px; font-size: 13px; }
+.conversacion-compacta .caja-estado { order: 5; flex-basis: 100%; padding: 0 8px 2px; }
+
+/* el reporte: la pregunta en una línea (ya está en la barra de arriba) y un poco menos de aire */
+.reporte { gap: 12px; padding: 16px; }
+.reporte-pregunta-linea { margin: -6px 0 0; font-size: 13px; color: var(--texto-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.reporte-frase { font-size: 17px; }
+.cifras { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.cifra { padding: 10px 12px; }
+
+/* el control del viento: una fila; la leyenda y las fuentes, tras «Leyenda» */
+.control-aire { gap: 0; padding: 8px 10px; }
+.control-aire .control-fila { gap: 8px 12px; }
+.control-aire .segmento { padding: 6px 9px; }
+.control-viento { min-width: 0; }
+.control-viento input[type="range"] { min-width: 70px; }
+.control-dato { flex: none; }
+.control-mas { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--superficie-2); color: var(--texto-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.control-detalle { display: flex; flex-direction: column; gap: 8px; padding: 10px 4px 4px; }
+
+/* presión a 0.96, como el resto de los botones */
+.hilo-plegar, .control-mas { transition-property: scale, background-color; transition-duration: 150ms; transition-timing-function: ease-out; }
+:is(.hilo-plegar, .control-mas):active { scale: .96; }
+@media (prefers-reduced-motion: reduce) { :is(.hilo-plegar, .control-mas):active { scale: none; } }
+
+@media (max-width: 760px) {
+  .control-mas { display: none; }
+  .control-dato { flex: 1; min-width: 0; white-space: normal; } /* en el celular la hora y el viento pueden ir en dos líneas */
 }

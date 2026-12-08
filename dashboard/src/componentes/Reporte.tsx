@@ -104,15 +104,11 @@ export function Reporte({ c, clave, puedeLeer, detalle, onDetalle, soloRespuesta
         {puedeLeer && (c.respuesta || c.cifras.length > 0) && <Escuchar clave={clave} frases={frasesNarracion(c)} />}
       </header>
 
-      {c.pregunta && (
-        <div className="reporte-pregunta">
-          <p className="antetitulo">Tu pregunta</p>
-          <p className="reporte-pregunta-texto">«{c.pregunta}»</p>
-        </div>
-      )}
+      {/* la pregunta ya está en la barra de arriba: aquí va en una línea, sin caja propia */}
+      {c.pregunta && <p className="reporte-pregunta-linea" title={c.pregunta}><span className="sr">Tu pregunta: </span>«{c.pregunta}»</p>}
 
       <div className="reporte-respuesta">
-        <p className="antetitulo">Respuesta</p>
+        <p className="sr">Respuesta</p>
         {c.respuesta
           ? <p className="reporte-frase">{c.respuesta}{c.respuestaCitas[0] && <> <Fuente cita={c.respuestaCitas[0]} /></>}</p>
           : <p className="nota">No tenemos una respuesta redactada para esta pregunta. Estos son los resultados de las fuentes oficiales.</p>}

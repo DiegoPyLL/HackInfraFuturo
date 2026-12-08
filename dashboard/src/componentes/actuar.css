@@ -94,3 +94,11 @@ a.boton-secundario { display: inline-flex; align-items: center; text-decoration:
 @media (prefers-reduced-motion: reduce) { .paso-seguimiento.paso-pregunta { animation: none; } }
 .anotado { display: flex; flex-direction: column; gap: 8px; }
 .anotado .nota { margin: 0; }
+
+/* lo secundario, plegado: «Suma a tus vecinos», el mensaje a los vecinos y los números de emergencia */
+.actuar { gap: 12px; padding: 16px; }
+.actuar-plegable { border-top: 1px solid var(--borde); margin-top: -4px; }
+.actuar-plegable-cabeza { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 0; border: 0; background: none; color: var(--texto); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.actuar-plegable-cabeza .pliegue-flecha { color: var(--texto-2); }
+.actuar-plegable-cuerpo { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.actuar-plegable-cuerpo .actuar-bloque, .actuar-plegable-cuerpo .actuar-emergencias { border-top: 0; padding-top: 0; }

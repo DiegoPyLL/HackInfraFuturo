@@ -552,7 +552,8 @@ export function App() {
           {!enInicio && <LeyendaCapas capas={s.proyectos?.capas ?? []} apagadas={apagadas} />}
         </div>
       )}
-      {(enInicio ? verMapa : !enConjunto) && config && !sinGlobo && <Guia />}
+      {/* la guía de primera vez sale al explorar el mapa desde la portada; con un reporte abierto ya hay bastante en pantalla */}
+      {enInicio && verMapa && config && !sinGlobo && <Guia />}
 
       {!enInicio && !enConjunto && hayPluma && s.afectacion && (
         <ControlAfectacion a={s.afectacion} escenario={escenario} onEscenario={setEscenario} hora={hora} onHora={setHora}

@@ -3,6 +3,7 @@ import type { Afectacion, EscenarioId } from "../tipos";
 import { RAMPA_CLARA, RAMPA_OSCURA } from "../globo/pluma";
 import { colorNorma } from "../globo/colores";
 import { miles } from "./comun";
+import { Desplegable } from "./Recorrido";
 
 const ESCENARIOS: { id: EscenarioId; texto: string }[] = [
   { id: "hoy", texto: "Hoy" }, { id: "aprobado", texto: "+ aprobados" }, { id: "en_tramite", texto: "+ en trámite" },
@@ -30,6 +31,8 @@ interface Props {
 export function ControlAfectacion({ a, escenario, onEscenario, hora, onHora, fondoOscuro }: Props) {
   const horas = a.viento?.horas ?? [];
   const [andando, setAndando] = useState(false);
+  // la leyenda y las fuentes parten cerradas: abiertas ocupaban un cuarto de la pantalla de un notebook
+  const [leyenda, setLeyenda] = useState(false);
   useEffect(() => {
     if (!andando || horas.length < 2) return;
     const t = setInterval(() => onHora((hora + 1) % horas.length), 1400);
@@ -64,7 +67,15 @@ export function ControlAfectacion({ a, escenario, onEscenario, hora, onHora, fon
             </span>
           </div>
         )}
+        <button type="button" className="control-mas" aria-expanded={leyenda} onClick={() => setLeyenda(!leyenda)}>
+          Leyenda{/* el texto no cambia al abrir (la flecha gira): más largo, le quitaba lugar a la hora del viento */}
+          <svg className="pliegue-flecha" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
+      <Desplegable abierto={leyenda}>
+      <div className="control-detalle">
       <div className="control-fila control-leyenda">
         <span className="leyenda-item">
           <span className="rampa" style={{ background: `linear-gradient(90deg, ${rampa.join(",")})` }} aria-hidden />
@@ -97,6 +108,8 @@ export function ControlAfectacion({ a, escenario, onEscenario, hora, onHora, fon
         <summary>¿Cómo se simula?</summary>
         <p className="nota">{a.nota}</p>
       </details>
+      </div>
+      </Desplegable>
     </section>
   );
 }
