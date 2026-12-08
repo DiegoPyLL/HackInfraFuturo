@@ -6,7 +6,12 @@ import { fechaCorta, miles } from "./comun";
 
 import { AsaHoja } from "./AsaHoja";
 
-type Ambito = "region" | "todas";
+/** Dónde se compara: "" es la región de la comuna consultada, "todas" es todo Chile, o el código de una región ("05"). */
+type Ambito = string;
+/** Las regiones de norte a sur (el código no las ordena así: Arica es la 15 y Ñuble la 16). */
+const NORTE_A_SUR = ["15", "01", "02", "03", "04", "05", "13", "06", "07", "16", "08", "09", "14", "10", "11", "12"];
+/** El nombre oficial de tres regiones no cabe en el selector: ahí va el que usa la gente. */
+const NOMBRE_CORTO: Record<string, string> = { "06": "O'Higgins", "11": "Aysén", "12": "Magallanes" };
 
 /** Abrir la comparación ya armada: las comunas de la región de `comuna`, pintadas según `indicador`. `n` cambia en cada pedido. */
 export interface PedidoComunas { comuna: string; indicador: string; n: number }
@@ -29,7 +34,9 @@ interface Props {
  */
 export function ControlComunas({ comuna, pedido, oscuro, abierto, onAbrir, onCapa, onIr }: Props) {
   const [activa, setActiva] = useState(false);
-  const [ambito, setAmbito] = useState<Ambito>("region");
+  const [elegido, setAmbito] = useState<Ambito>("");
+  // sin comuna consultada (el mapa abierto desde la portada) no hay «su región»: se parte por todo Chile
+  const ambito: Ambito = elegido || (comuna ? "" : "todas");
   const [indicadorId, setIndicadorId] = useState("dim:seguridad");
   const [delimitar, setDelimitar] = useState<Delimitar>("todas");
   const [rango, setRango] = useState<[number, number]>([0, 100]);
@@ -40,26 +47,26 @@ export function ControlComunas({ comuna, pedido, oscuro, abierto, onAbrir, onCap
   // y taparía el lugar nuevo. Cuando la comuna recién llega (antes no había), no se toca.
   const comunaAnterior = useRef(comuna);
   useEffect(() => {
-    if (comunaAnterior.current && comuna !== comunaAnterior.current) setActiva(false);
+    if (comunaAnterior.current && comuna !== comunaAnterior.current) { setActiva(false); setAmbito(""); }
     comunaAnterior.current = comuna;
   }, [comuna]);
 
   // Un pedido deja la comparación lista: la región de esa comuna, pintada con ese indicador y sin recortes
   useEffect(() => {
     if (!pedido) return;
-    setAmbito("region");
+    setAmbito("");
     setIndicadorId(pedido.indicador);
     setDelimitar("todas");
     setActiva(true);
   }, [pedido?.n]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const clave = ambito === "todas" ? "todas" : `comuna:${comuna ?? ""}`;
+  const clave = ambito === "" ? `comuna:${comuna ?? ""}` : ambito === "todas" ? "todas" : `region:${ambito}`;
   const mapa = datos[clave];
   useEffect(() => {
-    if (!activa || mapa || (ambito === "region" && !comuna)) return;
+    if (!activa || mapa) return;
     let vivo = true;
     setError("");
-    pedirComunas(ambito === "todas" ? { region: "todas" } : { comuna: comuna! })
+    pedirComunas(ambito === "" ? { comuna: comuna! } : { region: ambito })
       .then((m) => { if (vivo) setDatos((d) => ({ ...d, [clave]: m })); })
       .catch((e: Error) => { if (vivo) setError(e.message); });
     return () => { vivo = false; };
@@ -95,9 +102,11 @@ export function ControlComunas({ comuna, pedido, oscuro, abierto, onAbrir, onCap
     const f = porCut.get(x.cut) as FeatureComuna | undefined;
     if (f) onIr({ id: `comuna:${x.cut}`, nombre: x.comuna, ...centro(f) });
   };
-  // el nombre de la región se guarda aunque se esté viendo todo Chile, para el botón de volver
-  const nombreRegion = datos[`comuna:${comuna ?? ""}`]?.region_nombre ?? "";
-  const enRegion = ambito === "region" && nombreRegion ? ` de ${nombreRegion}` : " del país";
+  const enRegion = ambito !== "todas" && mapa?.region_nombre ? ` de ${mapa.region_nombre}` : " del país";
+  // la lista de regiones viene en cualquier respuesta; la de la comuna consultada va marcada como «tu región»
+  const regiones = [...(mapa?.regiones ?? [])].sort((a, b) => NORTE_A_SUR.indexOf(a.cut_reg) - NORTE_A_SUR.indexOf(b.cut_reg));
+  const regionPropia = datos[`comuna:${comuna ?? ""}`]?.region ?? "";
+  const regionVista = ambito === "" ? mapa?.region ?? "" : ambito;
   const k = resultado ? cuantas(resultado.orden.length) : 0;
   const escala = escalaDe(indicador, oscuro);
 
@@ -154,13 +163,25 @@ export function ControlComunas({ comuna, pedido, oscuro, abierto, onAbrir, onCap
                   </span>
                 </span>
               </label>
-              <div className="segmentos" role="radiogroup" aria-label="Ámbito">
-                {([["region", nombreRegion || "Región"], ["todas", "Todo Chile"]] as const).map(([id, texto]) => (
-                  <button key={id} type="button" role="radio" aria-checked={ambito === id}
-                          className={ambito === id ? "segmento activo" : "segmento"}
-                          disabled={id === "region" && !comuna} onClick={() => setAmbito(id)}>{texto}</button>
-                ))}
-              </div>
+              <label className="campo-comunas">
+                <span>Dónde</span>
+                <span className="selector">
+                  {/* cualquier región del país o todo Chile; elegir la de la comuna consultada vuelve a «su región» */}
+                  <select value={regionVista} aria-label="Región que se compara"
+                          onChange={(e) => setAmbito(comuna && e.target.value === regionPropia ? "" : e.target.value)}>
+                    <option value="todas">Todo Chile</option>
+                    <optgroup label="Regiones, de norte a sur">
+                      {regiones.map((r) => (
+                        <option key={r.cut_reg} value={r.cut_reg}>{NOMBRE_CORTO[r.cut_reg] ?? r.region}{r.cut_reg === regionPropia ? " · tu región" : ""}</option>
+                      ))}
+                    </optgroup>
+                  </select>
+                  <span className="selector-accion" aria-hidden>
+                    Cambiar
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </span>
+                </span>
+              </label>
               <div className="segmentos" role="radiogroup" aria-label="Delimitar las comunas">
                 {([["todas", "Todas"], ["mejores", `${k} ${p.mejor}`], ["peores", `${k} ${p.peor}`],
                    ["rango", "Rango"]] as const).map(([id, texto]) => (
