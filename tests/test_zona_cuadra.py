@@ -29,13 +29,16 @@ def _manzana(mid: int, dx: float, dy: float, lado: float = 80, **attrs) -> dict:
 @pytest.fixture
 def ine(monkeypatch, tmp_path):
     """El servicio del INE responde con estas manzanas; la caché va a una carpeta temporal."""
-    estado = {"features": [], "llamadas": 0, "falla": False}
+    estado = {"features": [], "features_2017": [], "llamadas": 0, "falla": False}
 
     def falso(url, params):
         estado["llamadas"] += 1
         if estado["falla"]:
             raise RuntimeError("caído")
         assert url.endswith("/query") and params["geometryType"] == "esriGeometryEnvelope"
+        if "Censo_2017" in url:
+            assert "TOTAL_PERS" in params["outFields"]
+            return {"features": estado["features_2017"]}
         return {"features": estado["features"]}
 
     monkeypatch.setattr(cuadra, "_get", falso)
@@ -613,3 +616,49 @@ def test_interpretar_ruta_y_mcp(ine, monkeypatch):
     m = servidor_mcp.interpretar_cuadra(LAT, LON, 300, pisos=8, viviendas=60)
     assert m["simulado"] and m["interpretacion"]["texto"]
     assert servidor_mcp.interpretar_cuadra(40.4, -3.7)["error"]["code"] == "invalid_input"
+
+
+def _manzana_2017(mid: int, dx: float, dy: float, **attrs) -> dict:
+    """Una manzana del Censo 2017, con los nombres de columna de ese servicio."""
+    m = _manzana(mid, dx, dy)
+    base = {"MANZENT": mid, "COMUNA": "ESTACIÓN CENTRAL", "TOTAL_PERS": 80, "CANTIDAD_H": 30, "TOTAL_VIV_": 35,
+            "VIV_TIPO_D": 5, "VIV_TIPO_C": 30}
+    return {"attributes": {**base, **attrs}, "geometry": m["geometry"]}
+
+
+def test_cambio_desde_el_censo_2017(ine):
+    ine["features"] = [_manzana(1, 0, 0), _manzana(2, 200, 0, n_per=50, n_vp=30, n_tipo_viv_depto=10)]
+    ine["features_2017"] = [_manzana_2017(7, 0, 0), _manzana_2017(8, 150, 0, TOTAL_PERS=40, TOTAL_VIV_=20),
+                            _manzana_2017(9, 900, 0, TOTAL_PERS=999)]  # fuera del radio
+    r = cuadra.resumen(LAT, LON, 500)
+    claves = [d["clave"] for d in r["datos"]]
+    assert claves.index("censos") == claves.index("poblacion") + 1
+    c = next(d for d in r["datos"] if d["clave"] == "censos")
+    assert c["valor"] == "+25 % personas"  # 120 en 2017, 150 en 2024
+    assert "Personas: 120 en 2017 y 150 en 2024 (+25 %)" in c["detalle"] and "Viviendas: 55 y 80 (+45 %)" in c["detalle"]
+    assert c["certeza"] == "oficial" and "2017" in c["fuente"] and "no manzana por manzana" in c["nota"]
+
+
+def test_un_barrio_que_no_existia_en_2017(ine):
+    ine["features"] = [_manzana(1, 0, 0)]
+    c = cuadra.cambio_censos(LAT, LON, 500, cuadra.sumar(cuadra.manzanas(LAT, LON, 500)))
+    assert c["valor"] == "Barrio nuevo" and "En 2017 no había manzanas con gente" in c["detalle"]
+    assert cuadra.cambio_censos(LAT, LON, 500, None) is None  # sin el Censo 2024 no hay con qué comparar
+
+
+def test_si_el_censo_2017_no_responde_queda_sin_dato(ine, monkeypatch):
+    ine["features"] = [_manzana(1, 0, 0)]
+    ahora = cuadra.sumar(cuadra.manzanas(LAT, LON, 500))
+    ine["falla"] = True
+    c = cuadra.cambio_censos(LAT + 0.001, LON, 500, ahora)
+    assert c["certeza"] == "sin_dato" and "2017 no respondió" in c["detalle"]
+
+
+def test_proyectos_por_anio():
+    hoy = date.today().year
+    obras = {"por_anio": {"2001": 2, str(hoy - 1): 3, str(hoy): 1}, "sin_fecha": 4, "fecha": "2026-12-06"}
+    d = cuadra.dato_por_anio(obras, 500)
+    assert d["valor"] == "4 en los últimos 5 años"
+    assert d["detalle"] == f"antes de {hoy - 9}: 2 · {hoy - 1}: 3 · {hoy}: 1 · 4 sin fecha"
+    assert cuadra.dato_por_anio({"por_anio": {"2001": 1}}, 500)["valor"] == "Ninguno en los últimos 5 años"
+    assert cuadra.dato_por_anio({"por_anio": {}}, 500) is None

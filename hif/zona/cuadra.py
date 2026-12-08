@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,12 @@ log = logging.getLogger(__name__)
 INE_MANZANAS = "https://services.arcgis.com/r7t1P5pnkoOLRdhr/arcgis/rest/services/Microdatos_Censo_2024/FeatureServer/0"
 INE = {"fuente": "INE · Censo 2024, cartografía por manzana", "url": "https://censo2024.ine.gob.cl/resultados/",
        "responsable": "Instituto Nacional de Estadísticas (INE)", "fecha": "2024"}
+# El Censo 2017 por manzana, en el mismo servicio del INE. Sus manzanas urbanas (capa 0) son las que se comparan con
+# las del Censo 2024 (también solo manzanas: lo rural va en otras capas en los dos).
+INE_MANZANAS_2017 = "https://services.arcgis.com/r7t1P5pnkoOLRdhr/arcgis/rest/services/Microdatos_Censo_2017/FeatureServer/0"
+INE_2017 = {"fuente": "INE · Censo 2017 y Censo 2024, cartografía por manzana",
+            "url": "https://www.ine.gob.cl/estadisticas/sociales/censos-de-poblacion-y-vivienda/censo-de-poblacion-y-vivienda",
+            "responsable": "Instituto Nacional de Estadísticas (INE)", "fecha": "2017 y 2024"}
 CACHE = config.ROOT / "data" / "cache" / "cuadra"
 LIMITES = config.ROOT / "data" / "comunas" / "limites"
 
@@ -41,6 +48,10 @@ SUMAS = {"personas": "n_per", "hogares": "n_hog", "viviendas": "n_vp", "ninos_0_
          "ocupados": "n_ocupado", "en_auto": "n_transporte_auto", "en_publico": "n_transporte_publico",
          "a_pie": "n_transporte_camina", "en_bici": "n_transporte_bicicleta", "en_moto": "n_transporte_motocicleta",
          "deptos": "n_tipo_viv_depto", "casas": "n_tipo_viv_casa"}
+# Lo que se pregunta igual en los dos censos (los tramos de edad no calzan: 6 a 14 años en 2017, 6 a 13 en 2024).
+SUMAS_2017 = {"personas": "TOTAL_PERS", "hogares": "CANTIDAD_H", "viviendas": "TOTAL_VIV_", "deptos": "VIV_TIPO_D",
+              "casas": "VIV_TIPO_C"}
+CENSOS = {"2024": (INE_MANZANAS, SUMAS, "NOM_COMUNA"), "2017": (INE_MANZANAS_2017, SUMAS_2017, "COMUNA")}
 TRASLADOS = (("en_publico", "transporte público"), ("en_auto", "auto"), ("a_pie", "a pie"), ("en_bici", "bicicleta o scooter"),
              ("en_moto", "moto"))
 ESTADOS = {"aprobado": "aprobados", "en_tramite": "en trámite", "sancionado": "con sanción", "fiscalizado": "fiscalizados"}
@@ -122,22 +133,24 @@ def _get(url: str, params: dict[str, Any]) -> Any:
     return recolectar._get("ine", url, params)
 
 
-def _ruta_cache(lat: float, lon: float, radio_m: int) -> Path:
-    return CACHE / "manzanas" / f"{lat:.4f}_{lon:.4f}_{radio_m}.json"
+def _ruta_cache(lat: float, lon: float, radio_m: int, censo: str = "2024") -> Path:
+    carpeta = CACHE / "manzanas" if censo == "2024" else CACHE / "manzanas" / censo
+    return carpeta / f"{lat:.4f}_{lon:.4f}_{radio_m}.json"
 
 
 def _numero(valor: Any) -> int | None:
     return int(valor) if isinstance(valor, (int, float)) and valor >= 0 else None
 
 
-def _pedir_manzanas(lat: float, lon: float, radio_m: int) -> list[dict[str, Any]]:
+def _pedir_manzanas(lat: float, lon: float, radio_m: int, censo: str = "2024") -> list[dict[str, Any]]:
+    servicio, sumas, campo_comuna = CENSOS[censo]
     oeste, sur, este, norte = geo.Plano(lat, lon).caja(radio_m)
     filas: list[dict[str, Any]] = []
     for pagina in range(8):  # como mucho 8.000 manzanas: un radio de 1,5 km en el centro de Santiago trae ~1.500
-        datos = _get(f"{INE_MANZANAS}/query", {
+        datos = _get(f"{servicio}/query", {
             "geometry": f"{oeste},{sur},{este},{norte}", "geometryType": "esriGeometryEnvelope", "inSR": 4326,
             "outSR": 4326, "spatialRel": "esriSpatialRelIntersects", "returnGeometry": "true", "geometryPrecision": 6,
-            "outFields": ",".join(["MANZENT", "NOM_COMUNA", *SUMAS.values()]), "orderByFields": "MANZENT",
+            "outFields": ",".join(["MANZENT", campo_comuna, *sumas.values()]), "orderByFields": "MANZENT",
             "resultOffset": pagina * PAGINA, "resultRecordCount": PAGINA, "f": "json"})
         tanda = datos.get("features") or []
         filas += tanda
@@ -154,15 +167,16 @@ def _pedir_manzanas(lat: float, lon: float, radio_m: int) -> list[dict[str, Any]
         mayor = max(anillos, key=lambda r: abs(geo.area_anillo([plano.a_metros(x, y) for x, y in r])))
         cx, cy = geo.centro([plano.a_metros(x, y) for x, y in mayor])
         clon, clat = plano.a_grados(cx, cy)
-        salida.append({"id": str(a.get("MANZENT") or ""), "comuna": str(a.get("NOM_COMUNA") or ""),
+        salida.append({"id": str(a.get("MANZENT") or ""), "comuna": str(a.get(campo_comuna) or ""),
                        "centro": [round(clon, 6), round(clat, 6)], "anillos": anillos,
-                       **{clave: _numero(a.get(campo)) for clave, campo in SUMAS.items()}})
+                       **{clave: _numero(a.get(campo)) for clave, campo in sumas.items()}})
     return salida
 
 
-def manzanas(lat: float, lon: float, radio_m: int) -> list[dict[str, Any]]:
-    """Manzanas del Censo 2024 cuyo centro cae dentro del radio. Lanza `SinServicio` si el INE no responde."""
-    ruta = _ruta_cache(lat, lon, radio_m)
+def manzanas(lat: float, lon: float, radio_m: int, censo: str = "2024") -> list[dict[str, Any]]:
+    """Manzanas del Censo 2024 (o del de 2017) cuyo centro cae dentro del radio. Lanza `SinServicio` si el INE no
+    responde."""
+    ruta = _ruta_cache(lat, lon, radio_m, censo)
     if ruta.is_file():
         try:
             todas = json.loads(ruta.read_text(encoding="utf-8"))
@@ -172,7 +186,7 @@ def manzanas(lat: float, lon: float, radio_m: int) -> list[dict[str, Any]]:
         todas = None
     if todas is None:
         try:  # centro redondeado como el nombre del archivo, y 20 m de margen: sirve a cualquier punto de esa celda
-            todas = _pedir_manzanas(round(lat, 4), round(lon, 4), radio_m + 20)
+            todas = _pedir_manzanas(round(lat, 4), round(lon, 4), radio_m + 20, censo)
         except Exception as exc:  # noqa: BLE001  (httpx, ServiceError, JSON roto: todo es «el INE no respondió»)
             raise SinServicio(str(exc)[:200]) from exc
         try:
@@ -185,9 +199,47 @@ def manzanas(lat: float, lon: float, radio_m: int) -> list[dict[str, Any]]:
     return [m for m in todas if distancia_m(lat, lon, m["centro"][1], m["centro"][0]) <= radio_m]
 
 
-def sumar(lista: list[dict[str, Any]]) -> dict[str, int]:
+def sumar(lista: list[dict[str, Any]], claves=SUMAS) -> dict[str, int]:
     """Suma de cada variable sobre las manzanas (una manzana sin dato publicado suma cero)."""
-    return {clave: sum(m.get(clave) or 0 for m in lista) for clave in SUMAS}
+    return {clave: sum(m.get(clave) or 0 for m in lista) for clave in claves}
+
+
+def _cambio(antes: int, ahora: int) -> str:
+    if not antes:
+        return "nuevo" if ahora else "sin cambio"
+    pct = 100 * (ahora - antes) / antes
+    return f"{'+' if pct > 0 else ''}{_miles(pct, 0 if abs(pct) >= 10 else 1).removesuffix(',0')} %"
+
+
+def cambio_censos(lat: float, lon: float, radio_m: int, ahora: dict[str, int] | None) -> dict[str, str] | None:
+    """Cuánto cambió la gente del radio entre el Censo 2017 y el de 2024. None si no hay con qué comparar.
+
+    Cada censo suma sus propias manzanas con centro dentro del radio: entre un censo y otro las manzanas se dividen,
+    se juntan o se redibujan, así que se compara el área y no manzana por manzana."""
+    if not ahora:
+        return None
+    try:
+        antes = sumar(manzanas(lat, lon, radio_m, "2017"), SUMAS_2017)
+    except SinServicio:
+        return _dato("censos", "Cambio desde el Censo 2017", "Sin dato ahora", certeza="sin_dato", fuente=INE_2017,
+                     detalle="El servicio de manzanas del Censo 2017 no respondió. Prueba de nuevo en un rato.")
+    if not antes["personas"] and not ahora.get("personas"):
+        return None
+    p0, p1 = antes["personas"], ahora.get("personas") or 0
+    v0, v1 = antes["viviendas"], ahora.get("viviendas") or 0
+    if not p0:
+        detalle = (f"En 2017 no había manzanas con gente a menos de {_distancia(radio_m)}; en 2024 viven "
+                   f"{_miles(p1)} personas en {_miles(v1)} viviendas.")
+    else:
+        detalle = (f"Personas: {_miles(p0)} en 2017 y {_miles(p1)} en 2024 ({_cambio(p0, p1)}). "
+                   f"Viviendas: {_miles(v0)} y {_miles(v1)} ({_cambio(v0, v1)}).")
+        d0, d1 = antes["deptos"], ahora.get("deptos") or 0
+        if d0 or d1:
+            detalle += f" Departamentos: {_miles(d0)} y {_miles(d1)}."
+    return _dato("censos", "Cambio desde el Censo 2017", f"{_cambio(p0, p1)} personas" if p0 else "Barrio nuevo",
+                 fuente=INE_2017, detalle=detalle,
+                 nota="Cada censo suma sus manzanas urbanas con centro dentro del radio; las manzanas cambian de forma "
+                      "entre un censo y otro, por eso se compara el área y no manzana por manzana.")
 
 
 def _dato(clave: str, etiqueta: str, valor: str, *, detalle: str = "", certeza: str = "oficial",
@@ -261,7 +313,32 @@ def proyectos(lat: float, lon: float, radio_m: int, slugs: list[str]) -> dict[st
                                    "distancia_m": round(d)}
     lista = sorted(vistos.values(), key=lambda p: p["distancia_m"])
     por_estado = {e: sum(1 for p in lista if p["estado"] == e) for e in ESTADOS}
-    return {"total": len(lista), "por_estado": por_estado, "lista": lista[:12], "fecha": fecha}
+    anios = [str(p.get("fecha") or "")[:4] for p in lista]
+    por_anio = {a: anios.count(a) for a in sorted(set(anios)) if a.isdigit()}
+    return {"total": len(lista), "por_estado": por_estado, "por_anio": por_anio, "sin_fecha": anios.count("") +
+            sum(1 for a in anios if a and not a.isdigit()), "lista": lista[:12], "fecha": fecha}
+
+
+def dato_por_anio(obras: dict[str, Any], radio_m: int) -> dict[str, str] | None:
+    """Cuántos proyectos de los del radio ingresaron cada año (la fecha de presentación al SEIA, o la que trae la
+    SMA). None si ninguno tiene fecha."""
+    por_anio: dict[str, int] = obras.get("por_anio") or {}
+    if not por_anio:
+        return None
+    desde = max(int(min(por_anio)), date.today().year - 9)  # los últimos diez años, año por año; lo anterior, junto
+    antes = sum(n for a, n in por_anio.items() if int(a) < desde)
+    partes = [f"{a}: {_miles(n)}" for a, n in por_anio.items() if int(a) >= desde]
+    if antes:
+        partes.insert(0, f"antes de {desde}: {_miles(antes)}")
+    recientes = sum(n for a, n in por_anio.items() if int(a) >= date.today().year - 4)
+    sin_fecha = obras.get("sin_fecha") or 0
+    return _dato("proyectos_por_anio", "Proyectos por año en que ingresaron",
+                 f"{_miles(recientes)} en los últimos 5 años" if recientes else "Ninguno en los últimos 5 años",
+                 fuente={"fuente": "SEIA y SMA (precarga)", "url": "https://seia.sea.gob.cl/busqueda/buscarProyecto.php",
+                         "fecha": obras.get("fecha") or ""},
+                 detalle=" · ".join(partes) + (f" · {_miles(sin_fecha)} sin fecha" if sin_fecha else ""),
+                 nota=f"Los mismos proyectos de arriba, a menos de {_distancia(radio_m)}: cuándo se presentaron, no "
+                      "cuándo se construyeron.")
 
 
 # Lo «más cercano» se busca hasta aquí. La precarga de una comuna trae también lo de sus vecinas, y en una isla la
@@ -355,6 +432,8 @@ def resumen(lat: float, lon: float, radio_m: int = RADIO_POR_DEFECTO) -> dict[st
     obras = proyectos(lat, lon, radio_m, slugs)
     entorno = servicios(lat, lon, radio_m, slugs, personas)
     datos = list(gente["datos"])
+    if (fila_censos := cambio_censos(lat, lon, radio_m, gente["totales"])) is not None:
+        datos.insert(1, fila_censos)  # justo después de las personas
     from hif.zona import capacidad  # aquí y no arriba: capacidad importa este módulo
     fila_colegios, _ = capacidad.dato_colegios(lat, lon)
     fila_consultorio, _ = capacidad.dato_consultorio(lat, lon)
@@ -366,6 +445,8 @@ def resumen(lat: float, lon: float, radio_m: int = RADIO_POR_DEFECTO) -> dict[st
                            detalle=(", ".join(partes) if partes else f"ninguno a menos de {_distancia(radio_m)}"),
                            nota="Solo los que tienen coordenadas propias. Los que el SEIA ubica en el centro de la "
                                 "comuna no se pueden contar por cuadra."))
+        if (fila_anios := dato_por_anio(obras, radio_m)) is not None:
+            datos.append(fila_anios)
         datos += entorno["datos"]
         # el consultorio del territorio va junto al más cercano; los colegios, al final de los servicios
         if fila_consultorio:

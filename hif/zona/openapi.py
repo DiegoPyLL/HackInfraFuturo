@@ -425,14 +425,18 @@ PATHS: dict[str, dict[str, Any]] = {
         "personas inscritas en el consultorio a cuyo territorio pertenece el punto (MINSAL) y las vacantes que "
         "ofrecieron los colegios con aporte del Estado a menos de 1 km (MINEDUC, Sistema de Admisión Escolar). Las "
         "manzanas y el consultorio se consultan en vivo, sin llave, y quedan en caché. Si el INE no responde, la "
-        "población va como `sin_dato`.",
+        "población va como `sin_dato`. La fila `censos` compara las personas y viviendas del radio con las del Censo "
+        "2017 (sus manzanas urbanas, del mismo servicio del INE), y `proyectos_por_anio` cuenta los proyectos del "
+        "radio por año en que ingresaron.",
         _json(_obj({"punto": _obj({"lat": _n(), "lon": _n()}), "radio_m": _i(),
                     "comuna": {"type": ["object", "null"], "description": "cut, comuna y región del punto."},
                     "poblacion": _obj({"certeza": CERTEZA, "totales": {"type": ["object", "null"]}, "motivo": _s()}),
                     "datos": _lista(_obj({"clave": _s(), "etiqueta": _s(), "valor": _s(), "detalle": _s(),
                                           "certeza": CERTEZA, "fuente": _s(), "url": _s(), "fecha": _s(), "nota": _s()}),
                                     "Cada cifra, lista para mostrar, con su fuente."),
-                    "proyectos": _obj({"total": _i(), "por_estado": {"type": "object"}, "lista": _lista({"type": "object"})}),
+                    "proyectos": _obj({"total": _i(), "por_estado": {"type": "object"},
+                                       "por_anio": {"type": "object", "description": "Año en que ingresaron ▶ cuántos."},
+                                       "sin_fecha": _i(), "lista": _lista({"type": "object"})}),
                     "puntos": _lista({"type": "object"}, "Los servicios más cercanos, para marcarlos en el mapa."),
                     "manzanas": {"type": "object", "description": "FeatureCollection con las manzanas y sus personas."},
                     "aviso": _s()})),
