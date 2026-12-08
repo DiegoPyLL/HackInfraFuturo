@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { comunas as pedirComunas } from "../api";
 import { centro, cuantas, type Delimitar, enlaceIndice, escalaDe, estilos, lectura, palabras, percentil, RANGOS, sinTildes, textoValor } from "../comunas";
 import type { CapaComunas, ComunasMapa, FeatureComuna, IndicadorComunas, Marca, PropsComuna } from "../tipos";
-import { fechaCorta, miles } from "./comun";
+import { fechaCorta, miles } from "./comun";
+import { AsaHoja } from "./AsaHoja";
 
 type Ambito = "region" | "todas";
 
@@ -108,6 +109,7 @@ export function ControlComunas({ comuna, oscuro, abierto, onAbrir, onCapa, onIr 
       </button>
       {abierto && (
         <div id="lista-comunas" className="control-capas-lista">
+          <AsaHoja onCerrar={() => onAbrir(false)} />
           <label className="capa-interruptor">
             <input type="checkbox" checked={activa} onChange={() => setActiva(!activa)} />
             <span className="capa-texto">

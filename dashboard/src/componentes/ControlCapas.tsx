@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Afectacion, CapaMapa, Certeza, ImagenCapa } from "../tipos";
-import { CERTEZA, fechaCorta, miles } from "./comun";
+import { CERTEZA, fechaCorta, miles } from "./comun";
+import { AsaHoja } from "./AsaHoja";
 
 /** Las capas del aire no vienen en `proyectos.capas`: el globo las dibuja aparte y las prende con estas llaves. */
 export const CAPAS_AIRE = { fuentes: "aire:fuentes", pluma: "aire:pluma", sinca: "aire:sinca" } as const;
@@ -131,6 +132,7 @@ export function ControlCapas({ capas, afectacion, apagadas, onCambiar, abierto: 
       </button>
       {abierto && (
         <div id="lista-capas" className="control-capas-lista">
+          <AsaHoja onCerrar={() => setAbierto(false)} />
           {aire.length > 0 && (
             <fieldset>
               <legend>Contaminación del aire</legend>

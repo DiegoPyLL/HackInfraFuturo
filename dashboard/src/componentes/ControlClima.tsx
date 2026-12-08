@@ -4,7 +4,8 @@ import { escalaClima, estilosClima, type FiltroClima, nombreDia, rangosClima, SE
          topeUmbral, umbralInicial, valorClima } from "../clima";
 import { centro, sinTildes } from "../comunas";
 import type { CapaComunas, ClimaMapa, ComunasMapa, FeatureComuna, Marca } from "../tipos";
-import { miles } from "./comun";
+import { miles } from "./comun";
+import { AsaHoja } from "./AsaHoja";
 
 type Ambito = "todas" | "region";
 
@@ -105,6 +106,7 @@ export function ControlClima({ comuna, oscuro, abierto, onAbrir, onCapa, onIr }:
       </button>
       {abierto && (
         <div id="lista-clima" className="control-capas-lista">
+          <AsaHoja onCerrar={() => onAbrir(false)} />
           <label className="capa-interruptor">
             <input type="checkbox" checked={activa} onChange={() => setActiva(!activa)} />
             <span className="capa-texto">

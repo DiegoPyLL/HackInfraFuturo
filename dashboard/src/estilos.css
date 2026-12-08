@@ -880,6 +880,7 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .app-globo:has(.pestanas) .controles-globo { top: 104px; }
 .app-globo:has(.pestanas) .globo-ficha { top: 152px; }
 .hoja-ampliar { display: none; }
+.asa-hoja { display: none; } /* la cabecera de las hojas del celular */
 
 /* ---------- celular: el mapa arriba y una hoja que sube desde abajo ----------
    Antes: la barra, dos filas de botones, el control del viento flotando al medio y los botones de zoom dejaban el mapa
@@ -928,6 +929,12 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
     padding: 16px 14px calc(14px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--superficie);
     animation-name: entrar-abajo;
   }
+
+  /* su cabecera: el asa para bajarla con el dedo y la × (se queda arriba aunque la hoja se deslice por dentro) */
+  .asa-hoja { position: sticky; top: -16px; z-index: 1; flex: none; display: flex; align-items: center; justify-content: center; height: 40px; margin: -16px -14px -6px; border-radius: 20px 20px 0 0; background: var(--superficie); touch-action: none; cursor: grab; }
+  .asa-hoja-barra { width: 40px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--texto-2) 45%, transparent); }
+  .asa-hoja-cerrar { position: absolute; top: 0; right: 4px; width: 44px; height: 40px; padding: 0; border: 0; background: none; color: var(--texto-2); font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+  .control-capas-lista { transition: translate 200ms var(--ease-out); }
 
   /* navegar: en el celular se acerca con dos dedos, así que los botones de zoom sobran */
   .navegacion-globo, .app-globo:has(.panel.abierto) .navegacion-globo { right: 8px; top: 112px; transform: none; }

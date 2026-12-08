@@ -4,7 +4,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { MapaConfig } from "../tipos";
-import { centro, duracion } from "./camara";
+import { centro, duracion } from "./camara";
+import { AsaHoja } from "../componentes/AsaHoja";
 
 /**
  * «Antes y después»: el mapa partido por una línea que se arrastra. A la izquierda, el mosaico de un año; a la
@@ -95,6 +96,7 @@ export function Division({ viewer, modo, ranura, abierto, onAbrir }: Props) {
       </button>
       {abierto && (
         <div id="panel-division" className="control-capas-lista division-panel">
+          <AsaHoja onCerrar={() => onAbrir(false)} />
           {!puede ? (
             <p className="nota">En el modo Google 3D no se puede comparar: el mapa es una foto 3D y no admite otras imágenes encima.</p>
           ) : (

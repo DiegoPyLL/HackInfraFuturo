@@ -15,7 +15,8 @@ import type {
 } from "../tipos";
 import { duracion } from "./camara";
 import { STATUS } from "./colores";
-import { escribirEnlace, type PuntoEnlace } from "./enlace";
+import { escribirEnlace, type PuntoEnlace } from "./enlace";
+import { AsaHoja } from "../componentes/AsaHoja";
 
 type Modo = MapaConfig["proveedor"];
 interface Punto { lat: number; lon: number }
@@ -586,6 +587,7 @@ export function Cuadra({ viewer, modo, ranura, lugar, abierto, onAbrir, onCaptur
       {eligiendo && !abierto && <p className="cuadra-ayuda">Toca el mapa en el punto que te interesa</p>}
       {abierto && (
         <div id="panel-cuadra" className="control-capas-lista cuadra-panel">
+          <AsaHoja onCerrar={() => onAbrir(false)} />
           {!punto || eligiendo ? (
             <>
               <p className="cuadra-titulo">Toca el mapa en el punto que te interesa</p>
