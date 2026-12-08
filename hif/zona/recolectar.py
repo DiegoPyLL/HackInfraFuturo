@@ -150,12 +150,56 @@ def _comuna_en(lat: float, lon: float, direccion: dict[str, Any]) -> str:
     return (inversa or {}).get("name") or direccion.get("city") or direccion.get("town") or ""
 
 
+CANDIDATOS_COMUNA = 10  # resultados que se piden cuando el texto dice en qué comuna buscar
+
+
+@lru_cache(maxsize=1)
+def _nombres_comunas() -> dict[str, str]:
+    """Clave ▶ nombre oficial de las 346 comunas (de sus límites precargados, sin red)."""
+    from hif.zona import lugar as limites  # aquí y no arriba: ese módulo importa este
+    return {_clave_comuna(p.get("comuna") or ""): p.get("comuna") or "" for p, _, _ in limites._limites()}
+
+
+def _comuna_llamada(texto: str) -> str | None:
+    """El nombre oficial si el texto es exactamente una comuna («Providencia», «comuna de Providencia»)."""
+    t = re.sub(r"^\s*comuna\s+de\s+", "", texto, flags=re.IGNORECASE).strip()
+    return _nombres_comunas().get(_clave_comuna(t)) if t else None
+
+
+def _en_comuna(r: dict[str, Any], comuna: str) -> bool:
+    from hif.zona import lugar as limites
+    c = limites.comuna_en(float(r["lat"]), float(r["lon"]))
+    return bool(c) and _clave_comuna(c.get("nombre") or "") == _clave_comuna(comuna)
+
+
+def _preferido(r: dict[str, Any]) -> tuple[int, int]:
+    """Entre los de la comuna pedida: primero el que tiene el número, después una calle (no un local que solo está
+    en esa calle: «Avenida Matta 500» devolvía primero una parroquia de una avenida Matta de Quilicura)."""
+    return (0 if (r.get("address") or {}).get("house_number") else 1, 0 if r.get("category") == "highway" else 1)
+
+
 def _buscar(texto: str, **extra: Any) -> tuple[Lugar, dict[str, Any]]:
-    """Texto ▶ (`Lugar`, el resultado crudo de Nominatim, con su caja y, si se pidió, su polígono)."""
-    resultados = _osm("/search", {"q": texto, "limit": 1, "countrycodes": "cl", **extra})
+    """Texto ▶ (`Lugar`, el resultado crudo de Nominatim, con su caja y, si se pidió, su polígono).
+
+    Nominatim lee «Santiago» como todo el Gran Santiago, así que lo que va después de la coma no lo ubica. Por eso:
+    - si lo de antes de la coma es una comuna y no trae número, se busca esa comuna: «Providencia, Santiago» es la
+      comuna de Providencia, no la calle Providencia de Maipú;
+    - si lo último nombra una comuna, se elige un resultado que caiga dentro de ella."""
+    partes = [x.strip() for x in texto.split(",") if x.strip()]
+    sola = _comuna_llamada(partes[0]) if partes and not re.search(r"\d", partes[0]) else None
+    if sola and (len(partes) >= 2 or _clave_comuna(partes[0]) != _clave_comuna(sola)):  # también «comuna de X»
+        lugar, r = _buscar(sola, **extra)
+        lugar.texto = texto
+        return lugar, r
+    pedida = _comuna_llamada(partes[-1]) if len(partes) >= 2 else None
+    resultados = _osm("/search", {"q": texto, "limit": CANDIDATOS_COMUNA if pedida else 1, "countrycodes": "cl",
+                                  **extra})
     if not resultados:
         raise SinLugar(f"No encontramos «{texto}» en Chile. Prueba con calle y número, o con el nombre de la comuna.")
     r = resultados[0]
+    dentro = sorted((x for x in resultados if _en_comuna(x, pedida)), key=_preferido) if pedida else []
+    if dentro:
+        r = dentro[0]
     direccion = r.get("address") or {}
     lat, lon = float(r["lat"]), float(r["lon"])
     if direccion.get("road") or direccion.get("house_number"):
@@ -164,7 +208,7 @@ def _buscar(texto: str, **extra: Any) -> tuple[Lugar, dict[str, Any]]:
         alcance = "comuna"
     else:
         alcance = "sector"
-    comuna = (r.get("name") if alcance == "comuna" else "") or _comuna_en(lat, lon, direccion)
+    comuna = (r.get("name") if alcance == "comuna" else "") or (pedida if dentro else "") or _comuna_en(lat, lon, direccion)
     nombre = r.get("name") or texto
     if alcance == "punto":
         nombre = " ".join(x for x in (direccion.get("road"), direccion.get("house_number")) if x) or nombre

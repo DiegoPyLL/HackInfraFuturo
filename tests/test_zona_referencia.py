@@ -217,3 +217,48 @@ def test_las_cabeceras_versionadas():
     assert len(cabeceras) > 340
     assert cabeceras["isla-de-pascua"]["cabecera"] == "Hanga Roa"
     assert cabeceras["aysen"]["cabecera"] == "Puerto Aysén" and cabeceras["ohiggins"]["cabecera"] == "Villa O'Higgins"
+
+
+@pytest.fixture
+def santiago(monkeypatch):
+    """Nominatim como respondió el 8-dic-2026 (resumido): «Santiago» lo lee como todo el Gran Santiago."""
+    from hif.zona import lugar as limites
+    vistas = []
+
+    def r(nombre, cat, tipo, lat, lon, **direccion):
+        return {"name": nombre, "category": cat, "addresstype": tipo, "lat": lat, "lon": lon, "address": direccion}
+    respuestas = {
+        "Providencia, Santiago": [r("Providencia", "highway", "road", "-33.4828", "-70.7440", road="Providencia")],
+        "Providencia": [r("Providencia", "boundary", "city", "-33.4322", "-70.6095")],
+        "Avenida Matta 500, Santiago": [
+            r("Parroquia Nuestra Señora del Carmen", "amenity", "amenity", "-33.3655", "-70.7295",
+              road="Avenida Manuel Antonio Matta"),
+            r("Avenida Manuel Antonio Matta", "highway", "road", "-33.4599", "-70.6523", road="Avenida Manuel Antonio Matta")],
+    }
+
+    def osm(ruta, params):
+        if ruta == "/reverse":
+            return {"name": "Quilicura" if float(params["lat"]) > -33.4 else "Maipú"}
+        vistas.append((params["q"], params["limit"]))
+        return respuestas.get(params["q"], [])
+    monkeypatch.setattr(recolectar, "_osm", osm)
+    monkeypatch.setattr(recolectar, "_nombres_comunas", lambda: {"providencia": "Providencia", "santiago": "Santiago",
+                                                                 "maipu": "Maipú", "quilicura": "Quilicura"})
+    monkeypatch.setattr(recolectar, "_cabeceras", lambda: {})
+    monkeypatch.setattr(limites, "comuna_en", lambda lat, lon: {"nombre": "Quilicura" if lat > -33.4 else
+                                                                 "Maipú" if lon < -70.7 else "Santiago"})
+    return vistas
+
+
+def test_una_comuna_antes_de_la_coma_es_esa_comuna(santiago):
+    """«Providencia, Santiago» caía en una calle Providencia de Maipú."""
+    for texto in ("Providencia, Santiago", "comuna de Providencia"):
+        lugar = recolectar.geocodificar(texto)
+        assert (lugar.alcance, lugar.comuna, lugar.lat) == ("comuna", "Providencia", -33.4322) and lugar.texto == texto
+
+
+def test_la_comuna_despues_de_la_coma_elige_el_resultado(santiago):
+    """«Avenida Matta 500, Santiago» caía en una parroquia de una avenida Matta de Quilicura."""
+    lugar = recolectar.geocodificar("Avenida Matta 500, Santiago")
+    assert (lugar.comuna, lugar.lat, lugar.alcance) == ("Santiago", -33.4599, "punto")
+    assert ("Avenida Matta 500, Santiago", recolectar.CANDIDATOS_COMUNA) in santiago
