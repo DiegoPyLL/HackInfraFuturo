@@ -150,15 +150,15 @@ def compartir() -> str:
 
 def logo_de_carga() -> str:
     """El logo de la pantalla de carga (dashboard/index.html): va escrito dentro de la página para que se vea al
-    instante, antes de que lleguen la letra y el código. El nombre es un trazo, con un decimal para que pese poco."""
+    instante, antes de que lleguen la letra y el código. El nombre es un trazo, con un decimal para que pese poco.
+    Las medidas del rombo y del ojo (en index.html, como porcentajes) son las mismas de `simbolo()`."""
     trazo, ancho = texto_a_trazo(NOMBRE, 800, 40, 0, 32, -0.04)
     trazo = re.sub(r"-?\d+\.\d+", lambda m: f"{float(m.group()):.1f}".rstrip("0").rstrip("."), trazo)
-    return f"""<div class="carga-marca">
-          <svg class="carga-simbolo" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true">
-            <rect x="10.5" y="10.5" width="43" height="43" rx="9" transform="rotate(45 32 32)" fill="{AMARILLO}"/>
-            <circle cx="32" cy="32" r="11.5" fill="none" stroke="{NEGRO}" stroke-width="6"/>
-            <circle class="carga-punto" cx="32" cy="32" r="3.6" fill="{NEGRO}"/>
-          </svg>
+    # El símbolo va armado con cajas, no con un SVG: así el navegador mueve el ojo en un hilo aparte (solo cambia
+    # `transform`) y la animación no se entrecorta mientras el hilo principal está ocupado cargando el mapa.
+    return f"""<div class="carga-marca" aria-hidden="true">
+          <div class="carga-rombo"></div>
+          <div class="carga-ojo"><div class="carga-iris"><div class="carga-pupila"></div></div></div>
         </div>
         <svg class="carga-nombre" viewBox="0 0 {ancho:.0f} 42" width="{ancho:.0f}" height="42" role="img" aria-label="{NOMBRE}">
           <path d="{trazo}" fill="#fff"/>

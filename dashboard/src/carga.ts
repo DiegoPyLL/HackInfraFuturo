@@ -14,9 +14,10 @@ export function quitarCarga(): void {
   if (pedida) return;
   pedida = true;
   const pantalla = document.getElementById("carga");
-  if (!pantalla) return;
+  if (!pantalla) { document.documentElement.classList.remove("cargando"); return; }
   const falta = Math.max(0, MINIMO_MS - performance.now()); // performance.now() cuenta desde que se abrió la página
   window.setTimeout(() => {
+    document.documentElement.classList.remove("cargando"); // las animaciones de entrada de la app parten ahora
     pantalla.classList.add("carga-fuera");
     window.setTimeout(() => pantalla.remove(), SALIDA_MS);
   }, falta);
