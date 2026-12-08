@@ -8,8 +8,11 @@ se calcula dónde estará el sol con `hif.zona.sol` (fórmulas de la NOAA). La r
 El veredicto sale de los minutos de sol directo que el pronóstico da para esa hora (`sunshine_duration`), no solo del
 porcentaje de nubes: un cielo «98 % cubierto» de nubes altas y delgadas deja pasar el sol.
 
-Lo que **no** dice: si a esa hora un edificio, un árbol o un cerro le da sombra a esa casa. El pronóstico es del cielo
-sobre el barrio. La sombra de un edificio se estudia en «Tu cuadra».
+Además se revisa si algo le tapa el sol a ese punto (`hif.zona.obstaculos`): la sombra de los edificios vecinos, con
+el mismo método del estudio de sombras de «Tu cuadra», y el relieve hacia donde está el sol.
+
+Lo que **no** ve: los árboles (no hay un mapa público con su altura) y los edificios que OpenStreetMap no tiene o no
+les conoce la altura. Por eso esa parte sale como aproximada.
 
 Open-Meteo: gratis y sin llave para uso no comercial, datos CC BY 4.0 (igual que `hif.zona.clima`).
 """
@@ -24,7 +27,7 @@ from typing import Any
 
 import httpx
 
-from hif.zona import sol
+from hif.zona import obstaculos, sol
 from hif.zona.tipos import Dato, Lugar
 
 URL = "https://api.open-meteo.com/v1/forecast"
@@ -34,10 +37,11 @@ URL_FUENTE = "https://open-meteo.com/"
 RESPONSABLE = "Open-Meteo (modelos ECMWF, GFS, ICON y otros)"
 DIAS = 7
 VARIABLES = ("sunshine_duration", "cloud_cover", "is_day", "uv_index", "temperature_2m", "precipitation_probability")
-SIN_SOMBRA = ("Es el cielo sobre el barrio: no descuenta la sombra que a esa hora puedan dar un edificio, un árbol o un "
-              "cerro vecino.")
-NO_SABEMOS = ("Si a esa hora un edificio, un árbol o un cerro le da sombra justo a tu casa: el pronóstico es del cielo "
-              "sobre el barrio. La sombra de un edificio se puede revisar en «Tu cuadra».")
+SIN_SOMBRA = ("La sombra de los vecinos y del relieve es aproximada: usa las alturas de OpenStreetMap (o estimadas), "
+              "suelo plano y el punto donde quedó ubicada la dirección. No cuenta los árboles.")
+NO_SABEMOS = ("Si un árbol le da sombra a esa hora: no hay un mapa público con la altura de los árboles. Tampoco entran "
+              "los edificios que OpenStreetMap no tiene dibujados o no les conoce la altura.")
+URL_OSM = "https://www.openstreetmap.org/copyright"
 
 _SEMANA = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 _MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
@@ -201,12 +205,27 @@ def datos(lugar: Lugar, pedido: Pedido, ahora: datetime | None = None) -> list[D
     hoy = ahora.date().isoformat()
     comun = {"fuente": FUENTE, "url": URL_FUENTE, "fecha": hoy, "responsable": RESPONSABLE, "certeza": "aproximado"}
     horas = pedido.horas or (12,)  # sin hora: el mediodía de ese día, y el resumen del día dice el resto
+    aprox = {**comun, "fuente": obstaculos.FUENTE, "url": URL_OSM, "responsable": "OpenStreetMap · Copernicus · NOAA"}
+    vecinos: tuple[list, int] | None = None
     salida: list[Dato] = []
     for h in horas:
         m = _momento(h, pedido.dia, ahora)
         frase, numeros = _frase(m, ahora, donde, lugar.lat, lugar.lon, p)
+        tapa: dict[str, Any] | None = None
+        if numeros["sol"] in ("si", "parcial", "poco"):  # hay sol en el cielo: ¿le llega a ese punto?
+            try:
+                vecinos = vecinos if vecinos is not None else obstaculos.vecinos(lugar.lat, lugar.lon)
+                tapa = obstaculos.revisar(lugar.lat, lugar.lon, m, vecinos)
+            except Exception:  # noqa: BLE001  (sin obstáculos se responde igual por el cielo)
+                tapa = None
+        if tapa and tapa["tapa"] in ("edificio", "relieve"):
+            numeros = {**numeros, "sol": "tapado", "obstaculo": tapa}
+            frase = f"{frase.replace('Sí: se espera sol', 'En el cielo habrá sol', 1)} {obstaculos.frase(tapa)}"
         salida.append(Dato(f"sol.hora_{h:02d}", "entorno", f"¿Habrá sol a las {m:%H:%M}?", frase, **comun,
                            advertencia=SIN_SOMBRA if numeros["sol"] != "noche" else "", extra={"sol": numeros}))
+        if tapa and tapa["tapa"] not in ("edificio", "relieve"):
+            salida.append(Dato(f"sol.obstaculos_{h:02d}", "entorno", f"¿Algo le tapa el sol a las {m:%H:%M}?",
+                               obstaculos.frase(tapa), **aprox, extra={"obstaculos": tapa}))
         if numeros.get("uv") is not None and numeros["sol"] not in ("noche", "sin_pronostico"):
             salida.append(Dato(f"sol.detalle_{h:02d}", "entorno", f"A las {m:%H:%M}",
                                f"A las {m:%H:%M} se esperan {_num(numeros['temperatura'])} °C, {_uv(numeros['uv'])} y "
@@ -220,6 +239,20 @@ def datos(lugar: Lugar, pedido: Pedido, ahora: datetime | None = None) -> list[D
                            f"{_cuando(m, ahora).capitalize()} el sol sale a las {p['daily']['sunrise'][j][11:16]} y se pone a "
                            f"las {p['daily']['sunset'][j][11:16]}; se pronostican {_num(horas_sol, 1)} horas de sol.",
                            **comun))
+        try:  # y en ese punto, descontando a los vecinos y el relieve
+            vecinos = vecinos if vecinos is not None else obstaculos.vecinos(lugar.lat, lugar.lon)
+            d = obstaculos.del_dia(lugar.lat, lugar.lon, m.date(), p["daily"]["sunrise"][j][11:16],
+                                   p["daily"]["sunset"][j][11:16], vecinos)
+        except Exception:  # noqa: BLE001
+            d = None
+        if d and d["desde"]:
+            quita = (f"los edificios vecinos le quitan unas {_num(d['horas_edificios'], 1)} horas"
+                     if d["horas_edificios"] else "los edificios vecinos con altura conocida no le quitan sol")
+            salida.append(Dato("sol.directo_dia", "entorno", "Sol directo en ese punto",
+                               f"≈ Con cielo despejado, ese punto puede recibir sol directo unas {_num(d['horas_directo'], 1)} "
+                               f"horas ese día, entre las {d['desde']} y las {d['hasta']}: {quita}, y el relieve y el sol "
+                               f"bajo del amanecer y el atardecer, unas {_num(d['horas_relieve'], 1)}.",
+                               **aprox, advertencia=SIN_SOMBRA, extra={"dia": d}))
     return salida
 
 

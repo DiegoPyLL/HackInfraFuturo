@@ -3,7 +3,7 @@ from datetime import datetime
 
 import pytest
 
-from hif.zona import asoleo, sol
+from hif.zona import asoleo, obstaculos, sol
 from hif.zona.tipos import Lugar
 
 # lunes 7 de diciembre de 2026, 23:40 en Chile: la hora en que llegó la pregunta original
@@ -33,6 +33,10 @@ def sin_red(monkeypatch):
         estado["llamadas"] += 1
         return _pronostico(estado["nubes"], estado["minutos"])
     monkeypatch.setattr(asoleo, "pronostico", falso)
+    # sin vecinos y con relieve plano: aquí se prueba el cielo (los obstáculos, en test_zona_obstaculos.py)
+    obstaculos._horizontes.clear()
+    monkeypatch.setattr(obstaculos, "vecinos", lambda lat, lon: ([], 0))
+    monkeypatch.setattr(obstaculos, "_alturas_terreno", lambda puntos: [650.0] * len(puntos))
     return estado
 
 
@@ -79,7 +83,9 @@ def test_12_am_responde_la_medianoche_y_el_mediodia(sin_red):
     assert sin_red["llamadas"] == 1                       # una sola consulta al pronóstico
     # cada punto cita su dato, con la fuente, y se dice lo que no se sabe (la sombra de los vecinos)
     assert all(p["citas"][0]["texto_citado"] == p["texto"] and p["citas"][0]["url"] for p in r["puntos"])
-    assert "sombra" in r["no_sabemos"][0]
+    assert "árbol" in r["no_sabemos"][0]
+    # con sol en el cielo se revisa además si algo lo tapa en ese punto, y el día entero
+    assert any(d.clave == "sol.obstaculos_12" for d in datos) and any(d.clave == "sol.directo_dia" for d in datos)
 
 
 def test_la_altura_del_sol_es_la_de_verdad(sin_red):
@@ -88,7 +94,7 @@ def test_la_altura_del_sol_es_la_de_verdad(sin_red):
     # 8 de diciembre a las 12:00 en Las Condes: el sol va subiendo por el este, a unos 68° (pasa por el norte a las 13:35)
     assert 60 < hora.extra["sol"]["elevacion"] < 75
     assert hora.extra["sol"]["sol"] == "si" and hora.certeza == "aproximado" and hora.fuente
-    assert "sombra" in hora.advertencia
+    assert "árboles" in hora.advertencia
 
 
 @pytest.mark.parametrize("nubes, minutos, empieza", [
