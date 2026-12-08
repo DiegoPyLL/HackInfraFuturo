@@ -274,3 +274,50 @@ def test_respaldar_copia_una_vez_al_dia_y_conserva_las_ultimas(tmp_path):
     antes = copia.stat().st_mtime_ns
     almacen.guardar("https://seia.sea.gob.cl/y", "otra")
     assert almacen.respaldar(carpeta, conservar=2) == copia and copia.stat().st_mtime_ns == antes
+
+
+# ---------- lo guardado, para la ficha del mapa ----------
+
+def test_resumen_del_expediente_para_la_ficha():
+    assert se.resumen(f"seia:{ID}") == {"disponible": False, "id": ID,
+                                        "motivo": "Este proyecto todavía no se ha leído del SEIA."}
+    se.leer([proyecto()], tope=10, scrape=Firecrawl(), hilos=1, aviso=lambda _: None)
+    r = se.resumen(f"seia:{ID}")
+    assert r["disponible"] and r["estado"] == "En Calificación" and r["inversion"] == "1.500,0000 Millones de Dólares"
+    assert r["descripcion"] == "Producción de cátodos de cobre a 65 km de Pozo Almonte." and r["certeza"] == "oficial"
+    assert r["url"] == se.URL["expediente"].format(id=ID) and r["leido"].endswith("Z")
+    d = r["documentos"]
+    assert (d["total"], d["primero"]) == (4, "2026-07-01")
+    # lo último primero, sin los avisos de notificación y sin nombres de personas
+    assert [x["documento"] for x in d["ultimos"]] == ["Anexo Participación Ciudadana", "Observación ciudadana",
+                                                      "Estudio de impacto ambiental"]
+    assert d["ultimos"][1]["de"] == "persona natural" and "novedades" not in r
+
+
+def test_resumen_dice_que_documentos_entraron_desde_la_lectura_anterior():
+    se.leer([proyecto()], tope=10, scrape=Firecrawl(), hilos=1, aviso=lambda _: None)
+    nueva = ("| 5 | 2026010099 | 2026-01-35-5 | [ICSARA](https://seia.sea.gob.cl/documentos/documento.php?idDocumento=1) "
+             "| Servicio Evaluación Ambiental, I Región de Tarapaca | Compañía Minera Cerro Colorado Ltda... "
+             "| 20/12/2026 09:00:00 | ![](https://seia.sea.gob.cl/img/go.svg) |")
+    se.leer([proyecto()], tope=10, dias=0, scrape=Firecrawl(expedientes=[expediente("x", nueva)]), hilos=1,
+            aviso=lambda _: None)
+    r = se.resumen(ID)
+    assert r["documentos"]["total"] == 5 and r["documentos"]["ultimos"][0]["documento"] == "ICSARA"
+    assert [x["documento"] for x in r["novedades"]["documentos"]] == ["ICSARA"]
+    assert r["novedades"]["documentos"][0]["fecha"] == "2026-12-20"
+
+
+def test_ruta_del_expediente(monkeypatch):
+    from starlette.testclient import TestClient
+
+    from hif.zona import api
+    cliente = TestClient(api.app)
+    assert cliente.get("/api/proyecto/expediente").status_code == 400
+    assert cliente.get("/api/proyecto/expediente?id=seia:abc").status_code == 400
+    assert cliente.get(f"/api/proyecto/expediente?id=seia:{ID}").json()["disponible"] is False
+    se.leer([proyecto()], tope=10, scrape=Firecrawl(), hilos=1, aviso=lambda _: None)
+    assert cliente.get(f"/api/proyecto/expediente?id=seia:{ID}").json()["documentos"]["total"] == 4
+    # en el sitio público el almacén no se consulta
+    monkeypatch.setenv("ZONA_PUBLICO", "1")
+    r = cliente.get(f"/api/proyecto/expediente?id=seia:{ID}").json()
+    assert r["disponible"] is False and "sitio público" in r["motivo"]

@@ -342,6 +342,19 @@ export interface Simulacion {
   manzanas: GeoManzanas; no_sabemos: string[]; aviso: string;
 }
 
+/** Un documento del expediente de un proyecto en el SEIA. `de`: quien lo remite («persona natural» si no es organismo). */
+export interface DocumentoSeia { fecha: string; documento: string; de: string; url: string }
+
+/** Lo que el almacén tiene del expediente de un proyecto del SEIA (hif/lentes/seia_expediente.py · `resumen`). */
+export interface ExpedienteSeia {
+  disponible: boolean; id: string; motivo?: string;
+  url?: string; fuente?: string; certeza?: Certeza; leido?: string;
+  estado?: string; inversion?: string; presentacion?: string; descripcion?: string;
+  documentos?: { total: number; primero: string; ultimos: DocumentoSeia[] };
+  /** los documentos que entraron entre las dos últimas lecturas */
+  novedades?: { desde: string; hasta: string; documentos: DocumentoSeia[] };
+}
+
 /** Altura que permite el plan regulador (hif/zona/norma.py): oficial donde el MINVU la publica; si no, zona y decreto. */
 export interface NormaCuadra {
   certeza: Certeza;

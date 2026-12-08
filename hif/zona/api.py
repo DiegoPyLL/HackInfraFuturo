@@ -26,6 +26,8 @@ muestra el progreso en vivo. `POST /api/preguntar` responde lo mismo de una vez,
     GET  /api/cuadra/edificios?lat=…&lon=…&radio=300     → edificios de OpenStreetMap con sus pisos, para verlos en 3D
     GET  /api/cuadra/alturas?lat=…&lon=…&radio=300       → altura estimada desde satélite y año en que aparece cada uno
     GET  /api/cuadra/norma?lat=…&lon=…&radio=300         → altura que permite el plan regulador, donde el MINVU la publica
+    GET  /api/proyecto/expediente?id=seia:2168781721     → lo guardado del expediente del SEIA: estado, inversión,
+                                                           descripción y los últimos documentos (del almacén, sin red)
     POST /api/cuadra/simular  {lat, lon, pisos, viviendas, frente_m?, fondo_m?, altura_m?, radio?}
                                                          → sombra el 21 de junio, gente que llega, traslados y plazas
     POST /api/cuadra/interpretar  {lat, lon, radio?, simulacion?, permiso?}
@@ -314,6 +316,15 @@ async def metodo_ruta(request: Request) -> JSONResponse:
     return JSONResponse(await run_in_threadpool(metodo.metodo, request.query_params.get("comuna", "")))
 
 
+async def proyecto_expediente(request: Request) -> JSONResponse:
+    """Lo que el almacén tiene del expediente de un proyecto del SEIA (hif/lentes/seia_expediente.py). Sin red."""
+    from hif.lentes import seia_expediente
+    try:
+        return JSONResponse(await run_in_threadpool(seia_expediente.resumen, request.query_params.get("id", "")))
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
 async def metricas_ruta(_: Request) -> JSONResponse:
     """Métricas de todo lo precargado (hif/zona/metricas.py): sin red, recalculadas como mucho una vez por minuto."""
     return JSONResponse(await run_in_threadpool(metricas.metricas))
@@ -558,6 +569,7 @@ app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url=
     Route("/api/cuadra/norma", cuadra_norma),
     Route("/api/cuadra/simular", cuadra_simular, methods=["POST"]),
     Route("/api/cuadra/interpretar", cuadra_interpretar, methods=["POST"]),
+    Route("/api/proyecto/expediente", proyecto_expediente),
     Route("/api/metricas", metricas_ruta),
     Route("/api/indice/metodo", metodo_ruta),
     Route("/api/salud-datos", salud_datos_ruta),

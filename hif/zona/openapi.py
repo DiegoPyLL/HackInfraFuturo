@@ -454,6 +454,22 @@ PATHS: dict[str, dict[str, Any]] = {
                        {"lat": -33.398, "lon": -71.693, "radio": 300, "simulacion": {"pisos": 8, "viviendas": 60},
                         "permiso": "2023 · Edificio · 60 unidades · 8 pisos"}),
         mcp="interpretar_cuadra")},
+    "/api/proyecto/expediente": {"get": _op(
+        "Herramientas", "El expediente de un proyecto del SEIA, de lo ya guardado",
+        "Lo que el almacén local tiene de un proyecto: su estado, la inversión, de qué se trata, cuántos documentos "
+        "tiene el expediente, los últimos y los que entraron desde la lectura anterior. No sale a la red ni gasta: lee "
+        "lo que dejó `scripts/leer_seia.py`. Responde `disponible: false` con su `motivo` si el proyecto todavía no se "
+        "ha leído o si es el sitio público, donde el almacén no se consulta.",
+        _json(_obj({"disponible": {"type": "boolean"}, "id": _s(), "motivo": _s(), "url": _s(), "fuente": _s(),
+                    "certeza": CERTEZA, "leido": _s("Cuándo se leyó del SEIA (ISO 8601, UTC)."), "estado": _s(),
+                    "inversion": _s(), "presentacion": _s(), "descripcion": _s(),
+                    "documentos": {"type": "object", "description": "`total`, `primero` y `ultimos` (fecha, documento, "
+                                                                    "de, url). Quien remite va con su nombre solo si "
+                                                                    "es un organismo o una empresa."},
+                    "novedades": {"type": "object", "description": "Los documentos que entraron entre las dos últimas "
+                                                                   "lecturas (`desde`, `hasta`, `documentos`)."}})),
+        parametros=[_q("id", _s(), "El id del proyecto en el SEIA, con o sin el prefijo `seia:`.", True,
+                       ejemplo="seia:2168781721")])},
     "/api/metricas": {"get": _op(
         "Comunas y métricas", "Inventario de lo precargado",
         "Todo lo que hay listo, sin red: por comuna (población, proyectos SEIA por estado, unidades SMA, "

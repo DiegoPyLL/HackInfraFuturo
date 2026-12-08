@@ -256,3 +256,57 @@ def leer(elegidos: list[dict[str, Any]], *, tope: int, dias: int = 7, solo: Iter
     with ThreadPoolExecutor(max_workers=max(1, hilos)) as grupo:
         list(grupo.map(una, cola))
     return cuenta
+
+
+# ---------- lo guardado, listo para mostrar ----------
+
+def _campo(texto: str, etiqueta: str) -> str:
+    """El valor que sigue a una etiqueta de la ficha («Estado Actual» ▸ «En Calificación»)."""
+    lineas = texto.splitlines()
+    for n, linea in enumerate(lineas):
+        if linea.strip() == etiqueta:
+            for valor in lineas[n + 1:n + 4]:
+                if valor.strip():
+                    return " ".join(valor.strip().lstrip("#").split())
+    return ""
+
+
+def resumen(id_expediente: str, *, ultimos: int = 5, max_descripcion: int = 600) -> dict[str, Any]:
+    """Lo que el almacén tiene de un proyecto, para la ficha del mapa: su estado, la inversión, de qué se trata, cuántos
+    documentos tiene el expediente, los últimos y los que entraron desde la lectura anterior. Sin red y sin gasto.
+
+    `disponible: false` con su `motivo` si el almacén no se puede consultar aquí (sitio público) o si el proyecto
+    todavía no se ha leído (scripts/leer_seia.py)."""
+    i = str(id_expediente or "").removeprefix("seia:").strip()
+    if not i.isdigit():
+        raise ValueError("Falta el id del proyecto en el SEIA (solo números).")
+    if not almacen.consultable():
+        return {"disponible": False, "id": i, "motivo": "El detalle de los expedientes no se consulta en el sitio público."}
+    ficha = almacen.pagina(URL["ficha"].format(id=i), max_caracteres=almacen.MAX_TEXTO)
+    exp = almacen.pagina(URL["expediente"].format(id=i), max_caracteres=almacen.MAX_TEXTO)
+    if not ficha and not exp:
+        return {"disponible": False, "id": i, "motivo": "Este proyecto todavía no se ha leído del SEIA."}
+    salida: dict[str, Any] = {"disponible": True, "id": i, "url": URL["expediente"].format(id=i),
+                              "fuente": "SEIA · expediente del proyecto, leído con Firecrawl", "certeza": "oficial",
+                              "leido": max(str((p or {}).get("ultima") or "") for p in (ficha, exp))}
+    if ficha:
+        texto = ficha["texto"]
+        descripcion = _campo(texto, "Descripción del Proyecto").replace("**", "")
+        salida.update(estado=_campo(texto, "Estado Actual"), inversion=_campo(texto, "Monto de Inversión"),
+                      presentacion=next((ln.split(":", 1)[1].strip() for ln in texto.splitlines()
+                                         if ln.startswith("## Forma de Presentación:")), ""),
+                      descripcion=descripcion[:max_descripcion].rsplit(" ", 1)[0] + "…"
+                      if len(descripcion) > max_descripcion else descripcion)
+    if exp:
+        docs = documentos(exp["texto"])
+        docs.sort(key=lambda d: (d["fecha"], d["n"]))
+        # los avisos de «Notificación de documento» cuentan en el total, pero no dicen nada del proyecto
+        de_fondo = [d for d in docs if not d["documento"].lower().startswith("notificación")] or docs
+        salida["documentos"] = {"total": len(docs), "primero": docs[0]["fecha"] if docs else "",
+                                "ultimos": [{k: d[k] for k in ("fecha", "documento", "de", "url")}
+                                            for d in reversed(de_fondo[-ultimos:])]}
+        if exp.get("versiones", 1) > 1 and (dif := almacen.diferencia(URL["expediente"].format(id=i))) and dif.get("de"):
+            nuevos = documentos("\n".join(ln[1:] for ln in dif["cambios"] if ln.startswith("+")))
+            salida["novedades"] = {"desde": dif["de"]["leido"][:10], "hasta": dif["a"]["leido"][:10],
+                                   "documentos": [{k: d[k] for k in ("fecha", "documento", "de", "url")} for d in nuevos]}
+    return salida

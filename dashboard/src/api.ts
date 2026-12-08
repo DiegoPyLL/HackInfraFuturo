@@ -1,6 +1,6 @@
 import type {
   AlturasCuadra, ClimaMapa, ComunasMapa, Consulta, Cuadra, EdificiosCuadra, EntradaSimulacion, Evento, Frase, Hallazgo,
-  InterpretacionCuadra, MapaConfig, NormaCuadra, Salud, Simulacion,
+  ExpedienteSeia, InterpretacionCuadra, MapaConfig, NormaCuadra, Salud, Simulacion,
 } from "./tipos";
 
 // Prefijo de la API: "/api", que Vite pasa a la API local en Python (hif/zona/api.py).
@@ -128,6 +128,13 @@ export async function simularEdificio(entrada: EntradaSimulacion, senal?: AbortS
 
 const punto = (lat: number, lon: number, radio: number) =>
   new URLSearchParams({ lat: String(lat), lon: String(lon), radio: String(radio) });
+
+/** Lo guardado del expediente de un proyecto del SEIA (`id`: «seia:123»). Sin red ni gasto: sale del almacén local. */
+export async function expedienteSeia(id: string, senal?: AbortSignal): Promise<ExpedienteSeia> {
+  const r = await fetch(`${API}/proyecto/expediente?id=${encodeURIComponent(id)}`, { signal: senal });
+  if (!r.ok) throw await error(r);
+  return r.json();
+}
 
 /** La altura que permite el plan regulador en el punto, donde el MINVU la publica. */
 export async function normaCuadra(lat: number, lon: number, radio: number, senal?: AbortSignal): Promise<NormaCuadra> {

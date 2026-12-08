@@ -554,6 +554,15 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .cuadra-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .cuadra-botones .enlace { padding: 0; font-size: 13px; }
 .ficha-cuadra { margin-top: 10px; }
+/* El expediente del SEIA dentro de la ficha de un proyecto (globo/Expediente.tsx) */
+.ficha-expediente { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--borde); }
+.ficha-expediente h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--texto-2); text-transform: none; }
+.ficha-expediente .globo-lista { margin-top: 2px; }
+.ficha-expediente .globo-lista a { overflow-wrap: anywhere; }
+.expediente-novedades { margin: 6px 0 8px; padding: 8px 10px; border-radius: 8px; background: var(--superficie-2); }
+.expediente-descripcion { margin: 6px 0; font-size: 13.5px; }
+.expediente-descripcion summary { cursor: pointer; color: var(--texto-2); }
+.expediente-descripcion .nota { margin-top: 6px; }
 .division-anios { display: flex; gap: 12px; }
 .division-anios label { display: flex; flex-direction: column; gap: 3px; flex: 1; font-size: 12.5px; color: var(--texto-2); }
 .division-anios select { height: 34px; padding: 0 8px; border-radius: var(--r-interno); border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); font: inherit; font-size: 15px; font-weight: 600; }

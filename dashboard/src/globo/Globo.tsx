@@ -24,6 +24,7 @@ import { colorNorma, principal } from "./colores";
 import { Cuadra, type PedidoCuadra } from "./Cuadra";
 import { Division } from "./Division";
 import { escribirEnlace, leerEnlace } from "./enlace";
+import { Expediente } from "./Expediente";
 import { ordenarEtiquetas } from "./etiquetas";
 import { Navegacion } from "./Navegacion";
 import { Pluma, RAMPA_CLARA, RAMPA_OSCURA, type FuentePluma, type VientoPluma } from "./pluma";
@@ -938,6 +939,7 @@ function Ficha({ s, escenario, comunas, comunaPorCut, onCerrar, onCuadra }: {
           <h3>{s.p.url ? <a href={s.p.url} target="_blank" rel="noreferrer">{s.p.nombre}</a> : s.p.nombre}</h3>
           {s.p.titular && <p className="nota">{s.p.titular}</p>}
           <small className="dato-fuente">{s.p.fuente}{s.p.fecha ? ` · ${s.p.fecha}` : ""}</small>
+          {s.p.id?.startsWith("seia:") && <Expediente id={s.p.id} />}
           {onCuadra && typeof s.p.lat === "number" && typeof s.p.lon === "number" && (() => {
             // un permiso de edificación del INE dice sus unidades y sus pisos: la simulación parte con esos números
             const pisos = s.p.tipo === "permiso" ? Number(/(\d+) pisos/.exec(s.p.nombre ?? "")?.[1]) : NaN;

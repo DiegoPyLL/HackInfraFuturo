@@ -334,8 +334,29 @@ almacén dice qué documento entró (`/v1/almacen/diferencia`, `/v1/almacen/camb
 - **Límite.** Un proyecto que cruza varias comunas queda anotado en una sola (la primera por orden alfabético): se
   encuentra por `entidad=seia:<id>` o por palabras, no siempre por comuna.
 
+**En el mapa.** Al tocar un proyecto del SEIA, su ficha muestra «Expediente en el SEIA»: el estado, la inversión,
+cuántos documentos tiene, los últimos con su enlace, los que entraron desde la lectura anterior y de qué se trata
+([Expediente.tsx](../dashboard/src/globo/Expediente.tsx)). Sale de `GET /api/proyecto/expediente?id=seia:<id>`, que lee
+el almacén sin salir a la red. Si el proyecto no se ha leído, o es el sitio público, la ficha queda como antes.
+
+**Traer los dictámenes de la Contraloría** (con Croma: 1 crédito por búsqueda de 20 resultados y 1 por dictamen):
+
+```bash
+uv run python scripts/leer_contraloria.py --tope 300                  # los temas de siempre, desde 2018
+uv run python scripts/leer_contraloria.py --tema "humedal urbano" --tope 40
+```
+
+[hif/lentes/contraloria.py](../hif/lentes/contraloria.py) busca diez temas (permiso de edificación, plan regulador
+comunal, Dirección de Obras, recepción definitiva, evaluación de impacto ambiental…) y guarda cada dictamen con su
+ficha (fecha, materia, normas en que se basa, si genera o aplica jurisprudencia, su estado, los dictámenes que cita y
+los que lo modificaron) y el texto completo. Un dictamen puede quedar reconsiderado: al traerlo de nuevo, el almacén
+lo muestra como cambio. No se guardan el destinatario ni las iniciales de los abogados, y del texto se quitan los
+nombres que vienen tras «don», «doña» o «señor». La comuna se saca de la materia o del texto cuando la nombra.
+Se leen con Croma y no con Firecrawl porque Croma ya los tiene ordenados; para una página cualquiera, el lector de
+Croma cuesta 10 créditos y Firecrawl 1.
+
 **Respaldo.** `almacen.respaldar()` deja una copia en `data/respaldos/almacen-AAAAMMDD.sqlite`, una por día, y conserva
-las tres últimas. `leer_seia.py` la hace antes de escribir. Es una copia en el mismo disco: protege de un archivo dañado
+las tres últimas. `leer_seia.py` y `leer_contraloria.py` la hacen antes de escribir. Es una copia en el mismo disco: protege de un archivo dañado
 o borrado por error, no de perder el computador.
 
 **Datos personales.** Al guardar se quitan RUT, correos y teléfonos. Los nombres no se pueden quitar de forma
