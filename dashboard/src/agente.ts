@@ -1,6 +1,6 @@
 import { useConversation } from "@elevenlabs/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { anotarHallazgo, vozSesion } from "./api";
+import { anotarHallazgo, sugerirMejora, vozSesion } from "./api";
 import { etiquetaLugar, MAX_EN_CURSO, type Investigacion } from "./investigaciones";
 import type { Consulta, Hallazgo } from "./tipos";
 import { detener as detenerNarracion, estadoVoces, useVoces } from "./voces";
@@ -15,6 +15,12 @@ export type Item =
   | { id: string; tipo: "aviso"; texto: string };
 
 export type EstadoAgente = "apagado" | "conectando" | "conectado" | "error";
+
+/** «/mejoras que se pueda…» (o «/mejora»): una sugerencia para el equipo. Devuelve el texto, o null si no es eso. */
+export function comandoMejoras(texto: string): string | null {
+  const m = /^\/mejoras?(?=$|[\s:,.-])[\s:,.-]*/i.exec(texto.trim());
+  return m ? texto.trim().slice(m[0].length).trim() : null;
+}
 
 /**
  * Lo que terminó mientras conversaban (una investigación, el resumen comparativo). El turnero se lo cuenta a AnIA
@@ -397,6 +403,20 @@ export function useAgente(opciones: Opciones) {
   const enviar = useCallback((texto: string) => {
     const t = texto.trim();
     if (!t) return;
+    const mejora = comandoMejoras(t);
+    if (mejora !== null) { // va al equipo, no a AnIA: no abre la conversación ni gasta
+      agregar({ id: id(), tipo: "persona", texto: t });
+      if (!mejora) {
+        agregar({ id: id(), tipo: "aviso", texto: "Escribe tu idea después de /mejoras, por ejemplo: «/mejoras que se pueda descargar el mapa»." });
+        return;
+      }
+      const ultima = [...ref.current.items].reverse().find((x) => x.tipo === "investigando");
+      sugerirMejora({ texto: mejora, lugar: ref.current.comuna || (ultima?.tipo === "investigando" ? ultima.lugar : ""),
+                      pregunta: ultima?.tipo === "investigando" ? ultima.pregunta : "", pantalla: "chat" })
+        .then(() => agregar({ id: id(), tipo: "aviso", texto: "¡Gracias! Tu sugerencia le llegó al equipo, que la va a revisar." }))
+        .catch((e) => agregar({ id: id(), tipo: "aviso", texto: `No pudimos guardar tu sugerencia: ${(e as Error).message}` }));
+      return;
+    }
     saludoEnHilo();
     agregar({ id: id(), tipo: "persona", texto: t });
     ultimoEscrito.current = normal(t);

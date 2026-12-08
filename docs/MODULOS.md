@@ -85,6 +85,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [paginas.py](../hif/zona/paginas.py) | Firecrawl en la recolección de datos: leer las páginas que no tienen API. |
 | [peritaje.py](../hif/zona/peritaje.py) | Peritaje ciudadano: lo que revisa un perito, además de la norma y los proyectos, con fuentes oficiales. |
 | [plan.py](../hif/zona/plan.py) | Qué hace el agente según el tipo de consulta: qué buscar en la web además del radar y qué mostrar primero. |
+| [mejoras.py](../hif/zona/mejoras.py) | Las sugerencias que deja la gente con `/mejoras` en el chat: van al equipo, no a AnIA. Se guardan en `data/mejoras.jsonl` sin datos personales; se leen con `scripts/ver_mejoras.py` o `GET /api/mejoras`. |
 | [noticias.py](../hif/zona/noticias.py) | Noticias recientes de un lugar, buscadas con Firecrawl en los diarios: las que responden la pregunta de la persona y las de la comuna que tocan un tema del radar. El texto es el titular del medio, literal. |
 | [radar.py](../hif/zona/radar.py) | Radar de problemas recientes del territorio: inundaciones, aluviones, tsunami, volcanes, incendios, relaves, vertederos y quemas, agua. |
 | [recolectar.py](../hif/zona/recolectar.py) | Etapa 2a: recolección automática, sin IA. Cada recolector consulta un servicio público en vivo y devuelve `Dato`s. |
@@ -270,6 +271,7 @@ Más detalle con diagramas: [FLUJOS.md](FLUJOS.md). Instalación completa y serv
 | [precargar_salud.py](../scripts/precargar_salud.py) | Hospitales, CESFAM, urgencias y clínicas de cada lente, para la capa «salud» del globo (#110). |
 | [precargar_seguridad.py](../scripts/precargar_seguridad.py) | Casos policiales del CEAD y límite comunal de cada lente, para la capa «seguridad» del globo (#108). |
 | [precargar_snifa.py](../scripts/precargar_snifa.py) | Precarga el detalle de los procedimientos sancionatorios de la SMA (fichas SNIFA) en una o más lentes. |
+| [ver_mejoras.py](../scripts/ver_mejoras.py) | Muestra las sugerencias que dejó la gente con `/mejoras` en el chat, la más nueva primero, con el lugar y la pregunta que estaba mirando. |
 | [leer_contraloria.py](../scripts/leer_contraloria.py) | Trae con Croma los dictámenes de la Contraloría sobre permisos, planes reguladores y obras, y los guarda en el almacén, con un tope de créditos. |
 | [leer_seia.py](../scripts/leer_seia.py) | Lee con Firecrawl la ficha y el expediente de los proyectos del SEIA (en trámite primero) y los guarda en el almacén, con un tope de créditos. |
 | [precargar_territorio_sanitario.py](../scripts/precargar_territorio_sanitario.py) | Precarga el territorio operacional de las sanitarias (SISS) alrededor de una o más lentes (#107). |

@@ -125,7 +125,7 @@ def _op(tag: str, resumen: str, descripcion: str, respuesta: dict[str, Any], *, 
         op["x-mcp"] = mcp
         op["description"] += f"\n\nEn el MCP: `{mcp}`."
     for codigo in errores:
-        op["responses"][str(codigo)] = _json(ERROR, {400: "Entrada inválida", 404: "No existe",
+        op["responses"][str(codigo)] = _json(ERROR, {400: "Entrada inválida", 403: "No disponible en el sitio público", 404: "No existe",
                                                      500: "Falló la investigación",
                                                      502: "El servicio externo falló",
                                                      503: "Falta la llave del servicio",
@@ -605,6 +605,20 @@ PATHS: dict[str, dict[str, Any]] = {
         errores=(400, 502),
         cuerpo=_cuerpo(_obj({"texto": _s(), "lat": _n(), "lon": _n(), "lugar": _s(maxLength=200)}, ["texto"])))},
     **BITACORA,
+    "/api/mejoras": {
+        "post": _op(
+            "Acción", "Sugerir una mejora al equipo",
+            "Lo que la persona escribe con `/mejoras` en el chat: no va a AnIA, queda guardado para que el equipo lo "
+            "revise e implemente, con el lugar y la pregunta que estaba mirando. Sin RUT, correos, teléfonos ni "
+            "nombres tras un tratamiento (se quitan antes de guardar). No se guarda la IP.",
+            _json(_obj({"id": _s(), "texto": _s(), "guardada": {"type": "boolean", "const": True}})),
+            cuerpo=_cuerpo(_obj({"texto": _s(maxLength=1000), "lugar": _s(maxLength=200), "pregunta": _s(maxLength=200),
+                                 "pantalla": _s(maxLength=40)}, ["texto"]),
+                           {"texto": "que se pueda descargar el mapa en PDF", "lugar": "Vitacura"})),
+        "get": _op(
+            "Acción", "Las sugerencias guardadas",
+            "Para el equipo: las sugerencias de `/mejoras`, la más nueva primero. En el sitio público responde 403.",
+            _json(_obj({"mejoras": _lista({"type": "object"}), "archivo": _s()})), errores=(403,))},
     "/api/salud": {"get": _op(
         "Pantalla", "Estado y catálogos",
         "Qué servicios hay (IA, Firecrawl, voz, globo), las comunas precargadas, los tipos de consulta, perfiles, "

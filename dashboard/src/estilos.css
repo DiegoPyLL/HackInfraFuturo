@@ -154,6 +154,8 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .caja:focus-within { box-shadow: 0 0 0 2px var(--acento-borde), var(--sombra-flotante); }
 .caja-texto { width: 100%; min-height: 3.2em; max-height: 220px; field-sizing: content; resize: none; border: 0; outline: 0; background: transparent; padding: 8px 10px 4px; font-size: 17px; line-height: 1.45; }
 .caja-texto::placeholder, .caja-lugar input::placeholder { color: var(--texto-2); opacity: .8; }
+.caja-ayuda { margin: 0 0 6px; font-size: 12.5px; color: var(--texto-2); text-align: center; }
+.caja-ayuda code { font-size: 12px; }
 .caja-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .caja-lugar { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--superficie-2); color: var(--texto-2); min-width: 0; flex: 0 1 290px; }
 .caja-lugar:focus-within { box-shadow: 0 0 0 2px var(--acento-borde); color: var(--texto); }

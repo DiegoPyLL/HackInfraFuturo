@@ -326,6 +326,18 @@ al final la exportada en la shell. El error llega solo si todas están agotadas
 ([hif/services/firecrawl.py](../hif/services/firecrawl.py)).
 Los monitores no cambian de llave: viven en una cuenta y solo esa los ve.
 
+## 5 ter. `/mejoras`: lo que la gente le pide al equipo
+
+En el chat, un mensaje que empieza con `/mejoras` (o `/mejora`) **no va a AnIA**: queda guardado para que el equipo
+lo implemente, y el hilo confirma «Tu sugerencia le llegó al equipo». Bajo la caja del chat hay una pista que lo dice,
+y al escribir «/» la pista explica a dónde va.
+
+- **Dónde queda:** `data/mejoras.jsonl` (fuera de git), una por línea, con la fecha, el lugar y la pregunta que la
+  persona estaba mirando. Se lee con `uv run python scripts/ver_mejoras.py` o con `GET /api/mejoras`.
+- **Privacidad:** se quitan RUT, correos, teléfonos y los nombres tras «don», «señora», etc. No se guarda la IP.
+- **Sitio público:** se pueden dejar (con tope por IP), pero no leer (`GET` responde 403). En Render el disco se borra
+  con cada despliegue: hay que bajarlas antes, o pasarlas a la base de datos de la siguiente iteración.
+
 ## 6. El almacén: lo que leemos de la web no se pierde
 
 Antes, lo que traía Firecrawl en una investigación se usaba y se perdía, y las fichas del SNIFA quedaban como archivos

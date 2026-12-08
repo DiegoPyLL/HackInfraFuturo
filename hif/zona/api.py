@@ -464,6 +464,31 @@ async def actuar_ruta(request: Request) -> JSONResponse:
     return JSONResponse(actuar.plan(entrada))
 
 
+async def mejoras_ruta(request: Request) -> JSONResponse:
+    """`/mejoras` en el chat (hif/zona/mejoras.py). POST guarda una sugerencia para el equipo; GET las lista, solo
+    fuera del sitio público."""
+    from hif.zona import mejoras
+    if request.method == "GET":
+        if publico.activo():
+            return JSONResponse({"error": "Las sugerencias solo las lee el equipo."}, status_code=403)
+        return JSONResponse({"mejoras": await run_in_threadpool(mejoras.listar), "archivo": str(mejoras.ruta())})
+    if publico.limitado(request, "mejoras"):
+        return _demasiadas()
+    try:
+        cuerpo = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    if not isinstance(cuerpo, dict):
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    try:
+        fila = await run_in_threadpool(lambda: mejoras.guardar(
+            str(cuerpo.get("texto") or ""), lugar=str(cuerpo.get("lugar") or ""),
+            pregunta=str(cuerpo.get("pregunta") or ""), pantalla=str(cuerpo.get("pantalla") or "")))
+    except mejoras.MejoraInvalida as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return JSONResponse({"id": fila["id"], "texto": fila["texto"], "guardada": True})
+
+
 async def mensaje_ruta(request: Request) -> JSONResponse:
     """Un mensaje anónimo a los vecinos: queda en el mapa como reporte de la capa Calle, sin RUT, correos ni teléfonos."""
     if publico.activo():
@@ -582,6 +607,7 @@ app = FastAPI(title="Lo que viene · API", version=openapi.VERSION, openapi_url=
     Route("/api/actuar", actuar_ruta, methods=["POST"]),
     Route("/api/mensaje", mensaje_ruta, methods=["POST"]),
     *api_consultas.RUTAS,
+    Route("/api/mejoras", mejoras_ruta, methods=["GET", "POST"]),
 ])
 api_v1.instalar(app)
 # cada request a /api, /v1 y /mcp queda en la bitácora (hif/consultas.py), con su id en la cabecera X-Solicitud-Id

@@ -155,6 +155,12 @@ export function Conversacion({ agente, compacta, onDirecto, onLugar }: Props) {
 
       {agente.sinMicrofono && <p className="aviso aviso-microfono" role="alert">{agente.sinMicrofono}</p>}
 
+      {texto.trimStart().startsWith("/") ? (
+        <p className="caja-ayuda" role="note"><code>/mejoras</code> y tu idea: le llega al equipo que hace la app, no a AnIA.</p>
+      ) : !compacta && (
+        <p className="caja-ayuda">¿Una idea para mejorar la app? Escribe <code>/mejoras</code> y tu comentario.</p>
+      )}
+
       <form className="caja" onSubmit={enviar}>
         <label className="sr" htmlFor={compacta ? "mensaje-panel" : "mensaje"}>Tu mensaje</label>
         <textarea id={compacta ? "mensaje-panel" : "mensaje"} className="caja-texto" rows={compacta ? 1 : 2} maxLength={1000}
