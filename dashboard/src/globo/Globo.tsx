@@ -193,6 +193,7 @@ export default function Globo(props: Props) {
           animation: false, timeline: false, baseLayerPicker: false, geocoder: false, homeButton: false,
           sceneModePicker: false, navigationHelpButton: false, infoBox: false, selectionIndicator: false,
           fullscreenButton: false,
+          showRenderLoopErrors: false, // un error al dibujar lleva al mapa plano (ver más abajo), sin el panel de Cesium
           globe: m === "google3d" ? false : undefined,
           baseLayer: m === "google3d" ? false : m === "ion" ? ImageryLayer.fromWorldImagery({})
             : new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 })),
@@ -203,6 +204,13 @@ export default function Globo(props: Props) {
         return;
       }
       if (google) v.scene.primitives.add(google);
+      // #163: si el navegador le quita el contexto WebGL al globo (celular, poca memoria de GPU), el búfer de dibujo
+      // queda en 0×0 y Cesium falla con «Expected width to be greater than 0» y deja de dibujar para siempre, con un
+      // panel de error en inglés. Cesium no recupera el contexto, así que la app pasa al mapa plano, que sí funciona.
+      // (Al destruir el visor, Cesium suelta el contexto a propósito: eso no cuenta.)
+      v.scene.canvas.addEventListener("webglcontextlost", () => cancelado || onFallo("se perdió el acceso a la tarjeta gráfica"));
+      v.scene.renderError.addEventListener((_s: unknown, err: unknown) =>
+        onFallo((err as Error)?.message?.split("\n")[0] || "error al dibujar"));
       if (m === "ion") {
         v.scene.globe.depthTestAgainstTerrain = true;
         createOsmBuildingsAsync().then((t) => {
