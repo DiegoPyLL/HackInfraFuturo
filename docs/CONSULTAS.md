@@ -19,7 +19,7 @@ Código: [`hif/consultas.py`](../hif/consultas.py) (guardar y leer), [`hif/zona/
 | **«¿Te sirvió?»** | Sí o no y, si lo escribe, qué le faltó | `valoraciones` |
 | **El índice** | Búsqueda por palabras sin tildes ni mayúsculas en la pregunta, el lugar, la comuna, el tipo y la respuesta (SQLite FTS5) | `indice` |
 
-**Estados** de una consulta: `respondida` (con citas verificadas), `sin_respuesta` (sacó la ficha, sin respuesta
+**Estados** de una consulta: `respondida` (con citas verificadas), `prensa` (sin respuesta redactada, pero respondió con una frase textual de una noticia, con su medio y enlace), `sin_respuesta` (sacó la ficha, sin respuesta
 redactada), `aclaracion` (se detuvo a preguntar un dato), `fuera_de_alcance`, `error`, `cortada` (quien preguntó se fue)
 y `en_curso`.
 

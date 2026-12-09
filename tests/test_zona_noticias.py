@@ -428,3 +428,44 @@ def test_la_api_da_la_respuesta_de_la_prensa_como_texto():
     texto = contrato._texto(r)
     assert texto.startswith("Según latercera.com, 2026-08-13 (prensa, no es dato oficial): «un sitio eriazo")
     assert texto.endswith("https://www.latercera.com/x")
+
+
+@pytest.mark.parametrize("pregunta, frase, sirve", [
+    ("¿En qué calle de Las Condes hubo conejos?", "Habitantes del sector acusan que maquinaria pesada intervino un terreno", False),
+    ("¿En qué calle de Las Condes hubo conejos?", "un sitio eriazo ubicado en el cuadrante conformado por Visviri y Padre Hurtado", True),
+    ("¿Cuántos conejos había?", "una colonia de unos 200 conejos", True),
+    ("¿Cuántos conejos había?", "vecinos preocupados por la colonia", False),
+    ("¿Cuándo pasó?", "el 14 de agosto vecinos denunciaron", True),
+    ("¿Cuándo pasó?", "vecinos denunciaron", False),
+    ("¿Qué pasó con los conejos?", "cualquier frase de la noticia", True),
+])
+def test_la_frase_tiene_que_traer_lo_que_pide_la_pregunta(pregunta, frase, sirve):
+    assert noticias.responde_lo_pedido(pregunta, frase) is sirve
+
+
+def test_si_la_frase_no_trae_lo_pedido_se_lee_la_siguiente_noticia(monkeypatch):
+    """Caso real (8-dic-2026): T13 devolvió una frase textual sobre el terreno, sin la calle; La Tercera sí la dice."""
+    from hif.zona.tipos import Hecho, Referencia
+    noticias._lecturas.clear()
+    t13 = "https://www.t13.cl/noticia/conejos-las-condes"
+    tercera = "https://www.latercera.com/nacional/noticia/el-misterio-de-los-conejos-de-las-condes/"
+    hs = [Hecho("Vecinos denuncian masacre de conejos en Las Condes.", "2026-08-14", "", "pista",
+                [Referencia("Masacre de conejos", t13, "t13.cl")]),
+          Hecho("El misterio de los conejos de Las Condes: presentan querella.", "2026-08-13", "", "pista",
+                [Referencia("El misterio de los conejos", tercera, "latercera.com")])]
+    pagina_t13 = "Habitantes del sector acusan que maquinaria pesada intervino un terreno donde vivía una colonia de conejos."
+    respuestas = {t13: (pagina_t13, pagina_t13), tercera: (ARTICULO.split("\n\n")[1], ARTICULO)}
+    leidas = []
+
+    def preguntar(url, pregunta, modo="directQuote"):
+        leidas.append(url)
+        return respuestas[url]
+
+    monkeypatch.setattr(noticias, "disponible", lambda: True)
+    monkeypatch.setattr(firecrawl, "preguntar_pagina", preguntar)
+    r = noticias.desde_la_prensa("En que calle de las condes hubo una infestation de conejos?", hs, "Las Condes")
+    assert leidas == [t13, tercera] and r["medio"] == "latercera.com" and "Padre Hurtado" in r["frase"]
+
+
+def test_un_bus_que_se_quema_no_es_un_incendio_forestal():
+    assert noticias.tema_de("Bus del transporte público se incendia en la Costanera Norte en Vitacura") != "incendios"

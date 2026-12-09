@@ -184,6 +184,7 @@ VERSION_ESQUEMA = "1"
 ESTADOS = {
     "en_curso": "Todavía corriendo (o el proceso se cortó antes de terminar)",
     "respondida": "Respondió con citas verificadas",
+    "prensa": "Respondió con una frase textual de la prensa (no es dato oficial)",
     "sin_respuesta": "Sacó la ficha, pero sin una respuesta redactada",
     "aclaracion": "Se detuvo a preguntar un dato (casi siempre el lugar)",
     "fuera_de_alcance": "Fuera de lo que el sistema responde (precios, política…)",
@@ -478,6 +479,7 @@ class Registro:
         self.largo = 0
         self.n = 0
         self.forzado = ""
+        self.con_prensa = False  # respondió con una frase textual de la prensa
 
     # -- los eventos --
     def ver(self, e: dict[str, Any]) -> None:
@@ -512,7 +514,13 @@ class Registro:
             f["error"] = limpiar(e.get("mensaje"), 500)
         elif tipo == "respuesta":
             puntos = e.get("puntos") or []
-            f.update(respuesta=limpiar(e.get("respuesta") if e.get("disponible") else e.get("motivo")),
+            prensa = e.get("prensa") if not e.get("disponible") and isinstance(e.get("prensa"), dict) else None
+            if prensa:  # la frase textual de una noticia (hif/zona/noticias.py · desde_la_prensa)
+                self.con_prensa = True
+            texto = (f"Según {prensa.get('medio')} ({prensa.get('fecha')}, prensa): «{prensa.get('frase')}» "
+                     f"{prensa.get('url')}" if prensa else
+                     e.get("respuesta") if e.get("disponible") else e.get("motivo"))
+            f.update(respuesta=limpiar(texto),
                      con_respuesta=int(bool(e.get("disponible") and e.get("respuesta") and puntos)),
                      modelo=str(e.get("modelo") or "")[:80], puntos=len(puntos),
                      citas_descartadas=int(e.get("citas_descartadas") or 0),
@@ -549,6 +557,8 @@ class Registro:
             return "fuera_de_alcance"
         if f.get("con_respuesta"):
             return "respondida"
+        if self.con_prensa:
+            return "prensa"
         if f.get("error"):
             return "error"
         if f.get("aclaracion"):

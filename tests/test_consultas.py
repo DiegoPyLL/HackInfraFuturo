@@ -11,7 +11,7 @@ from hif.zona import api, investigar
 PREGUNTA = "¿Va a haber sol en mi casa a las 12? Soy el vecino Juan Pérez, mi RUT es 12.345.678-5 y mi correo juan@x.cl"
 
 
-def _eventos(respuesta=True, fuera=False, aclarar=False):
+def _eventos(respuesta=True, fuera=False, aclarar=False, prensa=False):
     yield {"evento": "etapa", "etapa": 1, "titulo": "Identificar la consulta"}
     yield {"evento": "clasificacion", "pregunta": PREGUNTA, "tipo": "impacto_entorno", "perfil": "vivo_aqui",
            "lugar": "Manuel Barrios 4479", "horizonte": "hoy", "motivo": "habla del sol", "lente": ""}
@@ -34,7 +34,10 @@ def _eventos(respuesta=True, fuera=False, aclarar=False):
     yield {"evento": "ficha", "datos": [{}, {}, {}], "hechos": [{}], "descartados": []}
     yield {"evento": "proyectos", "total": 7, "geojson": {"features": ["x" * 200_000]}}
     yield {"evento": "respuesta", "disponible": respuesta, "respuesta": "Sí: se espera sol a las 12:00." if respuesta else "",
-           "puntos": [{"texto": "a"}] if respuesta else [], "no_sabemos": ["si un árbol le da sombra"], "modelo": "sin IA"}
+           "puntos": [{"texto": "a"}] if respuesta else [], "no_sabemos": ["si un árbol le da sombra"], "modelo": "sin IA",
+           **({"motivo": "sin explicación", "prensa": {"frase": "un sitio eriazo en Visviri con Alonso de Camargo",
+                                                      "medio": "latercera.com", "fecha": "2026-08-13",
+                                                      "url": "https://www.latercera.com/x"}} if prensa else {})}
     yield {"evento": "fin", "segundos": 2.5, "uso": {"entrada": 100, "salida": 20, "busquedas": 1, "llamadas": ["explicar"]}}
 
 
@@ -75,7 +78,8 @@ def test_sin_datos_personales():
 
 
 @pytest.mark.parametrize("opciones, estado", [({"respuesta": False}, "sin_respuesta"), ({"fuera": True}, "fuera_de_alcance"),
-                                              ({"aclarar": True}, "aclaracion")])
+                                              ({"aclarar": True}, "aclaracion"),
+                                              ({"respuesta": False, "prensa": True}, "prensa")])
 def test_el_estado_final(opciones, estado):
     _correr(**opciones)
     assert consultas.buscar()["consultas"][0]["estado"] == estado
@@ -219,3 +223,11 @@ def test_te_sirvio(cliente, monkeypatch):
     monkeypatch.setenv("ZONA_PUBLICO", "1")                       # en el sitio público, solo el sí o el no
     assert cliente.post(f"/api/consultas/{id_}/valoracion", json={"util": True, "comentario": "bien"}).json() == {
         "ok": True, "comentario_guardado": False}
+
+
+def test_la_respuesta_desde_la_prensa_queda_con_su_frase_medio_y_enlace():
+    _correr(respuesta=False, prensa=True)
+    d = consultas.detalle(consultas.buscar()["consultas"][0]["id"])
+    assert d["estado"] == "prensa" and d["con_respuesta"] == 0
+    assert d["respuesta"].startswith("Según latercera.com (2026-08-13, prensa): «un sitio eriazo en Visviri")
+    assert d["respuesta"].endswith("https://www.latercera.com/x")

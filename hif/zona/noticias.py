@@ -57,7 +57,7 @@ _COLA_MEDIO = re.compile(r"\s+[-|–—]\s+[^-|–—]{2,40}$")
 _AGUA = re.compile(r"agua potable|suministro de agua|cortes? de agua|aguas andinas|sanitaria|calidad de(?:l| las)? aguas?|"
                    r"aguas del|r[ií]o mapocho", re.I)
 # Un bus o un auto que se quema no es un incendio forestal ni de interfaz.
-_VEHICULO = re.compile(r"(bus|micro|auto|autom[oó]vil|veh[ií]culo|cami[oó]n|moto)", re.I)
+_VEHICULO = re.compile(r"\b(bus|micro|auto|autom[oó]vil|veh[ií]culo|cami[oó]n|moto)\b", re.I)
 
 log = logging.getLogger(__name__)
 
@@ -338,7 +338,7 @@ def del_radar(comuna: str, hoy: date | None = None) -> list[Hecho]:
 # ---------- la respuesta desde la prensa: leer la noticia y copiar la frase que responde ----------
 
 CREDITOS_LECTURA = 5   # Firecrawl: leer una página y preguntarle (formato `query`)
-MAX_LECTURAS = 2       # cuántas noticias se leen como mucho por pregunta
+MAX_LECTURAS = 3       # cuántas noticias se leen como mucho por pregunta
 MAX_FRASE = 400
 _lecturas: dict[tuple[str, str], tuple[float, str, str]] = {}
 
@@ -366,6 +366,27 @@ def _textual(respuesta: str, pagina: str) -> str:
     return frase
 
 
+# Qué tiene que traer la frase según lo que se pregunta. Firecrawl a veces devuelve una frase textual de la noticia
+# que habla del tema pero no responde («¿en qué calle?» ▸ «maquinaria pesada intervino un terreno», T13, 8-dic-2026).
+_PIDE = (
+    (re.compile(r"\b(calle|calles|direccion|donde|ubicacion|esquina|avenida|sector|lugar)\b"),
+     re.compile(r"\b(calle|avenida|av\.|pasaje|esquina|cuadrante|interseccion|ubicad[oa]|frente a|"
+                r"altura de|camino|ruta|villa|poblacion|plaza|parque|cerro|rio|calles?)\b")),
+    (re.compile(r"\b(cuando|fecha|que dia|que ano|desde cuando|hasta cuando)\b"),
+     re.compile(r"\b(\d{1,2} de \w+|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|"
+                r"diciembre|20\d\d|19\d\d|ayer|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|hace \w+)\b")),
+    (re.compile(r"\b(cuantos|cuantas|cuanto|cuanta|que cantidad|numero de)\b"),
+     re.compile(r"\d|\b(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien|mil|cientos|miles|decenas)\b")),
+)
+
+
+def responde_lo_pedido(pregunta: str, frase: str) -> bool:
+    """¿La frase trae lo que la pregunta pide? «¿En qué calle…?» pide un lugar; «¿cuándo…?», una fecha; «¿cuántos…?»,
+    un número. Una pregunta sin esas palabras acepta cualquier frase textual."""
+    p, f = _normal(pregunta), _normal(frase)
+    return all(trae.search(f) for pide, trae in _PIDE if pide.search(p))
+
+
 def _leer(url: str, pregunta: str) -> tuple[str, str]:
     """(respuesta, página) de Firecrawl, con caché de una hora: la misma pregunta a la misma noticia no se paga dos
     veces."""
@@ -377,7 +398,9 @@ def _leer(url: str, pregunta: str) -> tuple[str, str]:
     if not _cobrar(CREDITOS_LECTURA):
         log.warning("Noticias: no queda cupo del día para leer una noticia en el sitio público.")
         return "", ""
-    respuesta, pagina = _con_espera(lambda: firecrawl.preguntar_pagina(url, pregunta))
+    pedido = (f"{pregunta.strip()} — Copia la frase de la noticia que responde exactamente esto. Si la noticia no lo "
+              "dice, no respondas.")
+    respuesta, pagina = _con_espera(lambda: firecrawl.preguntar_pagina(url, pedido))
     with _candado:
         _lecturas[clave] = (time.monotonic(), respuesta, pagina)
         if len(_lecturas) > 200:
@@ -412,7 +435,11 @@ def desde_la_prensa(pregunta: str, hs: list[Hecho], comuna: str = "") -> dict[st
         except Exception as exc:  # noqa: BLE001  (una noticia que no se puede leer no bota la respuesta)
             log.info("Noticias: no se pudo leer %s (%s)", ref.url, exc)
             continue
-        if frase := _textual(respuesta, pagina):
+        frase = _textual(respuesta, pagina)
+        if frase and not responde_lo_pedido(pregunta, frase):
+            log.info("Noticias: la frase de %s no trae lo que pide la pregunta; se sigue con la siguiente.", ref.medio)
+            continue
+        if frase:
             return {"frase": frase, "medio": ref.medio, "url": ref.url, "titulo": ref.titulo, "fecha": h.fecha,
                     "fuente": "Prensa, leída con Firecrawl. No es dato oficial."}
     return None
