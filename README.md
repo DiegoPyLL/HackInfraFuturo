@@ -13,7 +13,7 @@
 
 > *No voy a dejar que no ganar un premio apague mis ideas. Lo que busco es ganar en conocimiento y disfrutar en esta experiencia.*
 >
-> — Rodrigo papi becker
+> — Rodrigo (Quema cuentas) Becker
 
 ## El problema
 
