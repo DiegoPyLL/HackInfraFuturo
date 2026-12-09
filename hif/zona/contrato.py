@@ -38,6 +38,9 @@ def _citas(puntos: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def _texto(r: dict[str, Any]) -> str:
     if not r.get("disponible"):
+        if p := r.get("prensa"):  # la frase de una noticia, copiada tal cual (hif/zona/noticias.py · desde_la_prensa)
+            fecha = f", {p['fecha']}" if p.get("fecha") else ""
+            return f"Según {p['medio']}{fecha} (prensa, no es dato oficial): «{p['frase']}» {p['url']}"
         return r.get("motivo") or ""
     titular = (r.get("respuesta") or "").strip()
     partes = [f"**{titular}**"] if titular else []

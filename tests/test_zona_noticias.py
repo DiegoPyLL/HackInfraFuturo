@@ -350,3 +350,81 @@ def test_un_429_sin_tiempo_de_espera_o_muy_largo_no_se_espera(monkeypatch):
     monkeypatch.setattr(firecrawl, "search", search)
     with pytest.raises(ServiceError):
         noticias.buscar("otra consulta")
+
+
+# ---------- respuesta desde la prensa ----------
+
+ARTICULO = ("# El misterio de los conejos de Las Condes\n\nComo si se tratara de una atracción natural, hace casi un año, "
+            "los vecinos de Padre Hurtado, en Las Condes, se apostaban en las rejas que circundan un sitio eriazo "
+            "ubicado en el cuadrante conformado por Visviri, Alonso de Camargo y Padre Hurtado.\n\nOtro párrafo.")
+
+
+def _hechos_conejos():
+    from hif.zona.tipos import Hecho, Referencia
+    url = "https://www.latercera.com/nacional/noticia/el-misterio-de-los-conejos-de-las-condes/"
+    return [Hecho("El misterio de los conejos de Las Condes: presentan querella.", "2026-08-13", "", "pista",
+                  [Referencia("El misterio de los conejos de Las Condes", url, "latercera.com")]),
+            Hecho("Se acerca una ola de calor nocturna.", "2026-11-30", "", "pista",
+                  [Referencia("Ola de calor", "https://www.chilevision.cl/calor", "chilevision.cl")])]
+
+
+def test_la_respuesta_desde_la_prensa_es_la_frase_textual_de_la_noticia(monkeypatch):
+    noticias._lecturas.clear()
+    leidas = []
+
+    def preguntar(url, pregunta, modo="directQuote"):
+        leidas.append(url)
+        return ('"Como si se tratara de una atracción natural, hace casi un año, los vecinos de Padre Hurtado, en Las '
+                'Condes, se apostaban en las rejas que circundan un sitio eriazo ubicado en el cuadrante conformado por '
+                'Visviri, Alonso de Camargo y Padre Hurtado."', ARTICULO)
+
+    monkeypatch.setattr(noticias, "disponible", lambda: True)
+    monkeypatch.setattr(firecrawl, "preguntar_pagina", preguntar)
+    r = noticias.desde_la_prensa("En que calle de las condes hubo una infestation de conejos?", _hechos_conejos(),
+                                 "Las Condes")
+    assert r["medio"] == "latercera.com" and r["fecha"] == "2026-08-13"
+    assert r["frase"].endswith("Visviri, Alonso de Camargo y Padre Hurtado.")
+    assert len(leidas) == 1 and "latercera" in leidas[0]  # la de la ola de calor no habla de conejos: no se lee
+    noticias.desde_la_prensa("En que calle de las condes hubo una infestation de conejos?", _hechos_conejos(),
+                             "Las Condes")
+    assert len(leidas) == 1  # la misma pregunta a la misma noticia sale de la caché
+
+
+def test_lo_que_no_esta_textual_en_la_noticia_no_se_muestra(monkeypatch):
+    noticias._lecturas.clear()
+    monkeypatch.setattr(noticias, "disponible", lambda: True)
+    monkeypatch.setattr(firecrawl, "preguntar_pagina",
+                        lambda url, p, modo="directQuote": ("Los conejos estaban en la calle Apoquindo con Manquehue.", ARTICULO))
+    assert noticias.desde_la_prensa("¿en qué calle hubo conejos?", _hechos_conejos(), "Las Condes") is None
+    noticias._lecturas.clear()
+    monkeypatch.setattr(firecrawl, "preguntar_pagina", lambda url, p, modo="directQuote": ("", ARTICULO))
+    assert noticias.desde_la_prensa("¿en qué calle hubo conejos?", _hechos_conejos(), "Las Condes") is None
+
+
+def test_de_una_respuesta_con_dos_parrafos_queda_el_que_es_textual():
+    respuesta = ("Los vecinos de Padre Hurtado, en Las Condes, se apostaban en las rejas que circundan un sitio eriazo.\n\n"
+                 "Esta frase la inventó el modelo y no está en la noticia.")
+    pagina = "Antes. Los vecinos de Padre Hurtado, en Las Condes, se apostaban en las rejas que circundan un sitio eriazo. Después."
+    assert noticias._textual(respuesta, pagina) == ("Los vecinos de Padre Hurtado, en Las Condes, se apostaban en las "
+                                                    "rejas que circundan un sitio eriazo.")
+
+
+def test_leer_una_noticia_respeta_el_tope_del_sitio_publico(monkeypatch):
+    noticias._lecturas.clear(); noticias._gasto.clear()
+    monkeypatch.setenv("ZONA_PUBLICO", "1")
+    monkeypatch.setenv("ZONA_NOTICIAS_TOPE_DIA", "4")  # menos que una lectura (5 créditos)
+    monkeypatch.setattr(noticias, "disponible", lambda: True)
+    monkeypatch.setattr(firecrawl, "preguntar_pagina",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía leer")))
+    assert noticias.desde_la_prensa("¿en qué calle hubo conejos?", _hechos_conejos(), "Las Condes") is None
+    noticias._gasto.clear()
+
+
+def test_la_api_da_la_respuesta_de_la_prensa_como_texto():
+    from hif.zona import contrato
+    r = {"disponible": False, "motivo": "sin explicación",
+         "prensa": {"frase": "un sitio eriazo ubicado en el cuadrante conformado por Visviri", "medio": "latercera.com",
+                    "url": "https://www.latercera.com/x", "fecha": "2026-08-13", "titulo": "", "fuente": ""}}
+    texto = contrato._texto(r)
+    assert texto.startswith("Según latercera.com, 2026-08-13 (prensa, no es dato oficial): «un sitio eriazo")
+    assert texto.endswith("https://www.latercera.com/x")

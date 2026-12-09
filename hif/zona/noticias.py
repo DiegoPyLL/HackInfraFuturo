@@ -80,16 +80,16 @@ def disponible() -> bool:
             and _gasto.get(date.today().isoformat(), 0) < publico.tope_noticias_dia())
 
 
-def _cobrar() -> bool:
-    """En el sitio público, anota los créditos de una búsqueda. False si ya se gastó el tope del día."""
+def _cobrar(creditos: int = CREDITOS_POR_BUSQUEDA) -> bool:
+    """En el sitio público, anota los créditos de una búsqueda o una lectura. False si no caben en el tope del día."""
     from hif.zona import publico
     if not publico.activo():
         return True
     hoy = date.today().isoformat()
     with _candado:
-        if _gasto.get(hoy, 0) + CREDITOS_POR_BUSQUEDA > publico.tope_noticias_dia():
+        if _gasto.get(hoy, 0) + creditos > publico.tope_noticias_dia():
             return False
-        _gasto[hoy] = _gasto.get(hoy, 0) + CREDITOS_POR_BUSQUEDA
+        _gasto[hoy] = _gasto.get(hoy, 0) + creditos
         for dia in [d for d in _gasto if d != hoy]:
             del _gasto[dia]
     return True
@@ -333,3 +333,87 @@ def del_radar(comuna: str, hoy: date | None = None) -> list[Hecho]:
     with ThreadPoolExecutor(max_workers=2) as grupo:
         ahora, del_anio = grupo.map(lambda b: buscar(*b), ((comuna, VENTANA), (f"{comuna} {PALABRA_RADAR}", VENTANA_RADAR)))
     return hechos(ahora + del_anio, "radar", hoy, comuna=comuna, solo_comuna=True, con_tema=True)
+
+
+# ---------- la respuesta desde la prensa: leer la noticia y copiar la frase que responde ----------
+
+CREDITOS_LECTURA = 5   # Firecrawl: leer una página y preguntarle (formato `query`)
+MAX_LECTURAS = 2       # cuántas noticias se leen como mucho por pregunta
+MAX_FRASE = 400
+_lecturas: dict[tuple[str, str], tuple[float, str, str]] = {}
+
+
+def _normal(texto: str) -> str:
+    return " ".join(radar._sin_tildes(texto or "").replace("*", "").replace("_", "").split()).lower()
+
+
+def _textual(respuesta: str, pagina: str) -> str:
+    """Lo de la respuesta que está tal cual en la página, párrafo por párrafo; '' si nada calza. Así ninguna frase que
+    no esté en la noticia llega a la pantalla."""
+    pagina_n = _normal(pagina)
+    buenos = []
+    for parrafo in re.split(r"\n", respuesta or ""):
+        limpio = parrafo.strip().strip('"«»“”').strip()
+        if len(limpio) >= 20 and _normal(limpio) in pagina_n:
+            buenos.append(limpio)
+        if sum(map(len, buenos)) >= MAX_FRASE:
+            break
+    frase = " ".join(buenos)
+    if len(frase) > MAX_FRASE:  # hasta la última frase completa que cabe
+        corte = frase[:MAX_FRASE]
+        fin = max(corte.rfind(". "), corte.rfind("? "), corte.rfind("! "))
+        frase = corte[:fin + 1] if fin > 60 else corte.rsplit(" ", 1)[0] + "…"
+    return frase
+
+
+def _leer(url: str, pregunta: str) -> tuple[str, str]:
+    """(respuesta, página) de Firecrawl, con caché de una hora: la misma pregunta a la misma noticia no se paga dos
+    veces."""
+    from hif.services import firecrawl
+    clave = (url, _normal(pregunta))
+    with _candado:
+        if (g := _lecturas.get(clave)) and time.monotonic() - g[0] < CACHE_S:
+            return g[1], g[2]
+    if not _cobrar(CREDITOS_LECTURA):
+        log.warning("Noticias: no queda cupo del día para leer una noticia en el sitio público.")
+        return "", ""
+    respuesta, pagina = _con_espera(lambda: firecrawl.preguntar_pagina(url, pregunta))
+    with _candado:
+        _lecturas[clave] = (time.monotonic(), respuesta, pagina)
+        if len(_lecturas) > 200:
+            _lecturas.pop(next(iter(_lecturas)))
+    return respuesta, pagina
+
+
+def desde_la_prensa(pregunta: str, hs: list[Hecho], comuna: str = "") -> dict[str, Any] | None:
+    """Cuando no hay una respuesta escrita: lee las noticias que mejor calzan con la pregunta y devuelve la frase de la
+    noticia que la responde, copiada tal cual, con su medio, fecha y enlace. None si ninguna lo dice.
+
+    Firecrawl lee la noticia y elige la frase (modo `directQuote`, 5 créditos por noticia, hasta MAX_LECTURAS). El
+    código comprueba que la frase esté textual en la noticia (`_textual`): lo que no calza no se muestra. Es prensa,
+    no dato oficial, y así se presenta. Caso real (8-dic-2026): «¿en qué calle de Las Condes hubo una infestación de
+    conejos?» ▸ La Tercera: «…un sitio eriazo ubicado en el cuadrante conformado por Visviri, Alonso de Camargo y
+    Padre Hurtado»."""
+    claves = palabras_clave(pregunta, comuna)
+    if not claves or not hs or not disponible():
+        return None
+    raices = {_raiz(c) for c in claves}
+
+    def calce(h: Hecho) -> tuple[int, str]:
+        texto = radar._sin_tildes(h.texto).lower()
+        return sum(r in texto for r in raices), h.fecha
+
+    candidatas = sorted((h for h in hs if h.busqueda == "pista" and h.referencias and calce(h)[0]), key=calce,
+                        reverse=True)[:MAX_LECTURAS]
+    for h in candidatas:
+        ref = h.referencias[0]
+        try:
+            respuesta, pagina = _leer(ref.url, pregunta)
+        except Exception as exc:  # noqa: BLE001  (una noticia que no se puede leer no bota la respuesta)
+            log.info("Noticias: no se pudo leer %s (%s)", ref.url, exc)
+            continue
+        if frase := _textual(respuesta, pagina):
+            return {"frase": frase, "medio": ref.medio, "url": ref.url, "titulo": ref.titulo, "fecha": h.fecha,
+                    "fuente": "Prensa, leída con Firecrawl. No es dato oficial."}
+    return None
+

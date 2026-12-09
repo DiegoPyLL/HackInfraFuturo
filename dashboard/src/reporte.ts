@@ -1,6 +1,6 @@
 import { fechaCorta } from "./componentes/comun";
 import type { Estado } from "./estado";
-import type { Cita, Frase, Hallazgo } from "./tipos";
+import type { Cita, Frase, Hallazgo, Prensa } from "./tipos";
 
 /**
  * El reporte corto: la pregunta de la persona, la respuesta directa y lo que encontramos, en un minuto.
@@ -31,6 +31,8 @@ export interface Condensado {
   /** Lo más reciente de la prensa sobre la pregunta y sobre la comuna: el titular del medio, literal. No es dato oficial. */
   noticias: { texto: string; fecha: string; medio: string; url: string }[];
   oficial: boolean; // ¿hay explicación con citas verificadas? (sin IA quedan solo los datos)
+  /** Sin respuesta escrita: la frase de una noticia que responde la pregunta, textual. No es dato oficial. */
+  prensa?: Prensa;
 }
 
 const MAX_CIFRAS = 3;
@@ -138,6 +140,7 @@ export function condensar(s: Estado, hallazgos: Hallazgo[] = [], pregunta = ""):
     respuesta, respuestaCitas: igual?.citas ?? [], cifras: lista, fuenteCifras: lista.length ? fuenteCifras(s) : "",
     puntos, accion, hallazgos,
     noSabemos: (oficial ? r?.no_sabemos ?? [] : []).slice(0, 3), oficial,
+    prensa: oficial ? undefined : r?.prensa,
   };
 }
 
@@ -150,6 +153,9 @@ export function textoAgente(c: Condensado, s: Estado): string {
   if (s.error) lineas.push(`Hubo un error: ${s.error}`);
   lineas.push(c.respuesta
     ? `Respuesta directa a su pregunta (fuentes oficiales, citas verificadas): ${c.respuesta}`
+    : c.prensa
+    ? `Respuesta desde la prensa (NO es dato oficial; es la frase textual de la noticia, di el medio y la fecha): `
+      + `según ${c.prensa.medio}${c.prensa.fecha ? ` (${c.prensa.fecha})` : ""}, «${c.prensa.frase}»`
     : "No hay respuesta redactada con IA: responde solo con los resultados de abajo, sin inventar.");
   if (c.cifras.length) {
     lineas.push(`Resultados en cifras: ${c.cifras.map((x) => `${x.valor} ${x.etiqueta}`).join("; ")}. ${c.fuenteCifras} `

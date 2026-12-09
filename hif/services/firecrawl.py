@@ -79,11 +79,20 @@ def _pagar(ruta: str, cuerpo: dict[str, Any]) -> Any:
                 _de_respaldo = otra
 
 
-def scrape(url: str, formats: tuple[str, ...] = ("markdown",), **options: Any) -> dict[str, Any]:
+def scrape(url: str, formats: tuple[Any, ...] = ("markdown",), **options: Any) -> dict[str, Any]:
     """Una página a markdown (u otros formatos: html, links, summary, json…)."""
     datos = _pagar("/scrape", {"url": url, "formats": list(formats), **options})["data"]
     almacen.capturar(datos, url)  # toda página leída queda guardada, con sus versiones (hif/almacen.py)
     return datos
+
+
+def preguntar_pagina(url: str, pregunta: str, modo: str = "directQuote") -> tuple[str, str]:
+    """Lee una página y le hace una pregunta (formato `query` de Firecrawl, 5 créditos). Con `directQuote` la respuesta
+    es texto copiado de la página, o "" si la página no lo dice. Devuelve (respuesta, markdown de la página), para que
+    quien llama compruebe que la respuesta está tal cual en la página."""
+    datos = scrape(url, formats=("markdown", {"type": "query", "prompt": pregunta[:500], "mode": modo}),
+                   onlyMainContent=True)
+    return str(datos.get("answer") or "").strip(), str(datos.get("markdown") or "")
 
 
 def search(query: str, limit: int = 5, **options: Any) -> dict[str, Any]:

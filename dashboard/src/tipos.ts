@@ -174,7 +174,12 @@ export interface Respuesta {
   disponible: boolean; motivo?: string; respuesta?: string; puntos?: { texto: string; citas: Cita[] }[];
   no_sabemos?: string[]; siguiente_paso?: { accion: string; destinatario: string; borrador: string };
   advertencias?: string[]; citas_descartadas?: number; reintento?: boolean; modelo?: string;
+  /** Sin respuesta escrita: la frase de una noticia que responde la pregunta, copiada tal cual (hif/zona/noticias.py). */
+  prensa?: Prensa;
 }
+
+/** Una respuesta desde la prensa: la frase textual de la noticia, comprobada contra la página. No es dato oficial. */
+export interface Prensa { frase: string; medio: string; url: string; titulo: string; fecha: string; fuente: string }
 
 export interface Uso { entrada: number; salida: number; busquedas: number; llamadas: string[] }
 

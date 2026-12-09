@@ -54,7 +54,8 @@ Sin `ZONA_PUBLICO`, la app funciona igual que en la demo local.
 
 Es lo único pagado que se puede encender en el sitio público. Con `ZONA_PUBLICO_NOTICIAS=1` y `FIRECRAWL_API_KEY`, el reporte muestra los titulares de los diarios sobre lo preguntado y sobre la comuna, marcados «no es dato oficial». Mistral, ElevenLabs y el resto de Firecrawl siguen apagados.
 
-- **Gasto:** cada búsqueda cuesta 2 créditos de Firecrawl, y una pregunta hace de 3 a 6 búsquedas: 6 a 12 créditos. Lo repetido en una hora no se vuelve a cobrar.
+- **Gasto:** cada búsqueda cuesta 2 créditos de Firecrawl, y una pregunta hace de 3 a 6 búsquedas: 6 a 12 créditos. Si no hay una respuesta escrita, además lee hasta 2 noticias para sacar la frase que responde (5 créditos cada una). Lo repetido en una hora no se vuelve a cobrar.
+- **Límite por minuto:** el plan actual de Firecrawl permite unas 10 búsquedas por minuto. Si se pasa, la app espera lo que indica Firecrawl (hasta 25 s) y reintenta una vez.
 - **Tope:** `ZONA_NOTICIAS_TOPE_DIA` fija cuántos créditos se pueden gastar al día (200 por defecto, unas 20 a 30 preguntas nuevas). Al llegar al tope, el reporte sale sin noticias hasta el día siguiente.
 - `/api/salud` dice `"noticias": true` cuando están encendidas y queda cupo.
 

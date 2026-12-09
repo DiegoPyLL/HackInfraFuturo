@@ -186,6 +186,7 @@ Lo que marca 🔑 necesita una llave (ver [Cómo configurarla](#cómo-configurar
 - **Reportes de vecinos:** anónimos y siempre marcados como no verificados (no se guardan en el sitio público).
 - **¿Te sirvió?:** cada respuesta se puede valorar.
 - **Sugerencias:** un mensaje que empieza con `/mejoras` le llega al equipo.
+- **Respuesta desde la prensa** 🔑: si no hay una respuesta escrita, lee la noticia que mejor calza y muestra la frase que responde, copiada tal cual y comprobada contra la noticia, con su medio y fecha. «¿En qué calle de Las Condes hubo conejos?» ▸ La Tercera: «…en el cuadrante conformado por Visviri, Alonso de Camargo y Padre Hurtado».
 - **«Pedir que aprendamos a responderlo»:** cuando el reporte no responde lo que preguntaste, un botón deja anotada la pregunta para el equipo, con su traza. `scripts/ver_mejoras.py --pendientes` arma la lista de preguntas por resolver.
 
 **Páginas aparte**

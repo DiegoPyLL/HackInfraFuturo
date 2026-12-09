@@ -115,10 +115,17 @@ export function Reporte({ c, clave, consulta, puedeLeer, detalle, onDetalle, sol
         <p className="sr">Respuesta</p>
         {c.respuesta
           ? <p className="reporte-frase">{c.respuesta}{c.respuestaCitas[0] && <> <Fuente cita={c.respuestaCitas[0]} /></>}</p>
+          : c.prensa
+          ? <figure className="reporte-prensa">
+              <figcaption className="antetitulo">Según la prensa · no es dato oficial</figcaption>
+              <blockquote className="reporte-frase">«{c.prensa.frase}»</blockquote>
+              <small><a href={c.prensa.url} target="_blank" rel="noreferrer">{c.prensa.medio}</a>
+                {c.prensa.fecha ? ` · ${fechaCorta(c.prensa.fecha)}` : ""} · frase copiada tal cual de la noticia</small>
+            </figure>
           : <p className="nota">No tenemos una respuesta redactada para esta pregunta. {c.noticias.length > 0
               ? "Esto es lo que dice la prensa y, más abajo, los resultados de las fuentes oficiales."
               : "Estos son los resultados de las fuentes oficiales."}</p>}
-        {!c.respuesta && c.pregunta && <PedirMejora pregunta={c.pregunta} lugar={c.lugar} consulta={consulta} />}
+        {!c.respuesta && !c.prensa && c.pregunta && <PedirMejora pregunta={c.pregunta} lugar={c.lugar} consulta={consulta} />}
       </div>
 
       {c.noticias.length > 0 && (
@@ -187,7 +194,7 @@ export function Reporte({ c, clave, consulta, puedeLeer, detalle, onDetalle, sol
         </p>
       )}
 
-      {consulta && <Valoracion key={consulta} consulta={consulta} pregunta={c.respuesta ? c.pregunta : ""} lugar={c.lugar} />}
+      {consulta && <Valoracion key={consulta} consulta={consulta} pregunta={c.respuesta || c.prensa ? c.pregunta : ""} lugar={c.lugar} />}
 
       {!soloRespuesta && <button type="button" className="boton-detalle" aria-expanded={detalle} onClick={onDetalle}>
         {detalle ? "Ocultar el detalle" : "Ver todo el detalle"}

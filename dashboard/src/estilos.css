@@ -1077,6 +1077,10 @@ button.hilo-evento { border: 0; font-family: inherit; cursor: pointer; }
 .valoracion-boton:not(:disabled):active { scale: .96; }
 @media (hover: hover) { .valoracion-boton:hover { background: var(--superficie-2); } }
 @media (prefers-reduced-motion: reduce) { .valoracion-boton:not(:disabled):active { scale: none; } }
+/* Respuesta desde la prensa (Reporte.tsx): la frase textual de la noticia, con su medio */
+.reporte-prensa { margin: 0; }
+.reporte-prensa > blockquote { margin: 4px 0 6px; padding-left: 12px; border-left: 3px solid var(--borde); }
+.reporte-prensa > small { color: var(--texto-2); }
 /* «Pedir que aprendamos a responderlo» (PedirMejora.tsx): bajo la nota de que no hay respuesta escrita */
 .pedir-mejora { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
 .pedir-mejora > span { font-weight: 600; }

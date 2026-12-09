@@ -384,6 +384,15 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
     except (ServiceError, ValueError, KeyError) as exc:
         log.warning("La explicación no se pudo generar (%s). La ficha sigue válida.", exc)
         respuesta = {"disponible": False, "motivo": SIN_EXPLICACION}
+    if not respuesta.get("disponible") and not pedido_sol:
+        # Sin respuesta escrita: la frase de una noticia que responde la pregunta, copiada tal cual y comprobada
+        # (hif/zona/noticias.py · desde_la_prensa). Es prensa, no dato oficial.
+        try:
+            if prensa := noticias.desde_la_prensa(c.pregunta, [h for h in hechos if h.busqueda == "pista"],
+                                                  ubicado.comuna):
+                respuesta = {**respuesta, "prensa": prensa}
+        except Exception as exc:  # noqa: BLE001  (leer la prensa nunca bota la respuesta)
+            log.warning("No se pudo leer la prensa para responder (%s).", exc)
     yield _evento("respuesta", **respuesta)
     yield _evento("fin", segundos=round(time.monotonic() - t0, 1), uso=asdict(uso))
 
