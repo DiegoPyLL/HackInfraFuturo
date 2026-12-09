@@ -88,6 +88,130 @@ pub fn sumar_f(xs: impl IntoIterator<Item = f64>) -> f64 {
     sumar(xs.into_iter().map(Num::Decimal)).f()
 }
 
+/// `repr(x)` de Python para un decimal (lo que sale en un f-string): 5.0, -70.68980000000001, 1e-05, 1e+16
+pub fn repr(x: f64) -> String {
+    if x.is_nan() {
+        return "nan".into();
+    }
+    if x.is_infinite() {
+        return if x > 0.0 { "inf".into() } else { "-inf".into() };
+    }
+    let cientifica = format!("{x:e}");
+    let (mantisa, exp) = cientifica.split_once('e').unwrap_or((&cientifica, "0"));
+    let exp: i32 = exp.parse().unwrap_or(0);
+    if (-4..16).contains(&exp) {
+        let fija = format!("{x}");
+        if fija.contains('.') { fija } else { format!("{fija}.0") }
+    } else {
+        format!("{mantisa}e{}{:02}", if exp < 0 { '-' } else { '+' }, exp.abs())
+    }
+}
+
+/// `str(valor)` de Python para lo que viene de un JSON (en f-strings y `str()`).
+pub fn texto_de(v: &Value) -> String {
+    match v {
+        Value::Null => "None".into(),
+        Value::Bool(b) => if *b { "True".into() } else { "False".into() },
+        Value::Number(n) => match n.as_i64().or_else(|| n.as_u64().map(|u| u as i64)) {
+            Some(i) if !n.is_f64() => i.to_string(),
+            _ => repr(n.as_f64().unwrap_or(0.0)),
+        },
+        Value::String(s) => s.clone(),
+        otro => otro.to_string(),
+    }
+}
+
+/// ¿Es «verdadero» para Python? (`if valor:` / `valor or …`)
+pub fn verdadero(v: Option<&Value>) -> bool {
+    match v {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(b)) => *b,
+        Some(Value::Number(n)) => n.as_f64().is_some_and(|x| x != 0.0),
+        Some(Value::String(s)) => !s.is_empty(),
+        Some(Value::Array(a)) => !a.is_empty(),
+        Some(Value::Object(o)) => !o.is_empty(),
+    }
+}
+
+/// `x % y` de Python con decimales: el resultado tiene el signo del divisor.
+pub fn modulo(x: f64, y: f64) -> f64 {
+    let mut m = x % y;
+    if m != 0.0 {
+        if (y < 0.0) != (m < 0.0) {
+            m += y;
+        }
+    } else {
+        m = 0.0f64.copysign(y);
+    }
+    m
+}
+
+/// `x // y` de Python con decimales (float_floor_div de CPython).
+pub fn division_entera(x: f64, y: f64) -> f64 {
+    let mut m = x % y;
+    let mut div = (x - m) / y;
+    if m != 0.0 {
+        if (y < 0.0) != (m < 0.0) {
+            m += y;
+            div -= 1.0;
+        }
+    }
+    let _ = m;
+    if div != 0.0 {
+        let mut piso = div.floor();
+        if div - piso > 0.5 {
+            piso += 1.0;
+        }
+        piso
+    } else {
+        0.0f64.copysign(x / y)
+    }
+}
+
+/// `round(x)` de Python sin decimales: el entero más cercano, con empate a par.
+pub fn redondear_entero(x: f64) -> i64 {
+    x.round_ties_even() as i64
+}
+
+/// `float(texto)` de Python: acepta espacios alrededor y guiones bajos entre cifras.
+pub fn decimal_de_texto(t: &str) -> Option<f64> {
+    let t = t.trim();
+    if t.is_empty() {
+        return None;
+    }
+    let limpio: String = if t.contains('_') {
+        let b: Vec<char> = t.chars().collect();
+        let ok = b.iter().enumerate().all(|(i, c)| *c != '_' || (i > 0 && i + 1 < b.len() && b[i - 1].is_ascii_digit() && b[i + 1].is_ascii_digit()));
+        if !ok {
+            return None;
+        }
+        t.replace('_', "")
+    } else {
+        t.to_string()
+    };
+    limpio.parse().ok()
+}
+
+/// `float(valor)` de Python para lo que llega en un JSON o un parámetro: número, texto o booleano.
+pub fn decimal_de(v: &Value) -> Option<f64> {
+    match v {
+        Value::Number(n) => n.as_f64(),
+        Value::String(s) => decimal_de_texto(s),
+        Value::Bool(b) => Some(if *b { 1.0 } else { 0.0 }),
+        _ => None,
+    }
+}
+
+/// `" ".join(texto.split())` de Python
+pub fn espacios(t: &str) -> String {
+    t.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Sin tildes: NFKD sin las marcas que se combinan (`unicodedata.combining`)
+pub fn sin_tildes(t: &str) -> String {
+    t.nfkd().filter(|c| canonical_combining_class(*c) == 0).collect()
+}
+
 /// `f"{x:,.{d}f}"` de Python con los separadores de Chile: 1.234,5
 pub fn numero_cl(x: f64, d: usize) -> String {
     let texto = format!("{x:.d$}");
@@ -210,6 +334,19 @@ mod pruebas {
         // sum([0.1] * 10) == 1.0 en Python 3.12 (antes daba 0.9999999999999999)
         assert_eq!(sumar_f(std::iter::repeat(0.1).take(10)), 1.0);
         assert!(matches!(sumar([Num::Entero(2), Num::Entero(3)]), Num::Entero(5)));
+    }
+
+    #[test]
+    fn como_python() {
+        assert_eq!(repr(5.0), "5.0");
+        assert_eq!(repr(1e-5), "1e-05");
+        assert_eq!(repr(1e16), "1e+16");
+        assert_eq!(repr(-70.68), "-70.68");
+        assert_eq!(modulo(-30.0, 180.0), 150.0);
+        assert_eq!(division_entera(7.0, 2.0), 3.0);
+        assert_eq!(division_entera(-7.0, 2.0), -4.0);
+        assert_eq!(redondear_entero(2.5), 2);
+        assert_eq!(decimal_de_texto(" 1_000.5 "), Some(1000.5));
     }
 
     #[test]

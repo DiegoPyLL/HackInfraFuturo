@@ -70,11 +70,12 @@ llave_interna() {
   tr -d '\r\n' < "$archivo"
 }
 
-# Lo que necesita Rust del entorno de Python: solo las llaves de NAVEGADOR del mapa (/api/mapa/config). $1: el archivo
+# Lo que necesita Rust del entorno de Python: las llaves de NAVEGADOR del mapa (/api/mapa/config) y el modo público
+# con su tope por IP («Tu cuadra»). $1: el archivo
 # de entorno de Python; escribe el de Rust y dice dónde quedó.
 entorno_rust() {
   local archivo; archivo="$(mktemp)"
-  grep -E '^(CESIUM_ION_TOKEN|GOOGLE_MAPS_BROWSER_KEY)=' "$1" > "$archivo" || true
+  grep -E '^(CESIUM_ION_TOKEN|GOOGLE_MAPS_BROWSER_KEY|ZONA_PUBLICO|ZONA_TOPE_IP)=' "$1" > "$archivo" || true
   echo "$archivo"
 }
 

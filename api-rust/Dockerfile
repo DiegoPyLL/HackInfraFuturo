@@ -3,10 +3,11 @@
 #   docker build -f api-rust/Dockerfile -t barrioscopio-rust .
 #   docker run -p 8797:10000 -e PYTHON_ORIGEN=http://host.docker.internal:8798 barrioscopio-rust
 
-# Las miniaturas de la capa Cielo (data/lentes/<lugar>/cielo/*.png), sin el resto de data/lentes (~500 MB)
-FROM debian:bookworm-slim AS cielo
+# De data/lentes (~500 MB) solo lo que leen las rutas de Rust: las miniaturas de Cielo y, de cada comuna, el resumen,
+# los proyectos, la salud, Carabineros y las plazas («Tu cuadra»)
+FROM debian:bookworm-slim AS lentes
 COPY data/lentes /lentes
-RUN mkdir -p /out && cd /lentes && find . -path './*/cielo/*.png' -exec cp --parents {} /out/ \;
+RUN mkdir -p /out && cd /lentes && find . \( -path './*/cielo/*.png' -o -name resumen.json -o -name proyectos.geojson       -o -name salud.geojson -o -name comisarias.geojson -o -name areas_verdes.geojson \) -exec cp --parents {} /out/ \;
 
 FROM rust:1-slim-bookworm AS construir
 WORKDIR /src
@@ -23,14 +24,17 @@ RUN cargo test --release --locked
 FROM debian:bookworm-slim
 RUN useradd --system --uid 10001 barrioscopio
 COPY --from=construir /src/target/release/barrioscopio /usr/local/bin/barrioscopio
-# Solo los datos de las rutas ya migradas (src/main.rs): salud de los datos, comunas e índice, y las miniaturas de Cielo
+# Solo los datos de las rutas ya migradas (src/main.rs)
 COPY data/salud /app/data/salud
 COPY data/comunas/limites /app/data/comunas/limites
-COPY data/comunas/indice.json data/comunas/icvu.json data/comunas/precios.json data/comunas/contornos.json /app/data/comunas/
-COPY --from=cielo /out /app/data/lentes
+COPY data/comunas/indice.json data/comunas/icvu.json data/comunas/precios.json data/comunas/contornos.json      data/comunas/sae.csv data/comunas/sae.json /app/data/comunas/
+COPY --from=lentes /out /app/data/lentes
+# el registro de fuentes: qué servicio de GeoIDE tiene el plan regulador de cada región
+COPY hif/zona/fuentes.csv /app/data/zona_fuentes.csv
 WORKDIR /app
 USER barrioscopio
-ENV DATOS_DIR=/app/data PORT=10000 PYTHON_ORIGEN=http://barrioscopio-python:10000 RUST_LOG=info
+# Modo público por defecto, como la imagen de Python: tope por IP y sin nombres de personas naturales
+ENV ZONA_PUBLICO=1 DATOS_DIR=/app/data CACHE_DIR=/tmp/barrioscopio PORT=10000 PYTHON_ORIGEN=http://barrioscopio-python:10000 RUST_LOG=info
 EXPOSE 10000
 HEALTHCHECK --interval=30s --timeout=6s --start-period=5s CMD ["barrioscopio", "--sano"]
 CMD ["barrioscopio"]

@@ -8,7 +8,8 @@ on:
       - api-rust/**
       - data/salud/**
       - data/comunas/**
-      - data/lentes/*/cielo/*.png
+      - data/lentes/**
+      - hif/zona/fuentes.csv
       - .dockerignore
       - .github/workflows/rust.yml
 
@@ -33,7 +34,7 @@ jobs:
           docker exec rust barrioscopio --sano
           for r in /rust/salud /api/salud-datos /api/salud-datos/limites /api/salud-datos/historial \
                    "/api/comunas?comuna=Mejillones" "/api/comunas?region=todas" "/api/indice/metodo?comuna=Calbuco" \
-                   /api/mapa/config /api/cielo/calbuco/antes.png; do
+                   /api/mapa/config /api/cielo/calbuco/antes.png "/api/cuadra/alturas?lat=-33.45&lon=-70.68"; do
             test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8797$r")" = 200 || { echo "falló $r"; exit 1; }
           done
           # sin Python, lo que no es de Rust responde 502 con un mensaje, y /interno no existe
@@ -41,5 +42,8 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8797/interno/solicitud)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8797/api/cielo/calbuco/sitio.json)" = 404
           curl -s "http://127.0.0.1:8797/api/comunas?comuna=Mejillones" | grep -q '"region":"02"'
+          # «Tu cuadra» valida antes de salir a la red
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8797/api/cuadra?lat=10&lon=-70')" = 400
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d '{"lat":-33.45,"lon":-70.68,"pisos":0}' http://127.0.0.1:8797/api/cuadra/simular)" = 400
           curl -s -D - -o /dev/null http://127.0.0.1:8797/api/salud-datos/historial | grep -qi '^x-solicitud-id:'
           docker stats --no-stream rust

@@ -4,12 +4,22 @@
 //! con streaming (NDJSON de /api/investigar, MCP). Así la migración avanza ruta por ruta sin cortar el sitio.
 
 mod bitacora;
+mod capacidad;
 mod comunas;
+mod cuadra;
+mod edificios;
+mod externo;
+mod geo;
 mod mapa;
+mod norma;
 mod precios;
 mod proxy;
+mod publico;
 mod py;
+mod rutas_cuadra;
 mod salud_datos;
+mod simular;
+mod sol;
 
 use std::net::SocketAddr;
 use std::path::PathBuf;
@@ -19,7 +29,7 @@ use std::time::Duration;
 use axum::body::Body;
 use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
-use axum::routing::{any, get};
+use axum::routing::{any, get, post};
 use axum::{middleware, Json, Router};
 use serde_json::{json, Value};
 use tokio::sync::OnceCell;
@@ -78,6 +88,12 @@ pub fn app(estado: Estado) -> Router {
         .route("/api/indice/metodo", get(comunas::metodo))
         .route("/api/mapa/config", get(mapa::config))
         .route("/api/cielo/{lugar}/{archivo}", get(mapa::cielo))
+        .route("/api/cuadra", get(rutas_cuadra::resumen))
+        .route("/api/cuadra/edificios", get(rutas_cuadra::edificios))
+        .route("/api/cuadra/alturas", get(rutas_cuadra::alturas))
+        .route("/api/cuadra/norma", get(rutas_cuadra::norma))
+        .route("/api/cuadra/simular", post(rutas_cuadra::simular))
+        .route("/api/cuadra/interpretar", post(rutas_cuadra::interpretar))
         .route_layer(middleware::from_fn_with_state(estado.clone(), bitacora::anotar));
 
     migradas
