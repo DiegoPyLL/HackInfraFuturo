@@ -201,6 +201,16 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 .sugerencia { width: 100%; height: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: var(--r-panel); border: 1px solid transparent; background: color-mix(in srgb, var(--superficie) 80%, transparent); box-shadow: var(--sombra-borde); backdrop-filter: blur(8px); cursor: pointer; }
 /* el caso real va arriba, a todo el ancho, y se distingue de las funciones: fondo de la marca */
 .sugerencias li:has(.sugerencia-caso) { grid-column: 1 / -1; }
+
+/* «Ayúdanos a mantener Barrioscopio» (Donar.tsx): al final de la portada */
+.donar { width: 100%; box-sizing: border-box; margin-top: 18px; padding: 18px 18px 20px; border-radius: var(--r-panel);
+         background: var(--superficie); border: 1px solid var(--borde); text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.donar-titulo { margin: 0; font-size: 18px; line-height: 1.25; }
+.donar-texto { margin: 0; font-size: 14.5px; color: var(--texto-2); }
+.donar-lista { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; }
+.donar-boton { align-self: flex-start; display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px;
+               background: var(--acento); color: var(--sobre-acento); font-weight: 700; text-decoration: none; }
+.donar-boton:focus-visible { outline: 2px solid var(--acento-borde); outline-offset: 2px; }
 .sugerencia-caso { background: color-mix(in srgb, var(--acento-suave) 88%, transparent); }
 .sugerencia-icono { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--acento-suave); color: var(--acento); }
 .sugerencia-caso .sugerencia-icono { background: var(--marca); color: var(--sobre-marca); }

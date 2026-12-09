@@ -17,16 +17,32 @@ Cloudflare sirve el globo directamente. El Worker solo corre para `/api`, `/v1` 
 
 **Si el computador de la API se apaga, el globo sigue abriendo pero las consultas no responden.** Para cambiar de computador no se toca ninguna dirección: se corre el mismo conector, con el mismo token del túnel, en la máquina nueva.
 
-### Publicar una versión nueva
+### Publicar una versión nueva: primero en local, después en producción
 
-El globo, desde `dashboard/`, con `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el entorno:
+**Ningún cambio se prueba en producción.** `scripts/publicar.sh` lo ordena, en el computador que corre la API:
+
+```bash
+bash scripts/publicar.sh prueba        # 1. la API de prueba con el código de esta carpeta: http://127.0.0.1:8798
+bash scripts/publicar.sh globo-local   # 2. el globo de prueba contra esa API: http://127.0.0.1:8788
+                                       #    … se valida ahí, en celular y escritorio …
+bash scripts/publicar.sh api           # 3. la API a producción, sin corte
+bash scripts/publicar.sh globo         # 4. el globo a producción (pide CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID)
+bash scripts/publicar.sh estado        # qué corre y si responde
+```
+
+- La API de prueba usa las mismas llaves, pero no copia nada a Supabase y guarda en `data/prueba-vivo/`.
+- `api` no corta el sitio: la versión nueva parte al lado de la actual y recién cuando responde toma el nombre que busca el túnel. Si no responde, producción queda como estaba.
+- Si el computador se apaga o se cierra Docker Desktop, el sitio cae (Cloudflare muestra el error 1033). Al volver Docker, los contenedores parten solos. Para que Docker Desktop abra con Windows: Docker Desktop ▶ Settings ▶ General ▶ «Start Docker Desktop when you sign in to your computer».
+- `BARRIOSCOPIO_DONAR_URL`: el enlace del botón «Donar» de la portada (solo https). Sin él, el apartado dice que el enlace estará pronto.
+
+Lo que hace el script, a mano. El globo, desde `dashboard/`:
 
 ```bash
 pnpm build
 npx wrangler deploy
 ```
 
-La API, en el computador que la corre (los dos contenedores se reinician solos con Docker):
+La API (los dos contenedores se reinician solos con Docker):
 
 ```bash
 docker network create barrioscopio

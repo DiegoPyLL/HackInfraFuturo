@@ -133,7 +133,7 @@ def configuracion_mapa() -> dict[str, Any]:
 async def salud(_: Request) -> JSONResponse:
     return JSONResponse({"ok": True, "publico": publico.activo(), "ia": llm.disponible(), "firecrawl": paginas.disponible(), "noticias": noticias.disponible(),
                          "globo": configuracion_mapa()["proveedor"], "voz": voz.disponible(),
-                         "narrar": voz.puede_narrar(), "narrar_solo": not publico.activo(),
+                         "narrar": voz.puede_narrar(), "narrar_solo": not publico.activo(), "donar": _enlace_donar(),
                          "agente": {"nombre": voz.NOMBRE_AGENTE, "saludo": voz.PRIMER_MENSAJE},
                          "investigador": cerebros.disponible(),  # qué modelo mueve el agente: claude, mistral o ""
                          "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
@@ -377,6 +377,13 @@ async def fiscalizacion_ruta(request: Request) -> JSONResponse:
 
 
 SIN_CUPO_VOZ = "La voz se usó mucho hoy y está apagada hasta mañana. Puedes seguir preguntando por escrito."
+
+
+def _enlace_donar() -> str:
+    """El enlace para donar (BARRIOSCOPIO_DONAR_URL): la portada lo muestra en «Ayúdanos a mantener Barrioscopio».
+    Solo https, para que una variable mal puesta no termine como un enlace raro en la pantalla."""
+    url = os.environ.get("BARRIOSCOPIO_DONAR_URL", "").strip()
+    return url if url.startswith("https://") else ""
 
 
 async def voz_sesion(request: Request) -> JSONResponse:

@@ -218,6 +218,7 @@ SALUD = _obj({
     "noticias": {"type": "boolean", "description": "Se buscan noticias de los diarios (Firecrawl). En el sitio público, solo con ZONA_PUBLICO_NOTICIAS=1 y mientras quede cupo del día."},
     "globo": _s("google3d · ion · osm"), "voz": {"type": "boolean"},
     "narrar": {"type": "boolean"},
+    "donar": {"type": "string", "description": "El enlace para donar (BARRIOSCOPIO_DONAR_URL), o vacío."},
     "narrar_solo": {"type": "boolean", "description": "El reporte se lee en voz alta solo, sin tocar «Escuchar». En el sitio público, no: cada lectura gasta el cupo de voz."},
     "modelo": _s(), "modelo_rapido": _s(),
     "tipos": {"type": "object", "description": "Tipos de consulta que entiende el agente."},

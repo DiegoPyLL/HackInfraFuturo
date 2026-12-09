@@ -195,3 +195,13 @@ def test_si_elevenlabs_no_dice_el_saldo_la_voz_no_se_apaga(con_llaves, monkeypat
     voz._saldo.update(cuando=0.0, queda=True)
     assert voz.con_saldo() and voz.disponible()
     voz._saldo.update(cuando=0.0, queda=True)
+
+
+def test_el_enlace_para_donar_sale_de_su_variable_y_solo_si_es_https(monkeypatch):
+    c = TestClient(api.app)
+    monkeypatch.delenv("BARRIOSCOPIO_DONAR_URL", raising=False)
+    assert c.get("/api/salud").json()["donar"] == ""
+    monkeypatch.setenv("BARRIOSCOPIO_DONAR_URL", "javascript:alert(1)")
+    assert c.get("/api/salud").json()["donar"] == ""
+    monkeypatch.setenv("BARRIOSCOPIO_DONAR_URL", "https://ejemplo.cl/donar")
+    assert c.get("/api/salud").json()["donar"] == "https://ejemplo.cl/donar"

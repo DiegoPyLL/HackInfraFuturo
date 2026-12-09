@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Consulta, Salud } from "../tipos";
+import { Donar } from "./Donar";
 import { Marca } from "./Marca";
 
 const PERFIL_INICIAL = "vivo_aqui";
@@ -160,6 +161,7 @@ export function Inicio({ salud, sinApi, inicial, onBuscar, onMapa }: Props) {
       {/* un toque y se investiga: son casos ya probados, no hay nada que completar */}
       <Sugerencias salud={salud} onMapa={onMapa}
                    onConsulta={(x) => { if (!sinApi) onBuscar({ ...x, perfil: x.perfil || perfil }); }} />
+      <Donar salud={salud} />
     </section>
   );
 }

@@ -15,6 +15,7 @@ import { ControlComunas, type PedidoComunas } from "./componentes/ControlComunas
 import { Conversacion } from "./componentes/Conversacion";
 import { FichaVista } from "./componentes/FichaVista";
 import { Guia } from "./componentes/Guia";
+import { Donar } from "./componentes/Donar";
 import { Inicio, Perfiles, Sugerencias, type CasoMapa } from "./componentes/Inicio";
 import { LeyendaMapa } from "./componentes/LeyendaMapa";
 import { Mapa } from "./componentes/Mapa";
@@ -460,6 +461,7 @@ export function App() {
                   <Perfiles salud={salud} perfil={perfil} onPerfil={setPerfil} />
                   <Sugerencias salud={salud} onConsulta={(x) => agente.enviar(`Estoy en ${x.lugar}. ${x.pregunta}`)}
                                onMapa={abrirCasoMapa} />
+                  <Donar salud={salud} />
                 </>
               )}
             </section>
