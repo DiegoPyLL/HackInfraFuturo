@@ -1,0 +1,25 @@
+{
+  // El globo en Cloudflare Workers (docs/DESPLIEGUE.md), con la misma forma que la landing de Volutus.
+  // Cloudflare sirve dist/ directamente; el Worker (worker/index.js) solo corre para /api, /v1 y /mcp, que
+  // reenvía a la API de Python.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "barrioscopio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /metricas, /indice, /salud-datos y /consultas no son archivos: las arma la app (src/main.tsx) desde index.html.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/v1/*", "/mcp", "/mcp/*"]
+  },
+
+  // Dónde está la API (Docker en Oracle Cloud, detrás de un Cloudflare Tunnel). Para probar en local contra una API
+  // en este equipo: npx wrangler dev --var API_ORIGEN:http://127.0.0.1:8765
+  "vars": {
+    "API_ORIGEN": "https://api-barrioscopio.volutus.cl"
+  },
+
+  "observability": { "enabled": true }
+}
