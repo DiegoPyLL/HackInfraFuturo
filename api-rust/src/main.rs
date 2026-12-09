@@ -4,7 +4,11 @@
 //! con streaming (NDJSON de /api/investigar, MCP). Así la migración avanza ruta por ruta sin cortar el sitio.
 
 mod bitacora;
+mod comunas;
+mod mapa;
+mod precios;
 mod proxy;
+mod py;
 mod salud_datos;
 
 use std::net::SocketAddr;
@@ -12,11 +16,13 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use axum::http::StatusCode;
-use axum::response::IntoResponse;
+use axum::body::Body;
+use axum::http::{header, HeaderValue, StatusCode};
+use axum::response::{IntoResponse, Response};
 use axum::routing::{any, get};
 use axum::{middleware, Json, Router};
-use serde_json::json;
+use serde_json::{json, Value};
+use tokio::sync::OnceCell;
 
 #[derive(Clone)]
 pub struct Estado {
@@ -31,9 +37,34 @@ pub struct Estado {
     /// El commit que corre, para la bitácora.
     pub version: String,
     pub cache: Arc<salud_datos::Cache>,
+    /// data/comunas/, leído la primera vez que se pide (no cambia mientras corre la API)
+    pub comunas: Arc<OnceCell<comunas::Comunas>>,
 }
 
-fn variable(nombre: &str) -> Option<String> {
+impl Estado {
+    pub async fn comunas(&self) -> &comunas::Comunas {
+        self.comunas
+            .get_or_init(|| async {
+                let datos = self.datos.clone();
+                tokio::task::spawn_blocking(move || comunas::Comunas::cargar(&datos)).await.unwrap_or_default()
+            })
+            .await
+    }
+}
+
+/// Un JSON como lo manda Python (Starlette): compacto, sin escapar los acentos, `application/json`.
+pub fn respuesta_json(v: &Value) -> Response {
+    match serde_json::to_vec(v) {
+        Ok(b) => {
+            let mut r = Response::new(Body::from(b));
+            r.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("application/json"));
+            r
+        }
+        Err(_) => (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"error": "No se pudo armar la respuesta."}))).into_response(),
+    }
+}
+
+pub fn variable(nombre: &str) -> Option<String> {
     std::env::var(nombre).ok().map(|v| v.trim().to_string()).filter(|v| !v.is_empty())
 }
 
@@ -43,6 +74,10 @@ pub fn app(estado: Estado) -> Router {
         .route("/api/salud-datos", get(salud_datos::estado))
         .route("/api/salud-datos/limites", get(salud_datos::limites))
         .route("/api/salud-datos/historial", get(salud_datos::historial))
+        .route("/api/comunas", get(comunas::mapa))
+        .route("/api/indice/metodo", get(comunas::metodo))
+        .route("/api/mapa/config", get(mapa::config))
+        .route("/api/cielo/{lugar}/{archivo}", get(mapa::cielo))
         .route_layer(middleware::from_fn_with_state(estado.clone(), bitacora::anotar));
 
     migradas
@@ -127,6 +162,7 @@ async fn main() {
         interno_llave: variable("INTERNO_LLAVE"),
         version,
         cache: Arc::new(salud_datos::Cache::default()),
+        comunas: Arc::new(OnceCell::new()),
     };
     if estado.interno_llave.is_none() {
         tracing::warn!("Sin INTERNO_LLAVE: las rutas de Rust no quedan en la bitácora de Python");

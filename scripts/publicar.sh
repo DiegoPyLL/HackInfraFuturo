@@ -70,6 +70,14 @@ llave_interna() {
   tr -d '\r\n' < "$archivo"
 }
 
+# Lo que necesita Rust del entorno de Python: solo las llaves de NAVEGADOR del mapa (/api/mapa/config). $1: el archivo
+# de entorno de Python; escribe el de Rust y dice dónde quedó.
+entorno_rust() {
+  local archivo; archivo="$(mktemp)"
+  grep -E '^(CESIUM_ION_TOKEN|GOOGLE_MAPS_BROWSER_KEY)=' "$1" > "$archivo" || true
+  echo "$archivo"
+}
+
 ruta_docker() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
 
 construir() {
@@ -113,6 +121,7 @@ case "${1:-}" in
   prueba)
     version="$(construir)"
     archivo="$(entorno)"; mkdir -p data/prueba-vivo
+    archivo_rust="$(entorno_rust "$archivo")"
     llave="$(llave_interna)"
     docker network inspect "$RED_PRUEBA" >/dev/null 2>&1 || docker network create "$RED_PRUEBA" >/dev/null
     docker rm -f "$PRUEBA" "$PRUEBA_RUST" >/dev/null 2>&1 || true
@@ -123,9 +132,10 @@ case "${1:-}" in
       -p "127.0.0.1:$PUERTO_PRUEBA:10000" "$IMAGEN:candidata" >/dev/null
     rm -f "$archivo"
     if ! sano "$PRUEBA"; then echo "La API de prueba (Python) no respondió:"; docker logs --tail 30 "$PRUEBA"; exit 1; fi
-    docker run -d --name "$PRUEBA_RUST" --network "$RED_PRUEBA" --memory=256m \
+    docker run -d --name "$PRUEBA_RUST" --network "$RED_PRUEBA" --memory=256m --env-file "$(ruta_docker "$archivo_rust")" \
       -e PYTHON_ORIGEN="http://$PRUEBA:10000" -e INTERNO_LLAVE="$llave" -e GIT_SHA="$version" \
       -p "127.0.0.1:$PUERTO_PRUEBA_RUST:10000" "$IMAGEN_RUST:candidata" >/dev/null
+    rm -f "$archivo_rust"
     if ! sano_rust "$PRUEBA_RUST"; then echo "La API de prueba (Rust) no respondió:"; docker logs --tail 30 "$PRUEBA_RUST"; exit 1; fi
     echo "API de prueba ($version): http://127.0.0.1:$PUERTO_PRUEBA_RUST/api/docs (Rust delante; no copia a Supabase)"
     echo "Python solo, para comparar: http://127.0.0.1:$PUERTO_PRUEBA/api/docs"
@@ -142,6 +152,7 @@ case "${1:-}" in
     docker network inspect "$RED" >/dev/null 2>&1 || docker network create "$RED" >/dev/null
     version="$(construir)"
     archivo="$(entorno)"; mkdir -p data/demo-vivo
+    archivo_rust="$(entorno_rust "$archivo")"
     llave="$(llave_interna)"
     hora="$(date +%H%M%S)"
     py_nueva="$PYTHON-$version-$hora"
@@ -160,8 +171,10 @@ case "${1:-}" in
     docker network disconnect "$RED" "$py_nueva"
     docker network connect --alias "$PYTHON" "$RED" "$py_nueva"
     docker run -d --name "$rs_nueva" --network "$RED" --restart unless-stopped --memory=256m \
+      --env-file "$(ruta_docker "$archivo_rust")" \
       -e PYTHON_ORIGEN="http://$PYTHON:10000" -e INTERNO_LLAVE="$llave" -e GIT_SHA="$version" \
       --label barrioscopio.produccion=rust "$IMAGEN_RUST:candidata" >/dev/null
+    rm -f "$archivo_rust"
     if ! sano_rust "$rs_nueva"; then
       echo "Rust nuevo no respondió o no llega a Python: producción NO se tocó."; docker logs --tail 30 "$rs_nueva"
       docker rm -f "$rs_nueva" "$py_nueva" >/dev/null; exit 1
