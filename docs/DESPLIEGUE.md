@@ -86,7 +86,7 @@ El servidor lleva solo el código (`hif/`, `prompts/`) y los datos que están en
 
 | No funciona en el sitio público | Por qué |
 |---|---|
-| La explicación «En simple» y las respuestas con IA | Usa Mistral, que es pagado |
+| La búsqueda web de Mistral | Es pagada. La explicación «En simple» sí se puede encender, con tope diario: ver «La IA en el sitio público» |
 | La voz: AnIA y el botón «Escuchar», salvo que se enciendan | Usa ElevenLabs, que es pagado. Se pueden encender, con topes diarios: ver «La voz en el sitio público» |
 | Las noticias de los diarios, salvo que se enciendan | Se leen con Firecrawl, que es pagado. Se pueden encender solas, con tope diario: ver «Noticias en el sitio público» |
 | Mensajes y reportes de vecinos | Sería escritura anónima sin moderación |
@@ -100,18 +100,27 @@ Cada una de estas funciones responde con un aviso claro en vez de fallar. Por ej
 La imagen de Docker trae `ZONA_PUBLICO=1` (`hif/zona/publico.py`). Con el modo encendido:
 
 - **Solo las comunas precargadas.** Son 345: todas las del país menos Antártica. Se responde sobre una de ellas o sobre un punto a menos de 25 km. Si se pide otro lugar, la app ofrece elegir una comuna precargada.
-- **Cero gasto en servicios pagados**, aunque las llaves estén en el entorno: no se usa Mistral, Firecrawl, ElevenLabs ni el modelo del agente. La ficha sale completa, con fuentes, pero sin la explicación «En simple» y sin voz.
+- **Cero gasto en servicios pagados**, aunque las llaves estén en el entorno: no se usa la IA, Firecrawl, ElevenLabs ni el modelo del agente. La ficha sale completa, con fuentes, pero sin la explicación «En simple» y sin voz. La IA, las noticias y la voz se pueden encender una por una, cada una con su tope diario (ver abajo).
 - **No se guardan mensajes ni reportes de vecinos.**
 - **Los titulares que son personas naturales salen como «titular persona natural»**, también en `/v1` y en `/mcp`. Solo en Calbuco hay más de 200. Se usa el mismo criterio que SNIFA (`hif.lentes.snifa.titular`).
-- **Tope de 20 consultas por IP cada 10 minutos** (`ZONA_TOPE_IP`). Así no se sobrecargan los servicios públicos que se consultan en vivo, como OpenStreetMap, GeoIDE o INE. Las consultas de «Tu cuadra» van en una cuenta aparte, con un tope cuatro veces mayor. El MCP tiene el suyo: 300 peticiones por IP cada hora (`MCP_TOPE_IP_HORA`).
+- **Tope de consultas por IP cada 10 minutos** (`ZONA_TOPE_IP`: 20 por defecto; `scripts/publicar.sh` lo deja en 60). Así no se sobrecargan los servicios públicos que se consultan en vivo, como OpenStreetMap, GeoIDE o INE. Las consultas de «Tu cuadra» van en una cuenta aparte, con un tope cuatro veces mayor. El MCP tiene el suyo: 300 peticiones por IP cada hora (`MCP_TOPE_IP_HORA`).
 
 - **Llaves para agentes** (`hif/llaves.py`, opcional). Con `API_LLAVES=exigir`, `/v1` y `/mcp` piden una llave y cada llave tiene su tope diario; quien trae llave no pasa por los topes por IP. En Render gratis el disco no dura: las llaves van en la variable `API_LLAVES_FIJAS` (`python scripts/llaves.py fijas`). Ver `docs/API-Y-AGENTE.md`, sección 8.
 
 Sin `ZONA_PUBLICO`, la app funciona igual que en la demo local.
 
+### La IA en el sitio público (opcional)
+
+Con `ZONA_PUBLICO_IA=1` y una llave de IA (`GOOGLE_API_KEY`, o `MISTRAL_API_KEY` si la cuenta tiene plan), el reporte trae la explicación «En simple» y la IA entiende la pregunta (tipo, lugar, perfil). Sin ella, cerca de la mitad de las preguntas salían «sin respuesta» y la gente pedía «aprender a responder» lo que la ficha ya tenía (9-dic-2026).
+
+- **Quién redacta:** Mistral si su cuenta tiene plan; si no, Gemini 2.5 Flash, y si Gemini está saturado (503), Gemini 3.5 Flash (`hif/zona/llm.py`). Las reglas no cambian: cada cifra y cada cita se comprueban contra las fuentes.
+- **Tope:** `ZONA_IA_LLAMADAS_DIA` (300 por defecto). Una pregunta usa 2 o 3 llamadas. Al llegar al tope, la ficha sale sin explicación hasta el día siguiente y `/api/salud` dice `"ia": false`.
+- **La búsqueda web de Mistral sigue apagada:** las noticias las trae Firecrawl.
+- **Privacidad:** la pregunta y la ficha van a Google o a Mistral (`docs/PRIVACIDAD.md`).
+
 ### Noticias en el sitio público (opcional)
 
-Es lo único pagado que se puede encender en el sitio público. Con `ZONA_PUBLICO_NOTICIAS=1` y `FIRECRAWL_API_KEY`, el reporte muestra los titulares de los diarios sobre lo preguntado y sobre la comuna, marcados «no es dato oficial». Mistral, ElevenLabs y el resto de Firecrawl siguen apagados.
+Con `ZONA_PUBLICO_NOTICIAS=1` y `FIRECRAWL_API_KEY`, el reporte muestra los titulares de los diarios sobre lo preguntado y sobre la comuna, marcados «no es dato oficial». Mistral, ElevenLabs y el resto de Firecrawl siguen apagados.
 
 - **Gasto:** cada búsqueda cuesta 2 créditos de Firecrawl, y una pregunta hace de 3 a 6 búsquedas: 6 a 12 créditos. Si no hay una respuesta escrita, además lee hasta 2 noticias para sacar la frase que responde (5 créditos cada una). Lo repetido en una hora no se vuelve a cobrar.
 - **Límite por minuto:** el plan actual de Firecrawl permite unas 10 búsquedas por minuto. Si se pasa, la app espera lo que indica Firecrawl (hasta 25 s) y reintenta una vez.
@@ -230,8 +239,8 @@ En modo público **no hace falta ninguna llave pagada**, y lo recomendable es no
 
 ## Antes de abrir el sitio a personas reales
 
-- **`data/nacional` no está en el repo.** Sin esa carpeta, las celdas nacionales (colegios, salud, Carabineros, emisiones RETC) salen como «sin dato». Para incluirlas, genera la carpeta con `scripts/precargar_nacional.py` y súbela al servidor: en Render, con un disco persistente (USD 0,25 por GB al mes), o versionándola si no trae datos personales.
-- **Privacidad:** `docs/PRIVACIDAD.md` pide una revisión legal antes de usar la app con personas reales. El modo público reduce las transferencias de datos, porque no envía nada a Mistral, ElevenLabs ni Firecrawl. Las direcciones que se buscan siguen yendo a OpenStreetMap.
+- **`data/nacional` no está en el repo.** Sin esa carpeta, las celdas nacionales (colegios, salud, Carabineros, emisiones RETC, Censo por comuna) salen como «sin dato» y la IA no puede decir si alcanzan los servicios. **Antes de `scripts/publicar.sh api`, genérala** con `uv run python scripts/precargar_nacional.py todo` (unos 5 minutos; si Overpass está saturado, `pistas` falla y se repite sola después): la imagen de Docker la copia al construir.
+- **Privacidad:** `docs/PRIVACIDAD.md` pide una revisión legal antes de usar la app con personas reales. El modo público reduce las transferencias de datos, porque no envía nada a Mistral, ElevenLabs ni Firecrawl. Las direcciones que se buscan siguen yendo a OpenStreetMap; con `ZONA_PUBLICO_IA=1`, la pregunta va también a la IA.
 - **El almacén se queda en el equipo local** (`data/almacen.sqlite`). Pasarlo a una base de datos en la nube es un trabajo aparte y no es parte de este despliegue.
 
 ## Probar en local

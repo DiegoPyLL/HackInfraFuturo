@@ -17,6 +17,7 @@ import json
 import os
 import random
 import re
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -32,6 +33,9 @@ from hif.zona import publico
 MODELO = os.environ.get("ZONA_MODELO", "mistral-medium-latest")
 MODELO_RAPIDO = os.environ.get("ZONA_MODELO_RAPIDO", "mistral-small-latest")
 MODELO_RESPALDO = os.environ.get("ZONA_MODELO_RESPALDO", "gemini-2.5-flash")
+# Si ese modelo está saturado (503) o deja de existir (404), uno más nuevo: el 9-dic-2026 gemini-2.5-flash respondió
+# 503 a una de cada pocas preguntas y la respuesta salía sin explicación.
+MODELO_RESPALDO_2 = os.environ.get("ZONA_MODELO_RESPALDO_2", "gemini-3.5-flash")
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai"
 # Mistral respondió con un error de la cuenta (sin plan, llave vencida): no se le vuelve a preguntar hasta reiniciar.
 _mistral_caido = ""
@@ -67,10 +71,42 @@ def con_respaldo() -> bool:
     return bool(config.value("GOOGLE_API_KEY"))
 
 
+# Llamadas hechas hoy en el sitio público, para el tope diario (publico.tope_ia_dia).
+_gasto = {"dia": "", "llamadas": 0}
+_candado_gasto = threading.Lock()
+
+
+def _hoy() -> dict[str, Any]:
+    from datetime import date
+    dia = date.today().isoformat()
+    if _gasto["dia"] != dia:
+        _gasto.update(dia=dia, llamadas=0)
+    return _gasto
+
+
+def _queda_cupo() -> bool:
+    with _candado_gasto:
+        return _hoy()["llamadas"] < publico.tope_ia_dia()
+
+
+def cobrar() -> bool:
+    """Anota una llamada en el sitio público. False si ya se hicieron las del día. Fuera del sitio público, siempre."""
+    if not publico.activo():
+        return True
+    with _candado_gasto:
+        g = _hoy()
+        if g["llamadas"] >= publico.tope_ia_dia():
+            return False
+        g["llamadas"] += 1
+        return True
+
+
 def disponible() -> bool:
-    """Hay con qué redactar: Mistral o Gemini. En el sitio público (hif/zona/publico.py) no se llama a ninguna IA,
-    aunque estén las llaves."""
-    return (not config.missing("mistral") or con_respaldo()) and not publico.activo()
+    """Hay con qué redactar: Mistral o Gemini. En el sitio público (hif/zona/publico.py), solo con ZONA_PUBLICO_IA=1 y
+    mientras quede cupo del día; si no, no se llama a ninguna IA, aunque estén las llaves."""
+    if not (not config.missing("mistral") or con_respaldo()):
+        return False
+    return not publico.activo() or (publico.ia() and _queda_cupo())
 
 
 def busqueda_web_disponible() -> bool:
@@ -104,14 +140,14 @@ def _json(texto: str) -> dict[str, Any]:
         return json.loads(m.group(0))
 
 
-def _gemini(mensajes: list[dict[str, str]], max_tokens: int) -> dict[str, Any]:
+def _gemini(mensajes: list[dict[str, str]], max_tokens: int, modelo: str = "") -> dict[str, Any]:
     """Una respuesta JSON de Gemini, por su endpoint con el formato de OpenAI."""
     from hif.http import client
 
     with client(GEMINI, {"Authorization": f"Bearer {config.value('GOOGLE_API_KEY')}"}) as h:
         h.timeout = 120.0
         return json_or_raise("gemini", h.post("/chat/completions", json={
-            "model": MODELO_RESPALDO, "messages": mensajes, "response_format": {"type": "json_object"},
+            "model": modelo or MODELO_RESPALDO, "messages": mensajes, "response_format": {"type": "json_object"},
             "max_tokens": max_tokens, "temperature": 0.1, "reasoning_effort": "none"}))
 
 
@@ -119,6 +155,8 @@ def json_chat(system: str, user: str, *, modelo: str = MODELO, max_tokens: int =
               uso: Uso | None = None, nombre: str = "json") -> dict[str, Any]:
     """JSON de la IA: Mistral y, si no responde, Gemini (ver el encabezado)."""
     global _mistral_caido
+    if publico.activo() and not (publico.ia() and cobrar()):
+        raise ServiceError("ia", "el sitio público ya usó las llamadas a la IA de hoy")
     mensajes = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     servicio = "mistral"
     try:
@@ -133,7 +171,13 @@ def json_chat(system: str, user: str, *, modelo: str = MODELO, max_tokens: int =
             log.warning("Mistral no responde por la cuenta (%s): se redacta con Gemini.", exc)
             _mistral_caido = str(exc)[:200]
         servicio = "gemini"
-        datos = _con_reintentos(lambda: _gemini(mensajes, max_tokens))
+        try:
+            datos = _con_reintentos(lambda: _gemini(mensajes, max_tokens))
+        except ServiceError as exc_gemini:
+            if exc_gemini.status not in (404, 429, 500, 502, 503, 504) or not MODELO_RESPALDO_2:
+                raise
+            log.warning("%s no respondió (%s): se redacta con %s.", MODELO_RESPALDO, exc_gemini.status, MODELO_RESPALDO_2)
+            datos = _gemini(mensajes, max_tokens, MODELO_RESPALDO_2)
     if uso is not None:
         uso.sumar(datos.get("usage"), nombre if servicio == "mistral" else f"{nombre} (gemini)")
     eleccion = datos["choices"][0]

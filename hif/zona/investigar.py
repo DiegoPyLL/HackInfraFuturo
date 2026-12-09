@@ -272,7 +272,8 @@ def explicar(c: Clasificacion, ficha: Ficha, uso: llm.Uso | None = None) -> dict
             "no_sabemos": [str(x) for x in datos.get("no_sabemos") or [] if str(x).strip()][:5],
             "siguiente_paso": {k: str(paso.get(k) or "") for k in ("accion", "destinatario", "borrador")},
             "advertencias": [str(x) for x in datos.get("advertencias") or [] if str(x).strip()][:4],
-            "citas_descartadas": len(fallas), "reintento": reintento, "modelo": llm.MODELO}
+            "citas_descartadas": len(fallas), "reintento": reintento,
+            "modelo": llm.MODELO if llm.con_mistral() else llm.MODELO_RESPALDO}
 
 
 # ---------- orquestador ----------
@@ -291,6 +292,14 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
 
     yield _evento("etapa", etapa=1, titulo="Identificar la consulta")
     c = clasificador.clasificar(pregunta, lugar, perfil, uso, lente=lente)
+    # «¿Cuál es la comuna más segura de la quinta región?»: se responde con el ranking del CEAD (sin IA). Si la
+    # pregunta nombra una región y no un lugar, el globo va a su capital.
+    from hif.zona import ranking_seguridad
+    pedido_ranking = ranking_seguridad.detectar(c.pregunta)
+    if pedido_ranking and c.tipo == "fuera_de_alcance":  # la IA la descartaba: «comparar comunas» no es plusvalía
+        c.tipo, c.motivo = "riesgos_y_alertas", "Quiere comparar las comunas de una región por casos policiales."
+    if pedido_ranking and pedido_ranking.cut_reg and (not c.lugar or "region" in ranking_seguridad._sin_tildes(c.lugar)):
+        c.lugar = ranking_seguridad.CAPITALES[pedido_ranking.cut_reg]
     yield _evento("clasificacion", **asdict(c), tipo_nombre=plan.NOMBRES.get(c.tipo, c.tipo),
                   perfil_nombre=plan.PERFILES.get(c.perfil, c.perfil), con_ia=bool(uso.llamadas))
     if c.tipo == "fuera_de_alcance":
@@ -380,7 +389,9 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
     yield _evento("etapa", etapa=4, titulo="En simple")
     try:
         # la pregunta por el sol se responde con el pronóstico y el cálculo, no con el modelo
-        respuesta = (asoleo.respuesta(ficha.datos, pedido_sol) if pedido_sol else None) or explicar(c, ficha, uso)
+        respuesta = ((asoleo.respuesta(ficha.datos, pedido_sol) if pedido_sol else None)
+                     or (ranking_seguridad.respuesta(pedido_ranking, ubicado) if pedido_ranking else None)
+                     or explicar(c, ficha, uso))
     except (ServiceError, ValueError, KeyError) as exc:
         log.warning("La explicación no se pudo generar (%s). La ficha sigue válida.", exc)
         respuesta = {"disponible": False, "motivo": SIN_EXPLICACION}

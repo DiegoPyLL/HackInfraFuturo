@@ -3,10 +3,11 @@
 Se enciende con `ZONA_PUBLICO=1` en el entorno del servidor (docs/DESPLIEGUE.md). Con el modo encendido:
 
 - solo se responde sobre las comunas precargadas (data/lentes/, o un punto a menos de 25 km de una);
-- no se llama a ningún servicio pagado, aunque sus llaves estén en el entorno: ni Mistral (la ficha sale sin la
-  explicación «En simple»), ni Firecrawl, ni ElevenLabs. La excepción, opcional: las noticias de los diarios con
-  ZONA_PUBLICO_NOTICIAS=1, con un tope diario de créditos (ZONA_NOTICIAS_TOPE_DIA), y la voz (AnIA y «Escuchar») con
-  ZONA_PUBLICO_VOZ=1, con topes diarios de conversaciones y de caracteres;
+- no se llama a ningún servicio pagado, aunque sus llaves estén en el entorno: ni la IA (la ficha sale sin la
+  explicación «En simple»), ni Firecrawl, ni ElevenLabs. Las excepciones, opcionales y cada una con su tope diario:
+  la IA que redacta con ZONA_PUBLICO_IA=1 (ZONA_IA_LLAMADAS_DIA; la búsqueda web de Mistral sigue apagada), las
+  noticias de los diarios con ZONA_PUBLICO_NOTICIAS=1 (ZONA_NOTICIAS_TOPE_DIA) y la voz (AnIA y «Escuchar») con
+  ZONA_PUBLICO_VOZ=1 (conversaciones y caracteres);
 - no se guardan mensajes ni hallazgos de vecinos: en un sitio abierto serían escritura anónima sin moderación;
 - los titulares que son personas naturales (cientos en las concesiones de SUBPESCA, la DGA o el SEIA) salen como
   «titular persona natural», con el mismo criterio que SNIFA (`hif.lentes.snifa.titular`, Ley 19.628 y 21.719);
@@ -49,6 +50,19 @@ def voz() -> bool:
     """¿El sitio público tiene la voz de ElevenLabs (AnIA y «Escuchar»)? Solo con ZONA_PUBLICO_VOZ=1, y con topes
     diarios (tope_voz_sesiones, tope_voz_caracteres): al agotarse, la voz se apaga hasta el día siguiente."""
     return activo() and os.environ.get("ZONA_PUBLICO_VOZ", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def ia() -> bool:
+    """¿El sitio público redacta con IA (la respuesta «En simple»)? Solo con ZONA_PUBLICO_IA=1, y con un tope diario
+    de llamadas (tope_ia_dia): al agotarse, la ficha sale sin explicación hasta el día siguiente. Sin la variable, la
+    gente pedía «aprender a responder» preguntas que la ficha ya tenía, pero sin redactar (9-dic-2026)."""
+    return activo() and os.environ.get("ZONA_PUBLICO_IA", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def tope_ia_dia() -> int:
+    """Llamadas a la IA al día en el sitio público (ZONA_IA_LLAMADAS_DIA, 300: una pregunta usa dos o tres, una para
+    entenderla y una o dos para explicarla; con Gemini 2.5 Flash es menos de un dólar al día)."""
+    return _entero("ZONA_IA_LLAMADAS_DIA", 300)
 
 
 def _entero(variable: str, defecto: int) -> int:

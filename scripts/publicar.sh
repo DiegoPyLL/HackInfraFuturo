@@ -31,7 +31,7 @@ entorno() {
   "$PYTHON" - > "$archivo" <<'PY'
 from hif import config
 for k in ("CESIUM_ION_TOKEN", "FIRECRAWL_API_KEY", "FIRECRAWL_API_KEY_RESPALDO", "SUPABASE_URL", "SUPABASE_SECRET_KEY",
-          "ELEVENLABS_API_KEY", "ELEVENLABS_AGENT_ID", "ELEVENLABS_VOICE_ID"):
+          "ELEVENLABS_API_KEY", "ELEVENLABS_AGENT_ID", "ELEVENLABS_VOICE_ID", "GOOGLE_API_KEY", "MISTRAL_API_KEY"):
     v = config.value(k)
     if v:
         print(f"{k}={v}")
@@ -39,6 +39,8 @@ PY
   cat >> "$archivo" <<'EOF'
 PORT=10000
 ZONA_TOPE_IP=60
+ZONA_PUBLICO_IA=1
+ZONA_IA_LLAMADAS_DIA=300
 ZONA_PUBLICO_NOTICIAS=1
 ZONA_NOTICIAS_TOPE_DIA=200
 ZONA_PUBLICO_VOZ=1
@@ -52,6 +54,11 @@ ruta_docker() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else ech
 
 construir() {
   local version; version="$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- hif prompts data Dockerfile pyproject.toml uv.lock || echo -sin-commit)"
+  if [ ! -f data/nacional/escuelas.csv ] || [ ! -f data/nacional/delitos_comunas.csv ]; then
+    echo "Falta data/nacional (colegios, salud, Carabineros, Censo, CEAD): la ficha saldría sin esos datos." >&2
+    echo "Genérala antes: uv run python scripts/precargar_nacional.py todo" >&2
+    exit 1
+  fi
   echo "Construyendo la imagen ($version)…" >&2
   docker build -q -t "$IMAGEN:$version" -t "$IMAGEN:candidata" --label "barrioscopio.version=$version" . >/dev/null
   echo "$version"

@@ -319,7 +319,16 @@ def geocodificar(texto: str) -> Lugar:
     que la alcanza."""
     base_txt, relacion, referencia = ref.separar(texto)
     if not referencia:
-        lugar = _buscar(base_txt)[0]
+        try:
+            lugar = _buscar(base_txt)[0]
+        except SinLugar:
+            # «Alonso de Camargo con Av. Padre Hurtado, Las Condes»: Nominatim no entiende esquinas. Se busca el cruce
+            # en OpenStreetMap y, si no aparece, la primera calle en la comuna (hif/zona/referencias.py lo dice).
+            from hif.zona import referencias
+            r = referencias.interpretar(texto)
+            if not (r.esquina or r.entre):
+                raise
+            return referencias.ubicar(texto)
         lugar.texto = texto
         _al_centro_poblado(lugar)
         return lugar

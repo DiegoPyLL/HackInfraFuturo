@@ -44,7 +44,8 @@ CORRER_SIN_DISTANCIA = {"punto": 500, "sector": 1500, "comuna": 3000}
 RADIO_CERCA = (("muy cerca", 500), ("cerquita", 500), ("a pocas cuadras", 500), ("cerca", 1000), ("cercan", 1000),
                ("proxim", 1000), ("alrededor", 1000), ("en torno", 1000))
 RADIO_PEGADO = 300
-OVERPASS = ("https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
 
 RUMBOS = {"norte": 0, "nororiente": 45, "oriente": 90, "suroriente": 135, "sur": 180, "surponiente": 225,
           "poniente": 270, "norponiente": 315}
@@ -308,6 +309,89 @@ def _overpass(consulta: str) -> list[dict]:
     return []
 
 
+# Dos calles que se cruzan comparten un nodo, pero Nominatim no siempre devuelve el tramo del cruce: en «Alonso de
+# Camargo con Av. Padre Hurtado» lo más cercano que da queda a ~60 m. La búsqueda mira la cuadra entera, así que
+# un punto a menos de una cuadra del cruce sirve.
+ESQUINA_MAX_M = 120
+
+
+def _tramos(nombre: str, comuna: str, **extra) -> list[list[tuple[float, float]]]:
+    """Los tramos (líneas) de una calle en la comuna, según Nominatim, como listas de (lat, lon)."""
+    resultados = recolectar._osm("/search", {"q": f"{nombre}, {comuna}", "limit": 10, "countrycodes": "cl",
+                                            "polygon_geojson": 1, **extra}) or []
+    # Nominatim completa con lo que encuentra cerca («Avenida Apoquindo» dentro de una caja trae «Padre Hurtado Sur»):
+    # solo sirven las calles que se llaman como la pedida.
+    nucleo = _plano(re.sub(r"^(?:avenida|avda\.?|av\.?|calle|pasaje|psje\.?|camino)\s+", "", nombre.strip(), flags=re.I))
+    tramos = []
+    for r in resultados:
+        if r.get("category") != "highway" or nucleo not in _plano(r.get("name") or ""):
+            continue
+        g = r.get("geojson") or {}
+        lineas = [g["coordinates"]] if g.get("type") == "LineString" else \
+            g.get("coordinates") if g.get("type") == "MultiLineString" else []
+        tramos += [[(float(p[1]), float(p[0])) for p in linea] for linea in lineas if linea]
+    return tramos
+
+
+def _esquina_nominatim(a: str, b: str, comuna: str) -> list[tuple[float, float]]:
+    """La esquina sin Overpass, que se satura seguido (el 9-dic-2026 estaban caídos sus cuatro servidores): los tramos
+    de la calle A en la comuna y los de la calle B dentro de la caja de A; donde un punto de A y uno de B quedan a
+    menos de ESQUINA_MAX_M, ahí se cruzan."""
+    try:
+        tramos_a = _tramos(a, comuna)
+        if not tramos_a:
+            return []
+        lats = [p[0] for t in tramos_a for p in t]
+        lons = [p[1] for t in tramos_a for p in t]
+        margen = 0.002  # ~200 m
+        caja = f"{min(lons) - margen},{max(lats) + margen},{max(lons) + margen},{min(lats) - margen}"
+        tramos_b = _tramos(b, comuna, viewbox=caja, bounded=1) or _tramos(b, comuna)
+    except (ServiceError, ValueError, KeyError) as exc:
+        log.info("Nominatim no dio los tramos de %s y %s: %s", a, b, exc)
+        return []
+    origen = tramos_a[0][0]
+    escala_lon = 111_320 * math.cos(math.radians(origen[0]))
+
+    def plano(p: tuple[float, float]) -> tuple[float, float]:  # metros en un plano local: a esta escala, plano
+        return (p[1] - origen[1]) * escala_lon, (p[0] - origen[0]) * 110_540
+
+    segs_a = [(plano(t[i]), plano(t[i + 1])) for t in tramos_a for i in range(len(t) - 1)]
+    segs_b = [(plano(t[i]), plano(t[i + 1])) for t in tramos_b for i in range(len(t) - 1)]
+    mejor: tuple[float, tuple[float, float]] | None = None
+    for sa in segs_a:
+        for sb in segs_b:
+            d, punto = _entre_segmentos(sa, sb)
+            if mejor is None or d < mejor[0]:
+                mejor = (d, punto)
+    if not mejor or mejor[0] > ESQUINA_MAX_M:
+        return []
+    x, y = mejor[1]
+    return [(origen[0] + y / 110_540, origen[1] + x / escala_lon)]
+
+
+def _entre_segmentos(s: tuple[tuple[float, float], tuple[float, float]],
+                     t: tuple[tuple[float, float], tuple[float, float]]) -> tuple[float, tuple[float, float]]:
+    """Distancia (m) entre dos segmentos del plano y el punto donde se tocan (o el medio de lo más cercano)."""
+    (x1, y1), (x2, y2) = s
+    (x3, y3), (x4, y4) = t
+    den = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3)
+    if den:
+        u = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / den
+        v = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / den
+        if 0 <= u <= 1 and 0 <= v <= 1:
+            return 0.0, (x1 + u * (x2 - x1), y1 + u * (y2 - y1))
+
+    def al_segmento(p: tuple[float, float], a: tuple[float, float], b: tuple[float, float]) -> tuple[float, tuple[float, float]]:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        largo2 = dx * dx + dy * dy
+        k = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / largo2)) if largo2 else 0.0
+        q = (a[0] + k * dx, a[1] + k * dy)
+        return math.hypot(p[0] - q[0], p[1] - q[1]), ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+
+    return min((al_segmento(s[0], *t), al_segmento(s[1], *t), al_segmento(t[0], *s), al_segmento(t[1], *s)),
+               key=lambda x: x[0])
+
+
 def esquina(a: str, b: str, comuna: str = "", cerca: tuple[float, float] | None = None) -> tuple[float, float] | None:
     """Dónde se cruzan las calles `a` y `b` (OpenStreetMap): dentro de la comuna, o a menos de 5 km de `cerca`."""
     if comuna:
@@ -320,6 +404,8 @@ def esquina(a: str, b: str, comuna: str = "", cerca: tuple[float, float] | None 
     consulta = (f'[out:json][timeout:20];{area}{donde}["highway"]["name"~"{_rx(a)}",i]->.a;'
                 f'{donde}["highway"]["name"~"{_rx(b)}",i]->.b;node(w.a)(w.b);out 10;')
     nodos = [(n["lat"], n["lon"]) for n in _overpass(consulta) if "lat" in n and "lon" in n]
+    if not nodos and comuna:
+        nodos = _esquina_nominatim(a, b, comuna)
     if not nodos:
         return None
     if cerca:

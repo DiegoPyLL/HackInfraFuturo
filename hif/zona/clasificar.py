@@ -37,14 +37,33 @@ def _sin_tildes(texto: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", texto.lower()) if not unicodedata.combining(c))
 
 
+# Lo que va antes del nombre de una calle: «Av. Padre Hurtado», «calle Los Andes», «Alonso de Camargo con Colón».
+_ANTES_DE_CALLE = re.compile(r"(?:\bav(?:da)?\.?|\bavenida|\bcalle|\bpasaje|\bpsje\.?|\bcamino|\bruta|\bautopista|"
+                             r"\bcostanera|\besquina|\bcon|\by)\s+$")
+
+
 def _lugar_en(pregunta: str) -> str:
-    """Sin IA: una comuna conocida (precargas y planes) o lo que sigue a «en» / «de» con mayúscula. Si nombra varias,
-    manda la que aparece primero: en «Vitacura, Santiago» la comuna es Vitacura."""
+    """Sin IA: una comuna conocida (precargas y planes) o lo que sigue a «en» / «de» con mayúscula.
+
+    - Si la persona escribe «comuna de X», manda X.
+    - Un nombre que va detrás de «Av.», «calle», «con»… es una calle, no la comuna: en «Alonso de Camargo con Av. Padre
+      Hurtado en la comuna de Las Condes» el lugar es Las Condes, no Padre Hurtado (lo pidió alguien el 8-dic-2026).
+    - Si nombra varias comunas, manda la que aparece primero: en «Vitacura, Santiago» la comuna es Vitacura."""
     t = _sin_tildes(pregunta)
     conocidas = [p["comuna"] for p in lentes.precargas().values()] + [p.comuna for p in territorio.planes().values()]
-    hallados = [(m.start(), -len(n), n) for n in conocidas if (m := re.search(rf"\b{re.escape(_sin_tildes(n))}\b", t))]
+    hallados: list[tuple[int, int, int, str]] = []
+    for n in set(conocidas):
+        for m in re.finditer(rf"\b{re.escape(_sin_tildes(n))}\b", t):
+            antes = t[:m.start()]
+            if re.search(r"\bcomuna\s+(?:de\s+)?$", antes):
+                prioridad = 0
+            elif _ANTES_DE_CALLE.search(antes):
+                prioridad = 2
+            else:
+                prioridad = 1
+            hallados.append((prioridad, m.start(), -len(n), n))
     if hallados:
-        return min(hallados)[2]
+        return min(hallados)[3]
     m = re.search(r"\b(?:en|de|cerca de)\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+(?:\s+(?:de\s+)?[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)*)", pregunta)
     return m.group(1) if m else ""
 
