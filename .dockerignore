@@ -6,6 +6,9 @@
 !hif
 !prompts
 !data
+# La API en Rust (api-rust/Dockerfile), sin lo compilado en este computador
+!api-rust
+api-rust/target
 # 400+ MB de descargas para las precargas: la API no los lee
 data/cache
 # Las páginas guardadas de la web pueden nombrar personas: no van al sitio (hif/almacen.py)

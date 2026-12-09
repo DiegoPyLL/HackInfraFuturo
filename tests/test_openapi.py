@@ -11,6 +11,7 @@ from hif.zona import api, api_v1, openapi
 
 GASTOS = {"ninguno", "mistral", "firecrawl", "elevenlabs", "croma", "claude"}
 DE_FASTAPI = {"/api/openapi.json", "/api/docs", "/api/redoc"}
+INTERNAS = {"/interno/solicitud"}  # solo entre la API en Rust y Python (api-rust/): no es parte de la API pública
 cliente = TestClient(api.app)
 
 
@@ -21,7 +22,7 @@ def _especificacion() -> dict:
 def test_cada_ruta_del_globo_esta_descrita_y_nada_sobra():
     rutas = {r.path: {m.lower() for m in (r.methods or set())} - {"head"}
              for r in api.app.routes if isinstance(r, Route) and not isinstance(r, APIRoute)
-             and r.path not in DE_FASTAPI}
+             and r.path not in DE_FASTAPI | INTERNAS}
     assert rutas == {ruta: set(ops) for ruta, ops in openapi.PATHS.items()}
 
 

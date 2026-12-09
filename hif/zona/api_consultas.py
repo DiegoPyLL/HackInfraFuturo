@@ -120,7 +120,26 @@ async def listar_solicitudes(request: Request) -> JSONResponse:
     return JSONResponse({"solicitudes": r}, headers={"Cache-Control": "no-store"})
 
 
+async def solicitud_interna(request: Request) -> Response:
+    """La API en Rust (api-rust/) avisa aquí cada solicitud que atendió, para anotarla en la bitácora. Solo con la
+    llave compartida `INTERNO_LLAVE` (cabecera X-Interno-Llave): sin ella la ruta no existe. Rust nunca reenvía
+    /interno desde afuera."""
+    llave = os.environ.get("INTERNO_LLAVE", "").strip()
+    dada = request.headers.get("x-interno-llave", "").strip()
+    if not llave or not dada or not hmac.compare_digest(dada, llave):
+        return JSONResponse({"error": "No existe."}, status_code=404)
+    try:
+        datos = await request.json()
+    except ValueError:
+        return JSONResponse({"error": "JSON inválido"}, status_code=400)
+    if not isinstance(datos, dict):
+        return JSONResponse({"error": "Se espera un objeto."}, status_code=400)
+    await run_in_threadpool(consultas.anotar_externa, datos)
+    return Response(status_code=204)
+
+
 RUTAS = [
+    Route("/interno/solicitud", solicitud_interna, methods=["POST"]),
     Route("/api/consultas", listar),
     Route("/api/consultas/resumen", resumen),
     Route("/api/consultas/exportar", exportar),

@@ -447,6 +447,25 @@ class Bitacora:
             registrar_solicitud(s, resultado["estado"], int((time.monotonic() - t0) * 1000), resultado["bytes"])
 
 
+def anotar_externa(d: dict[str, Any]) -> None:
+    """Una solicitud que atendió la API en Rust (api-rust/): se anota igual que las propias, con el mismo seudónimo y
+    la misma limpieza, para que la bitácora tenga un solo dueño mientras las dos APIs conviven."""
+    if not activo():
+        return
+    from hif.zona import publico
+    ruta_http = str(d.get("ruta") or "")[:300]
+    origen = str(d.get("origen") or "").strip().lower()
+    sesion = str(d.get("sesion") or "").strip()
+    s = {"id": str(d.get("id") or "")[:40] or nuevo_id(), "cuando": str(d.get("cuando") or "")[:40] or _ahora(),
+         "metodo": str(d.get("metodo") or "")[:10], "ruta": ruta_http,
+         "parametros": limpiar(str(d.get("parametros") or ""), 300), "canal": _canal(ruta_http),
+         "origen": origen if origen in ORIGENES else "", "visitante": seudonimo(str(d.get("ip") or "")),
+         "sesion": sesion if _SESION.match(sesion) else "", "agente": agente(str(d.get("agente") or "")),
+         "publico": int(publico.activo()), "version": str(d.get("version") or "")[:24],
+         "consulta": "", "error": str(d.get("error") or "")[:300]}
+    registrar_solicitud(s, int(d.get("estado") or 0), int(d.get("ms") or 0), int(d.get("bytes") or 0))
+
+
 def registrar_solicitud(s: dict[str, Any], estado: int, ms: int, bytes_: int) -> None:
     fila = (s["id"], s["cuando"], s["metodo"], s["ruta"], s["parametros"], estado, ms, bytes_, s["canal"], s["origen"],
             s["visitante"], s["sesion"], s["agente"], s["publico"], s["version"], s["error"])

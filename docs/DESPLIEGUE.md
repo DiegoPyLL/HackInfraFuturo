@@ -9,7 +9,7 @@ Todo en la cuenta de Cloudflare de Volutus, igual que la landing, más un comput
 | Pieza | Dónde corre | Archivos |
 |---|---|---|
 | El globo (`dashboard/`) | **Cloudflare Workers**, dominio `barrioscopio.volutus.cl` | `dashboard/wrangler.jsonc`, `dashboard/worker/index.js` |
-| La API (Python, en Docker) | **Un computador con Docker**. Hoy, el de un integrante del equipo; el destino es una máquina gratis de Oracle Cloud (Always Free, ARM, Santiago) cuando haya capacidad | `Dockerfile` |
+| La API (Rust delante de Python, en Docker) | **Un computador con Docker**. Hoy, el de un integrante del equipo; el destino es una máquina gratis de Oracle Cloud (Always Free, ARM, Santiago) cuando haya capacidad. Rust (`api-rust/`) responde las rutas ya migradas y le pasa el resto a Python: la API se está pasando a Rust ruta por ruta, sin cortar el sitio | `Dockerfile`, `api-rust/Dockerfile` |
 | La entrada a la API | **Cloudflare Tunnel** `barrioscopio-api`, nombre `api-barrioscopio.volutus.cl`. Nada queda abierto a internet en el computador | El conector `cloudflared`, también en Docker |
 | La copia de la bitácora y los pedidos | **Supabase** | `supabase/migraciones/` |
 
@@ -22,7 +22,8 @@ Cloudflare sirve el globo directamente. El Worker solo corre para `/api`, `/v1` 
 **Ningún cambio se prueba en producción.** `scripts/publicar.sh` lo ordena, en el computador que corre la API:
 
 ```bash
-bash scripts/publicar.sh prueba        # 1. la API de prueba con el código de esta carpeta: http://127.0.0.1:8798
+bash scripts/publicar.sh prueba        # 1. la API de prueba con el código de esta carpeta: http://127.0.0.1:8797
+                                       #    (Rust delante; Python solo, para comparar: http://127.0.0.1:8798)
 bash scripts/publicar.sh globo-local   # 2. el globo de prueba contra esa API: http://127.0.0.1:8788
                                        #    … se valida ahí, en celular y escritorio …
 bash scripts/publicar.sh api           # 3. la API a producción, sin corte
@@ -31,7 +32,8 @@ bash scripts/publicar.sh estado        # qué corre y si responde
 ```
 
 - La API de prueba usa las mismas llaves, pero no copia nada a Supabase y guarda en `data/prueba-vivo/`.
-- `api` no corta el sitio: la versión nueva parte al lado de la actual y recién cuando responde toma el nombre que busca el túnel. Si no responde, producción queda como estaba.
+- `api` no corta el sitio: Python nuevo y Rust nuevo parten al lado de los actuales, y recién cuando Rust responde y llega a Python, Rust toma el nombre que busca el túnel (`barrioscopio-api`). Si algo no responde, producción queda como estaba.
+- Rust y Python comparten una llave (`data/servidor/interno.llave`, se crea sola y no va en el repo) para que Python anote en la bitácora lo que atiende Rust.
 - Si el computador se apaga o se cierra Docker Desktop, el sitio cae (Cloudflare muestra el error 1033). Al volver Docker, los contenedores parten solos. Para que Docker Desktop abra con Windows: Docker Desktop ▶ Settings ▶ General ▶ «Start Docker Desktop when you sign in to your computer».
 - `BARRIOSCOPIO_DONAR_URL`: el enlace del botón «Donar» de la portada (solo https). Sin él, el apartado dice que el enlace estará pronto.
 
@@ -42,15 +44,18 @@ pnpm build
 npx wrangler deploy
 ```
 
-La API (los dos contenedores se reinician solos con Docker):
+La API (los tres contenedores se reinician solos con Docker). El túnel llega a Rust, que se llama `barrioscopio-api` en la red; Rust busca a Python como `barrioscopio-python`:
 
 ```bash
 docker network create barrioscopio
 docker build -t lo-que-viene-api .
-docker run -d --name barrioscopio-api --network barrioscopio --restart unless-stopped --memory=1500m \
-  -e PORT=10000 --env-file barrioscopio.env -v /var/lib/barrioscopio:/datos \
+docker build -f api-rust/Dockerfile -t barrioscopio-rust .
+docker run -d --name barrioscopio-python --network barrioscopio --restart unless-stopped --memory=1500m \
+  -e PORT=10000 --env-file barrioscopio.env -v /var/lib/barrioscopio:/datos -e INTERNO_LLAVE=<llave> \
   -e MEJORAS_ARCHIVO=/datos/mejoras.jsonl -e CONSULTAS_DB=/datos/consultas.sqlite -e ALMACEN_DB=/datos/almacen.sqlite \
   lo-que-viene-api
+docker run -d --name barrioscopio-api --network barrioscopio --restart unless-stopped --memory=256m \
+  -e PYTHON_ORIGEN=http://barrioscopio-python:10000 -e INTERNO_LLAVE=<llave> barrioscopio-rust
 docker run -d --name barrioscopio-tunel --network barrioscopio --restart unless-stopped \
   -e TUNNEL_TOKEN=<token del túnel> cloudflare/cloudflared:latest tunnel --no-autoupdate run
 ```

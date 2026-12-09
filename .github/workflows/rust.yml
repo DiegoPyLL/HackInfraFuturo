@@ -1,0 +1,38 @@
+# La API en Rust (api-rust/README.md): compila la imagen y prueba que responde sus rutas sola, sin Python.
+name: API en Rust
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - api-rust/**
+      - data/salud/**
+      - data/comunas/limites/**
+      - .dockerignore
+      - .github/workflows/rust.yml
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen
+        run: docker build -f api-rust/Dockerfile -t barrioscopio-rust .
+      - name: Probar las rutas de Rust
+        run: |
+          docker run -d --name rust -p 8797:10000 -e PYTHON_ORIGEN=http://127.0.0.1:9 barrioscopio-rust
+          for i in $(seq 1 30); do docker exec rust barrioscopio --sano && break; sleep 1; done
+          docker exec rust barrioscopio --sano
+          for r in /rust/salud /api/salud-datos /api/salud-datos/limites /api/salud-datos/historial; do
+            test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8797$r")" = 200 || { echo "falló $r"; exit 1; }
+          done
+          # sin Python, lo que no es de Rust responde 502 con un mensaje, y /interno no existe
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8797/api/salud)" = 502
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8797/interno/solicitud)" = 404
+          curl -s -D - -o /dev/null http://127.0.0.1:8797/api/salud-datos/historial | grep -qi '^x-solicitud-id:'
+          docker stats --no-stream rust

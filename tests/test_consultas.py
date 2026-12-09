@@ -174,6 +174,25 @@ def test_cada_request_queda_y_trae_su_id(cliente):
     assert s["visitante"] == consultas.seudonimo("200.1.2.3")
 
 
+def test_lo_que_atiende_rust_queda_igual_que_lo_propio(cliente, monkeypatch):
+    """api-rust/ avisa por POST /interno/solicitud cada solicitud que responde: se anota con el mismo seudónimo y la
+    misma limpieza que las de Python. Sin la llave compartida la ruta no existe."""
+    aviso = {"id": "20261209-195738.604-e6e23f", "cuando": "2026-12-09T19:57:38.604+00:00", "metodo": "GET",
+             "ruta": "/api/salud-datos", "parametros": "correo=juan@x.cl", "estado": 200, "ms": 6, "bytes": 516874,
+             "ip": "200.1.2.3", "agente": "Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile", "origen": "pantalla",
+             "sesion": "ses-1234567890", "version": "rust-92f2f17"}
+    assert cliente.post("/interno/solicitud", json=aviso).status_code == 404               # sin llave configurada
+    monkeypatch.setenv("INTERNO_LLAVE", "compartida")
+    assert cliente.post("/interno/solicitud", json=aviso, headers={"x-interno-llave": "otra"}).status_code == 404
+    assert cliente.post("/interno/solicitud", json=aviso, headers={"x-interno-llave": "compartida"}).status_code == 204
+    consultas.vaciar()
+    [s] = consultas.solicitudes(ruta_http="/api/salud-datos")
+    assert s["id"] == aviso["id"] and s["estado"] == 200 and s["bytes"] == 516874 and s["version"] == "rust-92f2f17"
+    assert s["visitante"] == consultas.seudonimo("200.1.2.3") and s["agente"] == "chrome · móvil"
+    assert s["origen"] == "pantalla" and s["sesion"] == "ses-1234567890" and "juan@x.cl" not in s["parametros"]
+    assert not consultas.solicitudes(ruta_http="/interno/solicitud")                  # el aviso mismo no se anota
+
+
 def test_la_consulta_de_la_pantalla_lleva_el_id_del_request(cliente):
     r = cliente.post("/api/investigar", json={"pregunta": PREGUNTA, "lugar": "Las Condes"},
                      headers={"x-origen": "agente", "x-sesion": "ses-1234567890"})
