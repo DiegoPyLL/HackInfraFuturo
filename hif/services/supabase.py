@@ -109,6 +109,8 @@ def check() -> CheckResult:
     for tabla in TABLAS:
         r = httpx.head(_url(tabla), params={"select": "*"}, timeout=15,
                        headers=_cabeceras({"Prefer": "count=exact", "Range": "0-0"}))
+        if r.status_code == 403:
+            return CheckResult("error", detail=f"sin permiso sobre «{tabla}»: corre de nuevo supabase/migraciones/0001_barrioscopio.sql (los GRANT a service_role)")
         if r.status_code == 404 or r.status_code == 400:
             return CheckResult("error", detail=f"falta la tabla «{tabla}»: corre supabase/migraciones/0001_barrioscopio.sql")
         r.raise_for_status()

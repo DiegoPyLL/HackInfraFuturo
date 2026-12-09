@@ -73,6 +73,12 @@ alter table public.consultas    enable row level security;
 alter table public.valoraciones enable row level security;
 alter table public.mejoras      enable row level security;
 
+-- Permisos de la API: solo el servidor (rol service_role, el de la llave secreta). En los proyectos nuevos Supabase
+-- no los da solo a las tablas creadas por SQL: sin esto, la API responde 403 «permission denied for table».
+-- El navegador (roles anon y authenticated, los de la llave pública) queda sin acceso, además de RLS.
+revoke all on public.consultas, public.valoraciones, public.mejoras from anon, authenticated;
+grant select, insert, update, delete on public.consultas, public.valoraciones, public.mejoras to service_role;
+
 -- Las preguntas que la gente pidió que aprendamos a responder y que siguen pendientes: la más pedida primero, con
 -- dónde se preguntó y las consultas (con su traza) para ver qué faltó. Es la lista de trabajo del equipo.
 create or replace view public.preguntas_pendientes with (security_invoker = true) as
@@ -100,3 +106,6 @@ select
 from public.consultas
 group by 1
 order by 1 desc;
+
+revoke all on public.preguntas_pendientes, public.consultas_por_dia from anon, authenticated;
+grant select on public.preguntas_pendientes, public.consultas_por_dia to service_role;
