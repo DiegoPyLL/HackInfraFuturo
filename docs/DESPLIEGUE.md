@@ -1,6 +1,49 @@
-# Desplegar «Lo que viene» en internet
+# Barrioscopio en internet
 
-**Estado al 8 de diciembre de 2026:** todavía no está publicado. La dirección que usa este plan, `https://lo-que-viene-api.onrender.com`, aún no tiene un servicio detrás. Todo lo necesario para publicar ya está en `main`.
+**Publicado desde el 8 de diciembre de 2026 en <https://barrioscopio.volutus.cl>.** La API y el MCP también responden en `https://api-barrioscopio.volutus.cl`.
+
+## Cómo está publicado hoy
+
+Todo en la cuenta de Cloudflare de Volutus, igual que la landing, más un computador que corre la API:
+
+| Pieza | Dónde corre | Archivos |
+|---|---|---|
+| El globo (`dashboard/`) | **Cloudflare Workers**, dominio `barrioscopio.volutus.cl` | `dashboard/wrangler.jsonc`, `dashboard/worker/index.js` |
+| La API (Python, en Docker) | **Un computador con Docker**. Hoy, el de un integrante del equipo; el destino es una máquina gratis de Oracle Cloud (Always Free, ARM, Santiago) cuando haya capacidad | `Dockerfile` |
+| La entrada a la API | **Cloudflare Tunnel** `barrioscopio-api`, nombre `api-barrioscopio.volutus.cl`. Nada queda abierto a internet en el computador | El conector `cloudflared`, también en Docker |
+| La copia de la bitácora y los pedidos | **Supabase** | `supabase/migraciones/` |
+
+Cloudflare sirve el globo directamente. El Worker solo corre para `/api`, `/v1` y `/mcp`, que reenvía a la API por el túnel, pasando las respuestas en vivo tal cual y fijando la IP real de quien consulta (para el tope por IP).
+
+**Si el computador de la API se apaga, el globo sigue abriendo pero las consultas no responden.** Para cambiar de computador no se toca ninguna dirección: se corre el mismo conector, con el mismo token del túnel, en la máquina nueva.
+
+### Publicar una versión nueva
+
+El globo, desde `dashboard/`, con `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el entorno:
+
+```bash
+pnpm build
+npx wrangler deploy
+```
+
+La API, en el computador que la corre (los dos contenedores se reinician solos con Docker):
+
+```bash
+docker network create barrioscopio
+docker build -t lo-que-viene-api .
+docker run -d --name barrioscopio-api --network barrioscopio --restart unless-stopped --memory=1500m \
+  -e PORT=10000 --env-file barrioscopio.env -v /var/lib/barrioscopio:/datos \
+  -e MEJORAS_ARCHIVO=/datos/mejoras.jsonl -e CONSULTAS_DB=/datos/consultas.sqlite -e ALMACEN_DB=/datos/almacen.sqlite \
+  lo-que-viene-api
+docker run -d --name barrioscopio-tunel --network barrioscopio --restart unless-stopped \
+  -e TUNNEL_TOKEN=<token del túnel> cloudflare/cloudflared:latest tunnel --no-autoupdate run
+```
+
+`barrioscopio.env` lleva, una por línea y sin comillas: `CESIUM_ION_TOKEN`, y si se quieren las noticias y la copia en Supabase, `FIRECRAWL_API_KEY`, `ZONA_PUBLICO_NOTICIAS=1`, `ZONA_NOTICIAS_TOPE_DIA=200`, `SUPABASE_URL` y `SUPABASE_SECRET_KEY`. Ese archivo y el token del túnel no van en el repo.
+
+El resto de este documento explica el modo público y la alternativa con Render y Vercel, que quedó como plan de respaldo y no se usó.
+
+## La alternativa: Render y Vercel
 
 Hay dos piezas:
 

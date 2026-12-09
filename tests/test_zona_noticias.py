@@ -469,3 +469,12 @@ def test_si_la_frase_no_trae_lo_pedido_se_lee_la_siguiente_noticia(monkeypatch):
 
 def test_un_bus_que_se_quema_no_es_un_incendio_forestal():
     assert noticias.tema_de("Bus del transporte público se incendia en la Costanera Norte en Vitacura") != "incendios"
+
+
+def test_una_pregunta_abierta_no_se_responde_con_una_frase_de_la_prensa(monkeypatch):
+    """Caso real (9-dic-2026): «¿Qué le hacen las salmoneras al mar?» recibía una frase textual sobre una reunión."""
+    noticias._lecturas.clear()
+    monkeypatch.setattr(noticias, "disponible", lambda: True)
+    monkeypatch.setattr(firecrawl, "preguntar_pagina",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía leer ninguna noticia")))
+    assert noticias.desde_la_prensa("¿Qué pasó con los conejos de Las Condes?", _hechos_conejos(), "Las Condes") is None

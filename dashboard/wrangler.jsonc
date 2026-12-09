@@ -7,6 +7,11 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
 
+  // El sitio vive en su dominio, dentro de la zona volutus.cl (Cloudflare crea el DNS y el certificado). Sin
+  // workers.dev, igual que la landing: ahí se serviría fuera de la zona.
+  "workers_dev": false,
+  "routes": [{ "pattern": "barrioscopio.volutus.cl", "custom_domain": true }],
+
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

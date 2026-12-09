@@ -420,6 +420,12 @@ def desde_la_prensa(pregunta: str, hs: list[Hecho], comuna: str = "") -> dict[st
     claves = palabras_clave(pregunta, comuna)
     if not claves or not hs or not disponible():
         return None
+    # Solo preguntas que piden algo concreto (un lugar, una fecha, una cantidad): ahí se puede comprobar que la frase
+    # lo trae. A una pregunta abierta («¿qué le hacen las salmoneras al mar?») Firecrawl devuelve una frase textual
+    # que habla del tema pero no responde (9-dic-2026): para esas quedan los titulares y el botón de pedir.
+    p = _normal(pregunta)
+    if not any(pide.search(p) for pide, _ in _PIDE):
+        return None
     raices = {_raiz(c) for c in claves}
 
     def calce(h: Hecho) -> tuple[int, str]:

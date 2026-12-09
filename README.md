@@ -107,7 +107,7 @@ El mismo motor sirve para la ciudad, la industria y el mar:
 
 ## Cómo configurarla
 
-Hoy se usa en tu computador. La versión pública en internet está lista para publicarse, pero todavía no está en línea.
+Está publicada en <https://barrioscopio.volutus.cl>. También se puede usar en tu computador:
 
 **1. Instala lo necesario:** [Python](https://www.python.org/downloads/) 3.11 o más nuevo, [Node.js](https://nodejs.org/) y [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
