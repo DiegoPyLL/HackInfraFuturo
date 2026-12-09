@@ -3,7 +3,7 @@
 Los scripts y el guion con que se grabaron los videos de la demo (Estación Central y el flujo de la interfaz).
 
 Los videos y la voz pesan ~300 MB, así que no están en el repo. Están en el release
-[demo-videos-2026-12](https://github.com/DiegoPyLL/HackInfraFuturo/releases/tag/demo-videos-2026-12):
+[demo-videos-2026-12](https://github.com/VolutusDevelopment/Barrioscopio/releases/tag/demo-videos-2026-12):
 
 | Archivo | Qué es |
 |---|---|

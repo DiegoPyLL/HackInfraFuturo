@@ -65,7 +65,7 @@ Las páginas públicas que la app lee con Firecrawl (fichas del SNIFA, expedient
 
 ## Tus derechos
 
-La Ley 21.719 reconoce los derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo. Como guardamos los reportes sin nada que identifique a quien los envió, no podemos asociar un reporte a una persona. Para pedir que borremos uno, abre un issue en el [repositorio del proyecto](https://github.com/DiegoPyLL/HackInfraFuturo/issues) con el texto y la fecha aproximada. No pongas tus datos personales en el issue: es público.
+La Ley 21.719 reconoce los derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo. Como guardamos los reportes sin nada que identifique a quien los envió, no podemos asociar un reporte a una persona. Para pedir que borremos uno, abre un issue en el [repositorio del proyecto](https://github.com/VolutusDevelopment/Barrioscopio/issues) con el texto y la fecha aproximada. No pongas tus datos personales en el issue: es público.
 
 ## Pendiente
 

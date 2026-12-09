@@ -114,8 +114,8 @@ Hoy se usa en tu computador. La versión pública en internet está lista para p
 **2. Descarga el proyecto y ábrelo:**
 
 ```bash
-git clone https://github.com/DiegoPyLL/HackInfraFuturo.git
-cd HackInfraFuturo
+git clone https://github.com/VolutusDevelopment/Barrioscopio.git
+cd Barrioscopio
 uv sync
 cd dashboard && npx pnpm install && npx pnpm dev
 ```

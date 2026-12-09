@@ -42,9 +42,9 @@ Detalle completo en **[chile.md](chile.md)**.
 
 ### Tres hallazgos que cambian lo que planeamos
 
-1. **Croma guarda el historial de versiones de cada ley.** `leychile_norm` trae `versions[]` (cada versión con las normas que la cambiaron), `current_version_date`, `modified_by_ids` y copias del **XML y el PDF originales de la BCN** (`xml_url`, `document_versions[]`). Eso sirve para el caché por versión del [issue #13](https://github.com/DiegoPyLL/HackInfraFuturo/issues/13).
+1. **Croma guarda el historial de versiones de cada ley.** `leychile_norm` trae `versions[]` (cada versión con las normas que la cambiaron), `current_version_date`, `modified_by_ids` y copias del **XML y el PDF originales de la BCN** (`xml_url`, `document_versions[]`). Eso sirve para el caché por versión del [issue #13](https://github.com/VolutusDevelopment/Barrioscopio/issues/13).
 2. **Se puede monitorear una ley.** Un monitor sobre `leychile_norm` revisa todos los días a las 06:40 (hora de Santiago) y avisa qué cambió. Cuesta 1 crédito por ejecución y es la invalidación automática que pensamos para el caché.
-3. **Croma informa qué tan fresco es su dato.** Cada respuesta trae `as_of`, y Croma relee la BCN todos los días (las normas nuevas y las que modifican) más una revisión completa al mes. Con eso medimos la frescura contra la BCN directa en el [issue #12](https://github.com/DiegoPyLL/HackInfraFuturo/issues/12).
+3. **Croma informa qué tan fresco es su dato.** Cada respuesta trae `as_of`, y Croma relee la BCN todos los días (las normas nuevas y las que modifican) más una revisión completa al mes. Con eso medimos la frescura contra la BCN directa en el [issue #12](https://github.com/VolutusDevelopment/Barrioscopio/issues/12).
 
 ## Cuánto cuesta
 

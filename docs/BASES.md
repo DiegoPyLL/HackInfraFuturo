@@ -69,7 +69,7 @@ Son unas 20 horas efectivas de construcción. Según ese repo, el jurado evalúa
 
 1. Los **criterios de evaluación** (se explican a las 13:00 del sábado).
 2. ~~El desafío del track Payku~~ (ya no hay track Payku).
-3. **Si se puede llegar con código o modelos preparados antes del evento.** Es el riesgo principal para este repo y para el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2) (fine-tuning). Hay que preguntarlo a la organización.
+3. **Si se puede llegar con código o modelos preparados antes del evento.** Es el riesgo principal para este repo y para el [issue #2](https://github.com/VolutusDevelopment/Barrioscopio/issues/2) (fine-tuning). Hay que preguntarlo a la organización.
 4. Si un proyecto puede competir en más de un track.
 5. Cuándo se entregan los créditos de los sponsors. Antes del evento conviene usar los planes gratis y vigilar el saldo con `scripts/check.py`.
 

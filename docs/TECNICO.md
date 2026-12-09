@@ -131,7 +131,7 @@ Cada módulo expone `check()`, `fetch()` y sus funciones de dominio. Ejemplos: `
 
 **Fuera del código**
 - Wispr Flow: su API es de acceso exclusivo; el beneficio del evento es la app de dictado. Úsenla para programar.
-- CENIA / Latam-GPT: solo existe en 70B y no cabe en nuestro hardware (ver el [issue #2](https://github.com/DiegoPyLL/HackInfraFuturo/issues/2)).
+- CENIA / Latam-GPT: solo existe en 70B y no cabe en nuestro hardware (ver el [issue #2](https://github.com/VolutusDevelopment/Barrioscopio/issues/2)).
 - Markip, CChC, UDD y SmartPlus Robotics: no tienen API.
 - Flyra y las APIs gratis de gobierno (datos.gob.cl, Mercado Público, CMF, mindicador) no están en la página. Se pueden sumar con el mismo patrón: una entrada en `config.SPECS` y un módulo en `hif/services/`.
 

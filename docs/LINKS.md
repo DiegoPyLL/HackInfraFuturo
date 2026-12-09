@@ -7,7 +7,7 @@
 
 ## Repo
 
-- Repo del equipo: https://github.com/DiegoPyLL/HackInfraFuturo
+- Repo del equipo: https://github.com/VolutusDevelopment/Barrioscopio
 - Setup: `uv sync` → `python scripts/set_keys.py` → `python scripts/check.py` → `python scripts/fetch.py`
 - Docs de las APIs en el repo (sirven sin internet): [docs/vendor/](vendor/)
 - Croma resumido para el equipo: [croma/](croma/README.md)

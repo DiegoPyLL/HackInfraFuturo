@@ -59,7 +59,7 @@ Busca **dentro del texto de los artículos**, en todas las normas o en una sola 
 
 Campos por parte: `norm_id`, `norm_name`, `part_id` (el `idParte` de la BCN, estable entre versiones), `position`, `level`, `parent_part_id`, `kind` ("Artículo", "Capítulo", "Título", "Disposición Transitoria", "Anexo", "Encabezado", "Promulgación"), `name` ("1"), `heading`, **`text`**, `transitory`, `repealed`, **`version_date`**.
 
-### Comparación con la BCN directa (ver [#10](https://github.com/DiegoPyLL/HackInfraFuturo/issues/10) y [#12](https://github.com/DiegoPyLL/HackInfraFuturo/issues/12))
+### Comparación con la BCN directa (ver [#10](https://github.com/VolutusDevelopment/Barrioscopio/issues/10) y [#12](https://github.com/VolutusDevelopment/Barrioscopio/issues/12))
 
 | | Croma | BCN directa (`leychile.cl/Consulta/obtxml`) |
 |---|---|---|
@@ -185,7 +185,7 @@ Buses Red, Metro y trenes EFE: ~12.600 paraderos, 425 recorridos y 8,9 millones 
 ## Ideas para el track Agent-ready government
 
 1. **Una ley con su contexto.** Al abrir una ley en La Ley Clara se pueden sumar, con 1 crédito cada uno: los dictámenes de Contraloría, DT o SUSESO que la citan (`legal_sources`), los fallos que la aplican (`pjud_*_search` con el número de la ley) y si fue impugnada ante el TC.
-2. **Alertas de cambio de una ley.** Un monitor sobre `leychile_norm` avisa cuando sale una versión nueva, y eso invalida el caché del [#13](https://github.com/DiegoPyLL/HackInfraFuturo/issues/13).
+2. **Alertas de cambio de una ley.** Un monitor sobre `leychile_norm` avisa cuando sale una versión nueva, y eso invalida el caché del [#13](https://github.com/VolutusDevelopment/Barrioscopio/issues/13).
 3. **"¿Qué cambió?"** Con `versions[].modified_by` y el filtro `modified_by` se responde qué ley modificó un artículo y cuándo.
 4. **Pregunta sin saber qué ley es.** `leychile_articles_search` encuentra el artículo exacto en todas las leyes. La BCN directa no lo permite.
 5. **Lo mismo para el SII, la DT y la SUSESO.** Son dictámenes que la gente sí consulta (licencias médicas, horas extra, impuestos), con el mismo flujo de citas verificadas.

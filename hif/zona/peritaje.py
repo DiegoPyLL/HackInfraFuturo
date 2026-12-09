@@ -571,7 +571,7 @@ def datos_comuna(nombre: str) -> list[Dato]:
         datos.append(Dato("indice.comuna", etiqueta="Índice comparativo de comunas", certeza="aproximado",
                           capa="entorno", fuente="Índice comparativo «Lo que viene» (Censo 2024, CEAD, RETC, SINIM, "
                                                  "MINSAL, MINEDUC)",
-                          url="https://github.com/DiegoPyLL/HackInfraFuturo/blob/main/docs/INDICE.md",
+                          url="https://github.com/VolutusDevelopment/Barrioscopio/blob/main/docs/INDICE.md",
                           responsable="Lo que viene (cálculo propio con bases oficiales)",
                           fecha=cercanos.fuente("delitos_comunas")["fecha"], valor=texto,
                           advertencia=(falta + " " if falta else "") + "No mide empleo, ingresos, negocios ni "
