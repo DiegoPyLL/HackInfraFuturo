@@ -88,18 +88,43 @@ def _en_publico(queda: bool) -> bool:
     return not publico.activo() or (publico.voz() and queda)
 
 
+MIN_SALDO = 200       # créditos de ElevenLabs: con menos, ni una conversación corta
+REVISAR_SALDO_S = 600  # el saldo se pregunta como mucho cada 10 minutos
+_saldo = {"cuando": 0.0, "queda": True}
+
+
+def con_saldo() -> bool:
+    """¿Le quedan créditos a la cuenta de ElevenLabs? Sin créditos, el agente responde «The AI agent you are trying to
+    reach is not available» y la portada mostraba una AnIA que no podía contestar (pasó el 9-dic-2026, con el plan
+    gratis de 10.000 créditos al mes agotado). Entonces la voz se da por apagada: la pantalla vuelve a la caja de
+    búsqueda y, cuando el cupo se renueva, la voz vuelve sola. Si ElevenLabs no responde la consulta del saldo, se
+    asume que hay (no se apaga la voz por una falla de red)."""
+    import time
+    if time.monotonic() - _saldo["cuando"] < REVISAR_SALDO_S and _saldo["cuando"]:
+        return _saldo["queda"]
+    try:
+        from hif.services import elevenlabs
+        sub = elevenlabs.subscription()
+        queda = int(sub.get("character_limit") or 0) - int(sub.get("character_count") or 0) >= MIN_SALDO
+    except Exception:  # noqa: BLE001
+        queda = True
+    _saldo.update(cuando=time.monotonic(), queda=queda)
+    return queda
+
+
 def disponible() -> bool:
-    """¿Se puede conversar con el agente? Hace falta la llave y el id del agente; en el sitio público, además, que la
-    voz esté encendida y queden conversaciones del día."""
+    """¿Se puede conversar con el agente? Hace falta la llave y el id del agente, y que la cuenta tenga créditos; en el
+    sitio público, además, que la voz esté encendida y queden conversaciones del día."""
     with _candado_gasto:
         queda = _hoy()["sesiones"] < publico.tope_voz_sesiones()
-    return bool(config.value("ELEVENLABS_API_KEY") and config.value("ELEVENLABS_AGENT_ID")) and _en_publico(queda)
+    return (bool(config.value("ELEVENLABS_API_KEY") and config.value("ELEVENLABS_AGENT_ID")) and _en_publico(queda)
+            and con_saldo())
 
 
 def puede_narrar() -> bool:
     with _candado_gasto:
         queda = _hoy()["caracteres"] < publico.tope_voz_caracteres()
-    return bool(config.value("ELEVENLABS_API_KEY")) and _en_publico(queda)
+    return bool(config.value("ELEVENLABS_API_KEY")) and _en_publico(queda) and con_saldo()
 
 
 def cobrar_sesion() -> bool:

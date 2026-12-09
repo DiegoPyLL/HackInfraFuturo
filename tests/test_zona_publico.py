@@ -160,3 +160,38 @@ def test_fuera_del_sitio_publico_la_voz_no_tiene_tope(con_llaves, monkeypatch):
     monkeypatch.setenv("ZONA_VOZ_SESIONES_DIA", "0")
     assert voz.disponible() and voz.cobrar_sesion() and voz.cobrar_caracteres(10_000)
     assert TestClient(api.app).get("/api/salud").json()["narrar_solo"] is True
+
+
+# ---------- sin créditos en ElevenLabs, la voz se apaga sola ----------
+
+def test_sin_creditos_la_voz_se_apaga_y_con_creditos_vuelve(con_llaves, monkeypatch):
+    from hif.services import elevenlabs
+    monkeypatch.undo()  # quita el reemplazo de conftest (voz.con_saldo): aquí se prueba la función real
+    for nombre in ("ELEVENLABS_API_KEY", "ELEVENLABS_AGENT_ID"):
+        monkeypatch.setenv(nombre, "llave-de-prueba")
+    monkeypatch.delenv("ZONA_PUBLICO", raising=False)
+    cuenta = {"character_count": 10_000, "character_limit": 10_000}
+    monkeypatch.setattr(elevenlabs, "subscription", lambda: cuenta)
+    voz._saldo.update(cuando=0.0, queda=True)
+    assert not voz.con_saldo() and not voz.disponible() and not voz.puede_narrar()  # 10.000 de 10.000: agotado
+    cuenta["character_count"] = 2_000
+    assert not voz.con_saldo()  # la respuesta se recuerda 10 minutos: no se pregunta en cada consulta
+    voz._saldo.update(cuando=0.0)
+    assert voz.con_saldo() and voz.disponible() and voz.puede_narrar()
+    voz._saldo.update(cuando=0.0, queda=True)
+
+
+def test_si_elevenlabs_no_dice_el_saldo_la_voz_no_se_apaga(con_llaves, monkeypatch):
+    from hif.services import elevenlabs
+    monkeypatch.undo()
+    for nombre in ("ELEVENLABS_API_KEY", "ELEVENLABS_AGENT_ID"):
+        monkeypatch.setenv(nombre, "llave-de-prueba")
+    monkeypatch.delenv("ZONA_PUBLICO", raising=False)
+
+    def caida():
+        raise RuntimeError("sin red")
+
+    monkeypatch.setattr(elevenlabs, "subscription", caida)
+    voz._saldo.update(cuando=0.0, queda=True)
+    assert voz.con_saldo() and voz.disponible()
+    voz._saldo.update(cuando=0.0, queda=True)

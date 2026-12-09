@@ -108,7 +108,7 @@ Con `ZONA_PUBLICO_VOZ=1`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` y `ELEVENL
 
 - **Topes:** `ZONA_VOZ_SESIONES_DIA` (40 conversaciones al día) y `ZONA_VOZ_CARACTERES_DIA` (3.000 caracteres de «Escuchar» al día), además del tope por IP. Al agotarse, `/api/salud` dice `"voz": false` o `"narrar": false`, la portada vuelve a la caja de búsqueda y todo lo demás sigue funcionando.
 - **En el sitio público el reporte no se lee solo** (`"narrar_solo": false`): «Escuchar» suena cuando la persona lo toca. Fuera del sitio público, el reporte se lee al terminar, como antes.
-- **El plan gratis de ElevenLabs trae 10.000 créditos al mes**, entre la conversación y la lectura. En un sitio abierto se acaban en pocos días; cuando pasa, AnIA deja de responder y la pantalla ofrece investigar directo.
+- **El plan gratis de ElevenLabs trae 10.000 créditos al mes**, entre la conversación y la lectura, y en un sitio abierto se acaban rápido (el 9-dic-2026 se agotaron en minutos). La app pregunta el saldo a ElevenLabs cada 10 minutos: con menos de 200 créditos apaga la voz sola, la portada vuelve a la caja de búsqueda, y la voz regresa cuando el cupo se renueva o se pasa a un plan pagado. `python scripts/check.py` dice cuántos créditos quedan.
 
 ### Lo que la gente anota
 

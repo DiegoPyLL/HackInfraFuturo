@@ -36,5 +36,7 @@ def almacen_de_prueba(tmp_path, monkeypatch):
     # suyas y reemplaza `insertar`.
     monkeypatch.setenv("SUPABASE_URL", "")
     monkeypatch.setenv("SUPABASE_SECRET_KEY", "")
-    from hif.zona import llm
+    from hif.zona import llm, voz
     monkeypatch.setattr(llm, "_mistral_caido", "")
+    # La voz pregunta el saldo de ElevenLabs (hif/zona/voz.py · con_saldo): ninguna prueba sale a la red por eso.
+    monkeypatch.setattr(voz, "con_saldo", lambda: True)

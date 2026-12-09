@@ -94,7 +94,8 @@ def check() -> CheckResult:
     """Valida la llave leyendo la suscripción (gratis)."""
     sub = subscription()
     used, limit = sub.get("character_count", 0), sub.get("character_limit", 0)
-    return CheckResult("ok", quota=f"{limit - used:,}/{limit:,} caracteres", detail=f"plan {sub.get('tier')}")
+    # «quedan X de Y»: con «X/Y» a secas se leía al revés (como usados), y 476 que quedaban parecían 476 gastados
+    return CheckResult("ok", quota=f"quedan {limit - used:,} de {limit:,} créditos", detail=f"plan {sub.get('tier')}")
 
 
 def fetch() -> dict[str, Any]:
