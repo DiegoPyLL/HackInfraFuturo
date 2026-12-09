@@ -1,4 +1,5 @@
 import { useMemo, useRef, type PointerEvent, type RefObject } from "react";
+import { altoVista } from "./vista";
 
 /** La pantalla es de celular (el mismo corte que usa estilos.css). */
 export const MOVIL = "(max-width: 760px)";
@@ -28,7 +29,7 @@ export function useArrastreHoja(raiz: RefObject<HTMLElement | null>, alSoltar: (
   return useMemo(() => {
     const altoCon = (y: number) => {
       const g = gesto.current!;
-      return Math.min(window.innerHeight - MARGEN_ARRIBA, Math.max(CERRADA, g.alto0 + g.y0 - y));
+      return Math.min(altoVista() - MARGEN_ARRIBA, Math.max(CERRADA, g.alto0 + g.y0 - y));
     };
     const terminar = (e: PointerEvent<HTMLElement>, cancelado: boolean) => {
       const g = gesto.current;
@@ -41,8 +42,8 @@ export function useArrastreHoja(raiz: RefObject<HTMLElement | null>, alSoltar: (
       gesto.current = g;
       const alto = altoCon(e.clientY);
       gesto.current = null;
-      const altos: [AltoHoja, number][] = [["cerrada", CERRADA], ["media", window.innerHeight * MEDIA],
-                                           ["completa", window.innerHeight - MARGEN_ARRIBA]];
+      const altos: [AltoHoja, number][] = [["cerrada", CERRADA], ["media", altoVista() * MEDIA],
+                                           ["completa", altoVista() - MARGEN_ARRIBA]];
       soltar.current(altos.reduce((a, b) => (Math.abs(b[1] - alto) < Math.abs(a[1] - alto) ? b : a))[0]);
       // el navegador manda un clic al soltar: ese no cuenta como toque
       ignorarClic.current = true;
