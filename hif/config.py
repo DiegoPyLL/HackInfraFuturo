@@ -116,6 +116,13 @@ SPECS: dict[str, ServiceSpec] = {
         signup="https://platform.usecroma.com → API keys (llave de organización)",
         vars=(Var("CROMA_API_KEY", "Llave de organización croma_live_…"),),
     ),
+    "supabase": ServiceSpec(
+        label="Supabase (copia de la bitácora y de los pedidos)",
+        required=False,
+        signup="https://supabase.com/dashboard → proyecto → Settings ▶ API Keys",
+        vars=(Var("SUPABASE_URL", "https://<proyecto>.supabase.co (Settings ▶ API ▶ Project URL)", secret=False),
+              Var("SUPABASE_SECRET_KEY", "Llave secreta sb_secret_… (nunca en el navegador)")),
+    ),
     "firecrawl": ServiceSpec(
         label="Firecrawl",
         required=True,

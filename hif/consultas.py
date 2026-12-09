@@ -589,6 +589,7 @@ class Registro:
                         (fila["id"], fila["pregunta"], f"{fila['lugar_pedido']} {fila.get('lugar', '')}",
                          fila.get("comuna", ""), fila.get("tipo", ""), fila.get("respuesta", "")))
         _encolar(escribir)
+        _a_la_nube(fila, fuentes, self.traza)
 
     def observar(self, eventos: Iterable[dict[str, Any]]) -> Iterator[dict[str, Any]]:
         self.empezar()
@@ -640,7 +641,38 @@ def valorar(consulta: str, util: bool, comentario: str = "") -> bool:
     fila = (consulta, _ahora(), int(bool(util)), limpiar(comentario, 600), s.get("sesion", ""), s.get("visitante", ""))
     _encolar(lambda con: con.execute(
         "INSERT INTO valoraciones (consulta, cuando, util, comentario, sesion, visitante) VALUES (?,?,?,?,?,?)", fila))
+    from hif.services import supabase
+    supabase.enviar("valoraciones", {"id": f"{consulta}-{fila[1]}", "consulta": consulta, "cuando": fila[1],
+                                     "util": bool(util), "comentario": fila[3]})
     return True
+
+
+# ---------- copia en Supabase (hif/services/supabase.py) ----------
+
+COLUMNAS_NUBE = ("id", "inicio", "fin", "estado", "canal", "origen", "publico", "pregunta", "huella", "lugar_pedido",
+                 "tipo", "perfil", "lente", "lugar", "comuna", "region", "alcance", "lat", "lon", "respuesta",
+                 "con_respuesta", "modelo", "no_sabemos", "aclaracion", "error", "fuentes_ok", "fuentes_sin_dato",
+                 "fuentes_error", "segundos")
+MAX_TRAZA_NUBE = 400  # eventos: la traza completa queda en el archivo local
+
+
+def _a_la_nube(fila: dict[str, Any], fuentes: dict[str, dict[str, Any]], traza: list[str]) -> None:
+    """La consulta terminada, ya sin datos personales (lo mismo que va al archivo), a Supabase. Sin el visitante ni la
+    sesión: en la nube basta con la pregunta, lo que se respondió y la traza."""
+    from hif.services import supabase
+    if not supabase.configurado():
+        return
+    eventos = []
+    for linea in traza[:MAX_TRAZA_NUBE]:
+        try:
+            eventos.append(json.loads(linea))
+        except ValueError:
+            continue
+    nube = {k: fila.get(k) for k in COLUMNAS_NUBE}
+    nube.update(publico=bool(fila.get("publico")), con_respuesta=bool(fila.get("con_respuesta")),
+                no_sabemos=json.loads(fila["no_sabemos"]) if isinstance(fila.get("no_sabemos"), str) and fila["no_sabemos"] else [],
+                fuentes=[{"id": k, **v} for k, v in fuentes.items()], traza=eventos)
+    supabase.enviar("consultas", nube)
 
 
 # ---------- leer ----------

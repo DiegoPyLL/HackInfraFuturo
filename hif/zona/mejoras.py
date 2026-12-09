@@ -69,6 +69,8 @@ def guardar(texto: str, *, lugar: str = "", pregunta: str = "", pantalla: str = 
     archivo.parent.mkdir(parents=True, exist_ok=True)
     with _candado, archivo.open("a", encoding="utf-8") as f:
         f.write(json.dumps(fila, ensure_ascii=False) + "\n")
+    from hif.services import supabase
+    supabase.enviar("mejoras", fila)  # copia en la nube, si está configurada (hif/services/supabase.py)
     return fila
 
 

@@ -70,6 +70,16 @@ MEJORAS_ARCHIVO=mejoras.jsonl uv run python scripts/ver_mejoras.py --pendientes 
 CONSULTAS_DB=consultas.sqlite uv run python scripts/consultas.py ver <id> --traza
 ```
 
+### La copia en Supabase (opcional)
+
+Con `SUPABASE_URL` y `SUPABASE_SECRET_KEY`, cada consulta, cada «¿Te sirvió?» y cada pedido «aprender a responder» se copian además a Supabase, en segundo plano (`hif/services/supabase.py`). Si Supabase falla, la app sigue igual. Así el equipo los ve en el panel de Supabase, sin bajar archivos del servidor:
+
+- `preguntas_pendientes`: lo que la gente pidió que aprendamos a responder, lo más pedido primero, con las consultas para ver su traza.
+- `consultas_por_dia`: cuántas consultas, cuántas respondidas, desde la prensa o sin respuesta.
+- Las tablas `consultas`, `valoraciones` y `mejoras`.
+
+Para prepararlo, una vez: en el proyecto de Supabase, **SQL Editor**, pegar y correr [`supabase/migraciones/0001_barrioscopio.sql`](../supabase/migraciones/0001_barrioscopio.sql). Las tablas quedan con RLS y sin políticas: solo la llave secreta las lee. `python scripts/check.py` dice si están las tablas y cuántas filas tienen. La llave secreta va solo en el servidor, nunca en el navegador ni en el repo.
+
 ## Paso a paso
 
 ### 0. Quién conecta el repo

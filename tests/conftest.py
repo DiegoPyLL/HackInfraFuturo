@@ -32,5 +32,9 @@ def almacen_de_prueba(tmp_path, monkeypatch):
     # El respaldo de la IA (Gemini, hif/zona/llm.py): ninguna prueba lo usa sin pedirlo (sería salir a la red con la
     # llave del .env), y el aviso «Mistral está caído» de una prueba no pasa a la siguiente.
     monkeypatch.setenv("GOOGLE_API_KEY", "")
+    # Supabase (hif/services/supabase.py): ninguna prueba copia a la base real del .env. La que lo prueba pone las
+    # suyas y reemplaza `insertar`.
+    monkeypatch.setenv("SUPABASE_URL", "")
+    monkeypatch.setenv("SUPABASE_SECRET_KEY", "")
     from hif.zona import llm
     monkeypatch.setattr(llm, "_mistral_caido", "")
