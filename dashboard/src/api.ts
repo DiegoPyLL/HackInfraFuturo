@@ -102,7 +102,8 @@ export async function leer(frases: Frase[]): Promise<Blob> {
 }
 
 /** «/mejoras …» en el chat: una sugerencia para el equipo (hif/zona/mejoras.py). No pasa por AnIA. */
-export async function sugerirMejora(m: { texto: string; lugar?: string; pregunta?: string; pantalla?: string }): Promise<{ id: string }> {
+export async function sugerirMejora(m: { texto: string; lugar?: string; pregunta?: string; pantalla?: string;
+                                      motivo?: "sugerencia" | "sin_respuesta"; consulta?: string }): Promise<{ id: string }> {
   const r = await fetch(`${API}/mejoras`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(m),
   });

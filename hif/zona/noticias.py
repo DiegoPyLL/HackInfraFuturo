@@ -1,11 +1,13 @@
 """Noticias recientes de un lugar, buscadas con Firecrawl en los diarios (no con una IA).
 
-    pista(pregunta, comuna)  ─▶ las noticias sobre lo que la persona preguntó («¿qué pasó con el agua en Vitacura?»)
+    pista(pregunta, comuna)  ─▶ las noticias sobre lo que la persona preguntó («¿qué pasó con el agua en Vitacura?»),
+                                con sus palabras clave; si en el último mes hay poco, mira el último año
     del_radar(comuna)        ─▶ las de la comuna sobre los temas del radar: agua, incendios, inundaciones, vertederos…
 
 Cada búsqueda trae los titulares de los diarios del último tiempo, con su enlace y cuándo se publicaron, y cuesta 2
-créditos de Firecrawl: una investigación hace tres (la pregunta, lo último de la comuna y sus emergencias del año),
-6 créditos en total. Lo que se muestra es **el titular tal como lo escribió el medio**, con su bajada si viene: aquí no
+créditos de Firecrawl: una investigación hace de tres a seis (la pregunta, hasta tres palabras sueltas si hace falta,
+lo último de la comuna y sus emergencias del año), de 6 a 12 créditos. Lo que se muestra es **el titular tal
+como lo escribió el medio**, con su bajada si viene: aquí no
 redacta ninguna IA, así que no hay frase que no esté en la fuente. La prensa nunca se presenta como dato oficial
 (hif/zona/radar.py): va con su medio, su fecha y su enlace.
 
@@ -14,6 +16,8 @@ respaldo. Una misma búsqueda no se paga dos veces en una hora.
 """
 from __future__ import annotations
 
+import logging
+import os
 import re
 import threading
 import time
@@ -55,13 +59,40 @@ _AGUA = re.compile(r"agua potable|suministro de agua|cortes? de agua|aguas andin
 # Un bus o un auto que se quema no es un incendio forestal ni de interfaz.
 _VEHICULO = re.compile(r"(bus|micro|auto|autom[oó]vil|veh[ií]culo|cami[oó]n|moto)", re.I)
 
+log = logging.getLogger(__name__)
+
 _cache: dict[tuple[str, str], tuple[float, list[dict[str, Any]]]] = {}
 _candado = threading.Lock()
 
 
+CREDITOS_POR_BUSQUEDA = 2
+_gasto: dict[str, int] = {}  # créditos gastados por día en el sitio público
+
+
 def disponible() -> bool:
-    """Hay Firecrawl y no es el sitio público."""
-    return paginas.disponible()
+    """Hay Firecrawl y no es el sitio público, o es el sitio público con las noticias encendidas
+    (ZONA_PUBLICO_NOTICIAS=1) y le queda cupo del día."""
+    if paginas.disponible():
+        return True
+    from hif import config
+    from hif.zona import publico
+    return (publico.noticias() and not config.missing("firecrawl") and os.environ.get("ZONA_FIRECRAWL", "1") != "0"
+            and _gasto.get(date.today().isoformat(), 0) < publico.tope_noticias_dia())
+
+
+def _cobrar() -> bool:
+    """En el sitio público, anota los créditos de una búsqueda. False si ya se gastó el tope del día."""
+    from hif.zona import publico
+    if not publico.activo():
+        return True
+    hoy = date.today().isoformat()
+    with _candado:
+        if _gasto.get(hoy, 0) + CREDITOS_POR_BUSQUEDA > publico.tope_noticias_dia():
+            return False
+        _gasto[hoy] = _gasto.get(hoy, 0) + CREDITOS_POR_BUSQUEDA
+        for dia in [d for d in _gasto if d != hoy]:
+            del _gasto[dia]
+    return True
 
 
 # ---------- la fecha y el texto de cada noticia ----------
@@ -188,6 +219,9 @@ def buscar(consulta: str, ventana: str = VENTANA, limite: int = 10) -> list[dict
             return guardado[1]
     filas: list[dict[str, Any]] = []
     for _ in range(2):  # a veces el buscador responde vacío: se pregunta una vez más
+        if not _cobrar():  # el tope diario del sitio público
+            log.warning("Noticias: se acabó el cupo de créditos del día en el sitio público.")
+            break
         datos = firecrawl.search(consulta, limite, sources=["news"], country="CL", tbs=ventana, timeout=paginas.TIMEOUT_MS)
         filas = _con_enlace_propio([f for f in ((datos.get("news") if isinstance(datos, dict) else None) or [])
                                     if isinstance(f, dict)])
@@ -201,13 +235,73 @@ def buscar(consulta: str, ventana: str = VENTANA, limite: int = 10) -> list[dict
     return filas
 
 
+# Palabras que no dicen de qué trata la pregunta. El buscador exige todas las palabras de la consulta: con la pregunta
+# entera («qué pasó con la infestación de conejos en Las Condes») no encontraba nada (probado el 8-dic-2026).
+_RELLENO = frozenset("""
+a al ante bajo cerca como con contra cual cuales cuando cuanto cuantos de del desde donde el ella ellas ellos en entre
+era es esa ese eso esta estan este esto fue ha han hay la las le les lo los mas me mi mis muy nos o para pero por que
+quien se sea ser si sido sin sobre son su sus te tiene tienen tu tus un una unas uno unos va van y ya yo
+paso pasa pasara pasado ocurre ocurrio sucede sucedio queda quedo dicen dice sabe saber saben puedo puede podria
+noticia noticias ultimo ultima ultimos ultimas reciente recientes hoy ayer ahora vez algo alguna alguno mucho mucha
+barrio comuna sector zona vivo vive aqui alla ahi caso tema hace hacer hizo cosa cosas
+hubo habia habra calle calles direccion ubicacion lugar fecha nombre quienes exactamente exacta exacto
+""".split())
+MAX_CLAVES_SUELTAS = 3  # en la segunda vuelta, cuántas palabras se buscan una por una
+MIN_NOTICIAS = 2        # con menos que esto en el último mes, se mira el último año
+
+
+def palabras_clave(pregunta: str, comuna: str = "") -> list[str]:
+    """Las palabras que dicen de qué trata la pregunta, sin relleno ni la comuna, en su orden."""
+    sin_comuna = set(radar._sin_tildes(comuna).lower().split())
+    claves: list[str] = []
+    for palabra in re.findall(r"[0-9a-záéíóúüñ]+", (pregunta or "").lower()):
+        llana = radar._sin_tildes(palabra)
+        if len(llana) < 3 or llana in _RELLENO or llana in sin_comuna or palabra in claves:
+            continue
+        claves.append(palabra)
+    return claves[:8]
+
+
+def _raiz(palabra: str) -> str:
+    llana = radar._sin_tildes(palabra).lower()
+    return llana[:5] if len(llana) > 5 else llana.rstrip("s") or llana
+
+
+def _sobre_la_pregunta(hs: list[Hecho], claves: list[str]) -> list[Hecho]:
+    """Solo las noticias que nombran algo de lo preguntado: «conejos» deja fuera la ola de calor del mismo canal."""
+    if not claves:
+        return hs
+    raices = {_raiz(c) for c in claves}
+    return [h for h in hs if any(r in radar._sin_tildes(h.texto).lower() for r in raices)]
+
+
 def pista(pregunta: str, comuna: str, hoy: date | None = None) -> list[Hecho]:
-    """Las noticias del último mes sobre lo que la persona preguntó, en su comuna."""
+    """Las noticias sobre lo que la persona preguntó, en su comuna.
+
+    Primero todas las palabras clave con la comuna, en el último mes. Si eso trae menos de MIN_NOTICIAS sobre el tema,
+    cada palabra clave sola con la comuna, en el último año: una historia de febrero a agosto («los conejos de Las
+    Condes») se encuentra aunque este mes no haya salido nada. Cada búsqueda cuesta 2 créditos y no se repite en una
+    hora (caché de `buscar`)."""
     hoy = hoy or datetime.now().date()
-    consulta = " ".join(re.sub(r"[¿?¡!«»\"]", " ", pregunta or "").split())[:200]
-    if comuna and radar._sin_tildes(comuna).lower() not in radar._sin_tildes(consulta).lower():
-        consulta = f"{consulta} {comuna}".strip()
-    return hechos(buscar(consulta), "pista", hoy, comuna=comuna, tema_pregunta=tema_de(consulta)) if consulta else []
+    claves = palabras_clave(pregunta, comuna)
+    if not claves and not comuna:
+        return []
+    tema = tema_de(" ".join(claves))
+
+    def consulta(*palabras: str) -> str:
+        return " ".join([*palabras, comuna]).strip()
+
+    def sobre(filas: list[dict[str, Any]]) -> list[Hecho]:
+        return _sobre_la_pregunta(hechos(filas, "pista", hoy, comuna=comuna, tema_pregunta=tema), claves)
+
+    filas = buscar(consulta(*claves))
+    encontradas = sobre(filas)
+    if len(encontradas) >= MIN_NOTICIAS or not claves:
+        return encontradas
+    sueltas = claves[:MAX_CLAVES_SUELTAS] if len(claves) > 1 else claves
+    with ThreadPoolExecutor(max_workers=len(sueltas)) as grupo:
+        del_anio = list(grupo.map(lambda c: buscar(consulta(c), VENTANA_RADAR), sueltas))
+    return sobre(filas + [f for lote in del_anio for f in lote])
 
 
 def del_radar(comuna: str, hoy: date | None = None) -> list[Hecho]:

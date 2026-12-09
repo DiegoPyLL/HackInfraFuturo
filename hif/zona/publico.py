@@ -4,7 +4,8 @@ Se enciende con `ZONA_PUBLICO=1` en el entorno del servidor (docs/DESPLIEGUE.md)
 
 - solo se responde sobre las comunas precargadas (data/lentes/, o un punto a menos de 25 km de una);
 - no se llama a ningún servicio pagado, aunque sus llaves estén en el entorno: ni Mistral (la ficha sale sin la
-  explicación «En simple»), ni Firecrawl, ni ElevenLabs;
+  explicación «En simple»), ni Firecrawl, ni ElevenLabs. La excepción, opcional: las noticias de los diarios con
+  ZONA_PUBLICO_NOTICIAS=1, con un tope diario de créditos (ZONA_NOTICIAS_TOPE_DIA);
 - no se guardan mensajes ni hallazgos de vecinos: en un sitio abierto serían escritura anónima sin moderación;
 - los titulares que son personas naturales (cientos en las concesiones de SUBPESCA, la DGA o el SEIA) salen como
   «titular persona natural», con el mismo criterio que SNIFA (`hif.lentes.snifa.titular`, Ley 19.628 y 21.719);
@@ -35,6 +36,21 @@ VENTANA_S = 600  # 10 minutos
 
 def activo() -> bool:
     return os.environ.get("ZONA_PUBLICO", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def noticias() -> bool:
+    """¿El sitio público busca noticias con Firecrawl? Solo con ZONA_PUBLICO_NOTICIAS=1 (docs/DESPLIEGUE.md): es lo
+    único pagado que se puede encender, y con un tope diario de créditos (tope_noticias_dia)."""
+    return activo() and os.environ.get("ZONA_PUBLICO_NOTICIAS", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def tope_noticias_dia() -> int:
+    """Créditos de Firecrawl que las noticias pueden gastar al día en el sitio público (ZONA_NOTICIAS_TOPE_DIA, 200 por
+    defecto: unas 20 a 30 preguntas nuevas; lo repetido en una hora sale de la caché y no gasta)."""
+    try:
+        return max(0, int(os.environ.get("ZONA_NOTICIAS_TOPE_DIA", "200")))
+    except ValueError:
+        return 200
 
 
 def tope_por_ip() -> int:

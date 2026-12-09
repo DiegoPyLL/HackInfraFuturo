@@ -86,7 +86,7 @@ from starlette.routing import Route
 from hif import config, consultas, llaves
 from hif.zona import (actuar, afectacion, alturas, api_consultas, api_v1, cerebros, clima, comparar, comunas, contrato, cuadra,
                       edificios, hallazgos, herramientas, interpretar, investigar, lentes, llm, metodo, metricas, norma,
-                      openapi, paginas, plan, publico, salud_datos, simular, voz)
+                      noticias, openapi, paginas, plan, publico, salud_datos, simular, voz)
 
 log = logging.getLogger("hif.zona.api")
 
@@ -131,7 +131,7 @@ def configuracion_mapa() -> dict[str, Any]:
 
 
 async def salud(_: Request) -> JSONResponse:
-    return JSONResponse({"ok": True, "publico": publico.activo(), "ia": llm.disponible(), "firecrawl": paginas.disponible(),
+    return JSONResponse({"ok": True, "publico": publico.activo(), "ia": llm.disponible(), "firecrawl": paginas.disponible(), "noticias": noticias.disponible(),
                          "globo": configuracion_mapa()["proveedor"], "voz": voz.disponible(),
                          "narrar": voz.puede_narrar(),
                          "agente": {"nombre": voz.NOMBRE_AGENTE, "saludo": voz.PRIMER_MENSAJE},
@@ -485,7 +485,8 @@ async def mejoras_ruta(request: Request) -> JSONResponse:
     try:
         fila = await run_in_threadpool(lambda: mejoras.guardar(
             str(cuerpo.get("texto") or ""), lugar=str(cuerpo.get("lugar") or ""),
-            pregunta=str(cuerpo.get("pregunta") or ""), pantalla=str(cuerpo.get("pantalla") or "")))
+            pregunta=str(cuerpo.get("pregunta") or ""), pantalla=str(cuerpo.get("pantalla") or ""),
+            motivo=str(cuerpo.get("motivo") or "sugerencia"), consulta=str(cuerpo.get("consulta") or "")))
     except mejoras.MejoraInvalida as exc:
         return JSONResponse({"error": str(exc)}, status_code=400)
     return JSONResponse({"id": fila["id"], "texto": fila["texto"], "guardada": True})

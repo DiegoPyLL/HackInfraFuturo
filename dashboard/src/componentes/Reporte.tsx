@@ -5,6 +5,7 @@ import type { Cita, Frase, Hallazgo } from "../tipos";
 import { tocar, useVoces } from "../voces";
 import { Borrador, fechaCorta } from "./comun";
 import { Desplegable } from "./Recorrido";
+import { PedirMejora } from "./PedirMejora";
 import { Valoracion } from "./Valoracion";
 
 /** «▶ Escuchar»: lee en voz alta por el canal único de narración (voces.ts): si sonaba otra cosa, la corta. */
@@ -117,6 +118,7 @@ export function Reporte({ c, clave, consulta, puedeLeer, detalle, onDetalle, sol
           : <p className="nota">No tenemos una respuesta redactada para esta pregunta. {c.noticias.length > 0
               ? "Esto es lo que dice la prensa y, más abajo, los resultados de las fuentes oficiales."
               : "Estos son los resultados de las fuentes oficiales."}</p>}
+        {!c.respuesta && c.pregunta && <PedirMejora pregunta={c.pregunta} lugar={c.lugar} consulta={consulta} />}
       </div>
 
       {c.noticias.length > 0 && (
@@ -185,7 +187,7 @@ export function Reporte({ c, clave, consulta, puedeLeer, detalle, onDetalle, sol
         </p>
       )}
 
-      {consulta && <Valoracion key={consulta} consulta={consulta} />}
+      {consulta && <Valoracion key={consulta} consulta={consulta} pregunta={c.respuesta ? c.pregunta : ""} lugar={c.lugar} />}
 
       {!soloRespuesta && <button type="button" className="boton-detalle" aria-expanded={detalle} onClick={onDetalle}>
         {detalle ? "Ocultar el detalle" : "Ver todo el detalle"}

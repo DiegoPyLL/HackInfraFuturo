@@ -214,7 +214,9 @@ RESPUESTA_AGENTE = _obj({
 
 SALUD = _obj({
     "ok": {"type": "boolean"}, "ia": {"type": "boolean", "description": "Hay MISTRAL_API_KEY."},
-    "firecrawl": {"type": "boolean"}, "globo": _s("google3d · ion · osm"), "voz": {"type": "boolean"},
+    "firecrawl": {"type": "boolean"},
+    "noticias": {"type": "boolean", "description": "Se buscan noticias de los diarios (Firecrawl). En el sitio público, solo con ZONA_PUBLICO_NOTICIAS=1 y mientras quede cupo del día."},
+    "globo": _s("google3d · ion · osm"), "voz": {"type": "boolean"},
     "narrar": {"type": "boolean"}, "modelo": _s(), "modelo_rapido": _s(),
     "tipos": {"type": "object", "description": "Tipos de consulta que entiende el agente."},
     "perfiles": {"type": "object"}, "lentes": {"type": "object"},

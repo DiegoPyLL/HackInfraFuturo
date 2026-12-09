@@ -105,16 +105,16 @@ def test_buscar_pide_noticias_de_chile_y_no_paga_dos_veces(monkeypatch):
 
     monkeypatch.setattr(firecrawl, "search", search)
     hs = noticias.pista("¿Qué pasó con el agua?", "Vitacura", HOY)
-    assert len(hs) == 3 and llamadas[0][0] == "Qué pasó con el agua Vitacura"
+    assert len(hs) == 3 and llamadas[0][0] == "agua Vitacura"
     assert llamadas[0][2]["sources"] == ["news"] and llamadas[0][2]["country"] == "CL" and llamadas[0][2]["tbs"] == "qdr:m"
     noticias.pista("¿Qué pasó con el agua?", "Vitacura", HOY)
     assert len(llamadas) == 1  # la segunda sale de la caché
     # el radar: lo último de la comuna (un mes) y sus emergencias (un año), con palabras sueltas y sin «OR»
     noticias.del_radar("Vitacura", HOY)
     assert sorted((c, o["tbs"]) for c, _, o in llamadas[1:]) == [("Vitacura", "qdr:m"), ("Vitacura emergencia", "qdr:y")]
-    # si la pregunta ya nombra la comuna, no se repite
+    # si la pregunta ya nombra la comuna, no se repite: es la misma búsqueda, y sale de la caché
     noticias.pista("agua en vitacura", "Vitacura", HOY)
-    assert llamadas[3][0] == "agua en vitacura"
+    assert len(llamadas) == 3
 
 
 def test_un_enlace_de_paso_de_google_se_cambia_por_el_del_diario(monkeypatch):
@@ -263,3 +263,61 @@ def test_los_monitores_siguen_con_la_llave_de_config(llaves):
 
     llaves("fc-del-proyecto", "fc-personal", Monitores)
     assert firecrawl.monitores() == [] and usadas == ["fc-personal"]
+
+
+def test_la_pregunta_se_busca_por_sus_palabras_clave():
+    assert noticias.palabras_clave("¿Qué pasó con la infestación de conejos en Las Condes?", "Las Condes") ==         ["infestación", "conejos"]
+    assert noticias.palabras_clave("¿Qué pasó con el agua?", "Vitacura") == ["agua"]
+    assert noticias.palabras_clave("¿qué pasa en mi barrio?", "Ñuñoa") == []
+
+
+def test_si_el_ultimo_mes_trae_poco_se_busca_cada_palabra_en_el_ultimo_anio(monkeypatch):
+    """Caso real (8-dic-2026): con la pregunta entera no salía nada; «conejos Las Condes» en un año trae la historia."""
+    noticias._cache.clear()
+    conejos = [{"title": "Vecinos denuncian masacre de conejos en Las Condes: retroexcavadoras destruyeron madrigueras",
+                "url": "https://www.t13.cl/noticia/conejos-las-condes", "date": "Aug 14, 2026"},
+               {"title": "Alertan plaga de conejos en Las Condes: vecinos advierten rápida reproducción",
+                "url": "https://www.biobiochile.cl/2026/02/16/conejos.shtml", "date": "Feb 16, 2026"}]
+    calor = [{"title": "Se acerca una ola de calor nocturna: así subirán las temperaturas en Santiago",
+              "url": "https://www.chilevision.cl/calor", "date": "2 weeks ago"}]
+    llamadas = []
+
+    def search(consulta, limite, **opciones):
+        llamadas.append((consulta, opciones["tbs"]))
+        if opciones["tbs"] == "qdr:y" and consulta == "conejos Las Condes":
+            return {"news": conejos}
+        return {"news": calor if opciones["tbs"] == "qdr:m" else []}
+
+    monkeypatch.setattr(firecrawl, "search", search)
+    hs = noticias.pista("¿Qué pasó con la infestación de conejos en Las Condes?", "Las Condes", HOY)
+    assert llamadas[0] == ("infestación conejos Las Condes", "qdr:m")
+    assert {c for c, v in llamadas if v == "qdr:y"} == {"infestación Las Condes", "conejos Las Condes"}
+    assert [h.fecha for h in hs] == ["2026-08-14", "2026-02-16"]  # la ola de calor no entra: no habla de conejos
+    assert all("conejos" in h.texto for h in hs)
+
+
+def test_si_el_ultimo_mes_alcanza_no_se_gasta_en_el_anio(monkeypatch):
+    noticias._cache.clear()
+    llamadas = []
+    monkeypatch.setattr(firecrawl, "search", lambda c, l, **o: llamadas.append(o["tbs"]) or {"news": FILAS[:3]})
+    assert len(noticias.pista("¿Qué pasó con el agua?", "Vitacura", HOY)) >= 2
+    assert llamadas == ["qdr:m"]
+
+
+def test_el_sitio_publico_busca_noticias_solo_si_se_enciende_y_con_tope_diario(monkeypatch):
+    from hif import config
+    noticias._cache.clear(); noticias._gasto.clear()
+    monkeypatch.setattr(config, "missing", lambda servicio: [])
+    monkeypatch.setenv("ZONA_PUBLICO", "1")
+    monkeypatch.delenv("ZONA_PUBLICO_NOTICIAS", raising=False)
+    assert not noticias.disponible()  # el modo público no gasta, salvo que se pida
+    monkeypatch.setenv("ZONA_PUBLICO_NOTICIAS", "1")
+    monkeypatch.setenv("ZONA_NOTICIAS_TOPE_DIA", "4")  # dos búsquedas
+    assert noticias.disponible()
+    llamadas = []
+    monkeypatch.setattr(firecrawl, "search", lambda c, l, **o: llamadas.append(c) or {"news": FILAS[:1]})
+    for consulta in ("uno", "dos", "tres"):
+        noticias.buscar(consulta)
+    assert llamadas == ["uno", "dos"]  # la tercera ya no cabe en el cupo del día
+    assert not noticias.disponible()
+    noticias._gasto.clear()

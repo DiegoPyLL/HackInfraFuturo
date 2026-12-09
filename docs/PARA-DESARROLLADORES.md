@@ -12,7 +12,7 @@ y la bitácora. El README quedó para cualquier persona (issue #165).
 2. **Contexto:** detecta la lente (ciudad, industria, mar) y el lugar. Si falta algo, lo pregunta.
 3. **Proyectos:** lo que viene en la zona, con su estado. La ficha de un proyecto muestra su expediente del SEIA, leído del almacén local (`GET /api/proyecto/expediente`).
 4. **Promesa vs. historial:** la RCA del SEIA frente a las fiscalizaciones y sanciones de la SMA (`/api/herramientas/fiscalizacion`).
-5. **Noticias:** [hif/zona/noticias.py](../hif/zona/noticias.py) busca con Firecrawl las que responden la pregunta y las de la comuna sobre los temas del radar. El texto es el titular literal del medio; no redacta ninguna IA.
+5. **Noticias:** [hif/zona/noticias.py](../hif/zona/noticias.py) busca con Firecrawl, por las palabras clave de la pregunta (y si en el último mes hay poco, en el último año), las que responden la pregunta y las de la comuna sobre los temas del radar. El texto es el titular literal del medio; no redacta ninguna IA.
 6. **Calle:** reportes anónimos de vecinos, siempre marcados como no verificados.
 7. **Tu cuadra:** manzanas del Censo 2017 y 2024, proyectos por año, consultorio, colegios, norma del plan regulador, edificios 3D y simulación de un edificio. Ver [CUADRA.md](CUADRA.md).
 8. **Sol en un punto:** [hif/zona/asoleo.py](../hif/zona/asoleo.py) reconoce la pregunta, consulta el pronóstico por hora de Open-Meteo y [hif/zona/obstaculos.py](../hif/zona/obstaculos.py) descuenta la sombra de los edificios vecinos (400 m) y del relieve (30 km, Copernicus DEM). Sin modelo.

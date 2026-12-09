@@ -159,7 +159,7 @@ Lo que marca 🔑 necesita una llave (ver [Cómo configurarla](#cómo-configurar
 - **Expediente del SEIA** en la ficha del proyecto, con sus últimos documentos (solo en el computador del equipo, no en el sitio público).
 - **Tablero de calidad de vida:** población, servicios, agua, aire, seguridad y conectividad, con la certeza de cada dato.
 - **Aire:** de dónde vienen las emisiones, hacia dónde las lleva el viento (pluma simulada) y qué miden las estaciones.
-- **Noticias de la comuna** 🔑: titulares literales de los diarios, con medio y fecha, marcados «no es dato oficial».
+- **Noticias** 🔑: los titulares literales de los diarios sobre lo que preguntaste y sobre tu comuna, con medio y fecha, marcados «no es dato oficial». Si en el último mes no hay nada, busca en el último año. En el sitio público se pueden encender con un tope diario de gasto.
 - **Lo que no sabemos:** cada dato faltante se dice, y se ofrece pedirlo por Transparencia.
 - **Reporte conjunto:** de 2 a 6 lugares a la vez, en un solo reporte que se descarga en PDF.
 
@@ -186,6 +186,7 @@ Lo que marca 🔑 necesita una llave (ver [Cómo configurarla](#cómo-configurar
 - **Reportes de vecinos:** anónimos y siempre marcados como no verificados (no se guardan en el sitio público).
 - **¿Te sirvió?:** cada respuesta se puede valorar.
 - **Sugerencias:** un mensaje que empieza con `/mejoras` le llega al equipo.
+- **«Pedir que aprendamos a responderlo»:** cuando el reporte no responde lo que preguntaste, un botón deja anotada la pregunta para el equipo, con su traza. `scripts/ver_mejoras.py --pendientes` arma la lista de preguntas por resolver.
 
 **Páginas aparte**
 - `/metricas`: lo precargado, por región y ciudad, con el juego «¿Cuál tiene más?».
@@ -277,7 +278,7 @@ Lo que marca 🔑 usa un servicio pagado. En el sitio público (`ZONA_PUBLICO=1`
 | GET | `/api/cielo/{lugar}/{archivo}` | Miniaturas satelitales |
 | GET | `/api/voz/sesion` | Abre la conversación por voz con AnIA 🔑 |
 | POST | `/api/voz/leer` | Lee el reporte en voz alta 🔑 |
-| POST | `/api/mejoras` | Sugerir una mejora al equipo (GET las lista, solo para el equipo **) |
+| POST | `/api/mejoras` | Sugerir una mejora al equipo o pedir que aprendamos a responder una pregunta (`motivo: "sin_respuesta"`). GET las lista, solo para el equipo ** |
 | GET | `/api/consultas` | Buscar en la bitácora de consultas ** |
 | GET | `/api/consultas/resumen` | Qué pregunta la gente y qué no sabemos responder ** |
 | GET | `/api/consultas/exportar` | Exportar la bitácora (JSON Lines o CSV) ** |

@@ -1,15 +1,20 @@
 import { useState } from "react";
 import { valorar } from "../api";
+import { PedirMejora } from "./PedirMejora";
 
 /**
  * «¿Te sirvió?» al final del reporte. Queda en la bitácora de consultas (hif/consultas.py) junto a la pregunta: lo que
  * no sirvió y lo que faltó sale primero en el resumen del equipo. Así cada persona ayuda a mejorar el sistema.
  */
-export function Valoracion({ consulta }: { consulta: string }) {
+/** `pregunta`: si viene, tras un «No» se ofrece «Pedir que aprendamos a responderlo» (PedirMejora). El reporte la
+ *  pasa vacía cuando ya muestra ese botón arriba, porque no hubo respuesta escrita. */
+export function Valoracion({ consulta, pregunta = "", lugar }: { consulta: string; pregunta?: string; lugar?: string }) {
+  const [dijoNo, setDijoNo] = useState(false);
   const [paso, setPaso] = useState<"preguntar" | "falta" | "enviando" | "gracias" | "error">("preguntar");
   const [comentario, setComentario] = useState("");
   const enviar = async (util: boolean, texto = "") => {
     setPaso("enviando");
+    setDijoNo(!util);
     try {
       await valorar(consulta, util, texto);
       setPaso("gracias");
@@ -17,7 +22,12 @@ export function Valoracion({ consulta }: { consulta: string }) {
       setPaso("error");
     }
   };
-  if (paso === "gracias") return <p className="valoracion valoracion-gracias" role="status">Gracias: queda anotado y nos ayuda a mejorar.</p>;
+  if (paso === "gracias") {
+    return <>
+      <p className="valoracion valoracion-gracias" role="status">Gracias: queda anotado y nos ayuda a mejorar.</p>
+      {dijoNo && pregunta && <PedirMejora pregunta={pregunta} lugar={lugar} consulta={consulta} titulo="¿Quieres que aprendamos a responderla?" />}
+    </>;
+  }
   if (paso === "error") return <p className="valoracion nota">No pudimos guardar tu respuesta. Igual, gracias.</p>;
   if (paso === "falta" || (paso === "enviando" && comentario)) {
     return (

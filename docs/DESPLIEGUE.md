@@ -29,7 +29,7 @@ El servidor lleva solo el código (`hif/`, `prompts/`) y los datos que están en
 |---|---|
 | La explicación «En simple» y las respuestas con IA | Usa Mistral, que es pagado |
 | La voz: AnIA hablada y el botón «Escuchar» | Usa ElevenLabs, que es pagado |
-| Las noticias de los diarios | Se leen con Firecrawl, que es pagado |
+| Las noticias de los diarios, salvo que se enciendan | Se leen con Firecrawl, que es pagado. Se pueden encender solas, con tope diario: ver «Noticias en el sitio público» |
 | Mensajes y reportes de vecinos | Sería escritura anónima sin moderación |
 | El almacén: `/v1/almacen/*`, el expediente del SEIA en la ficha del mapa y los monitores | El texto guardado puede nombrar personas |
 | El agente investigador (`encargo`) | Gasta en un modelo en cada corrida |
@@ -49,6 +49,25 @@ La imagen de Docker trae `ZONA_PUBLICO=1` (`hif/zona/publico.py`). Con el modo e
 - **Llaves para agentes** (`hif/llaves.py`, opcional). Con `API_LLAVES=exigir`, `/v1` y `/mcp` piden una llave y cada llave tiene su tope diario; quien trae llave no pasa por los topes por IP. En Render gratis el disco no dura: las llaves van en la variable `API_LLAVES_FIJAS` (`python scripts/llaves.py fijas`). Ver `docs/API-Y-AGENTE.md`, sección 8.
 
 Sin `ZONA_PUBLICO`, la app funciona igual que en la demo local.
+
+### Noticias en el sitio público (opcional)
+
+Es lo único pagado que se puede encender en el sitio público. Con `ZONA_PUBLICO_NOTICIAS=1` y `FIRECRAWL_API_KEY`, el reporte muestra los titulares de los diarios sobre lo preguntado y sobre la comuna, marcados «no es dato oficial». Mistral, ElevenLabs y el resto de Firecrawl siguen apagados.
+
+- **Gasto:** cada búsqueda cuesta 2 créditos de Firecrawl, y una pregunta hace de 3 a 6 búsquedas: 6 a 12 créditos. Lo repetido en una hora no se vuelve a cobrar.
+- **Tope:** `ZONA_NOTICIAS_TOPE_DIA` fija cuántos créditos se pueden gastar al día (200 por defecto, unas 20 a 30 preguntas nuevas). Al llegar al tope, el reporte sale sin noticias hasta el día siguiente.
+- `/api/salud` dice `"noticias": true` cuando están encendidas y queda cupo.
+
+### Lo que la gente anota
+
+El botón «Pedir que aprendamos a responderlo» aparece en el reporte cuando no hay una respuesta escrita a la pregunta, y después de un «No» en «¿Te sirvió?». Cada pedido queda en las sugerencias del equipo (`MEJORAS_ARCHIVO`) con la pregunta, el lugar y el id de la consulta en la bitácora (`CONSULTAS_DB`), que guarda la traza completa.
+
+En el servidor, esos dos archivos tienen que vivir fuera del contenedor, o se pierden con cada versión nueva. `scripts/servidor/actualizar.sh` los deja en `/var/lib/barrioscopio`. Para leerlos, se bajan del servidor y:
+
+```bash
+MEJORAS_ARCHIVO=mejoras.jsonl uv run python scripts/ver_mejoras.py --pendientes docs/PENDIENTES.md
+CONSULTAS_DB=consultas.sqlite uv run python scripts/consultas.py ver <id> --traza
+```
 
 ## Paso a paso
 
