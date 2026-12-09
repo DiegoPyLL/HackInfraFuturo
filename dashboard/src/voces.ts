@@ -12,8 +12,46 @@ export interface EstadoVoces { sonando: string | null; cargando: string | null }
 
 let estado: EstadoVoces = { sonando: null, cargando: null };
 let cola: Pedido[] = [];
-let audio: HTMLAudioElement | null = null;
+let audio: HTMLAudioElement | null = null; // lo que suena ahora (el canal, mientras lee)
 let url = "";
+
+/**
+ * El reproductor es uno solo y se «desbloquea» con un toque de la persona.
+ *
+ * En un teléfono, sobre todo en iOS, el navegador solo deja sonar un audio que parte dentro de un toque. «Escuchar»
+ * primero baja el audio y recién después lo reproduce: para entonces el toque ya venció y el navegador lo bloqueaba,
+ * sin sonido. Con un reproductor que ya sonó una vez dentro de un toque (aquí, 0,05 s de silencio), el navegador deja
+ * que ese mismo reproductor suene después por código. Se desbloquea con el primer toque en la página y, por si acaso,
+ * otra vez al tocar «Escuchar».
+ */
+let canal: HTMLAudioElement | null = null;
+let desbloqueado = false;
+let desbloqueando = false; // un intento a la vez: un toque dispara touchend y click
+const SILENCIO = "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
+
+export function desbloquear(): void {
+  if (desbloqueado || desbloqueando || typeof Audio === "undefined") return;
+  const a = canal ?? (canal = new Audio());
+  a.preload = "auto";
+  a.setAttribute("playsinline", "");
+  if (audio === a) return; // está leyendo: ya suena
+  desbloqueando = true;
+  a.src = SILENCIO;
+  const intento = a.play();
+  if (!intento) { desbloqueando = false; return; }
+  intento.then(() => {
+    desbloqueado = true;
+    if (a.src === SILENCIO) a.pause();
+  }).catch(() => { /* sin toque válido todavía: se intenta en el siguiente */ })
+    .finally(() => { desbloqueando = false; });
+}
+
+if (typeof window !== "undefined") {
+  // click, touchend y keydown son los gestos que los navegadores aceptan para dejar sonar audio
+  for (const gesto of ["click", "touchend", "keydown"]) {
+    window.addEventListener(gesto, desbloquear, { capture: true, passive: true });
+  }
+}
 let turno = 0; // cambia al detener: una carga en curso ya no suena
 const oyentes = new Set<() => void>();
 
@@ -24,7 +62,7 @@ function fijar(e: EstadoVoces) {
 
 function soltar() {
   audio?.pause();
-  audio = null;
+  audio = null; // el canal se conserva: ya está desbloqueado
   if (url) URL.revokeObjectURL(url);
   url = "";
 }
@@ -42,7 +80,8 @@ async function reproducir(p: Pedido, automatico: boolean): Promise<void> {
     const blob = await leer(p.frases);
     if (mio !== turno) return; // se detuvo mientras cargaba
     url = URL.createObjectURL(blob);
-    const a = new Audio(url);
+    const a = canal ?? (canal = new Audio());
+    a.src = url;
     audio = a;
     a.onended = () => {
       if (mio !== turno) return;
@@ -57,7 +96,12 @@ async function reproducir(p: Pedido, automatico: boolean): Promise<void> {
     if (mio !== turno) return;
     soltar();
     fijar({ sonando: null, cargando: null });
-    if (!automatico) throw e; // el botón muestra el error
+    if (!automatico) {
+      // el botón muestra el error; si fue el navegador el que no dejó sonar, se dice cómo seguir
+      const nombre = (e as DOMException)?.name;
+      if (nombre === "NotAllowedError") throw new Error("El navegador no dejó sonar el audio. Toca «Escuchar» otra vez.");
+      throw e;
+    }
     cola = []; // el navegador no deja sonar solo (sin un toque antes): quedan los botones «Escuchar»
   }
 }
@@ -76,6 +120,7 @@ export async function tocar(p: Pedido): Promise<void> {
     return;
   }
   cola = [];
+  desbloquear(); // dentro del toque, antes de esperar al audio
   await reproducir(p, false);
 }
 
