@@ -163,6 +163,12 @@ code { background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; fo
 
 /* ---------- A · portada: el problema y la persona ---------- */
 .capa-inicio { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 16px 88px; overflow-y: auto; pointer-events: none; transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out), visibility 0s; }
+/* En un teléfono, la portada se desliza con el dedo. Safari en iOS (y todos los navegadores de iOS, que usan su motor)
+   no desliza una capa con `pointer-events: none`, aunque el dedo parta sobre un hijo que sí los recibe: no se podía
+   bajar hasta las tarjetas de ejemplo. Ahí la capa recibe el dedo; el globo de atrás se mueve con «Ver el mapa». */
+@media (pointer: coarse), (max-width: 760px) {
+  .capa-inicio { pointer-events: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+}
 .viendo-mapa .capa-inicio { opacity: 0; translate: 0 12px; visibility: hidden; transition: opacity 150ms ease-in, translate 150ms ease-in, visibility 0s 150ms; }
 @media (prefers-reduced-motion: reduce) { .capa-inicio, .viendo-mapa .capa-inicio { translate: none; } .alternar-mapa-ayuda { animation: none; } }
 .inicio { pointer-events: auto; width: min(720px, 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
