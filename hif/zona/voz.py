@@ -70,13 +70,60 @@ MAX_FRASES = 10
 MAX_NARRACION = 1500  # caracteres: un reporte corto, no la ficha completa
 
 
+# Lo gastado hoy en el sitio público: conversaciones abiertas con AnIA y caracteres leídos por «Escuchar».
+_gasto = {"dia": "", "sesiones": 0, "caracteres": 0}
+_candado_gasto = threading.Lock()
+
+
+def _hoy() -> dict[str, Any]:
+    from datetime import date
+    dia = date.today().isoformat()
+    if _gasto["dia"] != dia:
+        _gasto.update(dia=dia, sesiones=0, caracteres=0)
+    return _gasto
+
+
+def _en_publico(queda: bool) -> bool:
+    """Fuera del sitio público, siempre. En el sitio público, solo con ZONA_PUBLICO_VOZ=1 y mientras quede cupo."""
+    return not publico.activo() or (publico.voz() and queda)
+
+
 def disponible() -> bool:
-    """¿Se puede conversar con el agente? Hace falta la llave y el id del agente."""
-    return bool(config.value("ELEVENLABS_API_KEY") and config.value("ELEVENLABS_AGENT_ID")) and not publico.activo()
+    """¿Se puede conversar con el agente? Hace falta la llave y el id del agente; en el sitio público, además, que la
+    voz esté encendida y queden conversaciones del día."""
+    with _candado_gasto:
+        queda = _hoy()["sesiones"] < publico.tope_voz_sesiones()
+    return bool(config.value("ELEVENLABS_API_KEY") and config.value("ELEVENLABS_AGENT_ID")) and _en_publico(queda)
 
 
 def puede_narrar() -> bool:
-    return bool(config.value("ELEVENLABS_API_KEY")) and not publico.activo()
+    with _candado_gasto:
+        queda = _hoy()["caracteres"] < publico.tope_voz_caracteres()
+    return bool(config.value("ELEVENLABS_API_KEY")) and _en_publico(queda)
+
+
+def cobrar_sesion() -> bool:
+    """Anota una conversación abierta en el sitio público. False si ya se abrieron las del día."""
+    if not publico.activo():
+        return True
+    with _candado_gasto:
+        g = _hoy()
+        if g["sesiones"] >= publico.tope_voz_sesiones():
+            return False
+        g["sesiones"] += 1
+        return True
+
+
+def cobrar_caracteres(n: int) -> bool:
+    """Anota lo que «Escuchar» va a leer en el sitio público. False si no cabe en el cupo del día."""
+    if not publico.activo():
+        return True
+    with _candado_gasto:
+        g = _hoy()
+        if g["caracteres"] + n > publico.tope_voz_caracteres():
+            return False
+        g["caracteres"] += n
+        return True
 
 
 def _herramienta(nombre: str, descripcion: str, parametros: dict[str, Any]) -> dict[str, Any]:

@@ -156,7 +156,7 @@ export function App() {
         etiqueta: ok ? `${lugar} listo` : `${lugar}: ${final.aclaracion?.bloquea ? "falta un dato" : final.fuera ? "fuera de alcance" : "no se pudo terminar"}`,
       });
     }
-    if (!ag?.enVoz && sa?.narrar && ok && (c.respuesta || c.cifras.length)) encolar({ clave: x.id, frases: frasesNarracion(c) });
+    if (!ag?.enVoz && sa?.narrar && sa.narrar_solo !== false && ok && (c.respuesta || c.cifras.length)) encolar({ clave: x.id, frases: frasesNarracion(c) });
   };
   const inv = useInvestigaciones(alTerminar);
 
@@ -195,7 +195,7 @@ export function App() {
                     texto: textoAgenteConjunto(filas, r.resumen, r.con_ia), etiqueta: `Reporte de ${filas.length} lugares listo`,
                     ok: true, conjunto: true });
       }
-      if (!ag?.enVoz && sa?.narrar) encolar({ clave: `conjunto:${clave}`, frases: frasesConjunto(filas, r.resumen) });
+      if (!ag?.enVoz && sa?.narrar && sa.narrar_solo !== false) encolar({ clave: `conjunto:${clave}`, frases: frasesConjunto(filas, r.resumen) });
     }).catch((e) => {
       if (control.signal.aborted) return;
       setResumen({ clave, estado: "error", motivo: `No pudimos armar el resumen: ${(e as Error).message}` });

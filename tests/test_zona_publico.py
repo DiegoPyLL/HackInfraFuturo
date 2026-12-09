@@ -114,3 +114,49 @@ def test_api_publica_no_entrega_nombres_de_personas(modo_publico, monkeypatch):
         {"evento": "proyectos", "items": [{"titular": "HUANEL VARGAS, MARIA HORTENSIA"}]}]))
     r = TestClient(api.app).post("/api/investigar", json={"pregunta": "¿Qué viene?", "lugar": "Calbuco"})
     assert "HUANEL" not in r.text and "titular persona natural" in r.text
+
+
+# ---------- la voz en el sitio público: solo si se enciende, y con topes diarios ----------
+
+@pytest.fixture
+def voz_publica(con_llaves, modo_publico, monkeypatch):
+    monkeypatch.setenv("ZONA_PUBLICO_VOZ", "1")
+    voz._gasto.update(dia="", sesiones=0, caracteres=0)
+    monkeypatch.setattr(voz, "sesion", lambda: "wss://api.elevenlabs.io/v1/convai/conversation?firmada")
+    monkeypatch.setattr(voz, "narrar", lambda frases: b"mp3")
+    yield
+    voz._gasto.update(dia="", sesiones=0, caracteres=0)
+
+
+def test_la_voz_del_sitio_publico_se_enciende_con_su_variable(voz_publica):
+    assert voz.disponible() and voz.puede_narrar()
+    assert not llm.disponible() and not paginas.disponible()  # lo demás pagado sigue apagado
+    salud = TestClient(api.app).get("/api/salud").json()
+    assert salud["voz"] is True and salud["narrar"] is True
+    assert salud["narrar_solo"] is False  # en el sitio público el reporte no se lee solo: gastaría el cupo
+
+
+def test_las_conversaciones_con_ania_tienen_tope_diario(voz_publica, monkeypatch):
+    monkeypatch.setenv("ZONA_VOZ_SESIONES_DIA", "2")
+    c = TestClient(api.app)
+    assert [c.get("/api/voz/sesion").status_code for _ in range(3)] == [200, 200, 503]
+    assert not voz.disponible()  # se acabó el cupo: la pantalla ya no ofrece a AnIA
+    assert "apagada hasta mañana" in c.get("/api/voz/sesion").json()["error"]
+    voz._gasto["dia"] = "2020-01-01"  # al otro día vuelve
+    assert voz.disponible()
+
+
+def test_escuchar_tiene_tope_diario_de_caracteres(voz_publica, monkeypatch):
+    monkeypatch.setenv("ZONA_VOZ_CARACTERES_DIA", "100")
+    c = TestClient(api.app)
+    frase = {"frases": [{"texto": "En Calbuco hay 27 proyectos en trámite y 6 sancionados.", "tono": "calma"}]}
+    primera, segunda = c.post("/api/voz/leer", json=frase), c.post("/api/voz/leer", json=frase)
+    assert primera.status_code == 200 and primera.content == b"mp3"
+    assert segunda.status_code == 503  # dos lecturas pasan de los 100 caracteres del día
+
+
+def test_fuera_del_sitio_publico_la_voz_no_tiene_tope(con_llaves, monkeypatch):
+    monkeypatch.delenv("ZONA_PUBLICO", raising=False)
+    monkeypatch.setenv("ZONA_VOZ_SESIONES_DIA", "0")
+    assert voz.disponible() and voz.cobrar_sesion() and voz.cobrar_caracteres(10_000)
+    assert TestClient(api.app).get("/api/salud").json()["narrar_solo"] is True

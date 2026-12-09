@@ -39,7 +39,7 @@ docker run -d --name barrioscopio-tunel --network barrioscopio --restart unless-
   -e TUNNEL_TOKEN=<token del túnel> cloudflare/cloudflared:latest tunnel --no-autoupdate run
 ```
 
-`barrioscopio.env` lleva, una por línea y sin comillas: `CESIUM_ION_TOKEN`, y si se quieren las noticias y la copia en Supabase, `FIRECRAWL_API_KEY`, `ZONA_PUBLICO_NOTICIAS=1`, `ZONA_NOTICIAS_TOPE_DIA=200`, `SUPABASE_URL` y `SUPABASE_SECRET_KEY`. Ese archivo y el token del túnel no van en el repo.
+`barrioscopio.env` lleva, una por línea y sin comillas: `CESIUM_ION_TOKEN`, y si se quieren las noticias y la copia en Supabase, `FIRECRAWL_API_KEY`, `ZONA_PUBLICO_NOTICIAS=1`, `ZONA_NOTICIAS_TOPE_DIA=200`, `SUPABASE_URL` y `SUPABASE_SECRET_KEY`; y para la voz, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `ELEVENLABS_VOICE_ID` y `ZONA_PUBLICO_VOZ=1`. Ese archivo y el token del túnel no van en el repo.
 
 El resto de este documento explica el modo público y la alternativa con Render y Vercel, que quedó como plan de respaldo y no se usó.
 
@@ -71,7 +71,7 @@ El servidor lleva solo el código (`hif/`, `prompts/`) y los datos que están en
 | No funciona en el sitio público | Por qué |
 |---|---|
 | La explicación «En simple» y las respuestas con IA | Usa Mistral, que es pagado |
-| La voz: AnIA hablada y el botón «Escuchar» | Usa ElevenLabs, que es pagado |
+| La voz: AnIA y el botón «Escuchar», salvo que se enciendan | Usa ElevenLabs, que es pagado. Se pueden encender, con topes diarios: ver «La voz en el sitio público» |
 | Las noticias de los diarios, salvo que se enciendan | Se leen con Firecrawl, que es pagado. Se pueden encender solas, con tope diario: ver «Noticias en el sitio público» |
 | Mensajes y reportes de vecinos | Sería escritura anónima sin moderación |
 | El almacén: `/v1/almacen/*`, el expediente del SEIA en la ficha del mapa y los monitores | El texto guardado puede nombrar personas |
@@ -101,6 +101,14 @@ Es lo único pagado que se puede encender en el sitio público. Con `ZONA_PUBLIC
 - **Límite por minuto:** el plan actual de Firecrawl permite unas 10 búsquedas por minuto. Si se pasa, la app espera lo que indica Firecrawl (hasta 25 s) y reintenta una vez.
 - **Tope:** `ZONA_NOTICIAS_TOPE_DIA` fija cuántos créditos se pueden gastar al día (200 por defecto, unas 20 a 30 preguntas nuevas). Al llegar al tope, el reporte sale sin noticias hasta el día siguiente.
 - `/api/salud` dice `"noticias": true` cuando están encendidas y queda cupo.
+
+### La voz en el sitio público (opcional)
+
+Con `ZONA_PUBLICO_VOZ=1`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` y `ELEVENLABS_VOICE_ID`, la portada pasa a ser la conversación con AnIA (por texto, o por voz con el micrófono) y el reporte muestra «Escuchar».
+
+- **Topes:** `ZONA_VOZ_SESIONES_DIA` (40 conversaciones al día) y `ZONA_VOZ_CARACTERES_DIA` (3.000 caracteres de «Escuchar» al día), además del tope por IP. Al agotarse, `/api/salud` dice `"voz": false` o `"narrar": false`, la portada vuelve a la caja de búsqueda y todo lo demás sigue funcionando.
+- **En el sitio público el reporte no se lee solo** (`"narrar_solo": false`): «Escuchar» suena cuando la persona lo toca. Fuera del sitio público, el reporte se lee al terminar, como antes.
+- **El plan gratis de ElevenLabs trae 10.000 créditos al mes**, entre la conversación y la lectura. En un sitio abierto se acaban en pocos días; cuando pasa, AnIA deja de responder y la pantalla ofrece investigar directo.
 
 ### Lo que la gente anota
 

@@ -133,7 +133,7 @@ def configuracion_mapa() -> dict[str, Any]:
 async def salud(_: Request) -> JSONResponse:
     return JSONResponse({"ok": True, "publico": publico.activo(), "ia": llm.disponible(), "firecrawl": paginas.disponible(), "noticias": noticias.disponible(),
                          "globo": configuracion_mapa()["proveedor"], "voz": voz.disponible(),
-                         "narrar": voz.puede_narrar(),
+                         "narrar": voz.puede_narrar(), "narrar_solo": not publico.activo(),
                          "agente": {"nombre": voz.NOMBRE_AGENTE, "saludo": voz.PRIMER_MENSAJE},
                          "investigador": cerebros.disponible(),  # qué modelo mueve el agente: claude, mistral o ""
                          "modelo": llm.MODELO, "modelo_rapido": llm.MODELO_RAPIDO,
@@ -376,11 +376,19 @@ async def fiscalizacion_ruta(request: Request) -> JSONResponse:
     return JSONResponse(herramientas.fiscalizacion(proyecto, request.query_params.get("zona", "")))
 
 
-async def voz_sesion(_: Request) -> JSONResponse:
+SIN_CUPO_VOZ = "La voz se usó mucho hoy y está apagada hasta mañana. Puedes seguir preguntando por escrito."
+
+
+async def voz_sesion(request: Request) -> JSONResponse:
     if not voz.disponible():
-        return JSONResponse({"error": "El agente de voz no está configurado (ELEVENLABS_API_KEY y ELEVENLABS_AGENT_ID "
-                                      "en .env.local; el agente se crea con scripts/crear_agente_voz.py)."},
+        return JSONResponse({"error": SIN_CUPO_VOZ if publico.voz() else
+                             "El agente de voz no está configurado (ELEVENLABS_API_KEY y ELEVENLABS_AGENT_ID "
+                             "en .env.local; el agente se crea con scripts/crear_agente_voz.py)."},
                             status_code=503)
+    if publico.limitado(request, "voz"):
+        return _demasiadas()
+    if not voz.cobrar_sesion():  # el cupo diario del sitio público
+        return JSONResponse({"error": SIN_CUPO_VOZ}, status_code=503)
     try:
         url = await run_in_threadpool(voz.sesion)
     except Exception as exc:  # noqa: BLE001
@@ -391,7 +399,10 @@ async def voz_sesion(_: Request) -> JSONResponse:
 
 async def voz_leer(request: Request) -> Response:
     if not voz.puede_narrar():
-        return JSONResponse({"error": "Falta ELEVENLABS_API_KEY para leer en voz alta."}, status_code=503)
+        return JSONResponse({"error": SIN_CUPO_VOZ if publico.voz() else
+                             "Falta ELEVENLABS_API_KEY para leer en voz alta."}, status_code=503)
+    if publico.limitado(request, "voz"):
+        return _demasiadas()
     try:
         cuerpo = await request.json()
     except ValueError:
@@ -399,6 +410,8 @@ async def voz_leer(request: Request) -> Response:
     frases = cuerpo.get("frases") if isinstance(cuerpo, dict) else None
     if not isinstance(frases, list) or not voz.texto_narrado([f for f in frases if isinstance(f, dict)]):
         return JSONResponse({"error": "No hay nada que leer."}, status_code=400)
+    if not voz.cobrar_caracteres(len(voz.texto_narrado([f for f in frases if isinstance(f, dict)]))):
+        return JSONResponse({"error": SIN_CUPO_VOZ}, status_code=503)
     try:
         audio = await run_in_threadpool(voz.narrar, [f for f in frases if isinstance(f, dict)])
     except Exception as exc:  # noqa: BLE001  (por ejemplo, el modelo eleven_v4 no está en la cuenta)

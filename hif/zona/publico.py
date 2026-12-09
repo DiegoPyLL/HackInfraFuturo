@@ -5,7 +5,8 @@ Se enciende con `ZONA_PUBLICO=1` en el entorno del servidor (docs/DESPLIEGUE.md)
 - solo se responde sobre las comunas precargadas (data/lentes/, o un punto a menos de 25 km de una);
 - no se llama a ningún servicio pagado, aunque sus llaves estén en el entorno: ni Mistral (la ficha sale sin la
   explicación «En simple»), ni Firecrawl, ni ElevenLabs. La excepción, opcional: las noticias de los diarios con
-  ZONA_PUBLICO_NOTICIAS=1, con un tope diario de créditos (ZONA_NOTICIAS_TOPE_DIA);
+  ZONA_PUBLICO_NOTICIAS=1, con un tope diario de créditos (ZONA_NOTICIAS_TOPE_DIA), y la voz (AnIA y «Escuchar») con
+  ZONA_PUBLICO_VOZ=1, con topes diarios de conversaciones y de caracteres;
 - no se guardan mensajes ni hallazgos de vecinos: en un sitio abierto serían escritura anónima sin moderación;
 - los titulares que son personas naturales (cientos en las concesiones de SUBPESCA, la DGA o el SEIA) salen como
   «titular persona natural», con el mismo criterio que SNIFA (`hif.lentes.snifa.titular`, Ley 19.628 y 21.719);
@@ -42,6 +43,30 @@ def noticias() -> bool:
     """¿El sitio público busca noticias con Firecrawl? Solo con ZONA_PUBLICO_NOTICIAS=1 (docs/DESPLIEGUE.md): es lo
     único pagado que se puede encender, y con un tope diario de créditos (tope_noticias_dia)."""
     return activo() and os.environ.get("ZONA_PUBLICO_NOTICIAS", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def voz() -> bool:
+    """¿El sitio público tiene la voz de ElevenLabs (AnIA y «Escuchar»)? Solo con ZONA_PUBLICO_VOZ=1, y con topes
+    diarios (tope_voz_sesiones, tope_voz_caracteres): al agotarse, la voz se apaga hasta el día siguiente."""
+    return activo() and os.environ.get("ZONA_PUBLICO_VOZ", "").strip().lower() in ("1", "true", "si", "sí")
+
+
+def _entero(variable: str, defecto: int) -> int:
+    try:
+        return max(0, int(os.environ.get(variable, str(defecto))))
+    except ValueError:
+        return defecto
+
+
+def tope_voz_sesiones() -> int:
+    """Conversaciones con AnIA que se pueden abrir al día en el sitio público (ZONA_VOZ_SESIONES_DIA, 40)."""
+    return _entero("ZONA_VOZ_SESIONES_DIA", 40)
+
+
+def tope_voz_caracteres() -> int:
+    """Caracteres que «Escuchar» puede leer al día en el sitio público (ZONA_VOZ_CARACTERES_DIA, 3000: dos o tres
+    reportes; el plan gratis de ElevenLabs trae 10.000 al mes)."""
+    return _entero("ZONA_VOZ_CARACTERES_DIA", 3000)
 
 
 def tope_noticias_dia() -> int:

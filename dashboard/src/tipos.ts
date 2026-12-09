@@ -207,6 +207,8 @@ export interface Salud {
   ok: boolean; ia: boolean; firecrawl: boolean; globo?: MapaConfig["proveedor"]; modelo: string; modelo_rapido: string;
   /** Hay agente de ElevenLabs (llave + ELEVENLABS_AGENT_ID) y se puede leer en voz alta (solo llave). */
   voz?: boolean; narrar?: boolean;
+  /** El reporte se lee solo al terminar. En el sitio público no: «Escuchar» suena cuando la persona lo toca. */
+  narrar_solo?: boolean;
   /** AnIA: el nombre y el saludo con que abre la conversación (hif/zona/voz.py). */
   agente?: { nombre: string; saludo: string };
   perfiles: Record<string, string>; ejemplos: Consulta[];
