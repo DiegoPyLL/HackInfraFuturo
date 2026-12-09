@@ -210,6 +210,25 @@ def _con_enlace_propio(filas: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if f.get("url") not in destinos or destinos[f["url"]]]
 
 
+ESPERA_MAX_S = 25  # lo más que se espera a que Firecrawl libere el minuto
+_REINTENTAR_EN = re.compile(r"retry after (\d+)\s*s", re.I)
+
+
+def _con_espera(llamada):
+    """Firecrawl limita las búsquedas por minuto según el plan (unas 10 en el actual: probado el 8-dic-2026). Si responde
+    429 y dice en cuántos segundos se libera, espera ese tiempo una vez y reintenta; si no, el error sigue su curso."""
+    from hif.http import ServiceError
+    try:
+        return llamada()
+    except ServiceError as exc:
+        m = _REINTENTAR_EN.search(str(exc))
+        if exc.status != 429 or not m or int(m.group(1)) > ESPERA_MAX_S:
+            raise
+        log.info("Noticias: Firecrawl pidió esperar %s s (límite por minuto).", m.group(1))
+        time.sleep(int(m.group(1)) + 1)
+        return llamada()
+
+
 def buscar(consulta: str, ventana: str = VENTANA, limite: int = 10) -> list[dict[str, Any]]:
     """Los titulares de los diarios para una consulta, en Chile. Con caché de una hora."""
     from hif.services import firecrawl
@@ -222,7 +241,8 @@ def buscar(consulta: str, ventana: str = VENTANA, limite: int = 10) -> list[dict
         if not _cobrar():  # el tope diario del sitio público
             log.warning("Noticias: se acabó el cupo de créditos del día en el sitio público.")
             break
-        datos = firecrawl.search(consulta, limite, sources=["news"], country="CL", tbs=ventana, timeout=paginas.TIMEOUT_MS)
+        datos = _con_espera(lambda: firecrawl.search(consulta, limite, sources=["news"], country="CL", tbs=ventana,
+                                                     timeout=paginas.TIMEOUT_MS))
         filas = _con_enlace_propio([f for f in ((datos.get("news") if isinstance(datos, dict) else None) or [])
                                     if isinstance(f, dict)])
         if filas:

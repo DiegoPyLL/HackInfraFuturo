@@ -321,3 +321,32 @@ def test_el_sitio_publico_busca_noticias_solo_si_se_enciende_y_con_tope_diario(m
     assert llamadas == ["uno", "dos"]  # la tercera ya no cabe en el cupo del día
     assert not noticias.disponible()
     noticias._gasto.clear()
+
+
+def test_si_firecrawl_pide_esperar_por_su_limite_por_minuto_se_espera_y_se_reintenta(monkeypatch):
+    from hif.http import ServiceError
+    noticias._cache.clear()
+    esperas, llamadas = [], []
+    monkeypatch.setattr(noticias.time, "sleep", esperas.append)
+
+    def search(consulta, limite, **o):
+        llamadas.append(consulta)
+        if len(llamadas) == 1:
+            raise ServiceError("firecrawl", 'HTTP 429: {"error":"Rate limit exceeded. please retry after 14s"}', 429)
+        return {"news": FILAS[:2]}
+
+    monkeypatch.setattr(firecrawl, "search", search)
+    assert len(noticias.buscar("conejos Las Condes")) == 2 and esperas == [15] and len(llamadas) == 2
+
+
+def test_un_429_sin_tiempo_de_espera_o_muy_largo_no_se_espera(monkeypatch):
+    from hif.http import ServiceError
+    noticias._cache.clear()
+    monkeypatch.setattr(noticias.time, "sleep", lambda s: (_ for _ in ()).throw(AssertionError("no debía esperar")))
+
+    def search(consulta, limite, **o):
+        raise ServiceError("firecrawl", "HTTP 429: retry after 300s", 429)
+
+    monkeypatch.setattr(firecrawl, "search", search)
+    with pytest.raises(ServiceError):
+        noticias.buscar("otra consulta")
