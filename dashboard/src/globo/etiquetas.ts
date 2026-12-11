@@ -1,6 +1,6 @@
 import {
-  Cartesian2, Cartesian3, Color, DistanceDisplayCondition, Entity, LabelStyle, SceneMode, VerticalOrigin,
-  type DataSource, type LabelCollection, type Viewer,
+  Cartesian2, Cartesian3, Cartographic, Color, DistanceDisplayCondition, Entity, LabelStyle, SceneMode, SceneTransforms,
+  VerticalOrigin, type DataSource, type Label, type LabelCollection, type Viewer,
 } from "cesium";
 
 /**
@@ -41,6 +41,25 @@ const choca = (a: Caja, b: Caja) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] &&
 type Item = { el: HTMLDivElement; texto: string; ancho: number; alto: number; visible: boolean };
 
 const delante = new Cartesian3();
+const suelo = new Cartographic();
+
+/**
+ * Dónde va la etiqueta en la pantalla.
+ *
+ * Una etiqueta pegada al suelo Cesium la baja hasta la malla que tenga cargada en ese lugar. Fuera de la vista solo
+ * están las teselas 3D más gruesas, que son planas y cruzan por debajo de la curva de la Tierra: en «Tu cuadra» de
+ * Ñuñoa, «Vitacura» quedaba a 25 km bajo tierra y, mirando desde arriba, caía en medio del círculo (lo mismo Maipú
+ * o Lo Espejo en las esquinas). Si quedó tan hundida, va a la altura del mar: así cae en su lugar, aunque sea fuera
+ * de la pantalla. En Chile no hay tierra a más de 500 m bajo el nivel del mar.
+ */
+function enPantalla(l: Label, escena: Viewer["scene"]): Cartesian2 | undefined {
+  const pegada = (l as unknown as { _actualClampedPosition?: Cartesian3 })._actualClampedPosition;
+  const altura = pegada ? escena.globe.ellipsoid.cartesianToCartographic(pegada, suelo)?.height : undefined;
+  if (altura === undefined || altura > -500) return l.computeScreenSpacePosition(escena);
+  const punto = SceneTransforms.worldToWindowCoordinates(escena, l.position);
+  if (punto) { punto.x += l.pixelOffset.x; punto.y += l.pixelOffset.y; }
+  return punto;
+}
 
 export class CapaEtiquetas {
   private items = new Map<Entity, Item>();
@@ -79,7 +98,7 @@ export class CapaEtiquetas {
         const ddc = l.distanceDisplayCondition;
         if (ddc && (distancia < ddc.near || distancia > ddc.far)) continue;
         if (en3d && Cartesian3.dot(Cartesian3.subtract(l.position, camara, delante), mira) <= 0) continue; // a la espalda
-        const punto = l.computeScreenSpacePosition(escena); // con el suelo bajo ella y su desfase
+        const punto = enPantalla(l, escena); // con el suelo bajo ella y su desfase
         if (!punto || !Number.isFinite(punto.x) || !Number.isFinite(punto.y)) continue;
         if (punto.x < -400 || punto.x > ancho + 400 || punto.y < -10 || punto.y > alto + 200) continue; // fuera de la vista
         let item = this.items.get(ent);
