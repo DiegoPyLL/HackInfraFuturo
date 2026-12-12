@@ -266,6 +266,24 @@ def test_fuera_de_alcance_no_investiga(monkeypatch):
     assert [e["evento"] for e in eventos] == ["etapa", "clasificacion", "fuera_de_alcance", "fin"]
 
 
+def test_la_pregunta_por_el_sol_no_queda_fuera_de_alcance(monkeypatch):
+    """La tarjeta «Plaza Ñuñoa» de la portada: la IA la marcaba como pronóstico del tiempo y la cortaba."""
+    from hif.zona import clasificar as clasificador
+    from hif.zona.tipos import Clasificacion
+
+    class Ubicando(Exception):
+        pass
+    monkeypatch.setattr(clasificador, "clasificar", lambda pregunta, lugar, *_a, **_k: Clasificacion(
+        pregunta, tipo="fuera_de_alcance", lugar=lugar, motivo="Pronóstico del tiempo."))
+    monkeypatch.setattr(recolectar, "geocodificar", lambda *_: (_ for _ in ()).throw(Ubicando()))
+    eventos = []
+    with pytest.raises(Ubicando):  # siguió hasta ubicar el lugar: no se cortó
+        for e in investigar.investigar("¿Va a haber sol mañana a las 17:00?", "Plaza Ñuñoa, Ñuñoa"):
+            eventos.append(e)
+    c = next(e for e in eventos if e["evento"] == "clasificacion")
+    assert c["tipo"] == "general" and "fuera_de_alcance" not in [e["evento"] for e in eventos]
+
+
 def test_una_fuente_caida_no_bota_la_investigacion(sin_red, monkeypatch):
     monkeypatch.setattr(llm, "disponible", lambda: False)
 

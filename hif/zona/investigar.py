@@ -298,6 +298,11 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
     pedido_ranking = ranking_seguridad.detectar(c.pregunta)
     if pedido_ranking and c.tipo == "fuera_de_alcance":  # la IA la descartaba: «comparar comunas» no es plusvalía
         c.tipo, c.motivo = "riesgos_y_alertas", "Quiere comparar las comunas de una región por casos policiales."
+    # «¿Va a haber sol mañana a las 17:00?»: la IA la descartaba como «pronóstico del tiempo» y la tarjeta de la
+    # portada (Plaza Ñuñoa) respondía que no. Se responde con el pronóstico por hora y la sombra (hif/zona/asoleo.py).
+    from hif.zona import asoleo
+    if c.tipo == "fuera_de_alcance" and asoleo.detectar(c.pregunta):
+        c.tipo, c.motivo = "general", "Quiere saber si va a haber sol en un punto a una hora."
     if pedido_ranking and pedido_ranking.cut_reg and (not c.lugar or "region" in ranking_seguridad._sin_tildes(c.lugar)):
         c.lugar = ranking_seguridad.CAPITALES[pedido_ranking.cut_reg]
     yield _evento("clasificacion", **asdict(c), tipo_nombre=plan.NOMBRES.get(c.tipo, c.tipo),
@@ -339,7 +344,6 @@ def investigar(pregunta: str, lugar: str = "", perfil: str = "", *, lente: str =
 
     tareas = _tareas(c, ubicado, hoy, uso)
     # «¿Va a haber sol en mi casa a las 12?»: el cielo y el sol de esa hora (hif/zona/asoleo.py), sin IA
-    from hif.zona import asoleo
     pedido_sol = asoleo.detectar(c.pregunta)
     if pedido_sol:
         tareas.append(("sol", asoleo.NOMBRE, (asoleo.datos, ubicado, pedido_sol)))
