@@ -133,7 +133,7 @@ case "${1:-}" in
       -p "127.0.0.1:$PUERTO_PRUEBA:10000" "$IMAGEN:candidata" >/dev/null
     rm -f "$archivo"
     if ! sano "$PRUEBA"; then echo "La API de prueba (Python) no respondió:"; docker logs --tail 30 "$PRUEBA"; exit 1; fi
-    docker run -d --name "$PRUEBA_RUST" --network "$RED_PRUEBA" --memory=256m --env-file "$(ruta_docker "$archivo_rust")" \
+    docker run -d --name "$PRUEBA_RUST" --network "$RED_PRUEBA" --memory=512m --env-file "$(ruta_docker "$archivo_rust")" \
       -e PYTHON_ORIGEN="http://$PRUEBA:10000" -e INTERNO_LLAVE="$llave" -e GIT_SHA="$version" \
       -p "127.0.0.1:$PUERTO_PRUEBA_RUST:10000" "$IMAGEN_RUST:candidata" >/dev/null
     rm -f "$archivo_rust"
@@ -171,7 +171,7 @@ case "${1:-}" in
     # 3. Python toma el nombre con que lo busca Rust, y Rust nuevo parte al lado, todavía sin el nombre del túnel.
     docker network disconnect "$RED" "$py_nueva"
     docker network connect --alias "$PYTHON" "$RED" "$py_nueva"
-    docker run -d --name "$rs_nueva" --network "$RED" --restart unless-stopped --memory=256m \
+    docker run -d --name "$rs_nueva" --network "$RED" --restart unless-stopped --memory=512m \
       --env-file "$(ruta_docker "$archivo_rust")" \
       -e PYTHON_ORIGEN="http://$PYTHON:10000" -e INTERNO_LLAVE="$llave" -e GIT_SHA="$version" \
       --label barrioscopio.produccion=rust "$IMAGEN_RUST:candidata" >/dev/null

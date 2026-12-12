@@ -8,7 +8,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::{Arc, Mutex, OnceLock};
 
 use chrono::Datelike;
 use serde_json::{json, Map, Value};
@@ -418,13 +418,55 @@ async fn poblacion(lat: f64, lon: f64, radio_m: i64) -> Poblacion {
 
 // ---------- lo precargado alrededor del punto ----------
 
-/// `herramientas._leer()`: un JSON de data/lentes/<slug>/, o None
-pub fn leer_lente(datos: &Path, slug: &str, archivo: &str) -> Option<Value> {
-    std::fs::read(datos.join("lentes").join(slug).join(archivo)).ok().and_then(|b| serde_json::from_slice(&b).ok())
+/// Lo ya leído de data/lentes/, como el `lru_cache(maxsize=512)` de `herramientas._leer()` en Python. Sin esto, cada
+/// «Tu cuadra» del Gran Santiago leía y procesaba ~40 archivos (varios MB) de sus 8 comunas cercanas: 67 ms contra 17 ms
+/// de Python en el benchmark del 12-dic-2026. El tope va en MB de archivo (LENTES_CACHE_MB, 40 por omisión) porque el
+/// contenedor tiene 256 MB; al pasarlo sale el que se usó hace más tiempo.
+struct Leidos {
+    mapa: HashMap<PathBuf, (Option<Arc<Value>>, usize, u64)>, // valor, bytes del archivo, último uso
+    bytes: usize,
+    turno: u64,
+}
+static LEIDOS: OnceLock<Mutex<Leidos>> = OnceLock::new();
+
+fn tope_leidos() -> usize {
+    std::env::var("LENTES_CACHE_MB").ok().and_then(|v| v.trim().parse::<usize>().ok()).unwrap_or(40) * 1_000_000
 }
 
-fn features(v: &Option<Value>) -> Vec<Value> {
-    v.as_ref().and_then(|v| v.get("features")).and_then(Value::as_array).cloned().unwrap_or_default()
+/// `herramientas._leer()`: un JSON de data/lentes/<slug>/, o None
+pub fn leer_lente(datos: &Path, slug: &str, archivo: &str) -> Option<Arc<Value>> {
+    let ruta = datos.join("lentes").join(slug).join(archivo);
+    let leidos = LEIDOS.get_or_init(|| Mutex::new(Leidos { mapa: HashMap::new(), bytes: 0, turno: 0 }));
+    {
+        let mut c = leidos.lock().unwrap_or_else(|e| e.into_inner());
+        c.turno += 1;
+        let turno = c.turno;
+        if let Some(e) = c.mapa.get_mut(&ruta) {
+            e.2 = turno;
+            return e.0.clone();
+        }
+    }
+    let bytes = std::fs::read(&ruta).ok();
+    let largo = bytes.as_ref().map_or(0, Vec::len);
+    let valor = bytes.and_then(|b| serde_json::from_slice::<Value>(&b).ok()).map(Arc::new);
+    let tope = tope_leidos();
+    if largo <= tope {
+        let mut c = leidos.lock().unwrap_or_else(|e| e.into_inner());
+        while c.bytes + largo > tope {
+            let Some(viejo) = c.mapa.iter().filter(|(_, e)| e.1 > 0).min_by_key(|(_, e)| e.2).map(|(k, _)| k.clone()) else { break };
+            if let Some(e) = c.mapa.remove(&viejo) {
+                c.bytes -= e.1;
+            }
+        }
+        c.bytes += largo;
+        let turno = c.turno;
+        c.mapa.insert(ruta, (valor.clone(), largo, turno));
+    }
+    valor
+}
+
+fn features(v: Option<&Value>) -> &[Value] {
+    v.and_then(|v| v.get("features")).and_then(Value::as_array).map(Vec::as_slice).unwrap_or(&[])
 }
 
 /// `cuadra._precargas()`: las comunas con datos precargados (las que tienen carpeta en data/lentes/)
@@ -508,12 +550,13 @@ fn proyectos(datos: &Path, lat: f64, lon: f64, radio_m: i64, slugs: &[String]) -
     let mut ids: HashSet<String> = HashSet::new();
     let mut fecha = String::new();
     for slug in slugs {
-        let precarga = leer_lente(datos, slug, "resumen.json").filter(|v| py::verdadero(Some(v))).unwrap_or_else(|| json!({}));
+        let precarga = leer_lente(datos, slug, "resumen.json").filter(|v| py::verdadero(Some(v.as_ref()))).map(|v| (*v).clone()).unwrap_or_else(|| json!({}));
         let generado = precarga.get("generado").filter(|v| py::verdadero(Some(v))).map(py::texto_de).unwrap_or_default();
         if fecha.is_empty() {
             fecha = generado.clone();
         }
-        for f in features(&leer_lente(datos, slug, "proyectos.geojson")) {
+        let lista = leer_lente(datos, slug, "proyectos.geojson");
+        for f in features(lista.as_deref()) {
             let Some(p) = proyecto(&f, slug, &generado) else { continue };
             let id = texto(p.get("id"));
             if p.get("certeza").and_then(Value::as_str) != Some("✔") || p.get("lat").is_none_or(Value::is_null) || ids.contains(&id) {
@@ -583,25 +626,30 @@ fn dato_por_anio(obras: &Map<String, Value>, radio_m: i64) -> Option<Value> {
 }
 
 /// `cuadra._cercano()`: el punto más cercano (a menos de `maximo`), con su lat y lon.
-fn cercano(feats: &[Value], lat: f64, lon: f64, filtro: &dyn Fn(&Map<String, Value>) -> bool, maximo: f64) -> Option<(f64, Map<String, Value>)> {
-    let mut mejor: Option<(f64, Map<String, Value>)> = None;
+/// Recorre sin copiar: solo el ganador se copia al final (antes se copiaban las propiedades de cada establecimiento de
+/// las 8 comunas cercanas, una vez por cada tipo que se busca).
+fn cercano(feats: &[&Value], lat: f64, lon: f64, filtro: &dyn Fn(&Map<String, Value>) -> bool, maximo: f64) -> Option<(f64, Map<String, Value>)> {
+    let vacio = Map::new();
+    let mut mejor: Option<(f64, &Map<String, Value>, Value, Value)> = None;
     for f in feats {
         let g = f.get("geometry");
-        let p = f.get("properties").cloned().map(objeto).unwrap_or_default();
-        if g.and_then(|g| g.get("type")).and_then(Value::as_str) != Some("Point") || !filtro(&p) {
+        let p = f.get("properties").and_then(Value::as_object).unwrap_or(&vacio);
+        if g.and_then(|g| g.get("type")).and_then(Value::as_str) != Some("Point") || !filtro(p) {
             continue;
         }
         let c = g.and_then(|g| g.get("coordinates"));
         let (x, y) = (c.and_then(|c| c.get(0)).cloned().unwrap_or(Value::Null), c.and_then(|c| c.get(1)).cloned().unwrap_or(Value::Null));
         let d = geo::distancia_m(lat, lon, y.as_f64().unwrap_or(f64::NAN), x.as_f64().unwrap_or(f64::NAN));
         if d <= maximo && mejor.as_ref().is_none_or(|m| d < m.0) {
-            let mut con = p;
-            con.insert("lat".into(), y);
-            con.insert("lon".into(), x);
-            mejor = Some((d, con));
+            mejor = Some((d, p, y, x));
         }
     }
-    mejor
+    mejor.map(|(d, p, y, x)| {
+        let mut con = p.clone();
+        con.insert("lat".into(), y);
+        con.insert("lon".into(), x);
+        (d, con)
+    })
 }
 
 fn o_texto(p: &Map<String, Value>, k: &str) -> String {
@@ -618,24 +666,32 @@ pub struct Entorno {
 pub fn servicios(datos_dir: &Path, lat: f64, lon: f64, radio_m: i64, slugs: &[String], personas: Option<f64>) -> Entorno {
     let mut datos = Vec::new();
     let mut puntos = Vec::new();
-    let mut salud = Vec::new();
-    let mut comisarias = Vec::new();
-    let mut verdes: Vec<Map<String, Value>> = Vec::new();
-    let mut indice_verdes: HashMap<String, usize> = HashMap::new();
+    // Lo leído queda en la caché (Arc): aquí solo se toman referencias, sin copiar cada establecimiento y cada plaza.
+    let (mut lotes_salud, mut lotes_comisarias, mut lotes_verdes) = (Vec::new(), Vec::new(), Vec::new());
     let (mut fuente_salud, mut fuente_verdes): (Option<Map<String, Value>>, Option<Map<String, Value>>) = (None, None);
     for slug in slugs {
-        let s = leer_lente(datos_dir, slug, "salud.geojson").filter(|v| py::verdadero(Some(v))).unwrap_or_else(|| json!({}));
-        salud.extend(features(&Some(s.clone())));
+        let s = leer_lente(datos_dir, slug, "salud.geojson").filter(|v| py::verdadero(Some(v.as_ref()))).unwrap_or_else(|| Arc::new(json!({})));
         if fuente_salud.as_ref().is_none_or(|f| f.is_empty()) {
             fuente_salud = s.get("fuente").and_then(Value::as_object).cloned();
         }
-        comisarias.extend(features(&leer_lente(datos_dir, slug, "comisarias.geojson")));
-        let v = leer_lente(datos_dir, slug, "areas_verdes.geojson").filter(|v| py::verdadero(Some(v))).unwrap_or_else(|| json!({}));
+        lotes_salud.push(s);
+        if let Some(c) = leer_lente(datos_dir, slug, "comisarias.geojson") {
+            lotes_comisarias.push(c);
+        }
+        let v = leer_lente(datos_dir, slug, "areas_verdes.geojson").filter(|v| py::verdadero(Some(v.as_ref()))).unwrap_or_else(|| Arc::new(json!({})));
         if fuente_verdes.as_ref().is_none_or(|f| f.is_empty()) {
             fuente_verdes = v.get("metadata").and_then(Value::as_object).cloned();
         }
-        for f in features(&Some(v)) {
-            let p = f.get("properties").cloned().map(objeto).unwrap_or_default();
+        lotes_verdes.push(v);
+    }
+    let salud: Vec<&Value> = lotes_salud.iter().flat_map(|a| features(Some(a.as_ref()))).collect();
+    let comisarias: Vec<&Value> = lotes_comisarias.iter().flat_map(|a| features(Some(a.as_ref()))).collect();
+    let sin_propiedades = Map::new();
+    let mut verdes: Vec<&Map<String, Value>> = Vec::new();
+    let mut indice_verdes: HashMap<String, usize> = HashMap::new();
+    {
+        for f in lotes_verdes.iter().flat_map(|a| features(Some(a.as_ref()))) {
+            let p = f.get("properties").and_then(Value::as_object).unwrap_or(&sin_propiedades);
             if p.get("lat").is_some_and(|x| !x.is_null()) {
                 let clave = if py::verdadero(p.get("osm_id")) {
                     texto(p.get("osm_id"))
@@ -689,7 +745,7 @@ pub fn servicios(datos_dir: &Path, lat: f64, lon: f64, radio_m: i64, slugs: &[St
         puntos.push(json!({"lat": p["lat"], "lon": p["lon"], "tipo": "comisaria", "nombre": nombre}));
     }
     let f = |p: &Map<String, Value>, k: &str| p.get(k).and_then(py::decimal_de).unwrap_or(f64::NAN);
-    let adentro: Vec<&Map<String, Value>> = verdes.iter().filter(|p| geo::distancia_m(lat, lon, f(p, "lat"), f(p, "lon")) <= radio_m as f64).collect();
+    let adentro: Vec<&Map<String, Value>> = verdes.iter().copied().filter(|p| geo::distancia_m(lat, lon, f(p, "lat"), f(p, "lon")) <= radio_m as f64).collect();
     let m2 = py::sumar(adentro.iter().map(|p| Num::Decimal(if py::verdadero(p.get("superficie_m2")) { f(p, "superficie_m2") } else { 0.0 })));
     let fv = fuente_verdes.unwrap_or_default();
     let base_verdes = objeto(json!({
